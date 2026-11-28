@@ -431,7 +431,7 @@ export const en = {
     },
     works: {
       textSize: 'Text grows with your browser’s text size and with zoom.',
-      keyboard: 'Links, buttons and form fields are designed to be reached with a keyboard; the one you are on is outlined, and every page starts with a link that skips to the main content. The barriers below list the exceptions.',
+      keyboard: 'Links, buttons and form fields are designed to be reached with a keyboard; the one you are on is outlined, and every page starts with a link that skips to the main content. Any exception I know of is listed under the barriers below.',
       motion: 'If your device asks for reduced motion, animations and smooth scrolling are switched off.',
       theme: 'There is a light and a dark theme, chosen with the switch at the top of the page or taken from your device.',
       charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard.',

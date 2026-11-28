@@ -335,7 +335,7 @@ export const cs: Dict = {
     },
     works: {
       textSize: 'Text se zvětšuje s velikostí textu nastavenou v prohlížeči a se zvětšením stránky.',
-      keyboard: 'Odkazy, tlačítka a pole formulářů jsou navržené tak, aby byly dostupné klávesnicí, prvek, na kterém právě jste, je orámovaný a každá stránka začíná odkazem, který přeskočí na hlavní obsah. Výjimky uvádí seznam překážek níže.',
+      keyboard: 'Odkazy, tlačítka a pole formulářů jsou navržené tak, aby byly dostupné klávesnicí, prvek, na kterém právě jste, je orámovaný a každá stránka začíná odkazem, který přeskočí na hlavní obsah. Každou výjimku, o\u00a0které vím, uvádí seznam překážek níže.',
       motion: 'Pokud vaše zařízení žádá omezený pohyb, animace a plynulé posouvání se vypnou.',
       theme: 'Web má světlý a tmavý motiv; vyberete ho přepínačem nahoře na stránce, nebo se převezme z vašeho zařízení.',
       charts: 'V nástrojích zdarma se čáry grafu liší vzorem i barvou a grafy se dají číst klávesnicí.',
@@ -348,7 +348,7 @@ export const cs: Dict = {
       limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tento seznam je aktuální k 28. listopadu 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
+      intro: 'Tento seznam je aktuální k\u00a028. listopadu 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
       items: {
         chartsTouch: 'Na telefonu ukáže graf zůstatku ve srovnání úvěrů na jedno klepnutí údaje jednoho bodu: tažením prstu po něm se graf posouvá, místo aby se přecházelo mezi body. Graf simulátoru Monte Carlo tažení prstem do stran sleduje.',
       },

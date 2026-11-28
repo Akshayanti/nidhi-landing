@@ -351,7 +351,7 @@ export const es: Dict = {
     },
     works: {
       textSize: 'El texto crece con el tamaño de texto de tu navegador y con el zoom.',
-      keyboard: 'Los enlaces, los botones y los campos de los formularios están diseñados para llegar a ellos con el teclado, el elemento en el que estás aparece resaltado y cada página empieza con un enlace que salta al contenido principal. Las barreras de abajo recogen las excepciones.',
+      keyboard: 'Los enlaces, los botones y los campos de los formularios están diseñados para llegar a ellos con el teclado, el elemento en el que estás aparece resaltado y cada página empieza con un enlace que salta al contenido principal. Cualquier excepción que conozca aparece en las barreras de abajo.',
       motion: 'Si tu dispositivo pide movimiento reducido, las animaciones y el desplazamiento suave se desactivan.',
       theme: 'Hay un tema claro y uno oscuro, que se elige con el selector de la parte superior de la página o se toma de tu dispositivo.',
       charts: 'En las herramientas gratuitas, las líneas de un gráfico se distinguen por su trazo además de por el color, y los gráficos se pueden leer con el teclado.',
