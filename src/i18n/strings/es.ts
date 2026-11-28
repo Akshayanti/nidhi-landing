@@ -364,11 +364,9 @@ export const es: Dict = {
       limits: 'Es una revisión, no una garantía. No incluyó pruebas con personas con discapacidad, con un lector de pantalla, en un teléfono real ni en Windows High Contrast, así que no puede demostrar que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Estas siguen abiertas a 27 de noviembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
+      intro: 'Esta lista está al día a 28 de noviembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
       items: {
-        copiedLink: 'En la calculadora de patrimonio neto, en una pantalla de poca altura, la barra con la dirección copiada para compartir puede quedar por debajo de la parte visible de la ventana de compartir.',
         chartsTouch: 'En un teléfono, el gráfico del saldo del comparador de préstamos muestra las cifras de un punto por cada toque: arrastrar el dedo sobre él desplaza el gráfico en lugar de pasar de un punto a otro. El gráfico del simulador Monte Carlo sí sigue el dedo hacia los lados.',
-        legendButton: 'En el gráfico de la calculadora de patrimonio neto, un botón de la leyenda indica que está pulsado, pero volver a pulsarlo no lo desactiva.',
       },
     },
     report: {

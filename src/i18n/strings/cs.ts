@@ -348,11 +348,9 @@ export const cs: Dict = {
       limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tyto jsou otevřené k 27. listopadu 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
+      intro: 'Tento seznam je aktuální k 28. listopadu 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
       items: {
-        copiedLink: 'V\u00a0kalkulačce čistého jmění se na obrazovce s\u00a0malou výškou může lišta se zkopírovanou adresou ke sdílení objevit pod viditelnou částí okna pro sdílení.',
         chartsTouch: 'Na telefonu ukáže graf zůstatku ve srovnání úvěrů na jedno klepnutí údaje jednoho bodu: tažením prstu po něm se graf posouvá, místo aby se přecházelo mezi body. Graf simulátoru Monte Carlo tažení prstem do stran sleduje.',
-        legendButton: 'V\u00a0grafu kalkulačky čistého jmění tlačítko v\u00a0legendě hlásí, že je stisknuté, ale dalším stiskem se nevypne.',
       },
     },
     report: {

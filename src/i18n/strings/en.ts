@@ -444,11 +444,9 @@ export const en = {
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
-      intro: 'These are open as of 27 November 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
+      intro: 'This list is up to date as of 28 November 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
       items: {
-        copiedLink: 'In the net worth calculator on a short screen, the bar with the copied share address can appear below the part of the share window you can see.',
         chartsTouch: 'On a phone, the loan comparison’s balance chart shows the figures for one point per tap: dragging a finger along it scrolls the chart instead of moving between points. The Monte Carlo chart follows a sideways drag.',
-        legendButton: 'In the net worth calculator’s chart, a legend button reports that it is pressed, but pressing it again does not turn it off.',
       },
     },
     report: {
