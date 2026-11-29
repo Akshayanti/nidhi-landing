@@ -207,10 +207,16 @@ describe('the result in sentences', () => {
 
   it('words each end of the gap by its sign, never calling a lead "behind"', () => {
     const g = en.results.gap;
-    // Paying off ahead in the middle, investing ahead even at the 10th, behind even at the 90th.
+    // Investing ahead even at the 10th: said of the 9 in 10 above it, since
+    // the tenth below it can include scenarios where investing ends behind.
     assert.equal(
-      gapSentence({ p10: 200, p50: -300, p90: -50 }, g, money),
-      'In the middle scenario, paying off ends €300 ahead, in today\'s money. In 1 scenario in 10, investing ends less than €200 ahead. In 1 scenario in 10, investing ends less than €50 behind.',
+      gapSentence({ p10: 200, p50: 500, p90: 900 }, g, money),
+      'In the middle scenario, investing ends €500 ahead, in today\'s money. In 9 scenarios in 10, investing ends at least €200 ahead. In 1 scenario in 10, investing ends more than €900 ahead.',
+    );
+    // Behind even at the 90th: likewise said of the 9 in 10 below it.
+    assert.equal(
+      gapSentence({ p10: -900, p50: -300, p90: -50 }, g, money),
+      'In the middle scenario, paying off ends €300 ahead, in today\'s money. In 1 scenario in 10, investing ends more than €900 behind. In 9 scenarios in 10, investing ends at least €50 behind.',
     );
     // An end of nothing says only which side the scenarios beyond it fall on.
     assert.equal(
