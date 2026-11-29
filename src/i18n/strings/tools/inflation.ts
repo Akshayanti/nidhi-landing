@@ -66,7 +66,7 @@ export const inflationEn = {
   page: {
     /** Above the planner waitlist box: why the planner matters for this tool. */
     plannerLine:
-      'The nidhi planner projects your whole picture forward with its assumptions on screen, inflation included, in one currency or several.',
+      "This calculator shows what inflation does to one amount. The planner is being built to project your whole picture forward with its assumptions on screen, inflation included, in one currency or several.",
     breadcrumb: {
       home: 'Home',
       freeTools: 'Free tools',
@@ -474,7 +474,7 @@ export const inflationHi: typeof inflationEn = {
   },
   page: {
     plannerLine:
-      'nidhi प्लानर आपकी पूरी तस्वीर को आगे के सालों तक ले जाकर दिखाता है, सारी मान्यताएँ स्क्रीन पर रखकर, महँगाई समेत, एक मुद्रा में या कई में।',
+      "यह कैलकुलेटर दिखाता है कि महँगाई एक रकम पर क्या असर डालती है। प्लानर आपकी पूरी तस्वीर को आगे तक दिखाने के लिए बनाया जा रहा है, महँगाई समेत, मान्यताएँ स्क्रीन पर, एक मुद्रा में या कई में।",
     breadcrumb: {
       home: 'होम',
       freeTools: 'मुफ़्त टूल',
@@ -819,7 +819,7 @@ export const inflationEs: typeof inflationEn = {
   },
   page: {
     plannerLine:
-      'El planificador de nidhi proyecta tu situación completa hacia adelante con sus supuestos a la vista, inflación incluida, en una moneda o en varias.',
+      "Esta calculadora muestra qué hace la inflación con una cantidad. El planificador se está construyendo para proyectar toda tu situación con los supuestos a la vista, inflación incluida, en una moneda o en varias.",
     breadcrumb: {
       home: 'Inicio',
       freeTools: 'Herramientas gratuitas',
@@ -1167,7 +1167,7 @@ export const inflationCs: typeof inflationEn = {
   },
   page: {
     plannerLine:
-      'Plánovač nidhi promítá celý obraz vašich financí do budoucna s předpoklady na obrazovce, včetně inflace, v jedné měně i ve více měnách.',
+      "Tato kalkulačka ukazuje, co inflace udělá s jednou částkou. Plánovač vzniká proto, aby promítl dopředu celou vaši situaci s předpoklady na očích, včetně inflace, v jedné měně nebo ve více.",
     breadcrumb: {
       home: 'Domů',
       freeTools: 'Nástroje zdarma',
@@ -1507,7 +1507,7 @@ export const inflationMr: typeof inflationEn = {
   },
   page: {
     plannerLine:
-      'nidhi प्लॅनर तुमचे संपूर्ण आर्थिक चित्र पुढच्या वर्षांपर्यंत मांडून दाखवतो, सगळी गृहीतके पडद्यावर ठेवून, महागाईसह, एका चलनात किंवा अनेक चलनांमध्ये.',
+      "हे कॅल्क्युलेटर महागाईचा एका रकमेवर काय परिणाम होतो ते दाखवते. प्लॅनर तुमचे संपूर्ण चित्र पुढे नेऊन दाखवण्यासाठी बनवला जात आहे, महागाईसह, गृहीतके स्क्रीनवर, एका चलनात किंवा अनेक चलनांत.",
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
       freeTools: 'मोफत साधने',

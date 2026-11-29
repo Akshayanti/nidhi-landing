@@ -76,7 +76,7 @@ export const loanComparisonEn = {
   page: {
     /** Above the planner waitlist box: why the planner matters for this tool. */
     plannerLine:
-      'The nidhi planner puts a loan like this next to everything else you own, owe, earn and spend, so you can compare the decision against your whole picture.',
+      "This tool compares the loans with each other. The planner is being built to put the one you choose next to everything else you own, owe, earn and spend, so you can see what it does to your savings.",
     breadcrumb: {
       home: 'Home',
       freeTools: 'Free tools',
@@ -824,7 +824,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
   },
   page: {
     plannerLine:
-      'nidhi प्लानर ऐसे लोन को आपकी बाकी संपत्ति, कर्ज़, कमाई और खर्च के साथ रखकर दिखाता है, ताकि आप फ़ैसले की तुलना अपनी पूरी तस्वीर से कर सकें।',
+      "यह टूल लोन की आपस में तुलना करता है। प्लानर इसलिए बनाया जा रहा है कि आप जो लोन चुनें, वह आपकी संपत्ति, कर्ज़, कमाई और खर्च के साथ दिखे, ताकि आप देख सकें कि उससे आपकी बचत पर क्या असर पड़ता है।",
     breadcrumb: {
       home: 'होम',
       freeTools: 'मुफ़्त टूल',
@@ -1482,7 +1482,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
   },
   page: {
     plannerLine:
-      'El planificador de nidhi pone un préstamo así junto a todo lo demás que tienes, debes, ganas y gastas, para que puedas comparar la decisión con tu situación completa.',
+      "Esta herramienta compara los préstamos entre sí. El planificador se está construyendo para poner el que elijas junto a todo lo que tienes, debes, ganas y gastas, y ver qué hace con tus ahorros.",
     breadcrumb: {
       home: 'Inicio',
       freeTools: 'Herramientas gratuitas',
@@ -2139,7 +2139,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
   },
   page: {
     plannerLine:
-      'Plánovač nidhi postaví takový úvěr vedle všeho ostatního, co vlastníte, dlužíte, vyděláváte a utrácíte, aby šlo rozhodnutí porovnat s celým obrazem vašich financí.',
+      "Tento nástroj porovnává úvěry mezi sebou. Plánovač vzniká proto, aby ten, který si vyberete, postavil vedle všeho, co vlastníte, dlužíte, vyděláváte a utrácíte, a ukázal, co udělá s vašimi úsporami.",
     breadcrumb: {
       home: 'Domů',
       freeTools: 'Nástroje zdarma',
@@ -2779,7 +2779,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
   },
   page: {
     plannerLine:
-      'nidhi प्लॅनर असे कर्ज तुमची इतर मालमत्ता, देणी, उत्पन्न आणि खर्च यांच्या शेजारी ठेवून दाखवतो, म्हणजे तुम्ही तो निर्णय तुमच्या संपूर्ण चित्राशी तुलना करून पाहू शकाल.',
+      "हे साधन कर्जांची एकमेकांशी तुलना करते. तुम्ही निवडलेले कर्ज तुमची मालमत्ता, देणी, उत्पन्न आणि खर्च यांच्या शेजारी ठेवून त्याचा तुमच्या बचतीवर काय परिणाम होतो ते दाखवण्यासाठी प्लॅनर बनवला जात आहे.",
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
       freeTools: 'मोफत साधने',

@@ -106,7 +106,7 @@ export const cs: Dict = {
     disclaimerShort:
       'nidhi nabízí vzdělávací informace a nástroje, které vám pomohou porozumět vlastním penězům. Nejde o finančního poradce s příslušným oprávněním.',
     disclaimerLong:
-      'Obsah a nástroje slouží ke vzdělávání a nejsou odborným finančním, investičním ani daňovým poradenstvím. Minulá výkonnost žádné investice nezaručuje budoucí výsledky. U rozhodnutí, na kterých záleží, se poraďte s kvalifikovaným odborníkem.',
+      'Obsah a nástroje slouží ke vzdělávání a nejsou odborným finančním, investičním ani daňovým poradenstvím. Minulá výkonnost žádné investice nezaručuje budoucí výsledky.',
     copyright: '© {year} nidhi. Všechna práva vyhrazena.',
   },
 
@@ -496,6 +496,13 @@ export const cs: Dict = {
     },
     title: "Beta plánovače",
     lead: "Stavím plánovač pro skutečné životy: co vlastníte, dlužíte, vyděláváte a očekáváte, že utratíte, na jednom místě, v jedné měně i ve více měnách, promítnuté do budoucnosti s viditelnými předpoklady. Beta je zdarma a otevřít se má v lednu 2027. Přístup se může otevírat i dřív, postupně.",
+    inHeading: "Co plánovač umí",
+    in: {
+      netWorth: "Vaše čisté jmění dnes, v každé měně, kterou držíte, a kolik z něj je v které. Pak výhled na roky dopředu, s předpoklady na očích.",
+      stop: "Kdy by šlo přestat pracovat při dnešní míře úspor a o kolik víc měsíčně by to datum přiblížilo.",
+      whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
+      not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
+    },
     getHeading: "Co v betě získáte",
     get: {
       during: "Placené funkce jsou během bety zdarma.",
@@ -563,7 +570,8 @@ export const cs: Dict = {
     },
     eyebrow: 'Nástroje zdarma',
     title: 'Nástroje pro osobní finance zdarma, které běží ve vašem prohlížeči.',
-    lead: 'Nepotřebujete registraci ani účet a co do kalkulačky napíšete, zůstává ve vašem prohlížeči. Každá kalkulačka níže běží celá ve vašem prohlížeči, s nejnovějšími oficiálními směnnými kurzy tam, kde je potřeba převod měn. Pro lidi žijící v zahraničí, pro ty, kdo spoří přes hranice, a pro každého, komu už tabulka nestačí.',
+    lead: 'Nepotřebujete registraci ani účet. Každá kalkulačka níže běží celá ve vašem prohlížeči, takže co napíšete, zůstává ve vašem zařízení. Kde je potřeba převod měn, používají nástroje nejnovější oficiální směnné kurzy.',
+    planner: { text: "Každý nástroj odpovídá na jednu otázku. Plánovač vzniká proto, aby držel celý obraz pohromadě. Kdo se zapojí do bety, má jeho placené funkce 12 měsíců po spuštění zdarma.", link: "Jak funguje beta plánovače" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'Jedna měna i více',
@@ -1057,23 +1065,20 @@ export const cs: Dict = {
 
   waitlist: {
     region: 'Čekací listina na přednostní přístup',
-    heading: 'Chcete plánovač, až se otevře?',
-    waitingOne: 'Na pozvánku do bety čeká {n} člověk.',
-    waitingFew: 'Na pozvánku do bety čekají {n} lidé.',
-    waitingMany: 'Na pozvánku do bety čeká {n} lidí.',
+    heading: 'Získejte pozvánku do bety plánovače',
     waitingAtLeast: 'Na pozvánku do bety čeká {n}+ lidí.',
     beta: { before: "Kdo se zapojí do bety, má placené funkce 12 měsíců po spuštění zdarma. ", link: "Jak beta funguje" },
     emailLabel: 'E-mailová adresa',
     emailPlaceholder: 'E-mail',
-    cta: 'Dejte mi vědět',
-    privacyBefore: 'Jeden e-mail, až se přístup otevře. ',
+    cta: 'Zapsat se',
+    privacyBefore: 'Jeden e-mail s pozvánkou, až se přístup otevře. ',
     privacyLink: 'Zásady ochrany soukromí',
     privacyAfter: '.',
     successTitle: 'Jste na seznamu',
-    successBody: 'Až se přístup otevře, přijde vám jeden e-mail. Nic víc. Pokud už adresa na seznamu je, zůstane na něm jen jednou.',
-    rememberedBody: 'Tento prohlížeč si pamatuje vaši registraci, proto místo formuláře ukazuje tuto poznámku. V jiném prohlížeči nebo zařízení se formulář zobrazí znovu; znovu se registrovat není potřeba.',
+    successBody: 'Až se přístup otevře, přijde vám pozvánka e-mailem. Jiný e-mail čekací listina neposílá.',
+    rememberedBody: 'Z tohoto prohlížeče už zápis proběhl. Až se přístup otevře, přijde vám pozvánka e-mailem, takže se v jiném zařízení znovu zapisovat nemusíte.',
     confirmPrompt: 'Je tato adresa správná?',
-    confirmYes: 'Ano, dejte mi vědět',
+    confirmYes: 'Ano, zapsat',
     confirmChange: 'Změnit',
     noScript: 'K přihlášení je potřeba JavaScript, který je v tomto prohlížeči vypnutý nebo blokovaný. Můžete také napsat na hello@nidhi.today.',
     sending: 'Odesílání…',
@@ -1162,11 +1167,9 @@ export const cs: Dict = {
     planner: {
       badge: 'Beta v lednu 2027',
       heading: 'Všechno pohromadě, v plánovači',
-      body: 'Každý nástroj odpovídá na jednu otázku. Úvěr mění, kolik můžete ušetřit, a inflace mění, co si za úspory koupíte. Plánovač spojí to, co vlastníte, dlužíte, vyděláváte a utrácíte, do jednoho obrazu. Předpoklady jsou vidět.',
-      questionsLead: 'Otázky, na které vám pomůže odpovědět:',
+      body: "Každý nástroj odpovídá na jednu otázku. Plánovač drží celý obraz pohromadě: co vlastníte, dlužíte, vyděláváte a utrácíte, s předpoklady na očích.",
       questions: {
         loan: '„Jak by nový úvěr změnil, kolik můžu ušetřit?“',
-        careerBreak: '„Vystačí mi úspory na pauzu v kariéře?“',
         currencies: '„Kolik dohromady dělají moje účty v různých měnách?“',
       },
     },
@@ -1188,7 +1191,7 @@ export const cs: Dict = {
       items: [
         {
           q: 'Kolik nidhi stojí?',
-          a: 'Lekce a nástroje zdarma nestojí nic a nepotřebují účet. Lekce zůstanou zdarma, bez placeného přístupu. Beta plánovače je také zdarma.',
+          a: 'Lekce a nástroje zdarma nestojí nic a nepotřebují účet. Lekce zůstanou zdarma, bez placeného přístupu. Beta plánovače je také zdarma. Po spuštění bude mít plánovač bezplatný tarif a placené funkce. Kdo se zapojí do bety, má placené funkce 12 měsíců zdarma.',
         },
         {
           q: 'Je to finanční poradenství?',

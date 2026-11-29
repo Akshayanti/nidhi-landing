@@ -276,13 +276,12 @@ export const learnEn = {
       link: 'How lessons are written',
     },
     /**
-     * The directory under "Find a lesson": every lesson and guide, folded by
-     * level. A fold's summary is its name and `{count} {noun}`, the noun picked
+     * The folds of the path: the How-to collection's name, and the count in a
+     * fold's summary, `{count} {noun}`, the noun picked
      * with `plural` (`guideOne`, `guideFew`, `guideMany`; lessons use the
      * island's `lessonOne` and the rest).
      */
     directory: {
-      heading: 'All lessons and guides',
       guidesName: 'How-to guides',
       guideOne: 'guide',
       guideFew: 'guides',
@@ -688,7 +687,6 @@ export const learnHi: typeof learnEn = {
       link: 'पाठ कैसे लिखे जाते हैं',
     },
     directory: {
-      heading: 'सभी पाठ और गाइडें',
       guidesName: 'कैसे करें: गाइडें',
       guideOne: 'गाइड',
       guideFew: 'गाइडें',
@@ -1074,7 +1072,6 @@ export const learnEs: typeof learnEn = {
       link: 'Cómo se escriben las lecciones',
     },
     directory: {
-      heading: 'Todas las lecciones y guías',
       guidesName: 'Guías Cómo hacerlo',
       guideOne: 'guía',
       guideFew: 'guías',
@@ -1475,7 +1472,6 @@ export const learnCs: typeof learnEn = {
       link: 'Jak lekce vznikají',
     },
     directory: {
-      heading: 'Všechny lekce a návody',
       guidesName: 'Návody Jak na to',
       guideOne: 'návod',
       guideFew: 'návody',
@@ -1861,7 +1857,6 @@ export const learnMr: typeof learnEn = {
       link: 'धडे कसे लिहिले जातात',
     },
     directory: {
-      heading: 'सर्व धडे आणि मार्गदर्शिका',
       guidesName: 'कसे करायचे: मार्गदर्शिका',
       guideOne: 'मार्गदर्शिका',
       guideFew: 'मार्गदर्शिका',

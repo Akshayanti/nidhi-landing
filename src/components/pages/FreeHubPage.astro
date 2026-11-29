@@ -219,6 +219,12 @@ const collectionPageSchema = {
       ))}
     </ul>
 
+    {/* The planner, once, after the tools: each answers one question, the
+        planner keeps them together. A plain link, as in the page footer. */}
+    <p class="ft-planner">
+      {hub.planner.text}{' '}<a href={localizedPath(locale, '/beta/')}>{hub.planner.link}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+    </p>
+
     <section class="ft-howItWorks" aria-labelledby="ft-how-h">
       <h2 id="ft-how-h" class="ft-sectionTitle">{hub.how.title}</h2>
       <ul class="ft-howList">
@@ -468,6 +474,23 @@ const collectionPageSchema = {
     color: var(--color-text-secondary);
     font-size: var(--text-ui);
     line-height: var(--leading-body);
+  }
+
+  .ft-planner {
+    max-width: 70ch;
+    margin: var(--space-6) auto var(--space-8);
+    text-align: center;
+    color: var(--color-text-primary);
+    font-size: var(--text-ui);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
+  }
+
+  .ft-planner a {
+    font-weight: 600;
+    color: var(--color-deep-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .ft-pageFooter a {

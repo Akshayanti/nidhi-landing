@@ -2,8 +2,10 @@
 /**
  * The learning path's front page (/blog/): where to start or continue, an
  * optional two-question helper that suggests a level (src/utils/levelHelper.ts),
- * the five levels and Inclusive Finances as one list, a search across every
- * lesson and guide, and a directory of all of them, folded by level.
+ * the five levels and the two collections (Inclusive Finances, How-to guides)
+ * as one list that unfolds to every lesson and guide, and a search across
+ * them. One list, not a level list and a directory below it (owner, Nov 29
+ * 2026): the folds are the levels.
  *
  * Plain HTML first (council, Nov 21 2026, #721). Astro renders the whole page
  * as a new reader sees it, so every lesson is a link without any script, and
@@ -14,7 +16,7 @@
  * hidden until their script runs, so nobody meets a control that does nothing.
  *
  * One source per kind of data. A lesson's id, title, address, level and
- * reading time are on its directory row, and every controller reads them from
+ * reading time are on its row inside a fold, and every controller reads them from
  * there. The text only search needs sits once in the `learn-search-data`
  * block, keyed by the same ids; the build checks the two agree
  * (src/utils/learnDirectory.ts).
@@ -75,10 +77,10 @@ interface Props {
   /** The How-to words the page needs, and the hub's address in this language. */
   howTo: {
     label: string; empty: string; link: string; href: string;
-    startHeading: string; oneQuestion: string; body: string; all: string;
+    /** The How-to collection's line and its link to the hub (`{count}` guides). */
+    body: string; all: string;
     /** Outside English: the guides are in English. */
     inEnglish?: string;
-    featured: { title: string; href: string }[];
   };
   /** The collections group after the levels: its heading and the Inclusive Finances line, built by the page. */
   collections: { heading: string; inclusiveName: string; inclusiveLine: string };
@@ -104,8 +106,6 @@ const first = core[0] ?? null;
 const firstLevel = first ? levels.find((l) => l.id === first.level)?.label ?? '' : '';
 const [newBefore, newAfter = ''] = s.newSub.split('{title}');
 
-const band = guides.length > 0 && howTo.featured.length > 0;
-const StartH = band ? 'h3' : 'h2';
 
 const goals = goalsFor(helperLevels);
 
@@ -121,7 +121,9 @@ const ladder: [string, string][] = groups
 // Without a script, Discovery is the open fold (or the first one, should a
 // language ever list no Discovery lesson).
 const openFold = groups.some((g) => g.id === 'discovery') ? 'discovery' : groups[0]?.id;
-const foldName = (id: string) => (id === GUIDES ? dir.guidesName : learn.levels[id] ?? id);
+const groupById = new Map(groups.map((g) => [g.id, g]));
+const inclusiveRows = groupById.get(INCLUSIVE)?.rows ?? [];
+const guideRows = groupById.get(GUIDES)?.rows ?? [];
 const foldCount = (id: string, n: number) => (id === GUIDES
   ? `${n} ${plural(lang, n, dir.guideOne, dir.guideFew, dir.guideMany)}`
   : `${n} ${plural(lang, n, s.lessonOne, s.lessonFew, s.lessonMany)}`);
@@ -170,12 +172,11 @@ const pageData = {
 ---
 
 <div class="learn-home" data-learn-home>
-  {/* Two ways in, side by side: the path from the start, or one question
-      answered by a short guide (council, Nov 10 2026). Without live guides,
-      the start card stands alone. */}
-  <section class={band ? 'learn-starts' : undefined} aria-labelledby={band ? 'learn-starts-h' : undefined}>
-    {band && <h2 id="learn-starts-h" class="learn-startsHeading">{howTo.startHeading}</h2>}
-    <div class={band ? 'learn-startsGrid' : undefined}>
+  {/* Where to start: the path from lesson 1, or where the reader left off.
+      The How-to guides are a collection in the list below (owner, Nov 29
+      2026), so this card stands alone. */}
+  <section>
+    <div>
       {/* `level-helper` is where the home page's "answer two questions" link
           lands (/blog/#level-helper). The card holds three versions of its
           text (new, returning, finished); the page is built as a new reader
@@ -185,7 +186,7 @@ const pageData = {
         {first && (
           <div class="learn-startText" data-start-state="new">
             <p class="eyebrow eyebrow--muted learn-eyebrow">{s.newEyebrow}</p>
-            <StartH id="learn-start-h">{format(s.newHeading, { level: firstLevel })}</StartH>
+            <h2 id="learn-start-h">{format(s.newHeading, { level: firstLevel })}</h2>
             <p class="learn-sub">
               {/* The title is an English lesson's, so it gets its own `lang` inside a line in the page's language. */}
               {newBefore}<span lang="en">{first.title}</span>{newAfter}{' '}<span class="learn-muted">{first.readingTime} {s.minRead}</span>
@@ -196,7 +197,7 @@ const pageData = {
             then, so the card keeps its height when the text arrives. */}
         <div class="learn-startText" data-start-state="returning" hidden>
           <p class="eyebrow eyebrow--muted learn-eyebrow">{s.returningEyebrow}</p>
-          <StartH lang="en" data-start-title>&nbsp;</StartH>
+          <h2 lang="en" data-start-title>&nbsp;</h2>
           <p class="learn-sub">
             <span data-start-where>&nbsp;</span> <span class="learn-muted" data-start-time hidden>· <span data-start-minutes></span> {s.minRead}</span>
           </p>
@@ -205,7 +206,7 @@ const pageData = {
         </div>
         <div class="learn-startText" data-start-state="finished" hidden>
           <p class="eyebrow eyebrow--muted learn-eyebrow">{s.finishedEyebrow}</p>
-          <StartH>{format(s.finishedHeading, { count: core.length })}</StartH>
+          <h2>{format(s.finishedHeading, { count: core.length })}</h2>
           <p class="learn-sub">{s.finishedSub}</p>
         </div>
         <div class="learn-actions">
@@ -265,23 +266,6 @@ const pageData = {
           });
         })();
       </script>
-      {band && (
-        <div class="learn-card learn-howtoCard">
-          <div class="learn-startText">
-            <p class="eyebrow eyebrow--muted learn-eyebrow">{howTo.oneQuestion}</p>
-            <p class="learn-sub">{howTo.body}</p>
-          </div>
-          <ul class="learn-howtoList" role="list">
-            {howTo.featured.map((g) => (
-              <li><a href={g.href} lang="en">{g.title}</a></li>
-            ))}
-          </ul>
-          <p class="learn-howtoAll">
-            <a href={howTo.href}>{format(howTo.all, { count: guides.length })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
-          </p>
-          {howTo.inEnglish && <p class="learn-note">{howTo.inEnglish}</p>}
-        </div>
-      )}
     </div>
     <div id="learn-helper" class="learn-card learn-helper ph-no-capture" hidden data-helper>
       <fieldset class="learn-helperQuestion" data-step="0">
@@ -334,71 +318,145 @@ const pageData = {
     </div>
   </section>
 
+  {/* The levels and the collections, each a fold that opens on its lessons
+      (owner, Nov 29 2026). The summary is the level's row: its number, name,
+      line and count; inside are its lessons and a link to its own page. A
+      level with nothing published yet stays a plain row. Each row inside is
+      a plain link, so every lesson is reachable without a script, and search
+      reads its results from these rows. */}
   <section class="learn-path" id="learn-path" aria-labelledby="learn-path-h">
     <div class="learn-head">
       <h2 id="learn-path-h">{s.pathHeading}</h2>
       <span class="learn-note" data-path-note>{s.pathHint}</span>
     </div>
     <ol class="learn-levels">
-      {levels.map((level, i) => (
-        <li>
-          {level.total === 0 ? (
-            <div class="learn-level learn-levelSoon">
-              <span class="learn-num" aria-hidden="true">{i + 1}</span>
-              <span class="learn-levelText">
-                <span class="learn-levelName">{level.label}</span>
-                <span class="learn-levelSummary">{level.summary}</span>
-              </span>
-              <span class="learn-levelCount">{s.notYetAvailable}</span>
-            </div>
-          ) : (
-            <a
-              class="learn-level"
-              href={level.href}
-              style={`--lc: var(--level-${level.id}); --lct: var(--level-${level.id}-text)`}
-              data-attr={`blog-level-${level.id}`}
-              data-level-card={level.id}
-            >
-              <span class="learn-num" aria-hidden="true">{i + 1}</span>
-              <span class="learn-levelText">
-                <span class="learn-levelName">{level.label}<em data-level-here hidden> {s.youAreHere}</em></span>
-                <span class="learn-levelSummary">{level.summary}</span>
-              </span>
-              <span class="learn-levelCount">
-                <span data-level-total>{format(s.lessonsCount, { count: level.total })}</span>
-                <span data-level-read hidden><span data-level-read-n>0</span> / {level.total}<span class="lp-srOnly"> {s.srRead}</span></span>
-              </span>
-              <svg class="learn-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 4l6 6-6 6" />
-              </svg>
-            </a>
-          )}
-        </li>
-      ))}
+      {levels.map((level, i) => {
+        const g = groupById.get(level.id);
+        return (
+          <li>
+            {level.total === 0 || !g ? (
+              <div class="learn-level learn-levelSoon">
+                <span class="learn-num" aria-hidden="true">{i + 1}</span>
+                <span class="learn-levelText">
+                  <span class="learn-levelName">{level.label}</span>
+                  <span class="learn-levelSummary">{level.summary}</span>
+                </span>
+                <span class="learn-levelCount">{s.notYetAvailable}</span>
+              </div>
+            ) : (
+              <details
+                class="learn-fold"
+                open={level.id === openFold}
+                data-fold={level.id}
+                data-level-card={level.id}
+                data-pill={foldPill(level.id)}
+                style={`--lc: ${foldColour(level.id)}; --lct: ${foldText(level.id)}`}
+              >
+                <summary class="learn-foldHead disclosure">
+                  <span class="learn-num" aria-hidden="true">{i + 1}</span>
+                  <span class="learn-levelText">
+                    <span class="learn-levelName">{level.label}<em data-level-here hidden> {s.youAreHere}</em></span>
+                    <span class="learn-levelSummary">{level.summary}</span>
+                  </span>
+                  <span class="learn-levelCount">
+                    <span data-level-total>{format(s.lessonsCount, { count: level.total })}</span>
+                    <span data-level-read hidden><span data-level-read-n>0</span> / {level.total}<span class="lp-srOnly"> {s.srRead}</span></span>
+                  </span>
+                </summary>
+                <ol class="learn-dirList" role="list">
+                  {g.rows.map((r) => (
+                    <li>
+                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}>{r.title}</a>
+                      {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                    </li>
+                  ))}
+                </ol>
+                <p class="learn-foldMore">
+                  <a href={level.href} data-attr={`blog-level-${level.id}`}>{format(s.seeAll, { level: level.label })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+                </p>
+              </details>
+            )}
+          </li>
+        );
+      })}
     </ol>
-    {inclusiveCount > 0 && (
+    {(inclusiveRows.length > 0 || guideRows.length > 0) && (
       <>
         <h3 class="learn-alongside">{collections.heading}</h3>
-        <a
-          class="learn-level"
-          href={inclusiveHref}
-          style="--lc: var(--level-inclusive-finances); --lct: var(--level-inclusive-finances-text)"
-          data-attr="blog-index-inclusive-hub"
-        >
-          <span class="learn-num learn-numRoute" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M15.5 8.5l-2 5-5 2 2-5z" />
-            </svg>
-          </span>
-          <span class="learn-levelText">
-            <span class="learn-levelName">{collections.inclusiveName}</span>
-            <span class="learn-levelSummary">{collections.inclusiveLine}</span>
-          </span>
-          <svg class="learn-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 4l6 6-6 6" />
-          </svg>
-        </a>
+        <ul class="learn-levels" role="list">
+          {inclusiveRows.length > 0 && (
+            <li>
+              <details
+                class="learn-fold"
+                data-fold={INCLUSIVE}
+                data-pill={foldPill(INCLUSIVE)}
+                style={`--lc: ${foldColour(INCLUSIVE)}; --lct: ${foldText(INCLUSIVE)}`}
+              >
+                <summary class="learn-foldHead disclosure">
+                  <span class="learn-num learn-numRoute" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+                    </svg>
+                  </span>
+                  <span class="learn-levelText">
+                    <span class="learn-levelName">{collections.inclusiveName}</span>
+                    <span class="learn-levelSummary">{collections.inclusiveLine}</span>
+                  </span>
+                  <span class="learn-levelCount">{foldCount(INCLUSIVE, inclusiveRows.length)}</span>
+                </summary>
+                <ul class="learn-dirList" role="list">
+                  {inclusiveRows.map((r) => (
+                    <li>
+                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}>{r.title}</a>
+                      {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <p class="learn-foldMore">
+                  <a href={inclusiveHref} data-attr="blog-index-inclusive-hub">{format(learn.island.allGuides, { level: collections.inclusiveName })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+                </p>
+              </details>
+            </li>
+          )}
+          {guideRows.length > 0 && (
+            <li>
+              {/* The hub link carries no click label, as the How-to card's links did not. */}
+              <details
+                class="learn-fold"
+                data-fold={GUIDES}
+                data-pill={foldPill(GUIDES)}
+                style={`--lc: ${foldColour(GUIDES)}; --lct: ${foldText(GUIDES)}`}
+              >
+                <summary class="learn-foldHead disclosure">
+                  <span class="learn-num learn-numRoute" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+                      <path d="M12 17h.01" />
+                    </svg>
+                  </span>
+                  <span class="learn-levelText">
+                    <span class="learn-levelName">{dir.guidesName}</span>
+                    <span class="learn-levelSummary">{howTo.body}</span>
+                  </span>
+                  <span class="learn-levelCount">{foldCount(GUIDES, guideRows.length)}</span>
+                </summary>
+                <ul class="learn-dirList" role="list">
+                  {guideRows.map((r) => (
+                    <li>
+                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level}>{r.title}</a>
+                    </li>
+                  ))}
+                </ul>
+                <p class="learn-foldMore">
+                  <a href={howTo.href}>{format(howTo.all, { count: guideRows.length })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+                </p>
+                {howTo.inEnglish && <p class="learn-note learn-foldNote">{howTo.inEnglish}</p>}
+              </details>
+            </li>
+          )}
+        </ul>
       </>
     )}
   </section>
@@ -412,7 +470,7 @@ const pageData = {
       </span>
     </div>
     {/* Shown by the search script once it runs: without it there is no box
-        that does nothing, and the directory below lists every lesson. */}
+        that does nothing, and the folds above list every lesson. */}
     <div data-search hidden>
       <label class="lp-srOnly" for="learn-search">{s.searchLabel}</label>
       <input
@@ -444,37 +502,6 @@ const pageData = {
       </template>
     </div>
 
-    <h3 class="learn-dirHeading">{dir.heading}</h3>
-    <div class="learn-dir">
-      {groups.map((g) => {
-        const List = g.id === GUIDES || g.id === INCLUSIVE ? 'ul' : 'ol';
-        return (
-          <details class="learn-fold" open={g.id === openFold} data-fold={g.id} data-pill={foldPill(g.id)} style={`--lc: ${foldColour(g.id)}; --lct: ${foldText(g.id)}`}>
-            <summary class="learn-foldSummary disclosure">
-              <span class="learn-foldName">{foldName(g.id)}</span>{' '}
-              <span class="learn-foldCount">{foldCount(g.id, g.rows.length)}</span>
-            </summary>
-            <List class="learn-dirList" role="list">
-              {g.rows.map((r) => (
-                <li>
-                  <a
-                    class="learn-dirLink"
-                    href={r.href}
-                    lang="en"
-                    hreflang="en"
-                    data-row={r.id}
-                    data-level={r.level}
-                    data-seq={r.seq}
-                    data-minutes={r.minutes}
-                  >{r.title}</a>
-                  {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                </li>
-              ))}
-            </List>
-          </details>
-        );
-      })}
-    </div>
   </section>
 
   <script type="application/json" id="learn-home-data" set:html={jsonForScript(pageData)} />
@@ -611,8 +638,8 @@ const pageData = {
         }
       });
 
-      // The directory opens at the level the reader is in; from then on the
-      // folds are the reader's.
+      // The path opens at the level the reader is in; from then on the folds
+      // are the reader's.
       if (p.currentLevel && root.querySelector(`[data-fold="${p.currentLevel}"]`)) {
         root.querySelectorAll<HTMLDetailsElement>('details[data-fold]').forEach((d) => {
           d.open = d.dataset.fold === p.currentLevel;
@@ -750,7 +777,7 @@ const pageData = {
           text: e.text,
         })));
 
-      // A result is made from its directory row: the same title and address.
+      // A result is made from its row in a fold: the same title and address.
       const resultFor = (id: string): HTMLAnchorElement | null => {
         const row = rowById.get(id);
         const fold = row?.link.closest<HTMLElement>('[data-fold]');

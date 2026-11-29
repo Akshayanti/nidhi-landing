@@ -23,7 +23,7 @@ import { LADDER_LEVELS } from '../utils/home/startingPoints';
 import { getHelperLevels, getPathPosts } from '../utils/learnPosts';
 import { conceptsFor } from '../utils/levelConcepts';
 import { getCollection } from 'astro:content';
-import { FEATURED_GUIDES, GUIDE_HUB, getGuides, guidePath } from '../utils/guides';
+import { GUIDE_HUB, getGuides, guidePath } from '../utils/guides';
 import { inclusiveHostLevels, inclusiveLine } from '../utils/inclusiveGuides';
 import { directoryGroups, directoryProblems, guideId } from '../utils/learnDirectory';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, dict, localizedPath, type Locale } from '../i18n';
@@ -103,11 +103,6 @@ const directoryCheck = directoryProblems(
   Object.keys(searchText),
 );
 if (directoryCheck.length > 0) throw new Error(`The /blog/ directory is wrong:\n${directoryCheck.join('\n')}`);
-// The questions named on the "One money question?" side, live ones only.
-const featured = FEATURED_GUIDES
-  .map((slug) => guides.find((g) => g.id === slug))
-  .filter((g): g is (typeof guides)[number] => Boolean(g))
-  .map((g) => ({ title: g.title, href: g.href }));
 const hubHref = localizedPath(locale, GUIDE_HUB);
 
 const blogBreadcrumbSchema = {
@@ -179,12 +174,9 @@ const blogItemListSchema = {
           empty: howTo.searchEmpty,
           link: howTo.faqLink,
           href: hubHref,
-          startHeading: howTo.startHeading,
-          oneQuestion: howTo.oneQuestion,
           body: howTo.blogBody,
           all: howTo.blogAll,
           inEnglish: locale === DEFAULT_LOCALE ? undefined : howTo.allInEnglish,
-          featured,
         }}
         collections={collections}
         helperLevels={helperLevels}

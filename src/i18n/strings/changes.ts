@@ -40,6 +40,31 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-11-29',
+    items: [
+      {
+        id: 'planner-beta-says-what-it-does',
+        text: {
+          en: "The planner beta page now opens with what the planner will do: your net worth in every currency you hold, projected years ahead; when you could stop working; and what-ifs for big plans such as a home or a wedding. It also says what the planner is not. The waitlist box now says plainly what joining gets you, an invite to the beta, and the common questions on the home page say what comes after it.",
+          hi: "प्लानर बीटा वाला पेज अब इस बात से शुरू होता है कि प्लानर क्या करेगा: आपकी हर मुद्रा में आपकी शुद्ध संपत्ति, आने वाले सालों तक; काम कब छोड़ा जा सकता है; और घर या शादी जैसी बड़ी योजनाओं के अलग-अलग परिदृश्य। पेज यह भी बताता है कि प्लानर क्या नहीं है। वेटलिस्ट का बॉक्स अब साफ़ बताता है कि जुड़ने पर क्या मिलता है, यानी बीटा का निमंत्रण, और होम पेज के आम सवाल बताते हैं कि बीटा के बाद क्या होगा।",
+          es: "La página de la beta del planificador empieza ahora por lo que hará el planificador: tu patrimonio neto en cada moneda que tienes, proyectado a varios años; cuándo podrías dejar de trabajar; y escenarios para grandes planes, como una casa o una boda. También dice lo que el planificador no es. El recuadro de la lista de espera dice ahora claramente qué consigues al apuntarte, una invitación a la beta, y las preguntas frecuentes de la página de inicio cuentan qué viene después.",
+          cs: "Stránka bety plánovače teď začíná tím, co plánovač bude umět: čisté jmění v každé měně, kterou držíte, na roky dopředu; kdy by šlo přestat pracovat; a scénáře pro velké plány, jako je bydlení nebo svatba. Říká také, čím plánovač není. Rámeček čekací listiny teď jasně říká, co zápisem získáte, totiž pozvánku do bety, a časté otázky na úvodní stránce říkají, co přijde potom.",
+          mr: "प्लॅनर बीटाचे पान आता प्लॅनर काय करेल यापासून सुरू होते: तुमच्या प्रत्येक चलनातील तुमची निव्वळ संपत्ती, पुढच्या अनेक वर्षांपर्यंत; काम कधी थांबवता येईल; आणि घर किंवा लग्न यांसारख्या मोठ्या योजनांचे परिदृश्य. प्लॅनर काय नाही, हेही ते सांगते. प्रतीक्षा यादीची चौकट आता स्पष्ट सांगते की सामील झाल्यावर काय मिळते, म्हणजे बीटाचे आमंत्रण, आणि मुख्यपृष्ठावरचे नेहमीचे प्रश्न बीटानंतर काय होईल ते सांगतात.",
+        },
+      },
+      {
+        id: 'home-and-learning-path-simpler',
+        text: {
+          en: "The home page’s first screen no longer leaves half the page empty: the three “Which sounds like you?” starting points now sit side by side under the heading. The learning path lists each level once, opening to its lessons, and the how-to guides now sit beside Inclusive Finances as a collection, on the learning path and on the home page.",
+          hi: "होम पेज की पहली स्क्रीन अब आधा पेज खाली नहीं छोड़ती: “इनमें से कौन-सी बात आप पर लागू होती है?” वाले तीनों शुरुआती रास्ते अब शीर्षक के नीचे अगल-बगल दिखते हैं। सीखने का रास्ता हर स्तर को अब एक ही बार दिखाता है, जो खुलकर अपने पाठ दिखाता है, और “कैसे करें” गाइडें अब “सबके लिए वित्त” के साथ एक संग्रह के रूप में दिखती हैं, सीखने के रास्ते पर भी और होम पेज पर भी।",
+          es: "La primera pantalla de la página de inicio ya no deja media página vacía: los tres puntos de partida de «¿Cuál se parece a tu caso?» aparecen ahora uno al lado del otro bajo el título. La ruta de aprendizaje muestra cada nivel una sola vez, que se abre con sus lecciones, y las guías Cómo hacerlo aparecen ahora junto a Finanzas inclusivas como una colección, en la ruta y en la página de inicio.",
+          cs: "První obrazovka úvodní stránky už nenechává půl stránky prázdné: tři výchozí body „Co z toho se týká vás?“ teď stojí vedle sebe pod nadpisem. Vzdělávací cesta ukazuje každou úroveň jen jednou a po otevření její lekce. Návody Jak na to teď stojí jako sbírka vedle Inkluzivních financí, na vzdělávací cestě i na úvodní stránce.",
+          mr: "मुख्यपृष्ठाची पहिली स्क्रीन आता अर्धे पान रिकामे ठेवत नाही: “यापैकी कोणती परिस्थिती तुम्हाला लागू होते?” मधील तीनही सुरुवातीचे मार्ग आता शीर्षकाखाली शेजारी शेजारी दिसतात. शिकण्याचा मार्ग आता प्रत्येक स्तर एकदाच दाखवतो, जो उघडल्यावर त्याचे धडे दिसतात, आणि “कसे करायचे” मार्गदर्शिका आता सर्वसमावेशक वित्ताच्या शेजारी एक संग्रह म्हणून दिसतात, शिकण्याच्या मार्गावर आणि मुख्यपृष्ठावरही.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-28',
     items: [
       {

@@ -102,7 +102,7 @@ export const multiCurrencyNetWorthEn = {
     lead:
       'Add what you own and what you owe, in one currency or several. See your net worth in your chosen currency at the latest official exchange rates. If you hold more than one currency, check how much of it sits in currencies you don’t actually spend in. Calculations run in your browser, and what you type stays there. Supports USD, EUR, GBP, INR, JPY, and 33 more.',
     plannerLine:
-      'The full nidhi planner turns multi-currency net worth into a long-range plan, so you can see how location, spending currency, and major decisions change the path.',
+      "This calculator shows where you stand today. The planner is being built to carry it forward: your net worth projected years ahead, in every currency you hold, with what-ifs for the big decisions.",
     explainer: {
       heading: 'How the calculation works',
       intro:
@@ -572,7 +572,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
     lead:
       'जो आपके पास है और जो आप पर बकाया है, उसे एक मुद्रा में या कई मुद्राओं में दर्ज करें। अपनी चुनी हुई मुद्रा में अपनी शुद्ध संपत्ति देखें, ताज़ा आधिकारिक दरों पर बदलकर। अगर आपके पास एक से ज़्यादा मुद्राएँ हैं, तो देखें कि उनमें से कितना पैसा ऐसी मुद्राओं में पड़ा है जिनमें आप असल में खर्च नहीं करते। सारी गणना आपके ब्राउज़र में होती है, और आप जो लिखते हैं, वह वहीं रहता है। INR, USD, EUR, GBP, JPY और 33 अन्य मुद्राएँ समर्थित हैं।',
     plannerLine:
-      'nidhi का पूरा प्लानर कई मुद्राओं में फैली शुद्ध संपत्ति को लंबी अवधि की योजना में बदल देता है, ताकि आप देख सकें कि जगह, खर्च की मुद्रा और बड़े फ़ैसले इस रास्ते को कैसे बदलते हैं।',
+      "यह कैलकुलेटर आज की तस्वीर दिखाता है। प्लानर इसे आगे ले जाने के लिए बनाया जा रहा है: आपकी हर मुद्रा में, आने वाले सालों तक आपकी शुद्ध संपत्ति, और बड़े फ़ैसलों के अलग-अलग परिदृश्य।",
     explainer: {
       heading: 'हिसाब कैसे लगता है',
       intro:
@@ -997,7 +997,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
     lead:
       'Añade lo que tienes y lo que debes, en una moneda o en varias. Consulta tu patrimonio neto en la moneda que elijas, con tipos de cambio oficiales actualizados. Si tienes dinero en más de una moneda, comprueba cuánto está en monedas en las que en realidad no gastas. Los cálculos se hacen en tu navegador, y lo que escribes se queda ahí. Admite USD, EUR, GBP, INR, JPY y 33 más.',
     plannerLine:
-      'El planificador completo de nidhi convierte tu patrimonio neto en varias monedas en un plan a largo plazo, para que veas cómo el lugar donde vives, la moneda en la que gastas y las grandes decisiones cambian el camino.',
+      "Esta calculadora muestra dónde estás hoy. El planificador se está construyendo para llevarlo hacia delante: tu patrimonio neto proyectado a varios años, en cada moneda que tienes, con escenarios para las grandes decisiones.",
     explainer: {
       heading: 'Cómo se hace el cálculo',
       intro:
@@ -1433,7 +1433,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
     lead:
       'Zadejte, co vlastníte a co dlužíte, v jedné měně i ve více. Uvidíte své čisté jmění ve zvolené měně při nejnovějších oficiálních kurzech. Pokud držíte víc než jednu měnu, zjistěte, kolik z toho máte v měnách, ve kterých ve skutečnosti neutrácíte. Výpočty běží ve vašem prohlížeči a co napíšete, zůstává tam. Podporuje USD, EUR, GBP, INR, JPY a 33 dalších.',
     plannerLine:
-      'Celý plánovač nidhi promění čisté jmění ve více měnách v dlouhodobý plán, takže uvidíte, jak místo pobytu, měna výdajů a velká rozhodnutí mění cestu.',
+      "Tato kalkulačka ukazuje, kde dnes stojíte. Plánovač vzniká proto, aby s tím šel dál: čisté jmění na roky dopředu, v každé měně, kterou držíte, a se scénáři pro velká rozhodnutí.",
     explainer: {
       heading: 'Jak výpočet funguje',
       intro:
@@ -1854,7 +1854,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
     title: 'निव्वळ संपत्ती (Net Worth) कॅल्क्युलेटर, एका किंवा अनेक चलनांमध्ये',
     lead: 'तुमच्याकडे काय आहे आणि तुमची देणी काय आहेत ते भरा, एका चलनात किंवा अनेक चलनांमध्ये. नवीनतम अधिकृत विनिमय दरांनुसार तुमची निव्वळ संपत्ती तुम्ही निवडलेल्या चलनात पाहा. तुमच्याकडे एकापेक्षा जास्त चलने असतील, तर तुम्ही प्रत्यक्षात खर्च करत नाही अशा चलनांमध्ये किती हिस्सा आहे ते तपासा. हिशेब तुमच्या ब्राउझरमध्ये होतो, आणि तुम्ही जे लिहिता ते तिथेच राहते. INR, USD, EUR, GBP, JPY आणि आणखी 33 चलने उपलब्ध.',
     plannerLine:
-      'nidhi चा संपूर्ण प्लॅनर अनेक चलनांमधील निव्वळ संपत्तीचे दीर्घकालीन योजनेत रूपांतर करतो, म्हणजे ठिकाण, खर्चाचे चलन आणि मोठे निर्णय मार्ग कसा बदलतात हे तुम्हाला दिसते.',
+      "हे कॅल्क्युलेटर आजचे चित्र दाखवते. प्लॅनर ते पुढे नेण्यासाठी बनवला जात आहे: तुमच्या प्रत्येक चलनात, पुढच्या अनेक वर्षांची तुमची निव्वळ संपत्ती, आणि मोठ्या निर्णयांचे परिदृश्य.",
     explainer: {
       heading: 'हिशेब कसा होतो',
       intro: 'प्रत्येक चलनासाठी कॅल्क्युलेटर तुमची मालमत्ता आणि देणी (liabilities) यांची निव्वळ रक्कम काढतो, आणि मग चालू विनिमय दरांनी (exchange rates) ती तुमच्या खर्चाच्या चलनात बदलतो. बदललेल्या या सर्व स्थितींची बेरीज म्हणजे एका चलनातील तुमची एकूण निव्वळ संपत्ती. त्या एकूण रकमेतील प्रत्येक चलनाचा हिस्सा म्हणजे त्या चलनातील एकवटलेली गुंतवणूक:',
