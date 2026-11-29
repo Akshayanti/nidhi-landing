@@ -197,7 +197,7 @@ export const investOrPayOffEn = {
     returns: {
       legend: 'Returns',
       cautious: { label: 'Cautious', desc: '{rate} a year after inflation' },
-      historical: { label: 'Historical', desc: "{rate} a year after inflation, from world stocks 1900 to 2025" },
+      historical: { label: 'Historical', desc: '{rate} a year after inflation in the model fitted to world stock returns from 1900 to 2025' },
       optimistic: { label: 'Optimistic', desc: '{rate} a year after inflation' },
       own: { label: 'My own figure', desc: 'Before inflation, as funds quote it' },
       above: 'This is {real} a year after inflation, above {top}%, the model\'s optimistic setting. World stocks\' compound return was about {historical} a year after inflation from 1900 to 2025 (Dimson, Marsh and Staunton; mostly developed markets), and the model\'s cautious and optimistic settings sit either side of that. Whenever the results below can be worked out, they use your figure and also show the cautious and optimistic settings beside it.',
@@ -485,7 +485,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
     returns: {
       legend: 'रिटर्न',
       cautious: { label: 'सतर्क', desc: 'महँगाई के बाद सालाना {rate}' },
-      historical: { label: 'ऐतिहासिक', desc: "महँगाई के बाद सालाना {rate}, 1900 से 2025 तक दुनिया के शेयरों से" },
+      historical: { label: 'ऐतिहासिक', desc: 'महँगाई के बाद सालाना {rate}, 1900 से 2025 तक दुनिया के शेयरों के रिटर्न के मुताबिक़ ढाले गए मॉडल में' },
       optimistic: { label: 'आशावादी', desc: 'महँगाई के बाद सालाना {rate}' },
       own: { label: 'मेरा अपना आँकड़ा', desc: 'महँगाई से पहले, जैसा फंड बताते हैं' },
       above: 'यह महँगाई के बाद सालाना {real} है, जो मॉडल की आशावादी सेटिंग, यानी {top}%, से ज़्यादा है। 1900 से 2025 तक दुनिया के शेयरों ने महँगाई के बाद, चक्रवृद्धि के हिसाब से, सालाना लगभग {historical} रिटर्न दिया है (Dimson, Marsh और Staunton; ज़्यादातर विकसित बाज़ार), और मॉडल की सतर्क और आशावादी सेटिंग इसके दोनों ओर हैं। नीचे के नतीजे जब भी निकाले जा सकें, आपका आँकड़ा इस्तेमाल करते हैं और बगल में सतर्क और आशावादी सेटिंग के नतीजे भी दिखाते हैं।',
@@ -766,7 +766,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
     returns: {
       legend: 'परतावा',
       cautious: { label: 'सावध', desc: 'महागाईनंतर दरवर्षी {rate}' },
-      historical: { label: 'ऐतिहासिक', desc: "महागाईनंतर दरवर्षी {rate}, 1900 ते 2025 मधील जागतिक शेअरवरून" },
+      historical: { label: 'ऐतिहासिक', desc: 'महागाईनंतर दरवर्षी {rate}, 1900 ते 2025 मधील जागतिक शेअरच्या परताव्यांशी जुळवलेल्या मॉडेलनुसार' },
       optimistic: { label: 'आशावादी', desc: 'महागाईनंतर दरवर्षी {rate}' },
       own: { label: 'माझा स्वतःचा आकडा', desc: 'महागाईपूर्वी, फंड सांगतात तसा' },
       above: 'हे महागाईनंतर दरवर्षी {real} आहे, म्हणजे मॉडेलच्या आशावादी सेटिंगपेक्षा, {top}% पेक्षा, जास्त. 1900 ते 2025 या काळात जागतिक शेअरनी महागाईनंतर, चक्रवाढीच्या हिशेबाने, दरवर्षी सुमारे {historical} परतावा दिला आहे (Dimson, Marsh आणि Staunton; बहुतांश विकसित बाजार), आणि मॉडेलच्या सावध आणि आशावादी सेटिंग्ज त्याच्या दोन्ही बाजूंना आहेत. खालचे निकाल जेव्हा काढता येतात, तेव्हा ते तुमचा आकडा वापरतात आणि शेजारी सावध आणि आशावादी सेटिंग्जचे निकालही दाखवतात.',
@@ -1047,7 +1047,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
     returns: {
       legend: 'Rentabilidad',
       cautious: { label: 'Prudente', desc: '{rate} anual descontada la inflación' },
-      historical: { label: 'Histórico', desc: "{rate} anual descontada la inflación, de las acciones mundiales de 1900 a 2025" },
+      historical: { label: 'Histórico', desc: '{rate} anual descontada la inflación, según el modelo ajustado a la rentabilidad de las acciones mundiales de 1900 a 2025' },
       optimistic: { label: 'Optimista', desc: '{rate} anual descontada la inflación' },
       own: { label: 'Mi propia cifra', desc: 'Antes de inflación, como la indican los fondos' },
       above: 'Esto es un {real} anual descontada la inflación, por encima del {top} %, la opción optimista del modelo. Las acciones mundiales han tenido una rentabilidad compuesta de alrededor de un {historical} anual de 1900 a 2025, descontada la inflación (Dimson, Marsh y Staunton; sobre todo mercados desarrollados), y las opciones prudente y optimista del modelo quedan a uno y otro lado de esa cifra. Cuando se pueden calcular, los resultados de abajo usan tu cifra y muestran también, al lado, los de las opciones prudente y optimista.',
@@ -1328,7 +1328,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
     returns: {
       legend: 'Výnos',
       cautious: { label: 'Opatrný', desc: '{rate} ročně po očištění o inflaci' },
-      historical: { label: 'Historický', desc: "{rate} ročně po očištění o inflaci, ze světových akcií 1900 až 2025" },
+      historical: { label: 'Historický', desc: '{rate} ročně po očištění o inflaci v modelu sestaveném podle výnosů světových akcií v letech 1900 až 2025' },
       optimistic: { label: 'Optimistický', desc: '{rate} ročně po očištění o inflaci' },
       own: { label: 'Moje vlastní číslo', desc: 'Před inflací, jak ho uvádějí fondy' },
       above: 'To je {real} ročně po očištění o inflaci, tedy nad {top} %, optimistickým nastavením modelu. V letech 1900 až 2025 činil složený roční výnos světových akcií po očištění o inflaci zhruba {historical} (Dimson, Marsh a Staunton; hlavně rozvinuté trhy) a opatrné a optimistické nastavení modelu leží pod touto hodnotou a nad ní. Kdykoli je lze spočítat, výsledky níže používají vaše číslo a vedle ukazují i výsledky opatrného a optimistického nastavení.',

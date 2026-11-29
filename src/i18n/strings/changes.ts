@@ -53,6 +53,16 @@ export const CHANGE_DAYS: ChangeDay[] = [
         },
       },
       {
+        id: 'free-tools-say-what-they-are-for',
+        text: {
+          en: "Each free tool now says what you can use it for, in a short list that opens under its introduction, and what the planner beta will add to it. The first screen of each tool asks less of you at once: notes and explanations open when you want them, the button that clears a tool says “Reset” in every tool, and the share and copy buttons look the same everywhere. On the learning path, lessons you have read now show a tick.",
+          hi: "हर मुफ़्त टूल अब बताता है कि आप उसे किन कामों के लिए इस्तेमाल कर सकते हैं, उसके परिचय के नीचे खुलने वाली एक छोटी सूची में, और यह भी कि प्लानर बीटा उसमें क्या जोड़ेगा। हर टूल की पहली स्क्रीन अब एक साथ कम चीज़ें सामने रखती है: नोट और समझाइशें तभी खुलती हैं जब आप चाहें, टूल को साफ़ करने वाला बटन हर टूल में “रीसेट करें” कहता है, और शेयर और कॉपी वाले बटन हर जगह एक जैसे दिखते हैं। सीखने के रास्ते पर जो पाठ आप पढ़ चुके हैं, उनके आगे अब सही का निशान दिखता है।",
+          es: "Cada herramienta gratuita dice ahora para qué puedes usarla, en una lista breve que se abre bajo su introducción, y qué le añadirá la beta del planificador. La primera pantalla de cada herramienta te pide menos a la vez: las notas y explicaciones se abren cuando quieres, el botón que vacía una herramienta dice «Restablecer» en todas, y los botones de compartir y copiar se ven igual en todas partes. En la ruta de aprendizaje, las lecciones que ya leíste muestran ahora una marca.",
+          cs: "Každý bezplatný nástroj teď říká, k čemu ho můžete použít, v krátkém seznamu, který se otevře pod jeho úvodem, a co mu přidá beta plánovače. První obrazovka každého nástroje po vás chce najednou méně: poznámky a vysvětlení se otevřou, až když chcete, tlačítko, které nástroj vymaže, se ve všech nástrojích jmenuje „Obnovit výchozí“ a tlačítka pro sdílení a kopírování vypadají všude stejně. Na vzdělávací cestě mají přečtené lekce teď značku.",
+          mr: "प्रत्येक मोफत साधन आता सांगते की तुम्ही ते कशासाठी वापरू शकता, त्याच्या परिचयाखाली उघडणाऱ्या छोट्या यादीत, आणि प्लॅनर बीटा त्यात काय जोडेल. प्रत्येक साधनाची पहिली स्क्रीन आता एकाच वेळी कमी गोष्टी समोर ठेवते: टिपा आणि स्पष्टीकरणे तुम्हाला हवी तेव्हाच उघडतात, साधन रिकामे करणारे बटण प्रत्येक साधनात “रीसेट करा” म्हणते, आणि शेअर आणि कॉपीची बटणे सगळीकडे सारखी दिसतात. शिकण्याच्या मार्गावर तुम्ही वाचलेल्या धड्यांपुढे आता खूण दिसते.",
+        },
+      },
+      {
         id: 'home-and-learning-path-simpler',
         text: {
           en: "The home page’s first screen no longer leaves half the page empty: the three “Which sounds like you?” starting points now sit side by side under the heading. The learning path lists each level once, opening to its lessons, and the how-to guides now sit beside Inclusive Finances as a collection, on the learning path and on the home page. In the menu, the learning path is now called simply “Lessons”.",

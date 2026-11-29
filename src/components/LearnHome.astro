@@ -622,6 +622,19 @@ const pageData = {
         const go = card.querySelector<HTMLAnchorElement>('[data-start-action="returning"]');
         if (go) go.href = lesson.href;
       }
+      // Each lesson already read shows its tick, and its name says "read" to
+      // a screen reader: the indicator the privacy notice describes. Both are
+      // in the page already, hidden; nothing is built here. This runs before the
+      // returning check, which counts the core path only, so a reader of
+      // Inclusive Finances alone sees ticks too.
+      for (const r of rows) {
+        if (!readIds.has(r.id)) continue;
+        const item = r.link.parentElement;
+        item?.classList.add('learn-rowRead');
+        item?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
+        r.link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
+      }
+
       if (!p.returning) return;
 
       // The level cards: read counts, and where the reader is.
@@ -643,17 +656,6 @@ const pageData = {
           readLine.hidden = false;
         }
       });
-
-      // Each lesson already read shows its tick, and its name says "read" to
-      // a screen reader: the indicator the privacy notice describes. Both are
-      // in the page already, hidden; nothing is built here.
-      for (const r of rows) {
-        if (!readIds.has(r.id)) continue;
-        const item = r.link.parentElement;
-        item?.classList.add('learn-rowRead');
-        item?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
-        r.link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
-      }
 
       // The path opens at the level the reader is in; from then on the folds
       // are the reader's.
