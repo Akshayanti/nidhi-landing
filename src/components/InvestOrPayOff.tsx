@@ -848,7 +848,6 @@ function RangeChart({ strings, paths, money }: { strings: Strings; paths: { name
   const { lo, hi } = rangeScale(Math.min(...paths.map((p) => p.p.p10)), Math.max(...paths.map((p) => p.p.p90)));
   const at = (v: number) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
   // Both paths' figures are compared, so they share one size.
-  const shared = longestAmount(...paths.flatMap((p) => [money(p.p.p10), money(p.p.p50), money(p.p.p90)]));
   return (
     <figure className="iop-chart" data-attr="free-invest-or-pay-off-chart">
       <figcaption className="ifc-hint">{s.chartTitle}</figcaption>
@@ -858,7 +857,8 @@ function RangeChart({ strings, paths, money }: { strings: Strings; paths: { name
             {/* Each bar is named on screen; its three figures, which the
                 cards above already show, are read out to screen readers only. */}
             <span className="iop-chartName" aria-hidden="true">{p.name}</span>
-            <span className="iop-chartLabel ifc-srOnly"><Amounts shared={shared}>{t(s.chartLabel, { path: p.name, p10: money(p.p.p10), p50: money(p.p.p50), p90: money(p.p.p90) })}</Amounts></span>
+            {/* Said, not drawn: plain text, since a unit fitted to a 1px box would be drawn at a fraction of a pixel. */}
+            <span className="iop-chartLabel ifc-srOnly">{t(s.chartLabel, { path: p.name, p10: money(p.p.p10), p50: money(p.p.p50), p90: money(p.p.p90) })}</span>
             <span className="iop-track" aria-hidden="true">
               {lo < 0 && hi > 0 && <span className="iop-zero" style={{ left: at(0) }} />}
               <span className="iop-bar" style={{ left: at(p.p.p10), width: `calc(${at(p.p.p90)} - ${at(p.p.p10)})` }} />
