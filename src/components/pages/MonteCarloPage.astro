@@ -157,6 +157,7 @@ const card = locale === 'en' ? shareCard('tools', 'monte-carlo-simulator', dict(
 >
   <ToolStateGuard slot="head" globalName={SHARED_STATE_GLOBAL} keyPattern={STATE_KEY_PATTERN} />
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: strings.useCases }}
     locale={locale}
     breadcrumb={strings.breadcrumb}
     eyebrow={strings.eyebrow}
@@ -191,7 +192,7 @@ const card = locale === 'en' ? shareCard('tools', 'monte-carlo-simulator', dict(
       </button>
     </aside>
 
-    <ToolWaitlist locale={locale} line={strings.plannerLine} />
+    <ToolWaitlist locale={locale} points={strings.plannerPoints} />
 
     <section class="toolp-panel" aria-labelledby="mcsp-how-h" data-phone-more>
       <h2 id="mcsp-how-h" class="toolp-sectionTitle">{strings.how.heading}</h2>

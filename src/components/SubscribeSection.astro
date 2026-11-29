@@ -56,7 +56,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     <div class="subscribe-box">
       {/* Pre-submit: form. */}
       <div class="subscribe-pre" data-subscribe-state="pre">
-        <h3 class="subscribe-title">{t.title}</h3>
+        <h3 class="subscribe-title"><svg class="subscribe-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{t.title}</h3>
         <p class="subscribe-text">{t.text}</p>
         {countLine && <p class="subscribe-text subscribe-count">{countLine}</p>}
         {showInEnglish && <p class="subscribe-text" role="note">{t.inEnglish}</p>}
@@ -83,7 +83,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
               autocomplete="email"
               class="subscribe-input"
             />
-            <button type="submit" class="btn btn--onCallout subscribe-button">{t.button}</button>
+            <button type="submit" class="btn btn--primary subscribe-button">{t.button}</button>
           </div>
           {/* Shown before anything is sent, so a typo can be caught. */}
           <div class="subscribe-confirm" data-confirm hidden>
@@ -92,7 +92,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
               a time. The plain address above stays readable for braille and copy. */}
           <span id={confirmSpelledId} data-confirm-spelled hidden></span>
             <div class="subscribe-confirm-actions">
-              <button type="button" class="btn btn--onCallout subscribe-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr={`subscribe-${variant}-confirm-yes`}>{t.confirmYes}</button>
+              <button type="button" class="btn btn--primary subscribe-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr={`subscribe-${variant}-confirm-yes`}>{t.confirmYes}</button>
               <button type="button" class="subscribe-confirm-change" data-confirm-change data-attr={`subscribe-${variant}-confirm-change`}>{t.confirmChange}</button>
             </div>
           </div>
@@ -143,7 +143,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     <div class="subscribe-compact">
       <div class="subscribe-pre" data-subscribe-state="pre">
         <div class="subscribe-compact-row">
-          <span class="subscribe-compact-label">{t.title}</span>
+          <span class="subscribe-compact-label"><svg class="subscribe-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{t.title}</span>
           <form
             id={formId}
             class="subscribe-form subscribe-form--compact"
@@ -631,9 +631,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     font-weight: 600;
     line-height: var(--leading-snug);
   }
-  /* White on the full form's blue box, as its headings are (8.6:1); the
-     compact form keeps the page's text colour. */
-  .subscribe--full .subscribe-label { color: white; }
+  .subscribe--full .subscribe-label { color: var(--color-text-primary); }
   .subscribe-input-group {
     display: flex;
     flex-direction: column;
@@ -659,15 +657,12 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   }
   .subscribe-input::placeholder { color: var(--color-text-muted); font-size: min(1em, 17.5vw); } /* whole at 400% text on a 320px phone (#641) */
   .subscribe-input:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 0; }
-  /* On the blue box the teal ring cannot be seen (1.07:1), so every control
-     there shows focus in white (8.6:1). */
-  .subscribe--full .subscribe-box :focus-visible { outline-color: var(--neutral-white); }
   /* The field is white in the light theme: the ring stands off it by 2px. */
   .subscribe--full .subscribe-input:focus-visible { outline-offset: 2px; }
 
   /* Colour, size and states come from the shared .btn roles
-     (docs/color-palette.md, "Buttons"): the main action, white on the navy
-     box at the end of a lesson and filled blue on a plain page. */
+     (docs/color-palette.md, "Buttons"): the main action, filled blue on the
+     newsletter's light panel. */
   .subscribe-button:disabled,
   .subscribe-button[aria-disabled="true"] { cursor: wait; }
   /* Unavailable, not faded (docs/color-palette.md): the underline goes dashed. */
@@ -686,7 +681,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     color: var(--color-text-primary);
     overflow-wrap: anywhere;
   }
-  .subscribe--full .subscribe-confirm-text { color: white; }
+  .subscribe--full .subscribe-confirm-text { color: var(--color-text-primary); }
   .subscribe-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
   .subscribe-confirm-change {
     background: none;
@@ -698,8 +693,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     text-decoration: underline;
     cursor: pointer;
   }
-  .subscribe--full .subscribe-confirm-change { color: rgba(255, 255, 255, 0.85); }
-  .subscribe--full .subscribe-confirm-change:hover:not([aria-disabled="true"]) { color: white; }
   .subscribe-confirm-change:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
 
   .subscribe-status {
@@ -708,13 +701,28 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     min-height: 1.2em;
   }
   .subscribe-status--success { color: var(--color-teal); }
-  .subscribe-status--error { color: var(--color-danger); }
+  /* The message in the text colour, at full contrast on the panel's tint
+     (red text there was 5:1); the red stays as the edge beside it. */
+  .subscribe-status--error {
+    color: var(--color-text-primary);
+    border-inline-start: 4px solid var(--color-danger);
+    padding-inline-start: var(--space-2);
+  }
   .subscribe-status--idle { color: var(--color-text-muted); }
+
+  /* The newsletter panel's fill: a light wash of the brand blue over the
+     page's card surface, in either theme. Both variants use it. */
+  .subscribe { --subscribe-tint: color-mix(in srgb, var(--color-deep-blue) 7%, var(--color-bg-white)); }
 
   /* --- Full variant (end of blog post) ----------------------------- */
   .subscribe--full { margin-top: var(--space-10); padding: var(--space-8) 0; border-top: 1px solid var(--color-border-light); }
+  /* The newsletter's own look, the same here as on the learning path: a light
+     blue panel with a blue edge and an envelope, so it never reads as the
+     navy planner box beside it (owner, Nov 29 2026). */
   .subscribe--full .subscribe-box {
-    background: var(--color-callout-bg);
+    background: var(--subscribe-tint);
+    border: 1px solid var(--color-link-edge);
+    border-inline-start: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-lg);
     padding: var(--space-6) var(--space-5);
     text-align: center;
@@ -723,37 +731,28 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     .subscribe--full .subscribe-box { padding: var(--space-8); }
   }
   .subscribe--full .subscribe-form { margin: 0 auto; }
-  .subscribe-title { font-size: var(--text-lg); color: white; margin-bottom: var(--space-2); font-weight: 600; }
-  .subscribe-text { color: rgba(255, 255, 255, 0.8); font-size: var(--text-ui); margin-bottom: var(--space-5); line-height: 1.5; }
-  .subscribe--full .subscribe-input { border-color: transparent; }
+  .subscribe-mark { flex-shrink: 0; }
+  .subscribe-title { display: flex; align-items: center; justify-content: center; gap: var(--space-2); font-size: var(--text-xl); color: var(--color-deep-blue); margin-bottom: var(--space-2); font-weight: 700; }
+  .subscribe-text { color: var(--color-text-secondary); font-size: var(--text-ui); margin-bottom: var(--space-5); line-height: 1.5; }
 
-  /* Dark theme: the field is nearly as dark as the blue band (1.93:1), so it
-     gets an edge of its own (4.0:1 on the band, #644). The padding gives up
-     the extra pixel, so the field keeps its size. */
-  :global([data-theme="dark"]) .subscribe--full .subscribe-input {
-    border: 2px solid var(--neutral-800);
-    padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
-  }
   .subscribe-privacy {
     font-size: var(--text-caption);
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-text-secondary);
     margin: var(--space-3) 0 0;
   }
-  .subscribe-privacy a { color: white; text-decoration: underline; }
-  .subscribe-privacy a:hover { color: rgba(255, 255, 255, 0.9); }
-  .subscribe--full .subscribe-status { color: rgba(255, 255, 255, 0.85); }
-  .subscribe--full .subscribe-status--success { color: var(--status-success-on-dark); }
-  .subscribe--full .subscribe-status--error { color: var(--status-error-on-dark); }
+  .subscribe-privacy a { color: var(--color-deep-blue); text-decoration: underline; }
 
   /* --- Compact variant (top of blog index) ------------------------- */
+  /* As wide as the learning path above it, in the newsletter's own panel
+     (the same as under a lesson), so it reads as its own thing, not one
+     more card of the list (owner, Nov 29 2026). */
   .subscribe--compact {
-    margin: 0 auto var(--space-8);
-    max-width: var(--layout-reading);
-    padding: var(--space-4) var(--space-5);
-    background: var(--color-bg-white);
-    border: 1px solid var(--color-border);
+    margin: 0 0 var(--space-8);
+    padding: var(--space-5);
+    background: var(--subscribe-tint);
+    border: 1px solid var(--color-link-edge);
+    border-inline-start: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
   }
   /* Email field and button on one row, like the homepage signup. */
   .subscribe-form--compact {
@@ -787,9 +786,13 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     flex-wrap: wrap;
   }
   .subscribe-compact-label {
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-weight: 700;
     color: var(--color-deep-blue);
-    font-size: var(--text-ui);
+    font-size: var(--text-lg);
     /* Holds its line at ordinary sizes, wraps when the text is much larger (#486). */
     flex: 0 1 auto;
     min-width: 0;
@@ -812,7 +815,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     /* nowrap: a wrapping column is as wide as its longest line of text, which
        at a large text size is wider than the phone (#486). */
     .subscribe-compact-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-    .subscribe-compact-label { text-align: center; }
+    .subscribe-compact-label { flex-direction: column; justify-content: center; text-align: center; }
   }
 
   /* --- Post-submit success card ----------------------------------- */
@@ -844,10 +847,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     background: rgba(0, 150, 136, 0.15);
     color: var(--color-teal);
   }
-  .subscribe--full .subscribe-success-icon {
-    background: rgba(255, 255, 255, 0.18);
-    color: var(--status-success-on-dark);
-  }
 
   .subscribe-success-title {
     font-size: var(--text-lg);
@@ -855,7 +854,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     margin: 0 0 var(--space-2);
     color: var(--color-deep-blue);
   }
-  .subscribe--full .subscribe-success-title { color: white; }
 
   .subscribe-success-body {
     font-size: var(--text-ui);
@@ -863,25 +861,22 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     margin: 0 0 var(--space-3);
     color: var(--color-text-primary);
   }
-  .subscribe--full .subscribe-success-body { color: rgba(255, 255, 255, 0.9); }
   .subscribe-success-body strong {
     color: var(--color-deep-blue);
     word-break: break-word;
   }
-  .subscribe--full .subscribe-success-body strong { color: var(--neutral-white); }
 
   .subscribe-success-hint {
     font-size: var(--text-small);
     color: var(--color-text-muted);
     margin: 0;
   }
-  .subscribe--full .subscribe-success-hint { color: rgba(255, 255, 255, 0.7); }
 
   .subscribe-success-retry {
     background: none;
     border: 0;
     padding: 0;
-    color: inherit;
+    color: var(--color-deep-blue);
     text-decoration: underline;
     font: inherit;
     cursor: pointer;
@@ -891,7 +886,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     outline: 2px solid var(--color-teal);
     outline-offset: 2px;
   }
-  .subscribe--full .subscribe-success-retry:hover { color: var(--neutral-white); }
 
   /* Compact variant: inline success row (no icon overhead). */
   .subscribe-post--compact {
@@ -953,17 +947,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     min-width: 0;
   }
 
-  /* Full variant: light text on dark background. */
-  /* White, as the yes path is: saying no is as easy to read as saying yes
-     (8.6:1 on the callout blue; the 55% white before it was 3.7:1). Hover
-     thickens the underline, since the colour has nowhere brighter to go. */
-  .subscribe--full .subscribe-dismiss {
-    color: var(--neutral-white);
-  }
-  .subscribe--full .subscribe-dismiss-link:hover {
-    color: var(--neutral-white);
-    text-decoration-thickness: 2px;
-  }
 
   /* Compact variant: one row of small links, each at least 24px tall (WCAG
      2.2 target size). Each is a block of its own on the line, so the row
@@ -995,7 +978,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     background: none;
     border: 0;
     padding: 0;
-    color: var(--color-teal);
+    color: var(--color-deep-blue); /* every link on the panel in one colour, 8:1 in both themes */
     text-decoration: underline;
     font: inherit;
     font-size: var(--text-small);
@@ -1007,17 +990,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe-dismissed-undo:focus-visible {
     outline: 2px solid var(--color-teal);
     outline-offset: 2px;
-  }
-
-  /* Full variant: light text on dark background. */
-  .subscribe--full .subscribe-dismissed-text {
-    color: rgba(255, 255, 255, 0.8);
-  }
-  .subscribe--full .subscribe-dismissed-undo {
-    color: rgba(255, 255, 255, 0.75);
-  }
-  .subscribe--full .subscribe-dismissed-undo:hover {
-    color: var(--neutral-white);
   }
 
   /* Compact variant: inline row. */
@@ -1051,19 +1023,8 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     border-radius: 3px;
     font-size: 0.85em;
   }
-  /* More contrast asked for (#591): the softer lines on the blue band are
-     plain white, like the heading. Error and success keep their colours. */
-  @media (prefers-contrast: more) {
-    .subscribe--full .subscribe-confirm-change,
-    .subscribe--full .subscribe-text,
-    .subscribe--full .subscribe-privacy,
-    .subscribe--full .subscribe-privacy a:hover,
-    .subscribe--full .subscribe-status:not(.subscribe-status--error):not(.subscribe-status--success),
-    .subscribe--full .subscribe-success-body,
-    .subscribe--full .subscribe-success-hint,
-    .subscribe--full .subscribe-dismissed-text,
-    .subscribe--full .subscribe-dismissed-undo {
-      color: var(--neutral-white);
-    }
+  /* On a phone the envelope sits above a title that wraps, not alone beside it. */
+  @media (width < 640px) {
+    .subscribe-title { flex-direction: column; }
   }
 </style>

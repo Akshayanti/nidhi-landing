@@ -662,6 +662,23 @@ export default function InvestOrPayOff({
   );
 }
 
+/**
+ * The gap, investing minus paying off, said once in words: the middle
+ * scenario, then the 10th and the 90th as "1 scenario in 10". Each figure is
+ * worded by its sign, so a positive 10th is never called "behind" and a
+ * negative 90th never "ahead"; a figure of nothing says only which side the
+ * scenarios beyond it fall on. With nothing at both ends there is only the
+ * middle to say.
+ */
+export function gapSentence(d: { p10: number; p50: number; p90: number }, g: Strings['results']['gap'], money: (v: number) => string): string {
+  const amount = (v: number) => ({ amount: money(Math.abs(v)) });
+  const middle = d.p50 > 0 ? t(g.middleInvest, amount(d.p50)) : d.p50 < 0 ? t(g.middlePayoff, amount(d.p50)) : g.middleLevel;
+  if (d.p10 === 0 && d.p90 === 0) return middle;
+  const low = d.p10 < 0 ? t(g.lowBehind, amount(d.p10)) : d.p10 > 0 ? t(g.lowAhead, amount(d.p10)) : g.lowLevel;
+  const high = d.p90 > 0 ? t(g.highAhead, amount(d.p90)) : d.p90 < 0 ? t(g.highBehind, amount(d.p90)) : g.highLevel;
+  return `${middle} ${low} ${high}`;
+}
+
 /** The result in sentences, as the page says it and the files repeat it. */
 export function resultLines(exact: Result, strings: Strings, locale: string, money: (v: number) => string, todayAt: TodayBasis = 'month'): string[] {
   // Simulated amounts are worded to what the scenarios can tell apart.
@@ -673,7 +690,7 @@ export function resultLines(exact: Result, strings: Strings, locale: string, mon
   return [
     t(s.on, { when }),
     even ? s.shareEven : t(s.share, { invest: investAhead, payoff: 100 - investAhead }),
-    t(s.gap, { p10: money(r.diff.p10), p50: money(r.diff.p50), p90: money(r.diff.p90) }),
+    gapSentence(r.diff, s.gap, money),
     t(s.avoided, { amount: money(r.interestAvoided), today: money(todayAt === 'end' ? r.interestAvoidedTodayAtEnd : r.interestAvoidedToday) }),
   ];
 }
@@ -716,8 +733,17 @@ function Results({
     <div className="iop-answer">
       <p className="ifc-headline iop-headline"><Amounts>{lines[1]}</Amounts></p>
       <p><Amounts>{`${lines[0]} ${lines[2]}`}</Amounts></p>
-      <p className="ifc-hint">{s.gapNote}</p>
-      <p className="ifc-hint">{t(s.rounded, { paths: r.paths.toLocaleString(numberLocale) })}</p>
+      {/* What the figures mean and why they are rounded, folded: the
+          sentence above says the range once (owner, Nov 29 2026). */}
+      <details className="iop-more iop-readFigures">
+        <summary className="iop-moreSummary disclosure">
+          <span className="iop-moreTitle">{s.readFigures}</span>
+        </summary>
+        <div className="iop-moreBody">
+          <p className="ifc-hint">{s.gapNote}</p>
+          <p className="ifc-hint">{t(s.rounded, { paths: r.paths.toLocaleString(numberLocale) })}</p>
+        </div>
+      </details>
 
       <div className="iop-paths">
         {paths.map((p) => (
@@ -822,14 +848,17 @@ function RangeChart({ strings, paths, money }: { strings: Strings; paths: { name
   const { lo, hi } = rangeScale(Math.min(...paths.map((p) => p.p.p10)), Math.max(...paths.map((p) => p.p.p90)));
   const at = (v: number) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
   // Both paths' figures are compared, so they share one size.
-  const shared = longestAmount(...paths.flatMap((p) => [money(p.p.p10), money(p.p.p50), money(p.p.p90)]));
   return (
     <figure className="iop-chart" data-attr="free-invest-or-pay-off-chart">
       <figcaption className="ifc-hint">{s.chartTitle}</figcaption>
       <ul className="iop-chartRows">
         {paths.map((p) => (
           <li key={p.name} className="iop-chartRow">
-            <span className="iop-chartLabel"><Amounts shared={shared}>{t(s.chartLabel, { path: p.name, p10: money(p.p.p10), p50: money(p.p.p50), p90: money(p.p.p90) })}</Amounts></span>
+            {/* Each bar is named on screen; its three figures, which the
+                cards above already show, are read out to screen readers only. */}
+            <span className="iop-chartName" aria-hidden="true">{p.name}</span>
+            {/* Said, not drawn: plain text, since a unit fitted to a 1px box would be drawn at a fraction of a pixel. */}
+            <span className="iop-chartLabel ifc-srOnly">{t(s.chartLabel, { path: p.name, p10: money(p.p.p10), p50: money(p.p.p50), p90: money(p.p.p90) })}</span>
             <span className="iop-track" aria-hidden="true">
               {lo < 0 && hi > 0 && <span className="iop-zero" style={{ left: at(0) }} />}
               <span className="iop-bar" style={{ left: at(p.p.p10), width: `calc(${at(p.p.p90)} - ${at(p.p.p10)})` }} />

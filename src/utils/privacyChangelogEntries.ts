@@ -26,6 +26,16 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Nov 29, 2026',
+    iso: '2026-11-29',
+    material: false,
+    summary: 'The waitlist count is no longer shown until 20 people are waiting, so the notice no longer says it is exact below 20. Nothing new is stored, sent or shown.',
+    details: [
+      'Planner waitlist, the count of people waiting for a beta invite: below 20 the site now shows no number at all, where it used to show the exact number. From 20 it is rounded down as before, to a multiple of 5 up to 49 and to a multiple of 10 from 50. The notice drops the sentence that a change of one could be seen between two site builds below 20, since no number is shown there now.',
+      'The waitlist box\'s wording changed (it now offers an invite to the planner beta), with the same form, the same one email, the same browser storage and the same click labels. No analytics event, property or click label was added or renamed, and nothing about cookies, browser storage or outside requests changed.',
+    ],
+  },
+  {
     date: 'Nov 27, 2026',
     iso: '2026-11-27',
     material: true,

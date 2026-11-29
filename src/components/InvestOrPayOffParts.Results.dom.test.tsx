@@ -48,12 +48,18 @@ function results(over: {
 const lengths = (selector: string) => [...document.querySelectorAll(selector)].map((a) => (a as HTMLElement).style.getPropertyValue('--amt-len'));
 
 describe('the results', () => {
-  it('lead with who was ahead how often, then when and the gap, with what the gap means and why it is rounded', () => {
+  it('lead with who was ahead how often, then when and the gap said once, with what the figures mean and why they are rounded in a fold', () => {
     results();
     const ps = [...one('.iop-answer').children].filter((el) => el.tagName === 'P').map((p) => p.textContent);
-    assert.deepEqual(ps.slice(0, 4), [
+    assert.deepEqual(ps.slice(0, 2), [
       'Investing the extra money ended with higher modelled net wealth in 54 of 100 scenarios; paying off the debt did in 46.',
-      'Compared in 2 years and 9 months. The gap, investing minus paying off, in today\'s money: €-400 at the 10th scenario in 100, €100 in the middle, €700 at the 90th.',
+      'Compared in 2 years and 9 months. In the middle scenario, investing ends €100 ahead, in today\'s money. In 1 scenario in 10, investing ends more than €400 behind. In 1 scenario in 10, investing ends more than €700 ahead.',
+    ]);
+    const fold = one('.iop-readFigures');
+    assert.ok(fold.tagName === 'DETAILS');
+    assert.equal(fold.hasAttribute('open'), false);
+    assert.equal(one('.iop-moreTitle', fold).textContent, s.readFigures);
+    assert.deepEqual(text('p', fold), [
       s.gapNote,
       'Amounts are rounded: another 10,000 random scenarios would give different last digits. The spreadsheet has every digit.',
     ]);

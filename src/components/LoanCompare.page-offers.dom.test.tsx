@@ -194,10 +194,10 @@ describe('the loan comparison: the box being typed in stays where it is (#827)',
     const results = one('.lc-results', card);
     const heading = one('.lc-cardHeader', card);
     const tabsRow = one('.lc-vendorTabs');
-    // The note is the row's one child, so the row is empty once the note goes.
+    // The row holds the note and, beside it, Reset; the row is lower once the note goes.
     assert.ok(one('.lc-example').parentElement === note);
-    assert.equal(note.childNodes.length, 1);
-    measured(note, () => (note.childNodes.length > 0 ? 60 : 0));
+    assert.ok(note.querySelector('[data-attr="lc-reset"]') !== null, 'Reset sits in the same row');
+    measured(note, () => (note.querySelector('.lc-example') ? 60 : 44));
     measured(results, () => (results.querySelector('.lc-error') ? 40 : 300));
     measured(heading, () => 30);
     measured(tabsRow, () => 50);
@@ -206,7 +206,7 @@ describe('the loan comparison: the box being typed in stays where it is (#827)',
     fee.focus();
     // A fee that cannot be read: the note goes, and the results give way to the error.
     fireEvent.change(fee, { target: { value: 'x' } });
-    assert.equal(note.childNodes.length, 0);
+    assert.ok(note.querySelector('.lc-example') === null, 'the note has gone');
     assert.ok(results.querySelector('.lc-error') !== null, 'the error shows at once');
     assert.equal(note.style.minHeight, '60px');
     assert.equal(results.style.minHeight, '300px');

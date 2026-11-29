@@ -67,10 +67,10 @@ describe('the range chart', () => {
     for (const track of document.querySelectorAll('.iop-track')) assert.equal(track.getAttribute('aria-hidden'), 'true');
   });
 
-  it('every figure in the chart shares the size of the longest', () => {
+  it('the spoken range is plain text, not units fitted to its 1px box', () => {
     chart({ p10: 100, p50: 200, p90: 300 }, { p10: 50, p50: 250, p90: 1_000_000 });
-    const sizes = [...document.querySelectorAll('.iop-chartLabel .amt')].map((a) => (a as HTMLElement).style.getPropertyValue('--amt-len'));
-    assert.deepEqual(sizes, Array(6).fill('8.1'));
+    assert.ok(document.querySelectorAll('.iop-chartLabel').length === 2);
+    assert.ok(document.querySelectorAll('.iop-chartLabel .amt').length === 0);
   });
 
   const cases: Array<[string, P, P, number, number, boolean]> = [

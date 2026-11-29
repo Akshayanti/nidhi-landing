@@ -592,13 +592,24 @@ async function fill(page, selector, value, where = {}) {
 async function reach(page, selector, where = {}) {
   const el = await choose(page, selector, where);
   if (el) return el;
+  // Sections can sit inside sections (the loan card's "More options" holds
+  // the fees fold): open each closed one around the field, the outermost
+  // first, as a reader would, since an inner summary cannot be pressed
+  // while the section around it is closed.
   for (const hidden of await page.$$(selector)) {
-    const summary = await hidden.evaluateHandle((node) => {
-      const details = node.closest('details:not([open])');
-      return details ? details.querySelector(':scope > summary') : null;
-    });
-    const asElement = summary.asElement();
-    if (asElement) { await press(page, asElement); await sleep(200); }
+    for (let depth = 0; depth < 5; depth++) {
+      const summary = await hidden.evaluateHandle((node) => {
+        let outer = null;
+        for (let d = node.closest('details'); d; d = d.parentElement ? d.parentElement.closest('details') : null) {
+          if (!d.open) outer = d;
+        }
+        return outer ? outer.querySelector(':scope > summary') : null;
+      });
+      const asElement = summary.asElement();
+      if (!asElement) break;
+      if (!(await press(page, asElement))) break;
+      await sleep(200);
+    }
   }
   return choose(page, selector, where);
 }

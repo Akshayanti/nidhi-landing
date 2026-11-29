@@ -40,6 +40,41 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-11-29',
+    items: [
+      {
+        id: 'planner-beta-says-what-it-does',
+        text: {
+          en: "The planner beta page now opens with what the planner will do: your net worth in every currency you hold, projected years ahead; the year your savings could cover your spending; and what-ifs for big plans such as a home or a wedding. It also says what the planner is not. The waitlist box now says plainly what joining gets you, an invite to the beta, and the common questions on the home page say what comes after it.",
+          hi: "प्लानर बीटा वाला पेज अब इस बात से शुरू होता है कि प्लानर क्या करेगा: आपकी हर मुद्रा में आपकी शुद्ध संपत्ति, आने वाले सालों तक; बचत कब से खर्च उठा सकती है; और घर या शादी जैसी बड़ी योजनाओं के अलग-अलग परिदृश्य। पेज यह भी बताता है कि प्लानर क्या नहीं है। वेटलिस्ट का बॉक्स अब साफ़ बताता है कि जुड़ने पर क्या मिलता है, यानी बीटा का निमंत्रण, और होम पेज के आम सवाल बताते हैं कि बीटा के बाद क्या होगा।",
+          es: "La página de la beta del planificador empieza ahora por lo que hará el planificador: tu patrimonio neto en cada moneda que tienes, proyectado a varios años; el año en que tus ahorros podrían cubrir tus gastos; y escenarios para grandes planes, como una casa o una boda. También dice lo que el planificador no es. El recuadro de la lista de espera dice ahora claramente qué consigues al apuntarte, una invitación a la beta, y las preguntas frecuentes de la página de inicio cuentan qué viene después.",
+          cs: "Stránka bety plánovače teď začíná tím, co plánovač bude umět: čisté jmění v každé měně, kterou držíte, na roky dopředu; rok, kdy by úspory mohly pokrýt výdaje; a scénáře pro velké plány, jako je bydlení nebo svatba. Říká také, čím plánovač není. Rámeček čekací listiny teď jasně říká, co zápisem získáte, totiž pozvánku do bety, a časté otázky na úvodní stránce říkají, co přijde potom.",
+          mr: "प्लॅनर बीटाचे पान आता प्लॅनर काय करेल यापासून सुरू होते: तुमच्या प्रत्येक चलनातील तुमची निव्वळ संपत्ती, पुढच्या अनेक वर्षांपर्यंत; बचत कधीपासून खर्च भागवू शकेल; आणि घर किंवा लग्न यांसारख्या मोठ्या योजनांचे परिदृश्य. प्लॅनर काय नाही, हेही ते सांगते. प्रतीक्षा यादीची चौकट आता स्पष्ट सांगते की सामील झाल्यावर काय मिळते, म्हणजे बीटाचे आमंत्रण, आणि मुख्यपृष्ठावरचे नेहमीचे प्रश्न बीटानंतर काय होईल ते सांगतात.",
+        },
+      },
+      {
+        id: 'free-tools-say-what-they-are-for',
+        text: {
+          en: "Each free tool now says what you can use it for, in a short list that opens under its introduction, and what the planner beta will add to it. The first screen of each tool asks less of you at once: notes and explanations open when you want them, the button that clears a tool says “Reset” in every tool, and the share and copy buttons look the same everywhere. On the learning path, lessons you have read now show a tick.",
+          hi: "हर मुफ़्त टूल अब बताता है कि आप उसे किन कामों के लिए इस्तेमाल कर सकते हैं, उसके परिचय के नीचे खुलने वाली एक छोटी सूची में, और यह भी कि प्लानर बीटा उसमें क्या जोड़ेगा। हर टूल की पहली स्क्रीन अब एक साथ कम चीज़ें सामने रखती है: नोट और समझाइशें तभी खुलती हैं जब आप चाहें, टूल को साफ़ करने वाला बटन हर टूल में “रीसेट करें” कहता है, और शेयर और कॉपी वाले बटन हर जगह एक जैसे दिखते हैं। सीखने के रास्ते पर जो पाठ आप पढ़ चुके हैं, उनके आगे अब सही का निशान दिखता है।",
+          es: "Cada herramienta gratuita dice ahora para qué puedes usarla, en una lista breve que se abre bajo su introducción, y qué le añadirá la beta del planificador. La primera pantalla de cada herramienta te pide menos a la vez: las notas y explicaciones se abren cuando quieres, el botón que vacía una herramienta dice «Restablecer» en todas, y los botones de compartir y copiar se ven igual en todas partes. En la ruta de aprendizaje, las lecciones que ya leíste muestran ahora una marca.",
+          cs: "Každý bezplatný nástroj teď říká, k čemu ho můžete použít, v krátkém seznamu, který se otevře pod jeho úvodem, a co mu přidá beta plánovače. První obrazovka každého nástroje po vás chce najednou méně: poznámky a vysvětlení se otevřou, až když chcete, tlačítko, které nástroj vymaže, se ve všech nástrojích jmenuje „Obnovit výchozí“ a tlačítka pro sdílení a kopírování vypadají všude stejně. Na vzdělávací cestě mají přečtené lekce teď značku.",
+          mr: "प्रत्येक मोफत साधन आता सांगते की तुम्ही ते कशासाठी वापरू शकता, त्याच्या परिचयाखाली उघडणाऱ्या छोट्या यादीत, आणि प्लॅनर बीटा त्यात काय जोडेल. प्रत्येक साधनाची पहिली स्क्रीन आता एकाच वेळी कमी गोष्टी समोर ठेवते: टिपा आणि स्पष्टीकरणे तुम्हाला हवी तेव्हाच उघडतात, साधन रिकामे करणारे बटण प्रत्येक साधनात “रीसेट करा” म्हणते, आणि शेअर आणि कॉपीची बटणे सगळीकडे सारखी दिसतात. शिकण्याच्या मार्गावर तुम्ही वाचलेल्या धड्यांपुढे आता खूण दिसते.",
+        },
+      },
+      {
+        id: 'home-and-learning-path-simpler',
+        text: {
+          en: "The home page’s first screen no longer leaves half the page empty: the three “Which sounds like you?” starting points now sit side by side under the heading. The learning path lists each level once, opening to its lessons, and the how-to guides now sit beside Inclusive Finances as a collection, on the learning path and on the home page. In the menu, the learning path is now called simply “Lessons”.",
+          hi: "होम पेज की पहली स्क्रीन अब आधा पेज खाली नहीं छोड़ती: “इनमें से कौन-सी बात आप पर लागू होती है?” वाले तीनों शुरुआती रास्ते अब शीर्षक के नीचे अगल-बगल दिखते हैं। सीखने का रास्ता हर स्तर को अब एक ही बार दिखाता है, जो खुलकर अपने पाठ दिखाता है, और “कैसे करें” गाइडें अब “सबके लिए वित्त” के साथ एक संग्रह के रूप में दिखती हैं, सीखने के रास्ते पर भी और होम पेज पर भी। मेन्यू में अब इसका नाम सिर्फ़ “पाठ” है।",
+          es: "La primera pantalla de la página de inicio ya no deja media página vacía: los tres puntos de partida de «¿Cuál se parece a tu caso?» aparecen ahora uno al lado del otro bajo el título. La ruta de aprendizaje muestra cada nivel una sola vez, que se abre con sus lecciones, y las guías Cómo hacerlo aparecen ahora junto a Finanzas inclusivas como una colección, en la ruta y en la página de inicio. En el menú ahora se llama simplemente «Lecciones».",
+          cs: "První obrazovka úvodní stránky už nenechává půl stránky prázdné: tři výchozí body „Co z toho se týká vás?“ teď stojí vedle sebe pod nadpisem. Vzdělávací cesta ukazuje každou úroveň jen jednou a po otevření její lekce. Návody Jak na to teď stojí jako sbírka vedle Inkluzivních financí, na vzdělávací cestě i na úvodní stránce. V nabídce se teď jmenuje prostě „Lekce“.",
+          mr: "मुख्यपृष्ठाची पहिली स्क्रीन आता अर्धे पान रिकामे ठेवत नाही: “यापैकी कोणती परिस्थिती तुम्हाला लागू होते?” मधील तीनही सुरुवातीचे मार्ग आता शीर्षकाखाली शेजारी शेजारी दिसतात. शिकण्याचा मार्ग आता प्रत्येक स्तर एकदाच दाखवतो, जो उघडल्यावर त्याचे धडे दिसतात, आणि “कसे करायचे” मार्गदर्शिका आता सर्वसमावेशक वित्ताच्या शेजारी एक संग्रह म्हणून दिसतात, शिकण्याच्या मार्गावर आणि मुख्यपृष्ठावरही. मेन्यूमध्ये आता त्याचे नाव फक्त “धडे” आहे.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-28',
     items: [
       {

@@ -70,6 +70,7 @@ export const investOrPayOffEn = {
         feelings: { lead: 'Peace of mind. ', rest: 'Being free of a debt has a value for many people that no calculation shows.' },
         inflation: { lead: 'Changing inflation. ', rest: 'The inflation figure is held the same every year; it is a planning assumption, not a forecast.' },
       },
+      more: "Why each one matters, and more",
       notAdvice: 'This is a model for learning, not advice: it shows what happened in simulated scenarios with the figures you chose.',
     },
     method: {
@@ -95,7 +96,15 @@ export const investOrPayOffEn = {
       inflationAfter: ', yearly figures for {countries} countries and the euro area, last updated {updated}. They are a year or more behind, and past inflation does not predict future inflation.',
       returns: 'Stock returns: Dimson, Marsh and Staunton world equities, 1900 to 2025, as reprinted in Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); the same model as the Monte Carlo simulator.',
     },
-    plannerLine: 'The planner is being built to show every debt you have alongside the rest of your picture.',
+    useCases: [
+      "Comparing an extra debt payment each month with investing the same amount.",
+      "Seeing how the gap changes with the debt's rate, the inflation figure and any tax on gains or relief on the interest.",
+      "Looking at a range of outcomes from a model of world stock history, not one assumed return.",
+    ],
+    plannerPoints: [
+      "Every debt you have will sit beside what you own, each with its rate.",
+      "It will show what saving an extra amount each month does to your plan.",
+    ],
     faq: {
       heading: 'Frequently asked questions',
       items: [
@@ -222,8 +231,20 @@ export const investOrPayOffEn = {
       },
       share: 'Investing the extra money ended with higher modelled net wealth in {invest} of 100 scenarios; paying off the debt did in {payoff}.',
       shareEven: 'The two paths ended level in every scenario: there is no extra money to compare.',
-      gap: 'The gap, investing minus paying off, in today\'s money: {p10} at the 10th scenario in 100, {p50} in the middle, {p90} at the 90th.',
-      gapNote: 'A negative figure means paying off ended ahead in that scenario. The 10th is not a worst case: one scenario in ten did worse. The middle gap is worked out in each scenario first, so it can differ from one middle figure minus the other.',
+      /** The gap said once: the middle scenario, then the 10th and 90th as 1 in 10, each worded by its sign (gapSentence). */
+      gap: {
+        middleInvest: "In the middle scenario, investing ends {amount} ahead, in today's money.",
+        middlePayoff: "In the middle scenario, paying off ends {amount} ahead, in today's money.",
+        middleLevel: "In the middle scenario, the two paths end level.",
+        lowBehind: "In 1 scenario in 10, investing ends more than {amount} behind.",
+        lowAhead: "In 9 scenarios in 10, investing ends at least {amount} ahead.",
+        lowLevel: "In 1 scenario in 10 or fewer, investing ends behind.",
+        highAhead: "In 1 scenario in 10, investing ends more than {amount} ahead.",
+        highBehind: "In 9 scenarios in 10, investing ends at least {amount} behind.",
+        highLevel: "In 1 scenario in 10 or fewer, investing ends ahead.",
+      },
+      readFigures: "How to read these figures",
+      gapNote: "The figures beside the cautious and optimistic settings, and in the spreadsheet, are investing minus paying off: a negative figure means paying off ended ahead. The 1 scenario in 10 is not a worst case: a few did worse still. The middle gap is worked out in each scenario first, so it can differ from one middle figure minus the other.",
       rounded: 'Amounts are rounded: another {paths} random scenarios would give different last digits. The spreadsheet has every digit.',
       payoffPath: 'Paying off first',
       investPath: 'Investing the extra',
@@ -257,7 +278,7 @@ export const investOrPayOffEn = {
       chartLabel: '{path}: {p10} to {p90}, middle {p50}',
     },
     actions: {
-      reset: 'Start again',
+      reset: 'Reset',
       copy: 'Copy a link to these results',
       copied: 'Link copied',
       copyPrompt: 'Copy this link:',
@@ -337,6 +358,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
         feelings: { lead: 'मन की शांति। ', rest: 'कर्ज़ से मुक्त होना बहुत से लोगों के लिए ऐसा मूल्य रखता है जो कोई हिसाब नहीं दिखाता।' },
         inflation: { lead: 'बदलती महँगाई। ', rest: 'महँगाई का आँकड़ा हर साल एक जैसा रखा गया है; यह योजना के लिए एक मान्यता है, पूर्वानुमान नहीं।' },
       },
+      more: "हर एक क्यों मायने रखता है, और भी",
       notAdvice: 'यह सीखने का एक मॉडल है, सलाह नहीं: यह दिखाता है कि आपके चुने आँकड़ों के साथ सिम्युलेट किए गए परिदृश्यों में क्या हुआ।',
     },
     method: {
@@ -362,7 +384,15 @@ export const investOrPayOffHi: InvestOrPayOff = {
       inflationAfter: ', {countries} देशों और यूरो क्षेत्र के सालाना आँकड़े, आख़िरी बार {updated} को अपडेट हुए। ये एक साल या उससे ज़्यादा पीछे रहते हैं, और पिछली महँगाई आगे की महँगाई नहीं बताती।',
       returns: 'शेयरों के रिटर्न: Dimson, Marsh और Staunton के दुनिया के शेयर, 1900 से 2025, जैसा Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026) में दोबारा छपा; वही मॉडल जो मोंटे कार्लो सिम्युलेटर में है।',
     },
-    plannerLine: 'प्लानर इसलिए बनाया जा रहा है कि आपका हर कर्ज़ आपकी बाकी तस्वीर के साथ दिखे।',
+    useCases: [
+      "हर महीने कर्ज़ की एक अतिरिक्त किस्त की तुलना उतनी ही रकम के निवेश से करना।",
+      "यह देखना कि कर्ज़ की ब्याज दर, महँगाई के आँकड़े और मुनाफ़े पर कर या ब्याज पर छूट से अंतर कैसे बदलता है।",
+      "दुनिया के शेयर बाज़ार के इतिहास के एक मॉडल से नतीजों की रेंज देखना, एक मान लिए गए रिटर्न की जगह।",
+    ],
+    plannerPoints: [
+      "आपका हर कर्ज़, अपनी ब्याज दर के साथ, आपकी संपत्ति के बगल में रहेगा।",
+      "यह दिखाएगा कि हर महीने कुछ ज़्यादा बचाने से आपकी योजना पर क्या असर पड़ता है।",
+    ],
     faq: {
       heading: 'अक्सर पूछे जाने वाले सवाल',
       items: [
@@ -488,8 +518,19 @@ export const investOrPayOffHi: InvestOrPayOff = {
       },
       share: 'अतिरिक्त पैसा निवेश करने पर 100 में से {invest} परिदृश्यों में मॉडल के हिसाब से शुद्ध संपत्ति ज़्यादा रही; कर्ज़ चुकाने पर {payoff} में।',
       shareEven: 'हर परिदृश्य में दोनों रास्ते बराबर रहे: तुलना के लिए कोई अतिरिक्त पैसा नहीं है।',
-      gap: 'फ़र्क़, निवेश घटा कर्ज़ चुकाना, आज के पैसे में: 100 में से 10वें परिदृश्य में {p10}, बीच वाले में {p50}, 90वें में {p90}।',
-      gapNote: 'शून्य से कम (माइनस) का मतलब है कि उस परिदृश्य में कर्ज़ चुकाना आगे रहा। 10वाँ सबसे बुरा हाल नहीं है: दस में से एक परिदृश्य उससे भी बुरा रहा। बीच का फ़र्क़ पहले हर परिदृश्य में निकाला जाता है, इसलिए वह दोनों रास्तों के बीच वाले आँकड़ों के सीधे अंतर से अलग हो सकता है।',
+      gap: {
+        middleInvest: "बीच वाले परिदृश्य में निवेश {amount} आगे रहता है, आज के पैसे में।",
+        middlePayoff: "बीच वाले परिदृश्य में कर्ज़ चुकाना {amount} आगे रहता है, आज के पैसे में।",
+        middleLevel: "बीच वाले परिदृश्य में दोनों रास्ते बराबर रहते हैं।",
+        lowBehind: "10 में से 1 परिदृश्य में निवेश कम से कम {amount} पीछे रहता है।",
+        lowAhead: "10 में से 9 परिदृश्यों में निवेश कम से कम {amount} आगे रहता है।",
+        lowLevel: "ज़्यादा से ज़्यादा 10 में से 1 परिदृश्य में निवेश पीछे रहता है।",
+        highAhead: "10 में से 1 परिदृश्य में निवेश कम से कम {amount} आगे रहता है।",
+        highBehind: "10 में से 9 परिदृश्यों में निवेश कम से कम {amount} पीछे रहता है।",
+        highLevel: "ज़्यादा से ज़्यादा 10 में से 1 परिदृश्य में निवेश आगे रहता है।",
+      },
+      readFigures: "इन आँकड़ों को कैसे पढ़ें",
+      gapNote: "सतर्क और आशावादी सेटिंग के बगल के आँकड़े, और स्प्रेडशीट के आँकड़े, निवेश में से कर्ज़ चुकाना घटाकर निकाले गए हैं: शून्य से कम (माइनस) का मतलब है कि कर्ज़ चुकाना आगे रहा। 10 में से 1 वाला परिदृश्य सबसे बुरा हाल नहीं है: कुछ परिदृश्य उससे भी बुरे रहे। बीच का फ़र्क़ पहले हर परिदृश्य में निकाला जाता है, इसलिए वह दोनों रास्तों के बीच वाले आँकड़ों के सीधे अंतर से अलग हो सकता है।",
       rounded: 'रकमें गोल करके दिखाई गई हैं: {paths} नए रैंडम परिदृश्यों के साथ आख़िरी अंक अलग आते। स्प्रेडशीट में पूरे अंक हैं।',
       payoffPath: 'पहले कर्ज़ चुकाना',
       investPath: 'अतिरिक्त पैसे का निवेश',
@@ -523,7 +564,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
       chartLabel: '{path}: {p10} से {p90}, बीच का {p50}',
     },
     actions: {
-      reset: 'फिर से शुरू करें',
+      reset: 'रीसेट करें',
       copy: 'इन नतीजों का लिंक कॉपी करें',
       copied: 'लिंक कॉपी हो गया',
       copyPrompt: 'यह लिंक कॉपी करें:',
@@ -598,6 +639,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
         feelings: { lead: 'मनःशांती. ', rest: 'कर्जमुक्त असण्याचे अनेकांसाठी असे मूल्य असते, जे कोणताही हिशेब दाखवत नाही.' },
         inflation: { lead: 'बदलती महागाई. ', rest: 'महागाईचा आकडा दरवर्षी सारखाच धरला आहे; ते नियोजनासाठीचे गृहीतक आहे, भाकीत नाही.' },
       },
+      more: "प्रत्येक गोष्ट का महत्त्वाची आहे, आणि आणखी",
       notAdvice: 'हे शिकण्यासाठीचे मॉडेल आहे, सल्ला नाही: तुम्ही निवडलेल्या आकड्यांसह सिम्युलेट केलेल्या परिदृश्यांत काय झाले, ते दाखवते.',
     },
     method: {
@@ -623,7 +665,15 @@ export const investOrPayOffMr: InvestOrPayOff = {
       inflationAfter: ', {countries} देश आणि युरो क्षेत्राचे वार्षिक आकडे, शेवटचे {updated} रोजी अद्ययावत. ते एक वर्ष किंवा अधिक मागे असतात, आणि मागची महागाई पुढची महागाई सांगत नाही.',
       returns: 'शेअरचे परतावे: Dimson, Marsh आणि Staunton यांचे जागतिक शेअर, 1900 ते 2025, Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026) मध्ये पुनर्मुद्रित; मॉन्टे कार्लो सिम्युलेटरमधलेच मॉडेल.',
     },
-    plannerLine: 'प्लॅनर तुमचे प्रत्येक कर्ज तुमच्या बाकीच्या चित्रासोबत दाखवण्यासाठी बनवला जात आहे.',
+    useCases: [
+      "दर महिन्याला कर्जाचा एक जादा हप्ता आणि तेवढीच रक्कम गुंतवणे यांची तुलना करणे.",
+      "कर्जाचा व्याजदर, महागाईचा आकडा आणि नफ्यावरील कर किंवा व्याजावरील सवलत यांनुसार फरक कसा बदलतो ते पाहणे.",
+      "एका मान्य परताव्याऐवजी, जगातील शेअर बाजाराच्या इतिहासाच्या एका मॉडेलवरून निकालांचा पट्टा पाहणे.",
+    ],
+    plannerPoints: [
+      "तुमचे प्रत्येक कर्ज, त्याच्या व्याजदरासह, तुमच्या मालमत्तेशेजारी असेल.",
+      "दर महिन्याला थोडी जास्त बचत केल्यास तुमच्या योजनेवर काय परिणाम होतो, ते तो दाखवेल.",
+    ],
     faq: {
       heading: 'वारंवार विचारले जाणारे प्रश्न',
       items: [
@@ -749,8 +799,19 @@ export const investOrPayOffMr: InvestOrPayOff = {
       },
       share: 'जादा पैसे गुंतवल्यावर 100 पैकी {invest} परिदृश्यांत मॉडेलमधील निव्वळ संपत्ती जास्त राहिली; कर्ज फेडल्यावर {payoff} मध्ये.',
       shareEven: 'प्रत्येक परिदृश्यात दोन्ही मार्ग बरोबरीत राहिले: तुलनेसाठी जादा पैसे नाहीत.',
-      gap: 'फरक, गुंतवणूक वजा कर्जफेड, आजच्या पैशात: 100 पैकी 10 व्या परिदृश्यात {p10}, मधल्यात {p50}, 90 व्यात {p90}.',
-      gapNote: 'उणे आकडा म्हणजे त्या परिदृश्यात कर्जफेड पुढे राहिली. 10 वे सर्वात वाईट नाही: दहापैकी एक परिदृश्य त्याहूनही वाईट गेले. मधला फरक आधी प्रत्येक परिदृश्यात काढला जातो, त्यामुळे तो एका मार्गाच्या मधल्या आकड्यातून दुसऱ्याचा वजा केल्यावर येणाऱ्या फरकापेक्षा वेगळा असू शकतो.',
+      gap: {
+        middleInvest: "मधल्या परिदृश्यात गुंतवणूक {amount} पुढे राहते, आजच्या पैशात.",
+        middlePayoff: "मधल्या परिदृश्यात कर्ज फेडणे {amount} पुढे राहते, आजच्या पैशात.",
+        middleLevel: "मधल्या परिदृश्यात दोन्ही मार्ग बरोबरीत राहतात.",
+        lowBehind: "10 पैकी 1 परिदृश्यात गुंतवणूक किमान {amount} मागे राहते.",
+        lowAhead: "10 पैकी 9 परिदृश्यांमध्ये गुंतवणूक किमान {amount} पुढे राहते.",
+        lowLevel: "जास्तीत जास्त 10 पैकी 1 परिदृश्यात गुंतवणूक मागे राहते.",
+        highAhead: "10 पैकी 1 परिदृश्यात गुंतवणूक किमान {amount} पुढे राहते.",
+        highBehind: "10 पैकी 9 परिदृश्यांमध्ये गुंतवणूक किमान {amount} मागे राहते.",
+        highLevel: "जास्तीत जास्त 10 पैकी 1 परिदृश्यात गुंतवणूक पुढे राहते.",
+      },
+      readFigures: "हे आकडे कसे वाचायचे",
+      gapNote: "सावध आणि आशावादी सेटिंगशेजारचे आकडे, आणि स्प्रेडशीटमधील आकडे, गुंतवणुकीतून कर्जफेड वजा करून काढले आहेत: उणे आकडा म्हणजे कर्जफेड पुढे राहिली. 10 पैकी 1 असलेले परिदृश्य सर्वात वाईट नाही: काही परिदृश्ये त्याहूनही वाईट गेली. मधला फरक आधी प्रत्येक परिदृश्यात काढला जातो, त्यामुळे तो एका मार्गाच्या मधल्या आकड्यातून दुसऱ्याचा वजा केल्यावर येणाऱ्या फरकापेक्षा वेगळा असू शकतो.",
       rounded: 'रकमा ढोबळ करून दाखवल्या आहेत: दुसऱ्या {paths} परिदृश्यांच्या फेरीत शेवटचे अंक वेगळे आले असते. स्प्रेडशीटमध्ये सर्व अंक आहेत.',
       payoffPath: 'आधी कर्जफेड',
       investPath: 'जादा पैशांची गुंतवणूक',
@@ -784,7 +845,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
       chartLabel: '{path}: {p10} ते {p90}, मधले {p50}',
     },
     actions: {
-      reset: 'पुन्हा सुरू करा',
+      reset: 'रीसेट करा',
       copy: 'या निकालांची लिंक कॉपी करा',
       copied: 'लिंक कॉपी झाली',
       copyPrompt: 'ही लिंक कॉपी करा:',
@@ -859,6 +920,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
         feelings: { lead: 'La tranquilidad. ', rest: 'Para mucha gente, no tener deudas tiene un valor que ningún cálculo muestra.' },
         inflation: { lead: 'Una inflación que cambia. ', rest: 'La cifra de inflación se mantiene igual cada año; es un supuesto para planificar, no una previsión.' },
       },
+      more: "Por qué importa cada una, y más",
       notAdvice: 'Es un modelo para aprender, no un consejo: muestra lo que pasó en escenarios simulados con las cifras que elegiste.',
     },
     method: {
@@ -884,7 +946,15 @@ export const investOrPayOffEs: InvestOrPayOff = {
       inflationAfter: ', cifras anuales de {countries} países y de la zona del euro, actualizadas por última vez el {updated}. Van un año o más por detrás, y la inflación pasada no predice la futura.',
       returns: 'Rentabilidad de las acciones: acciones mundiales de Dimson, Marsh y Staunton, de 1900 a 2025, reproducidas en Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); el mismo modelo que el simulador Monte Carlo.',
     },
-    plannerLine: 'El planificador se está construyendo para mostrar todas tus deudas junto al resto de tu situación.',
+    useCases: [
+      "Comparar un pago extra de la deuda cada mes con invertir la misma cantidad.",
+      "Ver cómo cambia la diferencia con el tipo de interés de la deuda, la cifra de inflación y cualquier impuesto sobre las ganancias o deducción por los intereses.",
+      "Ver un abanico de resultados a partir de un modelo de la historia de las bolsas mundiales, no una única rentabilidad supuesta.",
+    ],
+    plannerPoints: [
+      "Todas tus deudas estarán junto a lo que tienes, cada una con su tipo.",
+      "Mostrará qué supone para tu plan ahorrar una cantidad extra cada mes.",
+    ],
     faq: {
       heading: 'Preguntas frecuentes',
       items: [
@@ -1010,8 +1080,19 @@ export const investOrPayOffEs: InvestOrPayOff = {
       },
       share: 'Invertir el dinero extra terminó con más patrimonio neto modelado en {invest} de 100 escenarios; pagar la deuda, en {payoff}.',
       shareEven: 'Los dos caminos terminaron igual en todos los escenarios: no hay dinero extra que comparar.',
-      gap: 'La diferencia, invertir menos pagar, en dinero de hoy: {p10} en el escenario 10 de 100, {p50} en el del medio, {p90} en el 90.',
-      gapNote: 'Una cifra negativa significa que pagar la deuda quedó por delante en ese escenario. El 10.º no es el peor caso: uno de cada diez escenarios fue peor. La diferencia del medio se calcula primero en cada escenario, así que puede no coincidir con la resta de las dos cifras del medio.',
+      gap: {
+        middleInvest: "En el escenario del medio, invertir termina {amount} por delante, en dinero de hoy.",
+        middlePayoff: "En el escenario del medio, pagar la deuda termina {amount} por delante, en dinero de hoy.",
+        middleLevel: "En el escenario del medio, los dos caminos terminan igualados.",
+        lowBehind: "En 1 de cada 10 escenarios, invertir termina más de {amount} por detrás.",
+        lowAhead: "En 9 de cada 10 escenarios, invertir termina al menos {amount} por delante.",
+        lowLevel: "En 1 de cada 10 escenarios o menos, invertir termina por detrás.",
+        highAhead: "En 1 de cada 10 escenarios, invertir termina más de {amount} por delante.",
+        highBehind: "En 9 de cada 10 escenarios, invertir termina al menos {amount} por detrás.",
+        highLevel: "En 1 de cada 10 escenarios o menos, invertir termina por delante.",
+      },
+      readFigures: "Cómo leer estas cifras",
+      gapNote: "Las cifras junto a los ajustes prudente y optimista, y las de la hoja de cálculo, son invertir menos pagar la deuda: una cifra negativa significa que pagar la deuda quedó por delante. El escenario de 1 de cada 10 no es el peor caso: algunos fueron aún peor. La diferencia del medio se calcula primero en cada escenario, así que puede no coincidir con la resta de las dos cifras del medio.",
       rounded: 'Las cantidades están redondeadas: con otros {paths} escenarios aleatorios, las últimas cifras saldrían distintas. La hoja de cálculo tiene todas las cifras.',
       payoffPath: 'Pagar primero',
       investPath: 'Invertir el extra',
@@ -1045,7 +1126,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
       chartLabel: '{path}: de {p10} a {p90}, en el medio {p50}',
     },
     actions: {
-      reset: 'Empezar de nuevo',
+      reset: 'Restablecer',
       copy: 'Copiar un enlace a estos resultados',
       copied: 'Enlace copiado',
       copyPrompt: 'Copia este enlace:',
@@ -1120,6 +1201,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
         feelings: { lead: 'Klid. ', rest: 'Být bez dluhu má pro mnoho lidí hodnotu, kterou žádný výpočet neukáže.' },
         inflation: { lead: 'Měnící se inflace. ', rest: 'Inflace je každý rok stejná; je to předpoklad pro plánování, ne prognóza.' },
       },
+      more: "Proč na každém z nich záleží, a další",
       notAdvice: 'Je to model k učení, ne rada: ukazuje, co se stalo v simulovaných scénářích s čísly, která zvolíte.',
     },
     method: {
@@ -1145,7 +1227,15 @@ export const investOrPayOffCs: InvestOrPayOff = {
       inflationAfter: ', roční údaje pro {countries} zemí a eurozónu, naposledy aktualizované {updated}. Jsou rok či více pozadu a minulá inflace nepředpovídá budoucí.',
       returns: 'Výnosy akcií: světové akcie podle Dimsona, Marshe a Stauntona, 1900 až 2025, přetištěno v Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); stejný model jako v simulátoru Monte Carlo.',
     },
-    plannerLine: 'Plánovač vzniká proto, aby ukázal každý váš dluh vedle zbytku vaší finanční situace.',
+    useCases: [
+      "Porovnat mimořádnou splátku dluhu každý měsíc s investováním stejné částky.",
+      "Zjistit, jak se rozdíl mění se sazbou dluhu, údajem o inflaci a případnou daní ze zisku či úlevou na úrocích.",
+      "Vidět rozpětí výsledků z modelu historie světových akciových trhů, ne jeden předpokládaný výnos.",
+    ],
+    plannerPoints: [
+      "Každý váš dluh bude se svou sazbou vedle toho, co vlastníte.",
+      "Ukáže, co s vaším plánem udělá, když budete každý měsíc spořit o něco víc.",
+    ],
     faq: {
       heading: 'Časté dotazy',
       items: [
@@ -1271,8 +1361,19 @@ export const investOrPayOffCs: InvestOrPayOff = {
       },
       share: 'Investování peněz navíc skončilo s vyšším modelovým čistým jměním v {invest} ze 100 scénářů; splacení dluhu v {payoff}.',
       shareEven: 'Obě cesty skončily ve všech scénářích stejně: nejsou žádné peníze navíc k porovnání.',
-      gap: 'Rozdíl, investování minus splacení, v dnešních penězích: {p10} v 10. scénáři ze 100, {p50} uprostřed, {p90} v 90.',
-      gapNote: 'Záporné číslo znamená, že v tom scénáři vyšlo lépe splacení. Desátý není nejhorší případ: jeden scénář z deseti dopadl hůř. Prostřední rozdíl se nejdřív spočítá v každém scénáři, takže se může lišit od rozdílu obou prostředních hodnot.',
+      gap: {
+        middleInvest: "V prostředním scénáři skončí investování o {amount} napřed, v dnešních penězích.",
+        middlePayoff: "V prostředním scénáři skončí splácení dluhu o {amount} napřed, v dnešních penězích.",
+        middleLevel: "V prostředním scénáři skončí obě cesty nastejno.",
+        lowBehind: "V 1 scénáři z 10 skončí investování o víc než {amount} pozadu.",
+        lowAhead: "V 9 scénářích z 10 skončí investování nejméně o {amount} napřed.",
+        lowLevel: "Nejvýš v 1 scénáři z 10 skončí investování pozadu.",
+        highAhead: "V 1 scénáři z 10 skončí investování o víc než {amount} napřed.",
+        highBehind: "V 9 scénářích z 10 skončí investování nejméně o {amount} pozadu.",
+        highLevel: "Nejvýš v 1 scénáři z 10 skončí investování napřed.",
+      },
+      readFigures: "Jak tato čísla číst",
+      gapNote: "Čísla u opatrného a optimistického nastavení a v tabulce jsou investování minus splácení: záporné číslo znamená, že vyšlo lépe splacení. Scénář 1 z 10 není nejhorší případ: některé dopadly ještě hůř. Prostřední rozdíl se nejdřív spočítá v každém scénáři, takže se může lišit od rozdílu obou prostředních hodnot.",
       rounded: 'Částky jsou zaokrouhlené: s jinými náhodnými scénáři (celkem {paths}) by poslední číslice vyšly jinak. V tabulce jsou všechny číslice.',
       payoffPath: 'Nejdřív splatit',
       investPath: 'Investovat navíc',
@@ -1306,7 +1407,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
       chartLabel: '{path}: {p10} až {p90}, uprostřed {p50}',
     },
     actions: {
-      reset: 'Začít znovu',
+      reset: 'Obnovit výchozí',
       copy: 'Zkopírovat odkaz na tyto výsledky',
       copied: 'Odkaz zkopírován',
       copyPrompt: 'Zkopírujte tento odkaz:',

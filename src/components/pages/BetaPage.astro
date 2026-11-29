@@ -10,7 +10,8 @@
  * NetWorthAndExpenses/docs/strategy/BETA_REWARD_BRIEF.md (see
  * docs/plans/done/beta-reward.md): no price, no launch date, no feature split.
  *
- * The box at the end is the same waitlist box as the home page, without its
+ * The order is the reader's: what the planner does, why join and how, then
+ * the terms. The box at the end is the same waitlist box as the home page, without its
  * beta line, which links here. Nothing on this page collects anything else.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -43,35 +44,19 @@ const webPageSchema = {
         <p class="beta-lead">{b.lead}</p>
       </header>
 
-      <h2>{b.getHeading}</h2>
+      <h2>{b.inHeading}</h2>
       <ul class="beta-list">
-        <li>{b.get.during}</li>
-        <li>{b.get.freeYear}</li>
-        <li>{b.get.founding}</li>
-        <li>{b.get.noCard}</li>
+        <li>{b.in.netWorth}</li>
+        <li>{b.in.stop}</li>
+        <li>{b.in.whatIf}</li>
       </ul>
-
-      <h2>{b.whoHeading}</h2>
-      <p class="beta-text">{b.who}</p>
-
-      <h2>{b.afterHeading}</h2>
-      <ul class="beta-list">
-        <li>{b.after.take}</li>
-        <li>{b.after.free}</li>
-        <li>{b.after.remind}</li>
-        <li>{b.after.cancel}</li>
-      </ul>
-
-      <h2>{b.undecidedHeading}</h2>
-      <p class="beta-text">{b.undecided}</p>
-
+      <p class="beta-text beta-not">{b.in.not}</p>
       <h2>{b.whyHeading}</h2>
       <ul class="beta-list">
         <li>{b.why.early}</li>
         <li>{b.why.shape}</li>
         <li>{b.why.whole}</li>
       </ul>
-
       <h2>{b.howHeading}</h2>
       <ol class="beta-list">
         <li>{b.how.join}</li>
@@ -79,6 +64,24 @@ const webPageSchema = {
         <li>{b.how.account}</li>
         <li>{b.how.use}</li>
       </ol>
+      <h2>{b.getHeading}</h2>
+      <ul class="beta-list">
+        <li>{b.get.during}</li>
+        <li>{b.get.freeYear}</li>
+        <li>{b.get.founding}</li>
+        <li>{b.get.noCard}</li>
+      </ul>
+      <h2>{b.whoHeading}</h2>
+      <p class="beta-text">{b.who}</p>
+      <h2>{b.afterHeading}</h2>
+      <ul class="beta-list">
+        <li>{b.after.take}</li>
+        <li>{b.after.free}</li>
+        <li>{b.after.remind}</li>
+        <li>{b.after.cancel}</li>
+      </ul>
+      <h2>{b.undecidedHeading}</h2>
+      <p class="beta-text">{b.undecided}</p>
     </div>
   </section>
   <WaitlistSection locale={locale} showBeta={false} />
@@ -121,6 +124,12 @@ const webPageSchema = {
   .beta-text {
     line-height: 1.7;
     color: var(--color-text-primary);
+  }
+
+  /* What the planner is not: set apart from the list above it. */
+  .beta-not {
+    margin-top: var(--space-3);
+    color: var(--color-text-secondary);
   }
 
   .beta-list {

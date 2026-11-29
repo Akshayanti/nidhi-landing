@@ -282,7 +282,7 @@ const ENGINE_MESSAGES: [raw: string, key: keyof typeof s.engine.errors][] = [
   ['Initial fixed period must be a whole number of months, from 1 up.', 'initialFixed'],
   ['Enter a term of at least one month.', 'termMin'],
   ['Enter a monthly payment greater than zero.', 'paymentEnter'],
-  ['Fixed-then-variable loans need a fixed term: under “Solve for”, choose “Monthly payment”.', 'hybridMode'],
+  ['Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.', 'hybridMode'],
   ['Refinance month must be at least 1.', 'refiMonth'],
   ['Refinance month must be before the original loan ends.', 'refiMonthEnd'],
   ['New rate must be non-negative.', 'refiRate'],
@@ -341,7 +341,7 @@ describe('the engine\'s messages, in the reader\'s language', () => {
   });
 
   it('names a message by the key of its translation, and a message it does not know by none', () => {
-    assert.equal(engineErrorKey('Fixed-then-variable loans need a fixed term: under “Solve for”, choose “Monthly payment”.'), 'hybridMode');
+    assert.equal(engineErrorKey('Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.'), 'hybridMode');
     assert.equal(engineErrorKey('ENTER A LOAN AMOUNT GREATER THAN ZERO.'), 'amount');
     assert.equal(engineErrorKey('Something the engine grew later.'), undefined);
   });

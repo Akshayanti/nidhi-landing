@@ -134,9 +134,9 @@ const jsonLd = [{
   .glossary-crumb { margin-bottom: var(--space-3); }
   /* The one link above the heading is a target of its own: 24px tall for a
      pointer, 44px for a thumb (#405). */
-  .glossary-crumb a { display: inline-flex; align-items: center; min-height: 24px; }
+  .glossary-crumb a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
   @media (width < 640px) {
-    .glossary-crumb a { min-height: 44px; }
+    .glossary-crumb a { min-height: 44px; min-width: 44px; }
   }
 
   .glossary-note {

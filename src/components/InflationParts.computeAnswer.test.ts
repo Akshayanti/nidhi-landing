@@ -94,7 +94,7 @@ describe('what an amount buys later, at a typed rate', () => {
   });
 
   it('compares one point either side', () => {
-    assert.deepEqual(a.band, ['At 9%: about €842', 'At 11%: about €812']);
+    assert.deepEqual(a.band, ['At 9% a year, about €842.', 'At 11% a year, about €812.']);
   });
 
   it('draws the path from today to the last year, and names the chart for the question', () => {
@@ -107,10 +107,10 @@ describe('what an amount buys later, at a typed rate', () => {
   });
 
   it('has no lower side at 0% and no higher side at the largest rate', () => {
-    assert.deepEqual(answerOf(state({ mode: 'buy', rate: 0 })).band, ['At 1%: about €980']);
+    assert.deepEqual(answerOf(state({ mode: 'buy', rate: 0 })).band, ['At 1% a year, about €980.']);
     // 1,000 / 101^2 = 0.098, and at 9,999%, 1,000 / 100.99^2 = 0.098.
     assert.equal(answerOf(state({ mode: 'buy', rate: 10_000 })).headline, 'about €0.098');
-    assert.deepEqual(answerOf(state({ mode: 'buy', rate: 10_000 })).band, ['At 9,999%: about €0.098']);
+    assert.deepEqual(answerOf(state({ mode: 'buy', rate: 10_000 })).band, ['At 9,999% a year, about €0.098.']);
     // A year more: 1,000 / 101^3 = 0.00097, under the smallest amount that can be typed.
     assert.equal(answerOf(state({ mode: 'buy', rate: 10_000, years: 3 })).headline, 'less than €0.01');
   });
@@ -128,7 +128,7 @@ describe('what an amount buys later, at a typed rate', () => {
     assert.deepEqual(czech.sentences, [
       format(cs.results.buy, { rate: '10 %', amount: '1 000 €', years: '2 roky', result: 'zhruba 826 €' }),
     ]);
-    assert.deepEqual(czech.band, ['Při 9 %: zhruba 842 €', 'Při 11 %: zhruba 812 €']);
+    assert.deepEqual(czech.band, ['Při 9 % ročně zhruba 842 €.', 'Při 11 % ročně zhruba 812 €.']);
     assert.equal(czech.chartTitle, format(cs.chart.title.buy, { amount: '1 000 €' }));
     assert.equal(czech.axis, cs.chart.axis.buy);
     assert.equal(czech.method, cs.results.method);
@@ -143,14 +143,14 @@ describe('a small amount keeps two significant figures in every mode (#868)', ()
     const a = answerOf(state({ mode: 'buy', ...one }));
     assert.equal(a.headline, 'about €0.74');
     assert.deepEqual(a.sentences, ['If inflation averages 3% a year, €1 in 10 years buys what about €0.74 buys today.']);
-    assert.deepEqual(a.band, ['At 2%: about €0.82', 'At 4%: about €0.68']);
+    assert.deepEqual(a.band, ['At 2% a year, about €0.82.', 'At 4% a year, about €0.68.']);
   });
 
   it('cost later', () => {
     const a = answerOf(state({ mode: 'cost', ...one }));
     assert.equal(a.headline, 'about €1.3');
     assert.deepEqual(a.sentences, ['If prices rise 3% a year on average, something that costs €1 today costs about €1.3 in 10 years.']);
-    assert.deepEqual(a.band, ['At 2%: about €1.2', 'At 4%: about €1.5']);
+    assert.deepEqual(a.band, ['At 2% a year, about €1.2.', 'At 4% a year, about €1.5.']);
   });
 
   it('keeping up: what the amount buys after the years', () => {
@@ -182,7 +182,7 @@ describe('what something costs later, at a typed rate', () => {
     assert.equal(a.headline, 'about €1,210');
     close(a.value, 1210);
     assert.deepEqual(a.sentences, ['If prices rise 10% a year on average, something that costs €1,000 today costs about €1,210 in 2 years.']);
-    assert.deepEqual(a.band, ['At 9%: about €1,190', 'At 11%: about €1,230']);
+    assert.deepEqual(a.band, ['At 9% a year, about €1,190.', 'At 11% a year, about €1,230.']);
   });
 
   it('draws the price rising, under the cost chart’s own title', () => {
@@ -202,7 +202,7 @@ describe('past to today at a typed rate', () => {
     assert.equal(a.headline, 'about €1,210');
     close(a.value, 1210);
     assert.deepEqual(a.sentences, [PAST]);
-    assert.deepEqual(a.band, ['At 9%: about €1,190', 'At 11%: about €1,230']);
+    assert.deepEqual(a.band, ['At 9% a year, about €1,190.', 'At 11% a year, about €1,230.']);
     samePoints(a.points, [[0, 1000], [1, 1100], [2, 1210]]);
     assert.equal(a.chartTitle, 'What €1,000 is worth each year since');
     assert.equal(a.axis, 'Years since then');
@@ -567,8 +567,8 @@ describe('keeping up with inflation', () => {
 
   it('compares the real rate one point of inflation either side', () => {
     // 1.05 / 1.02 - 1 = 2.94%; 1.05 / 1.04 - 1 = 0.96%.
-    assert.deepEqual(a.band, ['At 2% inflation: +2.94% a year', 'At 4% inflation: +0.96% a year']);
-    assert.deepEqual(answerOf(state({ mode: 'keep', growth: 5, rate: 0 })).band, ['At 1% inflation: +3.96% a year']);
+    assert.deepEqual(a.band, ['At 2% inflation, +2.94% a year.', 'At 4% inflation, +0.96% a year.']);
+    assert.deepEqual(answerOf(state({ mode: 'keep', growth: 5, rate: 0 })).band, ['At 1% inflation, +3.96% a year.']);
   });
 
   it('draws what the amount buys each year, in today’s money', () => {
@@ -594,7 +594,7 @@ describe('keeping up with inflation', () => {
     ]);
     assert.match(less.sentences[2], /\(2% − 4% = −2%\)/);
     // 1.02 / 1.03 - 1 = -0.97%; 1.02 / 1.05 - 1 = -2.86%.
-    assert.deepEqual(less.band, ['At 3% inflation: −0.97% a year', 'At 5% inflation: −2.86% a year']);
+    assert.deepEqual(less.band, ['At 3% inflation, −0.97% a year.', 'At 5% inflation, −2.86% a year.']);
   });
 
   it('a pay cut is a negative raise, in every place it is named', () => {

@@ -40,7 +40,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { home, learn, blogIndex, footer, fullStop, howTo } = dict(locale);
+const { home, learn, blogIndex, footer, fullStop, howTo, beta } = dict(locale);
 
 /** This page's own address for a root-relative path. */
 const href = (path: string) => localizedPath(locale, path);
@@ -67,9 +67,6 @@ const guideHub = localizedPath(locale, GUIDE_HUB);
 const situations = resolveSituations(allPosts, now);
 const tools = toolList();
 const counts = levelCounts(allPosts, now);
-
-/** A catalog question without its outer quotation marks, in any of the five languages' styles. */
-const unquote = (q: string) => q.replace(/^[“„«"]\s*/, '').replace(/\s*[”“»"]$/, '');
 
 // Each situation ends on one of the planner section's questions, or, for the
 // reader who is new to money, on what the planner brings together: no planner
@@ -265,19 +262,10 @@ const faqSchema = {
           the page's language, the lessons they open are not. */}
       <LessonsInEnglish locale={locale} />
 
-      {/* One question rather than a whole route: the short How-to guides,
-          before the routes (council, Nov 10 2026). */}
-      {hasGuides && (
-        <a class="howto-card" href={guideHub}>
-          <span class="howto-card-k">{howTo.oneQuestion}</span>
-          <span class="howto-card-body">{howTo.homeBody}</span>
-          <span class="howto-card-go">{t(howTo.homeLink, { count: guideCount })}&nbsp;<span aria-hidden="true">&rarr;</span></span>
-        </a>
-      )}
-
       {/* One line per route. Each opens the first lesson this browser has not
           read yet. Inclusive Finances, a collection beside the levels, is the
-          last line once a guide in it is live. */}
+          next line once a guide in it is live, and the How-to guides, the
+          other collection, the last (owner, Nov 29 2026). */}
       <ul class="routes" role="list">
         {startingPoints.map((s) => s.lessons.length === 0 ? (
           <li style={`--start-level: var(--level-${s.level ?? 'mixed'}, var(--color-text-secondary)); --start-level-text: var(--level-${s.level ?? 'mixed'}-text, var(--color-text-secondary))`}>
@@ -315,6 +303,18 @@ const faqSchema = {
               </span>
               <span class="route-title">{learn.levels['inclusive-finances']}</span>
               <span class="route-meta">{inclusiveText}</span>
+              <span class="route-go">{home.lessons.inclusiveGo} <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        )}
+        {hasGuides && (
+          <li style="--start-level: var(--color-teal-dark, var(--color-teal)); --start-level-text: var(--color-teal-dark, var(--color-teal))">
+            <a class="route" href={guideHub}>
+              <span class="route-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>
+              </span>
+              <span class="route-title">{howTo.schemaListName}</span>
+              <span class="route-meta">{howTo.homeBody}</span>
               <span class="route-go">{home.lessons.inclusiveGo} <span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
@@ -364,14 +364,15 @@ const faqSchema = {
         <p class="planner-badge" aria-hidden="true">{home.planner.badge}</p>
         <h2 id="planner-heading"><a class="hlink" href={href('/beta/')} data-attr="home-planner-head">{home.planner.heading}<span class="sr-only">{fullStop} {home.planner.badge}</span>&nbsp;<span aria-hidden="true">&rarr;</span></a></h2>
         <p class="cap-body">{home.planner.body}</p>
-        {/* The same questions as the hero's Plan rows, without their quotation
-            marks: here they are what the planner answers, not a reader speaking. */}
-        <h3 id="planner-qs-lead" class="planner-qs-lead">{home.planner.questionsLead}</h3>
-        <ul class="planner-qs" role="list" aria-labelledby="planner-qs-lead">
-          <li>{unquote(home.planner.questions.loan)}</li>
-          <li>{unquote(home.planner.questions.careerBreak)}</li>
-          <li>{unquote(home.planner.questions.currencies)}</li>
+        {/* What the planner does, in the beta page's words: one promise, one
+            wording (owner, Nov 29 2026). */}
+        <h3 id="planner-in-lead" class="planner-qs-lead">{beta.inHeading}</h3>
+        <ul class="planner-qs" role="list" aria-labelledby="planner-in-lead">
+          <li>{beta.in.netWorth}</li>
+          <li>{beta.in.stop}</li>
+          <li>{beta.in.whatIf}</li>
         </ul>
+        <p class="planner-not">{beta.in.not}</p>
       </div>
       <div class="planner-signup">
         <WaitlistSection locale={locale} rememberedNote />
@@ -607,20 +608,13 @@ const faqSchema = {
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--space-6);
   }
 
-  /* In em, so the two columns start at 900 px with the default text size but
-     give way to one column (heading and "Read lesson 1" first) as the reader
-     makes the text larger. Aligned to the top, so the heading is never pushed
-     below a taller situations column. */
-  @media (min-width: 56.25em) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 72px;
-      align-items: start;
-    }
-  }
+  /* One column: the promise, then the three situations side by side under
+     it. Two columns left the heading's side half empty beside the taller
+     situations (owner, Nov 29 2026). */
+  .hero-copy { max-width: 46rem; }
 
   .hero-copy h1 {
     font-family: var(--font-heading);
@@ -674,10 +668,24 @@ const faqSchema = {
 
   @media (min-width: 56.25em) { .sits-heading { font-size: var(--text-lead); margin-top: 0; } }
 
-  .sits-list { list-style: none; margin: 0; padding: 0; container-type: inline-size; }
+  /* A card per situation, as many in a row as fit at the reader's text size:
+     three on a laptop, one on a phone or at a large text size. */
+  .sits-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+    gap: var(--space-3);
+  }
 
-  .sit { padding: 14px 0 10px; }
-  .sit + .sit { border-top: 1px solid var(--color-border); }
+  .sit {
+    container-type: inline-size;
+    padding: 14px 18px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-white);
+  }
 
   .sit-who {
     margin: 0 0 2px;
@@ -775,8 +783,6 @@ const faqSchema = {
 
   .sits-more {
     margin: 14px 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--color-border);
     font-size: var(--text-ui);
     color: var(--color-text-secondary);
   }
@@ -784,36 +790,13 @@ const faqSchema = {
   @media (min-width: 56.25em) {
     .chain-go { min-height: 36px; padding: 6px 0; }
     .chain-plan { padding: 6px 0 2px; }
-    .sit { padding: 12px 0 8px; }
+    .sit { padding: 14px 18px 8px; }
     .jump { min-height: 32px; }
   }
 
   /* ----------------------------------------------------------------
      2. Lessons: one line per route
      ---------------------------------------------------------------- */
-  /* One question rather than a whole route: the How-to guides, above the routes. */
-  .howto-card {
-    display: grid;
-    gap: 4px;
-    max-width: 820px;
-    margin: 0 0 var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-white);
-    color: var(--color-text-primary);
-    text-decoration: none;
-  }
-  .howto-card-k {
-    font-family: var(--font-heading);
-    font-size: var(--text-base);
-    font-weight: 700;
-    color: var(--color-text-primary);
-  }
-  .howto-card-body { color: var(--color-text-secondary); }
-  .howto-card-go { font-weight: 700; color: var(--color-deep-blue); text-decoration: underline; text-underline-offset: 3px; }
-  .howto-card:hover { border-color: var(--color-link-edge); }
-  .howto-card:focus-visible { outline: 3px solid var(--color-focus, var(--color-teal)); outline-offset: 2px; }
 
   .routes {
     list-style: none;
@@ -995,6 +978,14 @@ const faqSchema = {
     border-top: 1px solid var(--color-border);
     font-size: var(--text-ui);
     color: var(--color-text-primary);
+  }
+
+  .planner-not {
+    margin: 4px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-ui);
+    color: var(--color-text-secondary);
   }
 
   /* ----------------------------------------------------------------

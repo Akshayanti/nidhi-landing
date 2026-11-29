@@ -124,8 +124,15 @@ export const monteCarloEn = {
       more: 'Why each one matters',
     },
     /** Above the planner waitlist box: why the planner matters for this tool. */
-    plannerLine:
-      'The nidhi planner is being built to keep your whole picture together: every account in its own currency, your income and spending over time, and the events you are planning for.',
+    useCases: [
+      "Seeing how wide the range is for a savings plan, rather than a single line.",
+      "Testing how long savings might last once you start living off them.",
+      "Comparing a cautious and an optimistic return setting for the same plan.",
+    ],
+    plannerPoints: [
+      "Every account will be projected together, each in its own currency, not as one pot.",
+      "It will show the year your savings could cover your spending, under assumptions you enter.",
+    ],
     how: {
       heading: 'How it works',
       more: 'The method and its sources',
@@ -524,8 +531,15 @@ export const monteCarloHi: typeof monteCarloEn = {
       },
       more: 'हर एक क्यों मायने रखता है',
     },
-    plannerLine:
-      'nidhi का प्लानर इसलिए बनाया जा रहा है कि आपकी पूरी तस्वीर एक जगह रहे: हर खाता अपनी मुद्रा में, समय के साथ आपकी आय और खर्च, और वे घटनाएँ जिनकी आप योजना बना रहे हैं।',
+    useCases: [
+      "किसी बचत योजना के नतीजे कितने अलग-अलग हो सकते हैं, यह एक रेखा की जगह पूरी रेंज में देखना।",
+      "यह परखना कि बचत पर गुज़ारा शुरू करने के बाद वह कितने समय चल सकती है।",
+      "एक ही योजना के लिए सतर्क और आशावादी रिटर्न सेटिंग की तुलना करना।",
+    ],
+    plannerPoints: [
+      "आपके सारे खाते, हर एक अपनी मुद्रा में, एक साथ आगे के हिसाब में होंगे, एक रकम की तरह नहीं।",
+      "यह दिखाएगा कि आपकी डाली मान्यताओं पर किस साल से आपकी बचत आपका खर्च उठा सकती है।",
+    ],
     how: {
       heading: 'यह कैसे काम करता है',
       more: 'तरीक़ा और उसके स्रोत',
@@ -861,8 +875,15 @@ export const monteCarloEs: typeof monteCarloEn = {
       },
       more: 'Por qué importa cada una',
     },
-    plannerLine:
-      'El planificador de nidhi se está construyendo para reunir tu situación completa en un solo lugar: cada cuenta en su propia moneda, tus ingresos y gastos a lo largo del tiempo, y los acontecimientos que estás planeando.',
+    useCases: [
+      "Ver lo amplio que es el abanico de resultados de un plan de ahorro, en lugar de una sola línea.",
+      "Probar cuánto podrían durar los ahorros una vez que empiezas a vivir de ellos.",
+      "Comparar un ajuste de rentabilidad prudente y uno optimista para el mismo plan.",
+    ],
+    plannerPoints: [
+      "Todas tus cuentas se proyectarán juntas, cada una en su moneda, no como un solo fondo.",
+      "Mostrará el año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
+    ],
     how: {
       heading: 'Cómo funciona',
       more: 'El método y sus fuentes',
@@ -1200,8 +1221,15 @@ export const monteCarloCs: typeof monteCarloEn = {
       },
       more: 'Proč na každém z nich záleží',
     },
-    plannerLine:
-      'Plánovač nidhi vzniká proto, aby udržel celou vaši finanční situaci pohromadě: každý účet v jeho vlastní měně, vaše příjmy a výdaje v čase a události, na které se připravujete.',
+    useCases: [
+      "Vidět, jak široké je rozpětí výsledků plánu spoření, místo jedné čáry.",
+      "Vyzkoušet, jak dlouho by úspory mohly vydržet, až z nich začnete žít.",
+      "Porovnat opatrné a optimistické nastavení výnosu pro tentýž plán.",
+    ],
+    plannerPoints: [
+      "Všechny vaše účty budou promítnuté dohromady, každý ve své měně, ne jako jedna částka.",
+      "Ukáže rok, kdy by úspory mohly pokrýt vaše výdaje, při předpokladech, které zadáte.",
+    ],
     how: {
       heading: 'Jak to funguje',
       more: 'Metoda a její zdroje',
@@ -1531,8 +1559,15 @@ export const monteCarloMr: typeof monteCarloEn = {
       },
       more: 'प्रत्येक गोष्ट का महत्त्वाची आहे',
     },
-    plannerLine:
-      'nidhi चा प्लॅनर तुमचे संपूर्ण चित्र एका ठिकाणी ठेवण्यासाठी बनवला जात आहे: प्रत्येक खाते त्याच्या स्वतःच्या चलनात, काळानुसार तुमचे उत्पन्न आणि खर्च, आणि तुम्ही नियोजन करत असलेल्या घटना.',
+    useCases: [
+      "बचत योजनेचे निकाल किती वेगवेगळे असू शकतात हे एका रेषेऐवजी पूर्ण पट्ट्यात पाहणे.",
+      "बचतीवर जगायला सुरुवात केल्यावर ती किती काळ पुरू शकेल हे तपासणे.",
+      "एकाच योजनेसाठी सावध आणि आशावादी परताव्याच्या सेटिंगची तुलना करणे.",
+    ],
+    plannerPoints: [
+      "तुमची सगळी खाती, प्रत्येक आपापल्या चलनात, एकत्र पुढे मोजली जातील, एकाच रकमेसारखी नाहीत.",
+      "तुम्ही दिलेल्या गृहीतकांवर तुमची बचत कोणत्या वर्षापासून तुमचा खर्च भागवू शकेल, ते तो दाखवेल.",
+    ],
     how: {
       heading: 'हे कसे काम करते',
       more: 'पद्धत आणि तिचे स्रोत',

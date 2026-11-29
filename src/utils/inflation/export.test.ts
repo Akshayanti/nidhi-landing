@@ -32,7 +32,7 @@ const HEADER = head('Item', 'Value');
 
 /** A typed-rate answer whose figures round in known ways at 0, 2 and 3 decimals. */
 const ANSWER: InflationAnswer = {
-  question: 'Buying power later',
+  question: 'What will it buy later?',
   sentences: ['First sentence.', 'Second sentence.'],
   value: 7440.9391,
   points: [
@@ -76,7 +76,7 @@ describe('inflation spreadsheet', () => {
   it('lists a typed-rate question: the amount to the cent, the rate and the years', () => {
     assert.deepEqual(sheets()[1].rows, [
       HEADER,
-      ['Question', 'Buying power later'],
+      ['Question', 'What will it buy later?'],
       ['Amount', { n: 10_000.46, fmt: 'amount2' }],
       ['Inflation, % a year', { n: 3, fmt: 'decimal2' }],
       ['Years from now', whole(2)],
@@ -87,8 +87,8 @@ describe('inflation spreadsheet', () => {
     const rows = (mode: ToolState['mode']) => sheets({ ...STATE, mode })[1].rows.map((r) => r[0]);
     assert.deepEqual(rows('cost').slice(1), ['Question', 'What it costs today', 'Inflation, % a year', 'Years from now']);
     assert.deepEqual(rows('past').slice(1), ['Question', 'Amount back then', 'Inflation, % a year', 'Years ago']);
-    assert.equal(sheets({ ...STATE, mode: 'past' })[1].rows[1][1], 'Past to today');
-    assert.equal(sheets({ ...STATE, mode: 'cost' })[1].rows[1][1], 'Cost later');
+    assert.equal(sheets({ ...STATE, mode: 'past' })[1].rows[1][1], 'What is an old amount worth today?');
+    assert.equal(sheets({ ...STATE, mode: 'cost' })[1].rows[1][1], 'What will it cost later?');
   });
 
   it('keeps a rate typed with a third decimal as it was given', () => {
@@ -99,7 +99,7 @@ describe('inflation spreadsheet', () => {
     const keep = sheets({ ...STATE, mode: 'keep' })[1].rows;
     assert.deepEqual(keep, [
       HEADER,
-      ['Question', 'Keeping up'],
+      ['Question', 'Does it keep up?'],
       ['Amount today', { n: 10_000.46, fmt: 'amount2' }],
       ['Inflation, % a year', { n: 3, fmt: 'decimal2' }],
       ['Years', whole(2)],
@@ -112,7 +112,7 @@ describe('inflation spreadsheet', () => {
     const answer: InflationAnswer = { ...ANSWER, history: { country: 'India', from: 2014, to: 2024 } };
     assert.deepEqual(sheets({ ...STATE, mode: 'past' }, answer)[1].rows, [
       HEADER,
-      ['Question', 'Past to today'],
+      ['Question', 'What is an old amount worth today?'],
       ['Amount back then', { n: 10_000.46, fmt: 'amount2' }],
       ['Inflation history', 'India'],
       ['Starting year', whole(2014)],
@@ -122,7 +122,7 @@ describe('inflation spreadsheet', () => {
   it('gives the answer as the page asks it, as a number and in every sentence', () => {
     assert.deepEqual(sheets()[2].rows, [
       HEADER,
-      ['Question', 'Buying power later'],
+      ['Question', 'What will it buy later?'],
       ['Result', { n: 7440.94, fmt: 'amount2' }],
       ['In words', 'First sentence.'],
       ['In words', 'Second sentence.'],
@@ -160,7 +160,7 @@ describe('inflation spreadsheet', () => {
     const answer: InflationAnswer = { ...ANSWER, sentences: ['Only sentence.'], history: { country: 'India', from: 2014, to: 2024 } };
     assert.deepEqual(sheets({ ...STATE, mode: 'past' }, answer)[2].rows, [
       HEADER,
-      ['Question', 'Buying power later'],
+      ['Question', 'What will it buy later?'],
       ['Result', { n: 7440.94, fmt: 'amount2' }],
       ['In words', 'Only sentence.'],
       ['Years used', '2014 to 2024'],
@@ -206,7 +206,7 @@ describe('inflation spreadsheet', () => {
     const out = sheets({ ...STATE, mode: 'past' }, answer);
     assert.deepEqual(out[2].rows, [
       HEADER,
-      ['Question', 'Buying power later'],
+      ['Question', 'What will it buy later?'],
       ['Result', { n: 7440.94, fmt: 'amount2' }],
       ['In words', 'Only sentence.'],
       ['Years used', '2014 to 2025'],

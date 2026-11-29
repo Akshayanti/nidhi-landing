@@ -43,7 +43,7 @@ export const es: Dict = {
     groups: { learn: 'Aprende', tools: 'Herramientas gratuitas', about: 'Acerca de', language: 'Idioma' },
     buttons: { tools: 'Herramientas gratuitas', learn: 'Aprende' },
     items: {
-      blog: 'Ruta de aprendizaje',
+      blog: 'Lecciones',
       blogTopics: 'Explorar temas',
       glossary: 'Glosario',
       learnEditorial: 'Cómo se escriben las lecciones',
@@ -82,7 +82,7 @@ export const es: Dict = {
       connect: 'Contacto',
     },
     links: {
-      blog: 'Ruta de aprendizaje',
+      blog: 'Lecciones',
       blogTopics: 'Explorar temas',
       glossary: 'Glosario',
       multiCurrencyNetWorth: 'Calculadora de patrimonio neto',
@@ -105,7 +105,7 @@ export const es: Dict = {
     disclaimerShort:
       'nidhi ofrece información y herramientas educativas para ayudarte a entender tu dinero. No es un servicio de asesoría financiera con licencia.',
     disclaimerLong:
-      'El contenido y las herramientas son educativos y no deben tomarse como asesoramiento profesional financiero, de inversión ni fiscal. La rentabilidad pasada de cualquier inversión no es indicativa de resultados futuros. Para las decisiones importantes, consulta a un profesional acreditado.',
+      'El contenido y las herramientas son educativos y no deben tomarse como asesoramiento profesional financiero, de inversión ni fiscal. La rentabilidad pasada de cualquier inversión no es indicativa de resultados futuros.',
     copyright: '© {year} nidhi. Todos los derechos reservados.',
   },
 
@@ -521,6 +521,13 @@ export const es: Dict = {
     },
     title: "La beta del planificador",
     lead: "Estoy creando un planificador para vidas reales: lo que tienes, debes, ganas y prevés gastar en un solo lugar, en una moneda o en varias, proyectado hacia el futuro con los supuestos a la vista. La beta es gratuita y está previsto que se abra en enero de 2027. El acceso puede abrirse antes, por etapas.",
+    inHeading: "Qué incluye el planificador",
+    in: {
+      netWorth: "Tu patrimonio neto de hoy, en cada moneda que tienes y cuánto hay en cada una. Después, proyectado años hacia delante, con los supuestos a la vista.",
+      stop: "El año en que tus ahorros podrían cubrir tus gastos con tu tasa de ahorro actual, con los supuestos que indiques, y cuánto más al mes lo acercaría.",
+      whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
+      not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
+    },
     getHeading: "Qué reciben quienes prueban la beta",
     get: {
       during: "Las funciones de pago son gratuitas durante la beta.",
@@ -593,7 +600,8 @@ export const es: Dict = {
     },
     eyebrow: 'Herramientas gratuitas',
     title: 'Herramientas gratuitas de finanzas personales que funcionan en tu navegador.',
-    lead: 'No hace falta registro ni cuenta, y lo que escribes en una calculadora se queda en tu navegador. Cada calculadora de esta página funciona por completo en tu navegador, con tipos de cambio oficiales actualizados cuando hace falta convertir monedas. Pensadas para quien vive fuera de su país, ahorra entre fronteras o ya se quedó corto con una hoja de cálculo.',
+    lead: 'No hace falta registro ni cuenta. Cada calculadora de esta página funciona por completo en tu navegador, así que lo que escribes se queda en tu dispositivo. Cuando hace falta convertir monedas, las herramientas usan tipos de cambio oficiales actualizados.',
+    planner: { text: "Cada herramienta responde a una pregunta. El planificador se está construyendo para reunir la situación completa. Quienes prueben la beta reciben sus funciones de pago gratis durante 12 meses tras el lanzamiento.", link: "Cómo funciona la beta del planificador" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'Una moneda o varias',
@@ -603,7 +611,7 @@ export const es: Dict = {
       loanComparison: {
         kicker: 'Decisiones de endeudamiento',
         title: 'Comparador de préstamos',
-        desc: 'Compara dos o tres ofertas de préstamo una al lado de otra. Tasa porcentual anual (APR), costo total del préstamo, escenarios de refinanciación y tabla de amortización por oferta, sin hoja de cálculo.',
+        desc: 'Compara de dos a cinco ofertas de préstamo una al lado de otra. Tasa porcentual anual (APR), costo total del préstamo, escenarios de refinanciación y tabla de amortización por oferta, sin hoja de cálculo.',
       },
       monteCarlo: {
         kicker: 'Proyecciones y jubilación',
@@ -783,7 +791,7 @@ export const es: Dict = {
       invites:
         'Para elegir a quién invitar a la beta del planificador, alguien con acceso de administración en nidhi lee esta lista desde las herramientas de administración del planificador. Esas herramientas llegan a la hoja mediante un enlace protegido, con una clave secreta que se queda en el servidor del planificador y que nunca recibe quien tiene acceso de administración. Esa lectura envía al planificador solo tu correo electrónico, la página desde la que te apuntaste y cuándo lo hiciste. Estar en la lista no invita a nadie por sí solo: una persona elige cada invitación. La lista de espera sigue enviándote un solo correo: tu invitación a la beta.',
       total:
-        'El sitio puede mostrar cuántas personas esperan una invitación a la beta: las de esta lista de espera más las personas voluntarias que marcaron la casilla de la beta del planificador, y cada una cuenta una sola vez aunque esté en ambas. Ese número se calcula dentro de nuestra cuenta de Google y solo el número sale de ella. Por debajo de 20 es exacto, así que entre una actualización del sitio y la siguiente puede verse un cambio de uno. Desde 20 se redondea hacia abajo, a un múltiplo de 5 hasta 49 y a un múltiplo de 10 desde 50. No se muestra ninguna dirección de correo. Alguien que ya tenga información sobre una inscripción concreta o la elección de la beta podría deducirla a partir de un cambio en el total.',
+        'El sitio puede mostrar cuántas personas esperan una invitación a la beta: las de esta lista de espera más las personas voluntarias que marcaron la casilla de la beta del planificador, y cada una cuenta una sola vez aunque esté en ambas. Ese número se calcula dentro de nuestra cuenta de Google y solo el número sale de ella. Por debajo de 20 no se muestra ningún número. Desde 20 se redondea hacia abajo, a un múltiplo de 5 hasta 49 y a un múltiplo de 10 desde 50. No se muestra ninguna dirección de correo. Alguien que ya tenga información sobre una inscripción concreta o la elección de la beta podría deducirla a partir de un cambio en el total.',
       from: {
         before: 'El correo de invitación llegará desde ',
         after: '. Añádela a tus contactos para que no acabe en spam.',
@@ -1095,23 +1103,20 @@ export const es: Dict = {
   /** The early-access waitlist box. See the English catalog for what it promises. */
   waitlist: {
     region: 'Lista de espera de acceso anticipado',
-    heading: '¿Quieres el planificador cuando se abra el acceso?',
-    waitingOne: '{n} persona espera una invitación a la beta.',
-    waitingFew: '{n} personas esperan una invitación a la beta.',
-    waitingMany: '{n} personas esperan una invitación a la beta.',
+    heading: 'Consigue una invitación a la beta del planificador',
     waitingAtLeast: '{n}+ personas esperan una invitación a la beta.',
     beta: { before: "Quienes prueben la beta reciben las funciones de pago gratis durante 12 meses tras el lanzamiento. ", link: "Cómo funciona la beta" },
     emailLabel: 'Correo electrónico',
     emailPlaceholder: 'Correo',
-    cta: 'Avísame',
-    privacyBefore: 'Un correo cuando se abra el acceso. ',
+    cta: 'Unirme a la lista',
+    privacyBefore: 'Un solo correo, con tu invitación, cuando se abra el acceso. ',
     privacyLink: 'Aviso de privacidad',
     privacyAfter: '.',
     successTitle: 'Ya estás en la lista',
-    successBody: 'Recibirás un correo cuando se abra el acceso. Nada más. Una dirección que ya estaba en la lista sigue en ella una sola vez.',
-    rememberedBody: 'Este navegador recuerda que te apuntaste, así que muestra esta nota en lugar del formulario. En otro navegador o dispositivo seguirá apareciendo el formulario; no hace falta apuntarse otra vez.',
+    successBody: 'Tu invitación llegará por correo cuando se abra el acceso. Es el único correo que envía la lista de espera.',
+    rememberedBody: 'Ya te apuntaste desde este navegador. Tu invitación llegará por correo cuando se abra el acceso, así que no hace falta apuntarse otra vez en otro dispositivo.',
     confirmPrompt: '¿Es correcta esta dirección?',
-    confirmYes: 'Sí, avísame',
+    confirmYes: 'Sí, apúntame',
     confirmChange: 'Cambiarla',
     noScript: 'Para apuntarte hace falta JavaScript, que en este navegador está desactivado o bloqueado. También puedes escribir a hello@nidhi.today.',
     sending: 'Enviando…',
@@ -1121,6 +1126,11 @@ export const es: Dict = {
     invalidEmail: 'Esa dirección no parece correcta. Revísala e inténtalo de nuevo.',
   },
 
+  toolPage: {
+    useCasesHeading: "Para qué puedes usarlo",
+    plannerHeading: "Qué añadirá la beta del planificador",
+    plannerNote: "En el planificador introducirás tus cifras una vez, o importarás una hoja de cálculo, y cada vista podrá contar con todas ellas. Nada de lo que escribes en esta página se envía allí.",
+  },
   home: {
     meta: {
       title: 'nidhi | Entiende tu dinero y planifica lo que viene',
@@ -1182,7 +1192,7 @@ export const es: Dict = {
       body: 'Lecciones breves, para cualquier país. La ruta 1 no da nada por sabido.',
       helperLink: '¿No lo tienes claro? Responde dos preguntas',
       routeN: 'Ruta {n}: ',
-      foot: 'Ver toda la ruta de aprendizaje',
+      foot: 'Ver todas las lecciones',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · lecciones próximamente',
       comingSoonNoLevel: 'Más lecciones',
@@ -1205,11 +1215,9 @@ export const es: Dict = {
     planner: {
       badge: 'Beta en enero de 2027',
       heading: 'Míralo todo junto, en el planificador',
-      body: 'Cada herramienta responde a una pregunta. Un préstamo cambia lo que puedes ahorrar, y la inflación cambia lo que compran los ahorros. El planificador reúne lo que tienes, lo que debes, lo que ganas y lo que gastas en una sola imagen. Con los supuestos a la vista.',
-      questionsLead: 'Preguntas que te ayudará a responder:',
+      body: "Cada herramienta responde a una pregunta. El planificador mantiene la situación completa en un solo lugar: lo que tienes, lo que debes, lo que ganas y lo que gastas, con los supuestos a la vista.",
       questions: {
         loan: '«¿Cómo cambiaría un préstamo nuevo lo que puedo ahorrar?»',
-        careerBreak: '«¿Podría vivir de mis ahorros durante una pausa laboral?»',
         currencies: '«¿Cuánto suman mis cuentas en distintas monedas?»',
       },
     },
@@ -1231,7 +1239,7 @@ export const es: Dict = {
       items: [
         {
           q: '¿Cuánto cuesta nidhi?',
-          a: 'Las lecciones y las herramientas gratuitas no cuestan nada y no necesitan cuenta. Las lecciones seguirán siendo gratuitas, sin muro de pago. La beta del planificador también es gratuita.',
+          a: 'Las lecciones y las herramientas gratuitas no cuestan nada y no necesitan cuenta. Las lecciones seguirán siendo gratuitas, sin muro de pago. La beta del planificador también es gratuita. Tras el lanzamiento, el planificador tendrá un plan gratuito y funciones de pago, y quienes prueben la beta reciben las funciones de pago gratis durante 12 meses.',
         },
         {
           q: '¿Esto es asesoramiento financiero?',

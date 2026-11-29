@@ -100,9 +100,16 @@ export const multiCurrencyNetWorthEn = {
      * the browser would collapse them in the markup.
      */
     lead:
-      'Add what you own and what you owe, in one currency or several. See your net worth in your chosen currency at the latest official exchange rates. If you hold more than one currency, check how much of it sits in currencies you don’t actually spend in. Calculations run in your browser, and what you type stays there. Supports USD, EUR, GBP, INR, JPY, and 33 more.',
-    plannerLine:
-      'The full nidhi planner turns multi-currency net worth into a long-range plan, so you can see how location, spending currency, and major decisions change the path.',
+      "Add what you own and what you owe, in any of 38 currencies, and see your net worth in the one you spend. What you type stays in your browser.",
+    useCases: [
+      "Taking stock once a year, or before a big decision, in one number.",
+      "After a move abroad, seeing how much of your net worth sits in a currency you no longer spend.",
+      "Sharing the picture with a partner or an adviser, with amounts and names hidden if you prefer.",
+    ],
+    plannerPoints: [
+      "Your accounts will be kept, so you update a balance instead of starting again.",
+      "It will show how much of your net worth is quick to reach, and how much is tied up.",
+    ],
     explainer: {
       heading: 'How the calculation works',
       intro:
@@ -126,9 +133,9 @@ export const multiCurrencyNetWorthEn = {
             ' apply only to currencies you don\'t spend in. Under 20% is low, 20-40% is moderate, and over 40% is elevated. These bands are this tool\'s own way of grouping shares: they are not a standard and not a judgement. They describe how big a share of net worth sits in that currency, not what to do about it. Your spending currency gets no band.',
         },
         {
-          strong: 'Net vs. gross exposure.',
+          strong: "Debts and savings in the same currency cancel out here.",
           rest:
-            ' Concentration is computed on net positions. If you have a large foreign-currency debt that offsets a foreign-currency asset (for example a USD mortgage and a USD savings account), the net position is small but your gross FX exposure on each side is much larger. This tool measures the net; consider the gross figures separately when sizing real-world exchange-rate risk.',
+            " A USD mortgage and USD savings of a similar size show as almost nothing in USD, though each one on its own still moves with the exchange rate.",
         },
         {
           strong: 'All computation is client-side.',
@@ -371,7 +378,7 @@ export const multiCurrencyNetWorthEn = {
       /** Under a row whose amount the tool cannot read. A fixed sentence: it never quotes what was typed. */
       valueError: 'This amount could not be read. Use digits only, such as 50000.',
       valuePlaceholder: 'e.g. 50000',
-      namePlaceholder: 'Asset/Liability Name',
+      namePlaceholder: "e.g. Savings account",
       asset: 'Asset',
       liability: 'Liability',
       removeTitle: 'Remove',
@@ -420,7 +427,7 @@ export const multiCurrencyNetWorthEn = {
       labelLow: 'Low exposure',
       labelUnbanded: 'No share of net worth',
       disclaimer:
-        'This calculator shows mathematical concentrations of your net positions across currencies, using official reference rates that may differ from rates available at your bank or broker. It does not account for your future spending plans, tax residency, hedging strategies, or risk tolerance, and it is not financial advice. For personalized advice, consult a licensed financial adviser.',
+        "This shows how your net worth splits across currencies, at official exchange rates that can differ from your bank's. It does not know your plans, where you pay tax or how much risk suits you. It is not financial advice. For personalized advice, consult a licensed financial adviser.",
     },
     /**
      * The descriptive line under each currency.
@@ -570,9 +577,16 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
     eyebrow: 'मुफ़्त टूल',
     title: 'शुद्ध संपत्ति (Net\u00A0Worth) कैलकुलेटर, एक मुद्रा में या कई में',
     lead:
-      'जो आपके पास है और जो आप पर बकाया है, उसे एक मुद्रा में या कई मुद्राओं में दर्ज करें। अपनी चुनी हुई मुद्रा में अपनी शुद्ध संपत्ति देखें, ताज़ा आधिकारिक दरों पर बदलकर। अगर आपके पास एक से ज़्यादा मुद्राएँ हैं, तो देखें कि उनमें से कितना पैसा ऐसी मुद्राओं में पड़ा है जिनमें आप असल में खर्च नहीं करते। सारी गणना आपके ब्राउज़र में होती है, और आप जो लिखते हैं, वह वहीं रहता है। INR, USD, EUR, GBP, JPY और 33 अन्य मुद्राएँ समर्थित हैं।',
-    plannerLine:
-      'nidhi का पूरा प्लानर कई मुद्राओं में फैली शुद्ध संपत्ति को लंबी अवधि की योजना में बदल देता है, ताकि आप देख सकें कि जगह, खर्च की मुद्रा और बड़े फ़ैसले इस रास्ते को कैसे बदलते हैं।',
+      "जो आपके पास है और जो आप पर बकाया है, उसे 38 में से किसी भी मुद्रा में दर्ज करें, और अपनी शुद्ध संपत्ति उस मुद्रा में देखें जिसमें आप खर्च करते हैं। आप जो लिखते हैं, वह आपके ब्राउज़र में ही रहता है।",
+    useCases: [
+      "साल में एक बार, या किसी बड़े फ़ैसले से पहले, अपनी स्थिति एक संख्या में देखना।",
+      "विदेश जाने के बाद यह देखना कि आपकी शुद्ध संपत्ति का कितना हिस्सा उस मुद्रा में है जिसमें अब आप खर्च नहीं करते।",
+      "जीवनसाथी या सलाहकार के साथ तस्वीर साझा करना, चाहें तो रकमें और नाम छिपाकर।",
+    ],
+    plannerPoints: [
+      "आपके खाते सहेजे रहेंगे, इसलिए शुरू से भरने की जगह आप बस बैलेंस बदलेंगे।",
+      "यह दिखाएगा कि आपकी शुद्ध संपत्ति का कितना हिस्सा जल्दी हाथ में आ सकता है, और कितना लगा हुआ है।",
+    ],
     explainer: {
       heading: 'हिसाब कैसे लगता है',
       intro:
@@ -595,9 +609,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
             ' सिर्फ़ उन मुद्राओं पर लागू होते हैं जो आपकी खर्च की मुद्रा नहीं हैं। 20% से नीचे को कम, 20-40% को मध्यम, और 40% से ऊपर को ज़्यादा माना जाता है। ये स्तर इस टूल का अपना बाँटने का तरीक़ा हैं: ये न कोई मानक हैं, न कोई फ़ैसला। ये बताते हैं कि शुद्ध संपत्ति का कितना बड़ा हिस्सा उस मुद्रा में पड़ा है, यह नहीं कि उसके बारे में क्या करना चाहिए। आपकी खर्च की मुद्रा को कोई स्तर नहीं दिया जाता।',
         },
         {
-          strong: 'शुद्ध और सकल एक्सपोज़र।',
+          strong: "एक ही मुद्रा के कर्ज़ और बचत यहाँ एक-दूसरे को काट देते हैं।",
           rest:
-            ' जमाव शुद्ध स्थितियों पर निकाला जाता है। अगर आप पर विदेशी मुद्रा में बड़ा कर्ज़ है जो उसी मुद्रा की किसी संपत्ति की भरपाई कर देता है (जैसे USD का होम लोन और साथ में USD की बचत), तो शुद्ध स्थिति छोटी रहती है, लेकिन दोनों तरफ़ आपका सकल FX एक्सपोज़र उससे कहीं बड़ा होता है। यह टूल शुद्ध रकम नापता है; असल दुनिया के विनिमय दर जोखिम को आँकते समय सकल आँकड़े अलग से देखें।',
+            " मिलती-जुलती रकम का USD होम लोन और USD बचत, USD में लगभग शून्य दिखते हैं, फिर भी दोनों में से हर एक अपने आप में विनिमय दर के साथ घटता-बढ़ता है।",
         },
         {
           strong: 'सारी गणना आपके डिवाइस पर होती है।',
@@ -817,7 +831,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       typeAria: 'क़िस्म (पंक्ति {index})',
       valueError: 'यह रकम पढ़ी नहीं जा सकी। सिर्फ़ अंक लिखें, जैसे 50000।',
       valuePlaceholder: 'जैसे 50000',
-      namePlaceholder: 'संपत्ति/देनदारी का नाम',
+      namePlaceholder: "जैसे बचत खाता",
       asset: 'संपत्ति',
       liability: 'देनदारी',
       removeTitle: 'हटाएँ',
@@ -860,7 +874,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       labelLow: 'कम एक्सपोज़र',
       labelUnbanded: 'शुद्ध संपत्ति का हिस्सा नहीं',
       disclaimer:
-        'यह कैलकुलेटर आधिकारिक संदर्भ दरों पर, आपकी हर मुद्रा में शुद्ध स्थिति का गणितीय जमाव दिखाता है; ये दरें आपके बैंक या ब्रोकर पर मिलने वाली दरों से अलग हो सकती हैं। इसमें आपकी आगे की खर्च योजना, कर निवास (tax\u00A0residency), हेजिंग की रणनीति या जोखिम लेने की क्षमता शामिल नहीं है, और यह वित्तीय सलाह नहीं है। अपने हालात के लिए सलाह चाहिए तो किसी लाइसेंस प्राप्त वित्तीय सलाहकार से बात करें।',
+        "यह दिखाता है कि आपकी शुद्ध संपत्ति अलग-अलग मुद्राओं में कैसे बँटी है, आधिकारिक विनिमय दरों पर, जो आपके बैंक की दरों से अलग हो सकती हैं। यह आपकी योजनाएँ, आप कहाँ कर चुकाते हैं या आपके लिए कितना जोखिम ठीक है, यह नहीं जानता। यह वित्तीय सलाह नहीं है। अपने हालात के लिए सलाह चाहिए तो किसी लाइसेंस प्राप्त वित्तीय सलाहकार से बात करें।",
     },
     rec: {
       noRate:
@@ -995,9 +1009,16 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
     eyebrow: 'Herramientas gratuitas',
     title: 'Calculadora de patrimonio neto, en una moneda o en varias',
     lead:
-      'Añade lo que tienes y lo que debes, en una moneda o en varias. Consulta tu patrimonio neto en la moneda que elijas, con tipos de cambio oficiales actualizados. Si tienes dinero en más de una moneda, comprueba cuánto está en monedas en las que en realidad no gastas. Los cálculos se hacen en tu navegador, y lo que escribes se queda ahí. Admite USD, EUR, GBP, INR, JPY y 33 más.',
-    plannerLine:
-      'El planificador completo de nidhi convierte tu patrimonio neto en varias monedas en un plan a largo plazo, para que veas cómo el lugar donde vives, la moneda en la que gastas y las grandes decisiones cambian el camino.',
+      "Añade lo que tienes y lo que debes, en cualquiera de 38 monedas, y consulta tu patrimonio neto en la moneda en la que gastas. Lo que escribes se queda en tu navegador.",
+    useCases: [
+      "Hacer balance una vez al año, o antes de una gran decisión, en un solo número.",
+      "Tras mudarte a otro país, ver cuánto de tu patrimonio neto está en una moneda en la que ya no gastas.",
+      "Compartir la situación con tu pareja o con un asesor, con las cantidades y los nombres ocultos si lo prefieres.",
+    ],
+    plannerPoints: [
+      "Tus cuentas se guardarán, así que actualizarás un saldo en lugar de empezar de cero.",
+      "Mostrará cuánto de tu patrimonio neto podrías tener a mano pronto y cuánto está inmovilizado.",
+    ],
     explainer: {
       heading: 'Cómo se hace el cálculo',
       intro:
@@ -1021,9 +1042,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
             ' se aplican solo a las monedas en las que no gastas. Menos del 20 % es bajo, del 20 % al 40 % es moderado y más del 40 % es elevado. Estos niveles son la forma en que esta herramienta agrupa las partes: no son un estándar ni una valoración. Describen qué parte del patrimonio neto está en esa moneda, no qué hacer al respecto. La moneda en la que gastas no se clasifica en ningún nivel.',
         },
         {
-          strong: 'Exposición neta frente a bruta.',
+          strong: "Las deudas y los ahorros en la misma moneda se compensan aquí.",
           rest:
-            ' La concentración se calcula sobre posiciones netas. Si tienes una deuda grande en una moneda extranjera que compensa un activo en esa misma moneda (por ejemplo, una hipoteca en USD y una cuenta de ahorro en USD), la posición neta es pequeña, pero tu exposición cambiaria bruta en cada lado es mucho mayor. Esta herramienta mide la neta; las cifras brutas conviene mirarlas aparte al dimensionar el riesgo cambiario real.',
+            " Una hipoteca en USD y unos ahorros en USD de cantidad parecida aparecen casi como nada en USD, aunque cada uno por separado sigue moviéndose con el tipo de cambio.",
         },
         {
           strong: 'Todo el cálculo se hace en tu dispositivo.',
@@ -1245,7 +1266,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       typeAria: 'Tipo (fila {index})',
       valueError: 'No se pudo leer esta cantidad. Usa solo cifras, por ejemplo 50000.',
       valuePlaceholder: 'p. ej. 50000',
-      namePlaceholder: 'Nombre del activo o pasivo',
+      namePlaceholder: "p. ej. Cuenta de ahorro",
       asset: 'Activo',
       liability: 'Pasivo',
       removeTitle: 'Eliminar',
@@ -1289,7 +1310,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       labelLow: 'Exposición baja',
       labelUnbanded: 'Sin parte del patrimonio neto',
       disclaimer:
-        'Esta calculadora muestra la concentración matemática de tus posiciones netas en cada moneda, con tipos de referencia oficiales que pueden diferir de los que ofrecen tu banco o tu bróker. No tiene en cuenta tus planes de gasto futuros, tu residencia fiscal, tus estrategias de cobertura ni tu tolerancia al riesgo, y no es asesoramiento financiero. Para un asesoramiento personalizado, consulta a un asesor financiero con licencia.',
+        "Muestra cómo se reparte tu patrimonio neto entre monedas, con tipos de cambio oficiales que pueden diferir de los de tu banco. No conoce tus planes, dónde pagas impuestos ni cuánto riesgo te conviene. No es asesoramiento financiero. Para un asesoramiento personalizado, consulta a un asesor financiero con licencia.",
     },
     rec: {
       noRate:
@@ -1431,9 +1452,16 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
     eyebrow: 'Nástroje zdarma',
     title: 'Kalkulačka čistého jmění, v jedné měně i ve více',
     lead:
-      'Zadejte, co vlastníte a co dlužíte, v jedné měně i ve více. Uvidíte své čisté jmění ve zvolené měně při nejnovějších oficiálních kurzech. Pokud držíte víc než jednu měnu, zjistěte, kolik z toho máte v měnách, ve kterých ve skutečnosti neutrácíte. Výpočty běží ve vašem prohlížeči a co napíšete, zůstává tam. Podporuje USD, EUR, GBP, INR, JPY a 33 dalších.',
-    plannerLine:
-      'Celý plánovač nidhi promění čisté jmění ve více měnách v dlouhodobý plán, takže uvidíte, jak místo pobytu, měna výdajů a velká rozhodnutí mění cestu.',
+      "Zadejte, co vlastníte a co dlužíte, v kterékoli z 38 měn, a uvidíte své čisté jmění v měně, ve které utrácíte. Co napíšete, zůstává ve vašem prohlížeči.",
+    useCases: [
+      "Jednou za rok, nebo před velkým rozhodnutím, vidět svou situaci v jednom čísle.",
+      "Po stěhování do zahraničí zjistit, kolik z čistého jmění je v měně, ve které už neutrácíte.",
+      "Ukázat celkový obraz blízkému člověku nebo poradci, podle potřeby se skrytými částkami a názvy.",
+    ],
+    plannerPoints: [
+      "Vaše účty zůstanou uložené, takže jen aktualizujete zůstatek a nezačnete znovu.",
+      "Ukáže, kolik z čistého jmění máte rychle k dispozici a kolik je vázáno.",
+    ],
     explainer: {
       heading: 'Jak výpočet funguje',
       intro:
@@ -1457,9 +1485,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
             ' platí jen pro měny jiné než měna výdajů (měny, ve kterých neutrácíte). Pod 20 % je expozice nízká, 20 až 40 % střední a nad 40 % zvýšená. Tato pásma jsou vlastním členěním tohoto nástroje: nejsou standardem ani hodnocením. Popisují, jak velká část čistého jmění připadá na danou měnu, ne co s tím dělat. Měna vašich výdajů nemá žádné pásmo.',
         },
         {
-          strong: 'Čistá a hrubá expozice.',
+          strong: "Dluhy a úspory ve stejné měně se tu vzájemně vyruší.",
           rest:
-            ' Koncentrace se počítá z čistých pozic. Pokud máte velký dluh v cizí měně, který vyrovnává aktivum v téže měně (například hypotéku v USD a spořicí účet v USD), je čistá pozice malá, ale hrubá kurzová expozice na každé straně je mnohem větší. Tento nástroj měří čistou pozici; při odhadu skutečného kurzového rizika se hodí podívat se zvlášť i na hrubá čísla.',
+            " Hypotéka v USD a úspory v USD podobné výše se v USD ukážou téměř jako nula, i když každá z nich se sama o sobě dál hýbe s kurzem.",
         },
         {
           strong: 'Veškeré výpočty probíhají u vás.',
@@ -1679,7 +1707,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       typeAria: 'Typ (řádek {index})',
       valueError: 'Tuto částku se nepodařilo přečíst. Použijte jen číslice, například 50000.',
       valuePlaceholder: 'např. 50000',
-      namePlaceholder: 'Název aktiva nebo závazku',
+      namePlaceholder: "např. Spořicí účet",
       asset: 'Aktivum',
       liability: 'Závazek',
       removeTitle: 'Odebrat',
@@ -1723,7 +1751,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       labelLow: 'Nízká expozice',
       labelUnbanded: 'Bez podílu na čistém jmění',
       disclaimer:
-        'Tato kalkulačka ukazuje matematickou koncentraci vašich čistých pozic napříč měnami podle oficiálních referenčních kurzů, které se mohou lišit od kurzů vaší banky nebo brokera. Nezohledňuje vaše budoucí výdaje, daňovou rezidenci, zajištění ani toleranci k riziku a není finančním poradenstvím. Pro osobní radu se obraťte na finančního poradce s příslušným oprávněním.',
+        "Ukazuje, jak se vaše čisté jmění dělí mezi měny, při oficiálních kurzech, které se mohou lišit od kurzů vaší banky. Nezná vaše plány, kde platíte daně, ani jaké riziko vám vyhovuje. Není to finanční poradenství. Pro osobní radu se obraťte na finančního poradce s příslušným oprávněním.",
     },
     rec: {
       noRate:
@@ -1852,9 +1880,16 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
     },
     eyebrow: 'मोफत साधने',
     title: 'निव्वळ संपत्ती (Net Worth) कॅल्क्युलेटर, एका किंवा अनेक चलनांमध्ये',
-    lead: 'तुमच्याकडे काय आहे आणि तुमची देणी काय आहेत ते भरा, एका चलनात किंवा अनेक चलनांमध्ये. नवीनतम अधिकृत विनिमय दरांनुसार तुमची निव्वळ संपत्ती तुम्ही निवडलेल्या चलनात पाहा. तुमच्याकडे एकापेक्षा जास्त चलने असतील, तर तुम्ही प्रत्यक्षात खर्च करत नाही अशा चलनांमध्ये किती हिस्सा आहे ते तपासा. हिशेब तुमच्या ब्राउझरमध्ये होतो, आणि तुम्ही जे लिहिता ते तिथेच राहते. INR, USD, EUR, GBP, JPY आणि आणखी 33 चलने उपलब्ध.',
-    plannerLine:
-      'nidhi चा संपूर्ण प्लॅनर अनेक चलनांमधील निव्वळ संपत्तीचे दीर्घकालीन योजनेत रूपांतर करतो, म्हणजे ठिकाण, खर्चाचे चलन आणि मोठे निर्णय मार्ग कसा बदलतात हे तुम्हाला दिसते.',
+    lead: "तुमच्याकडे काय आहे आणि तुमची देणी काय आहेत ते 38 पैकी कोणत्याही चलनात भरा, आणि तुम्ही ज्या चलनात खर्च करता त्यात तुमची निव्वळ संपत्ती पाहा. तुम्ही जे लिहिता ते तुमच्या ब्राउझरमध्येच राहते.",
+    useCases: [
+      "वर्षातून एकदा, किंवा मोठ्या निर्णयाआधी, आपली स्थिती एका आकड्यात पाहणे.",
+      "परदेशी गेल्यानंतर तुमच्या निव्वळ संपत्तीचा किती भाग अशा चलनात आहे ज्यात तुम्ही आता खर्च करत नाही, हे पाहणे.",
+      "जोडीदार किंवा सल्लागारासोबत चित्र शेअर करणे, हवे असल्यास रकमा आणि नावे लपवून.",
+    ],
+    plannerPoints: [
+      "तुमची खाती जतन राहतील, म्हणून सुरुवातीपासून न भरता तुम्ही फक्त शिल्लक बदलाल.",
+      "तुमच्या निव्वळ संपत्तीपैकी किती लवकर हाताशी येऊ शकते आणि किती अडकले आहे, ते तो दाखवेल.",
+    ],
     explainer: {
       heading: 'हिशेब कसा होतो',
       intro: 'प्रत्येक चलनासाठी कॅल्क्युलेटर तुमची मालमत्ता आणि देणी (liabilities) यांची निव्वळ रक्कम काढतो, आणि मग चालू विनिमय दरांनी (exchange rates) ती तुमच्या खर्चाच्या चलनात बदलतो. बदललेल्या या सर्व स्थितींची बेरीज म्हणजे एका चलनातील तुमची एकूण निव्वळ संपत्ती. त्या एकूण रकमेतील प्रत्येक चलनाचा हिस्सा म्हणजे त्या चलनातील एकवटलेली गुंतवणूक:',
@@ -1873,8 +1908,8 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
           rest: ' फक्त खर्चाचे चलन नसलेल्या चलनांना लागू होतात (ज्या चलनांमध्ये तुम्ही खर्च करत नाही). 20% पेक्षा कमी म्हणजे कमी, 20 ते 40% म्हणजे मध्यम, आणि 40% पेक्षा जास्त म्हणजे जास्त. हे पट्टे म्हणजे या साधनाची हिस्से गटांत मांडण्याची स्वतःची पद्धत आहे: ते कोणतेही मानक नाहीत आणि कोणताही निवाडा नाहीत. ते निव्वळ संपत्तीचा किती मोठा हिस्सा त्या चलनात आहे याचे वर्णन करतात, त्याबद्दल काय करावे याचे नाही. तुमच्या खर्चाच्या चलनाला कोणताही पट्टा दिला जात नाही.',
         },
         {
-          strong: 'निव्वळ विरुद्ध एकूण हिस्सा.',
-          rest: ' हिस्सा निव्वळ स्थितीवर मोजला जातो. परकीय चलनातील मोठ्या मालमत्तेला परकीय चलनातीलच मोठे कर्ज संतुलित करत असेल (उदाहरणार्थ USD मधील गहाण कर्ज आणि USD मधील बचत खाते), तर निव्वळ स्थिती लहान असते, पण दोन्ही बाजूंचा परकीय चलनातील एकूण हिस्सा खूप मोठा असतो. हे साधन निव्वळ स्थिती मोजते; प्रत्यक्षातील विनिमय दराच्या जोखमीचा अंदाज घेताना एकूण आकडे वेगळे विचारात घ्या.',
+          strong: "एकाच चलनातील कर्ज आणि बचत इथे एकमेकांना रद्द करतात.",
+          rest: " साधारण सारख्या रकमेचे USD गृहकर्ज आणि USD बचत USD मध्ये जवळजवळ शून्य दिसतात, तरीही त्यांपैकी प्रत्येक स्वतंत्रपणे विनिमय दरासोबत बदलत राहते.",
         },
         {
           strong: 'सर्व हिशेब तुमच्या डिव्हाइसवर होतो.',
@@ -2072,7 +2107,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       typeAria: 'प्रकार (ओळ {index})',
       valueError: 'ही रक्कम वाचता आली नाही. फक्त अंक भरा, उदा. 50000.',
       valuePlaceholder: 'उदा. 50000',
-      namePlaceholder: 'मालमत्तेचे/देण्याचे नाव',
+      namePlaceholder: "उदा. बचत खाते",
       asset: 'मालमत्ता',
       liability: 'देणे',
       removeTitle: 'काढा',
@@ -2113,7 +2148,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'मध्यम हिस्सा',
       labelLow: 'कमी हिस्सा',
       labelUnbanded: 'निव्वळ संपत्तीचा हिस्सा नाही',
-      disclaimer: 'हा कॅल्क्युलेटर चलनानुसार तुमच्या निव्वळ स्थितीचे गणिती हिस्से दाखवतो, अधिकृत संदर्भ दर वापरून, जे तुमच्या बँकेत किंवा ब्रोकरकडे मिळणाऱ्या दरांपेक्षा वेगळे असू शकतात. तो तुमच्या भविष्यातील खर्चाच्या योजना, कर-निवासाचा दर्जा (tax residency), जोखीम-बचावाच्या (hedging) रणनीती किंवा जोखीम सहनशीलता विचारात घेत नाही, आणि तो आर्थिक सल्ला नाही. वैयक्तिक सल्ल्यासाठी परवानाधारक आर्थिक सल्लागाराशी बोला.',
+      disclaimer: "तुमची निव्वळ संपत्ती चलनांमध्ये कशी विभागलेली आहे ते हे दाखवते, अधिकृत विनिमय दरांवर, जे तुमच्या बँकेच्या दरांपेक्षा वेगळे असू शकतात. तुमच्या योजना, तुम्ही कर कुठे भरता किंवा तुम्हाला किती जोखीम योग्य आहे, हे याला माहीत नसते. हा आर्थिक सल्ला नाही. वैयक्तिक सल्ल्यासाठी परवानाधारक आर्थिक सल्लागाराशी बोला.",
     },
     rec: {
       noRate: 'या पानावर {currency} च्या तुलनेत {code} चा संदर्भ दर नाही, त्यामुळे हे चलन एकूण रकमेत आणि हिश्श्यांमध्ये धरलेले नाही.',

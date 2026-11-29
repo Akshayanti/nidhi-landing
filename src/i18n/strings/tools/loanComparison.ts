@@ -75,8 +75,15 @@ export const loanComparisonEn = {
   },
   page: {
     /** Above the planner waitlist box: why the planner matters for this tool. */
-    plannerLine:
-      'The nidhi planner puts a loan like this next to everything else you own, owe, earn and spend, so you can compare the decision against your whole picture.',
+    useCases: [
+      "Comparing a bank's offer with a dealer's financing by total cost, not just the monthly payment.",
+      "Checking what refinancing would cost or save against keeping the loan you have, closing costs and any early repayment penalty included.",
+      "Seeing how much an extra payment each month would save, and how much sooner the loan ends.",
+    ],
+    plannerPoints: [
+      "The loan you choose will sit with your other debts, beside what you own.",
+      "It will show what buying a home with a mortgage does to your savings and retirement.",
+    ],
     breadcrumb: {
       home: 'Home',
       freeTools: 'Free tools',
@@ -92,7 +99,7 @@ export const loanComparisonEn = {
     lead: {
       before:
         'Plug in two to five lenders. See the monthly payment, payoff time, total amount paid, and APR: the one-number cost that folds the fee into the rate.',
-      wide: 'Watch where each payment splits between interest and principal. Multi-currency support for USD, EUR, GBP, INR, JPY, and more.',
+      wide: 'Watch where each payment splits between interest and principal.',
       after: 'Everything runs in your browser; nothing you type is sent anywhere.',
     },
     faq: {
@@ -182,8 +189,8 @@ export const loanComparisonEn = {
               a: 'Switch the rate type to “Fixed, then variable” in the “Rate structure” group, then enter the initial fixed period (e.g. 60 months for a rate fixed for five years) and the rate that takes effect after the fixed window. The amortization schedule is built at the initial rate up to the transition month and then recast: the remaining balance is re-amortized over the remaining contractual months at the subsequent rate, so the loan still pays off in the original term. The APR uses this schedule, with the rate you entered. When the rate changes, this calculator recalculates the payment so the loan still ends on its original term. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest. A real variable rate can also change many times; this shows one change.',
             },
             {
-              q: 'Why is the “Fixed, then variable” option disabled when I picked “Payoff months”?',
-              a: 'Fixed-then-variable loans need a fixed contractual term so the calculator can recast the payment at the rate transition. When you solve for “Payoff months” you are not providing a contractual term (you are providing a fixed monthly payment instead), so the recast is undefined. Switch “Solve for” to “Monthly payment” to enable the option.',
+              q: 'Why is the “Fixed, then variable” option disabled when I picked “Months to pay off”?',
+              a: 'Fixed-then-variable loans need a fixed contractual term so the calculator can recast the payment at the rate transition. When you work out “Months to pay off” you are not providing a contractual term (you are providing a fixed monthly payment instead), so the recast is undefined. Switch “Work out” to “Monthly payment” to enable the option.',
             },
           ],
         },
@@ -196,7 +203,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'What is the horizon analysis (“if I sell or refinance at...”)?',
-              a: 'Loans look very different at month 36 vs. month 360. The horizon tab asks: at the month you select, how much principal have you actually repaid, how much interest have you paid, what is the remaining balance, and what is the total cash you have spent so far (payments plus origination fees)? This view is useful if you expect to sell, move, or refinance well before the contractual end of the loan, because the offer with the lowest total cost over 360 months may not be the lowest-cost one if you exit at month 60.',
+              a: 'Loans look very different at month 36 vs. month 360. The “Selling early” tab asks: at the month you select, how much principal have you actually repaid, how much interest have you paid, what is the remaining balance, and what is the total cash you have spent so far (payments plus origination fees)? This view is useful if you expect to sell, move, or refinance well before the contractual end of the loan, because the offer with the lowest total cost over 360 months may not be the lowest-cost one if you exit at month 60.',
             },
             {
               q: 'How does the refinance scenario builder work?',
@@ -303,7 +310,7 @@ export const loanComparisonEn = {
       share: 'Copy shareable link',
       shareCopied: 'Link copied',
       shareTitle: 'Copy a link that includes all your loan details',
-      reset: 'Reset to defaults',
+      reset: 'Reset',
       resetTitle: 'Clear all data and start fresh',
       copiedBar: 'Link copied to clipboard',
       shareUrlAria: 'Shareable link URL',
@@ -341,14 +348,18 @@ export const loanComparisonEn = {
       name: 'Lender name',
       principal: 'Loan amount',
       rate: 'Annual interest rate (%)',
-      solveFor: 'Solve for',
+      solveFor: 'Work out',
       modeTerm: 'Monthly payment',
-      modePayment: 'Payoff months',
+      modePayment: 'Months to pay off',
       term: 'Term (months)',
       monthly: 'Monthly payment',
       requiredTitle: 'Required',
       foldSet: 'Filled in',
       foldNone: 'None',
+      /** The one row each card shows for its four optional groups. */
+      moreOptions: 'More options',
+      /** Beside "More options" while the card is untouched: what is inside, not "None". */
+      moreOptionsContents: "Rate type, fees, extra payments",
       statusHybrid: 'Fixed, then variable',
       statusFixed: 'Fixed rate',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -370,7 +381,7 @@ export const loanComparisonEn = {
       /** Split around the two `<em>`s, which repeat two labels above. */
       hybridHint: {
         before: 'Fixed-then-variable loans need a fixed term. Switch ',
-        solveFor: 'Solve for',
+        solveFor: 'Work out',
         mid: ' above to ',
         modeTerm: 'Monthly payment',
         after: ' to enable these fields.',
@@ -444,8 +455,10 @@ export const loanComparisonEn = {
       aprNa: 'n/a',
       /** Under a card's APR: the basis the figure is on. */
       aprBasis: 'Same basis as your rate',
-      /** Above the offers: why a lender's document can show a higher figure. */
+      /** Under the side-by-side table, folded: why a lender's document can show a higher figure. */
       aprDocs: 'Loan documents in the EU, the UK and some other countries compound the monthly charges, so the yearly figure on them (APRC, RPSN, TAE) is higher than the APR here for the same loan. The gap grows as the rate rises: 6.50% here is 6.70% there, and 20% is 21.94%.',
+      /** The fold's title, under the side-by-side table, that holds aprDocs. */
+      aprDocsSummary: 'Why your loan document may show a higher rate',
       aprFees: 'Includes fees',
       aprNoFees: 'No fees',
       totalPaid: 'Total paid',
@@ -487,7 +500,7 @@ export const loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Offers',
       monthlyPayment: 'Monthly payment',
-      monthsToPayoff: 'Months to payoff',
+      monthsToPayoff: 'Time to pay off',
       /** Under the side-by-side table. */
       aprNote: 'The APR in this table is on the same basis as your rate.',
       aprInclFees: 'APR (incl. fees)',
@@ -509,7 +522,7 @@ export const loanComparisonEn = {
         hint: 'Balance over time and how each payment splits',
       },
       horizon: {
-        label: 'Horizon',
+        label: 'Selling early',
         hint: 'Where you stand if you sell or refinance early',
       },
       refi: {
@@ -731,7 +744,7 @@ export const loanComparisonEn = {
         termMin: 'Enter a term of at least one month.',
         termMax: 'Term cannot exceed {months} months.',
         paymentEnter: 'Enter a monthly payment greater than zero.',
-        hybridMode: 'Fixed-then-variable loans need a fixed term: under “Solve for”, choose “Monthly payment”.',
+        hybridMode: 'Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.',
         refiOriginal: 'Original loan is invalid; cannot compute refinance.',
         /** An optional box of the offer holds something that is not a number. Never quotes what was typed. */
         optionalUnreadable: 'One of the optional boxes cannot be read. Use digits only, or clear the box.',
@@ -823,8 +836,15 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      'nidhi प्लानर ऐसे लोन को आपकी बाकी संपत्ति, कर्ज़, कमाई और खर्च के साथ रखकर दिखाता है, ताकि आप फ़ैसले की तुलना अपनी पूरी तस्वीर से कर सकें।',
+    useCases: [
+      "बैंक के ऑफ़र और डीलर की फ़ाइनेंसिंग की तुलना कुल लागत से करना, सिर्फ़ मासिक किस्त से नहीं।",
+      "यह देखना कि रीफ़ाइनेंस करने से मौजूदा लोन रखने के मुकाबले कितना खर्च या बचत होगी, क्लोज़िंग खर्च और समय से पहले चुकाने का कोई जुर्माना मिलाकर।",
+      "यह देखना कि हर महीने थोड़ा ज़्यादा चुकाने से कितनी बचत होगी, और लोन कितनी जल्दी ख़त्म होगा।",
+    ],
+    plannerPoints: [
+      "आपका चुना हुआ लोन आपके बाकी कर्ज़ों के साथ, आपकी संपत्ति के बगल में रहेगा।",
+      "यह दिखाएगा कि होम लोन लेकर घर ख़रीदने से आपकी बचत और रिटायरमेंट पर क्या असर पड़ता है।",
+    ],
     breadcrumb: {
       home: 'होम',
       freeTools: 'मुफ़्त टूल',
@@ -838,7 +858,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     lead: {
       before:
         'दो से पाँच लोन ऑफ़र भर दें। मासिक किस्त, चुकाने का समय, कुल चुकाई जाने वाली राशि और APR देखें: वह एक आँकड़ा जो शुल्क को भी दर में जोड़ देता है।',
-      wide: 'देखें कि हर किस्त ब्याज और मूलधन में कैसे बँटती है। INR, USD, EUR, GBP, JPY और अन्य मुद्राओं का सपोर्ट।',
+      wide: 'देखें कि हर किस्त ब्याज और मूलधन में कैसे बँटती है।',
       after: 'सब कुछ आपके ब्राउज़र में चलता है; आपका टाइप किया कुछ भी कहीं नहीं भेजा जाता।',
     },
     faq: {
@@ -1041,7 +1061,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       share: 'शेयर करने योग्य लिंक कॉपी करें',
       shareCopied: 'लिंक कॉपी हो गया',
       shareTitle: 'ऐसा लिंक कॉपी करें जिसमें आपके लोन की सारी जानकारी हो',
-      reset: 'शुरुआती हालत पर लौटें',
+      reset: 'रीसेट करें',
       resetTitle: 'सारा डेटा मिटाकर नए सिरे से शुरू करें',
       copiedBar: 'लिंक क्लिपबोर्ड पर कॉपी हो गया',
       shareUrlAria: 'शेयर करने योग्य लिंक का पता',
@@ -1078,6 +1098,8 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       requiredTitle: 'ज़रूरी',
       foldSet: 'भरा हुआ',
       foldNone: 'कुछ नहीं',
+      moreOptions: 'और विकल्प',
+      moreOptionsContents: "ब्याज दर का प्रकार, फ़ीस, अतिरिक्त भुगतान",
       statusHybrid: 'पहले तय, फिर बदलती',
       statusFixed: 'तय दर',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -1167,8 +1189,9 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       aprNa: 'लागू नहीं',
       /** Under a card's APR: the basis the figure is on. */
       aprBasis: 'आपकी दर वाले हिसाब से ही',
-      /** Above the offers: why a lender's document can show a higher figure. */
+      /** Under the side-by-side table, folded: why a lender's document can show a higher figure. */
       aprDocs: 'यूरोपीय संघ, ब्रिटेन और कुछ दूसरे देशों के लोन के काग़ज़ों में हर महीने के ब्याज पर चक्रवृद्धि (compounding) जोड़ी जाती है, इसलिए उसी लोन के लिए उन पर लिखा सालाना आँकड़ा (APRC, RPSN, TAE) यहाँ के APR से ऊँचा होता है। दर जितनी ऊँची, फ़र्क उतना बड़ा: यहाँ का 6.50% वहाँ 6.70% होता है, और 20% वहाँ 21.94%।',
+      aprDocsSummary: 'आपके लोन के काग़ज़ों में दर ज़्यादा क्यों दिख सकती है',
       aprFees: 'शुल्क जुड़ा हुआ',
       aprNoFees: 'कोई शुल्क नहीं',
       totalPaid: 'कुल चुकाया',
@@ -1200,7 +1223,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'ऑफ़र',
       monthlyPayment: 'मासिक किस्त',
-      monthsToPayoff: 'चुकाने के महीने',
+      monthsToPayoff: 'चुकाने में लगने वाला समय',
       /** Under the side-by-side table. */
       aprNote: 'इस तालिका का APR आपकी दर वाले हिसाब से ही है।',
       aprInclFees: 'APR (शुल्क समेत)',
@@ -1221,7 +1244,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
         hint: 'समय के साथ बकाया, और हर किस्त का बँटवारा',
       },
       horizon: {
-        label: 'हॉराइज़न',
+        label: 'जल्दी बेचने पर',
         hint: 'जल्दी बेचने या रीफ़ाइनेंस करने पर आप कहाँ होंगे',
       },
       refi: {
@@ -1481,8 +1504,15 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      'El planificador de nidhi pone un préstamo así junto a todo lo demás que tienes, debes, ganas y gastas, para que puedas comparar la decisión con tu situación completa.',
+    useCases: [
+      "Comparar la oferta de un banco con la financiación de un concesionario por el costo total, no solo por la cuota mensual.",
+      "Ver cuánto costaría o ahorraría refinanciar frente a mantener el préstamo que tienes, con los gastos de cierre y cualquier penalización por amortización anticipada incluidos.",
+      "Ver cuánto ahorraría un pago extra cada mes y cuánto antes terminaría el préstamo.",
+    ],
+    plannerPoints: [
+      "El préstamo que elijas estará junto a tus otras deudas, al lado de lo que tienes.",
+      "Mostrará qué supone para tus ahorros y tu jubilación comprar una vivienda con hipoteca.",
+    ],
     breadcrumb: {
       home: 'Inicio',
       freeTools: 'Herramientas gratuitas',
@@ -1496,7 +1526,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     lead: {
       before:
         'Añade de dos a cinco entidades financieras. Verás la cuota mensual, el tiempo hasta liquidar el préstamo, el total pagado y el APR: la cifra única de costo que incorpora la comisión a la tasa.',
-      wide: 'Observa cómo se reparte cada cuota entre intereses y capital. Compatible con USD, EUR, GBP, INR, JPY y más monedas.',
+      wide: 'Observa cómo se reparte cada cuota entre intereses y capital.',
       after: 'Todo funciona en tu navegador; nada de lo que escribes se envía a ninguna parte.',
     },
     faq: {
@@ -1599,7 +1629,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
             },
             {
               q: '¿Qué es el análisis por horizonte («si vendo o refinancio en...»)?',
-              a: 'Un préstamo se ve muy distinto en el mes 36 que en el mes 360. La pestaña Horizonte pregunta: en el mes que elijas, ¿cuánto capital has devuelto realmente, cuántos intereses has pagado, cuál es el saldo pendiente y cuánto dinero has desembolsado en total hasta ese momento (cuotas más comisión de apertura)? Esta vista es útil si prevés vender, mudarte o refinanciar bastante antes del final contractual del préstamo, porque la oferta con el menor costo total a 360 meses puede no ser la de menor costo si sales en el mes 60.',
+              a: 'Un préstamo se ve muy distinto en el mes 36 que en el mes 360. La pestaña «Vender antes» pregunta: en el mes que elijas, ¿cuánto capital has devuelto realmente, cuántos intereses has pagado, cuál es el saldo pendiente y cuánto dinero has desembolsado en total hasta ese momento (cuotas más comisión de apertura)? Esta vista es útil si prevés vender, mudarte o refinanciar bastante antes del final contractual del préstamo, porque la oferta con el menor costo total a 360 meses puede no ser la de menor costo si sales en el mes 60.',
             },
             {
               q: '¿Cómo funciona el escenario de refinanciación?',
@@ -1699,7 +1729,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       share: 'Copiar enlace para compartir',
       shareCopied: 'Enlace copiado',
       shareTitle: 'Copia un enlace que incluye todos los datos de tus préstamos',
-      reset: 'Restablecer valores predeterminados',
+      reset: 'Restablecer',
       resetTitle: 'Borra todos los datos y empieza de cero',
       copiedBar: 'Enlace copiado al portapapeles',
       shareUrlAria: 'Dirección del enlace para compartir',
@@ -1736,6 +1766,8 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       requiredTitle: 'Obligatorio',
       foldSet: 'Con datos',
       foldNone: 'Nada',
+      moreOptions: 'Más opciones',
+      moreOptionsContents: "Tipo de interés, comisiones, pagos extra",
       statusHybrid: 'Fija y luego variable',
       statusFixed: 'Tasa fija',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -1825,8 +1857,9 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       aprNa: 'n. d.',
       /** Under a card's APR: the basis the figure is on. */
       aprBasis: 'La misma base que tu tasa',
-      /** Above the offers: why a lender's document can show a higher figure. */
+      /** Under the side-by-side table, folded: why a lender's document can show a higher figure. */
       aprDocs: 'Los documentos de préstamo de la UE, el Reino Unido y algunos otros países capitalizan los cargos mensuales, así que la cifra anual que muestran (TAE, APRC, RPSN) es más alta que el APR de aquí para el mismo préstamo. La diferencia crece con la tasa: un 6,50 % aquí es un 6,70 % allí, y un 20 % es un 21,94 %.',
+      aprDocsSummary: 'Por qué tu contrato puede mostrar una tasa más alta',
       aprFees: 'Incluye comisiones',
       aprNoFees: 'Sin comisiones',
       totalPaid: 'Total pagado',
@@ -1858,7 +1891,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Ofertas',
       monthlyPayment: 'Cuota mensual',
-      monthsToPayoff: 'Meses hasta liquidar',
+      monthsToPayoff: 'Tiempo hasta liquidar',
       /** Under the side-by-side table. */
       aprNote: 'El APR de esta tabla tiene la misma base que tu tasa.',
       aprInclFees: 'APR (con comisiones)',
@@ -1879,7 +1912,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
         hint: 'Saldo pendiente a lo largo del tiempo y reparto de cada cuota',
       },
       horizon: {
-        label: 'Horizonte',
+        label: 'Vender antes',
         hint: 'Tu situación si vendes o refinancias antes',
       },
       refi: {
@@ -2138,8 +2171,15 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      'Plánovač nidhi postaví takový úvěr vedle všeho ostatního, co vlastníte, dlužíte, vyděláváte a utrácíte, aby šlo rozhodnutí porovnat s celým obrazem vašich financí.',
+    useCases: [
+      "Porovnat nabídku banky s financováním od prodejce podle celkových nákladů, nejen podle měsíční splátky.",
+      "Zjistit, kolik by refinancování stálo nebo ušetřilo proti ponechání současného úvěru, včetně poplatků za uzavření a případné sankce za předčasné splacení.",
+      "Zjistit, kolik ušetří mimořádná splátka každý měsíc a o kolik dřív úvěr skončí.",
+    ],
+    plannerPoints: [
+      "Zvolený úvěr bude u vašich dalších dluhů, vedle toho, co vlastníte.",
+      "Ukáže, co s vašimi úsporami a důchodem udělá koupě bydlení s hypotékou.",
+    ],
     breadcrumb: {
       home: 'Domů',
       freeTools: 'Nástroje zdarma',
@@ -2153,7 +2193,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     lead: {
       before:
         'Zadejte dva až pět poskytovatelů. Uvidíte měsíční splátku, dobu splácení, celkem zaplacenou částku a APR, tedy jedno číslo nákladů, které zahrnuje poplatek do sazby.',
-      wide: 'Podívejte se, jak se každá splátka dělí mezi úrok a jistinu. Podpora více měn: USD, EUR, GBP, INR, JPY a další.',
+      wide: 'Podívejte se, jak se každá splátka dělí mezi úrok a jistinu.',
       after: 'Vše běží ve vašem prohlížeči; nic, co zadáte, se nikam neposílá.',
     },
     faq: {
@@ -2256,7 +2296,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
             },
             {
               q: 'Co je analýza horizontu („pokud prodám nebo refinancuji v...“)?',
-              a: 'Úvěry vypadají v 36. měsíci úplně jinak než ve 360. měsíci. Záložka „Horizont“ se ptá: ve zvoleném měsíci, kolik jistiny je skutečně splaceno, kolik úroků zaplaceno, jaká je zbývající jistina a kolik peněz celkem už odešlo (splátky plus poplatky za sjednání)? Tento pohled se hodí, pokud čekáte, že prodáte, přestěhujete se nebo budete refinancovat dlouho před smluvním koncem úvěru, protože nabídka s nejnižšími celkovými náklady za 360 měsíců nemusí být nejlevnější, pokud úvěr ukončíte v 60. měsíci.',
+              a: 'Úvěry vypadají v 36. měsíci úplně jinak než ve 360. měsíci. Záložka „Dřívější prodej“ se ptá: ve zvoleném měsíci, kolik jistiny je skutečně splaceno, kolik úroků zaplaceno, jaká je zbývající jistina a kolik peněz celkem už odešlo (splátky plus poplatky za sjednání)? Tento pohled se hodí, pokud čekáte, že prodáte, přestěhujete se nebo budete refinancovat dlouho před smluvním koncem úvěru, protože nabídka s nejnižšími celkovými náklady za 360 měsíců nemusí být nejlevnější, pokud úvěr ukončíte v 60. měsíci.',
             },
             {
               q: 'Jak funguje scénář refinancování?',
@@ -2356,7 +2396,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       share: 'Kopírovat odkaz ke sdílení',
       shareCopied: 'Odkaz zkopírován',
       shareTitle: 'Zkopírovat odkaz, který obsahuje všechny údaje o úvěrech',
-      reset: 'Obnovit výchozí hodnoty',
+      reset: 'Obnovit výchozí',
       resetTitle: 'Smazat všechna data a začít znovu',
       copiedBar: 'Odkaz zkopírován do schránky',
       shareUrlAria: 'Adresa odkazu ke sdílení',
@@ -2393,6 +2433,8 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       requiredTitle: 'Povinné',
       foldSet: 'Vyplněno',
       foldNone: 'Nic',
+      moreOptions: 'Další možnosti',
+      moreOptionsContents: "Typ sazby, poplatky, mimořádné splátky",
       statusHybrid: 'Pevná, pak pohyblivá',
       statusFixed: 'Pevná sazba',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -2482,8 +2524,9 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       aprNa: 'není k dispozici',
       /** Under a card's APR: the basis the figure is on. */
       aprBasis: 'Stejný základ jako vaše sazba',
-      /** Above the offers: why a lender's document can show a higher figure. */
+      /** Under the side-by-side table, folded: why a lender's document can show a higher figure. */
       aprDocs: 'Úvěrové dokumenty v EU, ve Spojeném království a v některých dalších zemích počítají se složeným úročením měsíčních nákladů, takže roční číslo, které uvádějí (RPSN, APRC, TAE), je u stejného úvěru vyšší než APR tady. Rozdíl roste se sazbou: 6,50 % tady je 6,70 % tam a 20 % je 21,94 %.',
+      aprDocsSummary: 'Proč může smlouva o úvěru ukazovat vyšší sazbu',
       aprFees: 'Včetně poplatků',
       aprNoFees: 'Bez poplatků',
       totalPaid: 'Zaplaceno celkem',
@@ -2515,7 +2558,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Nabídky',
       monthlyPayment: 'Měsíční splátka',
-      monthsToPayoff: 'Měsíce do splacení',
+      monthsToPayoff: 'Doba do splacení',
       /** Under the side-by-side table. */
       aprNote: 'APR v této tabulce má stejný základ jako vaše sazba.',
       aprInclFees: 'APR (vč. poplatků)',
@@ -2536,7 +2579,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
         hint: 'Zbývající jistina v čase a rozdělení každé splátky',
       },
       horizon: {
-        label: 'Horizont',
+        label: 'Dřívější prodej',
         hint: 'Kde stojíte, pokud prodáte nebo refinancujete dřív',
       },
       refi: {
@@ -2778,8 +2821,15 @@ export const loanComparisonMr: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      'nidhi प्लॅनर असे कर्ज तुमची इतर मालमत्ता, देणी, उत्पन्न आणि खर्च यांच्या शेजारी ठेवून दाखवतो, म्हणजे तुम्ही तो निर्णय तुमच्या संपूर्ण चित्राशी तुलना करून पाहू शकाल.',
+    useCases: [
+      "बँकेची ऑफर आणि डीलरचे फायनान्सिंग यांची एकूण खर्चावरून तुलना करणे, फक्त मासिक हप्त्यावरून नाही.",
+      "सध्याचे कर्ज ठेवण्याच्या तुलनेत रीफायनान्स केल्यास किती खर्च किंवा बचत होईल हे पाहणे, क्लोजिंग खर्च आणि मुदतीपूर्वी फेडण्याचा कोणताही दंड धरून.",
+      "दर महिन्याला थोडे जास्त फेडल्यास किती बचत होईल, आणि कर्ज किती लवकर संपेल हे पाहणे.",
+    ],
+    plannerPoints: [
+      "तुम्ही निवडलेले कर्ज तुमच्या इतर कर्जांसोबत, तुमच्या मालमत्तेशेजारी असेल.",
+      "गृहकर्ज घेऊन घर घेतल्यास तुमच्या बचतीवर आणि निवृत्तीवर काय परिणाम होतो, ते तो दाखवेल.",
+    ],
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
       freeTools: 'मोफत साधने',
@@ -2792,7 +2842,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
     },
     lead: {
       before: 'दोन ते पाच कर्जदात्यांची माहिती भरा. मासिक हप्ता, परतफेडीचा काळ, भरलेली एकूण रक्कम आणि APR पाहा; APR म्हणजे शुल्क व्याजदरात सामावून घेणारा एकाच आकड्यातील खर्च.',
-      wide: 'प्रत्येक हप्ता व्याज आणि मुद्दल यांच्यात कसा विभागला जातो ते पाहा. INR, USD, EUR, GBP, JPY आणि आणखी चलनांची सोय.',
+      wide: 'प्रत्येक हप्ता व्याज आणि मुद्दल यांच्यात कसा विभागला जातो ते पाहा.',
       after: 'सगळे तुमच्या ब्राउझरमध्ये चालते; तुम्ही लिहिलेले काहीही कुठेही पाठवले जात नाही.',
     },
     faq: {
@@ -2895,7 +2945,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
             },
             {
               q: 'कालावधीचे विश्लेषण (“तुम्ही … महिन्याला विकले किंवा पुनर्वित्त केले तर”) म्हणजे काय?',
-              a: 'कर्जे 36 व्या महिन्यात आणि 360 व्या महिन्यात खूप वेगळी दिसतात. कालावधीचा टॅब विचारतो: तुम्ही निवडलेल्या महिन्यात तुम्ही प्रत्यक्षात किती मुद्दल फेडले आहे, किती व्याज भरले आहे, बाकी कर्ज किती आहे, आणि आत्तापर्यंत एकूण किती पैसे खर्च झाले आहेत (हप्ते आणि कर्जप्रक्रिया शुल्क)? कराराची मुदत संपण्याच्या खूप आधी तुम्ही विक्री करण्याची, स्थलांतराची किंवा पुनर्वित्ताची शक्यता असेल, तर हा दृष्टिकोन उपयोगी पडतो, कारण 360 महिन्यांत सर्वात कमी एकूण खर्च असलेली ऑफर 60 व्या महिन्यात बाहेर पडल्यास सर्वात कमी खर्चाची असेलच असे नाही.',
+              a: 'कर्जे 36 व्या महिन्यात आणि 360 व्या महिन्यात खूप वेगळी दिसतात. “लवकर विकल्यास” हा टॅब विचारतो: तुम्ही निवडलेल्या महिन्यात तुम्ही प्रत्यक्षात किती मुद्दल फेडले आहे, किती व्याज भरले आहे, बाकी कर्ज किती आहे, आणि आत्तापर्यंत एकूण किती पैसे खर्च झाले आहेत (हप्ते आणि कर्जप्रक्रिया शुल्क)? कराराची मुदत संपण्याच्या खूप आधी तुम्ही विक्री करण्याची, स्थलांतराची किंवा पुनर्वित्ताची शक्यता असेल, तर हा दृष्टिकोन उपयोगी पडतो, कारण 360 महिन्यांत सर्वात कमी एकूण खर्च असलेली ऑफर 60 व्या महिन्यात बाहेर पडल्यास सर्वात कमी खर्चाची असेलच असे नाही.',
             },
             {
               q: 'पुनर्वित्त परिदृश्य कसे काम करते?',
@@ -2995,7 +3045,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       share: 'शेअर करण्याची लिंक कॉपी करा',
       shareCopied: 'लिंक कॉपी झाली',
       shareTitle: 'तुमच्या कर्जांचा सर्व तपशील असलेली लिंक कॉपी करा',
-      reset: 'पूर्वनिश्चित मूल्ये परत आणा',
+      reset: 'रीसेट करा',
       resetTitle: 'सगळा डेटा पुसून नव्याने सुरुवात करा',
       copiedBar: 'लिंक क्लिपबोर्डवर कॉपी झाली',
       shareUrlAria: 'शेअर करता येणाऱ्या लिंकचा URL',
@@ -3032,6 +3082,8 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       requiredTitle: 'आवश्यक',
       foldSet: 'भरलेले',
       foldNone: 'काही नाही',
+      moreOptions: 'आणखी पर्याय',
+      moreOptionsContents: "व्याजदराचा प्रकार, शुल्क, जादा हप्ते",
       statusHybrid: 'आधी ठरावीक, मग बदलता',
       statusFixed: 'ठरावीक दर',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -3118,8 +3170,9 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       aprNa: 'लागू नाही',
       /** Under a card's APR: the basis the figure is on. */
       aprBasis: 'तुमच्या दराच्याच आधारावर',
-      /** Above the offers: why a lender's document can show a higher figure. */
+      /** Under the side-by-side table, folded: why a lender's document can show a higher figure. */
       aprDocs: 'युरोपियन युनियन, UK आणि इतर काही देशांतील कर्जाच्या कागदपत्रांत मासिक व्याजावर चक्रवाढ धरली जाते, त्यामुळे त्याच कर्जासाठी त्यांवरचा वार्षिक आकडा (APRC, RPSN, TAE) इथल्या APR पेक्षा जास्त असतो. दर जितका जास्त, तितका फरक मोठा: इथला 6.50% तिथे 6.70% होतो, आणि 20% तिथे 21.94%.',
+      aprDocsSummary: 'तुमच्या कर्जाच्या कागदपत्रांवर दर जास्त का दिसू शकतो',
       aprFees: 'शुल्कासह',
       aprNoFees: 'शुल्क नाही',
       totalPaid: 'एकूण भरलेले',
@@ -3151,7 +3204,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'ऑफर',
       monthlyPayment: 'मासिक हप्ता',
-      monthsToPayoff: 'परतफेडीपर्यंतचे महिने',
+      monthsToPayoff: 'परतफेडीला लागणारा वेळ',
       /** Under the side-by-side table. */
       aprNote: 'या तक्त्यातील APR तुमच्या दराच्याच आधारावर आहे.',
       aprInclFees: 'APR (शुल्कासह)',
@@ -3172,7 +3225,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
         hint: 'काळानुसार बाकी कर्ज आणि प्रत्येक हप्त्याची विभागणी',
       },
       horizon: {
-        label: 'कालावधी',
+        label: 'लवकर विकल्यास',
         hint: 'लवकर विकले किंवा पुनर्वित्त केले तर तुमची स्थिती काय',
       },
       refi: {

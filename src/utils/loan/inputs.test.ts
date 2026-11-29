@@ -886,7 +886,7 @@ describe('the month of a rate change is a whole month, and one at or past the te
 describe('a rate that changes needs the month of the change and the later rate (issue 818)', () => {
   // The first example offer: 250,000 at 6.5% over 360 months, 568,861.58 in all at a fixed rate.
   const changing = { principal: '250000', annualRatePct: '6.5', modeKind: 'term' as const, termMonths: '360', rateKind: 'hybrid' as const, initialFixedMonths: '60', subsequentRatePct: '9' };
-  const NEEDS_TERM = 'Fixed-then-variable loans need a fixed term: under “Solve for”, choose “Monthly payment”.';
+  const NEEDS_TERM = 'Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.';
 
   it('with the later rate left empty the offer is an error with no schedule, where it used to total 568,861.58 at the starting rate', () => {
     const blank = computeFromInput(vendor({ ...changing, subsequentRatePct: '' }), 'EUR');

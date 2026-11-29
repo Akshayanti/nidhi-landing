@@ -1,6 +1,6 @@
 /**
  * How many people are waiting for a beta invite, for the line under the
- * waitlist box's heading ("12 people are waiting for a beta invite."). How it
+ * waitlist box's heading ("20+ people are waiting for a beta invite."). How it
  * is read, and why it is safe, is in listCount.ts: once per build, with the
  * WAITLIST_COUNT_TOKEN secret, from the waitlist script's `count` action
  * (scripts/waitlist.gs), which answers with one number: the distinct valid
@@ -14,28 +14,24 @@ import { askListCount, parseCountAnswer } from './listCount.ts';
 
 export { parseCountAnswer };
 
-/** Up to here the exact number is shown. */
-export const WAITLIST_EXACT_BELOW = 20;
-/** From WAITLIST_EXACT_BELOW to here the number is rounded down to a multiple of 5. */
+/**
+ * Below here no line is shown. A handful of people waiting reads as an empty
+ * room, not as company, so the line waits for a number that helps, as the
+ * newsletter's does.
+ */
+export const WAITLIST_SHOWN_FROM = 20;
+/** From WAITLIST_SHOWN_FROM to here the number is rounded down to a multiple of 5. */
 export const WAITLIST_FIVES_BELOW = 50;
 
-/** What the line shows: the number, and whether it is a rounded-down "n+". */
-export interface ShownWaitlistCount {
-  n: number;
-  atLeast: boolean;
-}
-
 /**
- * What the page may show, or null for no line. Small totals are exact so the
- * line can start from the first person; larger ones are rounded down, never
- * up, so the page never claims more people than there are. The newsletter's
- * line keeps its own rule (shownListCount in listCount.ts).
+ * The number the page may show as "n+", or null for no line. Rounded down,
+ * never up, so the page never claims more people than there are. The
+ * newsletter's line keeps its own rule (shownListCount in listCount.ts).
  */
-export function shownWaitlistCount(count: number | null): ShownWaitlistCount | null {
-  if (count === null || count < 1) return null;
-  if (count < WAITLIST_EXACT_BELOW) return { n: count, atLeast: false };
+export function shownWaitlistCount(count: number | null): number | null {
+  if (count === null || count < WAITLIST_SHOWN_FROM) return null;
   const step = count < WAITLIST_FIVES_BELOW ? 5 : 10;
-  return { n: Math.floor(count / step) * step, atLeast: true };
+  return Math.floor(count / step) * step;
 }
 
 let once: Promise<number | null> | undefined;

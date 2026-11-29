@@ -200,6 +200,7 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
 >
   <ToolStateGuard slot="head" globalName={SHARED_STATE_GLOBAL} keyPattern={STATE_KEY_PATTERN} />
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: strings.useCases }}
     locale={locale}
     breadcrumb={strings.breadcrumb}
     eyebrow={strings.eyebrow}
@@ -236,10 +237,12 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
       )}
     </aside>
 
-    <ToolWaitlist locale={locale} line={strings.plannerLine} />
+    <ToolWaitlist locale={locale} points={strings.plannerPoints} />
 
-    <section class="toolp-panel" aria-labelledby="toolp-source-h">
-      <h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2>
+    {/* Folded, as the other method folds are: the sources stay one tap away
+        without filling the page (owner, Nov 29 2026). */}
+    <details class="toolp-panel">
+      <summary class="disclosure"><h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2></summary>
       <p class="toolp-source">
         {strings.source.before}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.link}</a>{t(strings.source.after, figures)}
       </p>
@@ -249,7 +252,7 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
       <p class="toolp-source">
         {t(strings.sourceMonthlyWorldBank.before, figures)}<a href="https://datacatalog.worldbank.org/search/dataset/0037798/global-economic-monitor" target="_blank" rel="noopener noreferrer" lang="en">Global Economic Monitor</a>{t(strings.sourceMonthlyWorldBank.after, figures)}
       </p>
-    </section>
+    </details>
   </ToolPageShell>
 </BaseLayout>
 

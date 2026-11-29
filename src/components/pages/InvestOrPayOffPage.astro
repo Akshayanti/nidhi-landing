@@ -153,6 +153,9 @@ const faqSchema = {
 // The English page shows the tool's own share image; a translated page keeps
 // the English brand card (#743, docs/brand-identity.md).
 const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en').freeHub.tools.investOrPayOff.title, 'A free tool from nidhi.') : undefined;
+
+/** The limits shown by name before the fold: the four that most often outweigh the result. */
+const KEY_LEAVES_OUT = ['match', 'several', 'buffer', 'access'] as const;
 ---
 
 <BaseLayout
@@ -173,6 +176,7 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
       effect runs only once the page is interactive, which can be later. */}
   <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: strings.useCases }}
     locale={locale}
     breadcrumb={strings.breadcrumb}
     eyebrow={strings.eyebrow}
@@ -199,11 +203,21 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
     <aside class="toolp-panel toolp-notes" aria-labelledby="toolp-leaves-h">
       <h2 id="toolp-leaves-h" class="toolp-sectionTitle">{strings.leavesOut.heading}</h2>
       <p class="iopp-intro">{strings.leavesOut.intro}</p>
-      <ul>
-        {Object.values(strings.leavesOut.items).map((item) => (
-          <li><strong>{item.lead}</strong>{item.rest}</li>
+      {/* The four that most often outweigh the result, by name; every item,
+          with why it matters, opens below (owner, Nov 29 2026). */}
+      <ul class="iopp-key">
+        {KEY_LEAVES_OUT.map((key) => (
+          <li><strong>{strings.leavesOut.items[key].lead.trim()}</strong></li>
         ))}
       </ul>
+      <details class="iopp-more">
+        <summary class="disclosure">{strings.leavesOut.more}</summary>
+        <ul>
+          {Object.values(strings.leavesOut.items).map((item) => (
+            <li><strong>{item.lead}</strong>{item.rest}</li>
+          ))}
+        </ul>
+      </details>
       <p class="iopp-intro">{strings.leavesOut.notAdvice}</p>
       {lessonPublished && (
         <p class="toolp-lesson">
@@ -212,25 +226,27 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
       )}
     </aside>
 
-    <ToolWaitlist locale={locale} line={strings.plannerLine} />
+    <ToolWaitlist locale={locale} points={strings.plannerPoints} />
 
-    <section class="toolp-panel" aria-labelledby="toolp-method-h">
-      <h2 id="toolp-method-h" class="toolp-sectionTitle">{strings.method.heading}</h2>
+    {/* The method and the sources fold, as the questions do: the page ends
+        on the result and its caveats, with the workings one tap away. */}
+    <details class="toolp-panel">
+      <summary class="disclosure"><h2 id="toolp-method-h" class="toolp-sectionTitle">{strings.method.heading}</h2></summary>
       <ul>
         {Object.values(strings.method.items).map((item) => (
           <li><strong>{item.lead}</strong>{t(item.rest, figures)}</li>
         ))}
       </ul>
       <p class="iopp-intro">{strings.method.limits}</p>
-    </section>
+    </details>
 
-    <section class="toolp-panel" aria-labelledby="toolp-source-h">
-      <h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2>
+    <details class="toolp-panel">
+      <summary class="disclosure"><h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2></summary>
       <p class="toolp-source">
         {strings.source.inflationBefore}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.inflationLink}</a>{t(strings.source.inflationAfter, figures)}
       </p>
       <p class="toolp-source">{strings.source.returns}</p>
-    </section>
+    </details>
   </ToolPageShell>
 </BaseLayout>
 
@@ -248,5 +264,25 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
   }
   .toolp-source {
     margin: 0 0 var(--space-2);
+  }
+  /* The four named limits: one line each, no explanation until the fold opens. */
+  .iopp-key li {
+    margin-bottom: var(--space-1);
+  }
+  .iopp-more {
+    margin: 0 0 var(--space-3);
+  }
+  .iopp-more > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--color-deep-blue);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--text-ui);
+  }
+  .iopp-more > ul {
+    margin-top: var(--space-2);
   }
 </style>

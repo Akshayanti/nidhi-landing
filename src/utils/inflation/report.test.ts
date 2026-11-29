@@ -69,7 +69,7 @@ describe('inflation printed report', () => {
       caption: undefined,
       head: ['Item', 'Value'],
       rows: [
-        ['Question', 'Cost later'],
+        ['Question', 'What will it cost later?'],
         ['What it costs today', money(1000)],
         ['Inflation, % a year', { n: 10, fmt: 'decimal2' }],
         ['Years from now', whole(2)],

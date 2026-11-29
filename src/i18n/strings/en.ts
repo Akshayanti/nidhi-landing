@@ -86,7 +86,7 @@ export const en = {
     buttons: { tools: 'Free tools', learn: 'Learn' },
     /** The wording every surface uses, unless `menu` overrides it. */
     items: {
-      blog: 'Learning path',
+      blog: 'Lessons',
       blogTopics: 'Browse topics',
       glossary: 'Glossary',
       learnEditorial: 'How lessons are written',
@@ -128,7 +128,7 @@ export const en = {
       connect: 'Connect',
     },
     links: {
-      blog: 'Learning path',
+      blog: 'Lessons',
       blogTopics: 'Browse topics',
       glossary: 'Glossary',
       multiCurrencyNetWorth: 'Net worth calculator',
@@ -151,7 +151,7 @@ export const en = {
     disclaimerShort:
       'nidhi provides educational information and tools to help you understand your money. It is not a licensed financial adviser.',
     disclaimerLong:
-      "The content and tools are educational and shouldn't be treated as professional financial, investment, or tax advice. Past performance of any investment is not indicative of future results. For decisions that matter, consult a qualified professional.",
+      "The content and tools are educational and shouldn't be treated as professional financial, investment, or tax advice. Past performance of any investment is not indicative of future results.",
     copyright: '© {year} nidhi. All rights reserved.',
   },
 
@@ -630,6 +630,14 @@ export const en = {
     },
     title: "The planner beta",
     lead: "I'm building a planner for real lives: what you own, owe, earn and expect to spend in one place, in one currency or several, projected forward with the assumptions shown. The beta is free and is planned to open in January 2027. Access may open earlier, in stages.",
+    inHeading: "What's in the planner",
+    /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
+    in: {
+      netWorth: "Your net worth today, in every currency you hold, and how much of it sits in each. Then projected years ahead, with the assumptions on screen.",
+      stop: "The year your savings could cover your spending at your current savings rate, under the assumptions you enter, and how much more each month would bring it closer.",
+      whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
+      not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
+    },
     getHeading: "What beta testers get",
     get: {
       during: "The paid features are free during the beta.",
@@ -709,7 +717,9 @@ export const en = {
     },
     eyebrow: 'Free tools',
     title: 'Free personal finance tools that run in your browser.',
-    lead: 'No signup or account needed, and what you type into a calculator stays in your browser. Every calculator below runs entirely in your browser, with the latest official exchange rates where currency conversion is needed. Built for expats, cross-border savers, and anyone who has outgrown a spreadsheet.',
+    lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
+    /** Under the tool cards: the planner, with a link to /beta/. */
+    planner: { text: "Each tool answers one question. The planner is being built to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'One currency or several',
@@ -719,7 +729,7 @@ export const en = {
       loanComparison: {
         kicker: 'Borrowing decisions',
         title: 'Loan comparison',
-        desc: 'Compare two or three loan offers side by side. APR, total cost of borrowing, refinancing scenarios, and per-offer amortization, without a spreadsheet.',
+        desc: 'Compare two to five loan offers side by side. APR, total cost of borrowing, refinancing scenarios, and per-offer amortization, without a spreadsheet.',
       },
       monteCarlo: {
         kicker: 'Projections and retirement',
@@ -939,7 +949,7 @@ export const en = {
       invites:
         'To choose whom to invite to the planner beta, a nidhi admin reads this list through the planner’s admin tools. Those tools reach the sheet through a protected link, with a secret key that stays on the planner’s server and is never shown to admins. This read sends the planner only your email address, the page you signed up from and when you signed up. Being on the list invites no one by itself: a person picks every invite. The waitlist still sends you one email: your invite.',
       total:
-        'The site may show how many people are waiting for a beta invite: the people on this waitlist plus the volunteers who ticked the planner beta box, each counted once even if they are on both. Our Google account works out that number, and only the number leaves it. Below 20 it is exact, so a change of one can be seen between one site build and the next. From 20 it is rounded down, to a multiple of 5 up to 49 and to a multiple of 10 from 50. No email address is displayed. Someone who already knows about a particular signup or beta choice may be able to infer it from a change in the total.',
+        'The site may show how many people are waiting for a beta invite: the people on this waitlist plus the volunteers who ticked the planner beta box, each counted once even if they are on both. Our Google account works out that number, and only the number leaves it. Below 20 no number is shown. From 20 it is rounded down, to a multiple of 5 up to 49 and to a multiple of 10 from 50. No email address is displayed. Someone who already knows about a particular signup or beta choice may be able to infer it from a change in the total.',
       from: {
         before: 'The invite email will come from ',
         after: '. Add it to your contacts so it doesn’t land in spam.',
@@ -1303,11 +1313,7 @@ export const en = {
    */
   waitlist: {
     region: 'Early-access waitlist',
-    heading: 'Want the planner when it opens?',
-    /** Under the heading, for a count of 1 to 19 (src/utils/waitlistCount.ts): people waiting for a beta invite across the waitlist and the volunteers who ticked the beta box. */
-    waitingOne: '{n} person is waiting for a beta invite.',
-    waitingFew: '{n} people are waiting for a beta invite.',
-    waitingMany: '{n} people are waiting for a beta invite.',
+    heading: 'Get an invite to the planner beta',
     /** From 20 people, rounded down: {n} is the rounded number. */
     waitingAtLeast: '{n}+ people are waiting for a beta invite.',
     /** After the heading: the beta reward, with a link to /beta/ (left out on that page). */
@@ -1315,19 +1321,19 @@ export const en = {
     emailLabel: 'Email address',
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     emailPlaceholder: 'Email',
-    cta: 'Notify me',
+    cta: 'Join the waitlist',
     /** Split around the link, so a translation can move it inside the sentence. */
-    privacyBefore: 'One email when access opens. ',
+    privacyBefore: 'One email, with your invite, when access opens. ',
     privacyLink: 'Privacy notice',
     privacyAfter: '.',
     successTitle: "You're on the list",
     /** Also true for an address already on the list: the page never says which case it is. */
-    successBody: "You’ll get one email when access opens. That’s it. An address already on the list stays on it once.",
+    successBody: "Your invite comes by email when access opens. It’s the only email the waitlist sends.",
     /** On the home page, for a browser that has already joined: shown with `successTitle` instead of the form. */
-    rememberedBody: 'This browser remembers that you joined, so it shows this note instead of the form. On another browser or device the form still appears; there is no need to sign up again.',
+    rememberedBody: 'You’ve already joined from this browser. Your invite comes by email when access opens, so there’s no need to sign up again on another device.',
     /** The check shown before anything is sent, with the typed address after it. */
     confirmPrompt: 'Is this the right address?',
-    confirmYes: 'Yes, notify me',
+    confirmYes: 'Yes, add me',
     confirmChange: 'Change it',
     noScript: 'Signing up needs JavaScript, which is off or blocked in this browser. You can also write to hello@nidhi.today.',
     /** Shown on the button while the request is in flight. */
@@ -1340,6 +1346,12 @@ export const en = {
     busy: 'Sign-ups are paused for today. Please try again tomorrow.',
     /** Shown when the script refused the address. */
     invalidEmail: 'That address doesn’t look right. Check it and try again.',
+  },
+  /** Shared by the free tool pages: the use-cases list under the lead, and the planner block above the waitlist box. */
+  toolPage: {
+    useCasesHeading: "What you can use it for",
+    plannerHeading: "What the planner beta will add",
+    plannerNote: "In the planner you'll enter your numbers once, or import a spreadsheet, and every view can draw on all of them. Nothing typed on this page is sent there.",
   },
   home: {
     meta: {
@@ -1415,7 +1427,7 @@ export const en = {
       helperLink: 'Not sure? Answer two questions',
       /** Read before each route line, and hidden: the intro names "Route 1" and the badge is drawn, not read. */
       routeN: 'Route {n}: ',
-      foot: 'See the whole learning path',
+      foot: 'See all lessons',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · lessons coming soon',
       comingSoonNoLevel: 'More lessons',
@@ -1442,13 +1454,9 @@ export const en = {
       badge: 'Beta January 2027',
       /** A link to /beta/; the page adds the arrow. */
       heading: 'See it all together, in the planner',
-      body: 'Each tool answers one question. A loan changes what you can save, and inflation changes what savings buy. The planner brings what you own, owe, earn and spend into one picture. Assumptions shown.',
-      /** Questions a reader might bring to the planner, each in its own quotation marks. */
-      /** Above the questions: says whose questions they are. The page shows them without quotation marks here. */
-      questionsLead: 'Questions it will help you answer:',
+      body: "Each tool answers one question. The planner keeps the whole picture together: what you own, owe, earn and spend, with the assumptions shown.",
       questions: {
         loan: '“How would a new loan change what I can save?”',
-        careerBreak: '“Could my savings support a career break?”',
         currencies: '“How do my accounts in different currencies add up?”',
       },
     },
@@ -1477,7 +1485,7 @@ export const en = {
       items: [
         {
           q: 'What does nidhi cost?',
-          a: 'The lessons and the free tools cost nothing and need no account. The lessons will stay free, with no paywall. The planner’s beta is free too.',
+          a: 'The lessons and the free tools cost nothing and need no account. The lessons will stay free, with no paywall. The planner’s beta is free too. After launch the planner will have a free plan and paid features, and beta testers get the paid features free for 12 months.',
         },
         {
           q: 'Is this financial advice?',

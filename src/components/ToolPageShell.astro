@@ -29,6 +29,8 @@ interface Props {
   title: string | { lead: string; wide: string };
   /** One string, or three parts where phones show the first and the last. */
   lead: string | { before: string; wide: string; after: string };
+  /** What people use the tool for, under the lead (owner, Nov 29 2026). */
+  useCases?: { heading: string; items: string[] };
   /** A flat list of questions, or the same in named groups (each group's id is its anchor). */
   faq: { heading: string; items?: Question[]; sections?: { id: string; title: string; items: Question[] }[] };
   /** The cards. Links to more go in the `related-footer` slot, only where a real destination fits. */
@@ -37,7 +39,7 @@ interface Props {
 
 interface Question { q: string; a: string }
 
-const { locale, breadcrumb, eyebrow, title, lead, faq, related } = Astro.props;
+const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Astro.props;
 ---
 
 <section class="toolp-page">
@@ -61,6 +63,16 @@ const { locale, breadcrumb, eyebrow, title, lead, faq, related } = Astro.props;
         ? lead
         : <>{lead.before}<span class="toolp-wideOnly">{lead.wide}</span>{lead.after}</>}
     </p>
+    {/* Folded, so the tool still starts on the first screen (owner, Nov 29
+        2026): one line that opens to the list. */}
+    {useCases && useCases.items.length > 0 && (
+      <details class="toolp-uses">
+        <summary class="disclosure"><h2 class="toolp-usesHeading">{useCases.heading}</h2></summary>
+        <ul class="toolp-usesList">
+          {useCases.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </details>
+    )}
   </header>
 
   <noscript><p class="tool-noscript">{dict(locale).tools.export.noScript}</p></noscript>
@@ -168,6 +180,41 @@ const { locale, breadcrumb, eyebrow, title, lead, faq, related } = Astro.props;
   margin: 0 auto;
   /* Keeps a lone last word off its own line; ignored where unsupported. */
   text-wrap: pretty;
+}
+/* What people use the tool for: a short list under the lead, left-aligned
+   in a centred column as wide as the lead, so each line reads as a sentence. */
+/* Centred with the lead on a laptop, left with it on a phone; the list
+   inside reads left-aligned either way. */
+.toolp-uses {
+  max-width: 62ch;
+  margin: var(--space-2) auto 0;
+}
+.toolp-uses > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-deep-blue);
+}
+.toolp-usesHeading {
+  display: inline;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-ui);
+  font-weight: 700;
+  color: inherit;
+}
+.toolp-usesList {
+  display: inline-block;
+  text-align: start;
+  margin: var(--space-1) 0 0;
+  padding-inline-start: min(1.2em, 1.5rem);
+  color: var(--color-text-secondary);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+.toolp-usesList li + li {
+  margin-top: var(--space-1);
 }
 .toolp-panel {
   margin-top: var(--space-8);
@@ -380,7 +427,8 @@ details.toolp-panel > summary > .toolp-sectionTitle {
     margin-bottom: var(--space-5);
   }
   /* Left with the title: centred, the box sat indented once the screen was wider than its 62ch. */
-  .toolp-lead {
+  .toolp-lead,
+  .toolp-uses {
     margin-left: 0;
   }
   .toolp-page {
