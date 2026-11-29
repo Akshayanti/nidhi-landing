@@ -162,7 +162,6 @@ const pageData = {
     guideFew: dir.guideFew,
     guideMany: dir.guideMany,
     showAll: s.showAll,
-    srRead: s.srRead,
   },
   helper: {
     levels: helperLevels,
@@ -367,8 +366,9 @@ const pageData = {
                 <ol class="learn-dirList" role="list">
                   {g.rows.map((r) => (
                     <li>
-                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}>{r.title}</a>
+                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}>{r.title}<span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
                     </li>
                   ))}
                 </ol>
@@ -409,8 +409,9 @@ const pageData = {
                 <ul class="learn-dirList" role="list">
                   {inclusiveRows.map((r) => (
                     <li>
-                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}>{r.title}</a>
+                      <a class="learn-dirLink" href={r.href} lang="en" hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}>{r.title}<span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
                     </li>
                   ))}
                 </ul>
@@ -562,7 +563,8 @@ const pageData = {
     const rows: Row[] = [...root.querySelectorAll<HTMLAnchorElement>('[data-row]')].map((link) => ({
       id: link.dataset.row ?? '',
       level: link.dataset.level ?? '',
-      title: (link.textContent ?? '').trim(),
+      // The title alone: the hidden "(read)" after it is for screen readers.
+      title: (link.firstChild?.textContent ?? '').trim(),
       href: link.getAttribute('href') ?? '',
       minutes: Number(link.dataset.minutes ?? 0),
       seq: link.dataset.seq === undefined ? -1 : Number(link.dataset.seq),
@@ -640,22 +642,15 @@ const pageData = {
         }
       });
 
-      // Each lesson already read gets a tick after it, and its name says
-      // "read" to a screen reader: the indicator the privacy notice describes.
+      // Each lesson already read shows its tick, and its name says "read" to
+      // a screen reader: the indicator the privacy notice describes. Both are
+      // in the page already, hidden; nothing is built here.
       for (const r of rows) {
         if (!readIds.has(r.id)) continue;
         const item = r.link.parentElement;
-        if (!item || item.classList.contains('learn-rowRead')) continue;
-        item.classList.add('learn-rowRead');
-        const said = document.createElement('span');
-        said.className = 'lp-srOnly';
-        said.textContent = ` (${w.srRead})`;
-        r.link.append(said);
-        const tick = document.createElement('span');
-        tick.className = 'learn-readTick';
-        tick.setAttribute('aria-hidden', 'true');
-        tick.innerHTML = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>';
-        item.append(tick);
+        item?.classList.add('learn-rowRead');
+        item?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
+        r.link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
       }
 
       // The path opens at the level the reader is in; from then on the folds

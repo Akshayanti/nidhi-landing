@@ -1167,6 +1167,9 @@
   margin-inline-start: 6px;
   color: var(--lct, var(--color-teal));
 }
+.learn-readTick[hidden] {
+  display: none;
+}
 
 [data-theme="dark"] .learn-num:not(.learn-numRoute) {
   color: var(--color-bg);
