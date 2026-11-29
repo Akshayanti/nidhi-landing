@@ -106,7 +106,7 @@ describe('the inflation calculator on its page', () => {
       assert.equal(headline(), 'about €7,440');
       assert.equal(withheld(), false);
       assert.equal(said(), '');
-      assert.deepEqual(reportLines(), ['about €7,440', 'If inflation averages 3% a year, €10,000 in 10 years buys what about €7,440 buys today.', 'One point either side: At 2%: about €8,200 · At 4%: about €6,760']);
+      assert.deepEqual(reportLines(), ['about €7,440', 'If inflation averages 3% a year, €10,000 in 10 years buys what about €7,440 buys today.', 'With one point less or more inflation: At 2% a year, about €8,200. At 4% a year, about €6,760.']);
       assert.deepEqual(reportEntered(), [['Question', island.tabs.buy], [f.amount.buy, '10,000.00'], [f.rate, '3.00'], [f.years.buy, '10']]);
       assert.deepEqual(reportMethod(), [island.results.method]);
       assert.deepEqual([shareButton(), xlsxButton(), pdfButton()].map(disabled), [false, false, false]);

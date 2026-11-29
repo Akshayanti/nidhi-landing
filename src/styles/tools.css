@@ -68,10 +68,22 @@
   }
 }
 
-/* Above the offers: why the APR here can read lower than a lender's
-   document. Plain text at body size, no box. */
+/* Under the side-by-side table, folded: why the APR here can read lower
+   than a lender's document. */
+.lc-aprDocsWrap {
+  margin: var(--space-3) 0 0;
+}
+.lc-aprDocsSummary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  color: var(--color-deep-blue);
+  cursor: pointer;
+}
 .lc-aprDocs {
-  margin: 0 0 var(--space-4);
+  margin: var(--space-1) 0 0;
   max-width: 75ch;
   font-size: var(--text-base);
   line-height: 1.6;
@@ -96,6 +108,11 @@
    only while the note is in it. */
 .lc-exampleRow {
   margin-top: calc(-1 * var(--space-6));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
 }
 .lc-exampleRow:not(:empty) {
   padding-top: var(--space-6);
@@ -149,12 +166,6 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
 }
 
-.lc-toolbarActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-}
 
 .lc-fieldHint {
   color: var(--color-text-muted);
@@ -621,8 +632,17 @@ legend.lc-fieldLabel--required {
 .lc-fieldGroup {
   border-top: 1px dashed var(--color-border);
 }
-.lc-results + .lc-fieldGroup {
+.lc-results + .lc-fieldGroup,
+.lc-results + .lc-moreOptions {
   margin-top: var(--space-2);
+}
+/* The one row that holds the four groups: a solid line above it, and the
+   groups inside set in a little, so the two levels read apart. */
+.lc-moreOptions {
+  border-top: 1px solid var(--color-border);
+}
+.lc-moreOptionsBody {
+  padding-inline-start: var(--space-3);
 }
 
 .lc-fieldGroupHeader {
@@ -1446,9 +1466,6 @@ legend.lc-fieldLabel--required {
   .lc-currencyField {
     flex: 0 0 auto;
     min-width: 0;
-    width: 100%;
-  }
-  .lc-toolbarActions {
     width: 100%;
   }
   .lc-deltaSection,
@@ -5293,7 +5310,9 @@ button.mcnw-legendItem:focus-visible {
   flex-direction: column;
   gap: var(--space-3);
 }
-.iop-chartLabel {
+/* The bar's name on screen; its figures are for screen readers only
+   (.iop-chartLabel, visually hidden), since the cards above show them. */
+.iop-chartName {
   display: block;
   font-size: var(--text-small);
   color: var(--color-text-secondary);

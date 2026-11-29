@@ -125,7 +125,7 @@ describe('two offers side by side', () => {
     const section = show([plain(), dear()]);
     assert.deepEqual(columns(section), ['Offer A', 'Offer B']);
     assert.deepEqual(row(section, 'Monthly payment').values, ['€100.00', '€609.01']);
-    assert.deepEqual(row(section, 'Months to payoff').values, ['1 yr', '2 mo']);
+    assert.deepEqual(row(section, 'Time to pay off').values, ['1 yr', '2 mo']);
     // No fee on either, so the APR is the rate itself.
     assert.deepEqual(row(section, 'APR (incl. fees)').values, ['0.00%', '12.00%']);
     assert.deepEqual(row(section, 'Total interest').values, ['€0.00', '€18.03']);
@@ -367,7 +367,7 @@ describe('an offer that is never paid off', () => {
     const section = show([plain(), neverLess()]);
     assert.equal(hero(section), NO_RANGE);
     assert.deepEqual(row(section, 'Monthly payment').read, [['€100.00'], ['€100.00', KEPT]]);
-    assert.deepEqual(row(section, 'Months to payoff').read, [['1 yr'], ['Not paid off']]);
+    assert.deepEqual(row(section, 'Time to pay off').read, [['1 yr'], ['Not paid off']]);
     assert.deepEqual(row(section, 'APR (incl. fees)').values, ['0.00%', 'Not available']);
     assert.deepEqual(row(section, 'Total interest').values, ['€0.00', 'No finite total']);
     assert.deepEqual(row(section, 'Total paid').values, ['€1,200.00', 'No finite total']);
@@ -416,7 +416,7 @@ describe('an offer that is never paid off', () => {
   it('leaves nothing to compare when no offer is paid off', () => {
     const section = show([neverLess(), neverEqual()]);
     assert.equal(hero(section), NO_RANGE);
-    assert.deepEqual(row(section, 'Months to payoff').read, [['Not paid off'], ['Not paid off']]);
+    assert.deepEqual(row(section, 'Time to pay off').read, [['Not paid off'], ['Not paid off']]);
     assert.deepEqual(differences(section).values, ['Not comparable', 'Not comparable']);
   });
 
@@ -424,7 +424,7 @@ describe('an offer that is never paid off', () => {
     const section = show([plain(), dear(), beyondLimit()]);
     assert.equal(hero(section), 'Total cost ranges from €1,200.00 to €1,218.03 across the offers below: a spread of €18.03.');
     assert.deepEqual(row(section, 'Monthly payment').read[2], ['€7,653.73', KEPT]);
-    assert.deepEqual(row(section, 'Months to payoff').read[2], ['Beyond the calculation limit']);
+    assert.deepEqual(row(section, 'Time to pay off').read[2], ['Beyond the calculation limit']);
     assert.equal(row(section, 'APR (incl. fees)').values[2], 'Not available');
     assert.equal(row(section, 'Total interest').values[2], 'Not available');
     assert.equal(row(section, 'Total paid').values[2], 'Not available');
@@ -446,7 +446,7 @@ describe('an offer whose payment changes with the rate', () => {
     assert.deepEqual(monthly.marks, ['lc-deltaRowStacked']);
     assert.deepEqual(monthly.cells.map((cell) => cell.querySelectorAll('.lc-steps').length), [1, 1, 1, 0, 0]);
     // The payoff is a plain figure for each of them.
-    const payoff = row(section, 'Months to payoff');
+    const payoff = row(section, 'Time to pay off');
     assert.deepEqual(payoff.values, ['1 yr', '1 yr', '1 yr', '4 mo', '1 yr']);
     assert.deepEqual(payoff.marks, []);
   });
@@ -463,12 +463,12 @@ describe('an offer whose payment changes with the rate', () => {
   it('says the payment stays the same when it is kept, and how the payoff compares with the term entered', () => {
     const section = show([keptOnTerm(), keptLater(), keptEarlier()]);
     assert.deepEqual(row(section, 'Monthly payment').read, [['€100.00', KEPT], ['€100.00', KEPT], ['€176.12', KEPT]]);
-    assert.deepEqual(row(section, 'Months to payoff').read, [
+    assert.deepEqual(row(section, 'Time to pay off').read, [
       ['1 yr', 'Matches the entered term of 1 yr.'],
       ['1 yr 2 mo', '2 mo later than the entered term of 1 yr.'],
       ['8 mo', '4 mo earlier than the entered term of 1 yr.'],
     ]);
-    assert.deepEqual(row(section, 'Months to payoff').marks, ['lc-deltaRowStacked']);
+    assert.deepEqual(row(section, 'Time to pay off').marks, ['lc-deltaRowStacked']);
     assert.deepEqual(row(section, 'Total interest').values, ['€21.71', '€131.57', '€120.00']);
     assert.deepEqual(row(section, 'Total paid').values, ['€1,221.71', '€1,331.57', '€1,320.00']);
     // 1,331.57 less 1,221.71 is 109.86; 1,320.00 less 1,221.71 is 98.29.

@@ -88,7 +88,7 @@ describe('a row of the table', () => {
 
   it('suggests what to type, and keeps the browser from remembering or spell-checking it', () => {
     draw(<Held start={own('')} />);
-    assert.equal(nameBox().placeholder, 'Asset/Liability Name');
+    assert.equal(nameBox().placeholder, 'e.g. Savings account');
     assert.equal(valueBox().placeholder, 'e.g. 50000');
     assert.equal(nameBox().getAttribute('autocomplete'), 'off');
     assert.equal(valueBox().getAttribute('autocomplete'), 'off');

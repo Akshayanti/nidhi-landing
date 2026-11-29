@@ -226,7 +226,8 @@ describe('the invest or pay off calculator on its page', () => {
       const lines = linesFor();
       assert.equal(headline(), lines[1]);
       assert.ok(text('.iop-answer p').includes(`${lines[0]} ${lines[2]}`));
-      assert.ok(lines[2].includes('−€'), 'a negative amount has a true minus');
+      assert.ok(/more than €[\d,]+ behind/.test(lines[2]), 'the gap gives its size and says its side in words');
+      assert.ok(!/[\u2212-]€/.test(lines[2]), 'and carries no sign');
       // The basis choice is named for its group alone.
       const basis = all('input[type="radio"][value="end"]')[0] as HTMLInputElement;
       assert.ok(basis.name.endsWith('-basis'));

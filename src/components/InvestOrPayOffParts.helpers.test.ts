@@ -13,7 +13,7 @@ import { afterEach, describe, it } from 'node:test';
 import { investOrPayOffEn, investOrPayOffCs } from '../i18n/strings/tools/investOrPayOff.ts';
 import { DEFAULTS, type ToolState } from '../utils/invest-or-pay-off/url.ts';
 import type { Result } from '../utils/invest-or-pay-off/math.ts';
-import { loadHistory, pct, resultLines, toInputs, track, whenText } from './InvestOrPayOff.tsx';
+import { gapSentence, loadHistory, pct, resultLines, toInputs, track, whenText } from './InvestOrPayOff.tsx';
 
 // This tool's own strings, from the modules that define them: not the whole catalog,
 // which would tie this file to every tool's strings (#904).
@@ -184,7 +184,7 @@ describe('the result in sentences', () => {
     assert.deepEqual(resultLines(result(), en, 'en', money), [
       'Compared in 2 years and 9 months.',
       'Investing the extra money ended with higher modelled net wealth in 54 of 100 scenarios; paying off the debt did in 46.',
-      'The gap, investing minus paying off, in today\'s money: €-400 at the 10th scenario in 100, €100 in the middle, €700 at the 90th.',
+      'In the middle scenario, investing ends €100 ahead, in today\'s money. In 1 scenario in 10, investing ends more than €400 behind. In 1 scenario in 10, investing ends more than €700 ahead.',
       'Paying off early avoids €1200 of interest up to the date (€1150 in today\'s money).',
     ]);
   });
@@ -203,6 +203,26 @@ describe('the result in sentences', () => {
     assert.equal(resultLines(result({ diff: even, bAhead: 0 }), en, 'en', money)[1], en.results.shareEven);
     assert.equal(resultLines(result({ diff: { p10: 0, p50: 0, p90: 5 }, bAhead: 0.1 }), en, 'en', money)[1], 'Investing the extra money ended with higher modelled net wealth in 10 of 100 scenarios; paying off the debt did in 90.');
     assert.equal(resultLines(result({ diff: { p10: -5, p50: 0, p90: 0 }, bAhead: 0 }), en, 'en', money)[1], 'Investing the extra money ended with higher modelled net wealth in 0 of 100 scenarios; paying off the debt did in 100.');
+  });
+
+  it('words each end of the gap by its sign, never calling a lead "behind"', () => {
+    const g = en.results.gap;
+    // Paying off ahead in the middle, investing ahead even at the 10th, behind even at the 90th.
+    assert.equal(
+      gapSentence({ p10: 200, p50: -300, p90: -50 }, g, money),
+      'In the middle scenario, paying off ends €300 ahead, in today\'s money. In 1 scenario in 10, investing ends less than €200 ahead. In 1 scenario in 10, investing ends less than €50 behind.',
+    );
+    // An end of nothing says only which side the scenarios beyond it fall on.
+    assert.equal(
+      gapSentence({ p10: 0, p50: 0, p90: 30 }, g, money),
+      'In the middle scenario, the two paths end level. In 1 scenario in 10 or fewer, investing ends behind. In 1 scenario in 10, investing ends more than €30 ahead.',
+    );
+    assert.equal(
+      gapSentence({ p10: -30, p50: -10, p90: 0 }, g, money),
+      'In the middle scenario, paying off ends €10 ahead, in today\'s money. In 1 scenario in 10, investing ends more than €30 behind. In 1 scenario in 10 or fewer, investing ends ahead.',
+    );
+    // Nothing at both ends: only the middle is said.
+    assert.equal(gapSentence({ p10: 0, p50: 0, p90: 0 }, g, money), g.middleLevel);
   });
 
   it('words the simulated amounts to what the scenarios can tell apart', () => {

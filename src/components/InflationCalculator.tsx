@@ -459,7 +459,7 @@ export default function InflationCalculator({
     const answer = shownAnswer();
     const a = computeAnswer(settled, strings, settledCountry, seriesFor(settled.country), historyState(settled.country), numberLocale, amountLocale, joinFor(settled.country));
     if (!answer || a === 'loading') return null;
-    const band = a.band.length > 0 ? [`${strings.results.bandLabel} ${a.band.join(' · ')}`] : [];
+    const band = a.band.length > 0 ? [`${strings.results.bandLabel} ${a.band.join(' ')}`] : [];
     return inflationReport({ island: strings, common: exportStrings, state: settled, answer, decimals, lines: [a.headline, ...a.sentences, ...band], method: a.method, notes: a.methodNotes });
   }
   const report = printedReport();
@@ -1339,7 +1339,7 @@ function Results({
                 <span className="ifc-bandLabel">{strings.results.bandLabel}</span>{' '}
                 {result.band.map((b, i) => (
                   <span key={i} className="ifc-bandItem">
-                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    {i > 0 && ' '}
                     {/* The ends of the range are compared, so they share one size. */}
                     <Amounts shared={longestAmount(...result.band)}>{b}</Amounts>
                   </span>

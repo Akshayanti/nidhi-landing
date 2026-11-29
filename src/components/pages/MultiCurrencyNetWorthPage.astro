@@ -82,12 +82,6 @@ const RELATED = RELATED_CANDIDATES.map((candidate, index) => ({
   .filter((c) => publishedSlugs.has(c.slug))
   .slice(0, 3);
 
-// The method's fourth item, net against gross exposure, is shown outside the
-// fold (see the template); the others stay inside it.
-const VISIBLE_LIMIT_INDEX = 3;
-const visibleLimit = tool.page.explainer.items[VISIBLE_LIMIT_INDEX];
-const foldedItems = tool.page.explainer.items.filter((_, index) => index !== VISIBLE_LIMIT_INDEX);
-
 const canonicalUrl = new URL(localizedPath(locale, '/free/multi-currency-net-worth/'), siteUrl).href;
 const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
 
@@ -183,18 +177,6 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
       amountLocale={TOOL_AMOUNT_LOCALE[locale]}
     />
 
-    {/* What a reader needs in order to judge the result stays visible; the
-        rest of the method folds. Net against gross exposure limits how a
-        concentration figure can be read, and nothing else on the page says
-        it, so it sits straight after the tool, ahead of the waitlist, in
-        the catalog's own words. A plain div: an unnamed aside would be a
-        second, nameless landmark. */}
-    {visibleLimit && (
-      <div class="toolp-panel toolp-notes">
-        <p class="mcnw-limit"><strong>{visibleLimit.strong}</strong>{visibleLimit.rest}</p>
-      </div>
-    )}
-
     <ToolWaitlist locale={locale} points={tool.page.plannerPoints} />
 
     {/* Collapsed by default, like the FAQ below: the method is there for
@@ -212,7 +194,7 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
         </code>
       </p>
       <ul class="mcnw-explainerList">
-        {foldedItems.map((item) => (
+        {tool.page.explainer.items.map((item) => (
           <li>
             <strong>{item.strong}</strong>{item.rest}{item.after !== undefined && (
               <>
@@ -241,16 +223,6 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
      method fold is this page's own. */
   .mcnw-explainer h2 {
     margin: 0;
-  }
-  .mcnw-limit {
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: var(--text-ui);
-    line-height: 1.6;
-  }
-  .mcnw-limit strong {
-    color: var(--color-text-primary);
-    font-weight: 600;
   }
   .mcnw-explainer p,
   .mcnw-explainerList li {

@@ -80,11 +80,12 @@ describe('the invest or pay off calculator: taxes and fees, amounts, today\'s mo
     nothingTypedSent('200', '9');
   });
 
-  it('writes amounts the page\'s way, with a true minus, and in the currency chosen', () => {
+  it('writes amounts the page\'s way, the gap\'s side in words rather than a sign, and in the currency chosen', () => {
     mount({ amountLocale: 'es' });
     const lines = resultLines(compare({ ...DEFAULTS, inflation: 2 } as Inputs), island, 'en', money('EUR', 'es'), 'month');
     assert.ok(text('.iop-answer p').includes(`${lines[0]} ${lines[2]}`));
-    assert.ok(/\u22121650\s€/.test(lines[2]), lines[2]);
+    assert.ok(/more than 1650\s€ behind/.test(lines[2]), lines[2]);
+    assert.ok(!/[\u2212-]\d/.test(lines[2]), lines[2]);
     fireEvent.change(currencySelect(), { target: { value: 'USD' } });
     pick('horizon', 'payoff');
     typeAndSettle('balance', '1000');
@@ -95,15 +96,16 @@ describe('the invest or pay off calculator: taxes and fees, amounts, today\'s mo
     nothingTypedSent('1000', 'USD');
   });
 
-  it('gives a negative amount in Swiss francs a true minus, before the code (#691)', () => {
+  it('never writes Swiss francs with a hyphen for a minus, and says the gap\'s side in words (#691)', () => {
     // With no amount style, francs are written "CHF-1,650": a hyphen after
-    // letters, which screen readers do not speak by default.
+    // letters, which screen readers do not speak by default. The gap sentence
+    // now gives the size and says "behind" or "ahead", so it carries no sign.
     mount();
     fireEvent.change(currencySelect(), { target: { value: 'CHF' } });
     clock.pass(250);
     assert.equal(currencySelect().value, 'CHF');
     const answer = text('.iop-answer p').join(' ');
-    assert.ok(answer.includes('−CHF\u00a0'), answer);
+    assert.ok(/more than CHF\u00a0[\d,.]+ behind/.test(answer), answer);
     assert.ok(!/CHF-/.test(document.body.textContent ?? ''), 'no hyphen in place of a minus');
     nothingTypedSent();
   });

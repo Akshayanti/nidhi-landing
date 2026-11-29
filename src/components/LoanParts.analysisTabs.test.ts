@@ -23,7 +23,7 @@ describe('the analysis tabs, as a list', () => {
   it('lists charts, horizon, refinance and how it works, in that order, with the English words', () => {
     assert.deepEqual(analysisTabs(island), [
       { id: 'charts', label: 'Charts', hint: 'Balance over time and how each payment splits' },
-      { id: 'horizon', label: 'Horizon', hint: 'Where you stand if you sell or refinance early' },
+      { id: 'horizon', label: 'Selling early', hint: 'Where you stand if you sell or refinance early' },
       { id: 'refi', label: 'Refinance', hint: 'Compare keep vs. refinance with break-even' },
       { id: 'how', label: 'How it works', hint: 'Formula and methodology' },
     ]);

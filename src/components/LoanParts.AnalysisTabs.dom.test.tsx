@@ -154,7 +154,7 @@ describe('the analysis tabs', () => {
     assert.equal(region.getAttribute('aria-label'), 'Analysis');
     const list = one(region, '[role="tablist"]');
     assert.equal(list.getAttribute('aria-label'), 'Analysis views');
-    assert.deepEqual(texts(list, 'button[role="tab"]'), ['Charts', 'Horizon', 'Refinance', 'How it works']);
+    assert.deepEqual(texts(list, 'button[role="tab"]'), ['Charts', 'Selling early', 'Refinance', 'How it works']);
     assert.deepEqual(attrs(list, '[role="tab"]', 'title'), [
       'Balance over time and how each payment splits',
       'Where you stand if you sell or refinance early',
@@ -172,7 +172,7 @@ describe('the analysis tabs', () => {
   });
 
   it('have one panel, which the open tab controls and which takes its name from that tab', () => {
-    for (const [start, name] of [['charts', 'Charts'], ['horizon', 'Horizon'], ['refi', 'Refinance'], ['how', 'How it works']] as const) {
+    for (const [start, name] of [['charts', 'Charts'], ['horizon', 'Selling early'], ['refi', 'Refinance'], ['how', 'How it works']] as const) {
       const { container, tabs, tab, unmount } = openTabs(start);
       const panel = one(container, '[role="tabpanel"]');
       assert.ok(panel.classList.contains('lc-tabPanel'));
@@ -219,7 +219,7 @@ describe('the analysis tabs', () => {
     assert.deepEqual(told.at(-1), { activeTab: 'how' });
     assert.equal(selected(container), 'How it works');
     assert.equal(one(container, '[role="tabpanel"] h3').textContent, 'How the comparison works');
-    fireEvent.click(tab('Horizon'));
+    fireEvent.click(tab('Selling early'));
     assert.deepEqual(told.at(-1), { activeTab: 'horizon' });
     assert.deepEqual(sent, [
       ['free_loan_comparison_tab_changed', { tab: 'how', via: 'click' }],
@@ -229,7 +229,7 @@ describe('the analysis tabs', () => {
 
   it('move to the next tab with the right and down arrows, selection and focus together, and wrap at the end', () => {
     const { container, tab } = openTabs('horizon');
-    tab('Horizon').focus();
+    tab('Selling early').focus();
     assert.ok(press('ArrowRight'), 'the arrow does not also scroll the page');
     assert.deepEqual(told.at(-1), { activeTab: 'refi' });
     assert.equal(selected(container), 'Refinance');
@@ -242,8 +242,8 @@ describe('the analysis tabs', () => {
     assert.equal(selected(container), 'Charts');
     assert.equal(focused(), 'Charts');
     assert.ok(press('ArrowDown'));
-    assert.equal(selected(container), 'Horizon');
-    assert.equal(focused(), 'Horizon');
+    assert.equal(selected(container), 'Selling early');
+    assert.equal(focused(), 'Selling early');
   });
 
   it('move to the tab before with the left and up arrows, and wrap at the start', () => {
@@ -251,8 +251,8 @@ describe('the analysis tabs', () => {
     tab('Refinance').focus();
     assert.ok(press('ArrowLeft'));
     assert.deepEqual(told.at(-1), { activeTab: 'horizon' });
-    assert.equal(selected(container), 'Horizon');
-    assert.equal(focused(), 'Horizon');
+    assert.equal(selected(container), 'Selling early');
+    assert.equal(focused(), 'Selling early');
     assert.ok(press('ArrowUp'));
     assert.equal(selected(container), 'Charts');
     assert.equal(focused(), 'Charts');
@@ -277,8 +277,8 @@ describe('the analysis tabs', () => {
     assert.equal(selected(container), 'How it works');
     assert.equal(focused(), 'How it works');
     // From the middle again, so End is not just "the tab before the first".
-    fireEvent.click(tab('Horizon'));
-    tab('Horizon').focus();
+    fireEvent.click(tab('Selling early'));
+    tab('Selling early').focus();
     assert.ok(press('End'));
     assert.equal(selected(container), 'How it works');
     assert.equal(focused(), 'How it works');
@@ -297,14 +297,14 @@ describe('the analysis tabs', () => {
 
   it('leave every other key to the browser: nothing is selected, moved or sent', () => {
     const { container, tab } = openTabs('horizon');
-    tab('Horizon').focus();
+    tab('Selling early').focus();
     for (const key of ['Tab', 'Enter', ' ', 'a', 'PageDown', 'Escape', '']) {
       assert.ok(!press(key), `"${key}" is left to the browser`);
     }
     assert.equal(told.length, 0);
     assert.equal(sent.length, 0);
-    assert.equal(selected(container), 'Horizon');
-    assert.equal(focused(), 'Horizon');
+    assert.equal(selected(container), 'Selling early');
+    assert.equal(focused(), 'Selling early');
   });
 
   it('do not fail when the tool goes away between a key and the next frame', () => {

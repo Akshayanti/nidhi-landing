@@ -1474,22 +1474,6 @@ export default function LoanCompare({
             </span>
           </p>
         </div>
-        <div className="lc-toolbarActions">
-          <button
-            type="button"
-            className="btn btn--quiet lc-resetBtn"
-            onClick={() => {
-              setVendors(DEFAULT_VENDORS);
-              setGlobalState(defaultGlobalState(defaultCurrency));
-              setActiveVendor(0);
-              track('free_loan_comparison_reset');
-            }}
-            title={strings.toolbar.resetTitle}
-            data-attr="lc-reset"
-          >
-            {strings.toolbar.reset}
-          </button>
-        </div>
 
       </div>
 
@@ -1548,11 +1532,25 @@ export default function LoanCompare({
           the reader is in the box that key was typed in (#827). */}
       <div className="lc-exampleRow" ref={exampleRow}>
         {isPristineState(vendors, globalState, defaultCurrency) && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>}
+        {/* Beside the example line, where starting again means something
+            (owner, Nov 29 2026), rather than in the currency panel. */}
+        <button
+          type="button"
+          className="btn btn--quiet lc-resetBtn"
+          onClick={() => {
+            setVendors(DEFAULT_VENDORS);
+            setGlobalState(defaultGlobalState(defaultCurrency));
+            setActiveVendor(0);
+            track('free_loan_comparison_reset');
+          }}
+          title={strings.toolbar.resetTitle}
+          data-attr="lc-reset"
+        >
+          {strings.toolbar.reset}
+        </button>
       </div>
 
       <h2 className="lc-srOnly" id={`${aprDocsId}-h`}>{strings.cardsHeading}</h2>
-      {/* Why the APR here can read lower than the one on a lender's document. */}
-      <p className="lc-aprDocs" id={aprDocsId}>{strings.results.aprDocs}</p>
       <div className="lc-grid" role="group" aria-labelledby={`${aprDocsId}-h`} aria-describedby={aprDocsId}>
         {vendors.map((v, i) => (
           <VendorCard
@@ -1612,6 +1610,14 @@ export default function LoanCompare({
         currency={currency}
         strings={strings}
       />
+
+      {/* Why the APR here can read lower than the one on a lender's document:
+          beside the comparison it explains, folded, so the offers come first
+          (owner, Nov 29 2026). The grid still points at it for a screen reader. */}
+      <details className="lc-aprDocsWrap">
+        <summary className="lc-aprDocsSummary disclosure">{strings.results.aprDocsSummary}</summary>
+        <p className="lc-aprDocs" id={aprDocsId}>{strings.results.aprDocs}</p>
+      </details>
 
       <ToolExport
         strings={exportStrings}
@@ -1831,6 +1837,16 @@ function VendorCard({
     onToggle: (open: boolean) => setToggled((t) => (t[name] === open ? t : { ...t, [name]: open })),
   });
   const hybrid = vendor.rateKind === 'hybrid' && vendor.modeKind === 'term';
+  // The four groups sit behind one row of their own, so an untouched card
+  // shows one fold for its options, not four rows that each say "None"
+  // (owner, Nov 29 2026). It opens on its own when any group differs from
+  // the start or holds a box that cannot be read, as each group does.
+  const optionsChanged = differs(
+    'rateKind', 'rateChangeKeeps', 'feeMajor', 'pointsCostMajor', 'pointsRateReductionPct',
+    'extraMonthly', 'lumpSumsEncoded', 'prepayPenaltyPct', 'prepayPenaltyUntilMonth',
+  );
+  const [optionsToggled, setOptionsToggled] = useState<boolean | undefined>(undefined);
+  const optionsOpen = badOptional.size > 0 || (optionsToggled ?? optionsChanged);
   const folds = {
     rate: {
       ...fold('rate', differs('rateKind', 'rateChangeKeeps'), unreadable('initialFixedMonths', 'subsequentRatePct')),
@@ -2187,7 +2203,21 @@ function VendorCard({
         ))}
       </div>
 
-      {/* Optional groups, after the result: each a row that opens. */}
+      {/* Optional groups, after the result, behind one row: each a row that opens. */}
+      <details
+        className="lc-moreOptions"
+        open={optionsOpen}
+        onToggle={(e) => {
+          const open = e.currentTarget.open;
+          setOptionsToggled((t) => (t === open ? t : open));
+        }}
+      >
+      <summary className="lc-fieldGroupHeader lc-moreOptionsHeader disclosure">
+        <span className="lc-fieldGroupTitle">{strings.card.moreOptions}</span>
+        <span className="lc-srOnly">: </span>
+        <span className="lc-fieldGroupState">{optionsChanged ? strings.card.foldSet : strings.card.foldNone}</span>
+      </summary>
+      <div className="lc-moreOptionsBody">
       <FieldGroup title={strings.card.rateStructure.title} hint={strings.card.rateStructure.hint} {...folds.rate}>
         <fieldset className="lc-modeFieldset">
           <legend className="lc-srOnly">{strings.card.rateTypeAria}</legend>
@@ -2443,6 +2473,8 @@ function VendorCard({
           </p>
         </div>
       </FieldGroup>
+      </div>
+      </details>
     </article>
   );
 }

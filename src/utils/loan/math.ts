@@ -979,7 +979,7 @@ export function shownMonths(results: LoanResult[], index: number): number {
  * check (`computeFromInput`) says it in the engine's words.
  */
 export function rateChangeNeedsTerm(feeMinor: number): LoanResult {
-  return emptyResult(feeMinor, 'Fixed-then-variable loans need a fixed term: under “Solve for”, choose “Monthly payment”.');
+  return emptyResult(feeMinor, 'Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.');
 }
 
 /** A result that carries only an error: nothing was computed. */

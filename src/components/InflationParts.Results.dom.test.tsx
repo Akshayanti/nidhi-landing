@@ -68,11 +68,11 @@ describe('the answer of the inflation calculator', () => {
       assert.deepEqual(lines(), [['ifc-sentence', BUY_SENTENCE]]);
       assert.deepEqual(text('.ifc-sentence .amt'), ['3%', '€10,000', '10', '€7,440']);
       // At 2%: 10,000 / 1.218994 = 8,203; at 4%: 10,000 / 1.480244 = 6,756.
-      assert.equal(one('.ifc-band').textContent, 'One point either side: At 2%: about €8,200 · At 4%: about €6,760');
+      assert.equal(one('.ifc-band').textContent, 'With one point less or more inflation: At 2% a year, about €8,200. At 4% a year, about €6,760.');
       assert.equal(one('.ifc-bandLabel').textContent, r.bandLabel);
-      assert.deepEqual(band(), ['At 2%: about €8,200', ' · At 4%: about €6,760']);
-      // One separator, between the two, and not read out.
-      assert.deepEqual(all('.ifc-bandItem > span[aria-hidden]').map((s) => [s.getAttribute('aria-hidden'), s.textContent]), [['true', ' · ']]);
+      assert.deepEqual(band(), ['At 2% a year, about €8,200.', ' At 4% a year, about €6,760.']);
+      // Two sentences, a plain space between them: nothing hidden from a screen reader.
+      assert.deepEqual(all('.ifc-bandItem > span[aria-hidden]').length, 0);
       assert.equal(one('.ifc-method').textContent, r.method);
     }
     {
@@ -103,7 +103,7 @@ describe('the answer of the inflation calculator', () => {
     results({ state: { ...DEFAULTS, mode: 'cost', currency: 'USD', amount: 5000, rate: 7 }, narrow: true });
     assert.equal(headline(), 'about $9,840');
     assert.deepEqual(lines(), [['ifc-sentence', 'If prices rise 7% a year on average, something that costs $5,000 today costs about $9,840 in 10 years.']]);
-    assert.deepEqual(band(), ['At 6%: about $8,950', ' · At 8%: about $10,800']);
+    assert.deepEqual(band(), ['At 6% a year, about $8,950.', ' At 8% a year, about $10,800.']);
     // "$10,800" is a sign (1.1 of a digit), five digits and a comma (half): 6.6 digits wide. "$8,950" alone would be 5.6.
     const sizes = all('.ifc-band .amt').map((a) => [a.textContent, (a as HTMLElement).style.getPropertyValue('--amt-len')]);
     assert.deepEqual(sizes, [['6%', '6.6'], ['$8,950', '6.6'], ['8%', '6.6'], ['$10,800', '6.6']]);
@@ -121,7 +121,7 @@ describe('the answer of the inflation calculator', () => {
     assert.equal(headline(), '\u22121.92% a year');
     // The sign is inside the unit that never breaks, as on the other tools.
     assert.deepEqual(text('.ifc-headline .amt'), ['\u22121.92%']);
-    assert.deepEqual(band(), ['At 3% inflation: \u22120.97% a year', ' · At 5% inflation: \u22122.86% a year']);
+    assert.deepEqual(band(), ['At 3% inflation, \u22120.97% a year.', ' At 5% inflation, \u22122.86% a year.']);
     assert.ok(!one('.ifc-answer').textContent!.includes('-'), 'no hyphen stands in for a minus sign');
     // What is announced is the headline itself, as on the other tools.
     assert.equal(said(), 'Updated answer: \u22121.92% a year. With a raise or return of 2% a year and inflation averaging 4%, buying power shrinks about 1.92% a year.');
@@ -137,7 +137,7 @@ describe('the answer of the inflation calculator', () => {
       ['ifc-note', fill(r.keepExact, { growth: '5%', rate: '3%', shortcut: '5% − 3% = 2%' })],
     ]);
     // 1.05 / 1.02 = 1.029412 and 1.05 / 1.04 = 1.009615.
-    assert.deepEqual(band(), ['At 2% inflation: +2.94% a year', ' · At 4% inflation: +0.96% a year']);
+    assert.deepEqual(band(), ['At 2% inflation, +2.94% a year.', ' At 4% inflation, +0.96% a year.']);
     assert.equal(one('.ifc-method').textContent, r.method);
   });
 
@@ -187,7 +187,7 @@ describe('the answer of the inflation calculator', () => {
     results({ state: { ...DEFAULTS, mode: 'past', country: 'TST' }, country: TESTLAND, series: null, historyStatus: 'error' });
     assert.equal(headline(), 'about €13,400');
     assert.deepEqual(lines(), [['ifc-sentence', 'If inflation averaged 3% a year, €10,000 from 10 years ago buys what about €13,400 buys today.']]);
-    assert.deepEqual(band(), ['At 2%: about €12,200', ' · At 4%: about €14,800']);
+    assert.deepEqual(band(), ['At 2% a year, about €12,200.', ' At 4% a year, about €14,800.']);
   });
 
   it('while a country’s history loads it says so, as a status, in place of an answer', () => {

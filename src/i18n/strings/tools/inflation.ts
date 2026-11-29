@@ -147,7 +147,7 @@ export const inflationEn = {
       items: [
         {
           q: 'What does the answer mean?',
-          a: 'It works out one scenario: if prices rise at the rate you typed, every year, for the years you chose, what does an amount correspond to? “Buying power later” shows what an amount could buy in the future, in today\'s money. “Cost later” carries a price forward. “Past to today” brings an old amount up to date. “Keeping up” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
+          a: 'It works out one scenario: if prices rise at the rate you typed, every year, for the years you chose, what does an amount correspond to? “What will it buy later?” shows what an amount could buy in the future, in today\'s money. “What will it cost later?” carries a price forward. “What is an old amount worth today?” brings an old amount up to date. “Does it keep up?” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
         },
         {
           q: 'Why does every answer come with two more?',
@@ -159,7 +159,7 @@ export const inflationEn = {
         },
         {
           q: 'Where does the history come from, and how recent is it?',
-          a: 'From the World Bank\'s World Development Indicators: “Inflation, consumer prices (annual %)” (indicator FP.CPI.TOTL.ZG), licensed CC BY 4.0, which gathers the figures national statistics offices and the IMF publish. The World Bank last updated them on {updated}; nidhi checks for new figures every month. For most countries the latest year is the last full calendar year, some lag behind, and a few have years with no figure. The tool shows each country\'s coverage and never fills a gap with a guess: “Past to today” starts only from years with an unbroken record up to the latest year. For {joinedAll} countries, an answer from the country’s history goes one step further, to the latest month in a monthly consumer price index: the one published by the BIS (Bank for International Settlements) or, where that has no match, the World Bank’s own monthly index, both fetched on {fetched}. The answer names the month and says which figures are joined. That step is taken only where the index’s yearly changes match the World Bank’s yearly figures or, for one year in India (2025), where the difference is traced to the yearly figure rather than the index, and only while its latest month is no more than six months old.',
+          a: 'From the World Bank\'s World Development Indicators: “Inflation, consumer prices (annual %)” (indicator FP.CPI.TOTL.ZG), licensed CC BY 4.0, which gathers the figures national statistics offices and the IMF publish. The World Bank last updated them on {updated}; nidhi checks for new figures every month. For most countries the latest year is the last full calendar year, some lag behind, and a few have years with no figure. The tool shows each country\'s coverage and never fills a gap with a guess: “What is an old amount worth today?” starts only from years with an unbroken record up to the latest year. For {joinedAll} countries, an answer from the country’s history goes one step further, to the latest month in a monthly consumer price index: the one published by the BIS (Bank for International Settlements) or, where that has no match, the World Bank’s own monthly index, both fetched on {fetched}. The answer names the month and says which figures are joined. That step is taken only where the index’s yearly changes match the World Bank’s yearly figures or, for one year in India (2025), where the difference is traced to the yearly figure rather than the index, and only while its latest month is no more than six months old.',
         },
         {
           q: 'Why can the rate go up to {maxRate}%?',
@@ -242,10 +242,10 @@ export const inflationEn = {
     },
     tabsLabel: 'Choose a question',
     tabs: {
-      buy: 'Buying power later',
-      cost: 'Cost later',
-      past: 'Past to today',
-      keep: 'Keeping up',
+      buy: 'What will it buy later?',
+      cost: 'What will it cost later?',
+      past: 'What is an old amount worth today?',
+      keep: 'Does it keep up?',
     },
     /** The question each tab answers, shown above the fields. */
     questions: {
@@ -285,7 +285,7 @@ export const inflationEn = {
     },
     history: {
       label: 'Inflation history, for context',
-      hint: "Optional. Shows a country's past inflation; the answer uses it only in “Past to today”, or if you use its average.",
+      hint: "Optional. Shows a country's past inflation; the answer uses it only in “What is an old amount worth today?”, or if you use its average.",
       none: 'No country',
       euroArea: 'Euro area',
       loading: 'Loading the history…',
@@ -298,7 +298,7 @@ export const inflationEn = {
         'A geometric average: the steady rate that would have had the same total effect. This is history, not a prediction.',
       coverage: 'Figures cover {first} to {last}.',
       gaps: 'No figure for {years}.',
-      gapStart: '“Past to today” starts no earlier than {start}, so that no year is skipped.',
+      gapStart: '“What is an old amount worth today?” starts no earlier than {start}, so that no year is skipped.',
       use: 'Use this average as the rate',
       useOutside: 'This average is outside the {min} to {max}% the rate box accepts, so it cannot be used as the rate.',
       currencyOther:
@@ -397,10 +397,10 @@ export const inflationEn = {
       about: 'about {amount}',
       moreThan: 'more than {amount}',
       lessThan: 'less than {amount}',
-      /** The line under an answer: the same sum one point either side. */
-      bandLabel: 'One point either side:',
-      bandItem: 'At {rate}: {result}',
-      bandKeep: 'At {rate} inflation: {real} a year',
+      /** The line under an answer: the same sum one point either side, as two short sentences after the label. */
+      bandLabel: 'With one point less or more inflation:',
+      bandItem: 'At {rate} a year, {result}.',
+      bandKeep: 'At {rate} inflation, {real} a year.',
       method: 'Compounded once a year, at the same rate every year. A scenario, not a forecast.',
       methodHistory: "Compounded year by year with each year's actual figure. History, not a forecast.",
       fix: 'Fix the highlighted fields to see the answer.',
@@ -545,7 +545,7 @@ export const inflationHi: typeof inflationEn = {
       items: [
         {
           q: 'जवाब का मतलब क्या है?',
-          a: 'यह एक परिदृश्य का हिसाब लगाता है: अगर क़ीमतें आपकी टाइप की गई दर से, हर साल, आपके चुने सालों तक बढ़ें, तो कोई रकम किसके बराबर बैठती है? “आगे कितना ख़रीदा जा सकता है?” दिखाता है कि भविष्य में कोई रकम आज के पैसे में कितना ख़रीद सकती है। “आगे कितने का हो सकता है?” आज की क़ीमत को आगे ले जाता है। “बीते साल से आज तक” पुरानी रकम को आज तक लाता है। “क्या बराबरी हो रही है?” वेतन वृद्धि या बचत पर रिटर्न की तुलना महँगाई से करता है। जवाब गोल करके “लगभग” के साथ दिखते हैं, क्योंकि दर एक मान्यता है, माप नहीं।',
+          a: 'यह एक परिदृश्य का हिसाब लगाता है: अगर क़ीमतें आपकी टाइप की गई दर से, हर साल, आपके चुने सालों तक बढ़ें, तो कोई रकम किसके बराबर बैठती है? “आगे इससे कितना ख़रीदा जा सकेगा?” दिखाता है कि भविष्य में कोई रकम आज के पैसे में कितना ख़रीद सकती है। “आगे यह कितने का हो सकता है?” आज की क़ीमत को आगे ले जाता है। “पुरानी रकम आज कितनी है?” पुरानी रकम को आज तक लाता है। “क्या यह महँगाई के बराबर चलता है?” वेतन वृद्धि या बचत पर रिटर्न की तुलना महँगाई से करता है। जवाब गोल करके “लगभग” के साथ दिखते हैं, क्योंकि दर एक मान्यता है, माप नहीं।',
         },
         {
           q: 'हर जवाब के साथ दो और जवाब क्यों दिखते हैं?',
@@ -557,7 +557,7 @@ export const inflationHi: typeof inflationEn = {
         },
         {
           q: 'इतिहास कहाँ से आता है, और कितना ताज़ा है?',
-          a: 'World Bank के World Development Indicators से: “Inflation, consumer prices (annual %)” (संकेतक FP.CPI.TOTL.ZG), CC BY 4.0 लाइसेंस के तहत, जिसमें देशों के सांख्यिकी विभागों और IMF द्वारा प्रकाशित आँकड़े इकट्ठा होते हैं। World Bank ने इन्हें आख़िरी बार {updated} को अपडेट किया; nidhi हर महीने नए आँकड़े देखता है। ज़्यादातर देशों का सबसे नया साल पिछला पूरा कैलेंडर साल होता है, कुछ देश पीछे चलते हैं, और कुछ के कुछ सालों का आँकड़ा नहीं है। टूल हर देश के आँकड़ों की अवधि दिखाता है और किसी कमी को अंदाज़े से नहीं भरता: “बीते साल से आज तक” सिर्फ़ उन सालों से शुरू होता है जिनसे सबसे नए साल तक रिकॉर्ड बिना टूटे चलता है। {joinedAll} देशों के लिए, देश के इतिहास से निकला जवाब एक कदम आगे जाता है: किसी मासिक उपभोक्ता मूल्य सूचकांक के सबसे नए महीने तक। यह सूचकांक BIS (Bank for International Settlements) का प्रकाशित सूचकांक है, या जहाँ वह मेल नहीं खाता, वहाँ World Bank का अपना मासिक सूचकांक; दोनों के आँकड़े {fetched} को लिए गए। जवाब में महीना लिखा होता है और यह भी कि कौन-से आँकड़े जोड़े गए हैं। यह कदम वहीं लिया जाता है जहाँ सूचकांक के सालाना बदलाव World Bank के सालाना आँकड़ों से मेल खाते हैं, या भारत के एक साल (2025) में, जहाँ अंतर सूचकांक की जगह सालाना आँकड़े में पाया गया है, और तभी तक जब तक उसका सबसे नया महीना छह महीने से ज़्यादा पुराना न हो।',
+          a: 'World Bank के World Development Indicators से: “Inflation, consumer prices (annual %)” (संकेतक FP.CPI.TOTL.ZG), CC BY 4.0 लाइसेंस के तहत, जिसमें देशों के सांख्यिकी विभागों और IMF द्वारा प्रकाशित आँकड़े इकट्ठा होते हैं। World Bank ने इन्हें आख़िरी बार {updated} को अपडेट किया; nidhi हर महीने नए आँकड़े देखता है। ज़्यादातर देशों का सबसे नया साल पिछला पूरा कैलेंडर साल होता है, कुछ देश पीछे चलते हैं, और कुछ के कुछ सालों का आँकड़ा नहीं है। टूल हर देश के आँकड़ों की अवधि दिखाता है और किसी कमी को अंदाज़े से नहीं भरता: “पुरानी रकम आज कितनी है?” सिर्फ़ उन सालों से शुरू होता है जिनसे सबसे नए साल तक रिकॉर्ड बिना टूटे चलता है। {joinedAll} देशों के लिए, देश के इतिहास से निकला जवाब एक कदम आगे जाता है: किसी मासिक उपभोक्ता मूल्य सूचकांक के सबसे नए महीने तक। यह सूचकांक BIS (Bank for International Settlements) का प्रकाशित सूचकांक है, या जहाँ वह मेल नहीं खाता, वहाँ World Bank का अपना मासिक सूचकांक; दोनों के आँकड़े {fetched} को लिए गए। जवाब में महीना लिखा होता है और यह भी कि कौन-से आँकड़े जोड़े गए हैं। यह कदम वहीं लिया जाता है जहाँ सूचकांक के सालाना बदलाव World Bank के सालाना आँकड़ों से मेल खाते हैं, या भारत के एक साल (2025) में, जहाँ अंतर सूचकांक की जगह सालाना आँकड़े में पाया गया है, और तभी तक जब तक उसका सबसे नया महीना छह महीने से ज़्यादा पुराना न हो।',
         },
         {
           q: 'दर {maxRate}% तक क्यों जा सकती है?',
@@ -624,10 +624,10 @@ export const inflationHi: typeof inflationEn = {
     },
     tabsLabel: 'सवाल चुनें',
     tabs: {
-      buy: 'आगे कितना ख़रीदा जा सकता है?',
-      cost: 'आगे कितने का हो सकता है?',
-      past: 'बीते साल से आज तक',
-      keep: 'क्या बराबरी हो रही है?',
+      buy: 'आगे इससे कितना ख़रीदा जा सकेगा?',
+      cost: 'आगे यह कितने का हो सकता है?',
+      past: 'पुरानी रकम आज कितनी है?',
+      keep: 'क्या यह महँगाई के बराबर चलता है?',
     },
     questions: {
       buy: 'कुछ सालों की महँगाई के बाद किसी रकम से, आज के पैसे में, कितना ख़रीदा जा सकता है?',
@@ -666,7 +666,7 @@ export const inflationHi: typeof inflationEn = {
     },
     history: {
       label: 'महँगाई का इतिहास, संदर्भ के लिए',
-      hint: 'वैकल्पिक। किसी देश की पिछली महँगाई दिखाता है; जवाब इसे सिर्फ़ “बीते साल से आज तक” में इस्तेमाल करता है, या तब जब आप इसका औसत अपनाएँ।',
+      hint: 'वैकल्पिक। किसी देश की पिछली महँगाई दिखाता है; जवाब इसे सिर्फ़ “पुरानी रकम आज कितनी है?” में इस्तेमाल करता है, या तब जब आप इसका औसत अपनाएँ।',
       none: 'कोई देश नहीं',
       euroArea: 'यूरो क्षेत्र',
       loading: 'इतिहास लोड हो रहा है…',
@@ -679,7 +679,7 @@ export const inflationHi: typeof inflationEn = {
         'यह ज्यामितीय औसत (geometric\u00A0average) है: वह एक जैसी दर जिसका कुल असर उतना ही होता। यह इतिहास है, पूर्वानुमान नहीं।',
       coverage: 'आँकड़े {first} से {last} तक के हैं।',
       gaps: '{years} का आँकड़ा नहीं है।',
-      gapStart: '“बीते साल से आज तक” {start} से पहले शुरू नहीं होता, ताकि कोई साल छूटे नहीं।',
+      gapStart: '“पुरानी रकम आज कितनी है?” {start} से पहले शुरू नहीं होता, ताकि कोई साल छूटे नहीं।',
       use: 'यह औसत दर के रूप में अपनाएँ',
       useOutside: 'यह औसत {min} से {max}% के दायरे से बाहर है जो दर का खाना स्वीकार करता है, इसलिए इसे दर के रूप में नहीं अपनाया जा सकता।',
       currencyOther:
@@ -758,9 +758,9 @@ export const inflationHi: typeof inflationEn = {
       about: 'लगभग {amount}',
       moreThan: '{amount} से ज़्यादा रकम',
       lessThan: '{amount} से कम रकम',
-      bandLabel: 'एक अंक कम और ज़्यादा पर:',
-      bandItem: '{rate} पर: {result}',
-      bandKeep: '{rate} महँगाई पर: {real} सालाना',
+      bandLabel: 'महँगाई एक अंक कम या ज़्यादा हो तो:',
+      bandItem: '{rate} सालाना पर, {result}।',
+      bandKeep: '{rate} महँगाई पर, {real} सालाना।',
       method: 'साल में एक बार चक्रवृद्धि, हर साल एक ही दर पर। यह एक परिदृश्य है, पूर्वानुमान नहीं।',
       methodHistory: 'हर साल के दर्ज आँकड़े के साथ साल-दर-साल चक्रवृद्धि। यह इतिहास है, पूर्वानुमान नहीं।',
       fix: 'जवाब देखने के लिए चिह्नित खाने ठीक करें।',
@@ -897,7 +897,7 @@ export const inflationEs: typeof inflationEn = {
       items: [
         {
           q: '¿Qué significa la respuesta?',
-          a: 'Calcula un escenario: si los precios suben a la tasa que escribiste, cada año, durante los años que elegiste, ¿a qué equivale una cantidad? «Poder de compra futuro» muestra lo que una cantidad podría comprar en el futuro, en dinero de hoy. «Costo futuro» lleva un precio hacia el futuro. «Del pasado a hoy» trae una cantidad antigua al presente. «¿Sigue el ritmo?» compara una subida salarial o la rentabilidad de tus ahorros con la inflación. Las respuestas se redondean y dicen «unos», porque la tasa es un supuesto, no una medición.',
+          a: 'Calcula un escenario: si los precios suben a la tasa que escribiste, cada año, durante los años que elegiste, ¿a qué equivale una cantidad? «¿Qué comprará más adelante?» muestra lo que una cantidad podría comprar en el futuro, en dinero de hoy. «¿Cuánto costará más adelante?» lleva un precio hacia el futuro. «¿Cuánto vale hoy una cantidad antigua?» trae una cantidad antigua al presente. «¿Sigue el ritmo?» compara una subida salarial o la rentabilidad de tus ahorros con la inflación. Las respuestas se redondean y dicen «unos», porque la tasa es un supuesto, no una medición.',
         },
         {
           q: '¿Por qué cada respuesta viene con dos más?',
@@ -909,7 +909,7 @@ export const inflationEs: typeof inflationEn = {
         },
         {
           q: '¿De dónde sale la historia y cuán reciente es?',
-          a: 'De los Indicadores del Desarrollo Mundial del Banco Mundial: «Inflation, consumer prices (annual %)» (indicador FP.CPI.TOTL.ZG), con licencia CC BY 4.0, que reúne las cifras que publican las oficinas nacionales de estadística y el FMI. El Banco Mundial las actualizó por última vez el {updated}; nidhi busca cifras nuevas cada mes. Para la mayoría de los países, el último año es el último año natural completo; algunos van con retraso y unos pocos tienen años sin cifra. La herramienta muestra la cobertura de cada país y nunca rellena un hueco con una suposición: «Del pasado a hoy» solo empieza en años con un registro sin interrupciones hasta el último año. Para {joinedAll} países, la respuesta basada en el historial del país da un paso más, hasta el último mes de un índice mensual de precios de consumo: el que publica el BIS (Banco de Pagos Internacionales) o, donde este no coincide, el índice mensual del propio Banco Mundial, ambos descargados el {fetched}. La respuesta nombra el mes y dice qué cifras se unen. Ese paso solo se da cuando los cambios anuales del índice coinciden con las cifras anuales del Banco Mundial o, para un año en la India (2025), cuando la diferencia se ha localizado en la cifra anual y no en el índice, y solo mientras su último mes no tenga más de seis meses.',
+          a: 'De los Indicadores del Desarrollo Mundial del Banco Mundial: «Inflation, consumer prices (annual %)» (indicador FP.CPI.TOTL.ZG), con licencia CC BY 4.0, que reúne las cifras que publican las oficinas nacionales de estadística y el FMI. El Banco Mundial las actualizó por última vez el {updated}; nidhi busca cifras nuevas cada mes. Para la mayoría de los países, el último año es el último año natural completo; algunos van con retraso y unos pocos tienen años sin cifra. La herramienta muestra la cobertura de cada país y nunca rellena un hueco con una suposición: «¿Cuánto vale hoy una cantidad antigua?» solo empieza en años con un registro sin interrupciones hasta el último año. Para {joinedAll} países, la respuesta basada en el historial del país da un paso más, hasta el último mes de un índice mensual de precios de consumo: el que publica el BIS (Banco de Pagos Internacionales) o, donde este no coincide, el índice mensual del propio Banco Mundial, ambos descargados el {fetched}. La respuesta nombra el mes y dice qué cifras se unen. Ese paso solo se da cuando los cambios anuales del índice coinciden con las cifras anuales del Banco Mundial o, para un año en la India (2025), cuando la diferencia se ha localizado en la cifra anual y no en el índice, y solo mientras su último mes no tenga más de seis meses.',
         },
         {
           q: '¿Por qué la tasa puede llegar al {maxRate} %?',
@@ -976,9 +976,9 @@ export const inflationEs: typeof inflationEn = {
     },
     tabsLabel: 'Elige una pregunta',
     tabs: {
-      buy: 'Poder de compra futuro',
-      cost: 'Costo futuro',
-      past: 'Del pasado a hoy',
+      buy: '¿Qué comprará más adelante?',
+      cost: '¿Cuánto costará más adelante?',
+      past: '¿Cuánto vale hoy una cantidad antigua?',
       keep: '¿Sigue el ritmo?',
     },
     questions: {
@@ -1018,7 +1018,7 @@ export const inflationEs: typeof inflationEn = {
     },
     history: {
       label: 'Historia de la inflación, como contexto',
-      hint: 'Opcional. Muestra la inflación pasada de un país; la respuesta solo la usa en «Del pasado a hoy» o si usas su media.',
+      hint: 'Opcional. Muestra la inflación pasada de un país; la respuesta solo la usa en «¿Cuánto vale hoy una cantidad antigua?» o si usas su media.',
       none: 'Ningún país',
       euroArea: 'Zona del euro',
       loading: 'Cargando la historia…',
@@ -1031,7 +1031,7 @@ export const inflationEs: typeof inflationEn = {
         'Una media geométrica: la tasa constante que habría tenido el mismo efecto total. Es historia, no una previsión.',
       coverage: 'Las cifras van de {first} a {last}.',
       gaps: 'Sin cifra para {years}.',
-      gapStart: '«Del pasado a hoy» no empieza antes de {start}, para no saltarse ningún año.',
+      gapStart: '«¿Cuánto vale hoy una cantidad antigua?» no empieza antes de {start}, para no saltarse ningún año.',
       use: 'Usar esta media como tasa',
       useOutside: 'Esta media queda fuera del rango de {min} a {max} % que acepta la casilla de la tasa, así que no puede usarse como tasa.',
       currencyOther:
@@ -1110,9 +1110,9 @@ export const inflationEs: typeof inflationEn = {
       about: 'unos {amount}',
       moreThan: 'más de {amount}',
       lessThan: 'menos de {amount}',
-      bandLabel: 'Un punto por debajo y por encima:',
-      bandItem: 'Al {rate}: {result}',
-      bandKeep: 'Con inflación del {rate}: {real} al año',
+      bandLabel: 'Con un punto menos o más de inflación:',
+      bandItem: 'Al {rate} anual, {result}.',
+      bandKeep: 'Con inflación del {rate}, {real} al año.',
       method: 'Capitalización una vez al año, a la misma tasa cada año. Un escenario, no una previsión.',
       methodHistory: 'Capitalización año a año con la cifra real de cada año. Historia, no una previsión.',
       fix: 'Corrige los campos marcados para ver la respuesta.',
@@ -1252,7 +1252,7 @@ export const inflationCs: typeof inflationEn = {
       items: [
         {
           q: 'Co odpověď znamená?',
-          a: 'Počítá jeden scénář: pokud ceny rostou zadanou sazbou, každý rok, po zvolený počet let, čemu částka odpovídá? „Kupní síla později“ ukazuje, co by si za částku šlo koupit v budoucnu, v dnešních penězích. „Cena později“ posouvá cenu dopředu. „Z minulosti do dneška“ převádí starou částku na dnešní hodnotu. „Drží krok?“ porovnává zvýšení platu nebo výnos z úspor s inflací. Odpovědi jsou zaokrouhlené a říkají „zhruba“, protože sazba je předpoklad, ne měření.',
+          a: 'Počítá jeden scénář: pokud ceny rostou zadanou sazbou, každý rok, po zvolený počet let, čemu částka odpovídá? „Co se za to koupí později?“ ukazuje, co by si za částku šlo koupit v budoucnu, v dnešních penězích. „Kolik to bude stát později?“ posouvá cenu dopředu. „Kolik je dnes stará částka?“ převádí starou částku na dnešní hodnotu. „Drží krok?“ porovnává zvýšení platu nebo výnos z úspor s inflací. Odpovědi jsou zaokrouhlené a říkají „zhruba“, protože sazba je předpoklad, ne měření.',
         },
         {
           q: 'Proč ke každé odpovědi patří další dvě?',
@@ -1264,7 +1264,7 @@ export const inflationCs: typeof inflationEn = {
         },
         {
           q: 'Odkud historie pochází a jak je aktuální?',
-          a: 'Z ukazatelů světového rozvoje Světové banky (World Development Indicators): „Inflation, consumer prices (annual %)“ (ukazatel FP.CPI.TOTL.ZG), s licencí CC BY 4.0, které shromažďují čísla zveřejněná národními statistickými úřady a MMF. Světová banka je naposledy aktualizovala {updated}; nidhi každý měsíc kontroluje nová čísla. U většiny zemí je posledním rokem poslední celý kalendářní rok, některé se zpožďují a u několika chybějí některé roky. Nástroj u každé země ukazuje pokrytí a mezeru nikdy nevyplní odhadem: „Z minulosti do dneška“ začíná jen od let s nepřerušeným záznamem až do posledního roku. U {joinedAll} zemí jde odpověď z historie země o krok dál, k poslednímu měsíci měsíčního indexu spotřebitelských cen: toho, který zveřejňuje BIS (Banka pro mezinárodní platby), nebo tam, kde se neshoduje, vlastního měsíčního indexu Světové banky; oba byly staženy {fetched}. Odpověď uvádí měsíc i to, které údaje se spojují. Tento krok se dělá jen tam, kde se roční změny indexu shodují s ročními údaji Světové banky, nebo u jednoho roku v Indii (2025), kde byl rozdíl dohledán v ročním údaji, a ne v indexu, a jen dokud jeho poslední měsíc není starší než šest měsíců.',
+          a: 'Z ukazatelů světového rozvoje Světové banky (World Development Indicators): „Inflation, consumer prices (annual %)“ (ukazatel FP.CPI.TOTL.ZG), s licencí CC BY 4.0, které shromažďují čísla zveřejněná národními statistickými úřady a MMF. Světová banka je naposledy aktualizovala {updated}; nidhi každý měsíc kontroluje nová čísla. U většiny zemí je posledním rokem poslední celý kalendářní rok, některé se zpožďují a u několika chybějí některé roky. Nástroj u každé země ukazuje pokrytí a mezeru nikdy nevyplní odhadem: „Kolik je dnes stará částka?“ začíná jen od let s nepřerušeným záznamem až do posledního roku. U {joinedAll} zemí jde odpověď z historie země o krok dál, k poslednímu měsíci měsíčního indexu spotřebitelských cen: toho, který zveřejňuje BIS (Banka pro mezinárodní platby), nebo tam, kde se neshoduje, vlastního měsíčního indexu Světové banky; oba byly staženy {fetched}. Odpověď uvádí měsíc i to, které údaje se spojují. Tento krok se dělá jen tam, kde se roční změny indexu shodují s ročními údaji Světové banky, nebo u jednoho roku v Indii (2025), kde byl rozdíl dohledán v ročním údaji, a ne v indexu, a jen dokud jeho poslední měsíc není starší než šest měsíců.',
         },
         {
           q: 'Proč může sazba jít až do {maxRate} %?',
@@ -1331,9 +1331,9 @@ export const inflationCs: typeof inflationEn = {
     },
     tabsLabel: 'Vyberte otázku',
     tabs: {
-      buy: 'Kupní síla později',
-      cost: 'Cena později',
-      past: 'Z minulosti do dneška',
+      buy: 'Co se za to koupí později?',
+      cost: 'Kolik to bude stát později?',
+      past: 'Kolik je dnes stará částka?',
       keep: 'Drží krok?',
     },
     questions: {
@@ -1373,7 +1373,7 @@ export const inflationCs: typeof inflationEn = {
     },
     history: {
       label: 'Historie inflace, pro souvislosti',
-      hint: 'Volitelné. Ukazuje minulou inflaci dané země; odpověď ji používá jen v záložce „Z minulosti do dneška“, nebo pokud použijete její průměr.',
+      hint: 'Volitelné. Ukazuje minulou inflaci dané země; odpověď ji používá jen v záložce „Kolik je dnes stará částka?“, nebo pokud použijete její průměr.',
       none: 'Žádná země',
       euroArea: 'Eurozóna',
       loading: 'Načítání historie…',
@@ -1386,7 +1386,7 @@ export const inflationCs: typeof inflationEn = {
         'Geometrický průměr: stálá sazba, která by měla stejný celkový účinek. Je to historie, ne prognóza.',
       coverage: 'Čísla pokrývají roky {first} až {last}.',
       gaps: 'Bez čísla: {years}.',
-      gapStart: '„Z minulosti do dneška“ nezačíná dřív než v roce {start}, aby se žádný rok nepřeskočil.',
+      gapStart: '„Kolik je dnes stará částka?“ nezačíná dřív než v roce {start}, aby se žádný rok nepřeskočil.',
       use: 'Použít tento průměr jako sazbu',
       useOutside: 'Tento průměr je mimo rozsah {min} až {max} %, který pole sazby přijímá, takže ho nelze použít jako sazbu.',
       currencyOther:
@@ -1465,9 +1465,9 @@ export const inflationCs: typeof inflationEn = {
       about: 'zhruba {amount}',
       moreThan: 'více než {amount}',
       lessThan: 'méně než {amount}',
-      bandLabel: 'O bod níž a výš:',
-      bandItem: 'Při {rate}: {result}',
-      bandKeep: 'Při inflaci {rate}: {real} ročně',
+      bandLabel: 'S inflací o bod nižší nebo vyšší:',
+      bandItem: 'Při {rate} ročně {result}.',
+      bandKeep: 'Při inflaci {rate} vychází {real} ročně.',
       method: 'Počítáno složeně jednou ročně, každý rok stejnou sazbou. Scénář, ne prognóza.',
       methodHistory: 'Počítáno rok po roku se skutečnou hodnotou za každý rok. Historie, ne prognóza.',
       fix: 'Opravte zvýrazněná pole a uvidíte odpověď.',
@@ -1598,7 +1598,7 @@ export const inflationMr: typeof inflationEn = {
       items: [
         {
           q: 'उत्तराचा अर्थ काय?',
-          a: 'ते एक परिदृश्य मांडते: तुम्ही निवडलेल्या वर्षांसाठी, प्रत्येक वर्षी तुम्ही लिहिलेल्या दराने किमती वाढल्या, तर एखादी रक्कम कशाच्या बरोबरीची होते? “पुढे क्रयशक्ती” भविष्यात एखाद्या रकमेत आजच्या पैशांच्या हिशेबात काय मिळेल ते दाखवते. “पुढे किंमत” एखादी किंमत पुढे नेते. “भूतकाळापासून आजपर्यंत” जुनी रक्कम आजच्या पातळीवर आणते. “महागाईच्या बरोबरीने” पगारवाढ किंवा बचतीवरील परतावा महागाईशी ताडून पाहते. उत्तरे पूर्णांकित असतात आणि “सुमारे” म्हणतात, कारण दर हे गृहीतक आहे, मोजमाप नाही.',
+          a: 'ते एक परिदृश्य मांडते: तुम्ही निवडलेल्या वर्षांसाठी, प्रत्येक वर्षी तुम्ही लिहिलेल्या दराने किमती वाढल्या, तर एखादी रक्कम कशाच्या बरोबरीची होते? “पुढे यात काय मिळेल?” भविष्यात एखाद्या रकमेत आजच्या पैशांच्या हिशेबात काय मिळेल ते दाखवते. “पुढे याची किंमत किती होईल?” एखादी किंमत पुढे नेते. “जुनी रक्कम आज किती?” जुनी रक्कम आजच्या पातळीवर आणते. “महागाईच्या बरोबरीने जाते का?” पगारवाढ किंवा बचतीवरील परतावा महागाईशी ताडून पाहते. उत्तरे पूर्णांकित असतात आणि “सुमारे” म्हणतात, कारण दर हे गृहीतक आहे, मोजमाप नाही.',
         },
         {
           q: 'प्रत्येक उत्तरासोबत आणखी दोन उत्तरे का येतात?',
@@ -1610,7 +1610,7 @@ export const inflationMr: typeof inflationEn = {
         },
         {
           q: 'इतिहास कुठून येतो, आणि तो किती अलीकडचा आहे?',
-          a: 'World Bank च्या World Development Indicators मधून: “Inflation, consumer prices (annual %)” (निर्देशक FP.CPI.TOTL.ZG), CC BY 4.0 परवान्याखाली, ज्यात राष्ट्रीय सांख्यिकी कार्यालये आणि IMF प्रसिद्ध करत असलेले आकडे एकत्र केलेले असतात. World Bank ने ते शेवटचे {updated} रोजी अपडेट केले; nidhi दर महिन्याला नवीन आकडे तपासते. बहुतेक देशांसाठी सर्वात अलीकडचे वर्ष म्हणजे शेवटचे पूर्ण कॅलेंडर वर्ष असते, काही देश मागे असतात, आणि काहींच्या काही वर्षांचा आकडा नसतो. साधन प्रत्येक देशाची व्याप्ती दाखवते आणि रिकामी जागा कधीच अंदाजाने भरत नाही: “भूतकाळापासून आजपर्यंत” फक्त अशा वर्षांपासून सुरू होते जिथून सर्वात अलीकडच्या वर्षापर्यंत नोंद अखंड आहे. {joinedAll} देशांसाठी, देशाच्या इतिहासावरून काढलेले उत्तर एक पाऊल पुढे जाते: एखाद्या मासिक ग्राहक किंमत निर्देशांकातील सर्वात अलीकडच्या महिन्यापर्यंत. हा निर्देशांक BIS (Bank for International Settlements) ने प्रकाशित केलेला असतो, किंवा तो जुळत नाही तिथे World Bank चा स्वतःचा मासिक निर्देशांक; दोन्हींचे आकडे {fetched} रोजी घेतले. उत्तरात महिना दिलेला असतो आणि कोणते आकडे जोडले आहेत हेही सांगितलेले असते. निर्देशांकाचे वार्षिक बदल World Bank च्या वार्षिक आकड्यांशी जुळतात तिथेच, किंवा भारताच्या एका वर्षासाठी (2025), जिथे फरक निर्देशांकात नसून वार्षिक आकड्यात असल्याचे आढळले आहे, आणि त्याचा सर्वात अलीकडचा महिना सहा महिन्यांपेक्षा जुना नसेल तोपर्यंतच, हे पाऊल घेतले जाते.',
+          a: 'World Bank च्या World Development Indicators मधून: “Inflation, consumer prices (annual %)” (निर्देशक FP.CPI.TOTL.ZG), CC BY 4.0 परवान्याखाली, ज्यात राष्ट्रीय सांख्यिकी कार्यालये आणि IMF प्रसिद्ध करत असलेले आकडे एकत्र केलेले असतात. World Bank ने ते शेवटचे {updated} रोजी अपडेट केले; nidhi दर महिन्याला नवीन आकडे तपासते. बहुतेक देशांसाठी सर्वात अलीकडचे वर्ष म्हणजे शेवटचे पूर्ण कॅलेंडर वर्ष असते, काही देश मागे असतात, आणि काहींच्या काही वर्षांचा आकडा नसतो. साधन प्रत्येक देशाची व्याप्ती दाखवते आणि रिकामी जागा कधीच अंदाजाने भरत नाही: “जुनी रक्कम आज किती?” फक्त अशा वर्षांपासून सुरू होते जिथून सर्वात अलीकडच्या वर्षापर्यंत नोंद अखंड आहे. {joinedAll} देशांसाठी, देशाच्या इतिहासावरून काढलेले उत्तर एक पाऊल पुढे जाते: एखाद्या मासिक ग्राहक किंमत निर्देशांकातील सर्वात अलीकडच्या महिन्यापर्यंत. हा निर्देशांक BIS (Bank for International Settlements) ने प्रकाशित केलेला असतो, किंवा तो जुळत नाही तिथे World Bank चा स्वतःचा मासिक निर्देशांक; दोन्हींचे आकडे {fetched} रोजी घेतले. उत्तरात महिना दिलेला असतो आणि कोणते आकडे जोडले आहेत हेही सांगितलेले असते. निर्देशांकाचे वार्षिक बदल World Bank च्या वार्षिक आकड्यांशी जुळतात तिथेच, किंवा भारताच्या एका वर्षासाठी (2025), जिथे फरक निर्देशांकात नसून वार्षिक आकड्यात असल्याचे आढळले आहे, आणि त्याचा सर्वात अलीकडचा महिना सहा महिन्यांपेक्षा जुना नसेल तोपर्यंतच, हे पाऊल घेतले जाते.',
         },
         {
           q: 'दर {maxRate}% पर्यंत का जाऊ शकतो?',
@@ -1677,10 +1677,10 @@ export const inflationMr: typeof inflationEn = {
     },
     tabsLabel: 'प्रश्न निवडा',
     tabs: {
-      buy: 'पुढे क्रयशक्ती',
-      cost: 'पुढे किंमत',
-      past: 'भूतकाळापासून आजपर्यंत',
-      keep: 'महागाईच्या बरोबरीने',
+      buy: 'पुढे यात काय मिळेल?',
+      cost: 'पुढे याची किंमत किती होईल?',
+      past: 'जुनी रक्कम आज किती?',
+      keep: 'महागाईच्या बरोबरीने जाते का?',
     },
     questions: {
       buy: 'काही वर्षांच्या महागाईनंतर एखाद्या रकमेत, आजच्या पैशांच्या हिशेबात, काय मिळू शकेल?',
@@ -1719,7 +1719,7 @@ export const inflationMr: typeof inflationEn = {
     },
     history: {
       label: 'संदर्भासाठी महागाईचा इतिहास',
-      hint: 'ऐच्छिक. एखाद्या देशाची मागची महागाई दाखवते; उत्तर ती फक्त “भूतकाळापासून आजपर्यंत” मध्ये, किंवा तुम्ही तिची सरासरी वापरली तरच वापरते.',
+      hint: 'ऐच्छिक. एखाद्या देशाची मागची महागाई दाखवते; उत्तर ती फक्त “जुनी रक्कम आज किती?” मध्ये, किंवा तुम्ही तिची सरासरी वापरली तरच वापरते.',
       none: 'कोणताही देश नाही',
       euroArea: 'युरो क्षेत्र',
       loading: 'इतिहास लोड होत आहे…',
@@ -1731,7 +1731,7 @@ export const inflationMr: typeof inflationEn = {
       averageNote: 'भूमितीय सरासरी (geometric average): एकूण परिणाम तेवढाच देणारा स्थिर दर. हा इतिहास आहे, भाकीत नाही.',
       coverage: 'आकडे {first} ते {last} पर्यंतचे आहेत.',
       gaps: '{years} साठी आकडा नाही.',
-      gapStart: 'कोणतेही वर्ष सुटू नये म्हणून “भूतकाळापासून आजपर्यंत” {start} च्या आधीपासून सुरू होत नाही.',
+      gapStart: 'कोणतेही वर्ष सुटू नये म्हणून “जुनी रक्कम आज किती?” {start} च्या आधीपासून सुरू होत नाही.',
       use: 'ही सरासरी दर म्हणून वापरा',
       useOutside: 'ही सरासरी दराच्या रकान्यात चालणाऱ्या {min} ते {max}% च्या बाहेर आहे, त्यामुळे ती दर म्हणून वापरता येत नाही.',
       currencyOther: 'रकमा {currency} मध्येच राहतात: {country} चे स्वतःचे चलन या साधनाच्या चलनांमध्ये नाही. इतिहास टक्केवारीत असल्यामुळे उत्तर तिथे किमती किती वाढल्या ते दाखवते, {country} च्या स्वतःच्या चलनातील रक्कम नाही.',
@@ -1812,9 +1812,9 @@ export const inflationMr: typeof inflationEn = {
       about: 'सुमारे {amount}',
       moreThan: '{amount} पेक्षा जास्त',
       lessThan: '{amount} पेक्षा कमी',
-      bandLabel: 'दोन्ही बाजूंनी एक बिंदू:',
-      bandItem: '{rate} वर: {result}',
-      bandKeep: '{rate} महागाईवर: दरवर्षी {real}',
+      bandLabel: 'महागाई एक बिंदूने कमी किंवा जास्त असल्यास:',
+      bandItem: 'दरवर्षी {rate} ने, {result}.',
+      bandKeep: '{rate} महागाईवर, दरवर्षी {real}.',
       method: 'वर्षातून एकदा, प्रत्येक वर्षी त्याच दराने चक्रवाढ. एक परिदृश्य, भाकीत नाही.',
       methodHistory: 'प्रत्येक वर्षाच्या प्रत्यक्ष आकड्याने वर्षानुवर्षे चक्रवाढ. इतिहास, भाकीत नाही.',
       fix: 'उत्तर पाहण्यासाठी ठळक केलेले रकाने दुरुस्त करा.',
