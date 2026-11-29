@@ -1349,9 +1349,9 @@ export const en = {
   },
   /** Shared by the free tool pages: the use-cases list under the lead, and the planner block above the waitlist box. */
   toolPage: {
-    useCasesHeading: "What people use it for",
-    plannerHeading: "In the planner",
-    plannerNote: "Nothing you type here carries over. In the planner you enter your numbers once, or import them from a spreadsheet, and they stay in your account, so each view can draw on all of them.",
+    useCasesHeading: "What you can use it for",
+    plannerHeading: "What the planner beta will add",
+    plannerNote: "In the planner you'll enter your numbers once, or import a spreadsheet, and every view can draw on all of them. Nothing typed on this page is sent there.",
   },
   home: {
     meta: {

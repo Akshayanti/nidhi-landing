@@ -1088,9 +1088,9 @@ export const cs: Dict = {
     invalidEmail: 'Ta adresa nevypadá správně. Zkontrolujte ji a zkuste to znovu.',
   },
   toolPage: {
-    useCasesHeading: "K čemu ho lidé používají",
-    plannerHeading: "V plánovači",
-    plannerNote: "Nic, co sem napíšete, se do plánovače nepřenáší. Tam zadáte svá čísla jednou, nebo je naimportujete z tabulky, a zůstanou ve vašem účtu, takže každý pohled může počítat se všemi.",
+    useCasesHeading: "K čemu ho můžete použít",
+    plannerHeading: "Co přinese beta plánovače",
+    plannerNote: "V plánovači zadáte svá čísla jednou, nebo naimportujete tabulku, a každý pohled s nimi bude moci počítat. Nic, co napíšete na této stránce, se tam neposílá.",
   },
   home: {
     meta: {

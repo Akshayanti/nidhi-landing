@@ -81,9 +81,8 @@ export const loanComparisonEn = {
       "Seeing how much an extra payment each month would save, and how much sooner the loan ends.",
     ],
     plannerPoints: [
-      "The loan you choose sits with your other debts, with its rate and payment schedule, beside what you own.",
-      "Your net worth projected years ahead with the loan in it.",
-      "What buying a home in a few years, with a mortgage, does to your savings and your retirement.",
+      "The loan you choose will sit with your other debts, beside what you own.",
+      "It will show what buying a home with a mortgage does to your savings and retirement.",
     ],
     breadcrumb: {
       home: 'Home',
@@ -495,7 +494,7 @@ export const loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Offers',
       monthlyPayment: 'Monthly payment',
-      monthsToPayoff: 'Months to payoff',
+      monthsToPayoff: 'Time to pay off',
       /** Under the side-by-side table. */
       aprNote: 'The APR in this table is on the same basis as your rate.',
       aprInclFees: 'APR (incl. fees)',
@@ -837,9 +836,8 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       "यह देखना कि हर महीने थोड़ा ज़्यादा चुकाने से कितनी बचत होगी, और लोन कितनी जल्दी ख़त्म होगा।",
     ],
     plannerPoints: [
-      "आपका चुना हुआ लोन आपके बाकी कर्ज़ों के साथ, अपनी ब्याज दर और किस्तों के साथ, आपकी संपत्ति के बगल में रहता है।",
-      "इस लोन के साथ आने वाले सालों तक आपकी शुद्ध संपत्ति का हिसाब।",
-      "कुछ साल बाद होम लोन लेकर घर ख़रीदने से आपकी बचत और रिटायरमेंट पर क्या असर पड़ता है।",
+      "आपका चुना हुआ लोन आपके बाकी कर्ज़ों के साथ, आपकी संपत्ति के बगल में रहेगा।",
+      "यह दिखाएगा कि होम लोन लेकर घर ख़रीदने से आपकी बचत और रिटायरमेंट पर क्या असर पड़ता है।",
     ],
     breadcrumb: {
       home: 'होम',
@@ -1216,7 +1214,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'ऑफ़र',
       monthlyPayment: 'मासिक किस्त',
-      monthsToPayoff: 'चुकाने के महीने',
+      monthsToPayoff: 'चुकाने में लगने वाला समय',
       /** Under the side-by-side table. */
       aprNote: 'इस तालिका का APR आपकी दर वाले हिसाब से ही है।',
       aprInclFees: 'APR (शुल्क समेत)',
@@ -1503,9 +1501,8 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       "Ver cuánto ahorraría un pago extra cada mes y cuánto antes terminaría el préstamo.",
     ],
     plannerPoints: [
-      "El préstamo que elijas se queda junto a tus otras deudas, con su tipo y su calendario de pagos, al lado de lo que tienes.",
-      "Tu patrimonio neto proyectado a varios años con el préstamo incluido.",
-      "Qué supone para tus ahorros y tu jubilación comprar una vivienda dentro de unos años con una hipoteca.",
+      "El préstamo que elijas estará junto a tus otras deudas, al lado de lo que tienes.",
+      "Mostrará qué supone para tus ahorros y tu jubilación comprar una vivienda con hipoteca.",
     ],
     breadcrumb: {
       home: 'Inicio',
@@ -1882,7 +1879,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Ofertas',
       monthlyPayment: 'Cuota mensual',
-      monthsToPayoff: 'Meses hasta liquidar',
+      monthsToPayoff: 'Tiempo hasta liquidar',
       /** Under the side-by-side table. */
       aprNote: 'El APR de esta tabla tiene la misma base que tu tasa.',
       aprInclFees: 'APR (con comisiones)',
@@ -2168,9 +2165,8 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       "Zjistit, kolik ušetří mimořádná splátka každý měsíc a o kolik dřív úvěr skončí.",
     ],
     plannerPoints: [
-      "Zvolený úvěr stojí u vašich dalších dluhů, se svou sazbou a splátkovým kalendářem, vedle toho, co vlastníte.",
-      "Čisté jmění na roky dopředu i s tímto úvěrem.",
-      "Co udělá s vašimi úsporami a důchodem koupě bydlení za pár let s hypotékou.",
+      "Zvolený úvěr bude u vašich dalších dluhů, vedle toho, co vlastníte.",
+      "Ukáže, co s vašimi úsporami a důchodem udělá koupě bydlení s hypotékou.",
     ],
     breadcrumb: {
       home: 'Domů',
@@ -2547,7 +2543,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'Nabídky',
       monthlyPayment: 'Měsíční splátka',
-      monthsToPayoff: 'Měsíce do splacení',
+      monthsToPayoff: 'Doba do splacení',
       /** Under the side-by-side table. */
       aprNote: 'APR v této tabulce má stejný základ jako vaše sazba.',
       aprInclFees: 'APR (vč. poplatků)',
@@ -2816,9 +2812,8 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       "दर महिन्याला थोडे जास्त फेडल्यास किती बचत होईल, आणि कर्ज किती लवकर संपेल हे पाहणे.",
     ],
     plannerPoints: [
-      "तुम्ही निवडलेले कर्ज तुमच्या इतर कर्जांसोबत, त्याचा व्याजदर आणि हप्त्यांच्या वेळापत्रकासह, तुमच्या मालमत्तेशेजारी राहते.",
-      "हे कर्ज धरून पुढच्या अनेक वर्षांची तुमची निव्वळ संपत्ती.",
-      "काही वर्षांनी गृहकर्ज घेऊन घर घेतल्यास तुमच्या बचतीवर आणि निवृत्तीवर काय परिणाम होतो.",
+      "तुम्ही निवडलेले कर्ज तुमच्या इतर कर्जांसोबत, तुमच्या मालमत्तेशेजारी असेल.",
+      "गृहकर्ज घेऊन घर घेतल्यास तुमच्या बचतीवर आणि निवृत्तीवर काय परिणाम होतो, ते तो दाखवेल.",
     ],
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
@@ -3191,7 +3186,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       /** Accessible name of the phone table's key of letters and offer names. */
       keyAria: 'ऑफर',
       monthlyPayment: 'मासिक हप्ता',
-      monthsToPayoff: 'परतफेडीपर्यंतचे महिने',
+      monthsToPayoff: 'परतफेडीला लागणारा वेळ',
       /** Under the side-by-side table. */
       aprNote: 'या तक्त्यातील APR तुमच्या दराच्याच आधारावर आहे.',
       aprInclFees: 'APR (शुल्कासह)',

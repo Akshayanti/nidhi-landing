@@ -71,8 +71,8 @@ export const inflationEn = {
       "Putting a price on a goal years away, such as tuition, at a rate you choose: costs like tuition can rise faster or slower than prices in general.",
     ],
     plannerPoints: [
-      "What higher inflation than you assumed does to your whole plan, not one amount.",
-      "Your projections in one currency or several, with inflation among the assumptions on screen.",
+      "It will show what higher inflation than you assumed does to your whole plan.",
+      "Projections will show inflation among the assumptions on screen, in one currency or several.",
     ],
     breadcrumb: {
       home: 'Home',
@@ -486,8 +486,8 @@ export const inflationHi: typeof inflationEn = {
       "सालों बाद के किसी लक्ष्य, जैसे पढ़ाई की फ़ीस, की क़ीमत अपनी चुनी दर पर आँकना: फ़ीस जैसे खर्च आम महँगाई से तेज़ या धीमे बढ़ सकते हैं।",
     ],
     plannerPoints: [
-      "मानी हुई से ज़्यादा महँगाई आपकी पूरी योजना पर क्या असर डालती है, सिर्फ़ एक रकम पर नहीं।",
-      "एक मुद्रा में या कई में आगे के सालों का हिसाब, महँगाई समेत सारी मान्यताएँ स्क्रीन पर।",
+      "यह दिखाएगा कि मानी हुई से ज़्यादा महँगाई आपकी पूरी योजना पर क्या असर डालती है।",
+      "आगे का हिसाब एक मुद्रा में या कई में होगा, और महँगाई मान्यताओं में स्क्रीन पर दिखेगी।",
     ],
     breadcrumb: {
       home: 'होम',
@@ -838,8 +838,8 @@ export const inflationEs: typeof inflationEn = {
       "Poner precio a una meta lejana, como unos estudios, a la tasa que elijas: gastos como la matrícula pueden subir más rápido o más despacio que los precios en general.",
     ],
     plannerPoints: [
-      "Qué hace con todo tu plan una inflación más alta de la que suponías, no con una sola cantidad.",
-      "Tus proyecciones en una moneda o en varias, con la inflación entre los supuestos a la vista.",
+      "Mostrará qué hace con todo tu plan una inflación más alta de la que suponías.",
+      "Las proyecciones mostrarán la inflación entre los supuestos a la vista, en una moneda o en varias.",
     ],
     breadcrumb: {
       home: 'Inicio',
@@ -1193,8 +1193,8 @@ export const inflationCs: typeof inflationEn = {
       "Ocenit cíl za mnoho let, třeba školné, při sazbě, kterou zvolíte: výdaje jako školné mohou růst rychleji i pomaleji než ceny obecně.",
     ],
     plannerPoints: [
-      "Co udělá s celým vaším plánem vyšší inflace, než se předpokládalo, ne jen s jednou částkou.",
-      "Výhled v jedné měně nebo ve více, s inflací mezi předpoklady na očích.",
+      "Ukáže, co s celým vaším plánem udělá vyšší inflace, než se předpokládalo.",
+      "Výhled v jedné měně nebo ve více bude mít inflaci mezi předpoklady na očích.",
     ],
     breadcrumb: {
       home: 'Domů',
@@ -1540,8 +1540,8 @@ export const inflationMr: typeof inflationEn = {
       "अनेक वर्षांनंतरच्या ध्येयाची, जसे शिक्षणाचे शुल्क, किंमत तुम्ही निवडलेल्या दराने काढणे: शुल्कासारखे खर्च सर्वसाधारण महागाईपेक्षा जलद किंवा हळू वाढू शकतात.",
     ],
     plannerPoints: [
-      "गृहीत धरलेल्यापेक्षा जास्त महागाईचा तुमच्या संपूर्ण योजनेवर काय परिणाम होतो, फक्त एका रकमेवर नाही.",
-      "एका चलनात किंवा अनेक चलनांत पुढचा हिशेब, महागाईसह सगळी गृहीतके स्क्रीनवर.",
+      "गृहीत धरलेल्यापेक्षा जास्त महागाईचा तुमच्या संपूर्ण योजनेवर काय परिणाम होतो, ते तो दाखवेल.",
+      "एका चलनात किंवा अनेक चलनांत पुढचा हिशेब असेल, आणि महागाई गृहीतकांमध्ये स्क्रीनवर दिसेल.",
     ],
     breadcrumb: {
       home: 'मुख्यपृष्ठ',

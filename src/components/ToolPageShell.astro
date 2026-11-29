@@ -63,13 +63,15 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
         ? lead
         : <>{lead.before}<span class="toolp-wideOnly">{lead.wide}</span>{lead.after}</>}
     </p>
+    {/* Folded, so the tool still starts on the first screen (owner, Nov 29
+        2026): one line that opens to the list. */}
     {useCases && useCases.items.length > 0 && (
-      <div class="toolp-uses">
-        <h2 id="toolp-uses-h" class="toolp-usesHeading">{useCases.heading}</h2>
-        <ul class="toolp-usesList" aria-labelledby="toolp-uses-h">
+      <details class="toolp-uses">
+        <summary class="disclosure"><h2 class="toolp-usesHeading">{useCases.heading}</h2></summary>
+        <ul class="toolp-usesList">
           {useCases.items.map((item) => <li>{item}</li>)}
         </ul>
-      </div>
+      </details>
     )}
   </header>
 
@@ -181,20 +183,31 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
 }
 /* What people use the tool for: a short list under the lead, left-aligned
    in a centred column as wide as the lead, so each line reads as a sentence. */
+/* Centred with the lead on a laptop, left with it on a phone; the list
+   inside reads left-aligned either way. */
 .toolp-uses {
   max-width: 62ch;
-  margin: var(--space-4) auto 0;
-  text-align: start;
+  margin: var(--space-2) auto 0;
+}
+.toolp-uses > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-deep-blue);
 }
 .toolp-usesHeading {
-  margin: 0 0 var(--space-1);
+  display: inline;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: var(--text-ui);
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: inherit;
 }
 .toolp-usesList {
-  margin: 0;
+  display: inline-block;
+  text-align: start;
+  margin: var(--space-1) 0 0;
   padding-inline-start: 1.2em;
   color: var(--color-text-secondary);
   font-size: var(--text-ui);

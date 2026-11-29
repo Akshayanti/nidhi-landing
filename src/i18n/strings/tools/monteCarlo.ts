@@ -130,9 +130,8 @@ export const monteCarloEn = {
       "Comparing a cautious and an optimistic return setting for the same plan.",
     ],
     plannerPoints: [
-      "Every account you have, each kept in its own currency, projected together rather than as one pot.",
-      "Planned costs such as tuition or a wedding, and what they do to the rest.",
-      "The year your savings could cover your spending, under the assumptions you enter, and what a lower return than you assumed does to that year.",
+      "Every account will be projected together, each in its own currency, not as one pot.",
+      "It will show the year your savings could cover your spending, under assumptions you enter.",
     ],
     how: {
       heading: 'How it works',
@@ -538,9 +537,8 @@ export const monteCarloHi: typeof monteCarloEn = {
       "एक ही योजना के लिए सतर्क और आशावादी रिटर्न सेटिंग की तुलना करना।",
     ],
     plannerPoints: [
-      "आपका हर खाता, अपनी-अपनी मुद्रा में, एक साथ आगे के हिसाब में, एक ही रकम की तरह नहीं।",
-      "पढ़ाई की फ़ीस या शादी जैसे तय खर्च, और बाकी सब पर उनका असर।",
-      "वह साल जब आपकी बचत आपका खर्च उठा सकती है, आपकी डाली मान्यताओं पर, और मानी हुई से कम रिटर्न उस साल को कैसे बदलता है।",
+      "आपके सारे खाते, हर एक अपनी मुद्रा में, एक साथ आगे के हिसाब में होंगे, एक रकम की तरह नहीं।",
+      "यह दिखाएगा कि आपकी डाली मान्यताओं पर किस साल से आपकी बचत आपका खर्च उठा सकती है।",
     ],
     how: {
       heading: 'यह कैसे काम करता है',
@@ -883,9 +881,8 @@ export const monteCarloEs: typeof monteCarloEn = {
       "Comparar un ajuste de rentabilidad prudente y uno optimista para el mismo plan.",
     ],
     plannerPoints: [
-      "Cada cuenta que tienes, cada una en su propia moneda, proyectadas juntas y no como un solo fondo.",
-      "Gastos previstos como unos estudios o una boda, y lo que suponen para el resto.",
-      "El año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques, y qué hace con ese año una rentabilidad menor de la prevista.",
+      "Todas tus cuentas se proyectarán juntas, cada una en su moneda, no como un solo fondo.",
+      "Mostrará el año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
     ],
     how: {
       heading: 'Cómo funciona',
@@ -1230,9 +1227,8 @@ export const monteCarloCs: typeof monteCarloEn = {
       "Porovnat opatrné a optimistické nastavení výnosu pro tentýž plán.",
     ],
     plannerPoints: [
-      "Všechny vaše účty, každý ve své měně, promítnuté dohromady, ne jako jedna částka.",
-      "Plánované výdaje, jako školné nebo svatba, a co udělají se zbytkem.",
-      "Rok, kdy by úspory mohly pokrýt vaše výdaje, při předpokladech, které zadáte, a co s tím rokem udělá nižší výnos, než se předpokládalo.",
+      "Všechny vaše účty budou promítnuté dohromady, každý ve své měně, ne jako jedna částka.",
+      "Ukáže rok, kdy by úspory mohly pokrýt vaše výdaje, při předpokladech, které zadáte.",
     ],
     how: {
       heading: 'Jak to funguje',
@@ -1569,9 +1565,8 @@ export const monteCarloMr: typeof monteCarloEn = {
       "एकाच योजनेसाठी सावध आणि आशावादी परताव्याच्या सेटिंगची तुलना करणे.",
     ],
     plannerPoints: [
-      "तुमचे प्रत्येक खाते, आपापल्या चलनात, एकत्र पुढे मोजलेले, एकाच रकमेसारखे नाही.",
-      "शिक्षणाचे शुल्क किंवा लग्न यांसारखे ठरलेले खर्च, आणि बाकी सगळ्यावर त्यांचा परिणाम.",
-      "ज्या वर्षी तुमची बचत तुमचा खर्च भागवू शकेल ते वर्ष, तुम्ही दिलेल्या गृहीतकांवर, आणि गृहीत धरलेल्यापेक्षा कमी परतावा ते वर्ष कसे बदलतो.",
+      "तुमची सगळी खाती, प्रत्येक आपापल्या चलनात, एकत्र पुढे मोजली जातील, एकाच रकमेसारखी नाहीत.",
+      "तुम्ही दिलेल्या गृहीतकांवर तुमची बचत कोणत्या वर्षापासून तुमचा खर्च भागवू शकेल, ते तो दाखवेल.",
     ],
     how: {
       heading: 'हे कसे काम करते',

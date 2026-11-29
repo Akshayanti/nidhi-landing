@@ -107,9 +107,8 @@ export const multiCurrencyNetWorthEn = {
       "Sharing the picture with a partner or an adviser, with amounts and names hidden if you prefer.",
     ],
     plannerPoints: [
-      "Your accounts are kept, so next time you update a balance instead of starting again.",
-      "How much of your net worth you could reach quickly, and how much is tied up in things like a home.",
-      "Your net worth projected years ahead, with what-ifs such as moving money from one currency to another, under exchange rates and returns you enter.",
+      "Your accounts will be kept, so you update a balance instead of starting again.",
+      "It will show how much of your net worth is quick to reach, and how much is tied up.",
     ],
     explainer: {
       heading: 'How the calculation works',
@@ -585,9 +584,8 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       "जीवनसाथी या सलाहकार के साथ तस्वीर साझा करना, चाहें तो रकमें और नाम छिपाकर।",
     ],
     plannerPoints: [
-      "आपके खाते सहेजे रहते हैं, इसलिए अगली बार शुरू से भरने की जगह आप बस बैलेंस बदलते हैं।",
-      "आपकी शुद्ध संपत्ति का कितना हिस्सा जल्दी हाथ में आ सकता है, और कितना घर जैसी चीज़ों में लगा है।",
-      "आने वाले सालों तक आपकी शुद्ध संपत्ति का हिसाब, और एक मुद्रा से दूसरी में पैसा ले जाने जैसे परिदृश्य, आपकी डाली विनिमय दरों और रिटर्न पर।",
+      "आपके खाते सहेजे रहेंगे, इसलिए शुरू से भरने की जगह आप बस बैलेंस बदलेंगे।",
+      "यह दिखाएगा कि आपकी शुद्ध संपत्ति का कितना हिस्सा जल्दी हाथ में आ सकता है, और कितना लगा हुआ है।",
     ],
     explainer: {
       heading: 'हिसाब कैसे लगता है',
@@ -1018,9 +1016,8 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       "Compartir la situación con tu pareja o con un asesor, con las cantidades y los nombres ocultos si lo prefieres.",
     ],
     plannerPoints: [
-      "Tus cuentas se guardan, así que la próxima vez actualizas un saldo en lugar de empezar de cero.",
-      "Cuánto de tu patrimonio neto podrías tener a mano pronto y cuánto está inmovilizado en cosas como una vivienda.",
-      "Tu patrimonio neto proyectado a varios años, con escenarios como pasar dinero de una moneda a otra, con los tipos de cambio y las rentabilidades que tú indiques.",
+      "Tus cuentas se guardarán, así que actualizarás un saldo en lugar de empezar de cero.",
+      "Mostrará cuánto de tu patrimonio neto podrías tener a mano pronto y cuánto está inmovilizado.",
     ],
     explainer: {
       heading: 'Cómo se hace el cálculo',
@@ -1462,9 +1459,8 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       "Ukázat celkový obraz blízkému člověku nebo poradci, podle potřeby se skrytými částkami a názvy.",
     ],
     plannerPoints: [
-      "Vaše účty zůstanou uložené, takže příště jen aktualizujete zůstatek a nezačínáte znovu.",
-      "Kolik z čistého jmění máte rychle k dispozici a kolik je vázáno třeba v bydlení.",
-      "Čisté jmění na roky dopředu se scénáři, jako je přesun peněz z jedné měny do druhé, při kurzech a výnosech, které zadáte.",
+      "Vaše účty zůstanou uložené, takže jen aktualizujete zůstatek a nezačnete znovu.",
+      "Ukáže, kolik z čistého jmění máte rychle k dispozici a kolik je vázáno.",
     ],
     explainer: {
       heading: 'Jak výpočet funguje',
@@ -1891,9 +1887,8 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       "जोडीदार किंवा सल्लागारासोबत चित्र शेअर करणे, हवे असल्यास रकमा आणि नावे लपवून.",
     ],
     plannerPoints: [
-      "तुमची खाती जतन राहतात, म्हणून पुढच्या वेळी सुरुवातीपासून न भरता फक्त शिल्लक बदलता.",
-      "तुमच्या निव्वळ संपत्तीपैकी किती लवकर हाताशी येऊ शकते, आणि किती घरासारख्या गोष्टींमध्ये अडकले आहे.",
-      "पुढच्या अनेक वर्षांची तुमची निव्वळ संपत्ती, एका चलनातून दुसऱ्या चलनात पैसे नेण्यासारख्या परिदृश्यांसह, तुम्ही दिलेल्या विनिमय दरांवर आणि परताव्यावर.",
+      "तुमची खाती जतन राहतील, म्हणून सुरुवातीपासून न भरता तुम्ही फक्त शिल्लक बदलाल.",
+      "तुमच्या निव्वळ संपत्तीपैकी किती लवकर हाताशी येऊ शकते आणि किती अडकले आहे, ते तो दाखवेल.",
     ],
     explainer: {
       heading: 'हिशेब कसा होतो',

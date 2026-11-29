@@ -101,8 +101,8 @@ export const investOrPayOffEn = {
       "Looking at a range of outcomes from a model of world stock history, not one assumed return.",
     ],
     plannerPoints: [
-      "Every debt you have, each with its rate, beside what you own: the comparison here covers one.",
-      "What saving an extra amount each month does to your plan, years ahead.",
+      "Every debt you have will sit beside what you own, each with its rate.",
+      "It will show what saving an extra amount each month does to your plan.",
     ],
     faq: {
       heading: 'Frequently asked questions',
@@ -376,8 +376,8 @@ export const investOrPayOffHi: InvestOrPayOff = {
       "दुनिया के शेयर बाज़ार के इतिहास के एक मॉडल से नतीजों की रेंज देखना, एक मान लिए गए रिटर्न की जगह।",
     ],
     plannerPoints: [
-      "आपका हर कर्ज़, अपनी ब्याज दर के साथ, आपकी संपत्ति के बगल में: यहाँ की तुलना सिर्फ़ एक कर्ज़ की है।",
-      "हर महीने कुछ ज़्यादा बचाने से आने वाले सालों में आपकी योजना पर क्या असर पड़ता है।",
+      "आपका हर कर्ज़, अपनी ब्याज दर के साथ, आपकी संपत्ति के बगल में रहेगा।",
+      "यह दिखाएगा कि हर महीने कुछ ज़्यादा बचाने से आपकी योजना पर क्या असर पड़ता है।",
     ],
     faq: {
       heading: 'अक्सर पूछे जाने वाले सवाल',
@@ -645,8 +645,8 @@ export const investOrPayOffMr: InvestOrPayOff = {
       "एका मान्य परताव्याऐवजी, जगातील शेअर बाजाराच्या इतिहासाच्या एका मॉडेलवरून निकालांचा पट्टा पाहणे.",
     ],
     plannerPoints: [
-      "तुमचे प्रत्येक कर्ज, त्याच्या व्याजदरासह, तुमच्या मालमत्तेशेजारी: इथली तुलना फक्त एका कर्जाची आहे.",
-      "दर महिन्याला थोडी जास्त बचत केल्यास पुढच्या वर्षांत तुमच्या योजनेवर काय परिणाम होतो.",
+      "तुमचे प्रत्येक कर्ज, त्याच्या व्याजदरासह, तुमच्या मालमत्तेशेजारी असेल.",
+      "दर महिन्याला थोडी जास्त बचत केल्यास तुमच्या योजनेवर काय परिणाम होतो, ते तो दाखवेल.",
     ],
     faq: {
       heading: 'वारंवार विचारले जाणारे प्रश्न',
@@ -914,8 +914,8 @@ export const investOrPayOffEs: InvestOrPayOff = {
       "Ver un abanico de resultados a partir de un modelo de la historia de las bolsas mundiales, no una única rentabilidad supuesta.",
     ],
     plannerPoints: [
-      "Todas tus deudas, cada una con su tipo, junto a lo que tienes: la comparación de aquí cubre una sola.",
-      "Qué supone para tu plan ahorrar una cantidad extra cada mes, a varios años vista.",
+      "Todas tus deudas estarán junto a lo que tienes, cada una con su tipo.",
+      "Mostrará qué supone para tu plan ahorrar una cantidad extra cada mes.",
     ],
     faq: {
       heading: 'Preguntas frecuentes',
@@ -1183,8 +1183,8 @@ export const investOrPayOffCs: InvestOrPayOff = {
       "Vidět rozpětí výsledků z modelu historie světových akciových trhů, ne jeden předpokládaný výnos.",
     ],
     plannerPoints: [
-      "Každý váš dluh se svou sazbou vedle toho, co vlastníte: zdejší srovnání zahrnuje jen jeden.",
-      "Co udělá s vaším plánem na roky dopředu, když budete každý měsíc spořit o něco víc.",
+      "Každý váš dluh bude se svou sazbou vedle toho, co vlastníte.",
+      "Ukáže, co s vaším plánem udělá, když budete každý měsíc spořit o něco víc.",
     ],
     faq: {
       heading: 'Časté dotazy',

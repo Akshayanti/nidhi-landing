@@ -1127,9 +1127,9 @@ export const es: Dict = {
   },
 
   toolPage: {
-    useCasesHeading: "Para qué se usa",
-    plannerHeading: "En el planificador",
-    plannerNote: "Nada de lo que escribes aquí pasa al planificador. Allí introduces tus cifras una vez, o las importas de una hoja de cálculo, y se quedan en tu cuenta, así que cada vista puede contar con todas ellas.",
+    useCasesHeading: "Para qué puedes usarlo",
+    plannerHeading: "Qué añadirá la beta del planificador",
+    plannerNote: "En el planificador introducirás tus cifras una vez, o importarás una hoja de cálculo, y cada vista podrá contar con todas ellas. Nada de lo que escribes en esta página se envía allí.",
   },
   home: {
     meta: {
