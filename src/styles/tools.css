@@ -5152,7 +5152,7 @@ button.mcnw-legendItem:focus-visible {
 .iop-section--single > .ifc-field {
   max-width: 24rem;
 }
-/* The top of the form: the example label and "Start again". */
+/* The top of the form: the example label and "Reset". */
 .iop-formHead {
   display: flex;
   flex-wrap: wrap;

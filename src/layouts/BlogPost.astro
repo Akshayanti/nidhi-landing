@@ -531,7 +531,9 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         )}
 
         {/* The planner waitlist, the same box as the home page and the tools. Lessons are English. */}
-        <WaitlistSection locale={DEFAULT_LOCALE} />
+        <div class="post-waitlist">
+          <WaitlistSection locale={DEFAULT_LOCALE} />
+        </div>
 
         <SubscribeSection variant="full" />
       </div>
@@ -1611,6 +1613,10 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     width: 0%;
     transition: width 0.1s linear;
   }
+  /* The planner box as wide as the newsletter panel under it, so the two
+     asks at the end of a lesson line up and differ only in look (owner, Nov
+     29 2026). */
+  .post-waitlist :global(.waitlist-box) { max-width: none; }
 </style>
 
 <script is:inline>

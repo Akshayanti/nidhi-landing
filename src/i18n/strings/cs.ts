@@ -44,7 +44,7 @@ export const cs: Dict = {
     groups: { learn: 'Lekce', tools: 'Nástroje zdarma', about: 'O webu', language: 'Jazyk' },
     buttons: { tools: 'Nástroje zdarma', learn: 'Lekce' },
     items: {
-      blog: 'Vzdělávací cesta',
+      blog: 'Lekce',
       blogTopics: 'Procházet témata',
       glossary: 'Slovníček pojmů',
       learnEditorial: 'Jak lekce vznikají',
@@ -83,7 +83,7 @@ export const cs: Dict = {
       connect: 'Kontakt',
     },
     links: {
-      blog: 'Vzdělávací cesta',
+      blog: 'Lekce',
       blogTopics: 'Procházet témata',
       glossary: 'Slovníček pojmů',
       multiCurrencyNetWorth: 'Kalkulačka čistého jmění',
@@ -581,7 +581,7 @@ export const cs: Dict = {
       loanComparison: {
         kicker: 'Rozhodování o půjčkách',
         title: 'Srovnání úvěrů',
-        desc: 'Porovnejte dvě nebo tři nabídky úvěru vedle sebe. APR (roční procentní sazba), celkové náklady úvěru, scénáře refinancování a splátkový kalendář pro každou nabídku, bez tabulky.',
+        desc: 'Porovnejte dvě až pět nabídek úvěru vedle sebe. APR (roční procentní sazba), celkové náklady úvěru, scénáře refinancování a splátkový kalendář pro každou nabídku, bez tabulky.',
       },
       monteCarlo: {
         kicker: 'Projekce a důchod',
@@ -1150,7 +1150,7 @@ export const cs: Dict = {
       body: 'Krátké lekce pro jakoukoli zemi. Cesta 1 nepředpokládá žádné předchozí znalosti.',
       helperLink: 'Nevíte? Odpovězte na dvě otázky',
       routeN: 'Cesta {n}: ',
-      foot: 'Zobrazit celou vzdělávací cestu',
+      foot: 'Zobrazit všechny lekce',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · lekce brzy',
       comingSoonNoLevel: 'Další lekce',

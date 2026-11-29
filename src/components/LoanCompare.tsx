@@ -2215,7 +2215,7 @@ function VendorCard({
       <summary className="lc-fieldGroupHeader lc-moreOptionsHeader disclosure">
         <span className="lc-fieldGroupTitle">{strings.card.moreOptions}</span>
         <span className="lc-srOnly">: </span>
-        <span className="lc-fieldGroupState">{optionsChanged ? strings.card.foldSet : strings.card.foldNone}</span>
+        <span className="lc-fieldGroupState">{optionsChanged ? strings.card.foldSet : strings.card.moreOptionsContents}</span>
       </summary>
       <div className="lc-moreOptionsBody">
       <FieldGroup title={strings.card.rateStructure.title} hint={strings.card.rateStructure.hint} {...folds.rate}>

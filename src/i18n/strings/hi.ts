@@ -51,7 +51,7 @@ export const hi: Dict = {
     groups: { learn: 'सीखें', tools: 'मुफ़्त टूल', about: 'परिचय', language: 'भाषा' },
     buttons: { tools: 'मुफ़्त टूल', learn: 'सीखें' },
     items: {
-      blog: 'सीखने का रास्ता',
+      blog: 'पाठ',
       blogTopics: 'विषय देखें',
       glossary: 'शब्दावली',
       learnEditorial: 'पाठ कैसे लिखे जाते हैं',
@@ -91,7 +91,7 @@ export const hi: Dict = {
       connect: 'जुड़ें',
     },
     links: {
-      blog: 'सीखने का रास्ता',
+      blog: 'पाठ',
       blogTopics: 'विषय देखें',
       glossary: 'शब्दावली',
       multiCurrencyNetWorth: 'शुद्ध संपत्ति कैलकुलेटर',
@@ -648,7 +648,7 @@ export const hi: Dict = {
       loanComparison: {
         kicker: 'कर्ज़ लेने के फ़ैसले',
         title: 'लोन की तुलना',
-        desc: 'दो या तीन लोन के ऑफ़र साथ-साथ रखकर तुलना करें। APR, कर्ज़ की कुल लागत, रीफ़ाइनेंस के अलग-अलग हालात, और हर लोन ऑफ़र की किस्तों का शेड्यूल, बिना स्प्रेडशीट।',
+        desc: 'दो से पाँच लोन ऑफ़र साथ-साथ रखकर तुलना करें। APR, कर्ज़ की कुल लागत, रीफ़ाइनेंस के अलग-अलग हालात, और हर लोन ऑफ़र की किस्तों का शेड्यूल, बिना स्प्रेडशीट।',
       },
       monteCarlo: {
         kicker: 'अनुमान और रिटायरमेंट',
@@ -1253,7 +1253,7 @@ export const hi: Dict = {
       body: 'छोटे पाठ, किसी भी देश के लिए। रास्ता 1 के लिए पहले से कुछ जानना ज़रूरी नहीं।',
       helperLink: 'तय नहीं? दो सवालों के जवाब दें',
       routeN: 'रास्ता {n}: ',
-      foot: 'पूरा सीखने का रास्ता देखें',
+      foot: 'सभी पाठ देखें',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · पाठ जल्द आ रहे हैं',
       comingSoonNoLevel: 'और पाठ',

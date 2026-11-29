@@ -86,7 +86,7 @@ export const en = {
     buttons: { tools: 'Free tools', learn: 'Learn' },
     /** The wording every surface uses, unless `menu` overrides it. */
     items: {
-      blog: 'Learning path',
+      blog: 'Lessons',
       blogTopics: 'Browse topics',
       glossary: 'Glossary',
       learnEditorial: 'How lessons are written',
@@ -128,7 +128,7 @@ export const en = {
       connect: 'Connect',
     },
     links: {
-      blog: 'Learning path',
+      blog: 'Lessons',
       blogTopics: 'Browse topics',
       glossary: 'Glossary',
       multiCurrencyNetWorth: 'Net worth calculator',
@@ -729,7 +729,7 @@ export const en = {
       loanComparison: {
         kicker: 'Borrowing decisions',
         title: 'Loan comparison',
-        desc: 'Compare two or three loan offers side by side. APR, total cost of borrowing, refinancing scenarios, and per-offer amortization, without a spreadsheet.',
+        desc: 'Compare two to five loan offers side by side. APR, total cost of borrowing, refinancing scenarios, and per-offer amortization, without a spreadsheet.',
       },
       monteCarlo: {
         kicker: 'Projections and retirement',
@@ -1427,7 +1427,7 @@ export const en = {
       helperLink: 'Not sure? Answer two questions',
       /** Read before each route line, and hidden: the intro names "Route 1" and the badge is drawn, not read. */
       routeN: 'Route {n}: ',
-      foot: 'See the whole learning path',
+      foot: 'See all lessons',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · lessons coming soon',
       comingSoonNoLevel: 'More lessons',

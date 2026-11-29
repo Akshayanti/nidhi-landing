@@ -310,7 +310,7 @@ export const loanComparisonEn = {
       share: 'Copy shareable link',
       shareCopied: 'Link copied',
       shareTitle: 'Copy a link that includes all your loan details',
-      reset: 'Reset to defaults',
+      reset: 'Reset',
       resetTitle: 'Clear all data and start fresh',
       copiedBar: 'Link copied to clipboard',
       shareUrlAria: 'Shareable link URL',
@@ -358,6 +358,8 @@ export const loanComparisonEn = {
       foldNone: 'None',
       /** The one row each card shows for its four optional groups. */
       moreOptions: 'More options',
+      /** Beside "More options" while the card is untouched: what is inside, not "None". */
+      moreOptionsContents: "Rate type, fees, extra payments",
       statusHybrid: 'Fixed, then variable',
       statusFixed: 'Fixed rate',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -1059,7 +1061,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       share: 'शेयर करने योग्य लिंक कॉपी करें',
       shareCopied: 'लिंक कॉपी हो गया',
       shareTitle: 'ऐसा लिंक कॉपी करें जिसमें आपके लोन की सारी जानकारी हो',
-      reset: 'शुरुआती हालत पर लौटें',
+      reset: 'रीसेट करें',
       resetTitle: 'सारा डेटा मिटाकर नए सिरे से शुरू करें',
       copiedBar: 'लिंक क्लिपबोर्ड पर कॉपी हो गया',
       shareUrlAria: 'शेयर करने योग्य लिंक का पता',
@@ -1097,6 +1099,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       foldSet: 'भरा हुआ',
       foldNone: 'कुछ नहीं',
       moreOptions: 'और विकल्प',
+      moreOptionsContents: "ब्याज दर का प्रकार, फ़ीस, अतिरिक्त भुगतान",
       statusHybrid: 'पहले तय, फिर बदलती',
       statusFixed: 'तय दर',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -1726,7 +1729,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       share: 'Copiar enlace para compartir',
       shareCopied: 'Enlace copiado',
       shareTitle: 'Copia un enlace que incluye todos los datos de tus préstamos',
-      reset: 'Restablecer valores predeterminados',
+      reset: 'Restablecer',
       resetTitle: 'Borra todos los datos y empieza de cero',
       copiedBar: 'Enlace copiado al portapapeles',
       shareUrlAria: 'Dirección del enlace para compartir',
@@ -1764,6 +1767,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       foldSet: 'Con datos',
       foldNone: 'Nada',
       moreOptions: 'Más opciones',
+      moreOptionsContents: "Tipo de interés, comisiones, pagos extra",
       statusHybrid: 'Fija y luego variable',
       statusFixed: 'Tasa fija',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -2392,7 +2396,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       share: 'Kopírovat odkaz ke sdílení',
       shareCopied: 'Odkaz zkopírován',
       shareTitle: 'Zkopírovat odkaz, který obsahuje všechny údaje o úvěrech',
-      reset: 'Obnovit výchozí hodnoty',
+      reset: 'Obnovit výchozí',
       resetTitle: 'Smazat všechna data a začít znovu',
       copiedBar: 'Odkaz zkopírován do schránky',
       shareUrlAria: 'Adresa odkazu ke sdílení',
@@ -2430,6 +2434,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       foldSet: 'Vyplněno',
       foldNone: 'Nic',
       moreOptions: 'Další možnosti',
+      moreOptionsContents: "Typ sazby, poplatky, mimořádné splátky",
       statusHybrid: 'Pevná, pak pohyblivá',
       statusFixed: 'Pevná sazba',
       /** The Rate structure row's status when the payment is kept at the rate change. */
@@ -3040,7 +3045,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       share: 'शेअर करण्याची लिंक कॉपी करा',
       shareCopied: 'लिंक कॉपी झाली',
       shareTitle: 'तुमच्या कर्जांचा सर्व तपशील असलेली लिंक कॉपी करा',
-      reset: 'पूर्वनिश्चित मूल्ये परत आणा',
+      reset: 'रीसेट करा',
       resetTitle: 'सगळा डेटा पुसून नव्याने सुरुवात करा',
       copiedBar: 'लिंक क्लिपबोर्डवर कॉपी झाली',
       shareUrlAria: 'शेअर करता येणाऱ्या लिंकचा URL',
@@ -3078,6 +3083,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       foldSet: 'भरलेले',
       foldNone: 'काही नाही',
       moreOptions: 'आणखी पर्याय',
+      moreOptionsContents: "व्याजदराचा प्रकार, शुल्क, जादा हप्ते",
       statusHybrid: 'आधी ठरावीक, मग बदलता',
       statusFixed: 'ठरावीक दर',
       /** The Rate structure row's status when the payment is kept at the rate change. */

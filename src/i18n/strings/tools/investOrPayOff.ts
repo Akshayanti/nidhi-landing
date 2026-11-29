@@ -278,7 +278,7 @@ export const investOrPayOffEn = {
       chartLabel: '{path}: {p10} to {p90}, middle {p50}',
     },
     actions: {
-      reset: 'Start again',
+      reset: 'Reset',
       copy: 'Copy a link to these results',
       copied: 'Link copied',
       copyPrompt: 'Copy this link:',
@@ -564,7 +564,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
       chartLabel: '{path}: {p10} से {p90}, बीच का {p50}',
     },
     actions: {
-      reset: 'फिर से शुरू करें',
+      reset: 'रीसेट करें',
       copy: 'इन नतीजों का लिंक कॉपी करें',
       copied: 'लिंक कॉपी हो गया',
       copyPrompt: 'यह लिंक कॉपी करें:',
@@ -845,7 +845,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
       chartLabel: '{path}: {p10} ते {p90}, मधले {p50}',
     },
     actions: {
-      reset: 'पुन्हा सुरू करा',
+      reset: 'रीसेट करा',
       copy: 'या निकालांची लिंक कॉपी करा',
       copied: 'लिंक कॉपी झाली',
       copyPrompt: 'ही लिंक कॉपी करा:',
@@ -1126,7 +1126,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
       chartLabel: '{path}: de {p10} a {p90}, en el medio {p50}',
     },
     actions: {
-      reset: 'Empezar de nuevo',
+      reset: 'Restablecer',
       copy: 'Copiar un enlace a estos resultados',
       copied: 'Enlace copiado',
       copyPrompt: 'Copia este enlace:',
@@ -1407,7 +1407,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
       chartLabel: '{path}: {p10} až {p90}, uprostřed {p50}',
     },
     actions: {
-      reset: 'Začít znovu',
+      reset: 'Obnovit výchozí',
       copy: 'Zkopírovat odkaz na tyto výsledky',
       copied: 'Odkaz zkopírován',
       copyPrompt: 'Zkopírujte tento odkaz:',

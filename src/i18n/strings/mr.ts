@@ -43,7 +43,7 @@ export const mr: Dict = {
       learn: 'शिका',
     },
     items: {
-      blog: 'शिकण्याचा मार्ग',
+      blog: 'धडे',
       blogTopics: 'विषय पाहा',
       glossary: 'शब्दसूची',
       learnEditorial: 'धडे कसे लिहिले जातात',
@@ -79,7 +79,7 @@ export const mr: Dict = {
       connect: 'संपर्क',
     },
     links: {
-      blog: 'शिकण्याचा मार्ग',
+      blog: 'धडे',
       blogTopics: 'विषय पाहा',
       glossary: 'शब्दसूची',
       multiCurrencyNetWorth: 'निव्वळ संपत्ती कॅल्क्युलेटर',
@@ -541,7 +541,7 @@ export const mr: Dict = {
       loanComparison: {
         kicker: 'कर्ज घेण्याचे निर्णय',
         title: 'कर्जांची तुलना',
-        desc: 'कर्जाच्या दोन किंवा तीन ऑफर शेजारी ठेवून तुलना करा. APR, कर्जाचा एकूण खर्च, पुनर्वित्त परिदृश्ये, आणि प्रत्येक ऑफरचे कर्जफेडीचे वेळापत्रक, स्प्रेडशीटशिवाय.',
+        desc: 'कर्जाच्या दोन ते पाच ऑफर शेजारी ठेवून तुलना करा. APR, कर्जाचा एकूण खर्च, पुनर्वित्त परिदृश्ये, आणि प्रत्येक ऑफरचे कर्जफेडीचे वेळापत्रक, स्प्रेडशीटशिवाय.',
       },
       monteCarlo: {
         kicker: 'अंदाज आणि निवृत्ती',
@@ -1067,7 +1067,7 @@ export const mr: Dict = {
       body: 'छोटे धडे, कोणत्याही देशासाठी. मार्ग 1 साठी आधीच्या ज्ञानाची गरज नाही.',
       helperLink: 'खात्री नाही? दोन प्रश्नांची उत्तरे द्या',
       routeN: 'मार्ग {n}: ',
-      foot: 'संपूर्ण शिकण्याचा मार्ग पाहा',
+      foot: 'सर्व धडे पाहा',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · धडे लवकरच',
       comingSoonNoLevel: 'आणखी धडे',

@@ -37,3 +37,4 @@
 - [Share cards + signs 28 Nov](share-cards-signs-review-2026-11-28.md) — e905ee9: sharedSigns sound in all currencies; card teal 7.6:1, guide footer collision, empty tool card
 - [Barrier trim 28 Nov](a11y-barriers-trim-2026-11-28.md) — works.keyboard pointer reworded; no empty-list guard yet; read a whole changes item before calling one missing
 - [Info load review 29 Nov](info-load-review-2026-11-29.md) — uses list pushes first field below fold (nw, loan, inflation); open caveat walls; MC can't-see pattern; probe recipe
+- [Sign-up pass sign-off 29 Nov](signup-pass-signoff-2026-11-29.md) — first fields now on screen; lang="en" link holds translated "(read)"; theme key nidhi-theme-mode

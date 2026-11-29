@@ -43,7 +43,7 @@ export const es: Dict = {
     groups: { learn: 'Aprende', tools: 'Herramientas gratuitas', about: 'Acerca de', language: 'Idioma' },
     buttons: { tools: 'Herramientas gratuitas', learn: 'Aprende' },
     items: {
-      blog: 'Ruta de aprendizaje',
+      blog: 'Lecciones',
       blogTopics: 'Explorar temas',
       glossary: 'Glosario',
       learnEditorial: 'Cómo se escriben las lecciones',
@@ -82,7 +82,7 @@ export const es: Dict = {
       connect: 'Contacto',
     },
     links: {
-      blog: 'Ruta de aprendizaje',
+      blog: 'Lecciones',
       blogTopics: 'Explorar temas',
       glossary: 'Glosario',
       multiCurrencyNetWorth: 'Calculadora de patrimonio neto',
@@ -611,7 +611,7 @@ export const es: Dict = {
       loanComparison: {
         kicker: 'Decisiones de endeudamiento',
         title: 'Comparador de préstamos',
-        desc: 'Compara dos o tres ofertas de préstamo una al lado de otra. Tasa porcentual anual (APR), costo total del préstamo, escenarios de refinanciación y tabla de amortización por oferta, sin hoja de cálculo.',
+        desc: 'Compara de dos a cinco ofertas de préstamo una al lado de otra. Tasa porcentual anual (APR), costo total del préstamo, escenarios de refinanciación y tabla de amortización por oferta, sin hoja de cálculo.',
       },
       monteCarlo: {
         kicker: 'Proyecciones y jubilación',
@@ -1192,7 +1192,7 @@ export const es: Dict = {
       body: 'Lecciones breves, para cualquier país. La ruta 1 no da nada por sabido.',
       helperLink: '¿No lo tienes claro? Responde dos preguntas',
       routeN: 'Ruta {n}: ',
-      foot: 'Ver toda la ruta de aprendizaje',
+      foot: 'Ver todas las lecciones',
       /** A route whose lessons are still scheduled: shown, not linked. */
       comingSoon: '{level} · lecciones próximamente',
       comingSoonNoLevel: 'Más lecciones',
