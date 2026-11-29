@@ -200,6 +200,7 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
 >
   <ToolStateGuard slot="head" globalName={SHARED_STATE_GLOBAL} keyPattern={STATE_KEY_PATTERN} />
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: strings.useCases }}
     locale={locale}
     breadcrumb={strings.breadcrumb}
     eyebrow={strings.eyebrow}
@@ -236,7 +237,7 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
       )}
     </aside>
 
-    <ToolWaitlist locale={locale} line={strings.plannerLine} />
+    <ToolWaitlist locale={locale} points={strings.plannerPoints} />
 
     <section class="toolp-panel" aria-labelledby="toolp-source-h">
       <h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2>

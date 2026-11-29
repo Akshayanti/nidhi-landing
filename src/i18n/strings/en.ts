@@ -634,7 +634,7 @@ export const en = {
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
       netWorth: "Your net worth today, in every currency you hold, and how much of it sits in each. Then projected years ahead, with the assumptions on screen.",
-      stop: "When you could stop working at your current savings rate, and how much more each month would bring that date closer.",
+      stop: "The year your savings could cover your spending at your current savings rate, under the assumptions you enter, and how much more each month would bring it closer.",
       whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
       not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
     },
@@ -949,7 +949,7 @@ export const en = {
       invites:
         'To choose whom to invite to the planner beta, a nidhi admin reads this list through the planner’s admin tools. Those tools reach the sheet through a protected link, with a secret key that stays on the planner’s server and is never shown to admins. This read sends the planner only your email address, the page you signed up from and when you signed up. Being on the list invites no one by itself: a person picks every invite. The waitlist still sends you one email: your invite.',
       total:
-        'The site may show how many people are waiting for a beta invite: the people on this waitlist plus the volunteers who ticked the planner beta box, each counted once even if they are on both. Our Google account works out that number, and only the number leaves it. Below 20 it is exact, so a change of one can be seen between one site build and the next. From 20 it is rounded down, to a multiple of 5 up to 49 and to a multiple of 10 from 50. No email address is displayed. Someone who already knows about a particular signup or beta choice may be able to infer it from a change in the total.',
+        'The site may show how many people are waiting for a beta invite: the people on this waitlist plus the volunteers who ticked the planner beta box, each counted once even if they are on both. Our Google account works out that number, and only the number leaves it. Below 20 no number is shown. From 20 it is rounded down, to a multiple of 5 up to 49 and to a multiple of 10 from 50. No email address is displayed. Someone who already knows about a particular signup or beta choice may be able to infer it from a change in the total.',
       from: {
         before: 'The invite email will come from ',
         after: '. Add it to your contacts so it doesn’t land in spam.',
@@ -1346,6 +1346,12 @@ export const en = {
     busy: 'Sign-ups are paused for today. Please try again tomorrow.',
     /** Shown when the script refused the address. */
     invalidEmail: 'That address doesn’t look right. Check it and try again.',
+  },
+  /** Shared by the free tool pages: the use-cases list under the lead, and the planner block above the waitlist box. */
+  toolPage: {
+    useCasesHeading: "What people use it for",
+    plannerHeading: "In the planner",
+    plannerNote: "Nothing you type here carries over. In the planner you enter your numbers once, or import them from a spreadsheet, and they stay in your account, so each view can draw on all of them.",
   },
   home: {
     meta: {

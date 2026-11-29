@@ -165,6 +165,7 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
   <link slot="head" rel="preconnect" href="https://api.frankfurter.dev" crossorigin />
   <ToolStateGuard slot="head" globalName={SHARED_STATE_GLOBAL} keyPattern={STATE_KEY_PATTERN} />
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: tool.page.useCases }}
     locale={locale}
     breadcrumb={tool.page.breadcrumb}
     eyebrow={tool.page.eyebrow}
@@ -194,7 +195,7 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
       </div>
     )}
 
-    <ToolWaitlist locale={locale} line={tool.page.plannerLine} />
+    <ToolWaitlist locale={locale} points={tool.page.plannerPoints} />
 
     {/* Collapsed by default, like the FAQ below: the method is there for
         anyone who wants it, without pushing the FAQ and lessons down. */}

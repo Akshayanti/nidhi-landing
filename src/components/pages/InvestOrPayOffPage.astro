@@ -173,6 +173,7 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
       effect runs only once the page is interactive, which can be later. */}
   <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: strings.useCases }}
     locale={locale}
     breadcrumb={strings.breadcrumb}
     eyebrow={strings.eyebrow}
@@ -212,7 +213,7 @@ const card = locale === 'en' ? shareCard('tools', 'invest-or-pay-off', dict('en'
       )}
     </aside>
 
-    <ToolWaitlist locale={locale} line={strings.plannerLine} />
+    <ToolWaitlist locale={locale} points={strings.plannerPoints} />
 
     <section class="toolp-panel" aria-labelledby="toolp-method-h">
       <h2 id="toolp-method-h" class="toolp-sectionTitle">{strings.method.heading}</h2>

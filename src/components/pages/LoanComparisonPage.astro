@@ -184,6 +184,7 @@ const card = locale === 'en' ? shareCard('tools', 'loan-comparison', dict('en').
       structured-data breadcrumb above. Phones hide the title's and the
       lead's secondary phrases; the privacy sentence always shows. */}
   <ToolPageShell
+    useCases={{ heading: dict(locale).toolPage.useCasesHeading, items: tool.page.useCases }}
     locale={locale}
     breadcrumb={tool.page.breadcrumb}
     eyebrow={tool.page.eyebrow}
@@ -201,7 +202,7 @@ const card = locale === 'en' ? shareCard('tools', 'loan-comparison', dict('en').
       amountLocale={TOOL_AMOUNT_LOCALE[locale]}
     />
 
-    <ToolWaitlist locale={locale} line={tool.page.plannerLine} />
+    <ToolWaitlist locale={locale} points={tool.page.plannerPoints} />
 
     <p slot="related-footer" class="toolp-relatedFooter">
       <a href={localizedPath(locale, '/blog/tag/debt/')} class="toolp-relatedAll" data-attr="related-tag-debt">

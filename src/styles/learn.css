@@ -1158,6 +1158,16 @@
   text-underline-offset: 0.2em;
 }
 
+/* A lesson already read: a tick in the level's colour after its reading
+   time. The link keeps its colour and underline, so the row still reads as
+   a link; the tick, not a colour change, is what says "read". */
+.learn-readTick {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 6px;
+  color: var(--lct, var(--color-teal));
+}
+
 [data-theme="dark"] .learn-num:not(.learn-numRoute) {
   color: var(--color-bg);
 }

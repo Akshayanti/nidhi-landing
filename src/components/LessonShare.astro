@@ -91,6 +91,19 @@ const { slug, title, labelled = false } = Astro.props;
     margin-inline-start: var(--space-4);
   }
 
+  /* On a phone each button takes the full width, as the free tools' save
+     and share buttons do (.tool-exportButtons), instead of wrapping at their
+     own widths into a ragged row. */
+  @media (width < 640px) {
+    .lesson-share-row > * {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+    .lesson-share-save {
+      margin-inline-start: 0;
+    }
+  }
+
   .lesson-share-status {
     margin: var(--space-2) 0 0;
     font-size: var(--text-small);

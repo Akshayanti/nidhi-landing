@@ -95,7 +95,15 @@ export const investOrPayOffEn = {
       inflationAfter: ', yearly figures for {countries} countries and the euro area, last updated {updated}. They are a year or more behind, and past inflation does not predict future inflation.',
       returns: 'Stock returns: Dimson, Marsh and Staunton world equities, 1900 to 2025, as reprinted in Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); the same model as the Monte Carlo simulator.',
     },
-    plannerLine: "This tool compares one debt with investing. The planner is being built to show every debt you have alongside the rest of your picture, projected forward.",
+    useCases: [
+      "Comparing an extra debt payment each month with investing the same amount.",
+      "Seeing how the gap changes with the debt's rate, the inflation figure and any tax on gains or relief on the interest.",
+      "Looking at a range of outcomes from a model of world stock history, not one assumed return.",
+    ],
+    plannerPoints: [
+      "Every debt you have, each with its rate, beside what you own: the comparison here covers one.",
+      "What saving an extra amount each month does to your plan, years ahead.",
+    ],
     faq: {
       heading: 'Frequently asked questions',
       items: [
@@ -362,7 +370,15 @@ export const investOrPayOffHi: InvestOrPayOff = {
       inflationAfter: ', {countries} देशों और यूरो क्षेत्र के सालाना आँकड़े, आख़िरी बार {updated} को अपडेट हुए। ये एक साल या उससे ज़्यादा पीछे रहते हैं, और पिछली महँगाई आगे की महँगाई नहीं बताती।',
       returns: 'शेयरों के रिटर्न: Dimson, Marsh और Staunton के दुनिया के शेयर, 1900 से 2025, जैसा Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026) में दोबारा छपा; वही मॉडल जो मोंटे कार्लो सिम्युलेटर में है।',
     },
-    plannerLine: "यह टूल एक कर्ज़ की तुलना निवेश से करता है। प्लानर इसलिए बनाया जा रहा है कि आपका हर कर्ज़ आपकी बाकी तस्वीर के साथ, आने वाले सालों तक दिखे।",
+    useCases: [
+      "हर महीने कर्ज़ की एक अतिरिक्त किस्त की तुलना उतनी ही रकम के निवेश से करना।",
+      "यह देखना कि कर्ज़ की ब्याज दर, महँगाई के आँकड़े और मुनाफ़े पर कर या ब्याज पर छूट से अंतर कैसे बदलता है।",
+      "दुनिया के शेयर बाज़ार के इतिहास के एक मॉडल से नतीजों की रेंज देखना, एक मान लिए गए रिटर्न की जगह।",
+    ],
+    plannerPoints: [
+      "आपका हर कर्ज़, अपनी ब्याज दर के साथ, आपकी संपत्ति के बगल में: यहाँ की तुलना सिर्फ़ एक कर्ज़ की है।",
+      "हर महीने कुछ ज़्यादा बचाने से आने वाले सालों में आपकी योजना पर क्या असर पड़ता है।",
+    ],
     faq: {
       heading: 'अक्सर पूछे जाने वाले सवाल',
       items: [
@@ -623,7 +639,15 @@ export const investOrPayOffMr: InvestOrPayOff = {
       inflationAfter: ', {countries} देश आणि युरो क्षेत्राचे वार्षिक आकडे, शेवटचे {updated} रोजी अद्ययावत. ते एक वर्ष किंवा अधिक मागे असतात, आणि मागची महागाई पुढची महागाई सांगत नाही.',
       returns: 'शेअरचे परतावे: Dimson, Marsh आणि Staunton यांचे जागतिक शेअर, 1900 ते 2025, Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026) मध्ये पुनर्मुद्रित; मॉन्टे कार्लो सिम्युलेटरमधलेच मॉडेल.',
     },
-    plannerLine: "हे साधन एका कर्जाची गुंतवणुकीशी तुलना करते. प्लॅनर तुमचे प्रत्येक कर्ज तुमच्या बाकीच्या चित्रासोबत, पुढच्या वर्षांपर्यंत दाखवण्यासाठी बनवला जात आहे.",
+    useCases: [
+      "दर महिन्याला कर्जाचा एक जादा हप्ता आणि तेवढीच रक्कम गुंतवणे यांची तुलना करणे.",
+      "कर्जाचा व्याजदर, महागाईचा आकडा आणि नफ्यावरील कर किंवा व्याजावरील सवलत यांनुसार फरक कसा बदलतो ते पाहणे.",
+      "एका मान्य परताव्याऐवजी, जगातील शेअर बाजाराच्या इतिहासाच्या एका मॉडेलवरून निकालांचा पट्टा पाहणे.",
+    ],
+    plannerPoints: [
+      "तुमचे प्रत्येक कर्ज, त्याच्या व्याजदरासह, तुमच्या मालमत्तेशेजारी: इथली तुलना फक्त एका कर्जाची आहे.",
+      "दर महिन्याला थोडी जास्त बचत केल्यास पुढच्या वर्षांत तुमच्या योजनेवर काय परिणाम होतो.",
+    ],
     faq: {
       heading: 'वारंवार विचारले जाणारे प्रश्न',
       items: [
@@ -884,7 +908,15 @@ export const investOrPayOffEs: InvestOrPayOff = {
       inflationAfter: ', cifras anuales de {countries} países y de la zona del euro, actualizadas por última vez el {updated}. Van un año o más por detrás, y la inflación pasada no predice la futura.',
       returns: 'Rentabilidad de las acciones: acciones mundiales de Dimson, Marsh y Staunton, de 1900 a 2025, reproducidas en Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); el mismo modelo que el simulador Monte Carlo.',
     },
-    plannerLine: "Esta herramienta compara una deuda con invertir. El planificador se está construyendo para mostrar todas tus deudas junto al resto de tu situación, proyectadas hacia delante.",
+    useCases: [
+      "Comparar un pago extra de la deuda cada mes con invertir la misma cantidad.",
+      "Ver cómo cambia la diferencia con el tipo de interés de la deuda, la cifra de inflación y cualquier impuesto sobre las ganancias o deducción por los intereses.",
+      "Ver un abanico de resultados a partir de un modelo de la historia de las bolsas mundiales, no una única rentabilidad supuesta.",
+    ],
+    plannerPoints: [
+      "Todas tus deudas, cada una con su tipo, junto a lo que tienes: la comparación de aquí cubre una sola.",
+      "Qué supone para tu plan ahorrar una cantidad extra cada mes, a varios años vista.",
+    ],
     faq: {
       heading: 'Preguntas frecuentes',
       items: [
@@ -1145,7 +1177,15 @@ export const investOrPayOffCs: InvestOrPayOff = {
       inflationAfter: ', roční údaje pro {countries} zemí a eurozónu, naposledy aktualizované {updated}. Jsou rok či více pozadu a minulá inflace nepředpovídá budoucí.',
       returns: 'Výnosy akcií: světové akcie podle Dimsona, Marshe a Stauntona, 1900 až 2025, přetištěno v Exponential Wealth: Centuries of Stock and Bond Returns (CFA Institute Research Foundation, 2026); stejný model jako v simulátoru Monte Carlo.',
     },
-    plannerLine: "Tento nástroj porovnává jeden dluh s investováním. Plánovač vzniká proto, aby ukázal každý váš dluh vedle zbytku vaší finanční situace, promítnutý do budoucna.",
+    useCases: [
+      "Porovnat mimořádnou splátku dluhu každý měsíc s investováním stejné částky.",
+      "Zjistit, jak se rozdíl mění se sazbou dluhu, údajem o inflaci a případnou daní ze zisku či úlevou na úrocích.",
+      "Vidět rozpětí výsledků z modelu historie světových akciových trhů, ne jeden předpokládaný výnos.",
+    ],
+    plannerPoints: [
+      "Každý váš dluh se svou sazbou vedle toho, co vlastníte: zdejší srovnání zahrnuje jen jeden.",
+      "Co udělá s vaším plánem na roky dopředu, když budete každý měsíc spořit o něco víc.",
+    ],
     faq: {
       heading: 'Časté dotazy',
       items: [

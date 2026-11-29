@@ -75,8 +75,16 @@ export const loanComparisonEn = {
   },
   page: {
     /** Above the planner waitlist box: why the planner matters for this tool. */
-    plannerLine:
-      "This tool compares the loans with each other. The planner is being built to put the one you choose next to everything else you own, owe, earn and spend, so you can see what it does to your savings.",
+    useCases: [
+      "Comparing a bank's offer with a dealer's financing by total cost, not just the monthly payment.",
+      "Checking what refinancing would cost or save against keeping the loan you have, closing costs and any early repayment penalty included.",
+      "Seeing how much an extra payment each month would save, and how much sooner the loan ends.",
+    ],
+    plannerPoints: [
+      "The loan you choose sits with your other debts, with its rate and payment schedule, beside what you own.",
+      "Your net worth projected years ahead with the loan in it.",
+      "What buying a home in a few years, with a mortgage, does to your savings and your retirement.",
+    ],
     breadcrumb: {
       home: 'Home',
       freeTools: 'Free tools',
@@ -823,8 +831,16 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      "यह टूल लोन की आपस में तुलना करता है। प्लानर इसलिए बनाया जा रहा है कि आप जो लोन चुनें, वह आपकी संपत्ति, कर्ज़, कमाई और खर्च के साथ दिखे, ताकि आप देख सकें कि उससे आपकी बचत पर क्या असर पड़ता है।",
+    useCases: [
+      "बैंक के ऑफ़र और डीलर की फ़ाइनेंसिंग की तुलना कुल लागत से करना, सिर्फ़ मासिक किस्त से नहीं।",
+      "यह देखना कि रीफ़ाइनेंस करने से मौजूदा लोन रखने के मुकाबले कितना खर्च या बचत होगी, क्लोज़िंग खर्च और समय से पहले चुकाने का कोई जुर्माना मिलाकर।",
+      "यह देखना कि हर महीने थोड़ा ज़्यादा चुकाने से कितनी बचत होगी, और लोन कितनी जल्दी ख़त्म होगा।",
+    ],
+    plannerPoints: [
+      "आपका चुना हुआ लोन आपके बाकी कर्ज़ों के साथ, अपनी ब्याज दर और किस्तों के साथ, आपकी संपत्ति के बगल में रहता है।",
+      "इस लोन के साथ आने वाले सालों तक आपकी शुद्ध संपत्ति का हिसाब।",
+      "कुछ साल बाद होम लोन लेकर घर ख़रीदने से आपकी बचत और रिटायरमेंट पर क्या असर पड़ता है।",
+    ],
     breadcrumb: {
       home: 'होम',
       freeTools: 'मुफ़्त टूल',
@@ -1481,8 +1497,16 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      "Esta herramienta compara los préstamos entre sí. El planificador se está construyendo para poner el que elijas junto a todo lo que tienes, debes, ganas y gastas, y ver qué hace con tus ahorros.",
+    useCases: [
+      "Comparar la oferta de un banco con la financiación de un concesionario por el costo total, no solo por la cuota mensual.",
+      "Ver cuánto costaría o ahorraría refinanciar frente a mantener el préstamo que tienes, con los gastos de cierre y cualquier penalización por amortización anticipada incluidos.",
+      "Ver cuánto ahorraría un pago extra cada mes y cuánto antes terminaría el préstamo.",
+    ],
+    plannerPoints: [
+      "El préstamo que elijas se queda junto a tus otras deudas, con su tipo y su calendario de pagos, al lado de lo que tienes.",
+      "Tu patrimonio neto proyectado a varios años con el préstamo incluido.",
+      "Qué supone para tus ahorros y tu jubilación comprar una vivienda dentro de unos años con una hipoteca.",
+    ],
     breadcrumb: {
       home: 'Inicio',
       freeTools: 'Herramientas gratuitas',
@@ -2138,8 +2162,16 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      "Tento nástroj porovnává úvěry mezi sebou. Plánovač vzniká proto, aby ten, který si vyberete, postavil vedle všeho, co vlastníte, dlužíte, vyděláváte a utrácíte, a ukázal, co udělá s vašimi úsporami.",
+    useCases: [
+      "Porovnat nabídku banky s financováním od prodejce podle celkových nákladů, nejen podle měsíční splátky.",
+      "Zjistit, kolik by refinancování stálo nebo ušetřilo proti ponechání současného úvěru, včetně poplatků za uzavření a případné sankce za předčasné splacení.",
+      "Zjistit, kolik ušetří mimořádná splátka každý měsíc a o kolik dřív úvěr skončí.",
+    ],
+    plannerPoints: [
+      "Zvolený úvěr stojí u vašich dalších dluhů, se svou sazbou a splátkovým kalendářem, vedle toho, co vlastníte.",
+      "Čisté jmění na roky dopředu i s tímto úvěrem.",
+      "Co udělá s vašimi úsporami a důchodem koupě bydlení za pár let s hypotékou.",
+    ],
     breadcrumb: {
       home: 'Domů',
       freeTools: 'Nástroje zdarma',
@@ -2778,8 +2810,16 @@ export const loanComparisonMr: typeof loanComparisonEn = {
     ],
   },
   page: {
-    plannerLine:
-      "हे साधन कर्जांची एकमेकांशी तुलना करते. तुम्ही निवडलेले कर्ज तुमची मालमत्ता, देणी, उत्पन्न आणि खर्च यांच्या शेजारी ठेवून त्याचा तुमच्या बचतीवर काय परिणाम होतो ते दाखवण्यासाठी प्लॅनर बनवला जात आहे.",
+    useCases: [
+      "बँकेची ऑफर आणि डीलरचे फायनान्सिंग यांची एकूण खर्चावरून तुलना करणे, फक्त मासिक हप्त्यावरून नाही.",
+      "सध्याचे कर्ज ठेवण्याच्या तुलनेत रीफायनान्स केल्यास किती खर्च किंवा बचत होईल हे पाहणे, क्लोजिंग खर्च आणि मुदतीपूर्वी फेडण्याचा कोणताही दंड धरून.",
+      "दर महिन्याला थोडे जास्त फेडल्यास किती बचत होईल, आणि कर्ज किती लवकर संपेल हे पाहणे.",
+    ],
+    plannerPoints: [
+      "तुम्ही निवडलेले कर्ज तुमच्या इतर कर्जांसोबत, त्याचा व्याजदर आणि हप्त्यांच्या वेळापत्रकासह, तुमच्या मालमत्तेशेजारी राहते.",
+      "हे कर्ज धरून पुढच्या अनेक वर्षांची तुमची निव्वळ संपत्ती.",
+      "काही वर्षांनी गृहकर्ज घेऊन घर घेतल्यास तुमच्या बचतीवर आणि निवृत्तीवर काय परिणाम होतो.",
+    ],
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
       freeTools: 'मोफत साधने',

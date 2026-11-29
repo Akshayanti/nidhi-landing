@@ -524,7 +524,7 @@ export const es: Dict = {
     inHeading: "Qué incluye el planificador",
     in: {
       netWorth: "Tu patrimonio neto de hoy, en cada moneda que tienes y cuánto hay en cada una. Después, proyectado años hacia delante, con los supuestos a la vista.",
-      stop: "Cuándo podrías dejar de trabajar con tu tasa de ahorro actual, y cuánto más al mes acercaría esa fecha.",
+      stop: "El año en que tus ahorros podrían cubrir tus gastos con tu tasa de ahorro actual, con los supuestos que indiques, y cuánto más al mes lo acercaría.",
       whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
       not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
     },
@@ -791,7 +791,7 @@ export const es: Dict = {
       invites:
         'Para elegir a quién invitar a la beta del planificador, alguien con acceso de administración en nidhi lee esta lista desde las herramientas de administración del planificador. Esas herramientas llegan a la hoja mediante un enlace protegido, con una clave secreta que se queda en el servidor del planificador y que nunca recibe quien tiene acceso de administración. Esa lectura envía al planificador solo tu correo electrónico, la página desde la que te apuntaste y cuándo lo hiciste. Estar en la lista no invita a nadie por sí solo: una persona elige cada invitación. La lista de espera sigue enviándote un solo correo: tu invitación a la beta.',
       total:
-        'El sitio puede mostrar cuántas personas esperan una invitación a la beta: las de esta lista de espera más las personas voluntarias que marcaron la casilla de la beta del planificador, y cada una cuenta una sola vez aunque esté en ambas. Ese número se calcula dentro de nuestra cuenta de Google y solo el número sale de ella. Por debajo de 20 es exacto, así que entre una actualización del sitio y la siguiente puede verse un cambio de uno. Desde 20 se redondea hacia abajo, a un múltiplo de 5 hasta 49 y a un múltiplo de 10 desde 50. No se muestra ninguna dirección de correo. Alguien que ya tenga información sobre una inscripción concreta o la elección de la beta podría deducirla a partir de un cambio en el total.',
+        'El sitio puede mostrar cuántas personas esperan una invitación a la beta: las de esta lista de espera más las personas voluntarias que marcaron la casilla de la beta del planificador, y cada una cuenta una sola vez aunque esté en ambas. Ese número se calcula dentro de nuestra cuenta de Google y solo el número sale de ella. Por debajo de 20 no se muestra ningún número. Desde 20 se redondea hacia abajo, a un múltiplo de 5 hasta 49 y a un múltiplo de 10 desde 50. No se muestra ninguna dirección de correo. Alguien que ya tenga información sobre una inscripción concreta o la elección de la beta podría deducirla a partir de un cambio en el total.',
       from: {
         before: 'El correo de invitación llegará desde ',
         after: '. Añádela a tus contactos para que no acabe en spam.',
@@ -1126,6 +1126,11 @@ export const es: Dict = {
     invalidEmail: 'Esa dirección no parece correcta. Revísala e inténtalo de nuevo.',
   },
 
+  toolPage: {
+    useCasesHeading: "Para qué se usa",
+    plannerHeading: "En el planificador",
+    plannerNote: "Nada de lo que escribes aquí pasa al planificador. Allí introduces tus cifras una vez, o las importas de una hoja de cálculo, y se quedan en tu cuenta, así que cada vista puede contar con todas ellas.",
+  },
   home: {
     meta: {
       title: 'nidhi | Entiende tu dinero y planifica lo que viene',

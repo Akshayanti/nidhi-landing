@@ -65,8 +65,15 @@ export const inflationEn = {
   },
   page: {
     /** Above the planner waitlist box: why the planner matters for this tool. */
-    plannerLine:
-      "This calculator shows what inflation does to one amount. The planner is being built to project your whole picture forward with its assumptions on screen, inflation included, in one currency or several.",
+    useCases: [
+      "Seeing what a salary from a few years ago would need to be today to buy the same, using a country's recorded inflation, before a conversation about a raise.",
+      "Seeing what an amount from years ago is worth today, such as an old rent or a first salary.",
+      "Putting a price on a goal years away, such as tuition, at a rate you choose: costs like tuition can rise faster or slower than prices in general.",
+    ],
+    plannerPoints: [
+      "What higher inflation than you assumed does to your whole plan, not one amount.",
+      "Your projections in one currency or several, with inflation among the assumptions on screen.",
+    ],
     breadcrumb: {
       home: 'Home',
       freeTools: 'Free tools',
@@ -473,8 +480,15 @@ export const inflationHi: typeof inflationEn = {
     ],
   },
   page: {
-    plannerLine:
-      "यह कैलकुलेटर दिखाता है कि महँगाई एक रकम पर क्या असर डालती है। प्लानर आपकी पूरी तस्वीर को आगे तक दिखाने के लिए बनाया जा रहा है, महँगाई समेत, मान्यताएँ स्क्रीन पर, एक मुद्रा में या कई में।",
+    useCases: [
+      "कुछ साल पुरानी तनख़्वाह से आज उतना ही ख़रीदने के लिए आज वह कितनी होनी चाहिए, यह किसी देश की दर्ज महँगाई से देखना, वेतन बढ़ाने की बात से पहले।",
+      "यह देखना कि सालों पुरानी कोई रकम आज कितनी है, जैसे पुराना किराया या पहली तनख़्वाह।",
+      "सालों बाद के किसी लक्ष्य, जैसे पढ़ाई की फ़ीस, की क़ीमत अपनी चुनी दर पर आँकना: फ़ीस जैसे खर्च आम महँगाई से तेज़ या धीमे बढ़ सकते हैं।",
+    ],
+    plannerPoints: [
+      "मानी हुई से ज़्यादा महँगाई आपकी पूरी योजना पर क्या असर डालती है, सिर्फ़ एक रकम पर नहीं।",
+      "एक मुद्रा में या कई में आगे के सालों का हिसाब, महँगाई समेत सारी मान्यताएँ स्क्रीन पर।",
+    ],
     breadcrumb: {
       home: 'होम',
       freeTools: 'मुफ़्त टूल',
@@ -818,8 +832,15 @@ export const inflationEs: typeof inflationEn = {
     ],
   },
   page: {
-    plannerLine:
-      "Esta calculadora muestra qué hace la inflación con una cantidad. El planificador se está construyendo para proyectar toda tu situación con los supuestos a la vista, inflación incluida, en una moneda o en varias.",
+    useCases: [
+      "Ver cuánto tendría que ser hoy un sueldo de hace unos años para comprar lo mismo, con la inflación registrada de un país, antes de hablar de un aumento.",
+      "Ver cuánto vale hoy una cantidad de hace años, como un alquiler antiguo o un primer sueldo.",
+      "Poner precio a una meta lejana, como unos estudios, a la tasa que elijas: gastos como la matrícula pueden subir más rápido o más despacio que los precios en general.",
+    ],
+    plannerPoints: [
+      "Qué hace con todo tu plan una inflación más alta de la que suponías, no con una sola cantidad.",
+      "Tus proyecciones en una moneda o en varias, con la inflación entre los supuestos a la vista.",
+    ],
     breadcrumb: {
       home: 'Inicio',
       freeTools: 'Herramientas gratuitas',
@@ -1166,8 +1187,15 @@ export const inflationCs: typeof inflationEn = {
     ],
   },
   page: {
-    plannerLine:
-      "Tato kalkulačka ukazuje, co inflace udělá s jednou částkou. Plánovač vzniká proto, aby promítl dopředu celou vaši situaci s předpoklady na očích, včetně inflace, v jedné měně nebo ve více.",
+    useCases: [
+      "Zjistit, kolik by dnes musel činit plat z doby před několika lety, aby se za něj koupilo totéž, podle zaznamenané inflace dané země, ještě před rozhovorem o přidání.",
+      "Zjistit, kolik je dnes částka z doby před lety, třeba dřívější nájem nebo první plat.",
+      "Ocenit cíl za mnoho let, třeba školné, při sazbě, kterou zvolíte: výdaje jako školné mohou růst rychleji i pomaleji než ceny obecně.",
+    ],
+    plannerPoints: [
+      "Co udělá s celým vaším plánem vyšší inflace, než se předpokládalo, ne jen s jednou částkou.",
+      "Výhled v jedné měně nebo ve více, s inflací mezi předpoklady na očích.",
+    ],
     breadcrumb: {
       home: 'Domů',
       freeTools: 'Nástroje zdarma',
@@ -1506,8 +1534,15 @@ export const inflationMr: typeof inflationEn = {
     ],
   },
   page: {
-    plannerLine:
-      "हे कॅल्क्युलेटर महागाईचा एका रकमेवर काय परिणाम होतो ते दाखवते. प्लॅनर तुमचे संपूर्ण चित्र पुढे नेऊन दाखवण्यासाठी बनवला जात आहे, महागाईसह, गृहीतके स्क्रीनवर, एका चलनात किंवा अनेक चलनांत.",
+    useCases: [
+      "काही वर्षांपूर्वीच्या पगारातून आज तेवढेच विकत घेण्यासाठी तो आज किती असायला हवा, हे एखाद्या देशाच्या नोंदलेल्या महागाईवरून पाहणे, पगारवाढीबद्दल बोलण्याआधी.",
+      "वर्षांपूर्वीची एखादी रक्कम आज किती आहे हे पाहणे, जसे जुने भाडे किंवा पहिला पगार.",
+      "अनेक वर्षांनंतरच्या ध्येयाची, जसे शिक्षणाचे शुल्क, किंमत तुम्ही निवडलेल्या दराने काढणे: शुल्कासारखे खर्च सर्वसाधारण महागाईपेक्षा जलद किंवा हळू वाढू शकतात.",
+    ],
+    plannerPoints: [
+      "गृहीत धरलेल्यापेक्षा जास्त महागाईचा तुमच्या संपूर्ण योजनेवर काय परिणाम होतो, फक्त एका रकमेवर नाही.",
+      "एका चलनात किंवा अनेक चलनांत पुढचा हिशेब, महागाईसह सगळी गृहीतके स्क्रीनवर.",
+    ],
     breadcrumb: {
       home: 'मुख्यपृष्ठ',
       freeTools: 'मोफत साधने',

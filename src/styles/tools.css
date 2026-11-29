@@ -2773,8 +2773,9 @@ legend.lc-fieldLabel--required {
 }
 
 @media (width < 640px) {
-  .toolp-relatedKicker,
-  .mcnw-shareBtn {
+  /* The net worth tool's Share button is not here: it keeps the size of every
+     other share and export button. */
+  .toolp-relatedKicker {
     font-size: var(--text-caption) !important;
   }
   .lc-fieldHint, .lc-resultHint { font-size: var(--text-small) !important; }
@@ -4724,6 +4725,9 @@ button.mcnw-legendItem:focus-visible {
 .tool-exportButtons {
   display: flex;
   flex-wrap: wrap;
+  /* Each button keeps its own height: a share button with a note under it
+     (invest or pay off) must not stretch the buttons beside it. */
+  align-items: flex-start;
   gap: var(--space-2);
 }
 /* A share link's copied-address bar takes its own line under the buttons.
@@ -5384,10 +5388,26 @@ button.mcnw-legendItem:focus-visible {
     color: var(--color-text-secondary);
   }
 }
+/* The share button with its note under it. The note wraps to the button's
+   width rather than setting it, so this button is as wide as its label, like
+   the share buttons of the other tools, and the export buttons beside it keep
+   their room. On a phone it takes the full width, like the buttons it sits
+   among (.tool-exportButtons). */
 .iop-share {
   display: inline-flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
+  min-width: 0;
+}
+.iop-share > .ifc-hint {
+  contain: inline-size;
+  align-self: stretch;
+}
+@media (width < 640px) {
+  .iop-share {
+    align-items: stretch;
+  }
 }
 @media (width < 640px) {
   .iop-paths {

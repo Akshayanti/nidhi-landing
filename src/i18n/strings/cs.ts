@@ -499,7 +499,7 @@ export const cs: Dict = {
     inHeading: "Co plánovač umí",
     in: {
       netWorth: "Vaše čisté jmění dnes, v každé měně, kterou držíte, a kolik z něj je v které. Pak výhled na roky dopředu, s předpoklady na očích.",
-      stop: "Kdy by šlo přestat pracovat při dnešní míře úspor a o kolik víc měsíčně by to datum přiblížilo.",
+      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při dnešní míře úspor a předpokladech, které zadáte, a o kolik víc měsíčně by ho přiblížilo.",
       whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
       not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
     },
@@ -757,7 +757,7 @@ export const cs: Dict = {
       invites:
         'Aby bylo možné vybrat, koho pozvat do bety plánovače, čte tento seznam člověk s administrátorským přístupem v nidhi, a to v administračních nástrojích plánovače. Nástroje se k tabulce dostanou přes chráněný odkaz, s tajným klíčem, který zůstává na serveru plánovače a nikdo s administrátorským přístupem ho nikdy nedostane. Toto čtení předá plánovači jen vaši e-mailovou adresu, stránku, ze které přihlášení proběhlo, a čas přihlášení. Samotné zapsání na seznam nikoho nepozve: o každém pozvání rozhoduje člověk. Z čekací listiny vám stále přijde jen jeden e-mail: pozvánka do bety.',
       total:
-        'Web může ukázat, kolik lidí čeká na pozvánku do bety: lidé z této čekací listiny a dobrovolníci, kteří zaškrtli políčko pro betu plánovače, každý započtený jen jednou, i když je na obou seznamech. Číslo se spočítá uvnitř našeho účtu Google a ven z něj odchází jen samotné číslo. Pod 20 je přesné, takže změnu o jednoho člověka lze zaznamenat mezi dvěma sestaveními webu. Od 20 se zaokrouhluje dolů, do 49 na násobek 5 a od 50 na násobek 10. Žádná e-mailová adresa se nezobrazuje. Kdo už má informace o konkrétním přihlášení nebo zaškrtnutí políčka pro betu, může je ze změny celkového počtu odvodit.',
+        'Web může ukázat, kolik lidí čeká na pozvánku do bety: lidé z této čekací listiny a dobrovolníci, kteří zaškrtli políčko pro betu plánovače, každý započtený jen jednou, i když je na obou seznamech. Číslo se spočítá uvnitř našeho účtu Google a ven z něj odchází jen samotné číslo. Pod 20 se žádné číslo nezobrazuje. Od 20 se zaokrouhluje dolů, do 49 na násobek 5 a od 50 na násobek 10. Žádná e-mailová adresa se nezobrazuje. Kdo už má informace o konkrétním přihlášení nebo zaškrtnutí políčka pro betu, může je ze změny celkového počtu odvodit.',
       from: {
         before: 'E-mail s pozvánkou přijde z adresy ',
         after: '. Přidejte si ji do kontaktů, aby neskončil ve spamu.',
@@ -1086,6 +1086,11 @@ export const cs: Dict = {
     error: 'Nepodařilo se zjistit, jestli to prošlo. Zkuste to prosím znovu; druhý pokus nic nepokazí.',
     busy: 'Zápis je pro dnešek pozastavený. Zkuste to prosím zítra.',
     invalidEmail: 'Ta adresa nevypadá správně. Zkontrolujte ji a zkuste to znovu.',
+  },
+  toolPage: {
+    useCasesHeading: "K čemu ho lidé používají",
+    plannerHeading: "V plánovači",
+    plannerNote: "Nic, co sem napíšete, se do plánovače nepřenáší. Tam zadáte svá čísla jednou, nebo je naimportujete z tabulky, a zůstanou ve vašem účtu, takže každý pohled může počítat se všemi.",
   },
   home: {
     meta: {
