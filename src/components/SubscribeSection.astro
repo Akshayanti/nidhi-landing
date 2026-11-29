@@ -631,8 +631,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     font-weight: 600;
     line-height: var(--leading-snug);
   }
-  /* White on the full form's blue box, as its headings are (8.6:1); the
-     compact form keeps the page's text colour. */
   .subscribe--full .subscribe-label { color: var(--color-text-primary); }
   .subscribe-input-group {
     display: flex;
@@ -703,7 +701,13 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     min-height: 1.2em;
   }
   .subscribe-status--success { color: var(--color-teal); }
-  .subscribe-status--error { color: var(--color-danger); }
+  /* The message in the text colour, at full contrast on the panel's tint
+     (red text there was 5:1); the red stays as the edge beside it. */
+  .subscribe-status--error {
+    color: var(--color-text-primary);
+    border-inline-start: 4px solid var(--color-danger);
+    padding-inline-start: var(--space-2);
+  }
   .subscribe-status--idle { color: var(--color-text-muted); }
 
   /* The newsletter panel's fill: a light wash of the brand blue over the
@@ -731,9 +735,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe-title { display: flex; align-items: center; justify-content: center; gap: var(--space-2); font-size: var(--text-xl); color: var(--color-deep-blue); margin-bottom: var(--space-2); font-weight: 700; }
   .subscribe-text { color: var(--color-text-secondary); font-size: var(--text-ui); margin-bottom: var(--space-5); line-height: 1.5; }
 
-  /* Dark theme: the field is nearly as dark as the blue band (1.93:1), so it
-     gets an edge of its own (4.0:1 on the band, #644). The padding gives up
-     the extra pixel, so the field keeps its size. */
   .subscribe-privacy {
     font-size: var(--text-caption);
     color: var(--color-text-secondary);
@@ -814,7 +815,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     /* nowrap: a wrapping column is as wide as its longest line of text, which
        at a large text size is wider than the phone (#486). */
     .subscribe-compact-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-    .subscribe-compact-label { justify-content: center; text-align: center; }
+    .subscribe-compact-label { flex-direction: column; justify-content: center; text-align: center; }
   }
 
   /* --- Post-submit success card ----------------------------------- */
@@ -875,7 +876,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     background: none;
     border: 0;
     padding: 0;
-    color: inherit;
+    color: var(--color-deep-blue);
     text-decoration: underline;
     font: inherit;
     cursor: pointer;
@@ -977,7 +978,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     background: none;
     border: 0;
     padding: 0;
-    color: var(--color-teal);
+    color: var(--color-deep-blue); /* every link on the panel in one colour, 8:1 in both themes */
     text-decoration: underline;
     font: inherit;
     font-size: var(--text-small);
@@ -990,8 +991,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     outline: 2px solid var(--color-teal);
     outline-offset: 2px;
   }
-
-  /* Full variant: light text on dark background. */
 
   /* Compact variant: inline row. */
   .subscribe-dismissed--compact {
@@ -1024,5 +1023,8 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     border-radius: 3px;
     font-size: 0.85em;
   }
+  /* On a phone the envelope sits above a title that wraps, not alone beside it. */
+  @media (width < 640px) {
+    .subscribe-title { flex-direction: column; }
   }
 </style>
