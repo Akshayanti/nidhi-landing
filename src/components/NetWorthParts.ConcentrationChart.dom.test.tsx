@@ -235,6 +235,31 @@ describe('the currency donut', () => {
     assert.deepEqual(errors, []);
   });
 
+  it('listens for Escape only while a currency is highlighted, and takes that same listener away after', () => {
+    const heard: Array<{ what: 'add' | 'remove'; listener: unknown }> = [];
+    const real = { add: window.addEventListener, remove: window.removeEventListener };
+    window.addEventListener = function (this: Window, ...args: Parameters<Window['addEventListener']>) {
+      if (args[0] === 'keydown') heard.push({ what: 'add', listener: args[1] });
+      return real.add.apply(this, args);
+    } as Window['addEventListener'];
+    window.removeEventListener = function (this: Window, ...args: Parameters<Window['removeEventListener']>) {
+      if (args[0] === 'keydown') heard.push({ what: 'remove', listener: args[1] });
+      return real.remove.apply(this, args);
+    } as Window['removeEventListener'];
+    try {
+      chart(QUARTERS());
+      assert.deepEqual(heard.map((h) => h.what), []);
+      fireEvent.click(sliceOf('USD'));
+      assert.deepEqual(heard.map((h) => h.what), ['add']);
+      fireEvent.keyDown(window, { key: 'Escape' });
+      assert.deepEqual(heard.map((h) => h.what), ['add', 'remove']);
+      assert.ok(heard[0].listener === heard[1].listener, 'the listener taken away is the one that was added');
+    } finally {
+      window.addEventListener = real.add;
+      window.removeEventListener = real.remove;
+    }
+  });
+
   it('leaves out a currency with no exchange rate and names it underneath', () => {
     // No rate for yen or koruna: 300 euros and 200 dollars remain.
     chart(worked([own('300', 'EUR'), own('200', 'USD'), own('1000', 'JPY'), own('50', 'CZK')], 'EUR', { EUR: 1, USD: 2 }).positions);

@@ -535,6 +535,18 @@ describe('the share dialog', () => {
     assert.ok(focused() === radio('full'));
   });
 
+  it('where the first stop is a button, not a kind of link, Shift+Tab from it still goes round to the last', () => {
+    // As under a style that hides the two options and the preview: Cancel is then the first stop.
+    laidOut((el) => previewHidden(el) || el.matches('input'));
+    open();
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    assert.ok(focused() === cancel);
+    assert.equal(press('Tab', true), false);
+    assert.ok(focused() === copyButton());
+    assert.equal(press('Tab'), false);
+    assert.ok(focused() === cancel);
+  });
+
   it('gives focus back to what had it when the dialog closes', () => {
     const before = document.createElement('button');
     document.body.append(before);
