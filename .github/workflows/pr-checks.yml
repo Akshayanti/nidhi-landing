@@ -70,7 +70,7 @@ concurrency:
 
 # Install scripts: every `npm ci` here fails if a dependency has an install
 # script that the project's package.json `allowScripts` does not cover (for
-# example a puppeteer bump whose pinned approval has not been updated). Only
+# example a new dependency whose script nobody has approved or denied). Only
 # CI is strict: in .npmrc it would stop Dependabot from opening those PRs at
 # all. See README "Install scripts". (tool-suite.yml sets it for itself.)
 env:

@@ -46,7 +46,7 @@ permissions:
 
 # Install scripts: every `npm ci` here fails if a dependency has an install
 # script that the project's package.json `allowScripts` does not cover (for
-# example a puppeteer bump whose pinned approval has not been updated). Only
+# example a new dependency whose script nobody has approved or denied). Only
 # CI is strict: in .npmrc it would stop Dependabot from opening those PRs at
 # all. See README "Install scripts". (A caller's `env` does not reach a
 # called workflow, so this file sets it itself.)

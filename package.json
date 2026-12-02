@@ -48,7 +48,7 @@
     "node": ">=24.0.0"
   },
   "allowScripts": {
-    "puppeteer@25.19.0": true,
+    "puppeteer": true,
     "esbuild": false,
     "fsevents": false
   },
