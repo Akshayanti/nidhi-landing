@@ -3,6 +3,6 @@
   "invest-or-pay-off": { "logic": 95, "component": 95 },
   "monte-carlo": { "logic": 95, "component": 95 },
   "loan": { "logic": 95, "component": 95 },
-  "net-worth": { "logic": 95, "component": 92 },
+  "net-worth": { "logic": 95, "component": 95 },
   "shared": { "logic": 95, "component": 95 }
 }
