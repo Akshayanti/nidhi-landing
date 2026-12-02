@@ -1061,12 +1061,17 @@ details[open] > .disclosure::after,
   .fold > details > summary:focus-visible {
     outline: none;
   }
-  /* Inside the row's edge, so it stays clear of the first line of an
-     opened answer straight under it. */
   .fold:has(> details > summary:focus-visible) > .fold-title {
     outline: 2px solid var(--color-deep-blue);
-    outline-offset: -2px;
+    outline-offset: 2px;
     border-radius: 2px;
+  }
+  /* The question rows (home page, lessons) have their answer straight
+     under them and 4px of room beside their words, so their ring goes
+     inside the row's edge, clear of the answer's first line. */
+  .faq-item.fold:has(> details > summary:focus-visible) > .fold-title,
+  .post-faq-item.fold:has(> details > summary:focus-visible) > .fold-title {
+    outline-offset: -2px;
   }
 }
 
