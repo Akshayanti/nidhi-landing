@@ -16,4 +16,6 @@ Review of BalanceChart controls (LoanCompare.tsx, head 69f10da) and the emptied 
 
 Re-review dd7e51d: B1 fixed (aria-disabled, focus and card kept at both ends), dd wraps, no refill after slider. Still open: `.chart-readout dt` keeps `white-space: nowrap`, so a typed lender name ("State Bank of India", 375/200%: page 382 wide; 38 chars: 652) and hi "Offer A" at 320/400% (330) push the page sideways. Always test the read-out with a typed long name, not only defaults.
 
+Third pass a9f688e: dt wraps (min-width 0, overflow-wrap anywhere); no spill or sideways scroll in any case tried; SIGNED OFF. Polish left: `align-items: center` puts the swatch beside the middle line of a wrapped name.
+
 **Why:** baseline for the re-check of #950 fixes. **How to apply:** after any chart-control change, step to both ends with the focused button and open the read-out at 200% on a phone; see [[tool-redesign-review-2026-11]] (self-removing buttons drop focus), [[a11y-page-currency-2026-12-02]].

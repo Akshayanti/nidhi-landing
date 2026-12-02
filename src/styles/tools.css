@@ -3700,8 +3700,12 @@ legend.lc-fieldLabel--required {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* The marker stays beside the first line of a name that wraps, centred on it
+   whatever its own height: colour is what ties the line to the chart. */
 .chart-readout dt > .chart-swatch {
   flex: none;
+  align-self: flex-start;
+  translate: 0 calc(0.5lh - 50%);
 }
 .chart-readout dd {
   margin: 0;
