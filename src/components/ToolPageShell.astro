@@ -191,18 +191,30 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
 /* Centred with the lead on a laptop, left with it on a phone; the list
    inside reads left-aligned either way. */
 .toolp-uses {
-  /* As wide as its title while closed, so the chevron sits beside the words;
-     as wide as the list once open. */
-  width: fit-content;
   max-width: min(62ch, 100%);
   margin: var(--space-2) auto 0;
 }
-.toolp-usesHeading {
-  text-align: start;
+/* The box keeps one width open and closed, and this fold's chevron follows
+   the title's words instead of sitting at the row's far edge, so neither
+   moves when the fold opens (Stephanie, Dec 2 2026). */
+.toolp-uses > .toolp-usesHeading {
+  display: block;
+  padding: 10px 0;
+  text-align: center;
   font-family: var(--font-heading);
   font-size: var(--text-ui);
   font-weight: 700;
   color: var(--color-deep-blue);
+}
+.toolp-uses > .toolp-usesHeading::after {
+  position: static;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 0.4em;
+  transform: rotate(90deg);
+}
+.toolp-uses.fold:has(> details[open]) > .toolp-usesHeading::after {
+  transform: rotate(-90deg);
 }
 .toolp-usesList {
   display: inline-block;
@@ -424,6 +436,9 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
   .toolp-lead,
   .toolp-uses {
     margin-left: 0;
+  }
+  .toolp-uses > .toolp-usesHeading {
+    text-align: start;
   }
   .toolp-page {
     padding: var(--space-4) var(--layout-gutter) var(--space-8);

@@ -45,11 +45,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'fold-headings-listed',
         text: {
-          en: "Sections that open and close (the questions under a lesson and on the home page, the older months on this page, and the method and sources on the free tools) now have their titles as ordinary headings, so a screen reader lists them with the page’s other headings.",
-          hi: "खुलने-बंद होने वाले हिस्सों (पाठ के नीचे और होम पेज के सवाल, इस पेज के पुराने महीने, और मुफ़्त टूल के तरीक़े और स्रोत) के शीर्षक अब सामान्य शीर्षक हैं, इसलिए स्क्रीन रीडर उन्हें पेज के बाकी शीर्षकों के साथ सूची में दिखाता है।",
-          es: "Las secciones que se abren y se cierran (las preguntas al final de una lección y en la página de inicio, los meses anteriores de esta página, y el método y las fuentes de las herramientas gratuitas) tienen ahora su título como un encabezado normal, así que un lector de pantalla lo incluye en la lista con los demás encabezados de la página.",
-          cs: "Části, které se rozbalují a\u00a0sbalují (otázky pod lekcí a\u00a0na úvodní stránce, starší měsíce na této stránce a\u00a0metoda a\u00a0zdroje u\u00a0nástrojů zdarma), mají teď název jako běžný nadpis, takže ho čtečka obrazovky uvádí v\u00a0seznamu s\u00a0ostatními nadpisy stránky.",
-          mr: "उघडणाऱ्या आणि मिटणाऱ्या भागांची (धड्याखालचे आणि मुख्यपृष्ठावरचे प्रश्न, या पानावरचे जुने महिने, आणि मोफत साधनांमधील पद्धत व स्रोत) शीर्षके आता नेहमीची शीर्षके आहेत, त्यामुळे स्क्रीन रीडर ती पानाच्या इतर शीर्षकांसोबत यादीत दाखवतो.",
+          en: "Sections that open and close (the questions under a lesson and on the home page, the older months on this page, and the questions and other folded sections on the free tools) now have their titles as ordinary headings, so a screen reader lists them with the page’s other headings.",
+          hi: "खुलने-बंद होने वाले हिस्सों (पाठ के नीचे और होम पेज के सवाल, इस पेज के पुराने महीने, और मुफ़्त टूल के सवाल और बाकी मुड़े हुए हिस्से) के शीर्षक अब सामान्य शीर्षक हैं, इसलिए स्क्रीन रीडर उन्हें पेज के बाकी शीर्षकों के साथ सूची में दिखाता है।",
+          es: "Las secciones que se abren y se cierran (las preguntas al final de una lección y en la página de inicio, los meses anteriores de esta página, y las preguntas y demás secciones plegadas de las herramientas gratuitas) tienen ahora su título como un encabezado normal, así que un lector de pantalla lo incluye en la lista con los demás encabezados de la página.",
+          cs: "Části, které se rozbalují a\u00a0sbalují (otázky pod lekcí a\u00a0na úvodní stránce, starší měsíce na této stránce a\u00a0otázky a\u00a0další sbalené části u\u00a0nástrojů zdarma), mají teď název jako běžný nadpis, takže ho čtečka obrazovky uvádí v\u00a0seznamu s\u00a0ostatními nadpisy stránky.",
+          mr: "उघडणाऱ्या आणि मिटणाऱ्या भागांची (धड्याखालचे आणि मुख्यपृष्ठावरचे प्रश्न, या पानावरचे जुने महिने, आणि मोफत साधनांमधील प्रश्न व इतर दुमडलेले भाग) शीर्षके आता नेहमीची शीर्षके आहेत, त्यामुळे स्क्रीन रीडर ती पानाच्या इतर शीर्षकांसोबत यादीत दाखवतो.",
         },
       },
       {

@@ -76,7 +76,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
       {/* Outside English, the box says the beta starts in English (#943), as
           the newsletter box says its emails are English. The beta page says
           it in its own text. */}
-      {showBeta && locale !== DEFAULT_LOCALE && <p class="waitlist-text" role="note">{waitlist.inEnglish}</p>}
+      {showBeta && locale !== DEFAULT_LOCALE && <p class="waitlist-text waitlist-language" role="note">{waitlist.inEnglish}</p>}
 
       <form
         id={formId}
@@ -402,6 +402,11 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     font-size: var(--text-small);
     margin-bottom: var(--space-5);
     line-height: 1.5;
+  }
+
+  /* Plain white, like the heading: a note a reader should not miss. */
+  .waitlist-language {
+    color: var(--neutral-white);
   }
 
   /* A dev-server note, never on the published site: dashed so it reads as one. */
