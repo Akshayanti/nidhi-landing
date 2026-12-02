@@ -24,4 +24,6 @@ Fifth pass 50d1d0f: least scroll to the below card (readoutNeedsScroll, counts s
 
 Sixth pass c3b4a82: slider aria-valuetext is the heading only (privacy: no typed names in attributes), live region says figures only after a slider pick; sound. foldHeadings barrier (#951) omitted the What's changed folded months (`ChangesPage.astro` h2 in summary) and the net worth explainer is covered only by "a few folds"; full list of heading-in-summary: ToolPageShell uses, Inflation source, Invest method+source, NetWorth explainer, Home FAQ, BlogPost FAQ, Changes months.
 
+Seventh pass a2f21d9: foldHeadings names the What's changed months in all five (page names match each catalog's changes title); SIGNED OFF.
+
 **Why:** baseline for the re-check of #950 fixes. **How to apply:** after any chart-control change, step to both ends with the focused button and open the read-out at 200% on a phone; see [[tool-redesign-review-2026-11]] (self-removing buttons drop focus), [[a11y-page-currency-2026-12-02]].
