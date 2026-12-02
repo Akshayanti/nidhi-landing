@@ -48,7 +48,7 @@ import { MeasureSamples, useMeasuredText } from './chart/MeasuredText.tsx';
 import { readsAsZero } from '../utils/shared/chartAmounts.ts';
 import { arrivedByLanguageSwitch, publishToolState } from '../utils/shared/toolState.ts';
 import { LocaleNumberInput, NumberLocaleContext } from './LocaleNumberInput.tsx';
-import { revealLeft } from '../utils/shared/chartReveal.ts';
+import { readoutNeedsScroll, revealLeft } from '../utils/shared/chartReveal.ts';
 import { ChartReadout, ReadoutSlot, useChartPointer, useEscapeToClose, useReadoutPlacement, useReadoutSlot } from './chart/ChartReadout.tsx';
 import {
   computeFromInput,
@@ -386,6 +386,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   const figureRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   // Set when a month is picked beside the chart (the slider, a step button,
   // an arrow key): the chart then scrolls to show it. A pointer picks a point
@@ -464,6 +465,24 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
       pinned: margin.inside ? 0 : (BPAD.left / BW) * drawn,
       pad: REVEAL_PAD,
     });
+    // The read-out under the controls can be below what is in view (coming
+    // back to the slider from the chart, or at large text): the page scrolls
+    // by the least that shows it, unless that would take the controls away (#952).
+    const card = cardRef.current;
+    if (!below || !card) return;
+    const box = card.getBoundingClientRect();
+    const page = getComputedStyle(document.documentElement);
+    const scroll = readoutNeedsScroll({
+      cardTop: box.top,
+      cardBottom: box.bottom,
+      controlsTop: stepsRef.current!.getBoundingClientRect().top,
+      viewHeight: window.innerHeight,
+      // What the site's header covers, and the cookie notice while it is up:
+      // the browser keeps both clear when it scrolls.
+      headroom: parseFloat(page.scrollPaddingTop) || 0,
+      footroom: parseFloat(page.scrollPaddingBottom) || 0,
+    });
+    if (scroll) card.scrollIntoView({ block: 'nearest' });
   });
 
   if (valid.length === 0) {
@@ -731,7 +750,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
       {/* Moving along the chart without pointing at it: a finger's sideways
           drag scrolls this chart, so a tap picked one point at a time (#950).
           Outside the scroller, so the controls stay put while it scrolls. */}
-      <div className="lc-chartSteps">
+      <div className="lc-chartSteps" ref={stepsRef}>
         <label className="lc-chartYear">
           <span className="lc-chartYearLabel">{strings.balance.sliderLabel}</span>
           <input

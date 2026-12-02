@@ -20,3 +20,24 @@ export function revealLeft({ point, left, width, pinned, pad }: { point: number;
   if (point > left + width - pad) return point - width + pad;
   return left;
 }
+
+/**
+ * Whether the page should scroll to show a read-out drawn under the controls
+ * that picked its month (#952).
+ *
+ * Only when the read-out is not whole in view already, and only when the
+ * controls and the read-out fit in the window together: scrolling to the
+ * read-out must never take the control in use out of view (at the largest
+ * text the buttons alone are taller than a phone's screen).
+ *
+ * All in the window's pixels, from its top: `cardTop` and `cardBottom` are
+ * the read-out's edges, `controlsTop` the top of the controls above it,
+ * `viewHeight` the window's height, `headroom` what the site's header covers
+ * at the top and `footroom` what a bar fixed to the bottom covers (the cookie
+ * notice, until it is answered): the browser keeps both clear when it scrolls.
+ */
+export function readoutNeedsScroll({ cardTop, cardBottom, controlsTop, viewHeight, headroom, footroom }: { cardTop: number; cardBottom: number; controlsTop: number; viewHeight: number; headroom: number; footroom: number }): boolean {
+  const floor = viewHeight - footroom;
+  const inView = cardTop >= headroom && cardBottom <= floor;
+  return !inView && cardBottom - controlsTop <= floor - headroom;
+}

@@ -97,6 +97,15 @@ let figureBox = { left: 0, top: 0, width: 760 };
 let card = { width: 0, height: 0 };
 /** How much of the sideways scroller is in view. */
 let scrollerWidth = 0;
+/** Where the read-out card stands in the window, and the top of the controls above it. */
+let cardAt = { top: 0, bottom: 0 };
+let stepsTop = 0;
+/** The room the site keeps clear under its header when it scrolls, as the browser reports it. */
+let headerPad = '';
+/** The room kept clear above a bar fixed to the bottom (the cookie notice), as the browser reports it. */
+let footerPad = '';
+/** The cards the page was asked to scroll to, with how. */
+let scrolledTo: [string, unknown][] = [];
 /** The reader's text size. */
 let rootSize = '16px';
 /** The width of the gridline amounts as drawn, or null where the browser has not drawn them. */
@@ -121,6 +130,13 @@ beforeEach(() => {
   figureBox = { left: 0, top: 0, width: 760 };
   card = { width: 0, height: 0 };
   scrollerWidth = 0;
+  cardAt = { top: 0, bottom: 0 };
+  stepsTop = 0;
+  headerPad = '';
+  footerPad = '';
+  scrolledTo = [];
+  (window.Element.prototype as unknown as { scrollIntoView: (how: unknown) => void }).scrollIntoView = function (this: Element, how: unknown) { scrolledTo.push([this.className, how]); };
+  (window as unknown as { innerHeight: number }).innerHeight = 700;
   rootSize = '16px';
   amountWidth = null;
   wordWidths = {};
@@ -131,9 +147,12 @@ beforeEach(() => {
   reports.error = (...said: unknown[]) => { complaints.push(said.map(String).join(' ')); };
   Element.prototype.getBoundingClientRect = function (this: Element) {
     const box = this.classList.contains('lc-chart') ? drawing : this.tagName === 'FIGURE' ? figureBox : { left: 0, top: 0, width: 0 };
+    // Where the read-out card and the controls above it stand in the window, top and bottom only.
+    const tall = this.classList.contains('chart-readout') ? cardAt : this.classList.contains('lc-chartSteps') ? { top: stepsTop, bottom: stepsTop } : null;
+    if (tall) return { left: 0, width: 0, x: 0, right: 0, y: tall.top, top: tall.top, bottom: tall.bottom, height: tall.bottom - tall.top, toJSON: () => ({}) };
     return { ...box, height: 0, right: box.left + box.width, bottom: box.top, x: box.left, y: box.top, toJSON: () => ({}) };
   };
-  g.getComputedStyle = () => ({ fontSize: rootSize });
+  g.getComputedStyle = (el: Element) => (el === document.documentElement ? { fontSize: rootSize, scrollPaddingTop: headerPad, scrollPaddingBottom: footerPad } : { fontSize: rootSize });
   svgProto.getBBox = function getBBox(this: SVGElement) {
     const width = this.hasAttribute('data-sample') ? wordWidths[this.textContent ?? ''] : this.classList.contains('lc-balanceAmount') ? amountWidth : null;
     if (width == null) throw new Error('not rendered');
@@ -148,6 +167,7 @@ afterEach(() => {
   Element.prototype.getBoundingClientRect = kept.rect!;
   g.getComputedStyle = kept.style;
   reports.error = kept.error!;
+  delete (window.Element.prototype as unknown as { scrollIntoView?: unknown }).scrollIntoView;
   delete svgProto.getBBox;
   for (const [proto, name, was] of kept.props.splice(0)) {
     if (was) Object.defineProperty(proto, name, was);
@@ -1370,6 +1390,65 @@ describe('the balance chart, read with the slider and the step buttons', () => {
     click(root, 'Next year');
     fireEvent.keyDown(document.body, { key: 'Escape' });
     assert.equal(rooms()[0].style.height, '120px');
+  });
+
+  // The window is 700 px tall (set before each test). The page scrolls to the
+  // read-out under the controls only when it is not whole in view and the
+  // controls and the read-out fit in the window together.
+  it('bring their read-out into view, by the least, and never at the cost of the controls', () => {
+    const root = draw([YEAR, LONGER]);
+    stepsTop = 300;
+    cardAt = { top: 440, bottom: 540 };
+    click(root, 'Next month');
+    assert.deepEqual(scrolledTo, [], 'in view already');
+    // Below the bottom of the window: the card is scrolled to, by the least.
+    cardAt = { top: 650, bottom: 750 };
+    click(root, 'Next month');
+    assert.deepEqual(scrolledTo, [['chart-readout chart-readout--below', { block: 'nearest' }]]);
+    slide(root, 2);
+    assert.equal(scrolledTo.length, 2);
+    // The chart's own keys, a pointer and closing never scroll the page: their card floats on the plot.
+    press(root, 'ArrowRight');
+    on(root, 'pointerMove', 394, 'mouse');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(scrolledTo.length, 2);
+    // Controls and card together taller than the window: nothing moves.
+    stepsTop = 100;
+    cardAt = { top: 1200, bottom: 1400 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 2);
+    // What the header covers counts: 700 - 60 leaves 640, and these take 641, then 640.
+    headerPad = '60px';
+    stepsTop = 400;
+    cardAt = { top: 900, bottom: 1041 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 2);
+    cardAt = { top: 900, bottom: 1040 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 3);
+    // A card whole in the window but under the header is scrolled clear of it.
+    stepsTop = -100;
+    cardAt = { top: 59, bottom: 159 };
+    click(root, 'Previous month');
+    assert.equal(scrolledTo.length, 4);
+    cardAt = { top: 60, bottom: 160 };
+    click(root, 'Previous month');
+    assert.equal(scrolledTo.length, 4);
+    // The cookie notice covers the bottom 100: a card ending at 601 is behind it, one ending at 600 is not.
+    footerPad = '100px';
+    stepsTop = 361;
+    cardAt = { top: 501, bottom: 601 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
+    stepsTop = 360;
+    cardAt = { top: 500, bottom: 600 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
+    // And it takes its 100 from the room: 700 - 60 - 100 leaves 540.
+    stepsTop = 400;
+    cardAt = { top: 800, bottom: 941 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
   });
 
   it('a mouse leaving the figure closes what the mouse opened, not a month picked with the controls', () => {
