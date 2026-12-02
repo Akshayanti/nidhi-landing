@@ -30,8 +30,8 @@ const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
 const issueUrl = 'https://github.com/Akshayanti/nidhi-landing/issues/new?template=bug_report.md';
 
 // The open barriers, one line each, from `barriers.items` in the catalogs.
-// The list is empty at times (as on Dec 2 2026, #950): the catalogs then have
-// no `items`, and the page says so with `barriers.none`.
+// When the list is empty the catalogs have no `items`, and the page says so
+// with `barriers.none`.
 const openBarriers: string[] = Object.values((page.barriers as { items?: Record<string, string> }).items ?? {});
 
 const webPageSchema = {

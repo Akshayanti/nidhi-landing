@@ -48,11 +48,11 @@ const READ_WHOLE = [
   // AboutPage.astro and BeliefsPage.astro: Object.values(...schema.knowsAbout)
   'about.schema.knowsAbout.',
   'beliefs.schema.knowsAbout.',
-  // AccessibilityPage.astro: Object.values(page.works). It reads
-  // `barriers.items` whole too; the list is empty today (#950), so the
-  // catalogs have no such key. Add 'accessibility.barriers.items.' back here
-  // with the first new barrier.
+  // AccessibilityPage.astro: Object.values(page.works), Object.values(page.barriers.items).
+  // When the barrier list is empty the catalogs have no `items`, and this
+  // second entry goes until the next barrier joins.
   'accessibility.works.',
+  'accessibility.barriers.items.',
 ];
 
 describe('every string is used', async () => {

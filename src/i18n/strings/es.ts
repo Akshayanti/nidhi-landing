@@ -366,6 +366,9 @@ export const es: Dict = {
     barriers: {
       intro: 'Esta lista está al día a 2 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
       none: 'Hoy no hay ninguna en la lista. Eso quiere decir que no conozco ninguna, no que el sitio no tenga ninguna: si algo te estorba, cuéntamelo abajo.',
+      items: {
+        foldHeadings: 'Algunas secciones plegadas (las preguntas al final de una lección y en la página de inicio, y algunos pliegues de las herramientas gratuitas) tienen su encabezado dentro del título que las abre. Se ha descrito que algunos lectores de pantalla, entre ellos VoiceOver en Safari, no incluyen esos encabezados en su lista, así que al recorrer una página por encabezados esas secciones pueden quedar sin anunciar. Todavía no he podido comprobarlo con un lector de pantalla.',
+      },
     },
     report: {
       before: 'Escribe a ',

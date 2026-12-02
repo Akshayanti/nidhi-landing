@@ -45,11 +45,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'loan-chart-slider',
         text: {
-          en: "On a phone, the loan comparison’s balance chart used to show one point per tap. It now has a slider and four buttons under it, so you can move along the years and months. With that, the Accessibility page’s list of known barriers is empty for now.",
-          hi: "फ़ोन पर लोन तुलना टूल का बकाए वाला चार्ट पहले हर टैप पर एक ही बिंदु दिखाता था। अब उसके नीचे एक स्लाइडर और चार बटन हैं, जिनसे साल और महीने एक-एक करके आगे-पीछे देखे जा सकते हैं। इसके साथ सुगम्यता वाले पेज पर रुकावटों की सूची फ़िलहाल ख़ाली है।",
-          es: "En un teléfono, el gráfico del saldo pendiente del comparador de préstamos mostraba un punto por cada toque. Ahora tiene debajo un control deslizante y cuatro botones para avanzar por años y meses. Con eso, la lista de barreras conocidas de la página de Accesibilidad queda vacía por ahora.",
-          cs: "Na telefonu ukazoval graf zbývající jistiny ve srovnání úvěrů na jedno klepnutí jeden bod. Teď má pod sebou posuvník a\u00a0čtyři tlačítka, kterými se dá procházet po letech i\u00a0měsících. Seznam známých překážek na stránce Přístupnost je tím teď prázdný.",
-          mr: "फोनवर कर्जांच्या तुलनेतील बाकी कर्जाचा आलेख आधी प्रत्येक टॅपवर एकच बिंदू दाखवत असे. आता त्याखाली एक स्लायडर आणि चार बटणे आहेत, ज्यांनी वर्षे आणि महिने एकेक करून पुढे-मागे पाहता येतात. त्यामुळे सुलभतेच्या पानावरील अडथळ्यांची यादी सध्या रिकामी आहे.",
+          en: "On a phone, the loan comparison’s balance chart used to show one point per tap. It now has a slider and four buttons under it, so you can move along the years and months.",
+          hi: "फ़ोन पर लोन तुलना टूल का बकाए वाला चार्ट पहले हर टैप पर एक ही बिंदु दिखाता था। अब उसके नीचे एक स्लाइडर और चार बटन हैं, जिनसे साल और महीने एक-एक करके आगे-पीछे देखे जा सकते हैं।",
+          es: "En un teléfono, el gráfico del saldo pendiente del comparador de préstamos mostraba un punto por cada toque. Ahora tiene debajo un control deslizante y cuatro botones para avanzar por años y meses.",
+          cs: "Na telefonu ukazoval graf zbývající jistiny ve srovnání úvěrů na jedno klepnutí jeden bod. Teď má pod sebou posuvník a\u00a0čtyři tlačítka, kterými se dá procházet po letech i\u00a0měsících.",
+          mr: "फोनवर कर्जांच्या तुलनेतील बाकी कर्जाचा आलेख आधी प्रत्येक टॅपवर एकच बिंदू दाखवत असे. आता त्याखाली एक स्लायडर आणि चार बटणे आहेत, ज्यांनी वर्षे आणि महिने एकेक करून पुढे-मागे पाहता येतात.",
         },
       },
       {
