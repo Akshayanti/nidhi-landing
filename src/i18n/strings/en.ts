@@ -406,7 +406,7 @@ export const en = {
    * item is deleted from every catalog when it is fixed and added when one is
    * found. The address in the report sentence is the same in every language and
    * lives in the component, between `before` and `after`. So does the address of the
-   * GitHub issue form, around `githubLink`.
+   * repository's bug report, around `githubLink`.
    */
   accessibility: {
     meta: {
@@ -452,11 +452,10 @@ export const en = {
     },
     report: {
       before: 'Write to ',
-      between: ' or message ',
-      after: ' on Instagram, with the page and what you were trying to do.',
-      githubBefore: 'If you use GitHub, you can also ',
-      githubLink: 'report a barrier there',
-      githubAfter: '. The form files it as an accessibility bug for you. Reports there are public, so leave out anything you would rather not share with everyone.',
+      between: ', message ',
+      afterInstagram: ' on Instagram, or ',
+      githubLink: 'open an issue on GitHub',
+      after: ', with the page and what you were trying to do.',
       diagnosis: 'You do not need to share a diagnosis.',
       setting: 'If a setting on the page would help you, tell me which.',
     },

@@ -8,7 +8,7 @@
  *
  * It is a record, not a claim of conformance: what works, how the site was last
  * reviewed, the barriers still open, and how to report one (by email, on
- * Instagram, or through the repository's issue form). The two lists are
+ * Instagram, or as an issue in the repository). The two lists are
  * mapped over the catalog, so fixing a barrier is deleting its key from every
  * catalog and a new one is a new key; nothing here needs to change. The
  * belief "Built for everyone tech keeps forgetting" links here for its proof.
@@ -26,9 +26,8 @@ const { accessibility: page } = dict(locale);
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/accessibility/'), siteUrl).href;
 const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
-// The repository's form for a barrier (.github/ISSUE_TEMPLATE/accessibility_barrier.yml):
-// it sets the issue's type and label, so the reader does not have to.
-const issueFormUrl = 'https://github.com/Akshayanti/nidhi-landing/issues/new?template=accessibility_barrier.yml';
+// The repository's bug report (.github/ISSUE_TEMPLATE/bug_report.md).
+const issueUrl = 'https://github.com/Akshayanti/nidhi-landing/issues/new?template=bug_report.md';
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -84,10 +83,7 @@ const breadcrumbSchema = {
 
         <h2 id="report">{page.sections.report}</h2>
         <p>
-          {page.report.before}<a href="mailto:hello@nidhi.today">hello@nidhi.today</a>{page.report.between}<a href="https://www.instagram.com/nidhi.today" rel="noopener noreferrer">@nidhi.today</a>{page.report.after}
-        </p>
-        <p>
-          {page.report.githubBefore}<a href={issueFormUrl} rel="noopener noreferrer">{page.report.githubLink}</a>{page.report.githubAfter}
+          {page.report.before}<a href="mailto:hello@nidhi.today">hello@nidhi.today</a>{page.report.between}<a href="https://www.instagram.com/nidhi.today" rel="noopener noreferrer">@nidhi.today</a>{page.report.afterInstagram}<a href={issueUrl} rel="noopener noreferrer">{page.report.githubLink}</a>{page.report.after}
         </p>
         <p class="a11y-plain">{page.report.diagnosis}</p>
         <p class="a11y-plain">{page.report.setting}</p>
