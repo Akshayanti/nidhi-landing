@@ -3685,8 +3685,11 @@ legend.lc-fieldLabel--required {
 }
 .chart-readout dl > div {
   display: flex;
+  /* A line too long for the card goes under its name, not past the screen:
+     at large text on a phone it made the page scroll sideways (#950). */
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: 0 var(--space-3);
 }
 .chart-readout dt {
   display: inline-flex;
@@ -3698,7 +3701,9 @@ legend.lc-fieldLabel--required {
   margin: 0;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
-  white-space: nowrap;
+  /* Breaks only at a space: each amount stays whole. */
+  margin-left: auto;
+  text-align: right;
 }
 .chart-readoutStrong dt,
 .chart-readoutStrong dd {
@@ -3906,6 +3911,10 @@ legend.lc-fieldLabel--required {
   width: 100%;
   min-height: 44px;
   margin: 0;
+}
+.lc-chartYearSlider:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
 }
 /* Four across where they fit, two and two on a phone, one a row at the largest text. */
 .lc-chartStepRow {

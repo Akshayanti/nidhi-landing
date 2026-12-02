@@ -1141,7 +1141,12 @@ describe('the balance chart, read with the slider and the step buttons', () => {
   const on = (root: Element, type: 'pointerDown' | 'pointerMove' | 'pointerUp', clientX: number, pointerType: string) =>
     fireEvent[type](chartOf(root), { clientX, clientY: 0, pointerType, pointerId: 1 });
   const slide = (root: Element, to: number) => fireEvent.change(slider(root), { target: { value: String(to) } });
-  const off = (root: Element) => steps(root).filter((b) => b.disabled).map((b) => b.textContent);
+  /** The buttons that say they are unavailable. None is ever disabled outright: that would drop focus, and the read-out with it. */
+  const off = (root: Element) => {
+    assert.deepEqual(steps(root).filter((b) => b.disabled), []);
+    for (const b of steps(root)) assert.ok(b.getAttribute('aria-disabled') === null || b.getAttribute('aria-disabled') === 'true');
+    return steps(root).filter((b) => b.getAttribute('aria-disabled') === 'true').map((b) => b.textContent);
+  };
   /** The sideways scroller, standing where the test puts it: jsdom scrolls nothing. */
   function scrollerOf(root: Element, left: number) {
     const el = one(root, '.lc-chartScroll') as HTMLElement;
@@ -1159,8 +1164,8 @@ describe('the balance chart, read with the slider and the step buttons', () => {
     assert.deepEqual([range.min, range.max, range.step, range.value], ['0', '3', '1', '0']);
     assert.equal(range.closest('label')!.textContent, 'Year');
     assert.equal(range.getAttribute('aria-valuetext'), 'Start');
-    assert.deepEqual(steps(root).map((b) => [b.textContent, b.type, b.disabled]), [
-      ['Previous year', 'button', false], ['Previous month', 'button', false], ['Next month', 'button', false], ['Next year', 'button', false],
+    assert.deepEqual(steps(root).map((b) => [b.textContent, b.type, b.getAttribute('aria-disabled')]), [
+      ['Previous year', 'button', null], ['Previous month', 'button', null], ['Next month', 'button', null], ['Next year', 'button', null],
     ]);
     // Nothing is picked until one of them is used.
     assert.ok(readout(root) === null);
@@ -1265,21 +1270,45 @@ describe('the balance chart, read with the slider and the step buttons', () => {
     assert.equal(slider(decade).value, '9');
   });
 
-  it('says a change once: the slider speaks for itself while it has focus, the status region otherwise', () => {
+  it('says a change once: the slider speaks for itself, the status region for every other way of picking', () => {
     const root = draw([YEAR, LONGER]);
     const year1 = 'Year 1. Credit union: Paid off, €0 interest. Town bank: €1,800 left, €0 interest.';
-    fireEvent.focus(slider(root));
     slide(root, 1);
     assert.equal(slider(root).getAttribute('aria-valuetext'), year1);
-    assert.equal(said(root), '', 'the status region is quiet under the slider');
+    assert.equal(said(root), '', 'the status region is quiet after the slider');
     assert.equal(readout(root)!.title, 'Year 1');
-    // Focus moves on to a button: the read-out stays, and the status region speaks again.
+    // Focus moves on to a button: the read-out stays, and nothing is said a second time.
     fireEvent.blur(slider(root), { relatedTarget: step(root, 'Next month') });
     assert.equal(readout(root)!.title, 'Year 1');
-    assert.equal(said(root), year1);
+    assert.equal(said(root), '');
     click(root, 'Next month');
     assert.equal(said(root), 'Year 1, month 1. Credit union: Paid off, €0 interest. Town bank: €1,700 left, €0 interest.');
     assert.equal(slider(root).getAttribute('aria-valuetext'), said(root));
+    slide(root, 2);
+    assert.equal(said(root), '');
+    press(root, 'Home');
+    assert.equal(said(root), 'Start. Credit union: €1,200 left, €0 interest. Town bank: €3,000 left, €0 interest.');
+    slide(root, 2);
+    drawing = { left: 0, top: 0, width: 760 };
+    on(root, 'pointerMove', 394, 'mouse');
+    assert.equal(said(root), 'Year 1, month 3. Credit union: Paid off, €0 interest. Town bank: €1,500 left, €0 interest.');
+  });
+
+  it('a button at its end stays where focus is and does nothing, so the read-out stays open', () => {
+    const root = draw([YEAR, LONGER]);
+    click(root, 'Previous month');
+    const next = step(root, 'Next month');
+    next.focus();
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    click(root, 'Next month');
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.ok(document.activeElement === next, 'focus has not moved');
+    press(root, 'Home');
+    click(root, 'Previous month');
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
   });
 
   it('keeps the read-out while focus moves between the chart and its controls, and closes it when focus leaves them', () => {

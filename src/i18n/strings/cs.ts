@@ -338,7 +338,7 @@ export const cs: Dict = {
       keyboard: 'Odkazy, tlačítka a pole formulářů jsou navržené tak, aby byly dostupné klávesnicí, prvek, na kterém právě jste, je orámovaný a každá stránka začíná odkazem, který přeskočí na hlavní obsah. Každou výjimku, o\u00a0které vím, uvádí seznam překážek níže.',
       motion: 'Pokud vaše zařízení žádá omezený pohyb, animace a plynulé posouvání se vypnou.',
       theme: 'Web má světlý a tmavý motiv; vyberete ho přepínačem nahoře na stránce, nebo se převezme z vašeho zařízení.',
-      charts: 'V nástrojích zdarma se čáry grafu liší vzorem i barvou a grafy se dají číst klávesnicí. Graf zůstatku ve srovnání úvěrů má pod sebou navíc posuvník a\u00a0tlačítka, kterými se dá procházet po letech, aniž byste na graf ukazovali.',
+      charts: 'V nástrojích zdarma se čáry grafu liší vzorem i barvou a grafy se dají číst klávesnicí. Graf zbývající jistiny ve srovnání úvěrů má pod sebou navíc posuvník a\u00a0tlačítka, kterými se dá procházet po letech, aniž byste na graf ukazovali.',
       screenReader: 'V\u00a0nástrojích zdarma uslyší čtečka obrazovky výsledek v\u00a0jedné krátké větě, jakmile přestanete psát, a\u00a0při přechodu na pole i\u00a0nápovědu pod ním.',
       lessons: 'Každá lekce začíná krátkým shrnutím, říká, jak dlouho trvá ji přečíst, a má označenou úroveň, takže se ještě před čtením můžete rozhodnout, co číst.',
       languages: 'Vlastní stránky webu jsou v pěti jazycích. Lekce jsou jen v angličtině.',
@@ -354,7 +354,7 @@ export const cs: Dict = {
     report: {
       before: 'Napište na ',
       between: ', pošlete zprávu účtu ',
-      afterInstagram: ' na Instagramu, nebo ',
+      afterInstagram: ' na Instagramu nebo ',
       githubLink: 'založte hlášení ve službě GitHub',
       after: ' a napište, o kterou stránku jde a co se vám nedařilo.',
       diagnosis: 'Diagnózu sdílet nemusíte.',

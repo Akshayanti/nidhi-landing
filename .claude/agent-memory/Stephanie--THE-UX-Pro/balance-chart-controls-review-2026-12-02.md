@@ -1,0 +1,17 @@
+---
+name: balance-chart-controls-review-2026-12-02
+description: #950 loan balance slider + step buttons (2 Dec 2026): native disabled at the ends drops focus and closes the read-out; read-out dd nowrap pushes phones sideways at 200%+ (loan and MC); card off-screen at laptop; CDP can't see aria-valuetext
+metadata:
+  type: project
+---
+
+Review of BalanceChart controls (LoanCompare.tsx, head 69f10da) and the emptied barrier list.
+
+- Step buttons use native `disabled` at month 0 / maxMonths. The button that reaches the end is focused, becomes disabled, Chrome moves focus to body, the figure's onBlur (relatedTarget null) closes the read-out: the start and payoff month vanish the moment they are reached. Verified by Enter and by click. Fix: `aria-disabled` + ignore click (the .btn[aria-disabled] dashed style already exists).
+- `.chart-readout dd { white-space: nowrap }` (tools.css ~3697): read-out row is ~390px at 200% text, page scrolls sideways on 320-414 phones at 200%+ (docW 551 at 200%, 1031 at 400%). Same on Monte Carlo (487 at 375/200%). Pre-existing; the audit never opens a read-out, so it never saw it.
+- Laptop 1280x720/800: the floating card sits at the plot top; Tab to the slider scrolls it to centre and the card ends ~150-190px above the viewport.
+- Leaving the slider for a step button refills the silenced live region: one extra announcement.
+- CDP `Accessibility.getPartialAXTree` and puppeteer snapshot report valuetext = the number even for a role=slider div with aria-valuetext: CDP does not expose aria-valuetext, so a "valuetext=1" result is not evidence of a bug. Needs a real screen reader.
+- Glossary drift in works.charts: hi "बाक़ी लोन वाला चार्ट" (glossary बकाया), cs "graf zůstatku" (glossary zbývající jistina), es "saldo" (saldo pendiente).
+
+**Why:** baseline for the re-check of #950 fixes. **How to apply:** after any chart-control change, step to both ends with the focused button and open the read-out at 200% on a phone; see [[tool-redesign-review-2026-11]] (self-removing buttons drop focus), [[a11y-page-currency-2026-12-02]].

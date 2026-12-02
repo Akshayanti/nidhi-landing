@@ -391,9 +391,10 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   // an arrow key): the chart then scrolls to show it. A pointer picks a point
   // that is in view already, so it never scrolls the chart (#950).
   const reveal = useRef(false);
-  // While the slider has focus a screen reader hears its own value, so the
-  // status region stays quiet: one announcement per change.
-  const [onSlider, setOnSlider] = useState(false);
+  // After the slider picks a month a screen reader hears the slider's own
+  // value, so the status region stays quiet until a month is picked another
+  // way: one announcement per change, and none again when focus moves on.
+  const [bySlider, setBySlider] = useState(false);
   // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
   const close = useCallback(() => setHover(null), []);
   useEscapeToClose(hover !== null, close);
@@ -431,7 +432,9 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   // This chart scrolls sideways on a phone, so a sideways drag is a scroll: a
   // finger picks a point with a tap, or moves along the years with the
   // slider and the step buttons under the chart (#950).
-  const pointer = useChartPointer(monthAt, setHover, false);
+  // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
+  const point = useCallback((month: number | null) => { setBySlider(false); setHover(month); }, []);
+  const pointer = useChartPointer(monthAt, point, false);
   // Scrolls the chart, by the least that does it, so a month picked beside it
   // is in view. Never after the reader's own scroll or a tap.
   useEffect(() => {
@@ -538,8 +541,9 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
     }
   }
   /** Picks a month from beside the chart: the chart scrolls to show it. */
-  function pick(month: number) {
+  function pick(month: number, slider = false) {
     reveal.current = true;
+    setBySlider(slider);
     setHover(Math.max(0, Math.min(maxMonths, month)));
   }
   // The step buttons move as the arrow keys do: from nothing picked, forward
@@ -706,7 +710,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
               ))}
             </svg>
           )}
-          <span className="chart-srOnly" aria-live="polite">{onSlider ? '' : announce}</span>
+          <span className="chart-srOnly" aria-live="polite">{bySlider ? '' : announce}</span>
         </div>
       </div>
       {/* Moving along the chart without pointing at it: a finger's sideways
@@ -723,16 +727,18 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
             step={1}
             value={thumb}
             aria-valuetext={sliderSays}
-            onChange={(e) => pick(12 * Number(e.target.value))}
-            onFocus={() => setOnSlider(true)}
-            onBlur={() => setOnSlider(false)}
+            onChange={(e) => pick(12 * Number(e.target.value), true)}
           />
         </label>
         <div className="lc-chartStepRow">
-          <button type="button" className="btn btn--outline lc-chartStep" disabled={hover === 0} onClick={() => stepBy(-12)}>{strings.balance.previousYear}</button>
-          <button type="button" className="btn btn--outline lc-chartStep" disabled={hover === 0} onClick={() => stepBy(-1)}>{strings.balance.previousMonth}</button>
-          <button type="button" className="btn btn--outline lc-chartStep" disabled={hover === maxMonths} onClick={() => stepBy(1)}>{strings.balance.nextMonth}</button>
-          <button type="button" className="btn btn--outline lc-chartStep" disabled={hover === maxMonths} onClick={() => stepBy(12)}>{strings.balance.nextYear}</button>
+          {/* At an end a button stays in the tab order and says it is unavailable:
+              a disabled button would drop focus, and the read-out with it. */}
+          {([[strings.balance.previousYear, -12], [strings.balance.previousMonth, -1], [strings.balance.nextMonth, 1], [strings.balance.nextYear, 12]] as const).map(([name, by]) => {
+            const atEnd = hover === (by < 0 ? 0 : maxMonths);
+            return (
+              <button key={by} type="button" className="btn btn--outline lc-chartStep" aria-disabled={atEnd ? 'true' : undefined} onClick={() => { if (!atEnd) stepBy(by); }}>{name}</button>
+            );
+          })}
         </div>
       </div>
       {hover !== null && <ChartReadout title={when(hover)} rows={rows} cardRef={cardRef} position={cardLeft} />}
