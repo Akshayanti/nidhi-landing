@@ -984,6 +984,102 @@ details[open] > .disclosure::after,
   .disclosure::after { transition: none; }
 }
 
+/* A fold whose title is a heading (#951). The heading sits outside the
+ * <details>, so a screen reader lists it with the page's other headings:
+ * some do not list a heading that is inside a <summary>. The summary is
+ * empty and takes its name from the heading (aria-labelledby); the heading
+ * draws the chevron, which is decoration, so it stays in the middle of the
+ * row however many lines the heading takes.
+ *
+ *   <div class="fold">
+ *     <h2 id="t" class="fold-title disclosure">Title</h2>
+ *     <details>
+ *       <summary aria-labelledby="t"></summary>
+ *       ...
+ *     </details>
+ *   </div>
+ *
+ * The summary is laid over the foot of the heading's row, 44px tall, and a
+ * layer of its own reaches up over the rest of the row, so the whole row
+ * opens and closes the fold. The layer is cut at the fold's top edge (the
+ * clip-path), and ends where the <details> begins, so it never covers the
+ * opened content. The heading's words cannot be selected by dragging: that
+ * is the cost of the whole row being the target. No script: the
+ * fold is the browser's own, and a page's script that opens a <details> to
+ * show a linked item still works. */
+.fold {
+  /* Cuts the top only (4px of room for a focus ring); the other three sides
+     are left alone, so nothing inside is clipped. */
+  clip-path: inset(-4px -100vmax -100vmax -100vmax);
+}
+
+.fold > .fold-title {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  /* The row is the summary's to click, not the heading's. */
+  cursor: auto;
+}
+
+.fold:has(> details[open]) > .disclosure::after {
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.fold > details {
+  position: relative;
+}
+
+.fold > details > summary {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold > details > summary::-webkit-details-marker { display: none; }
+
+.fold > details > summary::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Taller than any heading; the fold's clip-path cuts it at the top. */
+  height: 9999px;
+}
+
+/* The ring goes round the whole row, not just its foot. Where :has() is
+   missing, the summary keeps the ring every summary has. */
+@supports selector(:has(a)) {
+  .fold > details > summary:focus-visible {
+    outline: none;
+  }
+  .fold:has(> details > summary:focus-visible) > .fold-title {
+    outline: 2px solid var(--color-deep-blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@media (hover: hover) {
+  .fold:has(> details > summary:hover) > .fold-title {
+    color: var(--color-deep-blue);
+  }
+}
+
+@media print {
+  .fold > details > summary,
+  .fold > .disclosure::after { display: none; }
+  .fold > .fold-title { padding-right: 0; }
+}
+
 .skip-link:focus {
   top: 0;
   outline: 2px solid var(--color-teal);

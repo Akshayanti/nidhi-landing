@@ -49,10 +49,9 @@ const READ_WHOLE = [
   'about.schema.knowsAbout.',
   'beliefs.schema.knowsAbout.',
   // AccessibilityPage.astro: Object.values(page.works), Object.values(page.barriers.items).
-  // When the barrier list is empty the catalogs have no `items`, and this
-  // second entry goes until the next barrier joins.
+  // The barrier list is empty today, so the catalogs have no `items`; when a
+  // barrier joins, 'accessibility.barriers.items.' goes back in here.
   'accessibility.works.',
-  'accessibility.barriers.items.',
 ];
 
 describe('every string is used', async () => {

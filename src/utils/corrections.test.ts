@@ -6,7 +6,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { assertCorrectionDates, liveCorrections, publishedCorrections, type CorrectionPost } from './corrections.ts';
+import { assertCorrectionDates, liveCorrections, publishedCorrections, shownInLesson, type CorrectionPost } from './corrections.ts';
 
 const NOW = new Date('2026-10-22');
 
@@ -45,6 +45,42 @@ describe('published corrections', () => {
 
   it('is empty when nothing has been corrected', () => {
     assert.deepEqual(publishedCorrections([post('a', '2026-05-01')], NOW), []);
+  });
+});
+
+describe('the corrections a lesson shows', () => {
+  const at = (iso: string) => new Date(iso);
+  const one = (iso: string) => [{ date: at(iso), note: 'x' }];
+  const shown = (date: string, now: string) => shownInLesson(one(date), at(now)).length === 1;
+
+  it('shows a correction for three months from its date, and no longer', () => {
+    assert.equal(shown('2026-09-02', '2026-09-02T00:00:00Z'), true);
+    assert.equal(shown('2026-09-02', '2026-12-01T23:59:59Z'), true);
+    assert.equal(shown('2026-09-02', '2026-12-02T00:00:00Z'), false);
+    assert.equal(shown('2026-09-02', '2027-06-01'), false);
+  });
+
+  it('counts in calendar months, across a year end, to the last day of a shorter month', () => {
+    assert.equal(shown('2026-11-17', '2027-02-16T12:00:00Z'), true);
+    assert.equal(shown('2026-11-17', '2027-02-17'), false);
+    // 30 November has no 30 February: the note goes on 28 February.
+    assert.equal(shown('2026-11-30', '2027-02-27T12:00:00Z'), true);
+    assert.equal(shown('2026-11-30', '2027-02-28'), false);
+    // In a leap year, on 29 February.
+    assert.equal(shown('2027-11-30', '2028-02-28T12:00:00Z'), true);
+    assert.equal(shown('2027-11-30', '2028-02-29'), false);
+  });
+
+  it('hides a correction dated ahead, and keeps the order given', () => {
+    assert.equal(shown('2026-11-01', '2026-10-31'), false);
+    const list = shownInLesson([{ date: at('2026-06-01'), note: 'old' }, { date: at('2026-09-20'), note: 'a' }, { date: at('2026-10-01'), note: 'b' }], at('2026-10-15'));
+    assert.deepEqual(list.map((c) => c.note), ['a', 'b']);
+    assert.deepEqual(shownInLesson(undefined, at('2026-10-15')), []);
+  });
+
+  it('leaves the editorial policy list alone: an old correction is still published', () => {
+    const list = publishedCorrections([post('a', '2026-01-01', '2026-02-01', [['2026-02-01', 'old']])], at('2026-12-02'));
+    assert.deepEqual(list.map((c) => c.note), ['old']);
   });
 });
 

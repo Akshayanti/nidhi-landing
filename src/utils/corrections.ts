@@ -3,8 +3,9 @@
  *
  * A lesson that gets something substantive wrong carries a `corrections` entry
  * in its frontmatter: the date and one plain sentence saying what changed. The
- * lesson shows the note above its title, and the editorial policy page lists
- * every published one, newest first. The policy says a substantive correction
+ * lesson shows the note above its title for three months (owner, Dec 2, 2026),
+ * and the editorial policy page lists every published one, newest first, for
+ * good. The policy says a substantive correction
  * also moves the lesson's "last updated" date, so the build holds a note to
  * that: a correction dated after `updatedDate`, or before the lesson was
  * published, fails it.
@@ -37,6 +38,28 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
  */
 export function liveCorrections<T extends { date: Date }>(corrections: T[] | undefined, now: Date): T[] {
   return (corrections ?? []).filter((c) => c.date <= now);
+}
+
+/** How long a correction stays above its lesson's title. The site is built every day, so a note goes within a day of this. */
+export const SHOWN_IN_LESSON_MONTHS = 3;
+
+/** The same day of the month, `months` later (UTC); the month's last day where it has no such day. */
+function monthsAfter(date: Date, months: number): Date {
+  const out = new Date(date);
+  out.setUTCDate(1);
+  out.setUTCMonth(out.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(out.getUTCFullYear(), out.getUTCMonth() + 1, 0)).getUTCDate();
+  out.setUTCDate(Math.min(date.getUTCDate(), lastDay));
+  return out;
+}
+
+/**
+ * The corrections a lesson shows above its title: the live ones made less than
+ * three months ago. An older one is still in the editorial policy's list, and
+ * the lesson's "Updated" date still says it changed.
+ */
+export function shownInLesson<T extends { date: Date }>(corrections: T[] | undefined, now: Date): T[] {
+  return liveCorrections(corrections, now).filter((c) => now < monthsAfter(c.date, SHOWN_IN_LESSON_MONTHS));
 }
 
 /** Every live correction on a published lesson, newest first; ties keep lesson order. */

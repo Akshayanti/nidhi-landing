@@ -5,7 +5,7 @@ import { getLayeredReadingTime } from '../../utils/readingTime';
 import { GLOSSARY_CARD_ID, termId } from '../../utils/glossary.mjs';
 import { LAYERED_LEVELS, layeredLessonProblems } from '../../utils/layeredLessons';
 import { searchTitleProblem } from '../../utils/searchTitle';
-import { assertCorrectionDates, liveCorrections } from '../../utils/corrections';
+import { assertCorrectionDates, liveCorrections, shownInLesson } from '../../utils/corrections';
 import { assertTldrRules } from '../../utils/tldrRules';
 import { guidesByMainLesson } from '../../utils/guides';
 import { LADDER_LEVELS } from '../../utils/home/startingPoints';
@@ -191,7 +191,7 @@ const readingTime = getLayeredReadingTime(post.body || '');
   tldr={post.data.tldr}
   pubDate={post.data.pubDate}
   updatedDate={post.data.updatedDate}
-  corrections={liveCorrections(post.data.corrections, import.meta.env.DEV ? new Date('2999-01-01') : new Date())}
+  corrections={import.meta.env.DEV ? liveCorrections(post.data.corrections, new Date('2999-01-01')) : shownInLesson(post.data.corrections, new Date())}
   level={post.data.level}
   tags={post.data.tags}
   readingTime={readingTime}

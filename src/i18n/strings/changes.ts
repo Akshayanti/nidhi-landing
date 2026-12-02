@@ -40,6 +40,41 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-03',
+    items: [
+      {
+        id: 'fold-headings-listed',
+        text: {
+          en: "Sections that open and close (the questions under a lesson and on the home page, the older months on this page, and the method and sources on the free tools) now have their titles as ordinary headings, so a screen reader lists them with the page’s other headings.",
+          hi: "खुलने-बंद होने वाले हिस्सों (पाठ के नीचे और होम पेज के सवाल, इस पेज के पुराने महीने, और मुफ़्त टूल के तरीक़े और स्रोत) के शीर्षक अब सामान्य शीर्षक हैं, इसलिए स्क्रीन रीडर उन्हें पेज के बाकी शीर्षकों के साथ सूची में दिखाता है।",
+          es: "Las secciones que se abren y se cierran (las preguntas al final de una lección y en la página de inicio, los meses anteriores de esta página, y el método y las fuentes de las herramientas gratuitas) tienen ahora su título como un encabezado normal, así que un lector de pantalla lo incluye en la lista con los demás encabezados de la página.",
+          cs: "Části, které se rozbalují a\u00a0sbalují (otázky pod lekcí a\u00a0na úvodní stránce, starší měsíce na této stránce a\u00a0metoda a\u00a0zdroje u\u00a0nástrojů zdarma), mají teď název jako běžný nadpis, takže ho čtečka obrazovky uvádí v\u00a0seznamu s\u00a0ostatními nadpisy stránky.",
+          mr: "उघडणाऱ्या आणि मिटणाऱ्या भागांची (धड्याखालचे आणि मुख्यपृष्ठावरचे प्रश्न, या पानावरचे जुने महिने, आणि मोफत साधनांमधील पद्धत व स्रोत) शीर्षके आता नेहमीची शीर्षके आहेत, त्यामुळे स्क्रीन रीडर ती पानाच्या इतर शीर्षकांसोबत यादीत दाखवतो.",
+        },
+      },
+      {
+        id: 'correction-note-three-months',
+        text: {
+          en: "A correction to a lesson is now shown at the top of that lesson for three months. After that it stays in the list on the editorial policy page, and the lesson’s “Updated” date still shows that it changed.",
+          hi: "पाठ में किया गया सुधार अब उस पाठ के ऊपर तीन महीने तक दिखता है। उसके बाद वह संपादकीय नीति वाले पेज की सूची में दर्ज रहता है, और पाठ की “Updated” तारीख़ बताती रहती है कि पाठ बदला है।",
+          es: "Una corrección en una lección se muestra ahora al principio de esa lección durante tres meses. Después sigue en la lista de la página de política editorial, y la fecha «Updated» de la lección sigue indicando que cambió.",
+          cs: "Oprava lekce se teď ukazuje na začátku lekce tři měsíce. Potom zůstává v\u00a0seznamu na stránce redakčních zásad a\u00a0datum „Updated“ u\u00a0lekce dál ukazuje, že se lekce změnila.",
+          mr: "धड्यातील दुरुस्ती आता त्या धड्याच्या वर तीन महिने दिसते. त्यानंतर ती संपादकीय धोरणाच्या पानावरील यादीत राहते, आणि धड्याची “Updated” तारीख धडा बदलल्याचे दाखवत राहते.",
+        },
+      },
+      {
+        id: 'beta-opens-in-english',
+        text: {
+          en: "The planner beta opens in English first, and other languages are added one at a time. The beta page now says so, and outside English the waitlist box says it too.",
+          hi: "प्लानर बीटा पहले अंग्रेज़ी में खुलेगा, और बाकी भाषाएँ एक-एक करके जुड़ेंगी। बीटा वाला पेज अब यह बताता है, और वेटलिस्ट बॉक्स भी।",
+          es: "La beta del planificador se abre primero en inglés, y los demás idiomas se irán añadiendo uno a uno. La página de la beta lo dice ahora, y el cuadro de la lista de espera también.",
+          cs: "Beta plánovače se nejdřív otevře v\u00a0angličtině a\u00a0další jazyky přibudou postupně, jeden po druhém. Stránka o\u00a0betě to teď říká a\u00a0formulář čekací listiny také.",
+          mr: "प्लॅनर बीटा आधी इंग्रजीत सुरू होईल, आणि बाकी भाषा एकेक करून जोडल्या जातील. बीटाचे पान आता हे सांगते, आणि प्रतीक्षा यादीचा बॉक्सही.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-02',
     items: [
       {

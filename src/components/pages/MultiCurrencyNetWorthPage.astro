@@ -181,30 +181,31 @@ const card = locale === 'en' ? shareCard('tools', 'multi-currency-net-worth', di
 
     {/* Collapsed by default, like the FAQ below: the method is there for
         anyone who wants it, without pushing the FAQ and lessons down. */}
-    <details class="toolp-panel mcnw-explainer">
-      <summary class="disclosure">
-        <h2 id="mcnw-explainer-h" class="toolp-sectionTitle">{tool.page.explainer.heading}</h2>
-      </summary>
-      <p>
-        {tool.page.explainer.intro}
-      </p>
-      <p class="mcnw-formula">
-        <code>
-          {tool.page.explainer.formula}
-        </code>
-      </p>
-      <ul class="mcnw-explainerList">
-        {tool.page.explainer.items.map((item) => (
-          <li>
-            <strong>{item.strong}</strong>{item.rest}{item.after !== undefined && (
-              <>
-                <code>?from=EUR</code>{item.after}
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-    </details>
+    <div class="toolp-panel mcnw-explainer fold">
+      <h2 id="mcnw-explainer-h" class="toolp-sectionTitle fold-title disclosure">{tool.page.explainer.heading}</h2>
+      <details>
+        <summary aria-labelledby="mcnw-explainer-h"></summary>
+        <p>
+          {tool.page.explainer.intro}
+        </p>
+        <p class="mcnw-formula">
+          <code>
+            {tool.page.explainer.formula}
+          </code>
+        </p>
+        <ul class="mcnw-explainerList">
+          {tool.page.explainer.items.map((item) => (
+            <li>
+              <strong>{item.strong}</strong>{item.rest}{item.after !== undefined && (
+                <>
+                  <code>?from=EUR</code>{item.after}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
 
     <p slot="related-footer" class="toolp-relatedFooter">
       <a href={localizedPath(locale, '/blog/tag/currency/')} class="toolp-relatedAll" data-attr="related-tag-currency">

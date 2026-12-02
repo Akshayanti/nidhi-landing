@@ -261,12 +261,13 @@ export const en = {
         "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. Sources cited only inside a lesson's text are not counted here.",
       /**
        * After the sources sentence, once a correction is published: how many, each
-       * shown in its lesson and listed on the editorial policy page. Absent at zero.
+       * shown in its lesson for three months and listed on the editorial policy
+       * page. Absent at zero.
        */
       correctionsCount: {
-        one: "I've also published 1 correction to a lesson, shown in the lesson itself and listed in ",
-        few: "I've also published {count} corrections to lessons, each shown in the lesson itself and listed in ",
-        other: "I've also published {count} corrections to lessons, each shown in the lesson itself and listed in ",
+        one: "I've also published 1 correction to a lesson, shown in the lesson itself for three months and listed in ",
+        few: "I've also published {count} corrections to lessons, each shown in the lesson itself for three months and listed in ",
+        other: "I've also published {count} corrections to lessons, each shown in the lesson itself for three months and listed in ",
         link: 'the editorial policy',
         after: '.',
       },
@@ -447,9 +448,6 @@ export const en = {
     barriers: {
       intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
       none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
-      items: {
-        foldHeadings: 'Some folded sections (the questions at the end of a lesson and on the home page, the older months on What’s changed, and a few folds on the free tools) have their heading inside the fold’s title. Some screen readers, VoiceOver in Safari among them, are reported not to list such headings, so moving through a page by its headings may skip those sections. I have not been able to test this with a screen reader yet.',
-      },
     },
     report: {
       before: 'Write to ',
@@ -562,7 +560,7 @@ export const en = {
       },
       /** Above the list of corrections, which appears once there is one. */
       correctionsList:
-        'When I correct something that could change your understanding or decision, I note it in the lesson and list it here. Typos get fixed quietly.',
+        'When I correct something that could change your understanding or decision, I note it in the lesson for three months and list it here, where it stays. Typos get fixed quietly.',
       // Two links in one sentence, so five parts rather than three.
       whoIsBehind: {
         before: 'For who writes nidhi and the experience behind the writing, see the ',
@@ -642,6 +640,8 @@ export const en = {
       whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
       not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
     },
+    /** Under the list above, in every language (owner, Dec 2, 2026, #943). */
+    language: "The beta opens in English first. Other languages are added one at a time.",
     getHeading: "What beta testers get",
     get: {
       during: "The paid features are free during the beta.",
@@ -1322,6 +1322,8 @@ export const en = {
     waitingAtLeast: '{n}+ people are waiting for a beta invite.',
     /** After the heading: the beta reward, with a link to /beta/ (left out on that page). */
     beta: { before: "Beta testers get the paid features free for 12 months after launch. ", link: "How the beta works" },
+    /** Outside English only (#943): the beta and its invite start in English. Left out on /beta/, which says it itself. */
+    inEnglish: 'The planner beta and its invite email are in English first. Other languages are added one at a time.',
     emailLabel: 'Email address',
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     emailPlaceholder: 'Email',

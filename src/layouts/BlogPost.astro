@@ -445,11 +445,14 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         {faq && faq.length > 0 && (
           <section class="post-faq" aria-labelledby="post-faq-h">
             <h2 id="post-faq-h" class="post-faq-title">Frequently asked questions</h2>
-            {faq.map((item) => (
-              <details class="post-faq-item">
-                <summary class="disclosure"><h3 class="post-faq-q">{item.question}</h3></summary>
-                <p class="post-faq-a">{item.answer}</p>
-              </details>
+            {faq.map((item, i) => (
+              <div class="post-faq-item fold">
+                <h3 id={`post-faq-q-${i + 1}`} class="post-faq-q fold-title disclosure">{item.question}</h3>
+                <details>
+                  <summary aria-labelledby={`post-faq-q-${i + 1}`}></summary>
+                  <p class="post-faq-a">{item.answer}</p>
+                </details>
+              </div>
             ))}
           </section>
         )}
@@ -1095,38 +1098,21 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   /* Folded like the homepage FAQ: a rule between questions, the whole
-     question row as the tap target, the chevron from .disclosure. */
+     question row as the tap target, the chevron from .disclosure and the
+     row from .fold, which also turns the question blue under a mouse. An
+     open answer gets room before the next question, so the two do not run
+     together. */
   .post-faq-item {
     border-bottom: 1px solid var(--color-border);
   }
 
-  .post-faq-item > summary {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    padding: var(--space-3) 40px var(--space-3) 4px;
-  }
-
-  /* Mouse users see the row respond (only where hover exists, so a tapped
-     question on a phone does not stay blue); an open answer gets room
-     before the next question, so the two do not run together. */
-  @media (hover: hover) {
-    .post-faq-item > summary:hover .post-faq-q {
-      color: var(--color-deep-blue);
-    }
-  }
-
-  .post-faq-item[open] {
+  .post-faq-item > details[open] {
     padding-bottom: var(--space-2);
   }
 
-  .post-faq-item > summary:focus-visible {
-    outline: 2px solid var(--color-deep-blue);
-    outline-offset: -2px;
-  }
-
   .post-faq-q {
-    margin: 0;
+    min-height: 48px;
+    padding: var(--space-3) 40px var(--space-3) 4px;
     font-size: var(--text-base);
     font-weight: 600;
     color: var(--color-text-primary);
