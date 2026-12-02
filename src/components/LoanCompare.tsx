@@ -392,9 +392,8 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   // an arrow key): the chart then scrolls to show it. A pointer picks a point
   // that is in view already, so it never scrolls the chart (#950).
   const reveal = useRef(false);
-  // After the slider picks a month a screen reader hears the slider's own
-  // value, so the status region stays quiet until a month is picked another
-  // way: one announcement per change, and none again when focus moves on.
+  // Whether the slider picked the month: a screen reader then hears the
+  // slider's own value, the heading, and the status region leaves it out.
   const [bySlider, setBySlider] = useState(false);
   // A month picked with the slider or a step button shows its read-out under
   // those controls at every width: on a laptop the floating card can be above
@@ -617,10 +616,15 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
             color: s.color,
           };
         });
-  const announce =
-    hover === null ? '' : `${when(hover)}. ` + rows.map((r) => `${r.label}: ${r.value}.`).join(' ');
-  // What the slider says for where it stands: the same words as the read-out.
-  const sliderSays = hover === null ? strings.balance.start : announce;
+  const figures = rows.map((r) => `${r.label}: ${r.value}.`).join(' ');
+  // After the slider picks a month a screen reader has just heard the
+  // slider's own value, the heading, so the status region adds the figures
+  // only: each is said once.
+  const announce = hover === null ? '' : bySlider ? figures : `${when(hover)}. ${figures}`;
+  // What the slider says for where it stands: the read-out's heading, fixed
+  // words and a number. Never the figures or an offer's name: an attribute
+  // must not hold what the reader typed (CLAUDE.md, free tools rule 4).
+  const sliderSays = hover === null ? strings.balance.start : when(hover);
 
   return (
     <figure
@@ -744,7 +748,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
               ))}
             </svg>
           )}
-          <span className="chart-srOnly" aria-live="polite">{bySlider ? '' : announce}</span>
+          <span className="chart-srOnly" aria-live="polite">{announce}</span>
         </div>
       </div>
       {/* Moving along the chart without pointing at it: a finger's sideways

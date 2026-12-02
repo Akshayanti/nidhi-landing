@@ -1290,28 +1290,44 @@ describe('the balance chart, read with the slider and the step buttons', () => {
     assert.equal(slider(decade).value, '9');
   });
 
-  it('says a change once: the slider speaks for itself, the status region for every other way of picking', () => {
+  it('says each thing once: the slider its heading, the status region the figures, and both after any other pick', () => {
     const root = draw([YEAR, LONGER]);
-    const year1 = 'Year 1. Credit union: Paid off, €0 interest. Town bank: €1,800 left, €0 interest.';
+    const figures1 = 'Credit union: Paid off, €0 interest. Town bank: €1,800 left, €0 interest.';
     slide(root, 1);
-    assert.equal(slider(root).getAttribute('aria-valuetext'), year1);
-    assert.equal(said(root), '', 'the status region is quiet after the slider');
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Year 1');
+    assert.equal(said(root), figures1, 'the heading was the slider\'s to say');
     assert.equal(readout(root)!.title, 'Year 1');
-    // Focus moves on to a button: the read-out stays, and nothing is said a second time.
+    // Focus moves on to a button: the read-out stays, and nothing changes to be said again.
     fireEvent.blur(slider(root), { relatedTarget: step(root, 'Next month') });
     assert.equal(readout(root)!.title, 'Year 1');
-    assert.equal(said(root), '');
+    assert.equal(said(root), figures1);
     click(root, 'Next month');
     assert.equal(said(root), 'Year 1, month 1. Credit union: Paid off, €0 interest. Town bank: €1,700 left, €0 interest.');
-    assert.equal(slider(root).getAttribute('aria-valuetext'), said(root));
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Year 1, month 1');
     slide(root, 2);
-    assert.equal(said(root), '');
+    assert.equal(said(root), 'Credit union: Paid off, €0 interest. Town bank: €600 left, €0 interest.');
     press(root, 'Home');
     assert.equal(said(root), 'Start. Credit union: €1,200 left, €0 interest. Town bank: €3,000 left, €0 interest.');
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Start');
     slide(root, 2);
     drawing = { left: 0, top: 0, width: 760 };
     on(root, 'pointerMove', 394, 'mouse');
     assert.equal(said(root), 'Year 1, month 3. Credit union: Paid off, €0 interest. Town bank: €1,500 left, €0 interest.');
+  });
+
+  it('the slider\'s spoken value never holds an offer\'s name or an amount', () => {
+    // An attribute must not carry what the reader typed: analytics describe clicked elements by their attributes.
+    const root = draw([YEAR, LONGER], { names: ['Zebra Mutual 7781', 'Quokka Savings 9902'] });
+    for (const at of [0, 1, 2, 3]) {
+      slide(root, at);
+      const value = slider(root).getAttribute('aria-valuetext')!;
+      assert.match(value, /^(Start|Year \d+(, month \d+)?|Month \d+)$/);
+      for (const attr of slider(root).getAttributeNames()) {
+        assert.doesNotMatch(slider(root).getAttribute(attr)!, /Zebra|Quokka|7781|9902|€/, attr);
+      }
+    }
+    for (const b of steps(root)) for (const attr of b.getAttributeNames()) assert.doesNotMatch(b.getAttribute(attr)!, /Zebra|Quokka|€/, attr);
+    assert.match(said(root), /Zebra Mutual 7781: /, 'the names are said as text, which analytics never read');
   });
 
   it('a button at its end stays where focus is and does nothing, so the read-out stays open', () => {
