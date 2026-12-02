@@ -31,6 +31,9 @@ export const BOXES = {
     { name: 'principal', selector: 'input[id$="-principal"]', value: AMOUNTS[0], all: true },
     { name: 'rate', selector: 'input[id$="-rate"]', value: '7.31', all: true },
     { name: 'term', selector: 'input[id$="-term"]', value: '347', all: true },
+    // The balance chart's Year slider (#950), while the term gives it 29 years:
+    // what it holds must reach analytics no more than a typed month does.
+    { name: 'chart year slider', selector: 'input.lc-chartYearSlider', value: '19', steps: 19 },
     // Before the extra payments and lump sums, which pay every offer off early:
     // the horizon and the refinance need the full term to take their values.
     { name: 'horizon slider', selector: 'input.lc-horizonSlider', value: '61', steps: 60, reveal: '[data-attr="lc-tab-horizon"]' },
