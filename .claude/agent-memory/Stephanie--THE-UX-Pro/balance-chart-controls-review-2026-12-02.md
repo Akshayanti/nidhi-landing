@@ -20,4 +20,6 @@ Third pass a9f688e: dt wraps (min-width 0, overflow-wrap anywhere); no spill or 
 
 Fourth pass f83a9c0 (#952, card under the controls for slider/button picks): no regression, page height steady; but nothing scrolls the card into view, so it is below the fold after returning from the chart box (1280x720, 1024x700) and at 200% text on 640-1280 (640x800: fully below). Full-width below card puts values ~800px from names at 1280. Probe waits need ~900ms (smooth scroll) or positions read mid-scroll.
 
+Fifth pass 50d1d0f: least scroll to the below card (readoutNeedsScroll, counts scroll-padding top and the cookie notice's scroll-padding-bottom); max-width 40rem. Verified both paths, notice up and answered, 320-1280, 100-400%: focused control never left view because of it; SIGNED OFF, #952 can close. Pitfall: at large text the header is static (scroll-padding-top 0); element.focus() after an artificial scroll can leave a control under the cookie notice (focus scroll ignores scroll-padding-bottom), which is not the chart's doing.
+
 **Why:** baseline for the re-check of #950 fixes. **How to apply:** after any chart-control change, step to both ends with the focused button and open the read-out at 200% on a phone; see [[tool-redesign-review-2026-11]] (self-removing buttons drop focus), [[a11y-page-currency-2026-12-02]].
