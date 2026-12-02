@@ -364,7 +364,7 @@ export const es: Dict = {
       limits: 'Es una revisión, no una garantía. No incluyó pruebas con personas con discapacidad, con un lector de pantalla, en un teléfono real ni en Windows High Contrast, así que no puede demostrar que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Esta lista está al día a 2 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
+      intro: 'Esta lista está al día a 3 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
       none: 'Hoy no hay ninguna en la lista. Eso quiere decir que no conozco ninguna, no que el sitio no tenga ninguna: si algo te estorba, cuéntamelo abajo.',
     },
     report: {

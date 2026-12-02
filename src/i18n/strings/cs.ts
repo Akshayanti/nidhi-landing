@@ -348,7 +348,7 @@ export const cs: Dict = {
       limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tento seznam je aktuální k\u00a02. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
+      intro: 'Tento seznam je aktuální k\u00a03. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
       none: 'Dnes na seznamu žádná není. To znamená, že o\u00a0žádné nevím, ne že web žádnou nemá: pokud vám něco překáží, dejte mi prosím vědět níže.',
     },
     report: {

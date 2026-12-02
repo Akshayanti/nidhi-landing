@@ -56,7 +56,8 @@ function monthsAfter(date: Date, months: number): Date {
 /**
  * The corrections a lesson shows above its title: the live ones made less than
  * three months ago. An older one is still in the editorial policy's list, and
- * the lesson's "Updated" date still says it changed.
+ * the lesson's "Updated" date still says it changed. Lessons only: a how-to
+ * guide's corrections are in no such list, so a guide keeps showing its own.
  */
 export function shownInLesson<T extends { date: Date }>(corrections: T[] | undefined, now: Date): T[] {
   return liveCorrections(corrections, now).filter((c) => now < monthsAfter(c.date, SHOWN_IN_LESSON_MONTHS));

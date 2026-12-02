@@ -18,7 +18,6 @@ import AmountText from '../../components/AmountText.astro';
 import { GUIDE_HUB, guidePath, guideReadingMinutes, type Guide } from '../../utils/guides';
 import { DEFAULT_LOCALE, dict } from '../../i18n';
 import { formatEnglishDate } from '../../utils/longDate.ts';
-import { shownInLesson } from '../../utils/corrections.ts';
 
 interface Props {
   guide: Guide;
@@ -29,8 +28,6 @@ interface Props {
 
 const { guide, lessons, related } = Astro.props;
 const g = guide.data;
-// A correction stays above the guide for three months, as on a lesson; the dev server shows them all.
-const shownCorrections = import.meta.env.DEV ? g.corrections ?? [] : shownInLesson(g.corrections, new Date());
 const { howTo } = dict(DEFAULT_LOCALE);
 const minutes = guideReadingMinutes(g);
 const siteUrl = 'https://nidhi.today';
@@ -85,7 +82,7 @@ const breadcrumbSchema = {
         <span aria-hidden="true">·</span>
         <span>Last checked <time datetime={g.lastChecked.toISOString()}>{formatEnglishDate(g.lastChecked)}</time></span>
       </p>
-      {shownCorrections.map((c) => (
+      {(g.corrections ?? []).map((c) => (
         <p class="guide-correction"><strong>Corrected on <time datetime={c.date.toISOString()}>{formatEnglishDate(c.date)}</time>:</strong> {c.note}</p>
       ))}
 

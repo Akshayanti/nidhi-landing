@@ -446,7 +446,7 @@ export const en = {
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
-      intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
+      intro: 'This list is up to date as of 3 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
       none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
     },
     report: {
