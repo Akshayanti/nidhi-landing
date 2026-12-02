@@ -375,8 +375,11 @@ export default function MultiCurrencyNetWorth({
 
   const removeRow = useCallback((index: number) => {
     // Counted as addRow counts: two removes handled before the page redraws
-    // would both see the old length and could take the last row away.
-    if (rowCount.current <= 1) return;
+    // would both see the old length and could take the last row away. And
+    // only a row that is still there counts: a second press on the last
+    // row's button, before the redraw, names a row the first has taken, so
+    // it removes nothing and must not be counted (council, Codex, Dec 2 2026).
+    if (rowCount.current <= 1 || index >= rowCount.current) return;
     rowCount.current -= 1;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();

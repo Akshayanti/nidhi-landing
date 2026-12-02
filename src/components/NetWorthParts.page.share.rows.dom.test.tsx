@@ -71,4 +71,38 @@ describe('the net worth calculator on its page: the row limit', () => {
       ['free_multi_currency_net_worth_asset_removed', { count: 1 }],
     ]);
   });
+
+  it('a second Remove of the last row before a redraw finds no row, takes none and counts none', async () => {
+    mount();
+    await upload(csvLines(3));
+    events.length = 0;
+    const last = removeButtons()[2];
+    act(() => {
+      last.click();
+      last.click();
+    });
+    assert.equal(all('.mcnw-tableBody .mcnw-tableRow').length, 2);
+    assert.deepEqual(events, [['free_multi_currency_net_worth_asset_removed', { count: 2 }]]);
+  });
+
+  it('removes and adds mixed before a redraw keep the count true, so the limit still holds', async () => {
+    mount();
+    await upload(csvLines(499));
+    events.length = 0;
+    const last = removeButtons()[498];
+    const add = addButton();
+    act(() => {
+      last.click();
+      last.click();
+      add.click();
+      add.click();
+      add.click();
+    });
+    assert.equal(all('.mcnw-tableBody .mcnw-tableRow').length, 500);
+    assert.deepEqual(events, [
+      ['free_multi_currency_net_worth_asset_removed', { count: 498 }],
+      ['free_multi_currency_net_worth_asset_added', { count: 499 }],
+      ['free_multi_currency_net_worth_asset_added', { count: 500 }],
+    ]);
+  });
 });
