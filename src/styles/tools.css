@@ -3695,7 +3695,13 @@ legend.lc-fieldLabel--required {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
+  /* A name the reader typed can be any length: it wraps, and a word longer
+     than the card breaks, rather than run past the screen (#950). */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chart-readout dt > .chart-swatch {
+  flex: none;
 }
 .chart-readout dd {
   margin: 0;
