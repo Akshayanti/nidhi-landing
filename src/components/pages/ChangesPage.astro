@@ -101,13 +101,14 @@ const webPageSchema = {
             {days}
           </section>
         ) : (
-          <details class="changes-month changes-month-folded">
-            <summary class="disclosure">
-              {/* A summary holds one heading or phrasing only, so the count sits inside the heading. */}
-              <h2 id={`month-${m.key}`}>{m.label} <span class="changes-count">{countLabel(m.count)}</span></h2>
-            </summary>
-            {days}
-          </details>
+          <div class="changes-month changes-month-folded fold">
+            {/* The heading is outside the summary, so every screen reader lists the month (#951). */}
+            <h2 id={`month-${m.key}`} class="fold-title disclosure">{m.label} <span class="changes-count">{countLabel(m.count)}</span></h2>
+            <details>
+              <summary aria-labelledby={`month-${m.key}`}></summary>
+              {days}
+            </details>
+          </div>
         );
       })}
     </div>
@@ -210,13 +211,10 @@ const webPageSchema = {
     margin-top: var(--space-4);
   }
 
-  .changes-month-folded > summary {
-    cursor: pointer;
-    padding: var(--space-3) 0;
-  }
-
-  .changes-month-folded > summary h2 {
+  .changes-month-folded > h2 {
     margin: 0;
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
   }
 
   .changes-count {

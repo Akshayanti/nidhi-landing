@@ -194,9 +194,9 @@ export const es: Dict = {
       sourcesCount:
         'En las {lessons} lecciones publicadas, las listas de lecturas recomendadas remiten a {sources} libros, artículos y páginas de referencia distintos. Las fuentes citadas solo dentro del texto de una lección no se cuentan aquí.',
       correctionsCount: {
-        one: 'También he publicado 1 corrección en una lección, que se ve en la propia lección y aparece en ',
-        few: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección y recogida en ',
-        other: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección y recogida en ',
+        one: 'También he publicado 1 corrección en una lección, que se ve en la propia lección durante tres meses y aparece en ',
+        few: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección durante tres meses y recogida en ',
+        other: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección durante tres meses y recogida en ',
         link: 'la política editorial',
         after: '.',
       },
@@ -364,11 +364,8 @@ export const es: Dict = {
       limits: 'Es una revisión, no una garantía. No incluyó pruebas con personas con discapacidad, con un lector de pantalla, en un teléfono real ni en Windows High Contrast, así que no puede demostrar que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Esta lista está al día a 2 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
+      intro: 'Esta lista está al día a 3 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
       none: 'Hoy no hay ninguna en la lista. Eso quiere decir que no conozco ninguna, no que el sitio no tenga ninguna: si algo te estorba, cuéntamelo abajo.',
-      items: {
-        foldHeadings: 'Algunas secciones plegadas (las preguntas al final de una lección y en la página de inicio, los meses anteriores de «Qué ha cambiado» y algunas secciones desplegables de las herramientas gratuitas) tienen su encabezado dentro del título que las abre. Se ha descrito que algunos lectores de pantalla, entre ellos VoiceOver en Safari, no incluyen esos encabezados en su lista, así que al recorrer una página por encabezados esas secciones pueden quedar sin anunciar. Todavía no he podido comprobarlo con un lector de pantalla.',
-      },
     },
     report: {
       before: 'Escribe a ',
@@ -463,7 +460,7 @@ export const es: Dict = {
           '. Las correcciones de fondo se hacen en la lección y se reflejan en su fecha de «Updated» (actualizado), para que el cambio se vea en lugar de colarse en silencio. Los arreglos menores, como las erratas, se hacen sin cambiar la fecha.',
       },
       correctionsList:
-        'Cuando corrijo algo que podría cambiar lo que entiendes o lo que decides, lo anoto en la lección y lo recojo aquí. Las erratas se corrigen sin aviso.',
+        'Cuando corrijo algo que podría cambiar lo que entiendes o lo que decides, lo anoto en la lección durante tres meses y lo recojo aquí, donde se queda. Las erratas se corrigen sin aviso.',
       whoIsBehind: {
         before: 'Para saber quién escribe nidhi y la experiencia que hay detrás de los textos, consulta la ',
         aboutLink: 'página Sobre nidhi',
@@ -531,6 +528,7 @@ export const es: Dict = {
       whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
       not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
     },
+    language: "La beta se abre primero en inglés. Los demás idiomas se irán añadiendo uno a uno.",
     getHeading: "Qué reciben quienes prueban la beta",
     get: {
       during: "Las funciones de pago son gratuitas durante la beta.",
@@ -1109,6 +1107,7 @@ export const es: Dict = {
     heading: 'Consigue una invitación a la beta del planificador',
     waitingAtLeast: '{n}+ personas esperan una invitación a la beta.',
     beta: { before: "Quienes prueben la beta reciben las funciones de pago gratis durante 12 meses tras el lanzamiento. ", link: "Cómo funciona la beta" },
+    inEnglish: 'La beta del planificador y el correo de invitación estarán primero en inglés. Los demás idiomas se irán añadiendo uno a uno.',
     emailLabel: 'Correo electrónico',
     emailPlaceholder: 'Correo',
     cta: 'Unirme a la lista',

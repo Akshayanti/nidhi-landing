@@ -185,9 +185,9 @@ export const cs: Dict = {
       sourcesCount:
         'Seznamy doporučené četby u zveřejněných lekcí (počet lekcí: {lessons}) odkazují na různé knihy, studie a referenční stránky. Počet různých zdrojů: {sources}. Zdroje citované jen v textu lekce tu započítané nejsou.',
       correctionsCount: {
-        one: 'Každá zveřejněná oprava lekce se ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
-        few: 'Každá zveřejněná oprava lekce se ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
-        other: 'Každá zveřejněná oprava lekce se ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
+        one: 'Každá zveřejněná oprava lekce se tři měsíce ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
+        few: 'Každá zveřejněná oprava lekce se tři měsíce ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
+        other: 'Každá zveřejněná oprava lekce se tři měsíce ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
         link: 'redakčních zásadách',
         after: '.',
       },
@@ -348,11 +348,8 @@ export const cs: Dict = {
       limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tento seznam je aktuální k\u00a02. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
+      intro: 'Tento seznam je aktuální k\u00a03. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
       none: 'Dnes na seznamu žádná není. To znamená, že o\u00a0žádné nevím, ne že web žádnou nemá: pokud vám něco překáží, dejte mi prosím vědět níže.',
-      items: {
-        foldHeadings: 'Některé sbalené části (otázky na konci lekce a\u00a0na úvodní stránce, starší měsíce na stránce Co se změnilo a\u00a0několik částí u\u00a0nástrojů zdarma) mají nadpis uvnitř titulku, kterým se rozbalují. Některé čtečky obrazovky, mimo jiné VoiceOver v\u00a0Safari, prý takové nadpisy neuvádějí v\u00a0seznamu nadpisů, takže při procházení stránky po nadpisech se tyto části mohou přeskočit. Se čtečkou obrazovky se mi to zatím nepodařilo ověřit.',
-      },
     },
     report: {
       before: 'Napište na ',
@@ -438,7 +435,7 @@ export const cs: Dict = {
           '. Podstatné opravy se provádějí přímo v lekci a promítnou se do jejího data „Updated“ (aktualizováno), aby byla změna vidět, místo aby se tiše vyměnila. Drobnosti, jako jsou překlepy, se opravují bez změny data.',
       },
       correctionsList:
-        'Když opravuji něco, co by mohlo změnit, jak věcem rozumíte nebo jak se rozhodnete, poznamenám to v lekci a uvedu to i tady. Překlepy opravuji potichu.',
+        'Když opravuji něco, co by mohlo změnit, jak věcem rozumíte nebo jak se rozhodnete, poznamenám to na tři měsíce v lekci a natrvalo to uvedu i tady. Překlepy opravuji potichu.',
       whoIsBehind: {
         before: 'Kdo nidhi píše a jaká zkušenost za texty stojí, najdete na ',
         aboutLink: 'stránce O nidhi',
@@ -506,6 +503,7 @@ export const cs: Dict = {
       whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
       not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
     },
+    language: "Beta se nejdřív otevře v\u00a0angličtině. Další jazyky přibudou postupně, jeden po druhém.",
     getHeading: "Co v betě získáte",
     get: {
       during: "Placené funkce jsou během bety zdarma.",
@@ -1071,6 +1069,7 @@ export const cs: Dict = {
     heading: 'Získejte pozvánku do bety plánovače',
     waitingAtLeast: 'Na pozvánku do bety čeká {n}+ lidí.',
     beta: { before: "Kdo se zapojí do bety, má placené funkce 12 měsíců po spuštění zdarma. ", link: "Jak beta funguje" },
+    inEnglish: 'Beta plánovače i\u00a0e-mail s\u00a0pozvánkou budou nejdřív v\u00a0angličtině. Další jazyky přibudou postupně, jeden po druhém.',
     emailLabel: 'E-mailová adresa',
     emailPlaceholder: 'E-mail',
     cta: 'Zapsat se',

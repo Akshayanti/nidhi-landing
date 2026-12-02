@@ -241,18 +241,21 @@ const card = locale === 'en' ? shareCard('tools', 'inflation-calculator', dict('
 
     {/* Folded, as the other method folds are: the sources stay one tap away
         without filling the page (owner, Nov 29 2026). */}
-    <details class="toolp-panel">
-      <summary class="disclosure"><h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2></summary>
-      <p class="toolp-source">
-        {strings.source.before}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.link}</a>{t(strings.source.after, figures)}
-      </p>
-      <p class="toolp-source">
-        {t(strings.sourceMonthly.before, figures)}<a href="https://data.bis.org/topics/CPI" target="_blank" rel="noopener noreferrer">{strings.sourceMonthly.link}</a>{t(strings.sourceMonthly.after, figures)}
-      </p>
-      <p class="toolp-source">
-        {t(strings.sourceMonthlyWorldBank.before, figures)}<a href="https://datacatalog.worldbank.org/search/dataset/0037798/global-economic-monitor" target="_blank" rel="noopener noreferrer" lang="en">Global Economic Monitor</a>{t(strings.sourceMonthlyWorldBank.after, figures)}
-      </p>
-    </details>
+    <div class="toolp-panel fold">
+      <h2 id="toolp-source-h" class="toolp-sectionTitle fold-title disclosure">{strings.source.heading}</h2>
+      <details>
+        <summary aria-labelledby="toolp-source-h"></summary>
+        <p class="toolp-source">
+          {strings.source.before}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.link}</a>{t(strings.source.after, figures)}
+        </p>
+        <p class="toolp-source">
+          {t(strings.sourceMonthly.before, figures)}<a href="https://data.bis.org/topics/CPI" target="_blank" rel="noopener noreferrer">{strings.sourceMonthly.link}</a>{t(strings.sourceMonthly.after, figures)}
+        </p>
+        <p class="toolp-source">
+          {t(strings.sourceMonthlyWorldBank.before, figures)}<a href="https://datacatalog.worldbank.org/search/dataset/0037798/global-economic-monitor" target="_blank" rel="noopener noreferrer" lang="en">Global Economic Monitor</a>{t(strings.sourceMonthlyWorldBank.after, figures)}
+        </p>
+      </details>
+    </div>
   </ToolPageShell>
 </BaseLayout>
 

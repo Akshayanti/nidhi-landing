@@ -64,8 +64,9 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     /**
      * Substantive corrections: the date and one plain sentence saying what was
-     * wrong and what the lesson says now. Shown above the lesson's title and
-     * listed on the editorial policy page (src/utils/corrections.ts). Each one
+     * wrong and what the lesson says now. Shown above the lesson's title for
+     * three months and listed on the editorial policy page for good
+     * (src/utils/corrections.ts). Each one
      * also moves `updatedDate`, which the build checks. Typos get no entry.
      */
     corrections: z.array(z.object({

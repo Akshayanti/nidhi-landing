@@ -231,12 +231,9 @@ describe('the required checks run on every pull request, in one workflow, in ord
     // A job or step that may fail without failing the run would let a
     // failure through without cancelling anything.
     for (const text of [checks, suites]) assert.doesNotMatch(text, /continue-on-error/);
-    // At most this many of each suite's jobs at once, in one run (owner,
-    // 2026-11-25): privacy and text size five each, mutation eighteen, which
-    // it reaches once the other two have finished.
-    for (const [suite, cap] of [['privacy', 5], ['mutation', 18], ['text-size', 5]]) {
-      assert.match(suiteJobsOf(suite), new RegExp(`\\n {6}max-parallel: ${cap}\\n`), suite);
-    }
+    // No suite limits how many of its jobs run at once (owner, 2026-12-02):
+    // each takes the runners it can get, and GitHub queues the rest.
+    assert.doesNotMatch(suites, /max-parallel/);
   });
 
   it('the tool stage needs the build, and runs each suite once, under a name that is not a required one', () => {

@@ -230,23 +230,29 @@ const KEY_LEAVES_OUT = ['match', 'several', 'buffer', 'access'] as const;
 
     {/* The method and the sources fold, as the questions do: the page ends
         on the result and its caveats, with the workings one tap away. */}
-    <details class="toolp-panel">
-      <summary class="disclosure"><h2 id="toolp-method-h" class="toolp-sectionTitle">{strings.method.heading}</h2></summary>
-      <ul>
-        {Object.values(strings.method.items).map((item) => (
-          <li><strong>{item.lead}</strong>{t(item.rest, figures)}</li>
-        ))}
-      </ul>
-      <p class="iopp-intro">{strings.method.limits}</p>
-    </details>
+    <div class="toolp-panel fold">
+      <h2 id="toolp-method-h" class="toolp-sectionTitle fold-title disclosure">{strings.method.heading}</h2>
+      <details>
+        <summary aria-labelledby="toolp-method-h"></summary>
+        <ul>
+          {Object.values(strings.method.items).map((item) => (
+            <li><strong>{item.lead}</strong>{t(item.rest, figures)}</li>
+          ))}
+        </ul>
+        <p class="iopp-intro">{strings.method.limits}</p>
+      </details>
+    </div>
 
-    <details class="toolp-panel">
-      <summary class="disclosure"><h2 id="toolp-source-h" class="toolp-sectionTitle">{strings.source.heading}</h2></summary>
-      <p class="toolp-source">
-        {strings.source.inflationBefore}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.inflationLink}</a>{t(strings.source.inflationAfter, figures)}
-      </p>
-      <p class="toolp-source">{strings.source.returns}</p>
-    </details>
+    <div class="toolp-panel fold">
+      <h2 id="toolp-source-h" class="toolp-sectionTitle fold-title disclosure">{strings.source.heading}</h2>
+      <details>
+        <summary aria-labelledby="toolp-source-h"></summary>
+        <p class="toolp-source">
+          {strings.source.inflationBefore}<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener noreferrer">{strings.source.inflationLink}</a>{t(strings.source.inflationAfter, figures)}
+        </p>
+        <p class="toolp-source">{strings.source.returns}</p>
+      </details>
+    </div>
   </ToolPageShell>
 </BaseLayout>
 

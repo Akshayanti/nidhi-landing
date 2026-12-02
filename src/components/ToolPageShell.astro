@@ -66,12 +66,15 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
     {/* Folded, so the tool still starts on the first screen (owner, Nov 29
         2026): one line that opens to the list. */}
     {useCases && useCases.items.length > 0 && (
-      <details class="toolp-uses">
-        <summary class="disclosure"><h2 class="toolp-usesHeading">{useCases.heading}</h2></summary>
-        <ul class="toolp-usesList">
-          {useCases.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </details>
+      <div class="toolp-uses fold">
+        <h2 id="toolp-uses-h" class="toolp-usesHeading fold-title disclosure">{useCases.heading}</h2>
+        <details>
+          <summary aria-labelledby="toolp-uses-h"></summary>
+          <ul class="toolp-usesList">
+            {useCases.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </details>
+      </div>
     )}
   </header>
 
@@ -79,31 +82,33 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
 
   <slot />
 
-  <details class="toolp-panel toolp-faq">
+  <div class="toolp-panel toolp-faq fold">
     {/* The fold's title is a heading, as the method folds' are (#597), so the
         questions and their topic headings sit under an h2, not straight
-        under the page's h1. A summary may hold one heading and nothing else. */}
-    <summary class="disclosure">
-      <h2 id="toolp-faq-h" class="toolp-sectionTitle">{faq.heading}</h2>
-    </summary>
-    {(faq.items ?? []).map((f) => (
-      <details class="toolp-faqItem">
-        <summary class="toolp-faqQ disclosure"><span><AmountsText text={f.q} /></span></summary>
-        <p class="toolp-faqA"><AmountsText text={f.a} /></p>
-      </details>
-    ))}
-    {(faq.sections ?? []).map((section) => (
-      <div class="toolp-faqGroup" role="group" aria-labelledby={`toolp-faq-${section.id}-h`}>
-        <h3 id={`toolp-faq-${section.id}-h`} class="toolp-faqGroupTitle">{section.title}</h3>
-        {section.items.map((f) => (
-          <details class="toolp-faqItem">
-            <summary class="toolp-faqQ disclosure"><span><AmountsText text={f.q} /></span></summary>
-            <p class="toolp-faqA"><AmountsText text={f.a} /></p>
-          </details>
-        ))}
-      </div>
-    ))}
-  </details>
+        under the page's h1. The heading is outside the summary, so every
+        screen reader lists it (#951). */}
+    <h2 id="toolp-faq-h" class="toolp-sectionTitle fold-title disclosure">{faq.heading}</h2>
+    <details>
+      <summary aria-labelledby="toolp-faq-h"></summary>
+      {(faq.items ?? []).map((f) => (
+        <details class="toolp-faqItem">
+          <summary class="toolp-faqQ disclosure"><span><AmountsText text={f.q} /></span></summary>
+          <p class="toolp-faqA"><AmountsText text={f.a} /></p>
+        </details>
+      ))}
+      {(faq.sections ?? []).map((section) => (
+        <div class="toolp-faqGroup" role="group" aria-labelledby={`toolp-faq-${section.id}-h`}>
+          <h3 id={`toolp-faq-${section.id}-h`} class="toolp-faqGroupTitle">{section.title}</h3>
+          {section.items.map((f) => (
+            <details class="toolp-faqItem">
+              <summary class="toolp-faqQ disclosure"><span><AmountsText text={f.q} /></span></summary>
+              <p class="toolp-faqA"><AmountsText text={f.a} /></p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </details>
+  </div>
 
   {related.cards.length > 0 && (
     <aside class="toolp-panel" aria-labelledby="toolp-related-h">
@@ -186,23 +191,35 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
 /* Centred with the lead on a laptop, left with it on a phone; the list
    inside reads left-aligned either way. */
 .toolp-uses {
-  max-width: 62ch;
+  max-width: min(62ch, 100%);
   margin: var(--space-2) auto 0;
 }
-.toolp-uses > summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  color: var(--color-deep-blue);
-}
-.toolp-usesHeading {
-  display: inline;
-  margin: 0;
+/* The box keeps one width open and closed, and this fold's chevron follows
+   the title's words instead of sitting at the row's far edge, so neither
+   moves when the fold opens (Stephanie, Dec 2 2026). */
+.toolp-uses > .toolp-usesHeading {
+  display: block;
+  padding: 10px 0;
+  text-align: center;
   font-family: var(--font-heading);
   font-size: var(--text-ui);
   font-weight: 700;
-  color: inherit;
+  color: var(--color-deep-blue);
+}
+.toolp-uses > .toolp-usesHeading::after {
+  position: static;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 0.4em;
+  transform: rotate(90deg);
+}
+.toolp-uses.fold:has(> details[open]) > .toolp-usesHeading::after {
+  transform: rotate(-90deg);
+}
+@media print {
+  .toolp-uses > .toolp-usesHeading::after {
+    display: none;
+  }
 }
 .toolp-usesList {
   display: inline-block;
@@ -270,15 +287,9 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
   /* A link inside a sentence is underlined, so it is not told apart by colour alone. */
   text-decoration: underline;
 }
-/* The chevrons come from .disclosure. */
-details.toolp-panel > summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 0;
-}
-/* The heading inside a fold's summary sits on the summary's line. */
-details.toolp-panel > summary > .toolp-sectionTitle {
+/* A panel that folds: the chevron comes from .disclosure and the row from
+   .fold (global.css). The title keeps no gap under it while closed. */
+.toolp-panel.fold > .toolp-sectionTitle {
   margin: 0;
 }
 /* A box that opens, so its edge is a control's edge. */
@@ -430,6 +441,9 @@ details.toolp-panel > summary > .toolp-sectionTitle {
   .toolp-lead,
   .toolp-uses {
     margin-left: 0;
+  }
+  .toolp-uses > .toolp-usesHeading {
+    text-align: start;
   }
   .toolp-page {
     padding: var(--space-4) var(--layout-gutter) var(--space-8);
