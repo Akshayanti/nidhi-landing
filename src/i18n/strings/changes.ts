@@ -40,6 +40,31 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-02',
+    items: [
+      {
+        id: 'loan-chart-slider',
+        text: {
+          en: "On a phone, the loan comparison’s balance chart used to show one point per tap. It now has a slider and four buttons under it, so you can move along the years and months.",
+          hi: "फ़ोन पर लोन तुलना टूल का बकाए वाला चार्ट पहले हर टैप पर एक ही बिंदु दिखाता था। अब उसके नीचे एक स्लाइडर और चार बटन हैं, जिनसे साल और महीने एक-एक करके आगे-पीछे देखे जा सकते हैं।",
+          es: "En un teléfono, el gráfico del saldo pendiente del comparador de préstamos mostraba un punto por cada toque. Ahora tiene debajo un control deslizante y cuatro botones para avanzar por años y meses.",
+          cs: "Na telefonu ukazoval graf zbývající jistiny ve srovnání úvěrů na jedno klepnutí jeden bod. Teď má pod sebou posuvník a\u00a0čtyři tlačítka, kterými se dá procházet po letech i\u00a0měsících.",
+          mr: "फोनवर कर्जांच्या तुलनेतील बाकी कर्जाचा आलेख आधी प्रत्येक टॅपवर एकच बिंदू दाखवत असे. आता त्याखाली एक स्लायडर आणि चार बटणे आहेत, ज्यांनी वर्षे आणि महिने एकेक करून पुढे-मागे पाहता येतात.",
+        },
+      },
+      {
+        id: 'a11y-report-on-github',
+        text: {
+          en: "The Accessibility page now gives a third way to tell me about a barrier: you can open an issue on GitHub. Email and Instagram work as before.",
+          hi: "सुगम्यता वाला पेज अब रुकावट बताने का तीसरा रास्ता भी देता है: GitHub पर रिपोर्ट दर्ज की जा सकती है। ईमेल और Instagram पहले की तरह चलते हैं।",
+          es: "La página de Accesibilidad ofrece ahora una tercera forma de avisarme de una barrera: puedes abrir una incidencia en GitHub. El correo e Instagram siguen como antes.",
+          cs: "Stránka Přístupnost teď nabízí třetí způsob, jak mi dát vědět o\u00a0překážce: hlášení můžete založit ve službě GitHub. E-mail i\u00a0Instagram fungují jako dřív.",
+          mr: "सुलभतेचे पान आता अडथळा कळवण्याचा तिसरा मार्गही देते: GitHub\u00a0वर नोंद करता येते. ईमेल आणि Instagram पूर्वीप्रमाणेच चालतात.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-29',
     items: [
       {

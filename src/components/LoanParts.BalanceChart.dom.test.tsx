@@ -17,7 +17,7 @@
 import '../../test/dom.ts';
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { loanComparisonEn } from '../i18n/strings/tools/loanComparison.ts';
 import { exportEn } from '../i18n/strings/tools/export.ts';
 import { CHART_SERIES } from '../styles/palette.ts';
@@ -95,6 +95,17 @@ let drawing = { left: 0, top: 0, width: 760 };
 let figureBox = { left: 0, top: 0, width: 760 };
 /** The read-out card's size. */
 let card = { width: 0, height: 0 };
+/** How much of the sideways scroller is in view. */
+let scrollerWidth = 0;
+/** Where the read-out card stands in the window, and the top of the controls above it. */
+let cardAt = { top: 0, bottom: 0 };
+let stepsTop = 0;
+/** The room the site keeps clear under its header when it scrolls, as the browser reports it. */
+let headerPad = '';
+/** The room kept clear above a bar fixed to the bottom (the cookie notice), as the browser reports it. */
+let footerPad = '';
+/** The cards the page was asked to scroll to, with how. */
+let scrolledTo: [string, unknown][] = [];
 /** The reader's text size. */
 let rootSize = '16px';
 /** The width of the gridline amounts as drawn, or null where the browser has not drawn them. */
@@ -118,6 +129,14 @@ beforeEach(() => {
   drawing = { left: 0, top: 0, width: 760 };
   figureBox = { left: 0, top: 0, width: 760 };
   card = { width: 0, height: 0 };
+  scrollerWidth = 0;
+  cardAt = { top: 0, bottom: 0 };
+  stepsTop = 0;
+  headerPad = '';
+  footerPad = '';
+  scrolledTo = [];
+  (window.Element.prototype as unknown as { scrollIntoView: (how: unknown) => void }).scrollIntoView = function (this: Element, how: unknown) { scrolledTo.push([this.className, how]); };
+  (window as unknown as { innerHeight: number }).innerHeight = 700;
   rootSize = '16px';
   amountWidth = null;
   wordWidths = {};
@@ -128,9 +147,12 @@ beforeEach(() => {
   reports.error = (...said: unknown[]) => { complaints.push(said.map(String).join(' ')); };
   Element.prototype.getBoundingClientRect = function (this: Element) {
     const box = this.classList.contains('lc-chart') ? drawing : this.tagName === 'FIGURE' ? figureBox : { left: 0, top: 0, width: 0 };
+    // Where the read-out card and the controls above it stand in the window, top and bottom only.
+    const tall = this.classList.contains('chart-readout') ? cardAt : this.classList.contains('lc-chartSteps') ? { top: stepsTop, bottom: stepsTop } : null;
+    if (tall) return { left: 0, width: 0, x: 0, right: 0, y: tall.top, top: tall.top, bottom: tall.bottom, height: tall.bottom - tall.top, toJSON: () => ({}) };
     return { ...box, height: 0, right: box.left + box.width, bottom: box.top, x: box.left, y: box.top, toJSON: () => ({}) };
   };
-  g.getComputedStyle = () => ({ fontSize: rootSize });
+  g.getComputedStyle = (el: Element) => (el === document.documentElement ? { fontSize: rootSize, scrollPaddingTop: headerPad, scrollPaddingBottom: footerPad } : { fontSize: rootSize });
   svgProto.getBBox = function getBBox(this: SVGElement) {
     const width = this.hasAttribute('data-sample') ? wordWidths[this.textContent ?? ''] : this.classList.contains('lc-balanceAmount') ? amountWidth : null;
     if (width == null) throw new Error('not rendered');
@@ -138,13 +160,14 @@ beforeEach(() => {
   };
   standIn(window.HTMLElement.prototype, 'offsetWidth', function () { return this.classList.contains('chart-readout') ? card.width : 0; });
   standIn(window.HTMLElement.prototype, 'offsetHeight', function () { return this.classList.contains('chart-readout') ? card.height : 0; });
-  standIn(window.Element.prototype, 'clientWidth', function () { return this.tagName === 'FIGURE' ? figureBox.width : 0; });
+  standIn(window.Element.prototype, 'clientWidth', function () { return this.tagName === 'FIGURE' ? figureBox.width : this.classList.contains('lc-chartScroll') ? scrollerWidth : 0; });
 });
 afterEach(() => {
   cleanup();
   Element.prototype.getBoundingClientRect = kept.rect!;
   g.getComputedStyle = kept.style;
   reports.error = kept.error!;
+  delete (window.Element.prototype as unknown as { scrollIntoView?: unknown }).scrollIntoView;
   delete svgProto.getBBox;
   for (const [proto, name, was] of kept.props.splice(0)) {
     if (was) Object.defineProperty(proto, name, was);
@@ -1120,5 +1143,426 @@ describe('the balance chart, the title of its years axis', () => {
     // Unmeasured, the words are taken at 0.6 of their height a letter: both fit one line.
     wordWidths = {};
     assert.deepEqual(texts(titleOf(draw([YEAR], { strings: titled('Years elapsed') })), 'tspan'), ['Years elapsed']);
+  });
+});
+
+// The slider and the four step buttons under the chart (#950): on a phone a
+// sideways drag scrolls this chart, so without them a finger read it one tap
+// at a time.
+describe('the balance chart, read with the slider and the step buttons', () => {
+  const slider = (root: Element) => one(root, '.lc-chartSteps input[type="range"]') as HTMLInputElement;
+  const steps = (root: Element) => all(root, '.lc-chartStepRow > button') as HTMLButtonElement[];
+  const step = (root: Element, name: string) => {
+    const found = steps(root).filter((b) => b.textContent === name);
+    assert.equal(found.length, 1, name);
+    return found[0];
+  };
+  const click = (root: Element, name: string) => fireEvent.click(step(root, name));
+  const on = (root: Element, type: 'pointerDown' | 'pointerMove' | 'pointerUp', clientX: number, pointerType: string) =>
+    fireEvent[type](chartOf(root), { clientX, clientY: 0, pointerType, pointerId: 1 });
+  const slide = (root: Element, to: number) => fireEvent.change(slider(root), { target: { value: String(to) } });
+  /** The buttons that say they are unavailable. None is ever disabled outright: that would drop focus, and the read-out with it. */
+  const off = (root: Element) => {
+    assert.deepEqual(steps(root).filter((b) => b.disabled), []);
+    for (const b of steps(root)) assert.ok(b.getAttribute('aria-disabled') === null || b.getAttribute('aria-disabled') === 'true');
+    return steps(root).filter((b) => b.getAttribute('aria-disabled') === 'true').map((b) => b.textContent);
+  };
+  /** The sideways scroller, standing where the test puts it: jsdom scrolls nothing. */
+  function scrollerOf(root: Element, left: number) {
+    const el = one(root, '.lc-chartScroll') as HTMLElement;
+    Object.defineProperty(el, 'scrollLeft', { configurable: true, writable: true, value: left });
+    return el;
+  }
+
+  it('sit under the chart, outside what scrolls: a slider with a stop per year and four named buttons', () => {
+    const root = draw([YEAR, LONGER]);
+    const controls = one(root, 'figure.lc-balanceFigure > .lc-chartSteps');
+    assert.ok(one(root, '.lc-chartScroll').contains(controls) === false);
+    assert.ok(one(root, '.lc-chartScroll').compareDocumentPosition(controls) & 4, 'after the chart');
+    // Thirty months: the years 0, 1 and 2, and a last stop at the end.
+    const range = slider(root);
+    assert.deepEqual([range.min, range.max, range.step, range.value], ['0', '3', '1', '0']);
+    assert.equal(range.closest('label')!.textContent, 'Year');
+    assert.equal(range.getAttribute('aria-valuetext'), 'Start');
+    assert.deepEqual(steps(root).map((b) => [b.textContent, b.type, b.getAttribute('aria-disabled')]), [
+      ['Previous year', 'button', null], ['Previous month', 'button', null], ['Next month', 'button', null], ['Next year', 'button', null],
+    ]);
+    // Nothing is picked until one of them is used.
+    assert.ok(readout(root) === null);
+    assert.equal(said(root), '');
+    // A loan of whole years has no extra stop.
+    cleanup();
+    assert.equal(slider(draw([DECADE])).max, '10');
+    cleanup();
+    assert.equal(slider(draw([HALF_YEAR])).max, '1');
+  });
+
+  it('step a month or a year at a time, from the start going forward, and stop at the ends', () => {
+    const root = draw([YEAR, LONGER]);
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.equal(said(root), 'Start. Credit union: €1,200 left, €0 interest. Town bank: €3,000 left, €0 interest.');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Month 1');
+    assert.deepEqual(off(root), []);
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 1, month 1');
+    assert.deepEqual(readout(root)!.rows, ['Credit union: Paid off, €0 interest', 'Town bank: €1,700 left, €0 interest']);
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Year 1');
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2');
+    // Six months are left: a further year stops at the end, and the way on is closed.
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.deepEqual(off(root), ['Next month', 'Next year']);
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Year 1, month 6');
+    assert.deepEqual(off(root), []);
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Month 6');
+    // Less than a year from the start: a year back stops there.
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
+    click(root, 'Next month');
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Start');
+  });
+
+  it('start from the end going back, as the left arrow does', () => {
+    const month = draw([YEAR, LONGER]);
+    click(month, 'Previous month');
+    assert.equal(readout(month)!.title, 'Year 2, month 6');
+    assert.deepEqual(off(month), ['Next month', 'Next year']);
+    click(month, 'Previous month');
+    assert.equal(readout(month)!.title, 'Year 2, month 5');
+    cleanup();
+    const year = draw([YEAR, LONGER]);
+    click(year, 'Previous year');
+    assert.equal(readout(year)!.title, 'Year 2, month 6');
+    cleanup();
+    const forward = draw([YEAR, LONGER]);
+    click(forward, 'Next year');
+    assert.equal(readout(forward)!.title, 'Start');
+  });
+
+  it('the slider picks the start of a year, and the loan\'s end at its last stop', () => {
+    const root = draw([YEAR, LONGER]);
+    slide(root, 1);
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(slider(root).value, '1');
+    slide(root, 2);
+    assert.equal(readout(root)!.title, 'Year 2');
+    slide(root, 3);
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.equal(slider(root).value, '3');
+    assert.deepEqual(off(root), ['Next month', 'Next year']);
+    slide(root, 0);
+    assert.equal(readout(root)!.title, 'Start');
+    assert.equal(slider(root).value, '0');
+  });
+
+  it('the thumb follows the buttons, the keys and a tap: at the picked month\'s year, and at the last stop only for the last month', () => {
+    const root = draw([YEAR, LONGER]);
+    press(root, 'End');
+    assert.equal(slider(root).value, '3', 'month 30 of 30');
+    click(root, 'Previous month');
+    assert.equal(slider(root).value, '2', 'month 29');
+    click(root, 'Previous year');
+    assert.equal(slider(root).value, '1', 'month 17');
+    for (let i = 0; i < 5; i++) click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(slider(root).value, '1', 'month 12');
+    click(root, 'Previous month');
+    assert.equal(slider(root).value, '0', 'month 11');
+    press(root, 'Home');
+    assert.equal(slider(root).value, '0');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(slider(root).value, '0', 'nothing picked');
+    // A loan of whole years: the last month is its last year's stop either way.
+    cleanup();
+    const decade = draw([DECADE]);
+    press(decade, 'End');
+    assert.equal(slider(decade).value, '10');
+    click(decade, 'Previous month');
+    assert.equal(slider(decade).value, '9');
+  });
+
+  it('says each thing once: the slider its heading, the status region the figures, and both after any other pick', () => {
+    const root = draw([YEAR, LONGER]);
+    const figures1 = 'Credit union: Paid off, €0 interest. Town bank: €1,800 left, €0 interest.';
+    slide(root, 1);
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Year 1');
+    assert.equal(said(root), figures1, 'the heading was the slider\'s to say');
+    assert.equal(readout(root)!.title, 'Year 1');
+    // Focus moves on to a button: the read-out stays, and nothing changes to be said again.
+    fireEvent.blur(slider(root), { relatedTarget: step(root, 'Next month') });
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(said(root), figures1);
+    click(root, 'Next month');
+    assert.equal(said(root), 'Year 1, month 1. Credit union: Paid off, €0 interest. Town bank: €1,700 left, €0 interest.');
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Year 1, month 1');
+    slide(root, 2);
+    assert.equal(said(root), 'Credit union: Paid off, €0 interest. Town bank: €600 left, €0 interest.');
+    press(root, 'Home');
+    assert.equal(said(root), 'Start. Credit union: €1,200 left, €0 interest. Town bank: €3,000 left, €0 interest.');
+    assert.equal(slider(root).getAttribute('aria-valuetext'), 'Start');
+    slide(root, 2);
+    drawing = { left: 0, top: 0, width: 760 };
+    on(root, 'pointerMove', 394, 'mouse');
+    assert.equal(said(root), 'Year 1, month 3. Credit union: Paid off, €0 interest. Town bank: €1,500 left, €0 interest.');
+  });
+
+  it('the slider\'s spoken value never holds an offer\'s name or an amount', () => {
+    // An attribute must not carry what the reader typed: analytics describe clicked elements by their attributes.
+    const root = draw([YEAR, LONGER], { names: ['Zebra Mutual 7781', 'Quokka Savings 9902'] });
+    for (const at of [0, 1, 2, 3]) {
+      slide(root, at);
+      const value = slider(root).getAttribute('aria-valuetext')!;
+      assert.match(value, /^(Start|Year \d+(, month \d+)?|Month \d+)$/);
+      for (const attr of slider(root).getAttributeNames()) {
+        assert.doesNotMatch(slider(root).getAttribute(attr)!, /Zebra|Quokka|7781|9902|€/, attr);
+      }
+    }
+    for (const b of steps(root)) for (const attr of b.getAttributeNames()) assert.doesNotMatch(b.getAttribute(attr)!, /Zebra|Quokka|€/, attr);
+    assert.match(said(root), /Zebra Mutual 7781: /, 'the names are said as text, which analytics never read');
+  });
+
+  it('a button at its end stays where focus is and does nothing, so the read-out stays open', () => {
+    const root = draw([YEAR, LONGER]);
+    click(root, 'Previous month');
+    const next = step(root, 'Next month');
+    next.focus();
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    click(root, 'Next month');
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.ok(document.activeElement === next, 'focus has not moved');
+    press(root, 'Home');
+    click(root, 'Previous month');
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
+  });
+
+  it('keeps the read-out while focus moves between the chart and its controls, and closes it when focus leaves them', () => {
+    const root = draw([YEAR, LONGER]);
+    press(root, 'Home');
+    fireEvent.blur(boxOf(root), { relatedTarget: slider(root) });
+    assert.equal(readout(root)!.title, 'Start');
+    fireEvent.blur(slider(root), { relatedTarget: boxOf(root) });
+    assert.equal(readout(root)!.title, 'Start');
+    const outside = document.body.appendChild(document.createElement('button'));
+    fireEvent.blur(step(root, 'Next year'), { relatedTarget: outside });
+    assert.ok(readout(root) === null);
+    outside.remove();
+    click(root, 'Next month');
+    fireEvent.blur(step(root, 'Next month'));
+    assert.ok(readout(root) === null);
+  });
+
+  // On a laptop the floating card can be above what is in view while the
+  // controls are used (#952), so their read-out is drawn under them.
+  it('show their read-out under the controls at every width, until a month is picked on the chart itself', () => {
+    drawing = { left: 0, top: 0, width: 760 };
+    const root = draw([YEAR, LONGER]);
+    const rooms = () => all(root, '.lc-readoutRoom') as HTMLElement[];
+    // Nothing measured yet: a card with no height keeps no room.
+    click(root, 'Next month');
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.ok(one(root, '.lc-chartSteps').compareDocumentPosition(readout(root)!.el) & 4, 'after the controls');
+    assert.ok(readout(root)!.el.parentElement === one(root, 'figure.lc-balanceFigure'));
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(rooms().length, 0);
+
+    card = { width: 100, height: 90 };
+    // The chart's own keys keep the floating card, and keep no room for one never opened below.
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.equal(rooms().length, 0);
+    slide(root, 1);
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.equal(rooms().length, 0, 'no empty room beside the card itself');
+    // Back on the chart the card floats again, and the room under the controls stays.
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.deepEqual(rooms().map((r) => [r.style.height, r.getAttribute('aria-hidden')]), [['90px', 'true']]);
+    assert.ok(one(root, '.lc-chartSteps').compareDocumentPosition(rooms()[0]) & 4, 'under the controls');
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.equal(rooms().length, 0);
+    on(root, 'pointerMove', 394, 'mouse');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.equal(rooms().length, 1);
+    // Closed, the room is still kept; a taller read-out later takes more of it.
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.ok(readout(root) === null);
+    assert.equal(rooms()[0].style.height, '90px');
+    card = { width: 100, height: 120 };
+    press(root, 'Home');
+    assert.equal(rooms()[0].style.height, '90px', 'a floating card does not change it');
+    click(root, 'Next year');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(rooms()[0].style.height, '120px');
+  });
+
+  // The window is 700 px tall (set before each test). The page scrolls to the
+  // read-out under the controls only when it is not whole in view and the
+  // controls and the read-out fit in the window together.
+  it('bring their read-out into view, by the least, and never at the cost of the controls', () => {
+    const root = draw([YEAR, LONGER]);
+    stepsTop = 300;
+    cardAt = { top: 440, bottom: 540 };
+    click(root, 'Next month');
+    assert.deepEqual(scrolledTo, [], 'in view already');
+    // Below the bottom of the window: the card is scrolled to, by the least.
+    cardAt = { top: 650, bottom: 750 };
+    click(root, 'Next month');
+    assert.deepEqual(scrolledTo, [['chart-readout chart-readout--below', { block: 'nearest' }]]);
+    slide(root, 2);
+    assert.equal(scrolledTo.length, 2);
+    // The chart's own keys, a pointer and closing never scroll the page: their card floats on the plot.
+    press(root, 'ArrowRight');
+    on(root, 'pointerMove', 394, 'mouse');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(scrolledTo.length, 2);
+    // Controls and card together taller than the window: nothing moves.
+    stepsTop = 100;
+    cardAt = { top: 1200, bottom: 1400 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 2);
+    // What the header covers counts: 700 - 60 leaves 640, and these take 641, then 640.
+    headerPad = '60px';
+    stepsTop = 400;
+    cardAt = { top: 900, bottom: 1041 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 2);
+    cardAt = { top: 900, bottom: 1040 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 3);
+    // A card whole in the window but under the header is scrolled clear of it.
+    stepsTop = -100;
+    cardAt = { top: 59, bottom: 159 };
+    click(root, 'Previous month');
+    assert.equal(scrolledTo.length, 4);
+    cardAt = { top: 60, bottom: 160 };
+    click(root, 'Previous month');
+    assert.equal(scrolledTo.length, 4);
+    // The cookie notice covers the bottom 100: a card ending at 601 is behind it, one ending at 600 is not.
+    footerPad = '100px';
+    stepsTop = 361;
+    cardAt = { top: 501, bottom: 601 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
+    stepsTop = 360;
+    cardAt = { top: 500, bottom: 600 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
+    // And it takes its 100 from the room: 700 - 60 - 100 leaves 540.
+    stepsTop = 400;
+    cardAt = { top: 800, bottom: 941 };
+    click(root, 'Next month');
+    assert.equal(scrolledTo.length, 5);
+  });
+
+  it('a mouse leaving the figure closes what the mouse opened, not a month picked with the controls', () => {
+    drawing = { left: 0, top: 0, width: 760 };
+    const root = draw([YEAR, LONGER]);
+    const figure = one(root, 'figure.lc-balanceFigure');
+    click(root, 'Next year');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.equal(readout(root)!.title, 'Start');
+    slide(root, 1);
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.equal(readout(root)!.title, 'Year 1');
+    // The chart's keys and the pointer open a floating card, which a leaving mouse closes as before.
+    press(root, 'ArrowRight');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.ok(readout(root) === null);
+    click(root, 'Next month');
+    on(root, 'pointerMove', 394, 'mouse');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.ok(readout(root) === null);
+  });
+
+  // The drawing is 600 px wide in a scroller that shows 300 of it, so a month
+  // m of 120 is at xOf(m, 120, left) × 600 / 760 px, where `left` is the
+  // margin the amounts take. The amounts pinned over the left cover that
+  // margin, left × 600 / 760 px, and 24 px of room is kept.
+  it('scroll the chart, by the least that shows the picked month, and never for a tap or the reader\'s own scroll', () => {
+    drawing = { left: 0, top: 0, width: 600 };
+    scrollerWidth = 300;
+    const root = draw([DECADE]);
+    const scroller = scrollerOf(root, 0);
+    const left = num(one(root, 'rect.lc-plotBg'), 'x');
+    assert.equal(num(one(root, 'svg.lc-yPin'), 'viewBox').toString(), 'NaN', 'the pinned amounts are drawn');
+    assert.equal(one(root, 'svg.lc-yPin').getAttribute('viewBox')!.split(' ')[2], String(left));
+    const px = (month: number) => (xOf(month, 120, left) * 600) / 760;
+    click(root, 'Next month');
+    assert.equal(scroller.scrollLeft, 0, 'the start is in view');
+    slide(root, 5);
+    near(scroller.scrollLeft, px(60) - 300 + 24, 'month 60 comes in from the right');
+    assert.ok(scroller.scrollLeft > 30, 'it moved');
+    // The reader scrolls, then taps a point: the chart stays where they put it.
+    scroller.scrollLeft = 7;
+    on(root, 'pointerDown', 560, 'touch');
+    on(root, 'pointerUp', 560, 'touch');
+    assert.equal(readout(root)!.title, 'Year 9, month 8');
+    assert.equal(scroller.scrollLeft, 7);
+    on(root, 'pointerMove', 560, 'mouse');
+    assert.equal(scroller.scrollLeft, 7);
+    press(root, 'End');
+    near(scroller.scrollLeft, (732 * 600) / 760 - 300 + 24, 'the end, by a key');
+    press(root, 'Home');
+    assert.equal(scroller.scrollLeft, 0);
+    // Scrolled past it: back just far enough to clear the pinned amounts.
+    scroller.scrollLeft = 200;
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.title, 'Year 1');
+    near(scroller.scrollLeft, px(12) - (left * 600) / 760 - 24, 'month 12 comes in from the left');
+    assert.ok(scroller.scrollLeft > 0 && scroller.scrollLeft < 100, 'it moved back, not to the start');
+    const stood = scroller.scrollLeft;
+    click(root, 'Next month');
+    assert.equal(scroller.scrollLeft, stood, 'a month in view moves nothing');
+    scroller.scrollLeft = 150;
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.ok(readout(root) === null);
+    assert.equal(scroller.scrollLeft, 150, 'closing the read-out moves nothing');
+  });
+
+  it('with the amounts inside the plot, nothing is pinned over it to clear', () => {
+    // As in "moves the amounts inside the plot": the plot runs from 32 to 732,
+    // drawn at half size, so month 2 of 12 is at (32 + 700 × 2 / 12) / 2 = 74.33 px.
+    rootSize = '32px';
+    drawing = { left: 0, top: 0, width: 380 };
+    amountWidth = 250;
+    scrollerWidth = 150;
+    const root = draw([YEAR]);
+    assert.equal(root.querySelector('svg.lc-yPin'), null);
+    const scroller = scrollerOf(root, 0);
+    click(root, 'Next month');
+    click(root, 'Next month');
+    scroller.scrollLeft = 200;
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Month 2');
+    near(scroller.scrollLeft, 74.3333 - 24, 'month 2');
+  });
+
+  it('a pick in the very update that leaves nothing to draw scrolls nothing and breaks nothing', () => {
+    const chart = (results: LoanResult[]) => (
+      <AmountLocaleContext.Provider value={null}>
+        <ChartWordsContext.Provider value={tools.export.chart}>
+          <BalanceChart results={results} colors={COLOURS} vendorNames={NAMES} currency="EUR" strings={island} />
+        </ChartWordsContext.Provider>
+      </AmountLocaleContext.Provider>
+    );
+    const { container, rerender } = render(chart([YEAR]));
+    act(() => {
+      fireEvent.click(step(container, 'Next month'));
+      rerender(chart([REFUSED]));
+    });
+    assert.equal(one(container, 'p.lc-chartEmpty').textContent, words.empty);
   });
 });

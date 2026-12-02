@@ -1,9 +1,8 @@
-import '../utils/testing/astroContentStub.ts';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCALES, dict } from '../i18n';
+import { DESKTOP_DROPDOWNS, navGroups, navHref, navLabel } from './nav.ts';
 
-const { DESKTOP_DROPDOWNS, navGroups, navHref, navLabel } = await import('./nav.ts');
 type Entry = ReturnType<typeof navGroups>[number]['entries'][number];
 
 const all = navGroups();

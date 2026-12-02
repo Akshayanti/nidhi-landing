@@ -79,8 +79,10 @@ type Strings = Dict['tools']['multiCurrencyNetWorth']['island'];
 // The PostHog object on `window` is declared once, in the types file under src/types/.
 
 function track(event: string, properties?: Record<string, unknown>) {
+  // Stryker disable next-line StringLiteral: equivalent. Without a window the call below throws a ReferenceError that the catch swallows, so returning early and not returning look the same to every caller.
   if (typeof window === 'undefined') return;
   try {
+    // Stryker disable next-line OptionalChaining: equivalent. Without the analytics library, or without its send method, the call as written stops quietly and the mutant throws a TypeError that the catch below swallows.
     window.posthog?.capture?.(event, properties);
   } catch {
     /* never let analytics throw block UI updates */
@@ -147,11 +149,15 @@ export default function MultiCurrencyNetWorth({
   const [sharedRedacted, setSharedRedacted] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [shareMode, setShareMode] = useState<ShareMode>('full');
+  // Stryker disable next-line BooleanLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) sets it false in the same update that shows it.
   const [copied, setCopied] = useState(false);
   // The browser would not copy (an in-app browser, a refused permission): the address is shown to copy by hand.
+  // Stryker disable next-line BooleanLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) sets it false in the same update that shows it.
   const [copyFailed, setCopyFailed] = useState(false);
+  // Stryker disable next-line StringLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) empties it in the same update that shows it.
   const [shareUrl, setShareUrl] = useState('');
   // What the share dialog's one status region says: copied, or copy it by hand.
+  // Stryker disable next-line ObjectLiteral,StringLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) sets the whole notice in the same update that shows it.
   const [shareNotice, setShareNotice] = useState<Notice>({ text: '', n: 0 });
   // One timer for the button's "Copied": a second copy restarts it.
   const copiedTimer = useRef<number | undefined>(undefined);
@@ -159,6 +165,7 @@ export default function MultiCurrencyNetWorth({
   const [csvConfirmPending, setCsvConfirmPending] = useState<AssetRow[] | null>(null);
   // The rows "See an example" filled in, so the note and "Clear example" know
   // which rows are the example. View state only: never shared, stored or tracked.
+  // Stryker disable next-line ArrayDeclaration: equivalent. The list is only compared with the rows, field by field (sameRow): the mutant's string has no name, and a row's name is always a string, so it matches no row, as an empty list matches none.
   const [exampleRows, setExampleRows] = useState<AssetRow[]>([]);
   // Whether the CSV actions are unfolded. View state only.
   const [csvOpen, setCsvOpen] = useState(false);
@@ -173,6 +180,7 @@ export default function MultiCurrencyNetWorth({
   // The rows a shared view's sender could not have read.
   const [sharedUnreadable, setSharedUnreadable] = useState(0);
   // An older link that cannot say whether every rate was known (#795).
+  // Stryker disable next-line BooleanLiteral: equivalent. Read only in a shared view, and the one place that starts a shared view (the effect below) sets this in the same update.
   const [sharedInDoubt, setSharedInDoubt] = useState(false);
 
   const functionalCurrencySelectId = useId();
@@ -182,6 +190,7 @@ export default function MultiCurrencyNetWorth({
   // already moved its state out of the address bar into a window property,
   // before analytics started (see SHARED_STATE_GLOBAL in the url module).
   useEffect(() => {
+    // Stryker disable next-line StringLiteral: equivalent. Effects run only in a browser, where `window` is always there, so the guard never returns whatever it is compared with.
     if (typeof window === 'undefined') return;
     const raw = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
     const shared = typeof raw === 'string' ? raw : '';
@@ -192,7 +201,9 @@ export default function MultiCurrencyNetWorth({
     setFunctionalCurrency(shared && !decoded.refused ? decoded.functionalCurrency : defaultCurrency);
     setRefused(decoded.refused ?? null);
     setArrivedRefused(decoded.refused ?? null);
+    // Stryker disable next-line LogicalOperator: equivalent. The decoder gives a read-only result its positions and no other result any (decodeFull, decodeRedacted in url.ts), so both are there or neither is.
     setArrivedShared(Boolean(decoded.isReadOnly && decoded.sharedPositions));
+    // Stryker disable next-line LogicalOperator: equivalent. The decoder gives a read-only result its positions and no other result any (decodeFull, decodeRedacted in url.ts), so both are there or neither is.
     if (decoded.isReadOnly && decoded.sharedPositions) {
       setSharedUnreadable(unreadableCount(decoded.rows));
       setSharedInDoubt(decoded.inDoubt === true);
@@ -207,6 +218,7 @@ export default function MultiCurrencyNetWorth({
       const utmSource = new URLSearchParams(window.location.search).get('utm_source');
       if (!arrivedByLanguageSwitch()) {
         track('free_multi_currency_net_worth_shared_view_opened', {
+          // Stryker disable next-line StringLiteral: unreachable. A read-only result always says its kind, 'full' or 'redacted' (decodeFull, decodeRedacted in url.ts), so the fallback is never used.
           mode: decoded.shareMode ?? 'unknown',
           positions: decoded.sharedPositions.length,
           utm_source: utmSource ?? null,
@@ -214,7 +226,9 @@ export default function MultiCurrencyNetWorth({
       }
     }
     setHydrated(true);
-  }, []);
+  },
+  // Stryker disable next-line ArrayDeclaration: equivalent. Any list that never changes runs the effect once, on mount, as the empty one does.
+  []);
 
   // Keeps what is on screen where the header's language switch can carry it,
   // after the # and only at click time (see src/utils/shared/toolState.ts).
@@ -256,6 +270,7 @@ export default function MultiCurrencyNetWorth({
         if (!Array.isArray(data)) throw new RatesError('parse');
         // One row per quote; keep the tools' own currencies, plus the base
         // currency itself (rate = 1), which v2 does not list.
+        // Stryker disable next-line ObjectLiteral: equivalent. Nothing looks up the base currency's own rate: aggregate (math.ts) takes the spending currency's amount as it is, and the rates sheet (export.ts) lists the other currencies only.
         const fetched: Record<string, number> = { [functionalCurrency]: 1 };
         for (const row of data as { quote?: unknown; rate?: unknown }[]) {
           if (typeof row?.quote === 'string' && typeof row.rate === 'number' && row.rate > 0 && SUPPORTED_CODES.has(row.quote)) {
@@ -291,7 +306,9 @@ export default function MultiCurrencyNetWorth({
 
   // Compute positions. In read-only mode, reconstruct from URL-stored data.
   const result = useMemo(() => {
+    // Stryker disable next-line LogicalOperator: equivalent. The two are set together where a shared view starts and cleared together where it ends (leaveSharedView), in one update each, so no render sees one without the other.
     if (isReadOnlyView && sharedPositions) {
+      // Stryker disable next-line ArrowFunction: equivalent. The label only fills each position's `riskLabel`, which nothing reads: the page, the sheets and the report all work the label out from `riskLevel`.
       return sharedResult(sharedPositions, functionalCurrency, (level) => riskLabel(strings, level));
     }
     return aggregate(rows, functionalCurrency, rates);
@@ -311,12 +328,18 @@ export default function MultiCurrencyNetWorth({
   // total or doubt. Frozen under an edit, the total was of other rows (#795).
   const leaveSharedView = useCallback(() => {
     setIsReadOnlyView(false);
+    // Stryker disable next-line CallExpression: equivalent. The positions are read only in a shared view, and nothing starts one again after the page has loaded, so what is left here is never read.
     setSharedPositions(null);
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read beside `isReadOnlyView`, which stays false from here on, and to decide whether an edit calls this function again, which then changes nothing: every other value it sets is already set, and stays so.
     setSharedRedacted(false);
+    // Stryker disable next-line CallExpression: equivalent. The count is read only in a shared view, and nothing starts one again after the page has loaded, so what is left here is never read.
     setSharedUnreadable(0);
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only in a shared view, and nothing starts one again after the page has loaded, so what is set here is never read.
     setSharedInDoubt(false);
     setRefused(null);
-  }, []);
+  },
+  // Stryker disable next-line ArrayDeclaration: equivalent. The callback uses only state setters, which never change, so the list only has to never change.
+  []);
 
   const updateRow = useCallback((index: number, patch: Partial<AssetRow>) => {
     if (endsSharedView(sharedRedacted, patch)) leaveSharedView();
@@ -338,6 +361,7 @@ export default function MultiCurrencyNetWorth({
   useLayoutEffect(() => { rowCount.current = rows.length; }, [rows.length]);
   const addRow = useCallback(() => {
     if (rowCount.current >= MAX_ROWS) return;
+    // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'add')) leaveSharedView();
     rowCount.current += 1;
     setRows((prev) => [
@@ -351,6 +375,7 @@ export default function MultiCurrencyNetWorth({
 
   const removeRow = useCallback((index: number) => {
     if (rows.length <= 1) return;
+    // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
     setRows((prev) => prev.filter((_, i) => i !== index));
     track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
@@ -367,6 +392,7 @@ export default function MultiCurrencyNetWorth({
         const text = decodeCsv(new Uint8Array(reader.result as ArrayBuffer));
         const { rows: parsed, errors: parseErrors } = parseCSV(text, { asset: [strings.row.asset], liability: [strings.row.liability] });
         // Over the limit nothing is imported, not the first rows of it.
+        // Stryker disable next-line MethodExpression: equivalent. The one error without a line is the empty file's, which parseCSV returns alone and with no rows: the sum is then 0 or 1, both under the limit.
         const tooLong = parsed.length + parseErrors.filter((e) => e.line > 0).length > MAX_ROWS;
         setCsvTooLong(tooLong);
         if (tooLong) {
@@ -380,6 +406,7 @@ export default function MultiCurrencyNetWorth({
         // (we look for the first error keyword); never the bad rows
         // themselves, which can contain user data.
         if (parseErrors.length > 0) {
+          // Stryker disable next-line OptionalChaining,StringLiteral: equivalent. There is at least one error here (the line above), and every error parseCSV makes has a message, so neither guard is used.
           const firstMsg = parseErrors[0]?.message ?? '';
           let firstReason: 'invalid_value' | 'unsupported_currency' | 'empty' | 'columns' | 'other' = 'other';
           if (firstMsg.includes('not a valid positive number')) firstReason = 'invalid_value';
@@ -417,7 +444,9 @@ export default function MultiCurrencyNetWorth({
     // The lines that could not be read stay listed beside the rows that
     // were loaded: a file that was only partly read must not look whole.
     track('free_multi_currency_net_worth_csv_uploaded', { count: newRows.length });
-  }, [defaultCurrency, leaveSharedView]);
+  },
+  // Stryker disable next-line ArrayDeclaration: equivalent. `leaveSharedView` never changes, and `defaultCurrency` is used only for the blank row above, which is never made (both callers pass the rows of a file that had at least one), so an older copy of this callback does the same.
+  [defaultCurrency, leaveSharedView]);
 
   const confirmCsvOverwrite = useCallback(() => {
     if (csvConfirmPending) {
@@ -430,7 +459,9 @@ export default function MultiCurrencyNetWorth({
     setCsvConfirmPending(null);
     setCsvErrors([]);
     track('free_multi_currency_net_worth_csv_overwrite_cancelled');
-  }, []);
+  },
+  // Stryker disable next-line ArrayDeclaration: equivalent. The callback uses only state setters, which never change, so the list only has to never change.
+  []);
 
   // ---- Sharing ----
 
@@ -450,14 +481,18 @@ export default function MultiCurrencyNetWorth({
     if (!canShare) return;
     setShareUrl('');
     setCopied(false);
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only while a copied address is shown, and there is none after this; every copy that shows one sets this again.
     setCopyFailed(false);
+    // Stryker disable next-line StringLiteral: equivalent. A notice whose count is 0 is never said (useNotice in toolShared.tsx), and every copy gives the notice its own words.
     setShareNotice({ text: '', n: 0 });
     setShareModalOpen(true);
     track('free_multi_currency_net_worth_share_modal_opened');
   }, [canShare]);
 
   const copyShareLinkFromModal = useCallback(async () => {
+    // Stryker disable next-line StringLiteral: equivalent. A click runs only in a browser, where `window` is always there, so the guard never returns whatever it is compared with.
     if (typeof window === 'undefined') return;
+    // Stryker disable next-line StringLiteral: equivalent. The guard never returns: where it would, the dialog works out the same refusal from the same rows, result and kind of link, and gives its copy button no handler (ShareModal).
     if (shareMode === 'redacted' && redactedRefusal(rows, result)) return;
     const qs = encodeShared(rows, result.positions, functionalCurrency, shareMode);
     const url = `${window.location.origin}${window.location.pathname}?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=multi_currency_net_worth#${qs}`;
@@ -488,6 +523,7 @@ export default function MultiCurrencyNetWorth({
     setCsvTooLong(false);
     setCsvErrors([]);
     setCsvConfirmPending(null);
+    // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     setCsvOpen(false);
     track('free_multi_currency_net_worth_reset');
@@ -540,6 +576,7 @@ export default function MultiCurrencyNetWorth({
     const filled: AssetRow[] = [
       { name: strings.example.savings, value: String(12000 * scale), currency: functionalCurrency, type: 'asset' },
       { name: strings.example.investments, value: String(30000 * scale), currency: functionalCurrency, type: 'asset' },
+      // Stryker disable next-line ArithmeticOperator: equivalent. `other` is the euro or the US dollar, and neither has a scale (EXAMPLE_SCALE), so the amount is multiplied or divided by 1.
       { name: strings.example.abroad, value: String(8000 * (EXAMPLE_SCALE[other] ?? 1)), currency: other, type: 'asset' },
       { name: strings.example.loan, value: String(9000 * scale), currency: functionalCurrency, type: 'liability' },
     ];
@@ -552,13 +589,16 @@ export default function MultiCurrencyNetWorth({
   const clearExample = () => {
     const kept = rows.filter((r) => !exampleRows.some((e) => sameRow(e, r)));
     setRows(kept.length > 0 ? kept : makeDefaultRows(defaultCurrency));
+    // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     focusFirstRow();
   };
 
   const goToRow = (index: number) => {
     setShareModalOpen(false);
+    // Stryker disable next-line StringLiteral,CallExpression: equivalent, set to other words or left as it was. Only the share dialog reads this; it has just closed, and opening it again empties this first.
     setShareUrl('');
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Only the share dialog reads this; it has just closed, and opening it again sets this false first.
     setCopied(false);
     // After the dialog has handed focus back to what opened it.
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
@@ -697,6 +737,7 @@ export default function MultiCurrencyNetWorth({
               <button
                 type="button"
                 className="btn btn--outline mcnw-csvBtn"
+                // Stryker disable next-line OptionalChaining: equivalent. The file box is always drawn beside this button, so its ref is set whenever the button can be pressed.
                 onClick={() => fileInputRef.current?.click()}
                 data-attr="mcnw-csv-upload"
               >
@@ -726,6 +767,7 @@ export default function MultiCurrencyNetWorth({
                 aria-label={strings.table.uploadCsvAria}
                 tabIndex={-1}
                 onChange={(e) => {
+                  // Stryker disable next-line OptionalChaining: equivalent. A file box always has a list of files, empty when none was chosen (HTMLInputElement.files is null only for other kinds of input).
                   const file = e.target.files?.[0];
                   if (file) handleCsvFile(file);
                   // Reset so the same file can be re-uploaded.
@@ -781,6 +823,7 @@ export default function MultiCurrencyNetWorth({
               type="button"
               className="btn btn--outline mcnw-retryBtn"
               data-attr="mcnw-rates-retry"
+              // Stryker disable next-line ArithmeticOperator: equivalent. The key is only compared with its last value, to ask for the rates again: one less is as new a value as one more.
               onClick={() => { setRatesRetryKey((k) => k + 1); track('free_multi_currency_net_worth_rates_retry'); }}
             >
               {strings.rates.retry}
@@ -976,6 +1019,7 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
           inputMode="decimal"
           className="mcnw-input"
           value={row.value}
+          // Stryker disable next-line ArithmeticOperator: equivalent. The count is only compared with its last value, to wait for the pause again: one less is as new a value as one more.
           onValueChange={(v) => { setTyped(true); setKeystrokes((n) => n + 1); onChange({ value: v }); }}
           onBlur={() => { if (unreadable) setSettled(true); }}
           placeholder={strings.row.valuePlaceholder}
@@ -1164,6 +1208,7 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
   const cardMoney = (value: number, code: string) =>
     formatMoney(Math.round((gap ? value : Math.abs(value)) * getFactor(code)), code).replace('-', '\u2212');
   const displayCurrency = ratesUsable ? functionalCurrency : result.positions[0].code;
+  // Stryker disable next-line LogicalOperator: equivalent. The label is read only where amounts are shown and the rates are usable (the two conditions below), so what it holds anywhere else is never read.
   const totalLabel = !hideAmounts && ratesUsable
     ? formatMoney(Math.round(result.totalNetWorthFunctional * getFactor(displayCurrency)), displayCurrency).replace('-', '\u2212')
     : null;
@@ -1458,6 +1503,7 @@ function ShareModal({
   // Each refusal has its own notice, so a second one moves focus again.
   const urlField = useRef<HTMLInputElement>(null);
   useEffect(() => {
+    // Stryker disable next-line OptionalChaining: equivalent. With an address to show, the field that holds it is drawn in the same update, so its ref is set before this effect runs.
     if (copyFailed && shareUrl) urlField.current?.focus();
     // On a short screen (a phone held sideways) the bar can open below the
     // part of the dialog in view: it is brought into view, the least way (#639).
@@ -1524,7 +1570,9 @@ function ShareModal({
       dialog.removeEventListener('keydown', handleKeyDown);
       previousFocusRef.current?.focus();
     };
-  }, []);
+  },
+  // Stryker disable next-line ArrayDeclaration: equivalent. Any list that never changes runs the effect once, when the dialog opens, as the empty one does.
+  []);
 
   function handleOverlayClick(e: React.MouseEvent) {
     if (e.target === e.currentTarget) onClose();
@@ -1541,12 +1589,14 @@ function ShareModal({
   const refusal = isFull ? null : redactedRefusal(rows, result);
   const refusalId = useId();
   const words = strings.shareModal;
+  // Stryker disable next-line StringLiteral: equivalent. Without a refusal the text is read nowhere: both places that use it ask for the refusal first.
   const refusalText = !refusal ? ''
     : refusal.reason === 'rates'
       ? words.refusedRates
       : format(plural(numberLocale, refusal.count, words.refusedRowsOne, words.refusedRowsFew, words.refusedRowsMany), { count: refusal.count });
   // Said through the dialog's one region. Its count is below zero, apart from
   // a copy's, and differs by reason, so a change of reason is said as well.
+  // Stryker disable next-line EqualityOperator: equivalent. The two counts only have to differ from each other and from a copy's, which is 1 or more: which reason has which does not matter.
   const refusalNotice = refusal ? { text: refusalText, n: refusal.reason === 'rates' ? -1 : -2 } : null;
 
   return (
@@ -1996,6 +2046,7 @@ function CSVConfirmDialog({ currentCount, pendingCount, strings, onConfirm, onCa
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     const cancelBtn = dialog.querySelector<HTMLElement>('.mcnw-csvConfirmNo');
+    // Stryker disable next-line OptionalChaining: equivalent. The dialog always draws its Cancel button, so there is one to focus.
     cancelBtn?.focus();
 
     function handleKeyDown(e: KeyboardEvent) {
@@ -2007,11 +2058,13 @@ function CSVConfirmDialog({ currentCount, pendingCount, strings, onConfirm, onCa
       if (e.shiftKey) {
         if (document.activeElement === first) {
           e.preventDefault();
+          // Stryker disable next-line OptionalChaining: equivalent. This line is reached only when focus is on the first stop, so there are stops, and a last one.
           last?.focus();
         }
       } else {
         if (document.activeElement === last) {
           e.preventDefault();
+          // Stryker disable next-line OptionalChaining: equivalent. This line is reached only when focus is on the last stop, so there are stops, and a first one.
           first?.focus();
         }
       }

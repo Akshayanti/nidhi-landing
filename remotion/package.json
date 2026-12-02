@@ -5,6 +5,9 @@
   "engines": {
     "node": ">=24.0.0"
   },
+  "overrides": {
+    "ws": "8.23.1"
+  },
   "allowScripts": {
     "esbuild": false,
     "fsevents": false

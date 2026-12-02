@@ -17,12 +17,15 @@ export const READ_THE_SOURCE = [
   'src/utils/styleRules.test.ts', 'src/utils/tags.test.ts', 'src/utils/thirdPartyNotices.test.ts',
 ];
 
-/** The ones that do reach mutated code, each with why it is still tied to everything. */
-export const STILL_COSTLY = {
-  'src/components/nav.test.ts': 'loads nav.ts through a module hook (utils/testing/astroContentStub.ts registers one), which the analysis cannot follow',
-  'src/utils/shared/cleanUrls.test.ts': 'hands the URL class to the script it runs; the analysis takes URL used as a value for a read it cannot follow',
-  'src/utils/shared/headerKeyboard.test.ts': 'reads a component by a name it builds, and themeToggle.js by its text; it covered no mutant when #904 was measured',
-};
+/**
+ * The ones that do reach mutated code, each with why it is still tied to
+ * everything. None today: the three #904 left here were untied in #907
+ * (nav.test.ts needs no module hook, cleanUrls.test.ts hands the script
+ * functions that build a URL instead of the URL class, headerKeyboard.test.ts
+ * writes out the two paths it reads). A new one is named here with its
+ * reason, and costs what it covers on every change.
+ */
+export const STILL_COSTLY = {};
 
 /**
  * What `tests` (paths) cover in `reports` (the shards' Stryker reports):

@@ -48,6 +48,7 @@ import { MeasureSamples, useMeasuredText } from './chart/MeasuredText.tsx';
 import { readsAsZero } from '../utils/shared/chartAmounts.ts';
 import { arrivedByLanguageSwitch, publishToolState } from '../utils/shared/toolState.ts';
 import { LocaleNumberInput, NumberLocaleContext } from './LocaleNumberInput.tsx';
+import { readoutNeedsScroll, revealLeft } from '../utils/shared/chartReveal.ts';
 import { ChartReadout, ReadoutSlot, useChartPointer, useEscapeToClose, useReadoutPlacement, useReadoutSlot } from './chart/ChartReadout.tsx';
 import {
   computeFromInput,
@@ -373,6 +374,9 @@ const BW = 760;
 const BPAD_BASE = { top: 24, right: 28, bottom: 56 };
 const BPLOT_H = 400 - BPAD_BASE.top - BPAD_BASE.bottom;
 
+/** The room kept, in CSS pixels, between a month picked beside the balance chart and the edge of what is in view. */
+const REVEAL_PAD = 24;
+
 function BalanceChart({ results, colors, vendorNames, currency, strings }: ChartProps) {
   const { formatAmount, formatMoney } = useMoney();
   const chartAmounts = useChartAmounts();
@@ -381,7 +385,28 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   const svgRef = useRef<SVGSVGElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
+  // Set when a month is picked beside the chart (the slider, a step button,
+  // an arrow key): the chart then scrolls to show it. A pointer picks a point
+  // that is in view already, so it never scrolls the chart (#950).
+  const reveal = useRef(false);
+  // Whether the slider picked the month: a screen reader then hears the
+  // slider's own value, the heading, and the status region leaves it out.
+  const [bySlider, setBySlider] = useState(false);
+  // A month picked with the slider or a step button shows its read-out under
+  // those controls at every width: on a laptop the floating card can be above
+  // what is in view while they are used (#952). It stays there until a month
+  // is picked on the chart itself (a pointer, a tap, the chart's arrow keys).
+  const [below, setBelow] = useState(false);
+  // The height the read-out last had under the controls. Its room is kept
+  // from then on, as on a phone, so the page moves once.
+  const [room, setRoom] = useState(0);
+  useLayoutEffect(() => {
+    const h = below && hover !== null ? cardRef.current?.offsetHeight ?? 0 : 0;
+    if (h > 0 && h !== room) setRoom(h);
+  });
   // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
   const close = useCallback(() => setHover(null), []);
   useEscapeToClose(hover !== null, close);
@@ -417,8 +442,47 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   const cardLeft = useReadoutPlacement(figureRef, svgRef, cardRef, hover === null ? null : x(hover) / BW, (BW - BPAD.right) / BW);
   const slot = useReadoutSlot(cardRef, hover !== null);
   // This chart scrolls sideways on a phone, so a sideways drag is a scroll: a
-  // finger picks a point with a tap.
-  const pointer = useChartPointer(monthAt, setHover, false);
+  // finger picks a point with a tap, or moves along the years with the
+  // slider and the step buttons under the chart (#950).
+  // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
+  const point = useCallback((month: number | null) => { setBySlider(false); setBelow(false); setHover(month); }, []);
+  const pointer = useChartPointer(monthAt, point, false);
+  // Scrolls the chart, by the least that does it, so a month picked beside it
+  // is in view. Never after the reader's own scroll or a tap.
+  useEffect(() => {
+    if (!reveal.current) return;
+    reveal.current = false;
+    // No scroller: the offers stopped being drawable in the same update as the pick.
+    const scroller = scrollRef.current;
+    if (hover === null || !scroller) return;
+    const drawn = svgRef.current!.getBoundingClientRect().width;
+    scroller.scrollLeft = revealLeft({
+      point: (x(hover) / BW) * drawn,
+      left: scroller.scrollLeft,
+      width: scroller.clientWidth,
+      // The amounts pinned over the plot's left side (.lc-yPin) cover that much of it.
+      pinned: margin.inside ? 0 : (BPAD.left / BW) * drawn,
+      pad: REVEAL_PAD,
+    });
+    // The read-out under the controls can be below what is in view (coming
+    // back to the slider from the chart, or at large text): the page scrolls
+    // by the least that shows it, unless that would take the controls away (#952).
+    const card = cardRef.current;
+    if (!below || !card) return;
+    const box = card.getBoundingClientRect();
+    const page = getComputedStyle(document.documentElement);
+    const scroll = readoutNeedsScroll({
+      cardTop: box.top,
+      cardBottom: box.bottom,
+      controlsTop: stepsRef.current!.getBoundingClientRect().top,
+      viewHeight: window.innerHeight,
+      // What the site's header covers, and the consent notice while it is up:
+      // the browser keeps both clear when it scrolls.
+      headroom: parseFloat(page.scrollPaddingTop) || 0,
+      footroom: parseFloat(page.scrollPaddingBottom) || 0,
+    });
+    if (scroll) card.scrollIntoView({ block: 'nearest' });
+  });
 
   if (valid.length === 0) {
     return <p className="lc-chartEmpty">{strings.balance.empty}</p>;
@@ -503,9 +567,25 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
     }
     if (next !== null) {
       e.preventDefault();
-      setHover(next);
+      pick(next, 'chart');
     }
   }
+  /** Picks a month from beside the chart: the chart scrolls to show it. */
+  function pick(month: number, from: 'chart' | 'slider' | 'button') {
+    reveal.current = true;
+    setBySlider(from === 'slider');
+    setBelow(from !== 'chart');
+    setHover(Math.max(0, Math.min(maxMonths, month)));
+  }
+  // The step buttons move as the arrow keys do: from nothing picked, forward
+  // starts at the loan's start and back at its end.
+  const stepBy = (by: number) => pick(hover === null ? (by > 0 ? 0 : maxMonths) : hover + by, 'button');
+  // The slider has a stop per year, and a last one at the loan's end when its
+  // last year is not whole. Its thumb stands at the picked month's year, and
+  // at the last stop for the last month, so the slider and the buttons agree
+  // about the end (council, Codex, Dec 2 2026).
+  const lastYear = Math.ceil(maxMonths / 12);
+  const thumb = hover === null ? 0 : hover === maxMonths ? lastYear : Math.floor(hover / 12);
 
   const when = (m: number) => {
     const yr = Math.floor(m / 12);
@@ -536,11 +616,26 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
             color: s.color,
           };
         });
-  const announce =
-    hover === null ? '' : `${when(hover)}. ` + rows.map((r) => `${r.label}: ${r.value}.`).join(' ');
+  const figures = rows.map((r) => `${r.label}: ${r.value}.`).join(' ');
+  // After the slider picks a month a screen reader has just heard the
+  // slider's own value, the heading, so the status region adds the figures
+  // only: each is said once.
+  const announce = hover === null ? '' : bySlider ? figures : `${when(hover)}. ${figures}`;
+  // What the slider says for where it stands: the read-out's heading, fixed
+  // words and a number. Never the figures or an offer's name: an attribute
+  // must not hold what the reader typed (CLAUDE.md, free tools rule 4).
+  const sliderSays = hover === null ? strings.balance.start : when(hover);
 
   return (
-    <figure className="lc-balanceFigure" ref={figureRef} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }}>
+    <figure
+      className="lc-balanceFigure"
+      ref={figureRef}
+      // A mouse leaving closes what the mouse opened, not a month picked with the controls:
+      // a pointer nudged while the keyboard is in use would take the figures away.
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse' && !below) setHover(null); }}
+      // The read-out closes when focus leaves the chart and its controls, not when it moves between them.
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(null); }}
+    >
       <figcaption className="lc-balanceLegend">
         {series.map((s) => (
           <span key={s.i} className="lc-legendItem">
@@ -561,14 +656,13 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
       </figcaption>
       <ChartUnit>{unit.heading}</ChartUnit>
       <p className="chart-swipe" aria-hidden="true">{strings.balance.swipe}</p>
-      <div className="lc-chartScroll">
+      <div className="lc-chartScroll" ref={scrollRef}>
         <div
           className="lc-chartBox"
           tabIndex={0}
           role="group"
           aria-label={strings.balance.groupAria}
           onKeyDown={onKey}
-          onBlur={() => setHover(null)}
         >
           <svg
             ref={svgRef}
@@ -657,8 +751,38 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
           <span className="chart-srOnly" aria-live="polite">{announce}</span>
         </div>
       </div>
-      {hover !== null && <ChartReadout title={when(hover)} rows={rows} cardRef={cardRef} position={cardLeft} />}
+      {/* Moving along the chart without pointing at it: a finger's sideways
+          drag scrolls this chart, so a tap picked one point at a time (#950).
+          Outside the scroller, so the controls stay put while it scrolls. */}
+      <div className="lc-chartSteps" ref={stepsRef}>
+        <label className="lc-chartYear">
+          <span className="lc-chartYearLabel">{strings.balance.sliderLabel}</span>
+          <input
+            type="range"
+            className="lc-chartYearSlider"
+            min={0}
+            max={lastYear}
+            step={1}
+            value={thumb}
+            aria-valuetext={sliderSays}
+            onChange={(e) => pick(12 * Number(e.target.value), 'slider')}
+          />
+        </label>
+        <div className="lc-chartStepRow">
+          {/* At an end a button stays in the tab order and says it is unavailable:
+              a disabled button would drop focus, and the read-out with it. */}
+          {([[strings.balance.previousYear, -12], [strings.balance.previousMonth, -1], [strings.balance.nextMonth, 1], [strings.balance.nextYear, 12]] as const).map(([name, by]) => {
+            const atEnd = hover === (by < 0 ? 0 : maxMonths);
+            return (
+              <button key={by} type="button" className="btn btn--outline lc-chartStep" aria-disabled={atEnd ? 'true' : undefined} onClick={() => { if (!atEnd) stepBy(by); }}>{name}</button>
+            );
+          })}
+        </div>
+      </div>
+      {hover !== null && <ChartReadout title={when(hover)} rows={rows} cardRef={cardRef} position={cardLeft} below={below} />}
       {hover === null && <ReadoutSlot height={slot} />}
+      {/* On a wider screen: the room of the read-out under the controls, while it is closed or floats beside the pointer. */}
+      {room > 0 && !(below && hover !== null) && <div className="lc-readoutRoom" style={{ height: room }} aria-hidden="true" />}
       <p className="lc-chartHint">{strings.balance.hint}</p>
       {series.some((s) => s.open) && (
         <p className="lc-chartHint">{format(strings.balance.shownThrough, { month: maxMonths })}</p>

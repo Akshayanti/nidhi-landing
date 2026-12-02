@@ -48,7 +48,9 @@ const READ_WHOLE = [
   // AboutPage.astro and BeliefsPage.astro: Object.values(...schema.knowsAbout)
   'about.schema.knowsAbout.',
   'beliefs.schema.knowsAbout.',
-  // AccessibilityPage.astro: Object.values(page.works), Object.values(page.barriers.items)
+  // AccessibilityPage.astro: Object.values(page.works), Object.values(page.barriers.items).
+  // When the barrier list is empty the catalogs have no `items`, and this
+  // second entry goes until the next barrier joins.
   'accessibility.works.',
   'accessibility.barriers.items.',
 ];

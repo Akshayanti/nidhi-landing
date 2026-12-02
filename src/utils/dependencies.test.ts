@@ -1,21 +1,31 @@
 /**
  * Dependency-change guard.
  *
- * This test snapshots the exact set of declared dependencies and
- * devDependencies for the project. Any add, remove, or version-spec change
- * fails the test until the EXPECTED_* maps below are updated in the same
- * commit/PR.
+ * This test snapshots the set of declared dependencies and devDependencies
+ * for the project: every name, how each is pinned (`^`, `~` or exact) and
+ * its major version (for a 0.x package, its minor: there a minor may break).
+ * An added or removed package, a new major or a changed pin style fails the
+ * test until the EXPECTED_* maps below are updated in the same commit/PR.
+ *
+ * A minor or patch bump inside the same major passes (owner and council,
+ * Dec 2 2026): Dependabot's grouped minor-and-patch pull requests failed
+ * here every day, by design, and waited for a hand edit. Such a bump is
+ * still a reviewed change: it arrives as a pull request, the lockfile pins
+ * the exact version with its integrity hash, and every required check runs
+ * on it. The maps below are kept current when a person edits them, but a
+ * version in them may lag what package.json says by a minor or a patch.
  *
  * Why it exists
  * -------------
  * The site is shipped via GitHub Pages and runs no server code, but it
  * pulls a non-trivial dependency tree at build time. Letting unreviewed
- * packages slip in (or letting a Renovate-style bump merge silently) is a
+ * packages slip in (or letting a major bump merge silently) is a
  * supply-chain risk and a build-output risk. Forcing the snapshot to be
- * updated alongside any package.json edit makes dependency changes a
- * first-class, code-reviewable event.
+ * updated alongside such a package.json edit makes it a first-class,
+ * code-reviewable event.
  *
- * If you intentionally added/removed/upgraded a dependency:
+ * If you intentionally added or removed a dependency, moved one to a new
+ * major, or changed how one is pinned:
  *   1. update EXPECTED_DEPENDENCIES / EXPECTED_DEV_DEPENDENCIES below
  *   2. run `npm test` locally to confirm
  *   3. commit both changes together
@@ -87,7 +97,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   '@testing-library/user-event': '14.6.13',
   // Types for test/dom.ts, which `astro check` and `tsc` read.
   '@types/jsdom': '30.0.0',
-  '@types/react': '^19.3.1',
+  '@types/react': '^19.3.3',
   '@types/react-dom': '^19.3.0',
   // The accessibility pass of scripts/smoke-pages.mjs: injected into the
   // test browser, never into a page a visitor is served. Pinned exactly: it
@@ -99,10 +109,10 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   'github-slugger': '^2.0.0',
   // The test browser of the component tests (test/dom.ts). Pinned exactly.
   jsdom: '31.0.1',
-  puppeteer: '^25.18.1',
+  puppeteer: '^25.19.0',
   // Imported by scripts/render-logo-with-url.mjs. It was there only because
   // astro lists it as optional, so an astro update could have removed it.
-  sharp: '^0.35.5',
+  sharp: '^0.35.6',
   // Pinned exactly: it runs the test suite in CI, so a new version should
   // arrive as a reviewed bump, not be downloaded fresh on every run.
   tsx: '4.23.15',
@@ -117,10 +127,13 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
 const EXPECTED_NODE_ENGINE = '>=24.0.0';
 
 // The install scripts npm may run (README, "Install scripts"). This list is
-// the control: flipping a `false` to `true`, or approving a package without
-// pinning the version whose script was read, has to be changed here too.
+// the control: flipping a `false` to `true`, or approving another package,
+// has to be changed here too. Puppeteer is approved by name, for whichever
+// version the lockfile installs (owner and council, Dec 2 2026): npm takes
+// an exact version or a name here, never a range, and an approval pinned to
+// one version failed every Dependabot bump of it.
 const EXPECTED_ALLOW_SCRIPTS: Record<string, boolean> = {
-  'puppeteer@25.18.1': true,
+  puppeteer: true,
   esbuild: false,
   fsevents: false,
 };
@@ -133,24 +146,41 @@ const EXPECTED_LOCKFILE_VERSION = 3;
 // -----------------------------------------------------------------------------
 
 describe('package.json: dependencies snapshot', () => {
-  it('declares exactly the expected runtime dependencies', () => {
+  it('declares exactly the expected runtime dependencies, each on its expected line', () => {
     assert.deepEqual(
-      pkg.dependencies ?? {},
-      EXPECTED_DEPENDENCIES,
+      lines(pkg.dependencies ?? {}),
+      lines(EXPECTED_DEPENDENCIES),
       buildHint('dependencies', pkg.dependencies ?? {}, EXPECTED_DEPENDENCIES),
     );
   });
 
-  it('declares exactly the expected devDependencies', () => {
+  it('declares exactly the expected devDependencies, each on its expected line', () => {
     assert.deepEqual(
-      pkg.devDependencies ?? {},
-      EXPECTED_DEV_DEPENDENCIES,
+      lines(pkg.devDependencies ?? {}),
+      lines(EXPECTED_DEV_DEPENDENCIES),
       buildHint(
         'devDependencies',
         pkg.devDependencies ?? {},
         EXPECTED_DEV_DEPENDENCIES,
       ),
     );
+  });
+
+  it('reads a version line as the pin style and the major, or the minor of a 0.x', () => {
+    // A minor or a patch stays on its line; a major, a 0.x minor or another pin style leaves it.
+    assert.equal(line('^25.19.0'), '^25');
+    assert.equal(line('^25.20.3'), '^25');
+    assert.equal(line('^26.0.0'), '^26');
+    assert.equal(line('25.19.0'), '25');
+    assert.equal(line('~25.19.0'), '~25');
+    assert.equal(line('^0.35.6'), '^0.35');
+    assert.equal(line('^0.36.0'), '^0.36');
+    assert.equal(line('0.35.6'), '0.35');
+    // Anything that is not one plain version is its own line: it must match to the letter.
+    for (const spec of ['*', 'latest', '>=25.0.0', '^25.19.0 || ^26.0.0', 'npm:other@^1.0.0', 'github:someone/thing', '^25.19', '^25.19.0-beta.1']) {
+      assert.equal(line(spec), spec);
+    }
+    assert.deepEqual(lines({ b: '^2.1.0', a: '1.2.3' }), { a: '1', b: '^2' });
   });
 
   it('pins the Node engine range', () => {
@@ -220,17 +250,15 @@ describe('package.json: install scripts', () => {
     );
   });
 
-  it('every approval names one exact version, the same one the lockfile installs', () => {
+  it('every approval is for a package this project declares and the lockfile installs', () => {
+    // An approval is by name, so it must be the name of something chosen
+    // here, never of a package that only arrives through another one.
     const packages = (lock as unknown as { packages: Record<string, { version: string }> }).packages;
+    const declared = { ...pkg.dependencies, ...pkg.devDependencies };
     for (const [entry, allowed] of Object.entries(pkg.allowScripts ?? {})) {
       if (!allowed) continue;
-      const pinned = /^(.+)@(\d+\.\d+\.\d+)$/.exec(entry);
-      assert.ok(pinned, `allowScripts approves "${entry}" without an exact version`);
-      assert.equal(
-        packages[`node_modules/${pinned[1]}`]?.version,
-        pinned[2],
-        `allowScripts approves ${entry}, but the lockfile installs another version`,
-      );
+      assert.ok(entry in declared, `allowScripts approves "${entry}", which package.json does not declare`);
+      assert.ok(packages[`node_modules/${entry}`]?.version, `allowScripts approves "${entry}", which the lockfile does not install`);
     }
   });
 });
@@ -239,10 +267,12 @@ describe('remotion/package.json: the same pins as the site', () => {
   const dev = remotionPkg.devDependencies ?? {};
   const all = { ...remotionPkg.dependencies, ...dev };
 
-  it('runs the same exact tsx and typescript', () => {
+  it('runs tsx and typescript pinned as the site pins them, on the same major', () => {
     // The Remotion job type-checks with them, so the reasons above apply.
-    assert.equal(dev.tsx, EXPECTED_DEV_DEPENDENCIES.tsx);
-    assert.equal(dev.typescript, EXPECTED_DEV_DEPENDENCIES.typescript);
+    // The two projects get separate Dependabot pull requests, so the same
+    // exact version would fail whichever came first.
+    assert.equal(line(dev.tsx), line(pkg.devDependencies!.tsx));
+    assert.equal(line(dev.typescript), line(pkg.devDependencies!.typescript));
   });
 
   it('keeps every Remotion package on one version range', () => {
@@ -304,6 +334,21 @@ describe('package-lock.json: present and matches package.json', () => {
 // -----------------------------------------------------------------------------
 
 /** Build a clear failure message that diffs actual vs expected dep maps. */
+/**
+ * The line a version spec is on: how it is pinned and its major, or for a
+ * 0.x version its minor (which may break as a major does). A spec that is not
+ * one plain version (a tag, a range, an address) is its own line.
+ */
+function line(spec: string): string {
+  const plain = /^(\^|~|)(\d+)\.(\d+)\.\d+$/.exec(spec);
+  if (!plain) return spec;
+  return plain[2] === '0' ? `${plain[1]}0.${plain[3]}` : `${plain[1]}${plain[2]}`;
+}
+/** Every package's line, by name in order, so two maps compare by name and line. */
+function lines(specs: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(Object.keys(specs).sort().map((name) => [name, line(specs[name])]));
+}
+
 function buildHint(
   label: string,
   actual: Record<string, string>,
@@ -315,7 +360,7 @@ function buildHint(
 
   for (const [k, v] of Object.entries(actual)) {
     if (!(k in expected)) added.push(`${k}@${v}`);
-    else if (expected[k] !== v) changed.push(`${k}: ${expected[k]} → ${v}`);
+    else if (line(expected[k]) !== line(v)) changed.push(`${k}: ${expected[k]} → ${v}`);
   }
   for (const k of Object.keys(expected)) {
     if (!(k in actual)) removed.push(k);

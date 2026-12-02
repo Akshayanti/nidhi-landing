@@ -405,7 +405,8 @@ export const en = {
    * are still open, and how to report one. The barrier list is a record, so an
    * item is deleted from every catalog when it is fixed and added when one is
    * found. The address in the report sentence is the same in every language and
-   * lives in the component, between `before` and `after`.
+   * lives in the component, between `before` and `after`. So does the address of the
+   * repository's bug report, around `githubLink`.
    */
   accessibility: {
     meta: {
@@ -434,7 +435,7 @@ export const en = {
       keyboard: 'Links, buttons and form fields are designed to be reached with a keyboard; the one you are on is outlined, and every page starts with a link that skips to the main content. Any exception I know of is listed under the barriers below.',
       motion: 'If your device asks for reduced motion, animations and smooth scrolling are switched off.',
       theme: 'There is a light and a dark theme, chosen with the switch at the top of the page or taken from your device.',
-      charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard.',
+      charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard. The loan comparison’s balance chart also has a slider and buttons under it, for moving along the years without pointing at the chart.',
       screenReader: 'In the free tools, a screen reader hears a result in one short sentence once you stop typing, and the help under a box when you reach it.',
       lessons: 'Every lesson opens with a short summary, says how long it takes to read, and is marked with a level, so you can decide what to read before you start.',
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
@@ -444,15 +445,18 @@ export const en = {
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
-      intro: 'This list is up to date as of 28 November 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
+      intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
+      none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
       items: {
-        chartsTouch: 'On a phone, the loan comparison’s balance chart shows the figures for one point per tap: dragging a finger along it scrolls the chart instead of moving between points. The Monte Carlo chart follows a sideways drag.',
+        foldHeadings: 'Some folded sections (the questions at the end of a lesson and on the home page, the older months on What’s changed, and a few folds on the free tools) have their heading inside the fold’s title. Some screen readers, VoiceOver in Safari among them, are reported not to list such headings, so moving through a page by its headings may skip those sections. I have not been able to test this with a screen reader yet.',
       },
     },
     report: {
       before: 'Write to ',
-      between: ' or message ',
-      after: ' on Instagram, with the page and what you were trying to do.',
+      between: ', message ',
+      afterInstagram: ' on Instagram, or ',
+      githubLink: 'open an issue on GitHub',
+      after: ', with the page and what you were trying to do.',
       diagnosis: 'You do not need to share a diagnosis.',
       setting: 'If a setting on the page would help you, tell me which.',
     },

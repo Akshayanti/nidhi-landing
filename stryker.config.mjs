@@ -3,14 +3,16 @@
 // per-test coverage runs only the tests that reach it.
 //
 // Speed (#846): STRYKER_SHARD=<i>/<n> runs one of a scope's n shards, cut
-// between top-level statements (scripts/lib/checks/mutation-shards.mjs), so
+// between top-level statements, and inside the dearest functions between the
+// statements of their bodies (scripts/lib/checks/mutation-shards.mjs), so
 // CI runs a slow scope on several runners at once; stryker.shards.json says
 // how many. Results are kept per shard (incremental mode): a run retests only
 // mutants whose code or tests changed. STRYKER_FORCE=1 (the nightly run)
 // retests everything.
 import { globSync, readFileSync } from 'node:fs';
 import { isSelectedTest } from './scripts/lib/checks/mutation-fingerprint.mjs';
-import { shardPatterns } from './scripts/lib/checks/mutation-shards.mjs';
+import { shardPlan } from './scripts/lib/checks/mutation-shards.mjs';
+import { HOLES_ENV, NAME as SHARD_HOLES } from './scripts/lib/checks/stryker-shard-holes.mjs';
 import { cheapestFirst } from './scripts/lib/checks/mutation-test-order.mjs';
 
 export const SCOPES = {
@@ -70,8 +72,16 @@ const [shard, shardCount] = (process.env.STRYKER_SHARD ?? `1/${SHARDS[scope]}`).
 if (shardCount !== SHARDS[scope]) throw new Error(`${scope} has ${SHARDS[scope]} shard(s) in stryker.shards.json, not ${shardCount}`);
 const files = scopeFiles(scope);
 const name = shardCount === 1 ? scope : `${scope}-${shard}of${shardCount}`;
-// One shard of several: whole-statement ranges. A scope of one shard: every file.
-const mutate = shardCount === 1 ? files : shardPatterns(files, shardCount, shard, undefined, WEIGHTS[scope] ?? null);
+// One shard of several: whole-statement ranges, and inside a function cut
+// between its body's statements, the lines that are another shard's
+// (`holes`, which the shard-holes ignorer keeps Stryker out of, #907). A
+// scope of one shard: every file.
+const plan = shardCount === 1 ? { mutate: files, holes: {} } : shardPlan(files, shardCount, shard, undefined, WEIGHTS[scope] ?? null);
+const { mutate } = plan;
+/** The lines inside this shard's ranges that belong to another shard, per file. */
+export const HOLES = plan.holes;
+// Read by scripts/lib/checks/stryker-shard-holes.mjs in Stryker's own process.
+process.env[HOLES_ENV] = JSON.stringify(HOLES);
 
 export default {
   // The tap runner, made to keep the order of TEST_FILES: alone it runs the
@@ -81,7 +91,9 @@ export default {
   testRunner: 'tap-ordered',
   // Beside it, the reporter that writes which mutants a run ran itself, for
   // the recheck after the run (scripts/lib/checks/stryker-run-plan.mjs).
-  appendPlugins: ['./scripts/lib/checks/stryker-ordered-tap.mjs', './scripts/lib/checks/stryker-run-plan.mjs'],
+  // And the ignorer for the lines of this shard's ranges that are another shard's.
+  appendPlugins: ['./scripts/lib/checks/stryker-ordered-tap.mjs', './scripts/lib/checks/stryker-run-plan.mjs', './scripts/lib/checks/stryker-shard-holes.mjs'],
+  ignorers: [SHARD_HOLES],
   tap: {
     // Tests that read the source as text (the privacy surface, the tool
     // privacy rules) cannot judge a mutant: under Stryker they read the

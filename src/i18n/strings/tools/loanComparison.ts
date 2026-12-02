@@ -577,6 +577,12 @@ export const loanComparisonEn = {
       seriesLineBeyond: '{name}: starts at {amount}, payoff beyond the calculation limit.',
       shownThrough: 'Balance shown through month {month}.',
       swipe: 'Swipe to see the whole chart →',
+      /** The slider and the four step buttons under the chart (#950). */
+      sliderLabel: 'Year',
+      previousYear: 'Previous year',
+      previousMonth: 'Previous month',
+      nextMonth: 'Next month',
+      nextYear: 'Next year',
       groupAria:
         'Balance chart. Use the left and right arrow keys to read each year, with Shift for single months.',
       title: 'Loan balance over time',
@@ -1293,6 +1299,12 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       seriesLineBeyond: '{name}: शुरुआत {amount} से, चुकना गणना की सीमा से आगे।',
       shownThrough: 'बकाया महीना {month} तक दिखाया गया है।',
       swipe: 'पूरा चार्ट देखने के लिए साइड में स्वाइप करें →',
+      /** The slider and the four step buttons under the chart (#950). */
+      sliderLabel: 'साल',
+      previousYear: 'पिछला साल',
+      previousMonth: 'पिछला महीना',
+      nextMonth: 'अगला महीना',
+      nextYear: 'अगला साल',
       groupAria:
         'बकाए का चार्ट। हर साल का आँकड़ा पढ़ने के लिए बाएँ और दाएँ तीर की कुंजियाँ इस्तेमाल करें, और एक-एक महीने के लिए Shift दबाएँ।',
       title: 'समय के साथ लोन का बकाया',
@@ -1961,6 +1973,12 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       seriesLineBeyond: '{name}: empieza en {amount}; su liquidación queda más allá del límite de cálculo.',
       shownThrough: 'Saldo mostrado hasta el mes {month}.',
       swipe: 'Desliza para ver todo el gráfico →',
+      /** The slider and the four step buttons under the chart (#950). */
+      sliderLabel: 'Año',
+      previousYear: 'Año anterior',
+      previousMonth: 'Mes anterior',
+      nextMonth: 'Mes siguiente',
+      nextYear: 'Año siguiente',
       groupAria:
         'Gráfico del saldo pendiente. Usa las flechas izquierda y derecha para leer cada año, y Shift para meses sueltos.',
       title: 'Saldo pendiente del préstamo a lo largo del tiempo',
@@ -2628,6 +2646,12 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       seriesLineBeyond: '{name}: začíná na {amount}, splacení za hranicí výpočtu.',
       shownThrough: 'Zůstatek je zobrazen do měsíce {month}.',
       swipe: 'Přejeďte prstem a uvidíte celý graf →',
+      /** The slider and the four step buttons under the chart (#950). */
+      sliderLabel: 'Rok',
+      previousYear: 'Předchozí rok',
+      previousMonth: 'Předchozí měsíc',
+      nextMonth: 'Další měsíc',
+      nextYear: 'Další rok',
       groupAria:
         'Graf zbývající jistiny. Jednotlivé roky přečtete šipkami doleva a doprava, s klávesou Shift po měsících.',
       title: 'Zbývající jistina úvěru v čase',
@@ -3271,6 +3295,12 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       seriesLineBeyond: '{name}: {amount} पासून सुरू; परतफेड गणनेच्या मर्यादेपलीकडे.',
       shownThrough: 'बाकी कर्ज महिना {month} पर्यंत दाखवले आहे.',
       swipe: 'संपूर्ण आलेख पाहण्यासाठी सरकवा →',
+      /** The slider and the four step buttons under the chart (#950). */
+      sliderLabel: 'वर्ष',
+      previousYear: 'मागील वर्ष',
+      previousMonth: 'मागील महिना',
+      nextMonth: 'पुढील महिना',
+      nextYear: 'पुढील वर्ष',
       groupAria: 'बाकी कर्जाचा आलेख. प्रत्येक वर्ष वाचण्यासाठी डाव्या आणि उजव्या बाणांच्या कळा वापरा; एकेक महिन्यासाठी Shift दाबून ठेवा.',
       title: 'काळानुसार बाकी कर्ज',
       axisYears: 'वर्षे',
