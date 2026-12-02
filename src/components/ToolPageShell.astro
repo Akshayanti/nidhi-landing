@@ -216,6 +216,11 @@ const { locale, breadcrumb, eyebrow, title, lead, useCases, faq, related } = Ast
 .toolp-uses.fold:has(> details[open]) > .toolp-usesHeading::after {
   transform: rotate(-90deg);
 }
+@media print {
+  .toolp-uses > .toolp-usesHeading::after {
+    display: none;
+  }
+}
 .toolp-usesList {
   display: inline-block;
   text-align: start;
