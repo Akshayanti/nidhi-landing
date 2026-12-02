@@ -374,18 +374,12 @@ export default function MultiCurrencyNetWorth({
   }, [defaultCurrency, sharedRedacted, leaveSharedView]);
 
   const removeRow = useCallback((index: number) => {
-    // Counted as addRow counts: two removes handled before the page redraws
-    // would both see the old length and could take the last row away. And
-    // only a row that is still there counts: a second press on the last
-    // row's button, before the redraw, names a row the first has taken, so
-    // it removes nothing and must not be counted (council, Codex, Dec 2 2026).
-    if (rowCount.current <= 1 || index >= rowCount.current) return;
-    rowCount.current -= 1;
+    if (rows.length <= 1) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
     setRows((prev) => prev.filter((_, i) => i !== index));
-    track('free_multi_currency_net_worth_asset_removed', { count: rowCount.current });
-  }, [sharedRedacted, leaveSharedView]);
+    track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
+  }, [rows.length, sharedRedacted, leaveSharedView]);
 
   // ---- CSV upload ----
 
