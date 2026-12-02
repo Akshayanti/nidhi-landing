@@ -88,6 +88,20 @@ describe('the net worth calculator on its page: the edges', () => {
     assert.deepEqual(formRows(), [['', '', 'EUR', 'asset']]);
   });
 
+  it('once the example is gone, by the reset or by "Clear example", a row typed to read like one of its rows is the reader\'s own', () => {
+    const e = island.example;
+    for (const gone of ['reset', 'clear'] as const) {
+      arriveWith(undefined);
+      const view = mount();
+      fireEvent.click(exampleButton()!);
+      fireEvent.click(gone === 'reset' ? resetButton() : clearExampleButton()!);
+      assert.deepEqual(formRows(), [['', '', 'EUR', 'asset']], gone);
+      fillRow(1, { name: e.savings, value: '12000' });
+      none('.mcnw-exampleNote');
+      view.unmount();
+    }
+  });
+
   it('a page that goes before its next frame leaves nothing behind to fail: after the example, and after "Go to the row"', async () => {
     const first = mount();
     fireEvent.click(exampleButton()!);

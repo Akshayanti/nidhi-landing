@@ -330,11 +330,11 @@ export default function MultiCurrencyNetWorth({
     setIsReadOnlyView(false);
     // Stryker disable next-line CallExpression: equivalent. The positions are read only in a shared view, and nothing starts one again after the page has loaded, so what is left here is never read.
     setSharedPositions(null);
-    // Stryker disable next-line BooleanLiteral: equivalent. Read beside `isReadOnlyView`, which stays false from here on, and to decide whether an edit calls this function again, which then changes nothing: every other value it sets is already set, and stays so.
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read beside `isReadOnlyView`, which stays false from here on, and to decide whether an edit calls this function again, which then changes nothing: every other value it sets is already set, and stays so.
     setSharedRedacted(false);
     // Stryker disable next-line CallExpression: equivalent. The count is read only in a shared view, and nothing starts one again after the page has loaded, so what is left here is never read.
     setSharedUnreadable(0);
-    // Stryker disable next-line BooleanLiteral: equivalent. Read only in a shared view, and nothing starts one again after the page has loaded, so what is set here is never read.
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only in a shared view, and nothing starts one again after the page has loaded, so what is set here is never read.
     setSharedInDoubt(false);
     setRefused(null);
   },
@@ -436,7 +436,6 @@ export default function MultiCurrencyNetWorth({
   const applyCsvRows = useCallback((newRows: AssetRow[]) => {
     // The form always has a row.
     const padded = newRows.length < 1
-      // Stryker disable next-line ArrayDeclaration,ObjectLiteral,StringLiteral: unreachable. Both callers pass the rows of a file that had at least one (handleCsvFile checks `parsed.length > 0` before it calls this or asks to confirm), so no blank row is ever made here.
       ? [{ name: '', value: '', currency: defaultCurrency, type: 'asset' as const }]
       : newRows;
     leaveSharedView();
@@ -446,7 +445,7 @@ export default function MultiCurrencyNetWorth({
     // were loaded: a file that was only partly read must not look whole.
     track('free_multi_currency_net_worth_csv_uploaded', { count: newRows.length });
   },
-  // Stryker disable next-line ArrayDeclaration: equivalent. `leaveSharedView` never changes, and `defaultCurrency` is used only for the blank row above, which is never made, so an older copy of this callback does the same.
+  // Stryker disable next-line ArrayDeclaration: equivalent. `leaveSharedView` never changes, and `defaultCurrency` is used only for the blank row above, which is never made (both callers pass the rows of a file that had at least one), so an older copy of this callback does the same.
   [defaultCurrency, leaveSharedView]);
 
   const confirmCsvOverwrite = useCallback(() => {
@@ -482,7 +481,7 @@ export default function MultiCurrencyNetWorth({
     if (!canShare) return;
     setShareUrl('');
     setCopied(false);
-    // Stryker disable next-line BooleanLiteral: equivalent. Read only while a copied address is shown, and there is none after this; every copy that shows one sets this again.
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only while a copied address is shown, and there is none after this; every copy that shows one sets this again.
     setCopyFailed(false);
     // Stryker disable next-line StringLiteral: equivalent. A notice whose count is 0 is never said (useNotice in toolShared.tsx), and every copy gives the notice its own words.
     setShareNotice({ text: '', n: 0 });
@@ -597,9 +596,9 @@ export default function MultiCurrencyNetWorth({
 
   const goToRow = (index: number) => {
     setShareModalOpen(false);
-    // Stryker disable next-line StringLiteral: equivalent. Only the share dialog reads this; it has just closed, and opening it again empties this first.
+    // Stryker disable next-line StringLiteral,CallExpression: equivalent, set to other words or left as it was. Only the share dialog reads this; it has just closed, and opening it again empties this first.
     setShareUrl('');
-    // Stryker disable next-line BooleanLiteral: equivalent. Only the share dialog reads this; it has just closed, and opening it again sets this false first.
+    // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Only the share dialog reads this; it has just closed, and opening it again sets this false first.
     setCopied(false);
     // After the dialog has handed focus back to what opened it.
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
@@ -932,7 +931,6 @@ export default function MultiCurrencyNetWorth({
           copyFailed={copyFailed}
           shareUrl={shareUrl}
           onCopy={copyShareLinkFromModal}
-          // Stryker disable next-line StringLiteral: equivalent. Only the share dialog reads the address; it closes here, and opening it again empties the address first.
           onClose={() => { setShareModalOpen(false); setShareUrl(''); setCopied(false); }}
           strings={strings}
         />
@@ -1224,7 +1222,6 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
           <span className={`mcnw-totalLabel${partial ? ' mcnw-totalLabel--partial' : ''}`}>{totalWord}</span>
           <span className="mcnw-totalValue mcnw-totalValue--hidden">{strings.results.hidden}</span>
         </div>
-      // Stryker disable next-line LogicalOperator: equivalent. Amounts are shown here, so the label is a formatted amount when the rates are usable and null when they are not: the two are true together or false together.
       ) : ratesUsable && totalLabel ? (
         <div className="mcnw-total">
           <span className={`mcnw-totalLabel${partial ? ' mcnw-totalLabel--partial' : ''}`}>{totalWord}</span>
