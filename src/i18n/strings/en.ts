@@ -435,7 +435,7 @@ export const en = {
       keyboard: 'Links, buttons and form fields are designed to be reached with a keyboard; the one you are on is outlined, and every page starts with a link that skips to the main content. Any exception I know of is listed under the barriers below.',
       motion: 'If your device asks for reduced motion, animations and smooth scrolling are switched off.',
       theme: 'There is a light and a dark theme, chosen with the switch at the top of the page or taken from your device.',
-      charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard.',
+      charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard. The loan comparison’s balance chart also has a slider and buttons under it, for moving along the years without pointing at the chart.',
       screenReader: 'In the free tools, a screen reader hears a result in one short sentence once you stop typing, and the help under a box when you reach it.',
       lessons: 'Every lesson opens with a short summary, says how long it takes to read, and is marked with a level, so you can decide what to read before you start.',
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
@@ -446,9 +446,7 @@ export const en = {
     },
     barriers: {
       intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
-      items: {
-        chartsTouch: 'On a phone, the loan comparison’s balance chart shows the figures for one point per tap: dragging a finger along it scrolls the chart instead of moving between points. The Monte Carlo chart follows a sideways drag.',
-      },
+      none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
     },
     report: {
       before: 'Write to ',

@@ -17,7 +17,7 @@
 import '../../test/dom.ts';
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { loanComparisonEn } from '../i18n/strings/tools/loanComparison.ts';
 import { exportEn } from '../i18n/strings/tools/export.ts';
 import { CHART_SERIES } from '../styles/palette.ts';
@@ -95,6 +95,8 @@ let drawing = { left: 0, top: 0, width: 760 };
 let figureBox = { left: 0, top: 0, width: 760 };
 /** The read-out card's size. */
 let card = { width: 0, height: 0 };
+/** How much of the sideways scroller is in view. */
+let scrollerWidth = 0;
 /** The reader's text size. */
 let rootSize = '16px';
 /** The width of the gridline amounts as drawn, or null where the browser has not drawn them. */
@@ -118,6 +120,7 @@ beforeEach(() => {
   drawing = { left: 0, top: 0, width: 760 };
   figureBox = { left: 0, top: 0, width: 760 };
   card = { width: 0, height: 0 };
+  scrollerWidth = 0;
   rootSize = '16px';
   amountWidth = null;
   wordWidths = {};
@@ -138,7 +141,7 @@ beforeEach(() => {
   };
   standIn(window.HTMLElement.prototype, 'offsetWidth', function () { return this.classList.contains('chart-readout') ? card.width : 0; });
   standIn(window.HTMLElement.prototype, 'offsetHeight', function () { return this.classList.contains('chart-readout') ? card.height : 0; });
-  standIn(window.Element.prototype, 'clientWidth', function () { return this.tagName === 'FIGURE' ? figureBox.width : 0; });
+  standIn(window.Element.prototype, 'clientWidth', function () { return this.tagName === 'FIGURE' ? figureBox.width : this.classList.contains('lc-chartScroll') ? scrollerWidth : 0; });
 });
 afterEach(() => {
   cleanup();
@@ -1120,5 +1123,257 @@ describe('the balance chart, the title of its years axis', () => {
     // Unmeasured, the words are taken at 0.6 of their height a letter: both fit one line.
     wordWidths = {};
     assert.deepEqual(texts(titleOf(draw([YEAR], { strings: titled('Years elapsed') })), 'tspan'), ['Years elapsed']);
+  });
+});
+
+// The slider and the four step buttons under the chart (#950): on a phone a
+// sideways drag scrolls this chart, so without them a finger read it one tap
+// at a time.
+describe('the balance chart, read with the slider and the step buttons', () => {
+  const slider = (root: Element) => one(root, '.lc-chartSteps input[type="range"]') as HTMLInputElement;
+  const steps = (root: Element) => all(root, '.lc-chartStepRow > button') as HTMLButtonElement[];
+  const step = (root: Element, name: string) => {
+    const found = steps(root).filter((b) => b.textContent === name);
+    assert.equal(found.length, 1, name);
+    return found[0];
+  };
+  const click = (root: Element, name: string) => fireEvent.click(step(root, name));
+  const on = (root: Element, type: 'pointerDown' | 'pointerMove' | 'pointerUp', clientX: number, pointerType: string) =>
+    fireEvent[type](chartOf(root), { clientX, clientY: 0, pointerType, pointerId: 1 });
+  const slide = (root: Element, to: number) => fireEvent.change(slider(root), { target: { value: String(to) } });
+  const off = (root: Element) => steps(root).filter((b) => b.disabled).map((b) => b.textContent);
+  /** The sideways scroller, standing where the test puts it: jsdom scrolls nothing. */
+  function scrollerOf(root: Element, left: number) {
+    const el = one(root, '.lc-chartScroll') as HTMLElement;
+    Object.defineProperty(el, 'scrollLeft', { configurable: true, writable: true, value: left });
+    return el;
+  }
+
+  it('sit under the chart, outside what scrolls: a slider with a stop per year and four named buttons', () => {
+    const root = draw([YEAR, LONGER]);
+    const controls = one(root, 'figure.lc-balanceFigure > .lc-chartSteps');
+    assert.ok(one(root, '.lc-chartScroll').contains(controls) === false);
+    assert.ok(one(root, '.lc-chartScroll').compareDocumentPosition(controls) & 4, 'after the chart');
+    // Thirty months: the years 0, 1 and 2, and a last stop at the end.
+    const range = slider(root);
+    assert.deepEqual([range.min, range.max, range.step, range.value], ['0', '3', '1', '0']);
+    assert.equal(range.closest('label')!.textContent, 'Year');
+    assert.equal(range.getAttribute('aria-valuetext'), 'Start');
+    assert.deepEqual(steps(root).map((b) => [b.textContent, b.type, b.disabled]), [
+      ['Previous year', 'button', false], ['Previous month', 'button', false], ['Next month', 'button', false], ['Next year', 'button', false],
+    ]);
+    // Nothing is picked until one of them is used.
+    assert.ok(readout(root) === null);
+    assert.equal(said(root), '');
+    // A loan of whole years has no extra stop.
+    cleanup();
+    assert.equal(slider(draw([DECADE])).max, '10');
+    cleanup();
+    assert.equal(slider(draw([HALF_YEAR])).max, '1');
+  });
+
+  it('step a month or a year at a time, from the start going forward, and stop at the ends', () => {
+    const root = draw([YEAR, LONGER]);
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.equal(said(root), 'Start. Credit union: €1,200 left, €0 interest. Town bank: €3,000 left, €0 interest.');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Month 1');
+    assert.deepEqual(off(root), []);
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 1, month 1');
+    assert.deepEqual(readout(root)!.rows, ['Credit union: Paid off, €0 interest', 'Town bank: €1,700 left, €0 interest']);
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Year 1');
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2');
+    // Six months are left: a further year stops at the end, and the way on is closed.
+    click(root, 'Next year');
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.deepEqual(off(root), ['Next month', 'Next year']);
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Year 1, month 6');
+    assert.deepEqual(off(root), []);
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Month 6');
+    // Less than a year from the start: a year back stops there.
+    click(root, 'Previous year');
+    assert.equal(readout(root)!.title, 'Start');
+    assert.deepEqual(off(root), ['Previous year', 'Previous month']);
+    click(root, 'Next month');
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Start');
+  });
+
+  it('start from the end going back, as the left arrow does', () => {
+    const month = draw([YEAR, LONGER]);
+    click(month, 'Previous month');
+    assert.equal(readout(month)!.title, 'Year 2, month 6');
+    assert.deepEqual(off(month), ['Next month', 'Next year']);
+    click(month, 'Previous month');
+    assert.equal(readout(month)!.title, 'Year 2, month 5');
+    cleanup();
+    const year = draw([YEAR, LONGER]);
+    click(year, 'Previous year');
+    assert.equal(readout(year)!.title, 'Year 2, month 6');
+    cleanup();
+    const forward = draw([YEAR, LONGER]);
+    click(forward, 'Next year');
+    assert.equal(readout(forward)!.title, 'Start');
+  });
+
+  it('the slider picks the start of a year, and the loan\'s end at its last stop', () => {
+    const root = draw([YEAR, LONGER]);
+    slide(root, 1);
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(slider(root).value, '1');
+    slide(root, 2);
+    assert.equal(readout(root)!.title, 'Year 2');
+    slide(root, 3);
+    assert.equal(readout(root)!.title, 'Year 2, month 6');
+    assert.equal(slider(root).value, '3');
+    assert.deepEqual(off(root), ['Next month', 'Next year']);
+    slide(root, 0);
+    assert.equal(readout(root)!.title, 'Start');
+    assert.equal(slider(root).value, '0');
+  });
+
+  it('the thumb follows the buttons, the keys and a tap: at the picked month\'s year, and at the last stop only for the last month', () => {
+    const root = draw([YEAR, LONGER]);
+    press(root, 'End');
+    assert.equal(slider(root).value, '3', 'month 30 of 30');
+    click(root, 'Previous month');
+    assert.equal(slider(root).value, '2', 'month 29');
+    click(root, 'Previous year');
+    assert.equal(slider(root).value, '1', 'month 17');
+    for (let i = 0; i < 5; i++) click(root, 'Previous month');
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(slider(root).value, '1', 'month 12');
+    click(root, 'Previous month');
+    assert.equal(slider(root).value, '0', 'month 11');
+    press(root, 'Home');
+    assert.equal(slider(root).value, '0');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(slider(root).value, '0', 'nothing picked');
+    // A loan of whole years: the last month is its last year's stop either way.
+    cleanup();
+    const decade = draw([DECADE]);
+    press(decade, 'End');
+    assert.equal(slider(decade).value, '10');
+    click(decade, 'Previous month');
+    assert.equal(slider(decade).value, '9');
+  });
+
+  it('says a change once: the slider speaks for itself while it has focus, the status region otherwise', () => {
+    const root = draw([YEAR, LONGER]);
+    const year1 = 'Year 1. Credit union: Paid off, €0 interest. Town bank: €1,800 left, €0 interest.';
+    fireEvent.focus(slider(root));
+    slide(root, 1);
+    assert.equal(slider(root).getAttribute('aria-valuetext'), year1);
+    assert.equal(said(root), '', 'the status region is quiet under the slider');
+    assert.equal(readout(root)!.title, 'Year 1');
+    // Focus moves on to a button: the read-out stays, and the status region speaks again.
+    fireEvent.blur(slider(root), { relatedTarget: step(root, 'Next month') });
+    assert.equal(readout(root)!.title, 'Year 1');
+    assert.equal(said(root), year1);
+    click(root, 'Next month');
+    assert.equal(said(root), 'Year 1, month 1. Credit union: Paid off, €0 interest. Town bank: €1,700 left, €0 interest.');
+    assert.equal(slider(root).getAttribute('aria-valuetext'), said(root));
+  });
+
+  it('keeps the read-out while focus moves between the chart and its controls, and closes it when focus leaves them', () => {
+    const root = draw([YEAR, LONGER]);
+    press(root, 'Home');
+    fireEvent.blur(boxOf(root), { relatedTarget: slider(root) });
+    assert.equal(readout(root)!.title, 'Start');
+    fireEvent.blur(slider(root), { relatedTarget: boxOf(root) });
+    assert.equal(readout(root)!.title, 'Start');
+    const outside = document.body.appendChild(document.createElement('button'));
+    fireEvent.blur(step(root, 'Next year'), { relatedTarget: outside });
+    assert.ok(readout(root) === null);
+    outside.remove();
+    click(root, 'Next month');
+    fireEvent.blur(step(root, 'Next month'));
+    assert.ok(readout(root) === null);
+  });
+
+  // The drawing is 600 px wide in a scroller that shows 300 of it, so a month
+  // m of 120 is at xOf(m, 120, left) × 600 / 760 px, where `left` is the
+  // margin the amounts take. The amounts pinned over the left cover that
+  // margin, left × 600 / 760 px, and 24 px of room is kept.
+  it('scroll the chart, by the least that shows the picked month, and never for a tap or the reader\'s own scroll', () => {
+    drawing = { left: 0, top: 0, width: 600 };
+    scrollerWidth = 300;
+    const root = draw([DECADE]);
+    const scroller = scrollerOf(root, 0);
+    const left = num(one(root, 'rect.lc-plotBg'), 'x');
+    assert.equal(num(one(root, 'svg.lc-yPin'), 'viewBox').toString(), 'NaN', 'the pinned amounts are drawn');
+    assert.equal(one(root, 'svg.lc-yPin').getAttribute('viewBox')!.split(' ')[2], String(left));
+    const px = (month: number) => (xOf(month, 120, left) * 600) / 760;
+    click(root, 'Next month');
+    assert.equal(scroller.scrollLeft, 0, 'the start is in view');
+    slide(root, 5);
+    near(scroller.scrollLeft, px(60) - 300 + 24, 'month 60 comes in from the right');
+    assert.ok(scroller.scrollLeft > 30, 'it moved');
+    // The reader scrolls, then taps a point: the chart stays where they put it.
+    scroller.scrollLeft = 7;
+    on(root, 'pointerDown', 560, 'touch');
+    on(root, 'pointerUp', 560, 'touch');
+    assert.equal(readout(root)!.title, 'Year 9, month 8');
+    assert.equal(scroller.scrollLeft, 7);
+    on(root, 'pointerMove', 560, 'mouse');
+    assert.equal(scroller.scrollLeft, 7);
+    press(root, 'End');
+    near(scroller.scrollLeft, (732 * 600) / 760 - 300 + 24, 'the end, by a key');
+    press(root, 'Home');
+    assert.equal(scroller.scrollLeft, 0);
+    // Scrolled past it: back just far enough to clear the pinned amounts.
+    scroller.scrollLeft = 200;
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.title, 'Year 1');
+    near(scroller.scrollLeft, px(12) - (left * 600) / 760 - 24, 'month 12 comes in from the left');
+    assert.ok(scroller.scrollLeft > 0 && scroller.scrollLeft < 100, 'it moved back, not to the start');
+    const stood = scroller.scrollLeft;
+    click(root, 'Next month');
+    assert.equal(scroller.scrollLeft, stood, 'a month in view moves nothing');
+    scroller.scrollLeft = 150;
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.ok(readout(root) === null);
+    assert.equal(scroller.scrollLeft, 150, 'closing the read-out moves nothing');
+  });
+
+  it('with the amounts inside the plot, nothing is pinned over it to clear', () => {
+    // As in "moves the amounts inside the plot": the plot runs from 32 to 732,
+    // drawn at half size, so month 2 of 12 is at (32 + 700 × 2 / 12) / 2 = 74.33 px.
+    rootSize = '32px';
+    drawing = { left: 0, top: 0, width: 380 };
+    amountWidth = 250;
+    scrollerWidth = 150;
+    const root = draw([YEAR]);
+    assert.equal(root.querySelector('svg.lc-yPin'), null);
+    const scroller = scrollerOf(root, 0);
+    click(root, 'Next month');
+    click(root, 'Next month');
+    scroller.scrollLeft = 200;
+    click(root, 'Next month');
+    assert.equal(readout(root)!.title, 'Month 2');
+    near(scroller.scrollLeft, 74.3333 - 24, 'month 2');
+  });
+
+  it('a pick in the very update that leaves nothing to draw scrolls nothing and breaks nothing', () => {
+    const chart = (results: LoanResult[]) => (
+      <AmountLocaleContext.Provider value={null}>
+        <ChartWordsContext.Provider value={tools.export.chart}>
+          <BalanceChart results={results} colors={COLOURS} vendorNames={NAMES} currency="EUR" strings={island} />
+        </ChartWordsContext.Provider>
+      </AmountLocaleContext.Provider>
+    );
+    const { container, rerender } = render(chart([YEAR]));
+    act(() => {
+      fireEvent.click(step(container, 'Next month'));
+      rerender(chart([REFUSED]));
+    });
+    assert.equal(one(container, 'p.lc-chartEmpty').textContent, words.empty);
   });
 });

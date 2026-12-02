@@ -354,7 +354,7 @@ export const es: Dict = {
       keyboard: 'Los enlaces, los botones y los campos de los formularios están diseñados para llegar a ellos con el teclado, el elemento en el que estás aparece resaltado y cada página empieza con un enlace que salta al contenido principal. Cualquier excepción que conozca aparece en las barreras de abajo.',
       motion: 'Si tu dispositivo pide movimiento reducido, las animaciones y el desplazamiento suave se desactivan.',
       theme: 'Hay un tema claro y uno oscuro, que se elige con el selector de la parte superior de la página o se toma de tu dispositivo.',
-      charts: 'En las herramientas gratuitas, las líneas de un gráfico se distinguen por su trazo además de por el color, y los gráficos se pueden leer con el teclado.',
+      charts: 'En las herramientas gratuitas, las líneas de un gráfico se distinguen por su trazo además de por el color, y los gráficos se pueden leer con el teclado. El gráfico del saldo del comparador de préstamos tiene además un control deslizante y botones debajo, para avanzar por los años sin señalar el gráfico.',
       screenReader: 'En las herramientas gratuitas, un lector de pantalla oye el resultado en una frase breve cuando dejas de escribir, y la ayuda de cada campo al llegar a él.',
       lessons: 'Cada lección empieza con un resumen breve, dice cuánto se tarda en leerla e indica su nivel, para que puedas decidir qué leer antes de empezar.',
       languages: 'Las páginas propias del sitio están en cinco idiomas. Las lecciones están solo en inglés.',
@@ -365,9 +365,7 @@ export const es: Dict = {
     },
     barriers: {
       intro: 'Esta lista está al día a 2 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
-      items: {
-        chartsTouch: 'En un teléfono, el gráfico del saldo del comparador de préstamos muestra las cifras de un punto por cada toque: arrastrar el dedo sobre él desplaza el gráfico en lugar de pasar de un punto a otro. El gráfico del simulador Monte Carlo sí sigue el dedo hacia los lados.',
-      },
+      none: 'Hoy no hay ninguna en la lista. Eso quiere decir que no conozco ninguna, no que el sitio no tenga ninguna: si algo te estorba, cuéntamelo abajo.',
     },
     report: {
       before: 'Escribe a ',

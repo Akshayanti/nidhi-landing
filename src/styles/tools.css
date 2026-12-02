@@ -3890,6 +3890,33 @@ legend.lc-fieldLabel--required {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* The slider and step buttons under the balance chart (#950). */
+.lc-chartSteps {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+.lc-chartYear {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+.lc-chartYearSlider {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+/* Four across where they fit, two and two on a phone, one a row at the largest text. */
+.lc-chartStepRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr));
+  gap: var(--space-2);
+}
+.lc-chartStep {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .lc-chartHint {
   margin: var(--space-2) 0 0;
   font-size: var(--text-small);

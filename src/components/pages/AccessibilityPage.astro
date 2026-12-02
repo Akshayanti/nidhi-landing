@@ -29,6 +29,11 @@ const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
 // The repository's bug report (.github/ISSUE_TEMPLATE/bug_report.md).
 const issueUrl = 'https://github.com/Akshayanti/nidhi-landing/issues/new?template=bug_report.md';
 
+// The open barriers, one line each, from `barriers.items` in the catalogs.
+// The list is empty at times (as on Dec 2 2026, #950): the catalogs then have
+// no `items`, and the page says so with `barriers.none`.
+const openBarriers: string[] = Object.values((page.barriers as { items?: Record<string, string> }).items ?? {});
+
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -77,9 +82,9 @@ const breadcrumbSchema = {
 
         <h2 id="barriers">{page.sections.barriers}</h2>
         <p>{page.barriers.intro}</p>
-        <ul>
-          {Object.values(page.barriers.items).map((line) => <li>{line}</li>)}
-        </ul>
+        {openBarriers.length > 0
+          ? <ul>{openBarriers.map((line) => <li>{line}</li>)}</ul>
+          : <p>{page.barriers.none}</p>}
 
         <h2 id="report">{page.sections.report}</h2>
         <p>
