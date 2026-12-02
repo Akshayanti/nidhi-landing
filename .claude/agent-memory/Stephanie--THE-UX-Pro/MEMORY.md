@@ -39,3 +39,4 @@
 - [Info load review 29 Nov](info-load-review-2026-11-29.md) — uses list pushes first field below fold (nw, loan, inflation); open caveat walls; MC can't-see pattern; probe recipe
 - [Sign-up pass sign-off 29 Nov](signup-pass-signoff-2026-11-29.md) — first fields now on screen; lang="en" link holds translated "(read)"; theme key nidhi-theme-mode
 - [Newsletter panel 29 Nov](newsletter-panel-review-2026-11-29.md) — tint drops teal to 4.82 dark, danger 4.98 light; stray } after removed @media; endpoint intercept
+- [A11y page currency 2 Dec](a11y-page-currency-2026-12-02.md) — after #944 page still true; heading-in-summary spread (unverified); charts keyboard line literal for loan/MC only

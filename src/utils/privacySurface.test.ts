@@ -192,6 +192,7 @@ const EXPECTED_HOSTS: Record<string, 'request' | 'link'> = {
   'data.worldbank.org': 'link',
   'datacatalog.worldbank.org': 'link', // the World Bank's monthly index, inflation calculator
   'docs.google.com': 'link', // the volunteer form
+  'github.com': 'link', // the form for reporting a barrier, Accessibility page
   'posthog.com': 'link',
   'rpc.cfainstitute.org': 'link',
   'wa.me': 'link', // share a lesson on WhatsApp

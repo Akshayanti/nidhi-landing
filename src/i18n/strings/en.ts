@@ -405,7 +405,8 @@ export const en = {
    * are still open, and how to report one. The barrier list is a record, so an
    * item is deleted from every catalog when it is fixed and added when one is
    * found. The address in the report sentence is the same in every language and
-   * lives in the component, between `before` and `after`.
+   * lives in the component, between `before` and `after`. So does the address of the
+   * GitHub issue form, around `githubLink`.
    */
   accessibility: {
     meta: {
@@ -444,7 +445,7 @@ export const en = {
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
-      intro: 'This list is up to date as of 28 November 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
+      intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
       items: {
         chartsTouch: 'On a phone, the loan comparison’s balance chart shows the figures for one point per tap: dragging a finger along it scrolls the chart instead of moving between points. The Monte Carlo chart follows a sideways drag.',
       },
@@ -453,6 +454,9 @@ export const en = {
       before: 'Write to ',
       between: ' or message ',
       after: ' on Instagram, with the page and what you were trying to do.',
+      githubBefore: 'If you use GitHub, you can also ',
+      githubLink: 'report a barrier there',
+      githubAfter: '. The form files it as an accessibility bug for you. Reports there are public, so leave out anything you would rather not share with everyone.',
       diagnosis: 'You do not need to share a diagnosis.',
       setting: 'If a setting on the page would help you, tell me which.',
     },

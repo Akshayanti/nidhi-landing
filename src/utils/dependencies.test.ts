@@ -87,7 +87,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   '@testing-library/user-event': '14.6.13',
   // Types for test/dom.ts, which `astro check` and `tsc` read.
   '@types/jsdom': '30.0.0',
-  '@types/react': '^19.3.1',
+  '@types/react': '^19.3.3',
   '@types/react-dom': '^19.3.0',
   // The accessibility pass of scripts/smoke-pages.mjs: injected into the
   // test browser, never into a page a visitor is served. Pinned exactly: it
@@ -99,10 +99,10 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   'github-slugger': '^2.0.0',
   // The test browser of the component tests (test/dom.ts). Pinned exactly.
   jsdom: '31.0.1',
-  puppeteer: '^25.18.1',
+  puppeteer: '^25.19.0',
   // Imported by scripts/render-logo-with-url.mjs. It was there only because
   // astro lists it as optional, so an astro update could have removed it.
-  sharp: '^0.35.5',
+  sharp: '^0.35.6',
   // Pinned exactly: it runs the test suite in CI, so a new version should
   // arrive as a reviewed bump, not be downloaded fresh on every run.
   tsx: '4.23.15',
@@ -120,7 +120,7 @@ const EXPECTED_NODE_ENGINE = '>=24.0.0';
 // the control: flipping a `false` to `true`, or approving a package without
 // pinning the version whose script was read, has to be changed here too.
 const EXPECTED_ALLOW_SCRIPTS: Record<string, boolean> = {
-  'puppeteer@25.18.1': true,
+  'puppeteer@25.19.0': true,
   esbuild: false,
   fsevents: false,
 };

@@ -40,6 +40,21 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-02',
+    items: [
+      {
+        id: 'a11y-report-on-github',
+        text: {
+          en: "The Accessibility page now gives a third way to tell me about a barrier: if you use GitHub, a form there files your report as an accessibility bug. Email and Instagram work as before.",
+          hi: "सुगम्यता वाला पेज अब रुकावट बताने का तीसरा रास्ता भी देता है: अगर आप GitHub इस्तेमाल करते हैं, तो वहाँ का एक फ़ॉर्म आपकी रिपोर्ट को सुगम्यता की गड़बड़ी के रूप में दर्ज कर देता है। ईमेल और Instagram पहले की तरह चलते हैं।",
+          es: "La página de Accesibilidad ofrece ahora una tercera forma de avisarme de una barrera: si usas GitHub, un formulario registra allí tu aviso como un error de accesibilidad. El correo e Instagram siguen como antes.",
+          cs: "Stránka Přístupnost teď nabízí třetí způsob, jak mi dát vědět o\u00a0překážce: pokud používáte GitHub, tamní formulář zařadí hlášení jako chybu přístupnosti. E-mail i\u00a0Instagram fungují jako dřív.",
+          mr: "सुलभतेचे पान आता अडथळा कळवण्याचा तिसरा मार्गही देते: तुम्ही GitHub वापरत असाल, तर तिथला एक फॉर्म तुमची नोंद सुलभतेतील त्रुटी म्हणून दाखल करतो. ईमेल आणि Instagram पूर्वीप्रमाणेच चालतात.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-29',
     items: [
       {

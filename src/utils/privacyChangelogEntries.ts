@@ -26,6 +26,17 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 2, 2026',
+    iso: '2026-12-02',
+    material: false,
+    summary: 'The Accessibility page gains a link to a form on GitHub, as a third way to report a barrier beside email and Instagram. It contacts GitHub only if you follow it. Nothing new is stored or sent by this site, and the notice\'s text is unchanged.',
+    details: [
+      'Accessibility page, in every language: a new sentence under "Tell me about a barrier" links to a form in this site\'s public code repository on GitHub (github.com). It is a plain link: your browser contacts GitHub only if you follow it, it is opened with no referrer, and no script, embed, icon or other request to GitHub is added to any page.',
+      'What you write in that form is not sent to this site. It is posted on GitHub under your GitHub account, where anyone can read it, and it is held by GitHub under its own terms; the page says so beside the link. Email and Instagram work as before for anyone who would rather not write in public.',
+      'The link carries no click label: with consent, a click on it is recorded like any unlabelled click, by the kind of element and its position only. No analytics event, property or click label was added or renamed, and nothing about cookies or browser storage changed.',
+    ],
+  },
+  {
     date: 'Nov 29, 2026',
     iso: '2026-11-29',
     material: false,

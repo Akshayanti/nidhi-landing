@@ -348,7 +348,7 @@ export const cs: Dict = {
       limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tento seznam je aktuální k\u00a028. listopadu 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
+      intro: 'Tento seznam je aktuální k\u00a02. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
       items: {
         chartsTouch: 'Na telefonu ukáže graf zůstatku ve srovnání úvěrů na jedno klepnutí údaje jednoho bodu: tažením prstu po něm se graf posouvá, místo aby se přecházelo mezi body. Graf simulátoru Monte Carlo tažení prstem do stran sleduje.',
       },
@@ -357,6 +357,9 @@ export const cs: Dict = {
       before: 'Napište na ',
       between: ' nebo pošlete zprávu účtu ',
       after: ' na Instagramu a napište, o kterou stránku jde a co se vám nedařilo.',
+      githubBefore: 'Pokud používáte GitHub, můžete překážku ',
+      githubLink: 'nahlásit i\u00a0tam',
+      githubAfter: '. Formulář je v\u00a0angličtině a\u00a0hlášení zařadí jako chybu přístupnosti. Hlášení jsou tam veřejná, proto vynechte vše, co nechcete sdílet se všemi.',
       diagnosis: 'Diagnózu sdílet nemusíte.',
       setting: 'Pokud by vám pomohlo nějaké nastavení na stránce, napište mi které.',
     },

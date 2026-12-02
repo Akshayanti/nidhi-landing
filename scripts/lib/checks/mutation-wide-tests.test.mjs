@@ -52,6 +52,8 @@ describe('the test files that depend on everything', () => {
     for (const test of [
       'src/utils/shared/toolPrivacy.keys.test.ts', 'src/utils/shared/cleanElements.test.ts', 'src/i18n/strings/catalog.test.ts', 'src/utils/shared/jsonForScript.test.ts',
       'src/utils/inflation/history.test.ts', 'src/utils/shared/formReply.test.ts', 'src/utils/shared/tokenGuard.test.ts', 'src/utils/shared/settle.test.ts',
+      // The three #904 left tied to everything, untied in #907.
+      'src/components/nav.test.ts', 'src/utils/shared/cleanUrls.test.ts', 'src/utils/shared/headerKeyboard.test.ts',
     ]) {
       assert.ok(tracked.includes(test), test);
       assert.deepEqual(graph.dependencies(test).all, [], test);
@@ -77,6 +79,9 @@ describe('the test files that depend on everything', () => {
       'src/utils/shared/tokenGuard.test.ts': 'src/pages/unsubscribe.astro',
       'src/utils/shared/formReply.test.ts': 'src/components/WaitlistSection.astro',
       'src/utils/inflation/history.test.ts': 'src/pages/data/inflation-history.json.ts',
+      'src/components/nav.test.ts': 'src/components/nav.ts',
+      'src/utils/shared/cleanUrls.test.ts': 'src/utils/shared/cleanUrls.js',
+      'src/utils/shared/headerKeyboard.test.ts': 'src/utils/shared/themeToggle.js',
     };
     for (const [test, file] of Object.entries(cases)) {
       assert.ok(tracked.includes(file), file);

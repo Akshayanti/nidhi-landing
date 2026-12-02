@@ -26,9 +26,25 @@ const ORIGIN = 'https://nidhi.today';
 
 type Win = Record<string, any>;
 
+/**
+ * What the script is given for `URL` and `URLSearchParams`: a function that
+ * builds the real thing. `new PageURL(a, b)` gives back the `URL` it made, so
+ * the script works on real addresses, and the classes themselves are never
+ * handed on as values. A class passed around is a read the mutation cache's
+ * dependency analysis cannot follow (mutation-deps.mjs), and this file would
+ * then be tested again on every change to any file (#907).
+ */
+function PageURL(input: string, base?: string): URL {
+  return new URL(input, base);
+}
+function PageURLSearchParams(init?: string): URLSearchParams {
+  return new URLSearchParams(init);
+}
+const ADDRESSES = { URL: PageURL, URLSearchParams: PageURLSearchParams };
+
 function page(origin = ORIGIN): Win {
-  const window: Win = { location: { origin, host: new URL(origin).host }, URL, URLSearchParams };
-  runClassicScript(SOURCE, { window, globalThis: window, URL, URLSearchParams });
+  const window: Win = { location: { origin, host: new URL(origin).host }, ...ADDRESSES };
+  runClassicScript(SOURCE, { window, globalThis: window, ...ADDRESSES });
   return window;
 }
 
@@ -314,7 +330,7 @@ describe('cleanUrls: where it defines its functions', () => {
   it('on the window when there is one, as on the page', () => {
     const window: Win = {};
     const other: Win = {};
-    runClassicScript(SOURCE, { window, globalThis: other, URL, URLSearchParams });
+    runClassicScript(SOURCE, { window, globalThis: other, ...ADDRESSES });
     assert.equal(typeof window.nidhiCleanUrl, 'function');
     assert.equal(typeof window.nidhiCleanUrlProps, 'function');
     assert.deepEqual(Object.keys(other), []);
@@ -322,7 +338,7 @@ describe('cleanUrls: where it defines its functions', () => {
 
   it('on the global object where there is no window', () => {
     const global: Win = {};
-    runClassicScript(SOURCE, { globalThis: global, URL, URLSearchParams });
+    runClassicScript(SOURCE, { globalThis: global, ...ADDRESSES });
     assert.equal(typeof global.nidhiCleanUrl, 'function');
     assert.equal(typeof global.nidhiCleanUrlProps, 'function');
   });

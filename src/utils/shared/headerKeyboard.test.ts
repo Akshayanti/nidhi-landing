@@ -20,9 +20,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const read = (name: string) => readFileSync(join(import.meta.dirname, '../../components', name), 'utf8');
-const HEADER = read('Header.astro');
-const THEME = read('ThemeToggle.astro');
+// Each path written out, so the mutation cache knows the two files this reads (#907).
+const HEADER = readFileSync(join(import.meta.dirname, '../../components/Header.astro'), 'utf8');
+const THEME = readFileSync(join(import.meta.dirname, '../../components/ThemeToggle.astro'), 'utf8');
 /** A component's markup and script, without its comments. */
 const code = (source: string) => source.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
