@@ -3757,6 +3757,26 @@ legend.lc-fieldLabel--required {
     margin-top: var(--space-3);
   }
 }
+/* A read-out for a point picked with controls under the chart: in the page's
+   flow under them at every width, as on a phone (#952). */
+.chart-readout--below {
+  position: static;
+  left: auto !important;
+  min-width: 0;
+  margin-top: var(--space-3);
+  box-shadow: none;
+}
+/* Its room on a wider screen, kept once it has been opened there. A phone
+   keeps the room with .chart-readoutSlot. */
+.lc-readoutRoom {
+  display: none;
+}
+@media (width >= 640px) {
+  .lc-readoutRoom {
+    display: block;
+    margin-top: var(--space-3);
+  }
+}
 .mcs-edge {
   fill: none;
   stroke: var(--color-deep-blue);

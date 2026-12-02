@@ -1327,6 +1327,71 @@ describe('the balance chart, read with the slider and the step buttons', () => {
     assert.ok(readout(root) === null);
   });
 
+  // On a laptop the floating card can be above what is in view while the
+  // controls are used (#952), so their read-out is drawn under them.
+  it('show their read-out under the controls at every width, until a month is picked on the chart itself', () => {
+    drawing = { left: 0, top: 0, width: 760 };
+    const root = draw([YEAR, LONGER]);
+    const rooms = () => all(root, '.lc-readoutRoom') as HTMLElement[];
+    // Nothing measured yet: a card with no height keeps no room.
+    click(root, 'Next month');
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.ok(one(root, '.lc-chartSteps').compareDocumentPosition(readout(root)!.el) & 4, 'after the controls');
+    assert.ok(readout(root)!.el.parentElement === one(root, 'figure.lc-balanceFigure'));
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(rooms().length, 0);
+
+    card = { width: 100, height: 90 };
+    // The chart's own keys keep the floating card, and keep no room for one never opened below.
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.equal(rooms().length, 0);
+    slide(root, 1);
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.equal(rooms().length, 0, 'no empty room beside the card itself');
+    // Back on the chart the card floats again, and the room under the controls stays.
+    press(root, 'ArrowRight');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.deepEqual(rooms().map((r) => [r.style.height, r.getAttribute('aria-hidden')]), [['90px', 'true']]);
+    assert.ok(one(root, '.lc-chartSteps').compareDocumentPosition(rooms()[0]) & 4, 'under the controls');
+    click(root, 'Previous month');
+    assert.equal(readout(root)!.el.className, 'chart-readout chart-readout--below');
+    assert.equal(rooms().length, 0);
+    on(root, 'pointerMove', 394, 'mouse');
+    assert.equal(readout(root)!.el.className, 'chart-readout');
+    assert.equal(rooms().length, 1);
+    // Closed, the room is still kept; a taller read-out later takes more of it.
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.ok(readout(root) === null);
+    assert.equal(rooms()[0].style.height, '90px');
+    card = { width: 100, height: 120 };
+    press(root, 'Home');
+    assert.equal(rooms()[0].style.height, '90px', 'a floating card does not change it');
+    click(root, 'Next year');
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    assert.equal(rooms()[0].style.height, '120px');
+  });
+
+  it('a mouse leaving the figure closes what the mouse opened, not a month picked with the controls', () => {
+    drawing = { left: 0, top: 0, width: 760 };
+    const root = draw([YEAR, LONGER]);
+    const figure = one(root, 'figure.lc-balanceFigure');
+    click(root, 'Next year');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.equal(readout(root)!.title, 'Start');
+    slide(root, 1);
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.equal(readout(root)!.title, 'Year 1');
+    // The chart's keys and the pointer open a floating card, which a leaving mouse closes as before.
+    press(root, 'ArrowRight');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.ok(readout(root) === null);
+    click(root, 'Next month');
+    on(root, 'pointerMove', 394, 'mouse');
+    fireEvent.pointerLeave(figure, { pointerType: 'mouse' });
+    assert.ok(readout(root) === null);
+  });
+
   // The drawing is 600 px wide in a scroller that shows 300 of it, so a month
   // m of 120 is at xOf(m, 120, left) × 600 / 760 px, where `left` is the
   // margin the amounts take. The amounts pinned over the left cover that

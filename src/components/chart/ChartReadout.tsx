@@ -28,6 +28,12 @@ interface Props {
   rows: ReadoutRow[];
   cardRef: RefObject<HTMLDivElement | null>;
   position: ReadoutPosition | null;
+  /**
+   * Draws the card in the page's flow where it stands in the markup, at every
+   * width, instead of floating it beside the crosshair: for a point picked
+   * with controls under the chart, where a floating card can be out of view (#952).
+   */
+  below?: boolean;
 }
 
 export interface ReadoutPosition {
@@ -35,10 +41,10 @@ export interface ReadoutPosition {
   top: number;
 }
 
-export function ChartReadout({ title, tag, rows, cardRef, position }: Props) {
+export function ChartReadout({ title, tag, rows, cardRef, position, below = false }: Props) {
   return (
     <div
-      className="chart-readout"
+      className={below ? 'chart-readout chart-readout--below' : 'chart-readout'}
       ref={cardRef}
       style={{ left: position?.left ?? 0, top: position?.top ?? 0, visibility: position === null ? 'hidden' : undefined }}
       aria-hidden="true"

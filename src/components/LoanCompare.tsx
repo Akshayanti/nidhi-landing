@@ -395,6 +395,18 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   // value, so the status region stays quiet until a month is picked another
   // way: one announcement per change, and none again when focus moves on.
   const [bySlider, setBySlider] = useState(false);
+  // A month picked with the slider or a step button shows its read-out under
+  // those controls at every width: on a laptop the floating card can be above
+  // what is in view while they are used (#952). It stays there until a month
+  // is picked on the chart itself (a pointer, a tap, the chart's arrow keys).
+  const [below, setBelow] = useState(false);
+  // The height the read-out last had under the controls. Its room is kept
+  // from then on, as on a phone, so the page moves once.
+  const [room, setRoom] = useState(0);
+  useLayoutEffect(() => {
+    const h = below && hover !== null ? cardRef.current?.offsetHeight ?? 0 : 0;
+    if (h > 0 && h !== room) setRoom(h);
+  });
   // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
   const close = useCallback(() => setHover(null), []);
   useEscapeToClose(hover !== null, close);
@@ -433,7 +445,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
   // finger picks a point with a tap, or moves along the years with the
   // slider and the step buttons under the chart (#950).
   // Stryker disable next-line ArrayDeclaration: any list that never changes keeps the same function, as the empty one does.
-  const point = useCallback((month: number | null) => { setBySlider(false); setHover(month); }, []);
+  const point = useCallback((month: number | null) => { setBySlider(false); setBelow(false); setHover(month); }, []);
   const pointer = useChartPointer(monthAt, point, false);
   // Scrolls the chart, by the least that does it, so a month picked beside it
   // is in view. Never after the reader's own scroll or a tap.
@@ -537,18 +549,19 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
     }
     if (next !== null) {
       e.preventDefault();
-      pick(next);
+      pick(next, 'chart');
     }
   }
   /** Picks a month from beside the chart: the chart scrolls to show it. */
-  function pick(month: number, slider = false) {
+  function pick(month: number, from: 'chart' | 'slider' | 'button') {
     reveal.current = true;
-    setBySlider(slider);
+    setBySlider(from === 'slider');
+    setBelow(from !== 'chart');
     setHover(Math.max(0, Math.min(maxMonths, month)));
   }
   // The step buttons move as the arrow keys do: from nothing picked, forward
   // starts at the loan's start and back at its end.
-  const stepBy = (by: number) => pick(hover === null ? (by > 0 ? 0 : maxMonths) : hover + by);
+  const stepBy = (by: number) => pick(hover === null ? (by > 0 ? 0 : maxMonths) : hover + by, 'button');
   // The slider has a stop per year, and a last one at the loan's end when its
   // last year is not whole. Its thumb stands at the picked month's year, and
   // at the last stop for the last month, so the slider and the buttons agree
@@ -594,7 +607,9 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
     <figure
       className="lc-balanceFigure"
       ref={figureRef}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }}
+      // A mouse leaving closes what the mouse opened, not a month picked with the controls:
+      // a pointer nudged while the keyboard is in use would take the figures away.
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse' && !below) setHover(null); }}
       // The read-out closes when focus leaves the chart and its controls, not when it moves between them.
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(null); }}
     >
@@ -727,7 +742,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
             step={1}
             value={thumb}
             aria-valuetext={sliderSays}
-            onChange={(e) => pick(12 * Number(e.target.value), true)}
+            onChange={(e) => pick(12 * Number(e.target.value), 'slider')}
           />
         </label>
         <div className="lc-chartStepRow">
@@ -741,8 +756,10 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
           })}
         </div>
       </div>
-      {hover !== null && <ChartReadout title={when(hover)} rows={rows} cardRef={cardRef} position={cardLeft} />}
+      {hover !== null && <ChartReadout title={when(hover)} rows={rows} cardRef={cardRef} position={cardLeft} below={below} />}
       {hover === null && <ReadoutSlot height={slot} />}
+      {/* On a wider screen: the room of the read-out under the controls, while it is closed or floats beside the pointer. */}
+      {room > 0 && !(below && hover !== null) && <div className="lc-readoutRoom" style={{ height: room }} aria-hidden="true" />}
       <p className="lc-chartHint">{strings.balance.hint}</p>
       {series.some((s) => s.open) && (
         <p className="lc-chartHint">{format(strings.balance.shownThrough, { month: maxMonths })}</p>
