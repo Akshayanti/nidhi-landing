@@ -1,8 +1,8 @@
 {
-  "monte-carlo": 4,
+  "monte-carlo": 6,
   "loan": 8,
   "shared": 6,
-  "inflation": 2,
-  "invest-or-pay-off": 2,
-  "net-worth": 2
+  "inflation": 3,
+  "invest-or-pay-off": 5,
+  "net-worth": 5
 }
