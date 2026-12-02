@@ -448,7 +448,7 @@ export const en = {
       intro: 'This list is up to date as of 2 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
       none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
       items: {
-        foldHeadings: 'Some folded sections (the questions at the end of a lesson and on the home page, and a few folds on the free tools) have their heading inside the fold’s title. Some screen readers, VoiceOver in Safari among them, are reported not to list such headings, so moving through a page by its headings may skip those sections. I have not been able to test this with a screen reader yet.',
+        foldHeadings: 'Some folded sections (the questions at the end of a lesson and on the home page, the older months on What’s changed, and a few folds on the free tools) have their heading inside the fold’s title. Some screen readers, VoiceOver in Safari among them, are reported not to list such headings, so moving through a page by its headings may skip those sections. I have not been able to test this with a screen reader yet.',
       },
     },
     report: {
