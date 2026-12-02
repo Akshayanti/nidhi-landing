@@ -54,6 +54,25 @@ function declaredFunction(run) {
 }
 
 /**
+ * The runs of statements a function's body can be cut into, or none when it
+ * cannot be cut: fewer than two runs, or a brace of the body on a line a
+ * statement is on (`function f() { a();` or `b(); }`). Shards are whole
+ * lines. With each brace on a line of its own no set of body lines, however
+ * shards join them, holds the body's block, so that block (the mutant that
+ * empties the function) is in the function's own unit only. With a brace on
+ * a statement's line, a shard holding the first and last statements would
+ * hold the block too, and the mutant would be in two shards (council, Codex
+ * and DeepSeek, Dec 2 2026).
+ */
+function bodyRuns(fn, lines) {
+  if (!fn) return [];
+  const inner = keyed(runsOf(fn.body.body), lines);
+  if (inner.length < 2) return [];
+  const apart = fn.body.loc.start.line < inner[0].start && fn.body.loc.end.line > inner[inner.length - 1].end;
+  return apart ? inner : [];
+}
+
+/**
  * The units a scope can be cut into: runs of top-level statements, never split
  * where one statement ends on the line the next begins. Each has a `key`, its
  * name in a weights file: its first line's text, numbered (`#2`, `#3`) when
@@ -63,7 +82,8 @@ function declaredFunction(run) {
  * A function too dear for one shard is cut inside (#907). `weights` (a
  * scope's entry in stryker.shard-weights.json) says which: a statement whose
  * weight is an object, not a number, when it is still one function
- * declaration with two or more statements in its body. It becomes:
+ * declaration with two or more statements in its body and each brace of
+ * that body on a line of its own (`bodyRuns`). It becomes:
  *
  * - one unit per run of statements in its body, with `within` (the
  *   function's key), keyed like a top-level statement but within the body;
@@ -83,7 +103,7 @@ export function units(files, read = (file) => readFileSync(file, 'utf8'), weight
     for (const run of keyed(runsOf(parsed(file, source).program.body), lines)) {
       const unit = { file, start: run.start, end: run.end, key: run.key };
       const fn = weights && typeof weights[file]?.[run.key] === 'object' && weights[file][run.key] !== null ? declaredFunction(run) : null;
-      const inner = fn ? keyed(runsOf(fn.body.body), lines) : [];
+      const inner = bodyRuns(fn, lines);
       if (inner.length < 2) {
         out.push(unit);
         continue;
@@ -100,9 +120,9 @@ export function cuttable(files, read = (file) => readFileSync(file, 'utf8')) {
   const out = {};
   for (const file of files) {
     const source = read(file);
-    for (const run of keyed(runsOf(parsed(file, source).program.body), source.split('\n'))) {
-      const fn = declaredFunction(run);
-      if (fn && runsOf(fn.body.body).length >= 2) (out[file] ??= []).push(run.key);
+    const lines = source.split('\n');
+    for (const run of keyed(runsOf(parsed(file, source).program.body), lines)) {
+      if (bodyRuns(declaredFunction(run), lines).length >= 2) (out[file] ??= []).push(run.key);
     }
   }
   return out;

@@ -248,6 +248,28 @@ describe('a function too dear for one shard is cut between the statements of its
     assert.deepEqual(cuttable(['x.ts'], read), { 'x.ts': ['export function Big({ a = [] }) {'] });
   });
 
+  it('never a function with a brace of its body on a statement\'s line: a shard of its first and last lines would hold its block too', () => {
+    // The council's case (Dec 2 2026): two shards, the function's own unit dear
+    // enough to stand alone, so both statements go to the other shard and its
+    // lines 1 to 2 are the whole function, block and all.
+    for (const compact of [
+      'function f() { const a = 1;\n  return a + 1; }',
+      'function f() { const a = 1;\n  return a + 1;\n}',
+      'function f() {\n  const a = 1;\n  return a + 1; }',
+    ]) {
+      const one = () => compact;
+      const weights = { 'x.ts': { [compact.split('\n')[0]]: { '': 100, 'const a = 1;': 10, 'return a + 1;': 10 } } };
+      assert.deepEqual(cuttable(['x.ts'], one), {}, compact);
+      assert.deepEqual(units(['x.ts'], one, weights).map((u) => [u.holes ?? null, u.within ?? null]), [[null, null]], compact);
+      const plans = [1, 2].map((i) => shardPlan(['x.ts'], 2, i, one, weights));
+      assert.deepEqual(plans.map((p) => p.holes), [{}, {}], compact);
+      assert.equal(plans.filter((p) => p.mutate.length > 0).length, 1, 'the whole function is in one shard');
+    }
+    // With each brace on its own line it is cut, and no body line holds the block.
+    const apart = () => 'function f() {\n  const a = 1;\n  return a + 1;\n}';
+    assert.deepEqual(cuttable(['x.ts'], apart), { 'x.ts': ['function f() {'] });
+  });
+
   it('into the function itself, with holes, and one unit per run of statements', () => {
     const all = units(['x.ts'], read, cut);
     assert.deepEqual(all.map((u) => [u.start, u.end, u.within ?? null, u.holes ?? null]), [

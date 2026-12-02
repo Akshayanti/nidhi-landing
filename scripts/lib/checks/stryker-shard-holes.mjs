@@ -12,7 +12,9 @@
 // lines of a hole is ignored, and everything inside it with it (Stryker
 // keeps an ignore until it leaves the node, ignorer-bookkeeper.js, 10.1.1).
 // A node that only overlaps a hole is the function's own (its body's block
-// starts above every hole) and is mutated here.
+// starts above every hole and ends below them all: a function is cut only
+// when each brace of its body has a line of its own, mutation-shards.mjs)
+// and is mutated here.
 //
 // What it cannot get wrong for the score: mutation-shard-report.mjs trims
 // each shard's report by the same holes (withinShard), so a mutant this
