@@ -8,7 +8,7 @@
  * NetWorthParts.page.share.dom.test.tsx, only for the mutants none of the
  * quicker tests stops. Analytics get the count, never a row's name or amount.
  */
-import { fill, events, island, mount, one, all, addButton, ariaDisabled, upload } from '../../test/netWorthParts.page.tsx';
+import { fill, events, island, mount, one, all, addButton, removeButtons, ariaDisabled, upload } from '../../test/netWorthParts.page.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { act, fireEvent } from '@testing-library/react';
@@ -41,5 +41,34 @@ describe('the net worth calculator on its page: the row limit', () => {
     });
     assert.equal(all('.mcnw-tableBody .mcnw-tableRow').length, 500);
     assert.deepEqual(events, [['free_multi_currency_net_worth_asset_added', { count: 500 }]]);
+  });
+
+  it('two Removes handled before the page redraws still leave one row, and count one removal', async () => {
+    mount();
+    await upload(csvLines(2));
+    events.length = 0;
+    const remove = removeButtons()[0];
+    act(() => {
+      remove.click();
+      remove.click();
+    });
+    assert.equal(all('.mcnw-tableBody .mcnw-tableRow').length, 1);
+    assert.deepEqual(events, [['free_multi_currency_net_worth_asset_removed', { count: 1 }]]);
+  });
+
+  it('two Removes before a redraw, with rows to spare, take two rows and count each', async () => {
+    mount();
+    await upload(csvLines(3));
+    events.length = 0;
+    const first = removeButtons()[0];
+    act(() => {
+      first.click();
+      first.click();
+    });
+    assert.equal(all('.mcnw-tableBody .mcnw-tableRow').length, 1);
+    assert.deepEqual(events, [
+      ['free_multi_currency_net_worth_asset_removed', { count: 2 }],
+      ['free_multi_currency_net_worth_asset_removed', { count: 1 }],
+    ]);
   });
 });
