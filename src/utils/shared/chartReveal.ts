@@ -33,8 +33,9 @@ export function revealLeft({ point, left, width, pinned, pad }: { point: number;
  * All in the window's pixels, from its top: `cardTop` and `cardBottom` are
  * the read-out's edges, `controlsTop` the top of the controls above it,
  * `viewHeight` the window's height, `headroom` what the site's header covers
- * at the top and `footroom` what a bar fixed to the bottom covers (the cookie
- * notice, until it is answered): the browser keeps both clear when it scrolls.
+ * at the top and `footroom` what a bar fixed to the bottom covers (the
+ * consent notice, until it is answered): the browser keeps both clear when
+ * it scrolls.
  */
 export function readoutNeedsScroll({ cardTop, cardBottom, controlsTop, viewHeight, headroom, footroom }: { cardTop: number; cardBottom: number; controlsTop: number; viewHeight: number; headroom: number; footroom: number }): boolean {
   const floor = viewHeight - footroom;

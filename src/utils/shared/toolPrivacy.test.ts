@@ -240,7 +240,7 @@ describe('tracked tool events carry choices, never values', { skip: readsSource 
     'free_monte_carlo_withdrawal_toggled.on = on',
     // The row count kept ahead of the redraw, so two quick Adds count right (#826).
     'free_multi_currency_net_worth_asset_added.count = rowCount.current',
-    'free_multi_currency_net_worth_asset_removed.count = rows.length - 1',
+    'free_multi_currency_net_worth_asset_removed.count = rowCount.current',
     'free_multi_currency_net_worth_csv_downloaded.count = filled.length',
     'free_multi_currency_net_worth_csv_overwrite_confirmed.count = csvConfirmPending.length',
     'free_multi_currency_net_worth_csv_parse_errors.errorCount = parseErrors.length',

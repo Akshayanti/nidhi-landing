@@ -476,7 +476,7 @@ function BalanceChart({ results, colors, vendorNames, currency, strings }: Chart
       cardBottom: box.bottom,
       controlsTop: stepsRef.current!.getBoundingClientRect().top,
       viewHeight: window.innerHeight,
-      // What the site's header covers, and the cookie notice while it is up:
+      // What the site's header covers, and the consent notice while it is up:
       // the browser keeps both clear when it scrolls.
       headroom: parseFloat(page.scrollPaddingTop) || 0,
       footroom: parseFloat(page.scrollPaddingBottom) || 0,
