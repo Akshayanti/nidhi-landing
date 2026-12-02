@@ -96,12 +96,26 @@ function amountOf(coefficient: number, decimals: number, negative: boolean): Amo
 
 /**
  * An amount of up to fifteen digits with none, one or two decimals, of either
- * sign: small ones and long ones both, since the number of digits is drawn
- * first.
+ * sign. The number of digits is drawn first and each digit on its own, so
+ * short amounts and long ones, and every digit, turn up; about one in twenty
+ * is zero.
  */
 export const amount: fc.Arbitrary<Amount> = fc
-  .tuple(fc.integer({ min: 1, max: 15 }), fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }), fc.integer({ min: 0, max: 2 }), fc.boolean())
-  .map(([digits, share, decimals, negative]) => amountOf(Math.floor(share * 10 ** digits), decimals, negative));
+  // Unbiased: fast-check otherwise leans towards the first value of each
+  // choice (one digit, no decimals), and most amounts came out too short to
+  // group.
+  .noBias(fc.tuple(
+    fc.integer({ min: 1, max: 15 }),
+    fc.array(fc.integer({ min: 0, max: 9 }), { minLength: 15, maxLength: 15 }),
+    fc.integer({ min: 1, max: 9 }),
+    fc.integer({ min: 0, max: 2 }),
+    fc.boolean(),
+    fc.integer({ min: 1, max: 20 }),
+  ))
+  .map(([length, digits, first, decimals, negative, zero]) =>
+    // The first digit is never zero, so the amount has the length drawn.
+    amountOf(zero === 1 ? 0 : Number(`${first}${digits.slice(1, length).join('')}`), decimals, negative),
+  );
 
 /** How the whole part is grouped. */
 export type Grouping = 'none' | 'mark' | 'lakh' | 'space' | 'no-break space' | 'narrow no-break space' | 'thin space';
@@ -173,6 +187,13 @@ export function spell(a: Amount, locale: PageLocale, s: Spelling): string {
   const body = a.frac === '' ? whole : `${whole}${decimal}${a.frac}`;
   const text = `${a.negative ? s.minus : ''}${body}`;
   return s.devanagari ? inDevanagari(text) : text;
+}
+
+/** Every spelling `locale`'s page reads: each grouping, in both scripts, with both minus signs. */
+export function spellingsOf(locale: PageLocale): Spelling[] {
+  return groupingsOf(locale).flatMap((grouping) =>
+    [false, true].flatMap((devanagari) => (['-', '\u2212'] as const).map((minus) => ({ grouping, devanagari, minus }))),
+  );
 }
 
 /** A spelling a page reads: its grouping, either script, either minus sign. */

@@ -22,6 +22,7 @@ import {
   pageSpelling,
   property,
   spell,
+  spellingsOf,
   type PageLocale,
 } from '../../../test/generated.ts';
 import { formatForInput, parseLocaleNumber } from './parseLocaleNumber.ts';
@@ -41,9 +42,15 @@ describe('an amount typed on any edition is read as that amount', () => {
     assert.equal(parseLocaleNumber(boxed, tag(locale), { maxDecimals: a.frac.length, allowNegative: true }), a.value, `${boxed} (${locale})`);
   });
 
-  property('every spelling a page reads gives the amount: either script, either minus sign, every grouping', 9302, [amount, pageSpelling], (a, { locale, spelling }) => {
-    const typed = spell(a, locale, spelling);
-    assert.equal(parseLocaleNumber(typed, tag(locale), { maxDecimals: 2, allowNegative: true }), a.value, `${typed} (${locale})`);
+  // Every spelling of every page for each amount, not one drawn at random: a
+  // grouping the draw happened to miss would be a grouping left unchecked.
+  property('every spelling every page reads gives the amount: either script, either minus sign, every grouping', 9302, [amount], (a) => {
+    for (const locale of PAGE_LOCALES) {
+      for (const spelling of spellingsOf(locale)) {
+        const typed = spell(a, locale, spelling);
+        assert.equal(parseLocaleNumber(typed, tag(locale), { maxDecimals: 2, allowNegative: true }), a.value, `${typed} (${locale}, ${spelling.grouping})`);
+      }
+    }
   });
 
   property('an amount below zero is turned away where a box takes none, whichever minus sign it has', 9303, [amount, pageSpelling], (a, { locale, spelling }) => {

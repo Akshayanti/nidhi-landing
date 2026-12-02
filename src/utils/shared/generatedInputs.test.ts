@@ -20,6 +20,7 @@ import {
   inDevanagari,
   pageSpelling,
   spell,
+  spellingsOf,
   type Amount,
 } from '../../../test/generated.ts';
 import { PROSE_NUMBER_LOCALE } from '../../i18n/config.ts';
@@ -56,13 +57,56 @@ describe('the inputs are the same on every run', () => {
     assert.deepEqual(budget(7, { ...tried, CI: 'true', NIDHI_MUTATION_RUN: '1' }), { seed: 7, numRuns: MUTATION_RUNS, endOnFailure: true });
   });
 
-  it('gives Stryker the first 25 of the same 100 inputs', () => {
-    for (const seed of [1, 930, 934, 20261203]) {
-      const all = fc.sample(fc.tuple(amount, pageSpelling), { seed, numRuns: RUNS });
-      const first = fc.sample(fc.tuple(amount, pageSpelling), { seed, numRuns: MUTATION_RUNS });
-      assert.deepEqual(first, all.slice(0, MUTATION_RUNS), `seed ${seed}`);
-      assert.deepEqual(fc.sample(fc.tuple(amount, pageSpelling), { seed, numRuns: RUNS }), all, `seed ${seed}, a second time`);
+  // What a property is handed, case by case, when it runs through fc.assert
+  // with the budget the helper gives it: the way every property here runs.
+  function handed<T>(arbitrary: fc.Arbitrary<T>, seed: number, env: Record<string, string>): T[] {
+    const seen: T[] = [];
+    fc.assert(fc.property(arbitrary, (value) => { seen.push(value); }), budget(seed, env));
+    return seen;
+  }
+
+  it('gives Stryker the first 25 of the same 100 inputs, whatever the inputs are made of', () => {
+    // The shared amounts and spellings, and the kinds the property tests build
+    // themselves: lists and strings, whose length the generator chooses.
+    const kinds: Array<[string, fc.Arbitrary<unknown>]> = [
+      ['amounts and spellings', fc.tuple(amount, pageSpelling)],
+      ['lists of characters', fc.array(fc.constantFrom(...'0123456789.,- '), { maxLength: 40 })],
+      ['strings and whole numbers', fc.tuple(fc.string(), fc.integer(), fc.array(fc.nat(), { minLength: 1, maxLength: 6 }))],
+    ];
+    for (const [kind, arbitrary] of kinds) {
+      for (const seed of [1, 9302, 9305, 20261203]) {
+        const all = handed(arbitrary, seed, { CI: 'true' });
+        const first = handed(arbitrary, seed, { NIDHI_MUTATION_RUN: '1' });
+        assert.equal(all.length, RUNS);
+        assert.equal(first.length, MUTATION_RUNS);
+        assert.deepEqual(first, all.slice(0, MUTATION_RUNS), `${kind}, seed ${seed}`);
+        assert.deepEqual(handed(arbitrary, seed, { CI: 'true' }), all, `${kind}, seed ${seed}, a second time`);
+      }
     }
+  });
+
+  it('hands both budgets amounts worth checking: few zeros, long enough to group, every digit, both signs', () => {
+    for (const seed of [9301, 9302, 9303, 9304, 9306]) {
+      for (const env of [{ CI: 'true' }, { NIDHI_MUTATION_RUN: '1' }] as Array<Record<string, string>>) {
+        const cases = handed(amount, seed, env);
+        const note = `seed ${seed}, ${cases.length} cases`;
+        const count = (test: (a: Amount) => boolean) => cases.filter(test).length;
+        assert.ok(count((a) => a.value !== 0) >= 0.8 * cases.length, `${note}: ${count((a) => a.value === 0)} zeros`);
+        assert.ok(count((a) => a.whole.length > 3) >= 0.4 * cases.length, `${note}: only ${count((a) => a.whole.length > 3)} long enough to group`);
+        assert.ok(count((a) => a.whole.length > 5) >= 0.3 * cases.length, `${note}: only ${count((a) => a.whole.length > 5)} where lakhs differ from threes`);
+        assert.equal(new Set(cases.flatMap((a) => [...a.whole, ...a.frac])).size, 10, `${note}: not every digit`);
+        assert.ok(count((a) => a.negative) > 0 && count((a) => !a.negative) > 0, `${note}: one sign only`);
+        assert.deepEqual([...new Set(cases.map((a) => a.frac.length))].sort(), [0, 1, 2], `${note}: decimals`);
+      }
+    }
+  });
+
+  it('lists every spelling of a page: each grouping, both scripts, both minus signs', () => {
+    assert.equal(spellingsOf('en').length, 7 * 2 * 2);
+    assert.equal(spellingsOf('es').length, 6 * 2 * 2);
+    assert.equal(spellingsOf('cs').length, 5 * 2 * 2);
+    assert.deepEqual(new Set(spellingsOf('hi').map((s) => s.grouping)), new Set(groupingsOf('hi')));
+    assert.equal(new Set(spellingsOf('mr').map((s) => JSON.stringify(s))).size, 28);
   });
 });
 
@@ -78,7 +122,7 @@ describe('the amounts and their spellings', () => {
     for (const x of sample) {
       assert.match(x.whole, /^(0|[1-9]\d{0,14})$/);
       assert.match(x.frac, /^\d{0,2}$/);
-      assert.ok(x.whole.length + x.frac.length <= 16);
+      assert.ok(x.whole.length + x.frac.length <= 15 || x.value === 0);
       assert.equal(Math.abs(x.value), Number(x.frac === '' ? x.whole : `${x.whole}.${x.frac}`));
       assert.equal(x.value < 0, x.negative && Math.abs(x.value) > 0);
       assert.ok(!Object.is(x.value, -0));
