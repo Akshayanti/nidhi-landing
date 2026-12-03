@@ -36,6 +36,10 @@ describe('the compact inflation history', () => {
       assert.deepEqual(fromCompact(bad), {}, JSON.stringify(bad));
     }
     assert.deepEqual(fromCompact([1960, [1, 'x', null, NaN, Infinity, 2]]), { 1960: 1, 1965: 2 });
+    // A first year that is no year: beyond 2^53 every year after it would be the same one.
+    for (const first of [2 ** 53, 999, 10_000, -1960]) assert.deepEqual(fromCompact([first, [1, 2]]), {}, String(first));
+    assert.deepEqual(fromCompact([1000, [1]]), { 1000: 1 });
+    assert.deepEqual(fromCompact([9999, [1]]), { 9999: 1 });
   });
 
   it('orders the years by number, however the keys were written', () => {

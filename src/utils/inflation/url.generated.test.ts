@@ -35,7 +35,7 @@ function withinLimits(s: ToolState): void {
   twoDecimals(s.rate, 'rate');
   twoDecimals(s.growth, 'growth');
   assert.ok(!Object.is(s.amount, -0), about(s));
-  assert.ok(s.from === null || (Number.isInteger(s.from) && s.from >= 0 && s.from <= 9999), about(s));
+  assert.ok(s.from === null || (Number.isInteger(s.from) && s.from >= 1000 && s.from <= 9999), about(s));
 }
 
 describe('a state and its link', () => {
@@ -75,6 +75,8 @@ describe('a state and its link', () => {
 
 describe('whatever a link holds', () => {
   const value = fc.oneof(
+    // Names every object has: a table of codes must not answer to them.
+    fc.constantFrom('toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf'),
     fc.constantFrom('', ' ', 'NaN', 'Infinity', '-Infinity', '-0', '-0.001', '0.004', '1e5', '1e400', '-100', '-99.999', '10000.004', '0x10', '1,5', '१२', 'eur', 'inr', 'b', 'c', 'p', 'k', '0', '5', '100.5', '0.4', 'ind', '1999', '0000', '99999', '-1999', '1e3'),
     fc.double().map(String),
     fc.integer({ min: -2_000_000, max: 2_000_000 }).map((n) => String(n / 1000)),

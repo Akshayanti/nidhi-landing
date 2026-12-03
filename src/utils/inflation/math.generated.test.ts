@@ -29,8 +29,9 @@ const about = (s: unknown) => JSON.stringify(s);
  */
 function near(actual: number, expected: number, what: string, slack = 1e-9): void {
   const size = Math.max(Math.abs(actual), Math.abs(expected));
-  if (Number.isFinite(actual) && size < 1e-290) return;
-  assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= slack * size, `${what}: ${actual} against ${expected}`);
+  assert.ok(Number.isFinite(actual) && Number.isFinite(expected), `${what}: ${actual} against ${expected}`);
+  if (size < 1e-290) return;
+  assert.ok(Math.abs(actual - expected) <= slack * size, `${what}: ${actual} against ${expected}`);
 }
 
 const mode = fc.constantFrom(...MODES);
@@ -116,14 +117,17 @@ describe('the comparison rates either side', () => {
     const { lower, higher } = bandRates(r);
     assert.equal(lower === null, r === MIN_RATE, `${r}: ${lower}`);
     assert.equal(higher === null, r === MAX_RATE, `${r}: ${higher}`);
+    // One percentage point, whatever the code calls it: 3% is shown beside 2% and 4%.
+    assert.equal(BAND_POINTS, 1);
     if (lower !== null) {
       assert.ok(lower >= MIN_RATE && lower < r, `${r}: ${lower}`);
-      assert.equal(lower, Math.max(MIN_RATE, round2(r - BAND_POINTS)));
+      // A whole point below, in hundredths, or zero where a point below would be under it.
+      assert.equal(Math.round(lower * 100), Math.max(0, Math.round(r * 100) - 100), `${r}: ${lower}`);
       assert.ok(Object.is(lower, round2(lower)));
     }
     if (higher !== null) {
       assert.ok(higher <= MAX_RATE && higher > r, `${r}: ${higher}`);
-      assert.equal(higher, Math.min(MAX_RATE, round2(r + BAND_POINTS)));
+      assert.equal(Math.round(higher * 100), Math.min(1_000_000, Math.round(r * 100) + 100), `${r}: ${higher}`);
       assert.ok(Object.is(higher, round2(higher)));
     }
   });
@@ -165,6 +169,9 @@ describe('rounding', () => {
     // Rounding what is already rounded changes nothing.
     near(roundAbout(shown), shown, 'rounded twice', 1e-12);
     assert.ok(shown >= 0);
+    // No more figures than it says: two below 10, none after the point from there on.
+    if (abs < 10) assert.equal(shown, Number(shown.toPrecision(2)), `${v} shown as ${shown}`);
+    else assert.ok(Number.isInteger(shown), `${v} shown as ${shown}`);
     if (abs >= 100) {
       const figures = Math.abs(shown).toExponential(2);
       near(Number(figures), Math.abs(shown), `three figures of ${shown}`, 1e-12);
@@ -174,6 +181,12 @@ describe('rounding', () => {
   property('"about" never puts a smaller result above a larger one', 9411, [result, result], (a, b) => {
     const [small, large] = a <= b ? [a, b] : [b, a];
     assert.ok(roundAbout(small) <= roundAbout(large), `${small} and ${large}: ${roundAbout(small)} and ${roundAbout(large)}`);
+  });
+
+  it('"about" rounds a half up, at every size', () => {
+    for (const [v, shown] of [[0.744, 0.74], [0.125, 0.13], [1.34, 1.3], [1.25, 1.3], [9.96, 10], [10.5, 11], [12.5, 13], [99.5, 100], [100.4, 100], [740.19, 740], [1235, 1240], [13_439, 13_400], [999_500, 1_000_000]]) {
+      assert.equal(roundAbout(v), shown, String(v));
+    }
   });
 
   it('"about" leaves what is not a number as it is', () => {
@@ -294,23 +307,23 @@ describe('a country\'s history', () => {
     });
   });
 
-  property('from any year of the unbroken run no year is left out, and the average rate over the span gives the same rise at a typed rate', 9425, [series, amount, fc.nat()], (s, a, pick) => {
+  property('from any year of the unbroken run no year is left out, and the average rate over the span, compounded over it, is the same rise', 9425, [series, amount, fc.nat()], (s, a, pick) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
     const start = unbrokenStart(s);
     assert.ok(start !== null);
-    // The year before the run needs no figure of its own: the run's first figure is the rise from it.
-    const from = start - 1 + (pick % (last - start + 1));
+    const from = start + (pick % (last - start + 1));
     const { factor, missing } = cumulativeFactor(s, from);
     assert.deepEqual(missing, []);
     // Any earlier year would skip the gap that ends the run.
     if (start - 1 > ys[0]) assert.ok(cumulativeFactor(s, start - 2).missing.includes(start - 1));
     const span = last - from;
+    // From the latest year to itself there is no span to average over.
     if (span === 0) return;
-    // The average the page states for the span, typed into "past to today".
+    // The average the page states for the span, as exact as it is worked out (a box takes two decimals, and nothing below zero).
     const average = (Math.pow(factor, 1 / span) - 1) * 100;
     assert.ok(Number.isFinite(average) && average > -100, `${from}: ${average}`);
-    near(answer('past', a, average, span), a * factor, 'the average, typed as a rate', 1e-7);
+    near(answer('past', a, average, span), a * factor, 'the average, compounded over the span', 1e-7);
   });
 
   property('the average rate is the steady rate with the same total effect, between the lowest year and the highest', 9419, [series, fc.integer({ min: 1, max: 15 })], (s, count) => {

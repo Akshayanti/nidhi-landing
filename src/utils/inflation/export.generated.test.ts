@@ -15,7 +15,7 @@ import fc from 'fast-check';
 import { property } from '../../../test/generated.ts';
 import { inflationEn } from '../../i18n/strings/tools/inflation.ts';
 import { exportEn } from '../../i18n/strings/tools/export.ts';
-import type { Cell } from '../shared/xlsx.ts';
+import { workbookParts, type Cell } from '../shared/xlsx.ts';
 import { amount, growth, rate, series, years } from './generated/arbitraries.ts';
 import { MODES, answer, answerPath, historyPath, realRate, roundAbout, seriesYears } from './math.ts';
 import { DEFAULTS, type ToolState } from './url.ts';
@@ -186,6 +186,25 @@ describe('the spreadsheet of any answer', () => {
       isAmount(after[0][1], a.monthEnd.value, places, 'the month');
       assert.deepEqual(after[1], [x.monthRow]);
     }
+  });
+});
+
+describe('the file written from any answer', () => {
+  property('holds every number of its sheets, in order, as a number that reads back the same', 9444, [shown], (e) => {
+    const sheets = sheetsOf(e);
+    const parts = new Map(workbookParts(sheets));
+    sheets.forEach((sheet, n) => {
+      const xml = parts.get(`xl/worksheets/sheet${n + 1}.xml`);
+      assert.ok(xml !== undefined, sheet.name);
+      const written = [...xml.matchAll(/<v>([^<]*)<\/v>/g)].map((m) => m[1]);
+      const numbers = sheet.rows.flat().map(numberOf).filter((v): v is number => v !== null);
+      // As a spreadsheet reads a number: digits, a point, an exponent; never a word.
+      for (const text of written) assert.match(text, /^-?\d+(\.\d+)?(e[+-]\d+)?$/);
+      assert.deepEqual(written.map(Number), numbers, sheet.name);
+      // And every text cell is there, none of them empty.
+      const texts = sheet.rows.flat().filter((c) => typeof c === 'string' || (c !== null && typeof c === 'object' && 't' in c));
+      assert.equal([...xml.matchAll(/t="inlineStr"/g)].length, texts.length, sheet.name);
+    });
   });
 });
 

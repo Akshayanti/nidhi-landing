@@ -33,7 +33,7 @@ function withinLimits(s: ToolState): void {
   between(s.feePct, 0, MAX_FEE_PCT, 'fee');
   between(s.gainsTax, 0, 100, 'tax');
   if (s.inflation !== null) between(s.inflation, -99.99, MAX_INFLATION, 'inflation');
-  assert.ok(RETURN_CHOICES.includes(s.returns) && HORIZONS.includes(s.horizon) && ['month', 'end'].includes(s.todayAt), about(s));
+  assert.ok(RETURN_CHOICES.includes(s.returns) && HORIZONS.includes(s.horizon) && ['month', 'end'].includes(s.todayAt), JSON.stringify([typeof s.returns, typeof s.horizon, s.todayAt]));
 }
 
 describe('a state and its link', () => {
@@ -73,6 +73,8 @@ describe('a state and its link', () => {
 
 describe('whatever a link holds', () => {
   const value = fc.oneof(
+    // Names every object has: a table of codes must not answer to them.
+    fc.constantFrom('toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf'),
     fc.constantFrom('', ' ', 'NaN', 'Infinity', '-Infinity', '-0', '-0.001', '0.004', '1e5', '1e400', '-100', '-99.999', '10000.004', '0x10', '1,5', '१२', 'eur', 'inr', 'w', 'p', '0', '5', 'e', 'ind'),
     fc.double().map(String),
     fc.integer({ min: -2_000_000, max: 2_000_000 }).map((n) => String(n / 1000)),
