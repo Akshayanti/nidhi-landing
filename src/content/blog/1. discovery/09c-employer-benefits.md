@@ -50,7 +50,7 @@ faq:
   - question: "How do I compare two job offers with different benefits?"
     answer: "A common method is to put a yearly money value on each benefit you would actually use and add it to the salary. Employer pension contributions are the simplest: they are a stated percentage of pay. An allowance has its face value. Insurance can be valued at what the same cover would cost you to buy, if you would buy it. Then check three things for each benefit: whether you would use it, when you can reach the money, and whether you keep it if you leave. The totals are a starting point for the comparison, not the whole of it."
   - question: "Is an employer pension match free money?"
-    answer: "It is pay you receive only if you contribute, so not taking it means turning down part of your pay. It is not free in every sense: your own contribution lowers your take-home pay today, the money is usually locked until retirement age, and the employer's share may be yours only after a vesting period. One study of seven US companies found that 36% of older employees who could have taken the full match without any lock-in did not. Whether it suits you depends on how tight your month is and how long you expect to stay."
+    answer: "It is pay you receive only if you contribute, so not taking it means turning down part of your pay. It is not free in every sense: your own contribution lowers your take-home pay today, the money is usually locked until retirement age, and the employer's share may be yours only after a vesting period. One study of seven US companies found that, at the average company, 36% of older employees who could have taken the full match without any lock-in did not. Whether it suits you depends on how tight your month is and how long you expect to stay."
   - question: "What if my job has no benefits?"
     answer: "Many people are in that position: the self-employed, freelancers, people in informal work, and employees in places where the law requires little. The benefits do not disappear as needs; they become things to provide for yourself out of what you are paid, such as retirement saving, cover for illness, and time off without pay. When comparing self-employed income with a salaried offer, a common approach is to subtract what those would cost before comparing the two numbers."
 ---
@@ -97,6 +97,7 @@ These figures need care before they travel:
 - The United States figure counts paid holidays and sick leave as benefits, which many people think of as part of their salary.
 - Both count contributions the law requires, such as the employer's share of a public pension. Those come with every job in the country, so they do not tell two offers apart.
 - The mix differs. In the United States much of the total is health insurance the employer buys. Where the public system provides health care, employers pay more to the state and provide less directly.
+- A low share does not always mean less is paid. It can mean the contributions are charged to the worker and not to the employer, as Romania has done since 2018.
 - Neither covers people working informally or for themselves, who are most workers in many countries.
 
 What carries over is the scale: the part of pay that is not salary is often large enough to change which offer is better.

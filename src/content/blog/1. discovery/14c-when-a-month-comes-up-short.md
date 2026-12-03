@@ -88,7 +88,7 @@ Here is the price of covering the same €300 for three months from each source.
 
 The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. On many cards that period applies only if the last statement was paid in full, and never to cash withdrawals. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57 to €62, depending on how the card adds interest.
 
-Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge 2.5% to 3.75% a month, which is 30% to 45% a year. Overdraft prices spread even more widely: many large banks in the United Kingdom charge close to 40% a year, and banks elsewhere charge a fraction of that. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
+Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge about 2.5% to 4% a month, roughly 30% to 48% a year. Overdraft prices spread even more widely: large banks in the United Kingdom charge 35% to 40% a year, and banks elsewhere charge a fraction of that. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
 
 The cheapest rows share a feature: they were prepared earlier. Slack and savings exist because of months that went well, which is the link to the previous lesson.
 
@@ -112,8 +112,8 @@ This is a common pattern, not a rule. The reasons for deciding in advance are pr
 A month like this is ordinary, wherever it is measured.
 
 - **United States.** The central bank asks adults every year how they would pay for an unexpected expense of $400. In its survey of late 2025, as in the three years before, 63% said they would cover it with cash, savings, or a card paid off at the next statement. The rest would borrow or sell something, and 12% said they could not pay it by any means.
-- **European Union.** In 2024, 30.0% of people lived in households that said they could not meet an unexpected expense from their own resources. In Bulgaria it was 45.6%.
-- **Low- and middle-income countries.** The World Bank's 2025 survey found that 56% of adults could reliably come up with emergency money within 30 days, a share that has not improved since 2021. It ranged from 78% in East Asia and the Pacific to 31% in South Asia.
+- **European Union.** In 2025, 29.2% of people lived in households that said they could not meet an unexpected expense from their own resources, from 15.3% in the Netherlands to 50.5% in Greece.
+- **Low- and middle-income countries.** The World Bank's 2025 survey found that 56% of adults said it would be possible to come up with emergency money within 30 days, a share that has not improved since 2021. It ranged from 78% in East Asia and the Pacific (58% without China) to 31% in South Asia.
 
 The three surveys ask different questions about different sizes of expense, so the figures cannot be laid side by side. What they show together is that needing a plan for a short month does not mean something has gone wrong.
 

@@ -95,14 +95,14 @@ That is the same logic as the automatic transfer in the budgeting lesson, applie
 The research here is about defaults: what happens when the option that takes effect without action is changed.
 
 - At one large United States company, new staff used to join the retirement plan only if they signed up. When the company changed the rule so that staff were enrolled unless they opted out, the share taking part changed sharply. Among staff with 3 to 15 months at the company, 37% of those hired just before the change were in the plan, against 86% of those enrolled automatically (Madrian and Shea, 2001).
-- In a programme first run in 1998 at a mid-sized United States manufacturer, staff agreed in advance to raise their saving each time their pay rose. Those who joined went from saving 3.5% of pay to 13.6% over 40 months (Thaler and Benartzi, 2004).
+- In a programme at a United States manufacturer, staff agreed in advance to raise their saving each time their pay rose. Those who joined went from saving 3.5% of pay to 13.6% over 40 months (Thaler and Benartzi, 2004).
 
 Both show the same thing: what happens by default tends to stick, in either direction.
 
 The limits are real, and they matter for this lesson:
 
 - Both studies are of workplace retirement plans in the United States, with the employer setting the default. Neither tested a personal rule for leftover money.
-- A default that sticks is not the same as a default that suits you. In the first study, many of the enrolled staff stayed at the 3% contribution and the single cautious investment the company had picked, a combination very few earlier staff had chosen. That 3% was below the 6% of pay the employer would have matched.
+- A default that sticks is not the same as a default that suits you. In the first study, many of the enrolled staff stayed at the 3% contribution and the single cautious investment the company had picked, a combination very few earlier staff had chosen. That 3% was below the 6% of pay up to which the employer added half as much again.
 - In the second programme, staff chose to join. It was not a test with a comparison group picked by chance, so how much of the rise the programme itself caused is not certain.
 
 So the evidence supports the mechanism when the rule runs by itself, as a bank's automatic transfer does. A rule that needs a transfer made by hand each month still depends on remembering, and these studies did not test that. Nor do they say what the shares should be.

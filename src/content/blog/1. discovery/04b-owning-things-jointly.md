@@ -106,7 +106,7 @@ Three points on the table:
 - **The mortgage is split here by the same shares.** That is the usual way to count it. It is not what the lender could ask for: each borrower could be asked for the full €200,000.
 - **A household total counts each thing once.** The mistake to avoid is two people each putting the whole flat in a personal total.
 
-For a joint account the usual starting point is an equal share: €4,000 in an account with two holders counts as €2,000 each, unless you have agreed something else. The law often starts from the same place. Under the European Union's rules on protecting bank deposits, for example, a joint account is treated as divided equally among its holders unless its terms say otherwise, and the protected amount applies to each holder separately.
+For a joint account the usual starting point is an equal share: €4,000 in an account with two holders counts as €2,000 each, unless you have agreed something else. Some rules start from the same place. Under the European Union's rules on protecting bank deposits, for example, a joint account is treated as divided equally among its holders unless its terms say otherwise, and the protected amount applies to each holder separately.
 
 ## When the arrangement ends
 
@@ -128,7 +128,7 @@ Friends buying together, siblings who inherit a house, a parent and an adult chi
 
 ## How far the evidence goes
 
-This lesson describes rules, not research. There is no study that says which arrangement is best, because it depends on the people and on the law where they live. The terms and examples here follow the law of England and Wales where a name was needed, as the United Kingdom government's guidance sets it out, and other countries differ in the names and in the rules themselves. The rules for married couples differ most: France and Spain, for example, start from sharing what is acquired during the marriage, while Austria and most countries whose law follows the English tradition start from keeping each spouse's property separate. The things worth carrying to any country are the questions: whose name is on it, in what shares, who can be asked to pay, and what happens when one person leaves or dies.
+This lesson describes rules, not research. There is no study that says which arrangement is best, because it depends on the people and on the law where they live. The terms and examples here follow the law of England and Wales where a name was needed, as the United Kingdom government's guidance sets it out, and other countries differ in the names and in the rules themselves. The rules for married couples differ most: France, and Spain under its Civil Code (Catalonia and some other regions differ), start from sharing what is acquired during the marriage. Austria and most countries whose law follows the English tradition start from keeping each spouse's property separate during the marriage, though a court can still divide it on divorce. The things worth carrying to any country are the questions: whose name is on it, in what shares, who can be asked to pay, and what happens when one person leaves or dies.
 
 ## What depends on your situation
 

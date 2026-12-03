@@ -17,4 +17,16 @@ Verified by web on 2026-12-03 (branch content/missing-lessons-and-dates, issues 
 - Card rates: US G.19 accounts assessed interest about 21.5 to 22.8% (2025-26); India typically 3 to 4% a month (36 to 48% a year). "Around 20% common" is US/Europe only.
 - Pattern found again: "Asia" lumped with civil-law community property (India is common law, separate property by default); offers in India are quoted as CTC, not gross.
 
+Second pass, same day (lessons rewritten):
+- OECD Taxing Wages 2026: tax wedge 35.1% (2025), Colombia 0, Chile 7.5%, Germany 49.3%, Belgium 52.5% (search-quoted).
+- BLS TED March 2026: $49.32 = $33.72 + $15.60 (read; 31.6% benefits). Eurostat ddn-20260331-2: non-wage 24.8% EU 2025, Romania 4.8%, France 32.3% (read). Romania and Lithuania moved contributions from employer to employee (2018, 2019), so their low share is a design artefact.
+- Fed G.19 (6 Nov 2026 release, read): card accounts assessed interest 22.36% Q3 2026 prelim, all accounts 21.19%.
+- Eurostat unexpected expense: EU 30.0% 2024, 29.2% 2025; 2025 Greece 50.5, Latvia 43.7, Bulgaria 42.4, Czechia 18.7, NL 15.3. Bulgaria 45.6% for 2024 NOT confirmed.
+- Findex 2025: 56% LMIC could come up with emergency funds in 30 days (5% of GNI per capita; "possible", not "reliably"); EAP 78% (58% ex-China), South Asia 31% (CGAP blog, not the report itself).
+- UK overdrafts: HSBC 39.9% EAR, Barclays 35%, NatWest about 39.5%: "35 to 40%".
+- India cards: 2.5% to about 4% a month (up to 3.99%, about 48%).
+- Peetz-Buehler "underestimated by about 30%" (secondary; dissertation 27%) means predicted ~30% below actual, NOT "spent 30% more than predicted".
+- Howard, Hardisty, Sussman, Lukas JMR 59(2) 2022: 10 studies, N = 6,044, Canada credit union members in study 1; press says UK, US, Canada.
+- EU DGS directive 2014/49 Art 7(2) (not 7(3)): joint account divided equally absent special provisions; limit per depositor. Spain's gananciales default is Civil Code only (Catalonia separation; Aragon, Balearics, Navarre, Basque Country, Galicia own law); Austria default Gütertrennung (e-Justice).
+
 Related: [[editorial-voice-and-canonical-figures]]
