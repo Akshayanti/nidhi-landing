@@ -88,9 +88,9 @@ describe('the downloaded rows file', () => {
   });
 
   it('an amount the tool cannot read is still one column', async () => {
-    downloadCSV([row('A', '-1,5', 'EUR', 'asset'), row('B', 'NaN', 'EUR', 'asset'), row('C', '1 500,25', 'EUR', 'asset'), row('D', '2 500.5', 'USD', 'asset')], 'full');
+    downloadCSV([row('A', '-1,5', 'EUR', 'asset'), row('B', 'NaN', 'EUR', 'asset'), row('C', '1 500,25', 'EUR', 'asset'), row('D', '2 500.5', 'USD', 'asset'), row('E', '.5', 'EUR', 'asset'), row('F', '5.', 'EUR', 'asset')], 'full');
     const f = await file();
-    assert.deepEqual(f.text.split('\n').slice(1), ['A,"-1,5",EUR,Asset', 'B,NaN,EUR,Asset', 'C,150025,EUR,Asset', 'D,2500.5,USD,Asset']);
+    assert.deepEqual(f.text.split('\n').slice(1), ['A,"-1,5",EUR,Asset', 'B,NaN,EUR,Asset', 'C,150025,EUR,Asset', 'D,2500.5,USD,Asset', 'E,0.5,EUR,Asset', 'F,5,EUR,Asset']);
     assert.deepEqual(parseCSV(f.text).errors.map((e) => [e.line, e.reason]), [[2, 'invalidValue'], [3, 'invalidValue']]);
   });
 

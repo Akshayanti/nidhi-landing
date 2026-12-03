@@ -19,6 +19,8 @@ export interface Entry {
   row: AssetRow;
   /** Thousandths of the row's currency, never negative; a debt is told by the row's type. */
   thousandths: bigint;
+  /** The amount box holds text that is no amount, so the tool has to say the row is left out. */
+  unreadable?: boolean;
 }
 
 /** Thousandths written as a box holds them: digits, and a point where there are decimals. */
@@ -62,10 +64,11 @@ export const counted: fc.Arbitrary<Entry> = fc
 
 /** A row that says nothing: no amount, a zero, text that is no amount, or a currency the tool does not know. */
 export const silent: fc.Arbitrary<Entry> = fc
-  .tuple(name, fc.constantFrom('', '   ', '0', '0.00', '000', 'abc', '-5', '1e5', '0x10', '€100', '1.2.3', 'NaN', 'Infinity'), currency, type, fc.boolean(), thousandths)
-  .map(([n, value, c, ty, unknown, t]) => ({
+  .tuple(name, fc.constantFrom<[string, boolean]>(['', false], ['   ', false], ['0', false], ['0.00', false], ['000', false], ['abc', true], ['-5', true], ['1e5', true], ['0x10', true], ['€100', true], ['1.2.3', true], ['NaN', true], ['Infinity', true]), currency, type, fc.boolean(), thousandths)
+  .map(([n, [value, unreadable], c, ty, unknown, t]) => ({
     row: unknown ? { name: n, value: written(t), currency: 'QQQ', type: ty } : { name: n, value, currency: c, type: ty },
     thousandths: 0n,
+    unreadable: !unknown && unreadable,
   }));
 
 /**

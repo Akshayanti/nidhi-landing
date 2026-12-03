@@ -22,9 +22,9 @@ const BLANK: AssetRow = { name: '', value: '', currency: 'EUR', type: 'asset' };
 const LEVELS: RiskLevel[] = ['functional', 'low', 'moderate', 'elevated', 'net-debt', 'unbanded'];
 const label = (level: RiskLevel) => level;
 
-/** A name as a reader can type it: no control characters, no half of a pair. */
+/** A name as a link carries it whole: no control characters, no half of a pair, and no longer than a link takes (80 code points; a longer one is cut, which 9524 checks). */
 // eslint-disable-next-line no-control-regex
-const typedName = (text: string) => text.toWellFormed().replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
+const typedName = (text: string) => [...text.toWellFormed().replace(/[\u0000-\u001f\u007f-\u009f]/g, '')].slice(0, 80).join('');
 /** The rows the form can hold: a currency from its own list, a name that can be typed. */
 const formRows: fc.Arbitrary<AssetRow[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ').map((e) => ({ ...e.row, name: typedName(e.row.name) })));
 const formEntries: fc.Arbitrary<Entry[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ').map((e) => ({ ...e, row: { ...e.row, name: typedName(e.row.name) } })));
@@ -155,10 +155,37 @@ describe('a link with amounts', () => {
     const shown = sharedResult(back.sharedPositions ?? [], base, label);
     assert.deepEqual(shown.positions.map((p) => p.code).sort(), result.positions.map((p) => p.code).sort());
     assert.equal(rateGap(shown, base, true), rateGap(result, base, true), link);
-    const cents = 0.005 * (result.positions.length + 1);
-    assert.ok(Math.abs(shown.totalNetWorthFunctional - result.totalNetWorthFunctional) <= cents + 1e-9 * Math.abs(result.totalNetWorthFunctional), `${shown.totalNetWorthFunctional} against ${result.totalNetWorthFunctional}`);
-    if (r !== null && Math.abs(result.totalNetWorthFunctional) > 2 * cents) assert.equal(shown.noShares, result.noShares, link);
+    // Each amount travels rounded to the cent, and the recipient adds them in its own order: what adding
+    // amounts of that size can lose (the tool's own bound, see netTotal) is allowed on top of the cents.
+    const gross = result.positions.reduce((s, p) => s + Math.abs(p.netAmountFunctional), 0);
+    const slack = 0.005 * (result.positions.length + 1) + 2 * (result.positions.length + 1) * Number.EPSILON * gross;
+    assert.ok(Math.abs(shown.totalNetWorthFunctional - result.totalNetWorthFunctional) <= slack, `${shown.totalNetWorthFunctional} against ${result.totalNetWorthFunctional}`);
+    if (r !== null && Math.abs(result.totalNetWorthFunctional) > 2 * slack) assert.equal(shown.noShares, result.noShares, link);
     for (const p of shown.positions) assert.ok(p.rateUnknown === undefined, p.code);
+  });
+});
+
+describe('a link with amounts, of a list that nearly cancels', () => {
+  // A large holding in one currency against the same debt in another, and a little in the spending currency.
+  const nearly = fc.tuple(fc.bigInt({ min: 10n ** 9n, max: 9n * 10n ** 13n }), fc.integer({ min: 1, max: 99_999 }), fc.constantFrom(0.0001, 0.0003, 0.5, 3, 7919), fc.shuffledSubarray([0, 1, 2], { minLength: 3 }));
+
+  property('opens with the sender\'s total, to the cent and to what adding amounts that large can lose', 9529, [nearly], ([big, small, rate, order]) => {
+    const rows: AssetRow[] = [
+      { name: '', value: String(big), currency: 'USD', type: 'asset' },
+      { name: '', value: String(big), currency: 'JPY', type: 'liability' },
+      { name: '', value: (small / 1000).toFixed(3), currency: 'EUR', type: 'asset' },
+    ];
+    const list = order.map((i) => rows[i]);
+    const result = aggregate(list, 'EUR', { USD: rate, JPY: rate });
+    const back = decodeFromQueryString(encodeShared(list, result.positions, 'EUR', 'full'));
+    assert.equal(back.refused, undefined);
+    const shown = sharedResult(back.sharedPositions ?? [], 'EUR', label);
+    const gross = (2 * Number(big)) / rate + small / 1000;
+    const slack = 0.005 * 4 + 2 * 4 * Number.EPSILON * gross;
+    // What is left is the little in the spending currency, give or take what the two large amounts lose.
+    assert.ok(Math.abs(result.totalNetWorthFunctional - small / 1000) <= slack, `${result.totalNetWorthFunctional}`);
+    assert.ok(Math.abs(shown.totalNetWorthFunctional - result.totalNetWorthFunctional) <= slack, `${shown.totalNetWorthFunctional} against ${result.totalNetWorthFunctional}`);
+    assert.deepEqual(shown.positions.map((p) => p.code).sort(), ['EUR', 'JPY', 'USD']);
   });
 });
 

@@ -52,7 +52,9 @@ describe('what each currency comes to', () => {
       assert.ok(p.rateUnavailable === undefined && p.rateUnknown === undefined, p.code);
     }
     assert.equal(result.hasRates, 'full');
-    assert.equal(unreadableCount(rowsOf(list)), list.filter((e) => isUnreadableAmount(e.row.value)).length);
+    // The rows left out because their amount is text that is no amount, as they were drawn.
+    assert.equal(unreadableCount(rowsOf(list)), list.filter((e) => e.unreadable).length);
+    for (const e of list) assert.equal(isUnreadableAmount(e.row.value), e.unreadable === true, e.row.value);
   });
 
   property('is the same whatever order the rows are in', 9502, [entries.chain((list) => fc.tuple(fc.constant(list), fc.shuffledSubarray(list, { minLength: list.length }))), spending, rates], ([list, shuffled], base, r) => {

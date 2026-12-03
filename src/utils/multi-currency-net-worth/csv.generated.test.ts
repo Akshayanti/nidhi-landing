@@ -137,7 +137,8 @@ describe('whatever a file holds', () => {
       assert.match(row.value, /^\d+(\.\d+)?$/);
       assert.ok(CODES.includes(row.currency), about(row));
       assert.ok(row.type === 'asset' || row.type === 'liability');
-      assert.equal(row.name, row.name.trim());
+      // A name has no space after it. One the file guards with an apostrophe keeps the space behind the apostrophe.
+      assert.equal(row.name, row.name.trimEnd());
     }
     const total = text.split(/\r?\n/).length;
     let last = 0;

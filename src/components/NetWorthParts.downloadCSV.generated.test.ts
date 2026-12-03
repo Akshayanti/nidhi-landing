@@ -48,18 +48,49 @@ function written(rows: AssetRow[], mode: 'full' | 'anon'): string {
 const typed = (text: string) => text.toWellFormed().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, '');
 /** The rows the page downloads: those with something in the amount box, in a currency of its list. */
 const formRows = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ' && e.row.value.trim() !== '').map((e) => ({ ...e.row, name: typed(e.row.name) })));
-/** Amounts as a link written before the boxes held plain digits may still hold them: grouped with commas. */
-const grouped = (rows: AssetRow[], on: boolean[]) => rows.map((row, i) => (on[i % on.length] && Number.isFinite(parseAmount(row.value)) ? { ...row, value: row.value.replace(/\B(?=(\d{3})+(?!\d))/, ',') } : row));
+/**
+ * Amounts as a link written before the boxes held plain digits may still hold
+ * them: grouped with commas or spaces, ending in a point, or starting with one.
+ */
+function older(value: string, how: number): string {
+  if (!Number.isFinite(parseAmount(value))) return value;
+  const [whole, rest] = value.split('.');
+  const group = (mark: string) => whole.replace(/\B(?=(\d{3})+$)/g, mark) + (rest === undefined ? '' : `.${rest}`);
+  if (how === 1) return group(',');
+  if (how === 2) return group(' ');
+  if (how === 3 && rest === undefined) return `${whole}.`;
+  if (how === 4 && whole === '0' && rest !== undefined) return `.${rest}`;
+  if (how === 5 && rest === undefined) return whole.replace(/\B(?=(\d{2})+\d$)/g, ',');
+  return value;
+}
+const spelt = (rows: AssetRow[], how: number[]) => rows.map((row, i) => ({ ...row, value: older(row.value, how[i % how.length]) }));
+const LEGACY: AssetRow[] = [
+  { name: 'half', value: '.5', currency: 'EUR', type: 'asset' },
+  { name: 'five', value: '5.', currency: 'EUR', type: 'liability' },
+  { name: 'lakh', value: '1,00,000.50', currency: 'INR', type: 'asset' },
+];
+
+/** The first cell of a line of the file, as a spreadsheet reads it. */
+function firstCell(line: string): string {
+  if (!line.startsWith('"')) return line.slice(0, line.indexOf(','));
+  const quoted = /^"((?:[^"]|"")*)"/.exec(line);
+  return (quoted?.[1] ?? '').replace(/""/g, '"');
+}
 
 describe('the rows file', () => {
-  property('is read back by the tool as the rows that were downloaded, name for name and to the digit', 9541, [formRows, fc.array(fc.boolean(), { minLength: 1, maxLength: 5 })], (plain, on) => {
-    const rows = grouped(plain, on);
+  property('is read back by the tool as the rows that were downloaded, name for name and to the digit', 9541, [formRows, fc.array(fc.integer({ min: 0, max: 5 }), { minLength: 1, maxLength: 5 }), fc.subarray(LEGACY)], (plain, how, legacy) => {
+    const rows = [...spelt(plain, how), ...legacy];
     fc.pre(rows.length > 0);
     const text = written(rows, 'full');
     const lines = text.split('\n');
     // One line for the header and one for each row, whatever a name holds.
     assert.equal(lines.length, rows.length + 1, text);
     assert.equal(lines[0], 'Name,Value,Currency,Type');
+    // Whether or not it is read back: no name starts a formula in a spreadsheet, and no cell is left open.
+    for (const line of lines.slice(1)) {
+      assert.ok(!/^[=+\-@\t\r]/.test(firstCell(line)), line);
+      assert.equal((line.match(/"/g) ?? []).length % 2, 0, line);
+    }
     const { rows: back, errors } = parseCSV(text);
     const readable = rows.filter((row) => parseAmount(row.value) > 0);
     // A row whose amount cannot be read, or is nothing, is named by its line; no other line is.

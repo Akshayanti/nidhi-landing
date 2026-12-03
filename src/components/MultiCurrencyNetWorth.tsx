@@ -2201,8 +2201,10 @@ function downloadCSV(rows: AssetRow[], mode: 'full' | 'anon') {
       // An amount from a link written before the boxes held plain digits may
       // be grouped with commas ("250,000"): written as it is, it was three
       // columns, and the tool refused its own file (#931). The digits the
-      // tool reads are written; what it cannot read is quoted where it must be.
-      const amount = !isUnreadableAmount(r.value) ? r.value.replace(/[\s,]/g, '') : r.value;
+      // tool reads are written, made whole (".5" and "5." are 0.5 and 5 to the
+      // tool, and not numbers to its import); what it cannot read is quoted
+      // where it must be.
+      const amount = !isUnreadableAmount(r.value) ? r.value.replace(/[\s,]/g, '').replace(/^\./, '0.').replace(/\.$/, '') : r.value;
       const value = /[",\r\n]/.test(amount) ? `"${amount.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"` : amount;
       return `${name},${value},${r.currency},${type}`;
     }
