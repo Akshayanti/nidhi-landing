@@ -23,11 +23,13 @@ import {
   compareRange,
   inflationDefault,
   inputProblem,
+  resultProblem,
   rates,
   realReturnNote,
   returnNote,
   toReal,
   type Inputs,
+  type Problem,
   type Result,
   type TodayBasis,
 } from '../utils/invest-or-pay-off/math.ts';
@@ -289,17 +291,21 @@ export default function InvestOrPayOff({
   const settledDefault = settledSeries ? inflationDefault(settledSeries, latestYear) : null;
   const inflation = settled.inflation ?? settledDefault?.average ?? null;
   const inputs = inflation === null ? null : toInputs(settled, inflation);
-  const problem = inputs ? inputProblem(inputs) : null;
+  const inputTrouble = inputs ? inputProblem(inputs) : null;
 
-  const computed = useMemo(() => {
-    if (!inputs || problem) return null;
+  const ran = useMemo(() => {
+    if (!inputs || inputTrouble) return null;
     const result = compare(inputs);
     const note = returnNote(inputs);
     const range = note === 'above-range' ? compareRange(inputs) : null;
-    return { result, note, range, rates: rates(inputs) };
+    const tooLarge = resultProblem(result, ...(range ? [range.cautious, range.optimistic] : []));
+    return { result, note, range, rates: rates(inputs), tooLarge };
     // `inputs` is rebuilt every render; its JSON is the dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(inputs), problem]);
+  }, [JSON.stringify(inputs), inputTrouble]);
+  // Amounts past what can be worked out are a problem to name, never a result to show.
+  const problem: Problem | null = inputTrouble ?? ran?.tooLarge ?? null;
+  const computed = ran && !ran.tooLarge ? ran : null;
 
   useEffect(() => {
     // Only a comparison that has settled: a link with a box that cannot be

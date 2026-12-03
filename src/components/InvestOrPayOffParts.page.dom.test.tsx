@@ -15,7 +15,7 @@
 import {
   island, t, w, fill, events, eventNames, published, shared, asked, clock, mount, page, all, text, one, none, has, boxes, type, typeAndSettle,
   currencySelect, countrySelect, pick, more, shareButton, xlsxButton, pdfButton, resetButton, ariaDisabled, headline, resultNotes, withheld, reason,
-  said, countryNote, sentText, addressUntouched, COUNTRIES, type BoxName,
+  said, countryNote, arriveWith, sentText, addressUntouched, COUNTRIES, type BoxName,
 } from '../../test/investOrPayOffParts.page.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -416,5 +416,29 @@ describe('the invest or pay off calculator on its page', () => {
     assert.deepEqual(resultNotes(), []);
     // the first comparison the reader's own figures settle on is sent, once (#882); none after it sends another
     assert.deepEqual(events, [['free_invest_or_pay_off_calculated', undefined]]);
+  });
+
+  it('says so when the rates make amounts too large to work out, and shows no result (#934)', () => {
+    // Prices falling by 99.99% a year beside a return of 10,000%, over almost
+    // seventy years: past what a number can hold. It was shown as "NaN".
+    arriveWith('b=1400&r=0.01&p=2&x=0&l=100&i=2&s=w&o=10000&h=0');
+    mount();
+    clock.pass(1000);
+    events.length = 0;
+    assert.deepEqual(resultNotes(), []);
+    typeAndSettle('inflation', '-99.99');
+    assert.deepEqual(resultNotes(), [island.problems['too-large']]);
+    assert.equal(headline(), null);
+    assert.equal(has('.tool-report'), false);
+    assert.equal(ariaDisabled(xlsxButton()), true);
+    assert.ok(!document.body.textContent?.includes('NaN'));
+    clock.pass(600);
+    assert.equal(said(), island.problems['too-large']);
+    // No comparison, so nothing is sent for it.
+    assert.deepEqual(events, []);
+    // An everyday inflation figure, and there is a result again.
+    typeAndSettle('inflation', '2');
+    assert.deepEqual(resultNotes(), []);
+    assert.ok(headline() !== null);
   });
 });

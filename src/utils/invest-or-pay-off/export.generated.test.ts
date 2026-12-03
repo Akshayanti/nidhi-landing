@@ -97,7 +97,12 @@ describe('the spreadsheet and the report of any comparison', () => {
     assert.deepEqual(result.rows.slice(8, -1), shown.lines.map((line) => [line]));
     assert.equal(result.rows.length, 9 + shown.lines.length);
     assert.equal(range !== undefined, shown.range !== null);
-    if (range) assert.equal(range.rows.length, 4);
+    if (range && shown.range) {
+      // The reader's own return beside the cautious and the optimistic one: the share ahead and the middle gap.
+      const row = (x: { bAhead: number; diff: { p50: number } }) => [Math.round(x.bAhead * 100), money(x.diff.p50)];
+      assert.deepEqual(range.rows.slice(1).map((cells) => cells.slice(1).map(numberOf)), [row(r), row(shown.range.cautious), row(shown.range.optimistic)]);
+      assert.deepEqual(range.rows.slice(1).map((cells) => cells[0]), [island.returns.own.label, island.returns.cautious.label, island.returns.optimistic.label]);
+    }
 
     const report = investOrPayOffReport({ island, common, currency: 'EUR', shown, decimals });
     assert.deepEqual(report.answer, shown.lines);
@@ -106,6 +111,7 @@ describe('the spreadsheet and the report of any comparison', () => {
     assert.deepEqual(shares, [share, 100 - share]);
     assert.equal(report.tables.length, shown.range ? 2 : 1);
     assert.deepEqual(report.tables[0].rows, result.rows.slice(1, 4));
+    if (range) assert.deepEqual(report.tables[1].rows, range.rows.slice(1));
     assert.deepEqual(report.entered?.rows, entered.rows.slice(1));
   });
 });

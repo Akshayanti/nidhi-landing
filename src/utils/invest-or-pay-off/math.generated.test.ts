@@ -30,6 +30,7 @@ import {
   effectiveAnnual,
   inputProblem,
   rates,
+  resultProblem,
   sanitizeInputs,
   toNominal,
   toReal,
@@ -75,6 +76,7 @@ describe('every comparison the page can run', () => {
   property('gives figures that are numbers, in order, and say what they are', 9342, [comparison], (i) => {
     const r = compare(i, { paths: PATHS });
     for (const n of figures(r)) assert.ok(Number.isFinite(n), `${n} in ${about(i)}`);
+    assert.equal(resultProblem(r), null, about(i));
     for (const [name, p] of rows(r)) assert.ok(p.p10 <= p.p50 && p.p50 <= p.p90, `${name}: ${p.p10}, ${p.p50}, ${p.p90} in ${about(i)}`);
     assert.ok(r.bAhead >= 0 && r.bAhead <= 1, about(i));
     assert.equal(r.paths, PATHS);
@@ -166,8 +168,14 @@ describe('where the two choices come out level', () => {
   property('above that return investing is ahead and below it behind, with no tax on gains', 9351, [levelCase, apart], (raw, factor) => {
     const i: Inputs = { ...raw, gainsTax: 0, extra: Math.max(raw.extra, 0.01) };
     const r = compare({ ...i, ownReturn: ownReturnAt(i, factor) }, { paths: 1, flat: true });
-    // A debt cleared by its first payment leaves the extra money nothing to do.
-    fc.pre(r.payoffMonthB >= 2);
+    // A debt its first payment clears leaves the extra money nothing to do:
+    // level whatever the return. Told from the figures entered, not the result.
+    const clearedAtOnce = i.payment >= i.balance * (1 + i.debtRate / 1200);
+    assert.equal(r.payoffMonthB === 1, clearedAtOnce, about(i));
+    if (clearedAtOnce) {
+      assert.equal(r.diff.p50, 0, about(i));
+      return;
+    }
     assert.equal(Math.sign(r.diff.p50), Math.sign(factor - 1), `${r.diff.p50} at ${factor} in ${about(i)}`);
     assert.equal(r.bAhead, factor > 1 ? 1 : 0, about(i));
   });
@@ -242,9 +250,34 @@ describe('whatever a link hands the engine', () => {
     assert.deepEqual(sanitizeInputs(clean), clean, about(i));
     if (problem !== null) return;
     const r = compare(i, { paths: 2 });
-    for (const n of figures(r)) assert.ok(Number.isFinite(n), `${n} in ${about(i)}`);
     assert.ok(r.payoffMonthB <= MAX_MONTHS && r.months <= MAX_MONTHS + 120, about(i));
-    assert.ok(r.remainingB >= 0, about(i));
+    for (const n of [r.interestA, r.interestB, r.interestAvoided, r.interestAvoidedToday, r.interestAvoidedTodayAtEnd, r.remainingB, r.bAhead]) {
+      assert.ok(Number.isFinite(n) && n >= 0, `${n} in ${about(i)}`);
+    }
+    // Rates this far from everyday ones can compound past what a number
+    // holds; the page is then told so, and never handed a figure that is not one.
+    const whole = figures(r).every(Number.isFinite);
+    assert.equal(resultProblem(r), whole ? null : 'too-large', about(i));
+  });
+
+  it('names amounts too large to work out, where it once answered "not a number"', () => {
+    // The case the council's review found (#934): every figure is one the
+    // page accepts, and over almost seventy years they compound past 1e308.
+    const i: Inputs = { balance: 1400, debtRate: 0.01, payment: 2, extra: 0, relief: 100, inflation: -99.99, returns: 'own', ownReturn: 10_000, feePct: 0, gainsTax: 0, horizon: 'plus10' };
+    assert.equal(inputProblem(i), null);
+    const r = compare(i, { paths: 2 });
+    assert.equal(resultProblem(r), 'too-large');
+    const fine = compare({ ...i, inflation: 2 }, { paths: 2 });
+    assert.equal(resultProblem(fine), null);
+    // One result that cannot be shown is enough.
+    assert.equal(resultProblem(fine, r), 'too-large');
+    assert.equal(resultProblem(fine, fine), null);
+    assert.equal(resultProblem(), null);
+    for (const row of ['a', 'b', 'diff'] as const) {
+      for (const q of ['p10', 'p50', 'p90'] as const) {
+        assert.equal(resultProblem({ ...fine, [row]: { ...fine[row], [q]: Infinity } }), 'too-large', `${row}.${q}`);
+      }
+    }
   });
 });
 
@@ -259,7 +292,8 @@ describe('the rates the page sets side by side', () => {
   property('put the debt after relief between nothing and its own rate, and charge a monthly rate at least its yearly figure', 9356, [comparison], (i) => {
     const r = rates(i);
     assert.ok(r.debtAfterRelief >= 0 && r.debtAfterRelief <= i.debtRate, about(i));
-    assert.ok(effectiveAnnual(r.debtAfterRelief) >= r.debtAfterRelief, about(i));
+    // Up to rounding: a rate of a few millionths of a percent compounds to itself.
+    assert.ok(effectiveAnnual(r.debtAfterRelief) >= r.debtAfterRelief - 1e-12, about(i));
     assert.ok(Math.abs(toReal(effectiveAnnual(r.debtAfterRelief), i.inflation) - r.debtReal) <= 1e-9 * (1 + Math.abs(r.debtReal)), about(i));
     assert.ok(Math.abs(toReal(r.investNominal, i.inflation) - r.investReal) <= 1e-9 * (1 + Math.abs(r.investReal)), about(i));
     if (i.returns === 'own') assert.ok(Math.abs(r.investNominal - i.ownReturn) <= 1e-9 * (1 + Math.abs(i.ownReturn)), about(i));

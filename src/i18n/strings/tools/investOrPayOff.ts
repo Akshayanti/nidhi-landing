@@ -217,6 +217,7 @@ export const investOrPayOffEn = {
       'payment-too-low': 'The monthly payment does not cover the interest, so the debt would never be paid. Enter a larger payment.',
       'too-long': 'At this payment the debt would take more than {years} years to pay. Enter a larger payment.',
       'impossible-rate': 'A rate of −100% or less is not possible.',
+      'too-large': 'With these rates the amounts grow too large to work out. Check the inflation and return figures.',
     },
     results: {
       heading: 'How the two paths compared',
@@ -504,6 +505,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
       'payment-too-low': 'मासिक किस्त ब्याज भी पूरा नहीं करती, इसलिए कर्ज़ कभी नहीं चुकेगा। बड़ी किस्त लिखें।',
       'too-long': 'इस किस्त से कर्ज़ चुकाने में {years} साल से ज़्यादा लगेंगे। बड़ी किस्त लिखें।',
       'impossible-rate': '−100% या उससे कम दर संभव नहीं है।',
+      'too-large': 'इन दरों पर रकमें इतनी बड़ी हो जाती हैं कि उनका हिसाब नहीं लग सकता। महँगाई और रिटर्न के आँकड़े जाँच लें।',
     },
     results: {
       heading: 'दोनों रास्तों की तुलना',
@@ -785,6 +787,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
       'payment-too-low': 'मासिक हप्त्यातून व्याजही भरत नाही, त्यामुळे कर्ज कधीच फिटणार नाही. मोठा हप्ता भरा.',
       'too-long': 'या हप्त्याने कर्ज फेडायला {years} वर्षांपेक्षा जास्त लागतील. मोठा हप्ता भरा.',
       'impossible-rate': '−100% किंवा त्याहून कमी दर शक्य नाही.',
+      'too-large': 'या दरांनी रकमा इतक्या मोठ्या होतात की त्यांचा हिशेब करता येत नाही. महागाई आणि परताव्याचे आकडे तपासा.',
     },
     results: {
       heading: 'दोन मार्गांची तुलना',
@@ -1066,6 +1069,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
       'payment-too-low': 'La cuota mensual no cubre los intereses, así que la deuda nunca se pagaría. Escribe una cuota mayor.',
       'too-long': 'Con esta cuota la deuda tardaría más de {years} años en pagarse. Escribe una cuota mayor.',
       'impossible-rate': 'Una tasa de interés del −100 % o menos no es posible.',
+      'too-large': 'Con estas tasas las cantidades crecen demasiado para poder calcularlas. Revisa las cifras de inflación y de rentabilidad.',
     },
     results: {
       heading: 'Cómo se compararon los dos caminos',
@@ -1347,6 +1351,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
       'payment-too-low': 'Měsíční splátka nepokryje ani úroky, takže by dluh nebyl nikdy splacen. Zadejte vyšší splátku.',
       'too-long': 'S touto splátkou by splacení trvalo déle než {years} let. Zadejte vyšší splátku.',
       'impossible-rate': 'Úroková sazba −100 % nebo nižší není možná.',
+      'too-large': 'S těmito sazbami částky narostou tak, že je nelze spočítat. Zkontrolujte údaje o inflaci a výnosu.',
     },
     results: {
       heading: 'Jak si obě cesty vedly',
