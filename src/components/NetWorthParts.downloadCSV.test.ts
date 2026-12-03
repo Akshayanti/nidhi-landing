@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import type { AssetRow } from '../utils/multi-currency-net-worth/math.ts';
+import { parseCSV, type AssetRow } from '../utils/multi-currency-net-worth/math.ts';
 import { downloadCSV } from './MultiCurrencyNetWorth.tsx';
 
 interface Saved { blob: Blob; href: string; download: string; rel: string; clicked: number }
@@ -71,10 +71,27 @@ describe('the downloaded rows file', () => {
       '"Say ""hi""",200,USD,Liability',
       "'=SUM(A1),70000,JPY,Asset",
       'Line one line two,3,CZK,Asset',
-      'Plain,1,00,000,INR,Liability',
+      // An amount grouped with commas, as an older link may hold it, is one column: the digits the tool reads (#931).
+      'Plain,100000,INR,Liability',
     ].join('\n'));
     assert.equal(f.name, 'asset-details.csv');
     assert.equal(f.type, 'text/csv;charset=utf-8;');
+  });
+
+  it('a name is guarded as it will be read: space at its ends is not written (#931)', async () => {
+    // Found by the generated tests: " '=1" came back as "=1", and a name of one tab as an apostrophe.
+    const names = [" '=1", '  =1', " ''+2", '\t=1', '\t', '  spaced  '];
+    downloadCSV(names.map((name) => row(name, '5', 'EUR', 'asset')), 'full');
+    const f = await file();
+    assert.deepEqual(f.text.split('\n').slice(1), ["''=1,5,EUR,Asset", "'=1,5,EUR,Asset", "'''+2,5,EUR,Asset", "'=1,5,EUR,Asset", ',5,EUR,Asset', 'spaced,5,EUR,Asset']);
+    assert.deepEqual(parseCSV(f.text).rows.map((r) => r.name), names.map((name) => name.trim()));
+  });
+
+  it('an amount the tool cannot read is still one column', async () => {
+    downloadCSV([row('A', '-1,5', 'EUR', 'asset'), row('B', 'NaN', 'EUR', 'asset'), row('C', '1 500,25', 'EUR', 'asset'), row('D', '2 500.5', 'USD', 'asset')], 'full');
+    const f = await file();
+    assert.deepEqual(f.text.split('\n').slice(1), ['A,"-1,5",EUR,Asset', 'B,NaN,EUR,Asset', 'C,150025,EUR,Asset', 'D,2500.5,USD,Asset']);
+    assert.deepEqual(parseCSV(f.text).errors.map((e) => [e.line, e.reason]), [[2, 'invalidValue'], [3, 'invalidValue']]);
   });
 
   it('anonymous, holds no amount at all, only the names, currencies and types', async () => {

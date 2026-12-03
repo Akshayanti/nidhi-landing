@@ -2191,11 +2191,20 @@ function downloadCSV(rows: AssetRow[], mode: 'full' | 'anon') {
   const lines = rows.map((r) => {
     // A name that would start a spreadsheet formula is led with an
     // apostrophe; `parseCSV` takes it off again when the file comes back.
-    const guarded = guardText(r.name.replace(/[\r\n]+/g, ' '));
+    // Space at a name's ends is not kept when the file is read, so it is not
+    // written: guarded as it will be read, " '=1" keeps its apostrophe and a
+    // name that is one tab does not come back as an apostrophe (#931).
+    const guarded = guardText(r.name.replace(/[\r\n]+/g, ' ').trim());
     const name = /[",]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
     const type = r.type === 'liability' ? 'Liability' : 'Asset';
     if (mode === 'full') {
-      return `${name},${r.value},${r.currency},${type}`;
+      // An amount from a link written before the boxes held plain digits may
+      // be grouped with commas ("250,000"): written as it is, it was three
+      // columns, and the tool refused its own file (#931). The digits the
+      // tool reads are written; what it cannot read is quoted where it must be.
+      const amount = !isUnreadableAmount(r.value) ? r.value.replace(/[\s,]/g, '') : r.value;
+      const value = /[",\r\n]/.test(amount) ? `"${amount.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"` : amount;
+      return `${name},${value},${r.currency},${type}`;
     }
     return `${name},${r.currency},${type}`;
   });

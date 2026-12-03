@@ -47,7 +47,7 @@ export const thousandths: fc.Arbitrary<bigint> = fc
 
 /** Names a reader may type: plain ones, and ones a link or a file has to carry with care. */
 export const name: fc.Arbitrary<string> = fc.oneof(
-  { weight: 3, arbitrary: fc.constantFrom('', 'Savings', 'Flat in Brno', 'बचत खाता', 'Préstamo', 'Účet', 'Mortgage ~ house', 'A, B and C', 'Say "hi"', '=SUM(A1)', '+1', '-2', '@home', "'Tis", "'=1", 'a;b', 'a\tb', '100', 'EUR', 'value,currency', '  spaced  ', '~', '~~', 'x~y~z~w~v') },
+  { weight: 3, arbitrary: fc.constantFrom('', 'Savings', 'Flat in Brno', 'बचत खाता', 'Préstamo', 'Účet', 'Mortgage ~ house', 'A, B and C', 'Say "hi"', '=SUM(A1)', '+1', '-2', '@home', "'Tis", "'=1", 'a;b', 'a\tb', '100', 'EUR', 'value,currency', '  spaced  ', '~', '~~', 'x~y~z~w~v', " '=1", '  =1', " ''+2", '\t=1', '\t', "' =1") },
   { weight: 2, arbitrary: fc.string({ unit: 'grapheme', maxLength: 24 }) },
   { weight: 1, arbitrary: fc.string({ unit: 'binary', maxLength: 12 }) },
 );
