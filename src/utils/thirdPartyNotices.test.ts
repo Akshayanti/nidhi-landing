@@ -55,6 +55,8 @@ const BUILD_ONLY_PACKAGES: Record<string, string> = {
   astro: 'the framework; its own notice is in the file for the runtime it ships',
   // src/utils/listCount.ts reads the build's environment with it, in Node.
   vite: 'loadEnv at build time',
+  // The generators beside a tool's generated-input tests (generated/arbitraries.ts): only test files import them.
+  'fast-check': 'tests only, never a page',
 };
 
 /** Folders under src/data/ to the source named in the notices. */

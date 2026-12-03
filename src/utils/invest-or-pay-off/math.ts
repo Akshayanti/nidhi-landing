@@ -141,6 +141,8 @@ export interface Inputs {
 }
 
 export type InputProblem = 'no-balance' | 'payment-too-low' | 'too-long' | 'impossible-rate';
+/** What the page says in place of a result: an input problem, or amounts past what can be worked out. */
+export type Problem = InputProblem | 'too-large';
 
 export interface Percentiles {
   p10: number;
@@ -448,6 +450,18 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
     remainingB,
     paths,
   };
+}
+
+/**
+ * 'too-large' when a comparison's amounts are past what a number can hold,
+ * else null. The page accepts rates far outside everyday ones (inflation
+ * down to -99.99%, a return up to 10,000%), and over decades those compound
+ * beyond 1e308: the amounts came out as "not a number" and were shown so
+ * (#934). Such a comparison has no result to show.
+ */
+export function resultProblem(...results: Result[]): 'too-large' | null {
+  const whole = (p: Percentiles) => Number.isFinite(p.p10) && Number.isFinite(p.p50) && Number.isFinite(p.p90);
+  return results.every((r) => whole(r.a) && whole(r.b) && whole(r.diff)) ? null : 'too-large';
 }
 
 /**

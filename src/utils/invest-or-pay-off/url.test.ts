@@ -148,6 +148,13 @@ describe('each code and each edge (#790)', () => {
     assert.equal(decodeState('i=0')?.inflation, 0);
   });
 
+  it('a figure that rounds to nothing from below is zero, never minus zero', () => {
+    // Found by the generated links (#934): -0.001 rounded to -0.
+    for (const link of ['i=-0.001', 'i=-0', 'i=-5e-324']) assert.ok(Object.is(decodeState(link)?.inflation, 0), link);
+    assert.ok(Object.is(decodeState('o=-0.004')?.ownReturn, 0));
+    assert.equal(decodeState('i=-0.006')?.inflation, -0.01);
+  });
+
   it('a country code is exactly three letters', () => {
     assert.equal(decodeState('n=abcd')?.country, '');
     assert.equal(decodeState('n=1ind')?.country, '');
