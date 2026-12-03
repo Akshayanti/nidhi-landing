@@ -21,9 +21,15 @@ import {
 
 const about = (s: unknown) => JSON.stringify(s);
 
-/** Equal to within the arithmetic's own rounding: a few parts in a million million of the larger. */
+/**
+ * Equal to within the arithmetic's own rounding: a part in a thousand million
+ * of the larger. Two amounts too small for a double to hold exactly (a total
+ * loss every year for decades leaves under 1e-290 of anything) are both
+ * nothing: the page says "less than" its smallest figure long before that.
+ */
 function near(actual: number, expected: number, what: string, slack = 1e-9): void {
   const size = Math.max(Math.abs(actual), Math.abs(expected));
+  if (Number.isFinite(actual) && size < 1e-290) return;
   assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= slack * size, `${what}: ${actual} against ${expected}`);
 }
 
@@ -100,7 +106,7 @@ describe('keeping up with prices', () => {
   property('the real rate is never the shortcut\'s overstatement, and never below a total loss', 9408, [rate, growth], (r, g) => {
     const real = realRate(g, r);
     assert.ok(real > -100, `${g} against ${r}: ${real}`);
-    // Growth less inflation overstates a gain and understates nothing.
+    // Growth less inflation overstates the size of a gain or of a loss; it is exact only with no inflation.
     assert.ok(Math.abs(real) <= Math.abs(g - r) + 1e-9, `${g} against ${r}: ${real}`);
   });
 });
@@ -123,11 +129,31 @@ describe('the comparison rates either side', () => {
   });
 });
 
+describe('the comparison rates and the answer', () => {
+  property('a lower rate leaves more buying power and a lower price, a higher rate the opposite', 9424, [fc.constantFrom(...MODES), amount, rate, years, growth], (m, a, r, n, g) => {
+    const { lower, higher } = bandRates(r);
+    const at = (ratePct: number) => answer(m, a, ratePct, n, g);
+    // Buying power, kept up or not, falls as prices rise faster; a price rises.
+    const buyingPower = m === 'buy' || m === 'keep';
+    if (lower !== null) assert.ok(buyingPower ? at(lower) >= at(r) : at(lower) <= at(r), `${m} ${a} at ${lower} and ${r}`);
+    if (higher !== null) assert.ok(buyingPower ? at(higher) <= at(r) : at(higher) >= at(r), `${m} ${a} at ${r} and ${higher}`);
+    // Money that keeps up at a rate gains or loses as the real rate at that rate says.
+    if (m === 'keep') {
+      for (const ratePct of [lower, r, higher]) {
+        if (ratePct === null) continue;
+        const real = realRate(g, ratePct);
+        if (real > 0) assert.ok(at(ratePct) >= a);
+        if (real < 0) assert.ok(at(ratePct) <= a);
+      }
+    }
+  });
+});
+
 describe('rounding', () => {
-  // Results of every size the page shows, either sign.
+  // Results of every size the page shows. An amount is never below zero.
   const result = fc
-    .tuple(fc.integer({ min: 1, max: 9_999_999 }), fc.integer({ min: -9, max: 9 }), fc.boolean())
-    .map(([digits, exponent, negative]) => (negative ? -1 : 1) * digits * Math.pow(10, exponent));
+    .tuple(fc.integer({ min: 1, max: 9_999_999 }), fc.integer({ min: -9, max: 9 }))
+    .map(([digits, exponent]) => digits * Math.pow(10, exponent));
 
   property('"about" keeps two figures below 10, whole units to 100 and three figures above', 9410, [result], (v) => {
     const shown = roundAbout(v);
@@ -136,9 +162,9 @@ describe('rounding', () => {
     // Never further off than half of the last figure kept.
     const within = abs < 10 ? 0.05 * abs : abs < 100 ? 0.5 : 0.005 * abs;
     assert.ok(Math.abs(shown - v) <= within * (1 + 1e-9), `${v} shown as ${shown}`);
-    // Rounding what is already rounded changes nothing, and the sign is kept.
+    // Rounding what is already rounded changes nothing.
     near(roundAbout(shown), shown, 'rounded twice', 1e-12);
-    assert.equal(roundAbout(-v), -shown);
+    assert.ok(shown >= 0);
     if (abs >= 100) {
       const figures = Math.abs(shown).toExponential(2);
       near(Number(figures), Math.abs(shown), `three figures of ${shown}`, 1e-12);
@@ -239,7 +265,7 @@ describe('a country\'s history', () => {
     assert.equal(start, missing.length === 0 ? ys[0] : missing[missing.length - 1] + 1);
   });
 
-  property('the rise from a year to the latest is every later year\'s rise, one after another', 9418, [series, amount, fc.nat()], (s, a, pick) => {
+  property('the rise from a year to the latest is the rise of every later year with a figure, one after another', 9418, [series, amount, fc.nat()], (s, a, pick) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
     const from = ys[0] - 1 + (pick % (last - ys[0] + 2));
@@ -266,6 +292,25 @@ describe('a country\'s history', () => {
       // A year with no figure carries the amount on unchanged.
       if (n > 0 && !(p.year in s)) assert.equal(p.value, path[n - 1].value);
     });
+  });
+
+  property('from any year of the unbroken run no year is left out, and the average rate over the span gives the same rise at a typed rate', 9425, [series, amount, fc.nat()], (s, a, pick) => {
+    const ys = seriesYears(s);
+    const last = ys[ys.length - 1];
+    const start = unbrokenStart(s);
+    assert.ok(start !== null);
+    // The year before the run needs no figure of its own: the run's first figure is the rise from it.
+    const from = start - 1 + (pick % (last - start + 1));
+    const { factor, missing } = cumulativeFactor(s, from);
+    assert.deepEqual(missing, []);
+    // Any earlier year would skip the gap that ends the run.
+    if (start - 1 > ys[0]) assert.ok(cumulativeFactor(s, start - 2).missing.includes(start - 1));
+    const span = last - from;
+    if (span === 0) return;
+    // The average the page states for the span, typed into "past to today".
+    const average = (Math.pow(factor, 1 / span) - 1) * 100;
+    assert.ok(Number.isFinite(average) && average > -100, `${from}: ${average}`);
+    near(answer('past', a, average, span), a * factor, 'the average, typed as a rate', 1e-7);
   });
 
   property('the average rate is the steady rate with the same total effect, between the lowest year and the highest', 9419, [series, fc.integer({ min: 1, max: 15 })], (s, count) => {

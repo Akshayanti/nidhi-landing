@@ -175,7 +175,7 @@ export function missingYears(series: Series): number[] {
 /**
  * The first year of the unbroken run that ends with the latest year. A
  * starting year before it would have to skip a year with no figure, which
- * would understate how far prices rose, so the tool starts no earlier.
+ * would leave that year's change out of the rise, so the tool starts no earlier.
  */
 export function unbrokenStart(series: Series): number | null {
   const years = seriesYears(series);
