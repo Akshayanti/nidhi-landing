@@ -103,6 +103,11 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // test browser, never into a page a visitor is served. Pinned exactly: it
   // gates the Build job, and a new axe version can add failures on its own.
   'axe-core': '4.14.1',
+  // The generated-input tests (test/generated.ts, #930 to #934): many inputs
+  // from a fixed seed, and a failing one shrunk to a small case. Pinned
+  // exactly: another version could draw other inputs from the same seed, and
+  // mutation results are reused between runs.
+  'fast-check': '4.11.0',
   // Imported by src/utils/lessonRules.test.ts, to give headings the ids the
   // build gives them. Astro brings it too; named here so the test does not
   // depend on that.
