@@ -47,6 +47,7 @@ glossary:
     definition: "A UK limit on mortgages of 4.5 times income or more: they may make up only about 15% of new lending. It caps how much of the market is lent at that level, not what any one borrower can get."
 order: 50.6
 pubDate: 2026-11-11
+updatedDate: 2026-12-03
 localRules: [borrowing, credit, property]
 level: "optimizing"
 primaryPersona: "marcus"
@@ -96,7 +97,7 @@ Almost every rule, from a rule of thumb to a national regulation, is built from 
 - **The deposit.** How much of the price you pay yourself, which sets the [loan-to-value ratio](#term-loan-to-value-ratio).
 - **The term.** How many years the loan runs. A longer term lowers the payment and raises the total interest.
 
-Two details change the answer more than people expect. Whether a percentage is of [gross or take-home income](#term-gross-and-take-home-income): in a country with high taxes and social contributions, 30% of gross pay can be 40% of take-home. And whether a loan is measured by its payment or by its size: the [loan-to-income ratio](#term-loan-to-income-ratio) ignores the interest rate entirely.
+Two details change the answer more than people expect. Whether a percentage is of [gross or take-home income](#term-gross-and-take-home-income): in a country with high taxes and social contributions, 30% of gross pay can be 40% of take-home. And whether a loan is measured by its payment or by its size: the [loan-to-income ratio](#term-loan-to-income-ratio) ignores the interest rate entirely. The lesson on [gross and take-home pay](/blog/gross-and-take-home-pay/) explains the gap between the two.
 
 ## The same income gets very different answers
 
