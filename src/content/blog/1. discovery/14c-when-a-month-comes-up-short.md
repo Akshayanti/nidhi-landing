@@ -21,7 +21,7 @@ glossary:
   - term: "Drawing order"
     definition: "The sequence, decided in advance, of the accounts and kinds of borrowing you would use to cover a month that costs more than it brings in."
 order: 14.7
-pubDate: 2027-01-08
+pubDate: 2026-12-03
 level: "discovery"
 primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]

@@ -23,7 +23,7 @@ glossary:
   - term: "Payslip"
     definition: "The statement that comes with each payment of wages, showing pay before deductions, each deduction, and what was paid out."
 order: 9.5
-pubDate: 2026-12-18
+pubDate: 2026-12-03
 level: "discovery"
 primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]
@@ -108,7 +108,7 @@ A smaller distance is not simply a better deal. Where less is taken, people ofte
 
 Plans for spending start from take-home pay because that is the money that exists to be spent. A budget built on gross pay hands out money that never arrives.
 
-The table has a catch in each direction. Using take-home pay hides the saving that already happened: someone whose pension contribution comes off their pay is saving more than their bank statement shows. And using gross pay to compare two jobs can mislead when the jobs are in different countries, or when one comes with more on top of the salary than the other, which is the subject of the next lesson.
+The table has a catch in each direction. Using take-home pay hides the saving that already happened: someone whose pension contribution comes off their pay is saving more than their bank statement shows. And using gross pay to compare two jobs can mislead when the jobs are in different countries, or when one comes with more on top of the salary than the other, which is the subject of the lesson on [employer benefits](/blog/employer-benefits/).
 
 ## Why a raise adds less than its headline
 

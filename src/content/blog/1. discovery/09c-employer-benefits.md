@@ -23,7 +23,7 @@ glossary:
   - term: "Benefit in kind"
     definition: "Something an employer provides instead of money, such as a company car or private health cover. Many tax systems count its value as income."
 order: 9.7
-pubDate: 2026-12-21
+pubDate: 2026-12-03
 level: "discovery"
 primaryPersona: "petra"
 personas: ["eva", "petra", "jiri"]

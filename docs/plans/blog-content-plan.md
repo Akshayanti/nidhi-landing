@@ -299,7 +299,7 @@ Layering aims to keep the lesson's reasoning while helping readers reach a usefu
 
 ### Publishing order from post 43 onward (decided Sep 30, 2026)
 
-**Status (Dec 3, 2026):** every written lesson up to the start of Mastery is dated. 57 Dec 4, inc-6 Dec 7, 58 Dec 9, inc-7 Dec 11, 59 Dec 14, inc-7a Dec 15 (a Tuesday, as a sub-article), 60 Dec 16, inc-7b Dec 17 (a Thursday). The six new Discovery lessons follow from Dec 18 (see "Gaps found against the planner"). inc-9 to inc-16 keep their 2099 dates: their hosts are Mastery lessons, which are not written.
+**Status (Dec 3, 2026):** every written lesson up to the start of Mastery is dated. 57 Dec 4, inc-6 Dec 7, 58 Dec 9, inc-7 Dec 11, 59 Dec 14, inc-7a Dec 15 (a Tuesday, as a sub-article), 60 Dec 16, inc-7b Dec 17 (a Thursday). The six new Discovery lessons went live together on Dec 3 (see "Gaps found against the planner"). inc-9 to inc-16 keep their 2099 dates: their hosts are Mastery lessons, which are not written.
 
 **Status (Nov 16, 2026):** publishing restarted Oct 12, 2026. Dated so far: 43 Oct 12, 43b Oct 14, 44 Oct 16, 45 Oct 19, inc-1 Oct 21, 46 Oct 23, 47 Oct 26, inc-2 Oct 28, 48 Oct 30, inc-3 Nov 2, 49 Nov 4, 50 Nov 6, inc-4 Nov 9, 50b Nov 11, 50c Nov 13, 51 Nov 16, inc-8 Nov 19, 52 Nov 21 (each lesson starts the day after the previous lesson's last reel, PLAYBOOK §2.1). The rest carry 2099 placeholder dates in publishing order (53 is 2099-01-16); re-date them before they ship.
 
@@ -499,16 +499,16 @@ Rather than new standalone posts:
 
 | Order | Lesson | Slug | Issue | Dated |
 |---|---|---|---|---|
-| 2.5 | Starting With Rough Numbers | `starting-with-rough-numbers` | #969 | Dec 23, 2026 |
-| 4.5 | Owning Things Jointly | `owning-things-jointly` | #967 | Jan 4, 2027 |
-| 9.5 | Gross Pay vs. Take-Home Pay | `gross-and-take-home-pay` | #965 | Dec 18, 2026 |
-| 9.7 | Employer Benefits | `employer-benefits` | #966 | Dec 21, 2026 |
-| 14.5 | Leftover Money: Deciding Once Where It Goes | `where-leftover-money-goes` | #970 | Jan 6, 2027 |
-| 14.7 | When a Month Comes Up Short | `when-a-month-comes-up-short` | #968 | Jan 8, 2027 |
+| 2.5 | Starting With Rough Numbers | `starting-with-rough-numbers` | #969 | Dec 3, 2026 |
+| 4.5 | Owning Things Jointly | `owning-things-jointly` | #967 | Dec 3, 2026 |
+| 9.5 | Gross Pay vs. Take-Home Pay | `gross-and-take-home-pay` | #965 | Dec 3, 2026 |
+| 9.7 | Employer Benefits | `employer-benefits` | #966 | Dec 3, 2026 |
+| 14.5 | Leftover Money: Deciding Once Where It Goes | `where-leftover-money-goes` | #970 | Dec 3, 2026 |
+| 14.7 | When a Month Comes Up Short | `when-a-month-comes-up-short` | #968 | Dec 3, 2026 |
 
-They are published in the order they were written (pay first, the pair 14.5 and 14.7 together), after Optimizing ends on Dec 17, with no lesson between Dec 24 and Jan 1 (PLAYBOOK §2, Holidays). A seventh concept, the order of drawing on savings in retirement, is already Post 68 (#973): see that entry. Income replacement is lesson 57.
+All six go live together on Dec 3, 2026 (owner, Dec 3, 2026), outside the Monday, Wednesday and Friday slots: they fill gaps early in the path, where a reader arriving from the planner needs them at once. A seventh concept, the order of drawing on savings in retirement, is already Post 68 (#973): see that entry. Income replacement is lesson 57.
 
-**Not done with them:** no figures, no reel kits, and no links from the older lessons' bodies (a body link to a lesson that is not live yet is not allowed, rule 2; `relatedSlugs` in the older lessons can name them at any time).
+**Not done with them:** no figures and no reel kits. Lessons 2, 8, 10 and 14 link to them in the text and eleven older lessons name them in `relatedSlugs`; the remaining text links are listed in #976.
 
 ### Gaps heard from readers, Oct 25, 2026
 

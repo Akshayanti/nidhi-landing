@@ -13,7 +13,7 @@ takeaways:
   - "How to tell if an expense is a genuine emergency"
 order: 8
 pubDate: 2026-05-04
-updatedDate: 2026-11-08
+updatedDate: 2026-12-03
 localRules: [deposit-protection]
 level: "discovery"
 primaryPersona: "eva"
@@ -138,7 +138,7 @@ A simple test: is it unexpected, urgent, and necessary?
 - Dental emergency? Emergency.
 - Phone upgrade? Not an emergency.
 
-If you're using the fund for non-emergencies, it won't be there when you actually need it.
+If you're using the fund for non-emergencies, it won't be there when you actually need it. For a month that simply costs more than it brings in, the lesson on [which account pays](/blog/when-a-month-comes-up-short/) sets out the options and what each costs.
 
 ## The connection to everything else
 

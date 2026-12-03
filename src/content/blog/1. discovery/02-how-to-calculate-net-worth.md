@@ -12,7 +12,7 @@ takeaways:
   - "Why updating your number monthly reveals the trend"
 order: 2
 pubDate: 2026-04-21
-updatedDate: 2026-11-17
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-17
     note: "The lesson said the free net worth calculator uses live mid-market exchange rates. It uses daily reference rates from central banks and other official sources, which can differ from the rate a bank or broker gives you."
@@ -71,7 +71,7 @@ Go through every account and asset you have. Use current balances, not what you 
 **Other:**
 - Valuable items you could realistically sell
 
-If you're unsure about a value, estimate conservatively. A number that's roughly right is far more useful than no number at all.
+If you're unsure about a value, estimate conservatively. A number that's roughly right is far more useful than no number at all. The lesson on [starting with rough numbers](/blog/starting-with-rough-numbers/) shows how to pick one.
 
 ## Step 2: List your liabilities
 
@@ -85,6 +85,8 @@ Now list everything you owe.
 - Any other debt
 
 Use the current outstanding balance, not the monthly payment. If your mortgage has €180,000 remaining, that's your liability, regardless of what you pay each month.
+
+If you hold a home, an account or a loan together with someone else, the lesson on [owning things jointly](/blog/owning-things-jointly/) covers how to count your part.
 
 ## <span id="step-3-do-the-math"></span>Step 3: Do the maths
 

@@ -23,7 +23,7 @@ glossary:
   - term: "Joint and several liability"
     definition: "Each borrower owes the whole of a joint debt, so the lender can pursue any one of them for all of it."
 order: 4.5
-pubDate: 2027-01-04
+pubDate: 2026-12-03
 level: "discovery"
 primaryPersona: "petra"
 personas: ["eva", "petra", "jiri"]

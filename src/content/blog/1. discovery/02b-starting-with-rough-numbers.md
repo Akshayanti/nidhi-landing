@@ -16,7 +16,7 @@ takeaways:
   - text: "How to replace rough figures with real ones"
     href: "#replacing-rough-with-real"
 order: 2.5
-pubDate: 2026-12-23
+pubDate: 2026-12-03
 level: "discovery"
 primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]

@@ -12,7 +12,7 @@ takeaways:
   - "Why your savings rate is a better progress signal than salary alone"
 order: 10
 pubDate: 2026-05-08
-updatedDate: 2026-11-08
+updatedDate: 2026-12-03
 level: "discovery"
 primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]
@@ -45,7 +45,7 @@ If [net worth](/blog/what-is-net-worth/) is a snapshot of your finances, cash fl
 
 ## What is cash flow?
 
-Cash flow is simply the difference between money coming in and money going out over a specific period, usually a month.
+Cash flow is simply the difference between money coming in and money going out over a specific period, usually a month. "Money coming in" means what reaches your account, your [take-home pay](/blog/gross-and-take-home-pay/), not the figure in your contract.
 
 > Cash Flow = Income - Expenses
 
