@@ -852,8 +852,9 @@ describe('aggregate: the whole result, from sums written out', () => {
     for (const rows of orders([asset('100', 'EUR'), debt('5000', 'USD'), asset('300', 'GBP')])) {
       assert.deepEqual(aggregate(rows, 'EUR', null), {
         positions: [
-          { code: 'USD', netAmountOriginal: -5000, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'low', riskLabel: '', rateUnavailable: true },
-          { code: 'GBP', netAmountOriginal: 300, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'low', riskLabel: '', rateUnavailable: true },
+          // With no rate a currency has no band: a debt is a debt by its sign, and a holding of unknown size is never "low" (#931).
+          { code: 'USD', netAmountOriginal: -5000, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'net-debt', riskLabel: 'Net debt in this currency', rateUnavailable: true },
+          { code: 'GBP', netAmountOriginal: 300, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'unbanded', riskLabel: 'No share to work out', rateUnavailable: true },
           { code: 'EUR', netAmountOriginal: 100, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: true, riskLevel: 'functional', riskLabel: 'Your spending currency' },
         ],
         totalNetWorthFunctional: 0,
@@ -955,7 +956,7 @@ describe('aggregate: net worth of zero or less', () => {
     ]);
   });
 
-  it('a currency that nets to nothing, or has no rate, has a share of plain zero and keeps its band', () => {
+  it('a currency that nets to nothing, or has no rate, has a share of plain zero; the first keeps its band, the second has none (#931)', () => {
     // 500 euros owed; dollars held and owed cancel; koruna have no rate.
     const result = aggregate([debt('500', 'EUR'), asset('100', 'USD'), debt('100', 'USD'), asset('900', 'CZK')], 'EUR', ROUND);
     assert.equal(result.totalNetWorthFunctional, -500);
@@ -963,9 +964,14 @@ describe('aggregate: net worth of zero or less', () => {
       const pos = byCode(result, code);
       // Not minus zero, which a number format writes as "-0".
       assert.ok(Object.is(pos.pctOfTotal, 0), `${code} has ${Object.is(pos.pctOfTotal, -0) ? 'minus zero' : pos.pctOfTotal}`);
-      assert.deepEqual([pos.riskLevel, pos.riskLabel], ['low', 'Low exposure']);
     }
+    // Held and owed in equal measure is a position of nothing: low. A holding with no rate is of unknown size: no band.
+    assert.deepEqual([byCode(result, 'USD').riskLevel, byCode(result, 'USD').riskLabel], ['low', 'Low exposure']);
+    assert.deepEqual([byCode(result, 'CZK').riskLevel, byCode(result, 'CZK').riskLabel], ['unbanded', 'No share to work out']);
     assert.equal(byCode(result, 'CZK').rateUnavailable, true);
+    // With a rate for every other currency and none for one held: no band either, whatever the total.
+    const partial = aggregate([asset('1000', 'EUR'), asset('900', 'CZK'), debt('50', 'GBP')], 'EUR', { USD: 2 });
+    assert.deepEqual(partial.positions.map((p) => [p.code, p.riskLevel]), [['EUR', 'functional'], ['CZK', 'unbanded'], ['GBP', 'net-debt']]);
   });
 });
 

@@ -367,7 +367,7 @@ describe('net worth spreadsheet: a shared view that hides amounts', () => {
     const unrated = aggregate(rows, 'EUR', null);
     assert.deepEqual(hidden(unrated)[1].rows, [
       head('Currency', 'Code', 'Concentration, %', 'Exposure, % of net worth', 'Share band'),
-      [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:low'],
+      [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:unbanded'],
       [EURO, 'EUR', NO_SHARE, NO_SHARE, 'band:functional'],
     ]);
     const unflagged = hidden({ ...result, hasRates: 'none', positions: [shareOnly('EUR', 0, 'functional'), shareOnly('USD', 0, 'low')] });
