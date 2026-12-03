@@ -111,7 +111,7 @@ For spending, the direction has been measured, in three sets of studies:
 
 The limits of that evidence: the people studied were mostly students and adults in North America and the United Kingdom, the first two sets were small (one study had 64 students), and in some of them spending was recalled afterwards, not recorded as it happened. The size of the gap in your country and at your age is not known from them. The direction is the useful part: in these studies a prediction of spending was more likely to be too low than too high.
 
-That gives two simple checks for later lessons, when monthly spending comes in. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank total is the better guide, once money moved between your own accounts is taken out and spending from other accounts or in cash is added.
+That gives two simple checks for when you work out your monthly spending, which the lesson on [cash flow](/blog/cash-flow-101/) covers. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank total is the better guide, once money moved between your own accounts is taken out and spending from other accounts or in cash is added.
 
 The studies are about spending, not balances. For balances there is no such measurement to lean on. It is common to know roughly what is in a main account and to be less sure of a balance that changes quietly, such as a card, which is one more reason for step 3.
 
@@ -119,7 +119,7 @@ The studies are about spending, not balances. For balances there is no such meas
 
 Some details matter more than the amount, and rounding removes them.
 
-- **What a debt costs.** Two debts of €5,000 are the same size and can be very different burdens. The interest rate, the yearly price of borrowing, decides that, and "about €5,000" says nothing about it. The lesson on what you owe, coming up shortly, is about exactly this.
+- **What a debt costs.** Two debts of €5,000 are the same size and can be very different burdens. The interest rate, the yearly price of borrowing, decides that, and "about €5,000" says nothing about it. The lesson on [what you owe](/blog/liabilities/) is about exactly this.
 - **What rules an account has.** "About €10,000 in a pension" does not say when the money can be taken, or what tax applies when it is.
 - **Whether something is shared.** A figure for "the flat" or "our account" does not say what part of it is yours.
 - **Anything someone else will rely on.** A loan application, a tax return or a benefits form needs the real number.
