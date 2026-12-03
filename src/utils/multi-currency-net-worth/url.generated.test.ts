@@ -26,8 +26,8 @@ const label = (level: RiskLevel) => level;
 // eslint-disable-next-line no-control-regex
 const typedName = (text: string) => text.toWellFormed().replace(/[\u0000-\u001f\u007f-\u009f]/g, '');
 /** The rows the form can hold: a currency from its own list, a name that can be typed. */
-const formRows: fc.Arbitrary<AssetRow[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'XXX').map((e) => ({ ...e.row, name: typedName(e.row.name) })));
-const formEntries: fc.Arbitrary<Entry[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'XXX').map((e) => ({ ...e, row: { ...e.row, name: typedName(e.row.name) } })));
+const formRows: fc.Arbitrary<AssetRow[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ').map((e) => ({ ...e.row, name: typedName(e.row.name) })));
+const formEntries: fc.Arbitrary<Entry[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ').map((e) => ({ ...e, row: { ...e.row, name: typedName(e.row.name) } })));
 
 /** What a link carries of an amount box: number text as it is, anything else as the mark of a box that cannot be read. */
 const carried = (value: string) => (/^[\d\s.,+-]*$/.test(value) ? value : 'NaN');
@@ -83,7 +83,7 @@ describe('the form and the link the language switch carries', () => {
   });
 
   property('hold up to the limit of rows and not one more, and refuse a list that is not whole', 9523, [counted, fc.constantFrom(1, 2, 3, MAX_ROWS - 1, MAX_ROWS, MAX_ROWS + 1, MAX_ROWS + 250), spending, fc.nat()], (e, count, base, pick) => {
-    const row = { ...e.row, name: typedName(e.row.name), currency: e.row.currency === 'XXX' ? 'EUR' : e.row.currency };
+    const row = { ...e.row, name: typedName(e.row.name), currency: e.row.currency === 'QQQ' ? 'EUR' : e.row.currency };
     const rows = Array.from({ length: count }, (_, i) => ({ ...row, name: `${i + 1}` }));
     const link = encodeFullData(rows, base);
     const back = decodeFromQueryString(link);
@@ -215,18 +215,18 @@ describe('a link without amounts', () => {
 
 describe('whatever a link holds', () => {
   const piece = (...values: string[]) => fc.constantFrom(...values);
-  const rowTuple = fc.tuple(piece('', 'Flat', 'a~b', 'x'.repeat(90)), piece('', '1', '1500.50', '1,00,000', '-5', 'abc', '1e5', '9'.repeat(30), '9'.repeat(201), '0'), piece('', 'USD', 'usd', 'XXX', 'EUR', 'JPY'), piece('', 'liability', 'asset', 'debt'))
+  const rowTuple = fc.tuple(piece('', 'Flat', 'a~b', 'x'.repeat(90)), piece('', '1', '1500.50', '1,00,000', '-5', 'abc', '1e5', '9'.repeat(30), '9'.repeat(201), '0'), piece('', 'USD', 'usd', 'QQQ', 'EUR', 'JPY'), piece('', 'liability', 'asset', 'debt'))
     .map((fields) => fields.join('~').replace(/~+$/, ''));
   const positionTuple = fc.tuple(piece('22.0', '100.0', '78.0', '0.0', '-0.0', '-50.0', '150.0', '1e+21', '9.9e+307', '22', '22.00', 'abc', ''), piece('functional', 'low', 'moderate', 'elevated', 'net-debt', 'unbanded', 'bogus', ''), piece('', '46000.00', '-12.50', '0.00', '9e+307', '1.5e+308', '1.00e+400', '5', '5.0', 'abc'), piece('', 'z', 'y'), piece('', 'k', 'x', 'q'))
     .map((fields) => fields.join('~').replace(/~+$/, ''));
   const value = fc.oneof(
-    piece('f', 'r', 'x', '', 'EUR', 'USD', 'JPY', 'eur', 'XXX', '0', '1', '2', '3', '4', '500', '501', '999999999', '1e3', '-1', '2.0', 'toString', '__proto__'),
+    piece('f', 'r', 'x', '', 'EUR', 'USD', 'JPY', 'eur', 'QQQ', '0', '1', '2', '3', '4', '500', '501', '999999999', '1e3', '-1', '2.0', 'toString', '__proto__'),
     rowTuple,
     positionTuple,
     fc.string({ maxLength: 12 }),
   );
   const key = fc.oneof(
-    { weight: 6, arbitrary: piece('m', 'f', 'n', 'a1', 'a2', 'a3', 'a4', 'a0', 'a01', 'a501', 'p_EUR', 'p_USD', 'p_JPY', 'p_eur', 'p_XXX', 'p_') },
+    { weight: 6, arbitrary: piece('m', 'f', 'n', 'a1', 'a2', 'a3', 'a4', 'a0', 'a01', 'a501', 'p_EUR', 'p_USD', 'p_JPY', 'p_eur', 'p_QQQ', 'p_') },
     { weight: 1, arbitrary: piece('mode', 'func', 'a0_name', 'a1_value', 'c_EUR', 'r_EUR', 'amt_EUR', 'z', 'utm_source', '') },
   );
   const link = fc.array(fc.tuple(key, value), { maxLength: 10 }).map((pairs) => pairs.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&'));

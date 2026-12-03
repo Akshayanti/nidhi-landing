@@ -36,7 +36,7 @@ const textOf = (c: Cell): string | null => (typeof c === 'string' ? c : c !== nu
 const sheetNamed = (sheets: Sheet[], name: string) => sheets.find((s) => s.name === name);
 
 /** The rows the form can hold, with what each counts for. */
-const formEntries: fc.Arbitrary<Entry[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'XXX'));
+const formEntries: fc.Arbitrary<Entry[]> = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ'));
 /** The rates a page may hold: all of them, none, or all but some. */
 const market: fc.Arbitrary<Record<string, number> | null> = fc.oneof(
   { weight: 4, arbitrary: rates },

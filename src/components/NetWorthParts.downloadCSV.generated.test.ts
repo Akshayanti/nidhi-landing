@@ -47,7 +47,7 @@ function written(rows: AssetRow[], mode: 'full' | 'anon'): string {
 // eslint-disable-next-line no-control-regex
 const typed = (text: string) => text.toWellFormed().replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, '');
 /** The rows the page downloads: those with something in the amount box, in a currency of its list. */
-const formRows = entries.map((list) => list.filter((e) => e.row.currency !== 'XXX' && e.row.value.trim() !== '').map((e) => ({ ...e.row, name: typed(e.row.name) })));
+const formRows = entries.map((list) => list.filter((e) => e.row.currency !== 'QQQ' && e.row.value.trim() !== '').map((e) => ({ ...e.row, name: typed(e.row.name) })));
 /** Amounts as a link written before the boxes held plain digits may still hold them: grouped with commas. */
 const grouped = (rows: AssetRow[], on: boolean[]) => rows.map((row, i) => (on[i % on.length] && Number.isFinite(parseAmount(row.value)) ? { ...row, value: row.value.replace(/\B(?=(\d{3})+(?!\d))/, ',') } : row));
 

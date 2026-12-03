@@ -64,7 +64,7 @@ export const counted: fc.Arbitrary<Entry> = fc
 export const silent: fc.Arbitrary<Entry> = fc
   .tuple(name, fc.constantFrom('', '   ', '0', '0.00', '000', 'abc', '-5', '1e5', '0x10', '€100', '1.2.3', 'NaN', 'Infinity'), currency, type, fc.boolean(), thousandths)
   .map(([n, value, c, ty, unknown, t]) => ({
-    row: unknown ? { name: n, value: written(t), currency: 'XXX', type: ty } : { name: n, value, currency: c, type: ty },
+    row: unknown ? { name: n, value: written(t), currency: 'QQQ', type: ty } : { name: n, value, currency: c, type: ty },
     thousandths: 0n,
   }));
 
@@ -74,7 +74,7 @@ export const silent: fc.Arbitrary<Entry> = fc
  */
 export const entries: fc.Arbitrary<Entry[]> = fc
   .tuple(fc.uniqueArray(currency, { minLength: 1, maxLength: 4 }), fc.array(fc.tuple(fc.oneof({ weight: 5, arbitrary: counted }, { weight: 1, arbitrary: silent }), fc.nat()), { maxLength: 14 }))
-  .map(([codes, drawn]) => drawn.map(([e, pick]) => (e.row.currency === 'XXX' ? e : { ...e, row: { ...e.row, currency: codes[pick % codes.length] } })));
+  .map(([codes, drawn]) => drawn.map(([e, pick]) => (e.row.currency === 'QQQ' ? e : { ...e, row: { ...e.row, currency: codes[pick % codes.length] } })));
 
 /** A spending currency. */
 export const spending = currency;

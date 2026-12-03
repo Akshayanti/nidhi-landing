@@ -65,10 +65,10 @@ const lineOf = (s: Style): fc.Arbitrary<(e: Entry) => Line> =>
       return { text: cells(numberIn(e.thousandths, s), currency, word), row: { name, value: written(e.thousandths, 0), currency: e.row.currency, type: e.row.type } };
     }
     if (e.thousandths === 0n || broken === 'value') {
-      const bad = e.thousandths === 0n && e.row.currency !== 'XXX' ? e.row.value : ['0', '-5', 'abc', '1e5', '0x10', '€100', ''][pick % 7];
+      const bad = e.thousandths === 0n && e.row.currency !== 'QQQ' ? e.row.value : ['0', '-5', 'abc', '1e5', '0x10', '€100', ''][pick % 7];
       return { text: cells(bad, 'EUR', word), reason: 'invalidValue' };
     }
-    if (broken === 'currency') return pick % 2 === 0 ? { text: cells(numberIn(e.thousandths, s), '', word), reason: 'emptyCurrency' } : { text: cells(numberIn(e.thousandths, s), ['XXX', 'EURO', '€', '12'][pick % 4], word), reason: 'unsupportedCurrency' };
+    if (broken === 'currency') return pick % 2 === 0 ? { text: cells(numberIn(e.thousandths, s), '', word), reason: 'emptyCurrency' } : { text: cells(numberIn(e.thousandths, s), ['QQQ', 'EURO', '€', '12'][pick % 4], word), reason: 'unsupportedCurrency' };
     if (broken === 'type') return { text: cells(numberIn(e.thousandths, s), currency, ['debt', 'loan', 'x', 'assets'][pick % 4]), reason: 'unknownType' };
     return { text: cell(['only one cell', 'x', '12'][pick % 3], s.separator), reason: 'columns' };
   });
@@ -122,7 +122,7 @@ describe('whatever a file holds', () => {
   const junk = fc.oneof(
     fc.string({ maxLength: 60 }),
     fc.string({ unit: 'binary', maxLength: 40 }),
-    fc.array(fc.constantFrom('Name', 'Value', 'Currency', 'Type', 'EUR', 'usd', 'XXX', '1', '1,500', '1.500,5', '"', '""', ',', ';', '\t', '\n', '\r\n', ' ', '-5', '1e5', 'asset', 'liability', 'x', '=1', "'", '१२', '﻿', '0'), { maxLength: 40 }).map((parts) => parts.join('')),
+    fc.array(fc.constantFrom('Name', 'Value', 'Currency', 'Type', 'EUR', 'usd', 'QQQ', '1', '1,500', '1.500,5', '"', '""', ',', ';', '\t', '\n', '\r\n', ' ', '-5', '1e5', 'asset', 'liability', 'x', '=1', "'", '१२', '﻿', '0'), { maxLength: 40 }).map((parts) => parts.join('')),
   );
 
   property('gives rows the tool can add up, or says why not, line by line', 9533, [junk], (text) => {
