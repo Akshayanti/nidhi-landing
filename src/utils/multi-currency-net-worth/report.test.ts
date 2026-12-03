@@ -296,8 +296,8 @@ describe('net worth report: a shared view that hides amounts', () => {
       caption: 'By currency',
       head: ['Currency', 'Code', 'Concentration, %', 'Exposure, % of net worth', 'Share band'],
       rows: [
-        [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:unbanded'],
         [EURO, 'EUR', NO_SHARE, NO_SHARE, 'band:functional'],
+        [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:unbanded'],
       ],
       note: undefined,
       stack: true,

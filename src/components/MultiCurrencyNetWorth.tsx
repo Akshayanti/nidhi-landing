@@ -774,6 +774,9 @@ export default function MultiCurrencyNetWorth({
                   e.target.value = '';
                 }}
               />
+              <p className="mcnw-csvNote">
+                {format(strings.table.csvNote, { button: exportStrings.spreadsheet, heading: exportStrings.heading })}
+              </p>
           </div>
         </details>
 
@@ -1402,9 +1405,15 @@ function Recommendation({ pos, functionalCurrency, hidePct = false, noShares = f
     );
   }
   if (pos.riskLevel === 'net-debt') {
+    // Which way a move goes, and how much: a tenth of what is owed, net, in
+    // the spending currency, as the card for a holding with no share says it
+    // (#972). A shared view without amounts says only the direction.
+    const tenth = Math.round(Math.abs(pos.netAmountFunctional) / 10);
+    const values = { code, currency: functionalCurrency };
     return (
       <p className="mcnw-riskRec">
-        {format(strings.rec.netDebt, { code, currency: functionalCurrency })}
+        {format(strings.rec.netDebt, values)}
+        {!hidePct && tenth > 0 && ` ${format(strings.rec.netDebtSize, { ...values, amount: formatAmount(tenth, functionalCurrency) })}`}
       </p>
     );
   }

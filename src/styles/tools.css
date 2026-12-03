@@ -2450,6 +2450,15 @@ legend.lc-fieldLabel--required {
   padding-bottom: var(--space-2);
 }
 
+/* What the rows file is for, on a line of its own under the two buttons (#964). */
+.mcnw-csvNote {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
 .mcnw-total {
   text-align: center;
   margin-bottom: var(--space-5);

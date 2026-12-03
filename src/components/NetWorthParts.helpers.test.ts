@@ -155,6 +155,8 @@ describe('the result the share dialog previews', () => {
     const none = aggregate(rows, 'EUR', null);
     assert.equal(buildPreviewResult(none, true).hasRates, 'none');
     assert.equal(buildPreviewResult(none, false).hasRates, 'none');
-    assert.equal(buildPreviewResult(none, true).positions[0].netAmountOriginal, 400000);
+    // The spending currency first, then as entered (#971): the yen keep their own amount.
+    assert.equal(buildPreviewResult(none, true).positions[0].code, 'EUR');
+    assert.equal(buildPreviewResult(none, true).positions.find((p) => p.code === 'JPY')?.netAmountOriginal, 400000);
   });
 });
