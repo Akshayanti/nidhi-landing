@@ -1210,9 +1210,11 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
   // says so, as the sheet does, and has no sentence about "0%" (#887).
   const unknown = sharesUnknown(result, functionalCurrency);
   const totalWord = partial ? strings.results.totalPartial : strings.results.totalLabel;
-  // Without a band to say "debt", the amount carries its sign.
+  // What is owed, net, carries its minus sign on every card: a badge can say
+  // "debt", but the spending currency's card has no such badge, and the same
+  // amount is signed in the sheet, the report and the file.
   const cardMoney = (value: number, code: string) =>
-    formatMoney(Math.round((gap ? value : Math.abs(value)) * getFactor(code)), code).replace('-', '\u2212');
+    formatMoney(Math.round(value * getFactor(code)), code).replace('-', '\u2212');
   const displayCurrency = ratesUsable ? functionalCurrency : result.positions[0].code;
   // Stryker disable next-line LogicalOperator: equivalent. The label is read only where amounts are shown and the rates are usable (the two conditions below), so what it holds anywhere else is never read.
   const totalLabel = !hideAmounts && ratesUsable

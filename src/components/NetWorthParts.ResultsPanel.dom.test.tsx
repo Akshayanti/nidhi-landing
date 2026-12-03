@@ -201,12 +201,12 @@ describe('several currencies, all with rates', () => {
     assert.equal(total()?.value, '€3,000.00');
   });
 
-  it('a debt in another currency: the share and amount as sizes, banded as a debt', () => {
+  it('a debt in another currency: the share and the amount with their minus, banded as a debt', () => {
     // 5,000 euros, 2,000 dollars (1,000 euros) owed: 4,000 euros, of which the euro is 125%.
     panel(worked([own('5000'), owe('2000', 'USD')]));
     assert.deepEqual(cards().map((c) => [c.band, c.head, c.badge?.[0]]), [
       ['functional', `${name.EUR} · 125.0% of net worth · €5,000.00`, 'Spending currency'],
-      ['net-debt', `${name.USD} · ${MINUS}25.0% of net worth · €1,000.00`, 'Net debt'],
+      ['net-debt', `${name.USD} · ${MINUS}25.0% of net worth · ${MINUS}€1,000.00`, 'Net debt'],
     ]);
     assert.equal(total()?.value, '€4,000.00');
   });
@@ -216,14 +216,14 @@ describe('several currencies, all with rates', () => {
     const over = worked([own('10000'), owe('19980', 'USD')]);
     panel(over);
     assert.equal(heads()[0], `${name.EUR} · over 999% of net worth · €10,000.00`);
-    assert.equal(heads()[1], `${name.USD} · over 999% of net worth · €9,990.00`);
+    assert.equal(heads()[1], `${name.USD} · over 999% of net worth · ${MINUS}€9,990.00`);
   });
 
   it('a share of exactly 999% is still a number', () => {
     const result = worked([own('5000'), owe('2000', 'USD')]);
     const at = { ...result, positions: result.positions.map((p) => ({ ...p, pctOfTotal: p.isFunctional ? 999 : -999 })) };
     panel(at);
-    assert.deepEqual(heads(), [`${name.EUR} · 999.0% of net worth · €5,000.00`, `${name.USD} · ${MINUS}999.0% of net worth · €1,000.00`]);
+    assert.deepEqual(heads(), [`${name.EUR} · 999.0% of net worth · €5,000.00`, `${name.USD} · ${MINUS}999.0% of net worth · ${MINUS}€1,000.00`]);
   });
 
   it('a currency that comes to nothing states no share and no amount', () => {
@@ -232,12 +232,12 @@ describe('several currencies, all with rates', () => {
     assert.deepEqual(heads(), [name.EUR, `${name.USD} · 100.0% of net worth · €1,000.00`]);
   });
 
-  it('nothing left after debts: no shares, amounts as sizes, the total with its minus', () => {
+  it('nothing left after debts: no shares, what is owed and the total with their minus', () => {
     // 5,000 euros owed, 2,000 dollars (1,000 euros) held: minus 4,000.
     panel(worked([owe('5000'), own('2000', 'USD')]));
     assert.equal(total()?.value, `${MINUS}€4,000.00`);
     assert.deepEqual(cards().map((c) => [c.band, c.head, c.badge, c.label]), [
-      ['functional', `${name.EUR} · €5,000.00`, ['Spending currency', 'var(--risk-functional)'], 'Your spending currency'],
+      ['functional', `${name.EUR} · ${MINUS}€5,000.00`, ['Spending currency', 'var(--risk-functional)'], 'Your spending currency'],
       ['unbanded', `${name.USD} · €1,000.00`, ['No band', 'var(--risk-unbanded)'], 'No share of net worth'],
     ]);
     assert.equal(chart(), 1);
@@ -249,7 +249,7 @@ describe('several currencies, all with rates', () => {
     assert.equal(total()?.value, '€0.00');
     assert.deepEqual(cards().map((c) => [c.band, c.head]), [
       ['functional', `${name.EUR} · €1,000.20`],
-      ['net-debt', `${name.USD} · €1,000.20`],
+      ['net-debt', `${name.USD} · ${MINUS}€1,000.20`],
     ]);
     assert.ok(!document.body.textContent!.includes('of net worth ·'), 'no card states a share');
   });

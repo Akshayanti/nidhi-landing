@@ -40,6 +40,21 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-04',
+    items: [
+      {
+        id: 'net-worth-debt-card-minus',
+        text: {
+          en: "On the net worth calculator, the card for a currency you owe more in than you hold now shows its amount with a minus sign in front, as the total already did.",
+          hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आप पर बकाया आपके पास रखी रकम से ज़्यादा है, उसके कार्ड पर रकम के आगे अब माइनस का निशान दिखता है, जैसा कुल रकम में पहले से दिखता था।",
+          es: "En la calculadora de patrimonio neto, la tarjeta de una moneda en la que debes más de lo que tienes muestra ahora el importe con el signo menos delante, como ya hacía el total.",
+          cs: "V\u00a0kalkulačce čistého jmění teď karta měny, ve které dlužíte víc, než máte, ukazuje částku se znaménkem minus, stejně jako už dřív celkový součet.",
+          mr: "निव्वळ संपत्ती कॅल्क्युलेटरमध्ये, ज्या चलनात तुमच्याकडे असलेल्या रकमेपेक्षा तुमची देणी जास्त आहेत, त्याच्या कार्डावर रकमेच्या आधी आता उणे चिन्ह दिसते, जसे एकूण रकमेत आधीपासून दिसत होते.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-03',
     items: [
       {
