@@ -27,7 +27,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Cash_flow"
     type: "blog"
-relatedSlugs: ["income-vs-wealth", "what-is-net-worth", "emergency-fund", "how-to-get-out-of-debt", "liabilities"]
+relatedSlugs: ["income-vs-wealth", "gross-and-take-home-pay", "what-is-net-worth", "emergency-fund", "how-to-get-out-of-debt", "liabilities"]
 faq:
   - question: "What is cash flow in personal finance?"
     answer: "Cash flow is the difference between money coming in and money going out over a set period, usually a month: cash flow equals income minus expenses. Positive cash flow means you earn more than you spend, leaving a surplus to save, invest, or pay down debt. Negative cash flow means you spend more than you earn, and the gap usually gets filled with debt. Zero cash flow means every euro that arrives goes straight back out. Unlike net worth, which is a snapshot of what you have, cash flow is the ongoing movement that shows whether you are moving forward or standing still."

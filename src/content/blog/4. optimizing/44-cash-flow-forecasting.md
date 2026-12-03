@@ -50,7 +50,7 @@ faq:
   - question: "Can I have a growing net worth and still have cash flow problems?"
     answer: "Yes, and this is one of the reasons cash flow forecasting exists as a separate discipline. Wealth locked in real estate, retirement accounts, or private business equity is illiquid: it contributes to net worth but you cannot pay a plumber with it. A household that is asset-rich and cash-poor can hit a genuine liquidity crisis while looking wealthy on paper. Common patterns: heavy retirement contributions leaving little transactional cash, an expensive home eating too much of monthly cash flow into the mortgage, all liquid savings deployed to investments with insufficient buffer for lumpy expenses. The forecast is what surfaces this before it becomes a problem."
 reelPromise: "Why some months look fine on average and still leave you short of cash, and how a 12 month forecast catches problems that annual budgets miss"
-relatedSlugs: ["cash-flow-101", "financial-projections", "financial-health-metrics", "emergency-fund", "liquidity"]
+relatedSlugs: ["cash-flow-101", "when-a-month-comes-up-short", "gross-and-take-home-pay", "financial-projections", "financial-health-metrics", "emergency-fund", "liquidity"]
 referentialReading:
   - title: "Cash Flow Statement"
     author: "Wikipedia"

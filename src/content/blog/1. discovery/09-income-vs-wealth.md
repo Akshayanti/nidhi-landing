@@ -34,7 +34,7 @@ referentialReading:
     author: "Morgan Housel"
     url: "https://www.goodreads.com/book/show/41881472-the-psychology-of-money"
     type: "book"
-relatedSlugs: ["what-is-net-worth", "emergency-fund", "how-to-calculate-net-worth", "assets", "liabilities"]
+relatedSlugs: ["what-is-net-worth", "gross-and-take-home-pay", "employer-benefits", "emergency-fund", "how-to-calculate-net-worth", "assets", "liabilities"]
 faq:
   - question: "What is the difference between income and wealth?"
     answer: "Income is a flow: the money that moves into your accounts over a period, such as salary, freelance fees, or rent received. Wealth is a stock: what you have accumulated and kept, measured as your net worth, everything you own minus everything you owe. Income answers how much is coming in. Wealth answers how much is staying. A person earning 3,000 euros who saves 1,000 a month will be wealthier after five years than someone earning 6,000 who saves 200. High income does not automatically create wealth; the gap between earning and spending does."

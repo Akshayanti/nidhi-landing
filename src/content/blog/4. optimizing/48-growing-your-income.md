@@ -55,7 +55,7 @@ faq:
   - question: "What about side income?"
     answer: "Side income (freelance work, consulting, small business, content royalties, small-scale rental income) is worth considering for three reasons: it diversifies earning power (a job loss does not zero out all income), it lets you test career pivots at low risk (build side capability before making it the main thing), and it often has different tax treatment (in some jurisdictions, business income allows deductions unavailable to salaried income). The catch: side work has real setup cost (finding clients, learning to invoice, tracking business expenses, filing separately) and often pays less per hour than the primary job in the early stages. Side income tends to work best when the primary job is stable and there is surplus time and energy, or when it is deliberately building toward a career pivot. It tends to backfire when it displaces primary-job performance or rest. Tax and registration rules for side work vary a lot by country."
 reelPromise: "Why income growth beats expense cutting after a certain point, the four-step salary negotiation script, and the career-capital maths that quietly pays out for decades"
-relatedSlugs: ["cash-flow-101", "income-vs-wealth", "life-events", "present-bias-and-your-future-self", "overconfidence-and-the-planning-fallacy"]
+relatedSlugs: ["cash-flow-101", "employer-benefits", "gross-and-take-home-pay", "income-vs-wealth", "life-events", "present-bias-and-your-future-self", "overconfidence-and-the-planning-fallacy"]
 referentialReading:
   - title: "So Good They Can't Ignore You"
     author: "Cal Newport"

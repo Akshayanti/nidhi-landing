@@ -25,7 +25,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Emergency_fund"
     type: "blog"
-relatedSlugs: ["liquidity", "how-to-get-out-of-debt", "liabilities", "what-is-net-worth"]
+relatedSlugs: ["liquidity", "when-a-month-comes-up-short", "how-to-get-out-of-debt", "liabilities", "what-is-net-worth"]
 faq:
   - question: "What is an emergency fund?"
     answer: "An emergency fund is money set aside specifically for unexpected, necessary expenses like job loss, medical bills, urgent car repairs, or home repairs. It's cash you can access immediately, not investments."

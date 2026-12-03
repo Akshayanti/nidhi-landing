@@ -69,7 +69,7 @@ relatedTool:
   cta: "Compare what two loan offers cost in total, side by side"
   idea: "Comparing offers by total cost shows what a loan costs; this lesson's ratios show whether your income can carry it."
 reelPromise: "How the same salary gets mortgage answers from about €120,000 to €430,000, where the 28/36 and 20-30-40 rules come from, and the stress test many people run before signing"
-relatedSlugs: ["understanding-loan-terms", "invest-or-pay-off-debt", "refinancing-timing", "liabilities", "emergency-fund"]
+relatedSlugs: ["understanding-loan-terms", "gross-and-take-home-pay", "invest-or-pay-off-debt", "refinancing-timing", "liabilities", "emergency-fund"]
 referentialReading:
   - title: "Digging Deeper: Evidence on the Effects of Macroprudential Policies from a New Database (IMF Working Paper 19/66, on loan-to-value and other borrowing limits in 134 countries)"
     author: "Zohair Alam, Adrian Alter, Jesse Eiseman, Heedon Kang, Machiko Narita, Erlend Nier and Naixi Wang"

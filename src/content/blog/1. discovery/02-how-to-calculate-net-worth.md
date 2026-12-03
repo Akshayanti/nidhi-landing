@@ -31,7 +31,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Net_worth"
     type: "blog"
-relatedSlugs: ["what-is-net-worth"]
+relatedSlugs: ["what-is-net-worth", "starting-with-rough-numbers"]
 faq:
   - question: "How do I calculate my net worth?"
     answer: "List everything you own at its current value: bank balances, investments, pension or retirement accounts, property, and vehicles. List everything you owe at its outstanding balance: mortgage, student loans, car loan, credit cards, and personal loans. Add up the assets, add up the liabilities, and subtract liabilities from assets. The result is your net worth. For property and cars, use current market value rather than purchase price. If you are unsure of a figure, estimate conservatively; a number that is roughly right beats no number at all. The whole exercise takes about ten minutes."

@@ -27,7 +27,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Personal_budget"
     type: "blog"
-relatedSlugs: ["cash-flow-101", "saving-vs-investing", "income-vs-wealth", "what-is-net-worth", "emergency-fund"]
+relatedSlugs: ["cash-flow-101", "where-leftover-money-goes", "when-a-month-comes-up-short", "gross-and-take-home-pay", "saving-vs-investing", "income-vs-wealth", "what-is-net-worth", "emergency-fund"]
 faq:
   - question: "What is the 50/30/20 budgeting rule?"
     answer: "The 50/30/20 rule splits your after-tax income into three buckets: 50% for needs (rent, groceries, insurance), 30% for wants (dining out, entertainment, hobbies), and 20% for savings and debt repayment. It was popularized by Elizabeth Warren and Amelia Warren Tyagi's 2005 book All Your Worth, written for US households, and is often described as one of the simplest methods; in expensive cities or on low incomes, needs often take more than half."

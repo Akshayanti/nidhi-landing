@@ -27,7 +27,7 @@ referentialReading:
     author: "Burton Malkiel"
     url: "https://www.goodreads.com/book/show/40242274-a-random-walk-down-wall-street"
     type: "book"
-relatedSlugs: ["what-is-net-worth", "how-to-calculate-net-worth"]
+relatedSlugs: ["what-is-net-worth", "owning-things-jointly", "starting-with-rough-numbers", "how-to-calculate-net-worth"]
 faq:
   - question: "What counts as an asset?"
     answer: "An asset is something you own that has monetary value: it is either cash, something you can sell for cash, or something that generates income. Common assets include cash and bank accounts, investments like stocks, bonds, index funds and ETFs, pension and retirement balances, real estate and land, vehicles, and valuables such as jewellery or art that you could realistically sell. The test is ownership plus convertibility: if you can turn it into money or it pays you income, it belongs on your asset list at its current value."

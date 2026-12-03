@@ -46,7 +46,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Time_value_of_money"
     type: "blog"
-relatedSlugs: ["emergency-fund", "purchasing-power", "how-to-get-out-of-debt", "liquidity", "appreciation-vs-depreciation"]
+relatedSlugs: ["emergency-fund", "where-leftover-money-goes", "purchasing-power", "how-to-get-out-of-debt", "liquidity", "appreciation-vs-depreciation"]
 faq:
   - question: "What is the difference between saving and investing?"
     answer: "Saving means setting money aside in safe, accessible accounts where the goal is preservation and availability, not growth. Think current accounts, savings accounts, and high-yield savings: low risk, low return (often 0 to 3 percent a year before inflation, and about 0 to 1 percent after it over the long run for Treasury bills (short-term loans to a government) in the US and world index), and immediate access. Investing means putting money into assets like stocks, bonds, and index funds that can grow over time but carry risk and are less liquid, historically returning about 5 percent a year after inflation for world shares from 1900 to 2025 (Dimson, Marsh and Staunton), with single countries well above or below that and long stretches well below it. As a rule of thumb, not a guarantee against loss, saving suits money you need within 1 to 3 years and investing suits money you will not touch for 5 or more years. They are complementary tools with different jobs, not competing strategies."

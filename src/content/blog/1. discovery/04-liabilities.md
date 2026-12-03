@@ -28,7 +28,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Debt"
     type: "blog"
-relatedSlugs: ["what-is-net-worth", "assets", "how-to-calculate-net-worth"]
+relatedSlugs: ["what-is-net-worth", "owning-things-jointly", "assets", "how-to-calculate-net-worth"]
 faq:
   - question: "What is a liability?"
     answer: "A liability is any financial obligation you owe to someone else, usually money borrowed with interest. Common liabilities include a mortgage, student loans, a car loan, credit card balances, and personal loans from banks or individuals. Every liability reduces your net worth by its full outstanding balance. On a net worth statement, you list each debt at the amount still owed (the remaining principal), not the monthly payment. Liabilities are the other side of the equation from assets: what you own minus what you owe equals your net worth, so debt directly offsets the value of what you have built."
