@@ -105,7 +105,7 @@ Guesses are not wrong at random. They tend to lean in a direction.
 
 For spending, the direction has been measured, in three sets of studies:
 
-- University students in Canada predicted their spending for the coming week. Their predictions came in roughly 30% below what they then reported spending. Those who most wanted to save predicted the lowest spending, which their later spending did not bear out (Peetz and Buehler, 2009, as summarised in later work).
+- University students in Canada predicted their spending for the coming week. Their predictions came in roughly 30% below what they then reported spending. Those who most wanted to save predicted the lowest spending, which their later spending did not bear out (Peetz and Buehler, 2009, as summarized in later work).
 - In one small study of students, people forecast their ordinary costs well and reported spending close to twice what they had predicted on one-off costs: a repair, a gift, a trip (Sussman and Alter, 2012). Each of those is unusual on its own. Taken together, something unusual turns up most months.
 - A third set, ten studies with about 6,000 people, found the same shortfall and tested a remedy. People who first listed reasons their spending might differ from usual made predictions that were higher and closer to what they went on to spend (Howard and colleagues, 2022).
 
