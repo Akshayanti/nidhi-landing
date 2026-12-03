@@ -604,6 +604,8 @@ export default function MultiCurrencyNetWorth({
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
   };
   const addLimitId = useId();
+  // The save button is described by the line that says what its file is for (#964).
+  const csvNoteId = useId();
   const atLimit = rows.length >= MAX_ROWS;
   const toolReady = useToolReady();
   return (
@@ -755,6 +757,7 @@ export default function MultiCurrencyNetWorth({
                 }}
                 disabled={!hasData || isReadOnlyView || Boolean(withheld)}
                 title={strings.table.downloadTitle}
+                aria-describedby={csvNoteId}
                 data-attr="mcnw-csv-download"
               >
                 {strings.table.downloadCsv}
@@ -774,7 +777,7 @@ export default function MultiCurrencyNetWorth({
                   e.target.value = '';
                 }}
               />
-              <p className="mcnw-csvNote">
+              <p className="mcnw-csvNote" id={csvNoteId}>
                 {format(strings.table.csvNote, { button: exportStrings.spreadsheet, heading: exportStrings.heading })}
               </p>
           </div>
