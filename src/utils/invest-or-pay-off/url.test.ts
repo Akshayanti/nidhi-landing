@@ -155,6 +155,14 @@ describe('each code and each edge (#790)', () => {
     assert.equal(decodeState('i=-0.006')?.inflation, -0.01);
   });
 
+  it('a return setting and a comparison date are codes of their own tables, never a name every object has', () => {
+    for (const code of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf']) {
+      const s = decodeState(`s=${code}&h=${code}`);
+      assert.equal(s?.returns, DEFAULTS.returns, code);
+      assert.equal(s?.horizon, DEFAULTS.horizon, code);
+    }
+  });
+
   it('a country code is exactly three letters', () => {
     assert.equal(decodeState('n=abcd')?.country, '');
     assert.equal(decodeState('n=1ind')?.country, '');

@@ -36,6 +36,14 @@ describe('the compact inflation history', () => {
       assert.deepEqual(fromCompact(bad), {}, JSON.stringify(bad));
     }
     assert.deepEqual(fromCompact([1960, [1, 'x', null, NaN, Infinity, 2]]), { 1960: 1, 1965: 2 });
+    // A first year no number can count on from: past 2^53 every year after it would be the same one.
+    for (const first of [2 ** 53, Number.MAX_SAFE_INTEGER, 1e300]) assert.deepEqual(fromCompact([first, [1, 2]]), {}, String(first));
+    // Up to the last whole number that can be counted to, and no further.
+    assert.deepEqual(fromCompact([Number.MAX_SAFE_INTEGER - 1, [1, 2]]), { [Number.MAX_SAFE_INTEGER - 1]: 1, [Number.MAX_SAFE_INTEGER]: 2 });
+    assert.deepEqual(fromCompact([Number.MAX_SAFE_INTEGER, [1]]), { [Number.MAX_SAFE_INTEGER]: 1 });
+    assert.deepEqual(fromCompact([Number.MAX_SAFE_INTEGER, []]), {});
+    // Any other whole number is a first year, year 0 included.
+    assert.deepEqual(fromCompact([0, [1, 2]]), { 0: 1, 1: 2 });
   });
 
   it('orders the years by number, however the keys were written', () => {

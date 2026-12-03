@@ -123,9 +123,13 @@ export function decodeState(search: string): ToolState | null {
   const code = (p.get('c') ?? '').toUpperCase();
   const country = (p.get('n') ?? '').toUpperCase();
   const fromRaw = p.get('f');
-  const from = fromRaw !== null && /^\d{4}$/.test(fromRaw) ? Number(fromRaw) : null;
+  // A year as the link writes one: four digits, the first not a zero ("0000"
+  // would be written back as "0", which is no year at all).
+  const from = fromRaw !== null && /^[1-9]\d{3}$/.test(fromRaw) ? Number(fromRaw) : null;
+  // Only a code of the table's own: "toString" names something every object has.
+  const modeCode = p.get('m') ?? '';
   return {
-    mode: MODE_BY_CODE[p.get('m') ?? ''] ?? DEFAULTS.mode,
+    mode: Object.hasOwn(MODE_BY_CODE, modeCode) ? MODE_BY_CODE[modeCode] : DEFAULTS.mode,
     currency: CURRENCIES.some((c) => c.code === code) ? code : DEFAULTS.currency,
     amount: clamp(num('a', DEFAULTS.amount), 0, MAX_AMOUNT),
     rate: round2(clamp(num('r', DEFAULTS.rate), MIN_RATE, MAX_RATE)),
