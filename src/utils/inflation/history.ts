@@ -132,7 +132,8 @@ export function fromCompact(entry: unknown): Series {
   const out: Series = {};
   if (!Array.isArray(entry) || (entry.length !== 2 && entry.length !== 3)) return out;
   const [first, values] = entry as [unknown, unknown];
-  if (typeof first !== 'number' || !Number.isSafeInteger(first) || !Array.isArray(values) || !Number.isSafeInteger(first + values.length)) return out;
+  // The last year in the list is `first` plus one less than its length.
+  if (typeof first !== 'number' || !Number.isSafeInteger(first) || !Array.isArray(values) || !Number.isSafeInteger(first + Math.max(values.length - 1, 0))) return out;
   values.forEach((v, i) => {
     if (typeof v === 'number' && Number.isFinite(v)) out[first + i] = v;
   });

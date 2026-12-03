@@ -59,7 +59,7 @@ describe('whatever the file holds for a country', () => {
     // Nearly an entry: a first year, a list, and an end that may or may not be one.
     fc.tuple(fc.oneof(fc.integer({ min: 1950, max: 2020 }), scalar), list, fc.oneof(scalar, list)),
     // A first year of any size, up to and beyond what a number can count on from.
-    fc.tuple(fc.constantFrom(0, 999, 10_000, -1960, 2 ** 53, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 2, 1e300), fc.array(fc.integer({ min: -5, max: 30 }), { minLength: 1, maxLength: 4 })),
+    fc.tuple(fc.constantFrom(0, 999, 10_000, -1960, 2 ** 53, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER - 2, 1e300), fc.array(fc.integer({ min: -5, max: 30 }), { minLength: 1, maxLength: 4 })),
     fc.tuple(fc.integer({ min: 1950, max: 2020 }), list, fc.tuple(fc.constantFrom('2026-09', '2026-13', '202609', 7), fc.oneof(fc.constantFrom(1.0394, 0, -1, NaN, Infinity, '1'), fc.double()), fc.constantFrom('bis', 'worldBank', 'imf', 3), fc.constantFrom('q', 'm', 1))),
     fc.tuple(fc.integer({ min: 1950, max: 2020 }), list, fc.tuple(fc.constantFrom('2026-09', '2026-13'), fc.constantFrom(1.0394, 0, -1), fc.constantFrom('bis', 'worldBank', 'imf'))),
   );
@@ -75,7 +75,7 @@ describe('whatever the file holds for a country', () => {
       assert.ok(Array.isArray(e) && (e.length === 2 || e.length === 3) && Number.isInteger(e[0]) && Array.isArray(e[1]), about(e));
       const values = e[1] as unknown[];
       // Every place in the list is a year of its own: the count from the first year never runs out of whole numbers.
-      assert.ok(Number.isSafeInteger(e[0]) && Number.isSafeInteger(e[0] + values.length), about(e));
+      assert.ok(Number.isSafeInteger(e[0]) && Number.isSafeInteger(e[0] + values.length - 1), about(e));
       assert.equal(seriesYears(s).length, values.filter((v) => typeof v === 'number' && Number.isFinite(v)).length);
       values.forEach((v, n) => {
         if (typeof v === 'number' && Number.isFinite(v)) assert.equal(s[(e[0] as number) + n], v);
