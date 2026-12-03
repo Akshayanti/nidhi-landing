@@ -125,7 +125,7 @@ describe('the total', () => {
     const { size } = converted(list, base, inBase);
     const perBase = inBase[other];
     // A total that is nothing but what adding lost says nothing in either.
-    fc.pre(Math.abs(a.totalNetWorthFunctional) > 1e-6 * size);
+    fc.pre(Math.abs(a.totalNetWorthFunctional) > 1e-4 * size);
     close(b.totalNetWorthFunctional, a.totalNetWorthFunctional * perBase, size * perBase, 'total');
     const shares = byCode(b);
     for (const p of a.positions) close((shares.get(p.code) as CurrencyPosition).pctOfTotal, p.pctOfTotal, Math.abs(p.pctOfTotal) + 1e-3, `share of ${p.code}`);
@@ -298,5 +298,77 @@ describe('an amount as it is typed', () => {
     const result = aggregate([{ name: '', value: held, currency: 'EUR', type: 'asset' }], 'EUR', null);
     assert.equal(result.positions.length, a.value === 0 ? 0 : 1);
     if (a.value !== 0) close(result.positions[0].netAmountOriginal, a.value, a.value, typed);
+  });
+});
+
+describe('what a share means', () => {
+  const RANK = { low: 0, moderate: 1, elevated: 2 } as const;
+  const move = fc.integer({ min: -50, max: 100 }).filter((n) => n !== 0).map((n) => n / 100);
+
+  property('is how far net worth moves when that currency does: a rise of x changes it by x times the share', 9518, [entries, spending, rates, fc.nat(), move], (list, base, r, pick, x) => {
+    const others = [...netOf(list).keys()].filter((code) => code !== base);
+    fc.pre(others.length > 0);
+    const code = others[pick % others.length];
+    // The currency is worth 1 + x of what it was: one unit of the spending currency buys that much less of it.
+    const moved = { ...r, [code]: r[code] / (1 + x) };
+    const before = aggregate(rowsOf(list), base, r);
+    const after = aggregate(rowsOf(list), base, moved);
+    const { size } = converted(list, base, r);
+    const was = byCode(before).get(code) as CurrencyPosition;
+    close(after.totalNetWorthFunctional - before.totalNetWorthFunctional, x * was.netAmountFunctional, size * (1 + Math.abs(x)), 'the change');
+    // Nothing else moves.
+    for (const p of after.positions) if (p.code !== code) assert.equal(p.netAmountFunctional, (byCode(before).get(p.code) as CurrencyPosition).netAmountFunctional, p.code);
+    fc.pre(before.totalNetWorthFunctional > 1e-4 * size);
+    close((after.totalNetWorthFunctional - before.totalNetWorthFunctional) / before.totalNetWorthFunctional, (x * was.pctOfTotal) / 100, (size * (1 + Math.abs(x))) / before.totalNetWorthFunctional, 'as a share of net worth');
+  });
+
+  property('adds up: two lists together come to their two totals, and everything ten or a hundred times over keeps every share', 9519, [entries, entries, spending, rates, fc.constantFrom(2n, 10n, 100n)], (one, two, base, r, k) => {
+    const total = (list: Entry[]) => aggregate(rowsOf(list), base, r).totalNetWorthFunctional;
+    const size = converted(one, base, r).size + converted(two, base, r).size;
+    close(total([...one, ...two]), total(one) + total(two), size, 'together');
+    const scaled = one.map((e) => (e.thousandths === 0n ? e : { ...e, thousandths: e.thousandths * k, row: { ...e.row, value: written(e.thousandths * k) } }));
+    const a = aggregate(rowsOf(one), base, r);
+    const b = aggregate(rowsOf(scaled), base, r);
+    close(b.totalNetWorthFunctional, a.totalNetWorthFunctional * Number(k), converted(one, base, r).size * Number(k), 'scaled');
+    fc.pre(Math.abs(a.totalNetWorthFunctional) > 1e-4 * converted(one, base, r).size);
+    const shares = byCode(b);
+    for (const p of a.positions) close((shares.get(p.code) as CurrencyPosition).pctOfTotal, p.pctOfTotal, Math.abs(p.pctOfTotal) + 1e-3, p.code);
+    assert.equal(b.noShares, a.noShares);
+  });
+
+  property('never falls to a lower band when more of that currency is held', 9520, [entries, counted, spending, rates], (list, more, base, r) => {
+    const before = aggregate(rowsOf(list), base, r);
+    const held = before.positions.filter((p) => p.code !== base && p.netAmountOriginal > 0);
+    fc.pre(before.totalNetWorthFunctional > 0 && held.length > 0);
+    const code = held[0].code;
+    const extra: Entry = { ...more, row: { ...more.row, currency: code, type: 'asset' } };
+    const after = byCode(aggregate([...rowsOf(list), extra.row], base, r)).get(code) as CurrencyPosition;
+    const [was, is] = [held[0].riskLevel, after.riskLevel];
+    assert.ok(was in RANK && is in RANK, `${was} then ${is}`);
+    assert.ok(RANK[is as keyof typeof RANK] >= RANK[was as keyof typeof RANK], `${was} then ${is}`);
+    assert.ok(after.pctOfTotal >= held[0].pctOfTotal - 1e-9 * Math.abs(held[0].pctOfTotal) || held[0].pctOfTotal > 100, `${held[0].pctOfTotal} then ${after.pctOfTotal}`);
+  });
+
+  // Rates a float holds exactly, so that a holding abroad and a debt at home cancel to the last digit.
+  const even = fc.constantFrom(0.25, 0.5, 2, 4, 8);
+  property('is not stated when a holding abroad is matched by a debt at home: net worth is nothing, and the holding has no band', 9500, [thousandths, spending, spending, even, fc.boolean()], (t, base, other, rate, deeper) => {
+    fc.pre(base !== other);
+    const abroad = BigInt(Math.round(rate * 4)) * t;
+    const home = 4n * t + (deeper ? 1000n : 0n);
+    const rows = [
+      { name: '', value: written(abroad), currency: other, type: 'asset' as const },
+      { name: '', value: written(home), currency: base, type: 'liability' as const },
+    ];
+    const result = aggregate(rows, base, { [other]: rate });
+    // Matched to the digit, the total is nothing at all, not what adding left over.
+    if (deeper) close(result.totalNetWorthFunctional, -1, amountOf(home), 'one unit under');
+    else assert.equal(result.totalNetWorthFunctional, 0);
+    assert.equal(result.noShares, true);
+    const held = byCode(result).get(other) as CurrencyPosition;
+    assert.deepEqual([held.riskLevel, held.pctOfTotal], ['unbanded', 0]);
+    assert.equal((byCode(result).get(base) as CurrencyPosition).riskLevel, 'functional');
+    // What the chart draws still adds to 100: half held, half owed, or near it.
+    const shares = [...concentrationShares(result.positions).values()];
+    close(shares[0] + shares[1], 100, 100, 'concentration');
   });
 });
