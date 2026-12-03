@@ -87,8 +87,12 @@ export const SHARED_STATE_GLOBAL = '__nidhiInvestOrPayOffShared';
 /** Matches one state parameter name, for ToolStateGuard. */
 export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}]`;
 
-/** Two decimals: what the page's fields carry. */
-const round2 = (n: number) => Math.round(n * 100) / 100;
+/**
+ * Two decimals: what the page's fields carry. Adding zero turns a minus zero
+ * into zero: a link's -0.001 rounded to -0, which is written "-0" in a box
+ * and is not the state its own link gives back.
+ */
+const round2 = (n: number) => Math.round(n * 100) / 100 + 0;
 
 export function encodeState(state: ToolState): string {
   const p = new URLSearchParams();

@@ -1,0 +1,267 @@
+/**
+ * Generated-input tests for the invest or pay off calculator's engine (#934):
+ * what must hold for every comparison the page can run, checked against many
+ * debts made from a fixed seed (test/generated.ts). The hand-worked cases stay
+ * in math.test.ts.
+ *
+ * Which of the issue's properties are true of the model, and under which
+ * conditions, was checked by Jan (Dec 3, 2026) before any was written here:
+ *   - "Level when the return equals the loan rate" holds for the return after
+ *     the fee against the rate after relief, with no tax on gains. With a tax
+ *     at rate t, investing is behind there by t times the interest avoided.
+ *   - "A higher return never makes investing look worse" holds on the payoff
+ *     date. Five or ten years on it can fail for a return well below the
+ *     debt's rate: the pay-off path invests more in total, later, so its lead
+ *     is itself in the market. One such case is written out below.
+ *
+ * Run with:  npm test
+ */
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fc from 'fast-check';
+
+import { property } from '../../../test/generated.ts';
+import { comparison, debt, hundredths, inputsOf, shape } from './generated/arbitraries.ts';
+import {
+  HORIZONS,
+  MAX_MONTHS,
+  RETURN_CHOICES,
+  compare,
+  effectiveAnnual,
+  inputProblem,
+  rates,
+  sanitizeInputs,
+  toNominal,
+  toReal,
+  type Horizon,
+  type Inputs,
+  type Percentiles,
+  type Result,
+} from './math.ts';
+
+/** Few scenarios: the properties hold for each one, and every case runs once per mutant. */
+const PATHS = 40;
+const EXTRA_MONTHS: Record<Horizon, number> = { payoff: 0, plus5: 60, plus10: 120 };
+
+const rows = (r: Result): Array<[string, Percentiles]> => [['pay off', r.a], ['invest', r.b], ['gap', r.diff]];
+const figures = (r: Result): number[] => [
+  r.payoffMonthA, r.payoffMonthB, r.months, r.bAhead, r.interestA, r.interestB, r.interestAvoided,
+  r.interestAvoidedToday, r.interestAvoidedTodayAtEnd, r.remainingB, r.paths,
+  ...rows(r).flatMap(([, p]) => [p.p10, p.p50, p.p90]),
+];
+const about = (i: Inputs) => JSON.stringify(i);
+
+/** The size of the amounts a gap is the difference of: what "level" is measured against. */
+function scale(i: Inputs, r: Result): number {
+  const deflate = Math.pow(1 + i.inflation / 100, r.months / 12);
+  return Math.abs(r.a.p50) + Math.abs(r.b.p50) + r.remainingB / deflate + i.balance / deflate;
+}
+
+/**
+ * The reader's own yearly return, before inflation, at which a month's growth
+ * after the fee is `factor` times the debt's monthly rate after relief: 1 is
+ * the level point.
+ */
+function ownReturnAt(i: Inputs, factor: number): number {
+  const monthly = (1 + (i.debtRate * (1 - i.relief / 100)) / 1200) * factor;
+  return (Math.pow(monthly, 12) / (1 - i.feePct / 100) - 1) * 100;
+}
+
+describe('every comparison the page can run', () => {
+  property('is a debt the page accepts', 9341, [comparison], (i) => {
+    assert.equal(inputProblem(i), null, about(i));
+  });
+
+  property('gives figures that are numbers, in order, and say what they are', 9342, [comparison], (i) => {
+    const r = compare(i, { paths: PATHS });
+    for (const n of figures(r)) assert.ok(Number.isFinite(n), `${n} in ${about(i)}`);
+    for (const [name, p] of rows(r)) assert.ok(p.p10 <= p.p50 && p.p50 <= p.p90, `${name}: ${p.p10}, ${p.p50}, ${p.p90} in ${about(i)}`);
+    assert.ok(r.bAhead >= 0 && r.bAhead <= 1, about(i));
+    assert.equal(r.paths, PATHS);
+    // The scenarios counted ahead are whole scenarios.
+    assert.ok(Math.abs(r.bAhead * PATHS - Math.round(r.bAhead * PATHS)) < 1e-9, about(i));
+    assert.equal(r.months, r.payoffMonthA + EXTRA_MONTHS[i.horizon], about(i));
+  });
+
+  property('pays the debt off no later with the extra money than without it, and within the longest term', 9343, [comparison], (i) => {
+    const r = compare(i, { paths: 1 });
+    assert.ok(r.payoffMonthA >= 1, about(i));
+    assert.ok(r.payoffMonthA <= r.payoffMonthB, `${r.payoffMonthA} after ${r.payoffMonthB} in ${about(i)}`);
+    assert.ok(r.payoffMonthB <= MAX_MONTHS, about(i));
+    // The debt's own term does not depend on the extra money, the date or the return.
+    const other = compare({ ...i, extra: 0, horizon: 'payoff', returns: 'cautious' }, { paths: 1 });
+    assert.equal(other.payoffMonthB, r.payoffMonthB, about(i));
+    assert.equal(other.payoffMonthA, r.payoffMonthB, about(i));
+  });
+
+  property('never charges the pay-off path more interest, and never leaves a debt below zero or above where it began', 9344, [comparison], (i) => {
+    const r = compare(i, { paths: 1 });
+    assert.ok(r.interestA >= 0 && r.interestA <= r.interestB, about(i));
+    assert.ok(r.interestAvoided >= 0, about(i));
+    assert.ok(r.interestAvoidedToday >= 0, about(i));
+    assert.ok(r.interestAvoidedTodayAtEnd >= 0, about(i));
+    assert.ok(r.remainingB >= 0 && r.remainingB <= i.balance, `${r.remainingB} in ${about(i)}`);
+    // Something is still owed on the date exactly when the date comes before the debt's own end.
+    assert.equal(r.remainingB > 0, r.months < r.payoffMonthB, about(i));
+    // Each month's saving at that month's prices is worth more in today's
+    // money than the whole sum at the last month's prices when prices rise,
+    // and less when they fall.
+    const slack = 1e-9 * (Math.abs(r.interestAvoidedToday) + Math.abs(r.interestAvoidedTodayAtEnd)) + 1e-9;
+    if (i.inflation >= 0) assert.ok(r.interestAvoidedToday >= r.interestAvoidedTodayAtEnd - slack, about(i));
+    if (i.inflation <= 0) assert.ok(r.interestAvoidedToday <= r.interestAvoidedTodayAtEnd + slack, about(i));
+  });
+
+  property('gives the same answer twice', 9345, [comparison], (i) => {
+    assert.deepEqual(compare(i, { paths: PATHS }), compare(i, { paths: PATHS }), about(i));
+    assert.deepEqual(compare(i, { paths: 8, seed: 7 }), compare({ ...i }, { paths: 8, seed: 7 }), about(i));
+  });
+
+  property('with no extra money, has nothing to compare: both paths are one', 9346, [comparison], (raw) => {
+    const i = { ...raw, extra: 0 };
+    const r = compare(i, { paths: PATHS });
+    assert.deepEqual(r.diff, { p10: 0, p50: 0, p90: 0 }, about(i));
+    assert.deepEqual(r.a, r.b, about(i));
+    assert.equal(r.bAhead, 0);
+    assert.equal(r.payoffMonthA, r.payoffMonthB);
+    assert.equal(r.interestAvoided, 0);
+    assert.equal(r.interestAvoidedToday, 0);
+  });
+
+  property('without the ups and downs, runs one scenario: every row is a single figure', 9347, [comparison], (i) => {
+    const r = compare(i, { paths: 5, flat: true });
+    for (const [name, p] of rows(r)) assert.ok(p.p10 === p.p50 && p.p50 === p.p90, `${name} in ${about(i)}`);
+    assert.ok(r.bAhead === 0 || r.bAhead === 1, about(i));
+  });
+
+  property('on the payoff date, with no relief, leaves the pay-off path one figure whatever the market did', 9348, [comparison], (raw) => {
+    const i: Inputs = { ...raw, horizon: 'payoff', relief: 0 };
+    const r = compare(i, { paths: PATHS });
+    // It has invested only what was left of the last payment, that month.
+    assert.ok(r.a.p10 === r.a.p50 && r.a.p50 === r.a.p90, about(i));
+    assert.ok(r.a.p50 >= 0 && r.a.p50 <= (i.payment + i.extra) / Math.pow(1 + i.inflation / 100, r.months / 12) + 1e-9, about(i));
+  });
+});
+
+describe('where the two choices come out level', () => {
+  // The return is the reader's own, set from the debt's rate, so the fee, the
+  // relief and the horizon are whatever was drawn.
+  const levelCase = fc.noBias(fc.tuple(debt, shape)).map(([d, s]) => ({ ...inputsOf(d, s), returns: 'own' as const }));
+
+  property('a return after the fee equal to the rate after relief leaves no gap, with no tax on gains', 9349, [levelCase], (raw) => {
+    const i: Inputs = { ...raw, gainsTax: 0 };
+    const r = compare({ ...i, ownReturn: ownReturnAt(i, 1) }, { paths: 1, flat: true });
+    assert.ok(Math.abs(r.diff.p50) <= 1e-7 * scale(i, r) + 1e-6, `${r.diff.p50} against ${scale(i, r)} in ${about(i)}`);
+  });
+
+  property('with a tax on gains, investing is behind there by the tax on the interest avoided', 9350, [levelCase], (i) => {
+    const r = compare({ ...i, ownReturn: ownReturnAt(i, 1) }, { paths: 1, flat: true });
+    const expected = -(i.gainsTax / 100) * r.interestAvoidedTodayAtEnd;
+    assert.ok(Math.abs(r.diff.p50 - expected) <= 1e-7 * scale(i, r) + 1e-6, `${r.diff.p50}, not ${expected}, in ${about(i)}`);
+  });
+
+  // A month's growth this far above or below the debt's monthly rate: clear of
+  // the level point, where rounding would decide the sign.
+  const apart = fc.oneof(hundredths(0.05, 2), hundredths(-2, -0.05)).map((pct) => 1 + pct / 100);
+
+  property('above that return investing is ahead and below it behind, with no tax on gains', 9351, [levelCase, apart], (raw, factor) => {
+    const i: Inputs = { ...raw, gainsTax: 0, extra: Math.max(raw.extra, 0.01) };
+    const r = compare({ ...i, ownReturn: ownReturnAt(i, factor) }, { paths: 1, flat: true });
+    // A debt cleared by its first payment leaves the extra money nothing to do.
+    fc.pre(r.payoffMonthB >= 2);
+    assert.equal(Math.sign(r.diff.p50), Math.sign(factor - 1), `${r.diff.p50} at ${factor} in ${about(i)}`);
+    assert.equal(r.bAhead, factor > 1 ? 1 : 0, about(i));
+  });
+});
+
+describe('a higher return', () => {
+  const twoReturns = fc.tuple(hundredths(-30, 40), hundredths(0.01, 20));
+  const nearlyEqual = (low: number, high: number, size: number) => high >= low - (1e-9 * size + 1e-9);
+
+  // Tax on gains and relief together are left out on purpose: the pay-off
+  // path's relief arrives earlier than the other's, so one scenario can leave
+  // it at a loss and the other at a gain, and the tax then moves them apart.
+  const payoffDate = fc.noBias(fc.tuple(debt, shape, fc.boolean())).map(([d, s, keepTax]) => ({
+    ...inputsOf(d, s),
+    returns: 'own' as const,
+    horizon: 'payoff' as const,
+    ...(keepTax ? { relief: 0 } : { gainsTax: 0 }),
+  }));
+
+  property('never makes investing look worse on the payoff date, in any scenario', 9352, [payoffDate, twoReturns], (i, [low, more]) => {
+    const lower = compare({ ...i, ownReturn: low }, { paths: PATHS });
+    const higher = compare({ ...i, ownReturn: low + more }, { paths: PATHS });
+    const size = scale(i, lower) + scale(i, higher);
+    for (const q of ['p10', 'p50', 'p90'] as const) {
+      assert.ok(nearlyEqual(lower.diff[q], higher.diff[q], size), `${q}: ${lower.diff[q]} then ${higher.diff[q]} in ${about(i)}`);
+    }
+    assert.ok(higher.bAhead >= lower.bAhead, about(i));
+  });
+
+  it('can make investing look worse five years on, when it is far below the debt\'s rate', () => {
+    // The case Jan gave: a costly debt and a return of nothing. The pay-off
+    // path invests more in total, later, so a market that pays a little helps
+    // it more than it helps the other.
+    const i: Inputs = { balance: 10_000, debtRate: 24, payment: 250, extra: 50, relief: 0, inflation: 0, returns: 'own', ownReturn: 0, feePct: 0, gainsTax: 0, horizon: 'plus5' };
+    const at = (ownReturn: number) => compare({ ...i, ownReturn }, { paths: 1, flat: true }).diff.p50;
+    assert.ok(at(1) < at(0), `${at(0)} then ${at(1)}`);
+    assert.ok(at(0) < 0 && at(1) < 0);
+    // Above the debt's own rate the order is the expected one again.
+    assert.ok(at(40) > at(30) && at(30) > 0);
+  });
+
+  const laterDate = fc.noBias(fc.tuple(debt, shape, fc.constantFrom<Horizon>('plus5', 'plus10'))).map(([d, s, horizon]) => ({ ...inputsOf(d, s), returns: 'own' as const, horizon }));
+  const aboveLevel = fc.tuple(hundredths(0, 1.5), hundredths(0.01, 1.5)).map(([first, more]) => [1 + first / 100, 1 + (first + more) / 100] as const);
+
+  property('never makes investing look worse five or ten years on either, from the debt\'s rate upwards', 9353, [laterDate, aboveLevel], (i, [low, high]) => {
+    const lower = compare({ ...i, ownReturn: ownReturnAt(i, low) }, { paths: 1, flat: true });
+    const higher = compare({ ...i, ownReturn: ownReturnAt(i, high) }, { paths: 1, flat: true });
+    assert.ok(nearlyEqual(lower.diff.p50, higher.diff.p50, scale(i, lower) + scale(i, higher)), `${lower.diff.p50} then ${higher.diff.p50} in ${about(i)}`);
+  });
+});
+
+describe('whatever a link hands the engine', () => {
+  const wild = fc.oneof(
+    fc.double(),
+    fc.constantFrom(NaN, Infinity, -Infinity, 0, -0, -1, -100, -99.99, 1e12, 1e13, 1e300, 1e-300),
+    hundredths(-200, 20_000),
+  );
+  const anything = fc.record({
+    balance: wild, debtRate: wild, payment: wild, extra: wild, relief: wild, inflation: wild,
+    returns: fc.constantFrom(...RETURN_CHOICES, 'nonsense' as Inputs['returns']),
+    ownReturn: wild, feePct: wild, gainsTax: wild,
+    horizon: fc.constantFrom(...HORIZONS, 'never' as Horizon),
+  });
+
+  property('is either turned away for one named reason or compared, with numbers for an answer', 9354, [anything], (i) => {
+    const problem = inputProblem(i);
+    assert.ok(problem === null || ['no-balance', 'payment-too-low', 'too-long', 'impossible-rate'].includes(problem), `${problem} for ${about(i)}`);
+    const clean = sanitizeInputs(i);
+    for (const [key, value] of Object.entries(clean)) {
+      if (typeof value === 'number') assert.ok(Number.isFinite(value), `${key} of ${about(i)}`);
+    }
+    assert.deepEqual(sanitizeInputs(clean), clean, about(i));
+    if (problem !== null) return;
+    const r = compare(i, { paths: 2 });
+    for (const n of figures(r)) assert.ok(Number.isFinite(n), `${n} in ${about(i)}`);
+    assert.ok(r.payoffMonthB <= MAX_MONTHS && r.months <= MAX_MONTHS + 120, about(i));
+    assert.ok(r.remainingB >= 0, about(i));
+  });
+});
+
+describe('the rates the page sets side by side', () => {
+  property('take inflation out and put it back exactly', 9355, [hundredths(-90, 500), hundredths(-90, 500)], (rate, inflation) => {
+    assert.ok(Math.abs(toNominal(toReal(rate, inflation), inflation) - rate) <= 1e-9 * (1 + Math.abs(rate)), `${rate}, ${inflation}`);
+    assert.ok(Math.abs(toReal(toNominal(rate, inflation), inflation) - rate) <= 1e-9 * (1 + Math.abs(rate)), `${rate}, ${inflation}`);
+    // Above inflation exactly when the rate is.
+    assert.equal(Math.sign(toReal(rate, inflation)), Math.sign(rate - inflation));
+  });
+
+  property('put the debt after relief between nothing and its own rate, and charge a monthly rate at least its yearly figure', 9356, [comparison], (i) => {
+    const r = rates(i);
+    assert.ok(r.debtAfterRelief >= 0 && r.debtAfterRelief <= i.debtRate, about(i));
+    assert.ok(effectiveAnnual(r.debtAfterRelief) >= r.debtAfterRelief, about(i));
+    assert.ok(Math.abs(toReal(effectiveAnnual(r.debtAfterRelief), i.inflation) - r.debtReal) <= 1e-9 * (1 + Math.abs(r.debtReal)), about(i));
+    assert.ok(Math.abs(toReal(r.investNominal, i.inflation) - r.investReal) <= 1e-9 * (1 + Math.abs(r.investReal)), about(i));
+    if (i.returns === 'own') assert.ok(Math.abs(r.investNominal - i.ownReturn) <= 1e-9 * (1 + Math.abs(i.ownReturn)), about(i));
+  });
+});
