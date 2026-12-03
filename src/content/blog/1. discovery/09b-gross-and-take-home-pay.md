@@ -44,7 +44,7 @@ faq:
   - question: "Why did my pay rise add less than I expected?"
     answer: "A pay rise is quoted gross, and tax and contributions are taken from the extra pay too, often at a higher rate than the average on the rest of your pay. In the lesson's example an extra €200 a month of gross pay adds about €140 to take-home pay. The exact share depends on your country's rules and where your pay sits in them. In some systems a rise can also reduce a benefit or an allowance, which makes the gain smaller still. A pay calculator from your tax authority, or last month's payslip, shows what to expect."
   - question: "How do I work out take-home pay if I am self-employed?"
-    answer: "Usually little or no tax is taken off before the money arrives, so what lands in your account is not yet take-home pay. A common way to estimate it is to start from what clients paid you, subtract what the work cost you, and then subtract the income tax and social contributions that will fall due on the rest, less any tax a client has already held back. What remains is the figure comparable to an employee's take-home pay. Many self-employed people move the tax share into a separate account as each payment arrives, so that it is not spent before the bill comes."
+    answer: "Usually little or no tax is taken off before the money arrives, so what lands in your account is not yet take-home pay. A common way to estimate it is to start from what clients paid you, counting any tax they held back as part of it, subtract what the work cost you, and then subtract the income tax and social contributions due on the rest. Tax a client held back has already been paid toward that bill. What remains is the figure comparable to an employee's take-home pay. Many self-employed people move the tax share into a separate account as each payment arrives, so that it is not spent before the bill comes."
 ---
 
 A job is advertised at €36,000 a year. Twelve months later, about €26,000 has reached the account. Nothing went wrong. The advert quoted one number and the bank statement shows another, and most money decisions depend on knowing which of the two you are looking at.
@@ -135,9 +135,9 @@ Many people are paid without one: the self-employed, freelancers, people paid pe
 
 A common way to estimate take-home pay in that case:
 
-1. Start with what clients or customers paid you.
+1. Start with what clients or customers paid you, counting any tax they held back as part of it.
 2. Subtract what the work cost you (materials, travel, fees, equipment).
-3. Subtract the income tax and social contributions that will fall due on what is left, less any tax a client has already held back.
+3. Subtract the income tax and social contributions due on what is left. Tax a client held back has already been paid toward that bill, so only the remainder is still to pay, and if too much was held back the difference may come back as a refund.
 
 What remains is the figure comparable to an employee's take-home pay. Many people in this position move the tax share into a separate account as each payment arrives. The lesson on [gig, freelance and informal work](/blog/gig-and-informal-economy-work/) goes further into paying yourself a steady amount from uneven income.
 
