@@ -213,7 +213,9 @@ describe('without a rate', () => {
       assert.equal(p.pctOfTotal, 0);
       // The spending currency needs no rate, and is the reader's own with or without one.
       assert.equal(p.rateUnavailable, p.code === base ? undefined : true);
-      if (p.code === base) assert.equal(p.riskLevel, 'functional');
+      // No rate, no band: a debt is told by its sign, and a holding of unknown size is never "low".
+      assert.equal(p.riskLevel, p.code === base ? 'functional' : p.netAmountOriginal < 0 ? 'net-debt' : 'unbanded', p.code);
+      assert.ok(p.riskLabel !== '');
     }
     const sizes = result.positions.map((p) => Math.abs(p.netAmountOriginal));
     assert.deepEqual(sizes, [...sizes].sort((x, y) => y - x));
@@ -235,6 +237,7 @@ describe('without a rate', () => {
     const lost = byCode(result).get(missing) as CurrencyPosition;
     assert.equal(lost.rateUnavailable, true);
     assert.equal(lost.netAmountFunctional, 0);
+    assert.equal(lost.riskLevel, lost.netAmountOriginal < 0 ? 'net-debt' : 'unbanded');
     assert.equal(lost.netAmountOriginal, amountOf(netOf(list).get(missing) as bigint));
     close(result.totalNetWorthFunctional, without.totalNetWorthFunctional, converted(list.filter((e) => e.row.currency !== missing), base, r).size, 'the rest');
     // The currency with no rate has no share in the chart.
