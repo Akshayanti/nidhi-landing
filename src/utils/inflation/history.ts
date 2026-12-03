@@ -123,20 +123,16 @@ export function toCompact(file: WorldBankFile, monthly?: MonthlyFiles, asOf = ''
   return fetched.length > 0 ? { updated: file.lastUpdated, monthly: fetched[fetched.length - 1], countries } : { updated: file.lastUpdated, countries };
 }
 
-/** The first year an entry may start at, and the last: a year of four digits. */
-const FIRST_YEAR_MIN = 1000;
-const FIRST_YEAR_MAX = 9999;
-
 /**
  * Back to a year-keyed series, gaps as missing keys. Tolerates a malformed
- * entry by returning an empty series: a first year that is no year (beyond
- * what a number can count from, every year after it is the same year) is one.
+ * entry by returning an empty series: a first year beyond what a number can
+ * count on from (past 2^53 every year after it is the same year) is one.
  */
 export function fromCompact(entry: unknown): Series {
   const out: Series = {};
   if (!Array.isArray(entry) || (entry.length !== 2 && entry.length !== 3)) return out;
   const [first, values] = entry as [unknown, unknown];
-  if (typeof first !== 'number' || !Number.isInteger(first) || first < FIRST_YEAR_MIN || first > FIRST_YEAR_MAX || !Array.isArray(values)) return out;
+  if (typeof first !== 'number' || !Number.isSafeInteger(first) || !Array.isArray(values) || !Number.isSafeInteger(first + values.length)) return out;
   values.forEach((v, i) => {
     if (typeof v === 'number' && Number.isFinite(v)) out[first + i] = v;
   });
