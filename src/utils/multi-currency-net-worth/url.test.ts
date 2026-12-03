@@ -1059,6 +1059,15 @@ describe('reading a link without amounts back: whether its shares are all there'
     assert.deepEqual(view('p_EUR=60.0~functional~~~k&p_USD=39.8~moderate~~~k'), REFUSED);
   });
 
+  it('a link that says it has no amounts and holds one is refused: the tool writes none (#931)', () => {
+    // Found by the generated tests: the chart was drawn from the hidden amounts, beside shares that said something else.
+    assert.deepEqual(view('p_EUR=60.0~functional~46000.00~~k&p_USD=40.0~elevated~~~k'), REFUSED);
+    assert.deepEqual(view('p_EUR=0.0~functional~46000.00'), REFUSED);
+    assert.deepEqual(view('p_EUR=60.0~functional~-1.00~~k&p_USD=40.0~elevated~1.00~~k'), REFUSED);
+    // An amount of nothing is no amount.
+    assert.equal(view('p_EUR=60.0~functional~0.00~~k&p_USD=40.0~elevated~~~k').refused, undefined);
+  });
+
   it('a zero share beside others does not excuse them from adding up', () => {
     assert.deepEqual(view('p_EUR=0.0~functional~~~k&p_USD=50.0~elevated~~~k'), REFUSED);
     assert.equal(view('p_EUR=0.0~functional~~~k&p_USD=100.0~elevated~~~k').refused, undefined);

@@ -568,9 +568,12 @@ function decodeFull(params: URLSearchParams): DecodeResult {
 function decodeRedacted(params: URLSearchParams): DecodeResult {
   const functionalCurrency = linkCurrency(params.get('f'), KNOWN_CURRENCIES, DEFAULT_CURRENCY);
   const sharedPositions = decodePositions(params);
-  // One that says a rate was missing is one the tool refuses to make.
+  // One that says a rate was missing is one the tool refuses to make, and so
+  // is one that holds an amount: the page would draw its chart from amounts
+  // it does not show, beside shares that say something else.
   const named = KNOWN_CURRENCIES.has((params.get('f') ?? '').toUpperCase());
-  if (!named || !sharedPositions || sharedPositions.length === 0 || sharedPositions.some((p) => p.rateUnavailable) || !sharesAreWhole(sharedPositions)) {
+  const notOurs = (p: SharedPositionData) => p.rateUnavailable || p.netAmountFunctional !== 0;
+  if (!named || !sharedPositions || sharedPositions.length === 0 || sharedPositions.some(notOurs) || !sharesAreWhole(sharedPositions)) {
     return refusal(functionalCurrency, 'link');
   }
   // With no rows to look at, any zero share could be a missing rate, and a
