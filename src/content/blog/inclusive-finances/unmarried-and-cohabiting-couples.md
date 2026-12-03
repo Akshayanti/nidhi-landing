@@ -37,8 +37,8 @@ glossary:
     definition: "Each borrower owes the whole of a joint debt, so the lender can pursue any one of them for all of it."
 order: 58.5
 companionOf: "insurance-optimization"
-pubDate: 2099-01-24
-updatedDate: 2026-10-28
+pubDate: 2026-12-11
+updatedDate: 2026-12-03
 localRules: [family-law, inheritance, pensions, tax]
 level: "inclusive-finances"
 primaryPersona: "eva"
@@ -113,7 +113,7 @@ Five documents rebuild or strengthen most rows. They cannot make a spouse-only p
 
 1. **A will** answers the inheritance row. Where [forced heirship](#term-forced-heirship) reserves a share for children or other relatives, a will cannot give a partner everything, but it can give the part that is free to give. Pensions, life insurance and jointly owned property often pass outside the will, so they need their own arrangements.
 2. **A [beneficiary form](#term-beneficiary-form)** on a pension, life policy or some investment accounts decides or guides who receives that money outside the estate; depending on the scheme it may be binding or only a guide for its trustees. The common check: is anyone named, is it your partner or a parent or former partner from years ago, and does the scheme let you name an unmarried partner at all? Some pension schemes pay survivor benefits only to a spouse, a gap to cover another way. Checking is usually free and quick, and it is the item most often missed; the scheme's rules decide whether a nomination is allowed and how much force it has.
-3. **A clear record of how you own your home.** In common-law countries, [joint tenancy](#term-joint-tenancy) means the whole property passes to the survivor automatically, whatever a will says; under [tenancy in common](#term-tenancy-in-common), each owns a share, which can be unequal, and each share passes under its owner's will or to their relatives. Neither is universally better: joint tenancy passes ownership to the survivor automatically, while tenancy in common records separate shares that can go to someone else, such as children from an earlier relationship. Tax, creditor, mortgage and forced-heirship rules can change the result. Civil-law countries use different concepts, and some offer clauses giving a surviving co-owner the whole property.
+3. **A clear record of how you own your home.** In common-law countries, [joint tenancy](#term-joint-tenancy) means the whole property passes to the survivor automatically, whatever a will says; under [tenancy in common](#term-tenancy-in-common), each owns a share, which can be unequal, and each share passes under its owner's will or to their relatives. Neither is universally better: joint tenancy passes ownership to the survivor automatically, while tenancy in common records separate shares that can go to someone else, such as children from an earlier relationship. Tax, creditor, mortgage and forced-heirship rules can change the result. Civil-law countries use different concepts, and some offer clauses giving a surviving co-owner the whole property. The lesson on [owning things jointly](/blog/owning-things-jointly/) sets out the two forms of ownership and how each owner counts a share.
 4. **A [cohabitation agreement](#term-cohabitation-agreement),** a contract recording who owns what, who contributes what to the home and what that earns, how shared debts are split, and what happens to the home and shared property on separation. It matters most where contributions are unequal: one owns the flat, one earns much more, one stops work to raise children. Enforceability varies by country, and agreements carry more weight when each partner has had independent advice.
 5. **A [power of attorney](#term-power-of-attorney)** for money and one for health (a healthcare power of attorney is also called a healthcare proxy). Without them, an unmarried partner can be shut out of the hospital room and the bank account. Each partner usually needs their own set, naming the other.
 

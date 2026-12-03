@@ -12,7 +12,7 @@ takeaways:
   - "Why a mix of cash and investments balances safety and growth"
 order: 3
 pubDate: 2026-04-23
-updatedDate: 2026-11-08
+updatedDate: 2026-12-03
 localRules: [pensions, tax]
 level: "discovery"
 primaryPersona: "eva"
@@ -27,7 +27,7 @@ referentialReading:
     author: "Burton Malkiel"
     url: "https://www.goodreads.com/book/show/40242274-a-random-walk-down-wall-street"
     type: "book"
-relatedSlugs: ["what-is-net-worth", "how-to-calculate-net-worth"]
+relatedSlugs: ["what-is-net-worth", "owning-things-jointly", "starting-with-rough-numbers", "how-to-calculate-net-worth"]
 faq:
   - question: "What counts as an asset?"
     answer: "An asset is something you own that has monetary value: it is either cash, something you can sell for cash, or something that generates income. Common assets include cash and bank accounts, investments like stocks, bonds, index funds and ETFs, pension and retirement balances, real estate and land, vehicles, and valuables such as jewellery or art that you could realistically sell. The test is ownership plus convertibility: if you can turn it into money or it pays you income, it belongs on your asset list at its current value."
@@ -45,7 +45,7 @@ Your [net worth](/blog/what-is-net-worth/) is the gap between what you own and w
 
 ## What counts as an asset
 
-An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income.
+An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income. If you own it together with someone else, what counts for you is your share, which a later lesson on owning things jointly covers.
 
 Common assets:
 

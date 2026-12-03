@@ -13,7 +13,7 @@ takeaways:
   - "How people weigh paying down debt against investing"
 order: 4
 pubDate: 2026-04-25
-updatedDate: 2026-11-21
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-21
     note: "The summary said the interest rate alone decides whether a debt is manageable; the lesson also counts whether the payments fit your cash flow."
@@ -28,7 +28,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Debt"
     type: "blog"
-relatedSlugs: ["what-is-net-worth", "assets", "how-to-calculate-net-worth"]
+relatedSlugs: ["what-is-net-worth", "owning-things-jointly", "assets", "how-to-calculate-net-worth"]
 faq:
   - question: "What is a liability?"
     answer: "A liability is any financial obligation you owe to someone else, usually money borrowed with interest. Common liabilities include a mortgage, student loans, a car loan, credit card balances, and personal loans from banks or individuals. Every liability reduces your net worth by its full outstanding balance. On a net worth statement, you list each debt at the amount still owed (the remaining principal), not the monthly payment. Liabilities are the other side of the equation from assets: what you own minus what you owe equals your net worth, so debt directly offsets the value of what you have built."
@@ -46,7 +46,7 @@ The previous lesson looked at [what you own](/blog/assets/). This one looks at w
 
 ## What is a liability?
 
-A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. Every liability reduces your net worth by its full amount.
+A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. A liability reduces your net worth by the amount you count as yours. For a debt signed together with someone else, the next lesson, on owning things jointly, separates the part you count from the whole amount you could be asked to repay.
 
 Common liabilities:
 

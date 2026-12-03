@@ -103,7 +103,7 @@ You diversify along several dimensions at once. Most people think only about the
 | Currency | Only home currency | Multiple currencies |
 | Time | One lump sum at one moment | Regular contributions over years |
 
-Time is the odd one out. Regular contributions from pay spread the entry date naturally. For money already in hand, spreading it out narrows the range of outcomes but has usually cost something on average: in Vanguard's study of US, UK and Australian data, investing a lump sum at once beat spreading it over 12 months about two times in three. The [next lesson](/blog/getting-started-investing/) covers this.
+Time is the odd one out. Regular contributions from pay spread the entry date naturally. For money already in hand, spreading it out narrows the range of outcomes but has usually cost something on average: in Vanguard's study of US, UK and Australian data, investing a lump sum at once beat spreading it over 12 months about two times in three. The next lesson covers this.
 
 Diversifying along more dimensions is usually better, up to a point. Past that point, adding complexity doesn't add meaningful protection. It just makes the portfolio harder to manage.
 

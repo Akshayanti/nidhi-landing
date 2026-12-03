@@ -124,7 +124,16 @@ describe('another currency', () => {
   it('owed more than held: how a move in it works the other way round', () => {
     // 5,000 euros, 2,000 dollars owed (1,000 euros).
     const usd = position(worked([own('5000'), owe('2000', 'USD')]), 'USD');
-    assert.equal(said(usd), 'You owe more than you hold in USD (a “net debt” position). When you have more liabilities than assets in a currency, it works the other way round: if USD strengthens against EUR, what you owe grows and your net worth falls; if USD weakens, your net worth rises.');
+    const direction = 'You owe more than you hold in USD (a “net debt” position). When you have more liabilities than assets in a currency, it works the other way round: if USD strengthens against EUR, what you owe grows and your net worth falls; if USD weakens, your net worth rises.';
+    // A tenth of the 1,000 euros owed (#972).
+    assert.equal(said(usd), `${direction} A 10% rise in USD against EUR lowers your net worth by about €100; a 10% fall raises it by about the same.`);
+    // A view without amounts says only which way.
+    assert.equal(said(usd, { hidePct: true }), direction);
+    // 25 dollars owed are 12.50 euros: a tenth rounds to one euro. 8 dollars are 4 euros: a tenth rounds to nothing, and no size is said.
+    assert.ok(said(position(worked([own('5000'), owe('25', 'USD')]), 'USD')).endsWith('by about €1; a 10% fall raises it by about the same.'));
+    assert.equal(said(position(worked([own('5000'), owe('8', 'USD')]), 'USD')), direction);
+    // With nothing left after debts the size is the same tenth: 4,000 dollars owed are 2,000 euros.
+    assert.ok(said(position(worked([own('1000'), owe('4000', 'USD')]), 'USD'), { noShares: true }).includes('by about €200;'));
   });
 
   describe('with nothing left after debts', () => {

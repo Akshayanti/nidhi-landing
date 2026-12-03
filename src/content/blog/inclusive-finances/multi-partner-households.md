@@ -27,7 +27,7 @@ glossary:
     definition: "A legal arrangement in which a trustee holds assets for named beneficiaries, on terms set when it is created."
 order: 58.7
 companionOf: "unmarried-and-cohabiting-couples"
-pubDate: 2099-01-26
+pubDate: 2026-12-17
 updatedDate: 2026-10-28
 localRules: [family-law, inheritance, tax]
 level: "inclusive-finances"

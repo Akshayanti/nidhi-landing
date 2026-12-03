@@ -30,7 +30,7 @@ glossary:
     definition: "What actually lands in your account after tax, pension contributions and other deductions."
 order: 44
 pubDate: 2026-10-16
-updatedDate: "2026-10-28"
+updatedDate: 2026-12-03
 localRules: [tax]
 level: "optimizing"
 primaryPersona: "eva"
@@ -50,7 +50,7 @@ faq:
   - question: "Can I have a growing net worth and still have cash flow problems?"
     answer: "Yes, and this is one of the reasons cash flow forecasting exists as a separate discipline. Wealth locked in real estate, retirement accounts, or private business equity is illiquid: it contributes to net worth but you cannot pay a plumber with it. A household that is asset-rich and cash-poor can hit a genuine liquidity crisis while looking wealthy on paper. Common patterns: heavy retirement contributions leaving little transactional cash, an expensive home eating too much of monthly cash flow into the mortgage, all liquid savings deployed to investments with insufficient buffer for lumpy expenses. The forecast is what surfaces this before it becomes a problem."
 reelPromise: "Why some months look fine on average and still leave you short of cash, and how a 12 month forecast catches problems that annual budgets miss"
-relatedSlugs: ["cash-flow-101", "financial-projections", "financial-health-metrics", "emergency-fund", "liquidity"]
+relatedSlugs: ["cash-flow-101", "when-a-month-comes-up-short", "gross-and-take-home-pay", "financial-projections", "financial-health-metrics", "emergency-fund", "liquidity"]
 referentialReading:
   - title: "Cash Flow Statement"
     author: "Wikipedia"
@@ -81,7 +81,7 @@ The [Cash Flow 101 lesson](/blog/cash-flow-101/) treated cash flow as a monthly 
 | December | €4,000 | €1,500 holiday spending | €5,500 |
 | Other months | €4,000 | | €4,000 |
 
-The lumpy items add €6,900 to the year, so his real costs average €4,575 a month, not €4,000, and he really saves about €425 a month, not €1,000. In five months of twelve, costs are higher than his pay. In January alone the account needs €800 more than the month brings in; if the current account is thinner than that going in, January is a [shortfall month](#term-shortfall-month). That is not a budgeting failure. It is a calendar failure.
+The lumpy items add €6,900 to the year, so his real costs average €4,575 a month, not €4,000, and he really saves about €425 a month, not €1,000. In five months of twelve, costs are higher than his pay. In January alone the account needs €800 more than the month brings in; if the current account is thinner than that going in, January is a [shortfall month](#term-shortfall-month). That is not a budgeting failure. It is a calendar failure. The lesson on [a month that comes up short](/blog/when-a-month-comes-up-short/) compares the places that money can come from.
 
 <figure>
 <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-cf-title fig-cf-desc">

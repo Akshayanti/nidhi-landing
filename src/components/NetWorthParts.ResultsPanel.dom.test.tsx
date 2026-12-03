@@ -311,32 +311,32 @@ describe('a currency missing its rate', () => {
     ]);
   });
 
-  it('with no rates at all: the amounts as they were typed, largest first', () => {
+  it('with no rates at all: the amounts as they were typed, the spending currency first (#971)', () => {
     // 1,000 euros and 2,000 dollars, unconverted.
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null));
     assert.ok(total() === null);
-    assert.deepEqual(heads(), [`${name.USD} · Rate unavailable · $2,000.00\u00a0USD`, `${name.EUR} · €1,000.00`]);
+    assert.deepEqual(heads(), [`${name.EUR} · €1,000.00`, `${name.USD} · Rate unavailable · $2,000.00\u00a0USD`]);
   });
 
   it('a view without amounts or rates bands a currency with no rate as no band, never low', () => {
     // 1,000 euros and 2,000 dollars, with no rates fetched.
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true });
-    assert.deepEqual(cards()[0], { band: 'unbanded', head: `${name.USD} · Rate unavailable`, badge: ['No band', 'var(--risk-unbanded)'], label: null, sentences: 1 });
+    assert.deepEqual(cards()[1], { band: 'unbanded', head: `${name.USD} · Rate unavailable`, badge: ['No band', 'var(--risk-unbanded)'], label: null, sentences: 1 });
   });
 
   it('a view without amounts or rates gives the spending currency no share either: words, and no sentence about 0% (#887)', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true });
     // The euro's own rate is 1: what is not known is its share, and its card says that (#922).
-    assert.deepEqual(heads(), [`${name.USD} · Rate unavailable`, `${name.EUR} · Share unknown: no exchange rates`]);
-    assert.deepEqual(cards()[1], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 0 });
+    assert.deepEqual(heads(), [`${name.EUR} · Share unknown: no exchange rates`, `${name.USD} · Rate unavailable`]);
+    assert.deepEqual(cards()[0], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 0 });
     assert.ok(!document.body.textContent!.includes('0%'), 'no share of nothing');
     // The dollar's sentence says once why it is left out, as before.
-    assert.equal(cards()[0].sentences, 1);
+    assert.equal(cards()[1].sentences, 1);
   });
 
   it('the same view while its rates are still on the way calls nothing unavailable yet (#887)', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true, pendingRates: true });
-    assert.deepEqual(heads(), [name.USD, name.EUR]);
+    assert.deepEqual(heads(), [name.EUR, name.USD]);
   });
 
   it('a link without amounts or rates still gives the shares it carried', () => {

@@ -32,7 +32,7 @@ glossary:
 order: 47.5
 companionOf: "account-consolidation-and-financial-data-hygiene"
 pubDate: 2026-10-28
-updatedDate: 2026-10-28
+updatedDate: 2026-12-03
 localRules: [tenancy, benefits]
 level: "inclusive-finances"
 primaryPersona: "eva"
@@ -141,7 +141,7 @@ Five times: €800 is 80% of Dana's €1,000 and 16% of Alma's €5,000.
 
 A common structure is separate personal accounts plus one shared account for the bills, which each person tops up by [standing order](#term-standing-order) on payday. The risk sits in the shared account itself: depending on the account's rules, one holder may be able to withdraw the whole balance, and holders may share liability for an overdraft. Many households keep only the month's expected bills in it, with a small buffer, which limits what one person could do or lose. Some banks allow only two holders on a joint account, so it is worth asking before assuming it will work for four.
 
-The consolidation lesson argued that fewer accounts are easier to track. A shared bills account is one many households choose, because it keeps the household's money visibly apart from anyone's own.
+The consolidation lesson argued that fewer accounts are easier to track. A shared bills account is one many households choose, because it keeps the household's money visibly apart from anyone's own. The lesson on [owning things jointly](/blog/owning-things-jointly/) covers how a joint account is counted and who can be asked to repay what.
 
 <details class="lesson-depth">
 <summary class="disclosure">When money habits clash in a group</summary>

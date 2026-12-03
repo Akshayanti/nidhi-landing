@@ -49,7 +49,8 @@ const lessons = files(ROOT).map((file) => {
   }
   const terms = [...fm.matchAll(/^\s*-?\s*(?:term|anchor):\s*"?([^"\n]+)"?/gm)].map((m) => termId(m[1]));
   if (terms.length) [GLOSSARY_CARD_ID, ...terms].forEach((id) => ids.add(id));
-  return { file, slug, raw, ids };
+  const order = Number(fm.match(/^order:\s*([\d.]+)/m)?.[1]);
+  return { file, slug, raw, body, order, ids };
 });
 const bySlug = new Map(lessons.map((l) => [l.slug, l]));
 
@@ -67,5 +68,24 @@ describe('links between lessons', () => {
       }
     }
     assert.deepEqual(broken, []);
+  });
+
+  // The learning path reads one way (owner, Dec 3, 2026; content plan,
+  // editorial rule 2): a lesson's text links back to earlier lessons and names
+  // a later one in plain words ("a later lesson on credit"). Related lists and
+  // the how-to guides are not text links and may point anywhere.
+  it('never point forward in the reading order from a lesson\'s text', () => {
+    const forward: string[] = [];
+    for (const { file, body, order } of lessons) {
+      for (const m of body.matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)) {
+        const target = bySlug.get(m[1]);
+        if (target && target.order > order) forward.push(`${file.replace(ROOT, '')}: /blog/${m[1]}/`);
+      }
+    }
+    assert.deepEqual(forward, []);
+  });
+
+  it('knows every lesson\'s place in the order', () => {
+    assert.deepEqual(lessons.filter((l) => !Number.isFinite(l.order)).map((l) => l.file.replace(ROOT, '')), []);
   });
 });

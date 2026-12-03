@@ -13,7 +13,7 @@ takeaways:
   - "How to tell if an expense is a genuine emergency"
 order: 8
 pubDate: 2026-05-04
-updatedDate: 2026-11-08
+updatedDate: 2026-12-03
 localRules: [deposit-protection]
 level: "discovery"
 primaryPersona: "eva"
@@ -25,7 +25,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Emergency_fund"
     type: "blog"
-relatedSlugs: ["liquidity", "how-to-get-out-of-debt", "liabilities", "what-is-net-worth"]
+relatedSlugs: ["liquidity", "when-a-month-comes-up-short", "how-to-get-out-of-debt", "liabilities", "what-is-net-worth"]
 faq:
   - question: "What is an emergency fund?"
     answer: "An emergency fund is money set aside specifically for unexpected, necessary expenses like job loss, medical bills, urgent car repairs, or home repairs. It's cash you can access immediately, not investments."
@@ -119,7 +119,7 @@ Common places people keep it (names and protections vary by country):
 - A high-yield savings account (an online savings account that pays a higher interest rate than a traditional bank)
 - A money market account, a US bank product (a savings account that typically offers slightly higher rates in exchange for a higher minimum balance). A money market fund, more common elsewhere, is an investment rather than a bank deposit, so deposit protection does not cover it
 
-Many countries guarantee bank deposits up to a limit through a deposit guarantee scheme: €100,000 per depositor per bank in the EU, £120,000 in the UK, $250,000 in the US and ₹5 lakh in India, for example. These are standard limits per depositor and bank; joint accounts, ownership categories and temporary high balances follow each scheme's own rules, and the [cash management lesson](/blog/cash-management/) lists more countries.
+Many countries guarantee bank deposits up to a limit through a deposit guarantee scheme: €100,000 per depositor per bank in the EU, £120,000 in the UK, $250,000 in the US and ₹5 lakh in India, for example. These are standard limits per depositor and bank; joint accounts, ownership categories and temporary high balances follow each scheme's own rules, and a later lesson on cash management lists more countries.
 
 Separation is what makes it work for many people. Money in the everyday account tends to get spent; money somewhere visible but not casually tappable tends to stay put.
 
@@ -138,7 +138,7 @@ A simple test: is it unexpected, urgent, and necessary?
 - Dental emergency? Emergency.
 - Phone upgrade? Not an emergency.
 
-If you're using the fund for non-emergencies, it won't be there when you actually need it.
+If you're using the fund for non-emergencies, it won't be there when you actually need it. For a month that simply costs more than it brings in, a later lesson, on a month that comes up short, sets out the options and what each costs.
 
 ## The connection to everything else
 

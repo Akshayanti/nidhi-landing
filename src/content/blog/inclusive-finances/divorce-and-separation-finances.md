@@ -30,7 +30,7 @@ glossary:
 companionOf: "windfall-management"
 order: 51.5
 pubDate: 2026-11-19
-updatedDate: 2026-11-21
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-21
     note: "The summary said a pension can be split without tax; the lesson says without an immediate tax bill, and the summary now says the same."
@@ -76,7 +76,7 @@ A separation is the reverse of forming a household: one set of accounts, one hom
 
 The first step is a list, made before any conversation about who gets what. For every asset and debt, it records **what it is and where it is held** (accounts, investments, pensions, property, vehicles, a business, loans, cards, overdrafts, tax owed), **whose name it is in**, **when it was acquired** (before the relationship, during it, or by gift or inheritance, which in many systems changes how it is treated), and **what it is worth now,** with a statement or valuation. Pensions need particular care: often the largest asset after the home, and the easiest to forget because nobody sees the balance day to day. Each scheme can say what valuation it provides and what that figure does and does not represent.
 
-An inventory stops assets being overlooked, and it turns a conversation about fairness into one about a specific list.
+An inventory stops assets being overlooked, and it turns a conversation about fairness into one about a specific list. For how a shared home, account or loan is counted in one person's net worth, see the lesson on [owning things jointly](/blog/owning-things-jointly/).
 
 <details class="lesson-depth">
 <summary class="disclosure">Securing documents without hiding assets</summary>

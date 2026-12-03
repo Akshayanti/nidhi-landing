@@ -12,7 +12,7 @@ takeaways:
   - "Why updating your number monthly reveals the trend"
 order: 2
 pubDate: 2026-04-21
-updatedDate: 2026-11-17
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-17
     note: "The lesson said the free net worth calculator uses live mid-market exchange rates. It uses daily reference rates from central banks and other official sources, which can differ from the rate a bank or broker gives you."
@@ -31,7 +31,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Net_worth"
     type: "blog"
-relatedSlugs: ["what-is-net-worth"]
+relatedSlugs: ["what-is-net-worth", "starting-with-rough-numbers"]
 faq:
   - question: "How do I calculate my net worth?"
     answer: "List everything you own at its current value: bank balances, investments, pension or retirement accounts, property, and vehicles. List everything you owe at its outstanding balance: mortgage, student loans, car loan, credit cards, and personal loans. Add up the assets, add up the liabilities, and subtract liabilities from assets. The result is your net worth. For property and cars, use current market value rather than purchase price. If you are unsure of a figure, estimate conservatively; a number that is roughly right beats no number at all. The whole exercise takes about ten minutes."
@@ -71,7 +71,7 @@ Go through every account and asset you have. Use current balances, not what you 
 **Other:**
 - Valuable items you could realistically sell
 
-If you're unsure about a value, estimate conservatively. A number that's roughly right is far more useful than no number at all.
+If you're unsure about a value, estimate conservatively. A number that's roughly right is far more useful than no number at all. The next lesson, on starting with rough numbers, shows how to pick one.
 
 ## Step 2: List your liabilities
 
@@ -85,6 +85,8 @@ Now list everything you owe.
 - Any other debt
 
 Use the current outstanding balance, not the monthly payment. If your mortgage has €180,000 remaining, that's your liability, regardless of what you pay each month.
+
+If you hold a home, an account or a loan together with someone else, a later lesson on owning things jointly covers how to count your part.
 
 ## <span id="step-3-do-the-math"></span>Step 3: Do the maths
 

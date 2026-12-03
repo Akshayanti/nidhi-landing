@@ -35,7 +35,7 @@ glossary:
     definition: "Earnings outside your main job, such as freelancing, consulting, teaching or a small business."
 order: 48
 pubDate: 2026-10-30
-updatedDate: 2026-10-28
+updatedDate: 2026-12-03
 localRules: [tax, benefits]
 level: "optimizing"
 primaryPersona: "eva"
@@ -55,7 +55,7 @@ faq:
   - question: "What about side income?"
     answer: "Side income (freelance work, consulting, small business, content royalties, small-scale rental income) is worth considering for three reasons: it diversifies earning power (a job loss does not zero out all income), it lets you test career pivots at low risk (build side capability before making it the main thing), and it often has different tax treatment (in some jurisdictions, business income allows deductions unavailable to salaried income). The catch: side work has real setup cost (finding clients, learning to invoice, tracking business expenses, filing separately) and often pays less per hour than the primary job in the early stages. Side income tends to work best when the primary job is stable and there is surplus time and energy, or when it is deliberately building toward a career pivot. It tends to backfire when it displaces primary-job performance or rest. Tax and registration rules for side work vary a lot by country."
 reelPromise: "Why income growth beats expense cutting after a certain point, the four-step salary negotiation script, and the career-capital maths that quietly pays out for decades"
-relatedSlugs: ["cash-flow-101", "income-vs-wealth", "life-events", "present-bias-and-your-future-self", "overconfidence-and-the-planning-fallacy"]
+relatedSlugs: ["cash-flow-101", "employer-benefits", "gross-and-take-home-pay", "income-vs-wealth", "life-events", "present-bias-and-your-future-self", "overconfidence-and-the-planning-fallacy"]
 referentialReading:
   - title: "So Good They Can't Ignore You"
     author: "Cal Newport"
@@ -111,7 +111,7 @@ Many people negotiate less than they could. The ask feels uncomfortable now, the
 
 **2. Deciding who names the first number.** Research on negotiation finds the first number tends to [anchor](#term-anchoring) the conversation, so going first can help, but only with the market range in hand. Without it, many candidates ask for the employer's range first.
 
-**3. Negotiating the whole package at the [offer stage](#term-offer-stage).** Leverage tends to be highest once the employer has chosen you and before you start, because annual raises later are usually bounded by a company-wide budget. The offer is more than the base: bonus, shares, pension match, leave, remote work, training budget. When a salary band blocks a higher base, a signing bonus or a benefit sometimes moves instead.
+**3. Negotiating the whole package at the [offer stage](#term-offer-stage).** Leverage tends to be highest once the employer has chosen you and before you start, because annual raises later are usually bounded by a company-wide budget. The offer is more than the base: bonus, shares, pension match, leave, remote work, training budget. When a salary band blocks a higher base, a signing bonus or a benefit sometimes moves instead. The lesson on [employer benefits](/blog/employer-benefits/) shows one way to set two packages side by side.
 
 **4. Getting it in writing.** Anything agreed beyond the base goes into the offer letter or a confirming email; verbal promises tend to fade.
 

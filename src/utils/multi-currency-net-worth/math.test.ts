@@ -208,7 +208,7 @@ describe('aggregate', () => {
     // Positions exist but have no functional-currency amounts.
     assert.equal(result.positions.length, 2);
     assert.equal(result.positions[0].netAmountFunctional, 0);
-    // Sorted by absolute original amount descending.
+    // The spending currency first.
     assert.equal(result.positions[0].code, 'EUR');
     assert.equal(result.positions[1].code, 'USD');
   });
@@ -847,20 +847,42 @@ describe('aggregate: the whole result, from sums written out', () => {
     });
   });
 
-  it('with no rates it keeps each currency’s own amount, largest first, and converts, totals and bands nothing but the spending currency (#874)', () => {
-    // Sizes 5,000, 300 and 100: the debt is the largest.
+  it('with no rates it keeps each currency’s own amount, the spending currency first and the others as entered, and converts, totals and bands nothing but the spending currency (#874, #971)', () => {
+    // With no rate a currency has no band: a debt is a debt by its sign, and a holding of unknown size is never "low" (#931).
+    const usd = { code: 'USD', netAmountOriginal: -5000, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'net-debt', riskLabel: 'Net debt in this currency', rateUnavailable: true };
+    const gbp = { code: 'GBP', netAmountOriginal: 300, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'unbanded', riskLabel: 'No share to work out', rateUnavailable: true };
+    const eur = { code: 'EUR', netAmountOriginal: 100, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: true, riskLevel: 'functional', riskLabel: 'Your spending currency' };
     for (const rows of orders([asset('100', 'EUR'), debt('5000', 'USD'), asset('300', 'GBP')])) {
+      const usdFirst = rows.findIndex((r) => r.currency === 'USD') < rows.findIndex((r) => r.currency === 'GBP');
       assert.deepEqual(aggregate(rows, 'EUR', null), {
-        positions: [
-          // With no rate a currency has no band: a debt is a debt by its sign, and a holding of unknown size is never "low" (#931).
-          { code: 'USD', netAmountOriginal: -5000, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'net-debt', riskLabel: 'Net debt in this currency', rateUnavailable: true },
-          { code: 'GBP', netAmountOriginal: 300, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: false, riskLevel: 'unbanded', riskLabel: 'No share to work out', rateUnavailable: true },
-          { code: 'EUR', netAmountOriginal: 100, netAmountFunctional: 0, pctOfTotal: 0, isFunctional: true, riskLevel: 'functional', riskLabel: 'Your spending currency' },
-        ],
+        positions: usdFirst ? [eur, usd, gbp] : [eur, gbp, usd],
         totalNetWorthFunctional: 0,
         hasRates: 'none',
       });
     }
+  });
+
+  it('with nothing left after debts, lists the others by what they come to, whatever order the rows are in (#971)', () => {
+    // 100 euros; 2,000,000 dollars are 1,000,000; 4,000,000 pounds owed are -1,000,000; 20,000 yen owed are -100; 200 francs are 100.
+    const rows = [asset('100', 'EUR'), asset('2000000', 'USD'), debt('4000000', 'GBP'), debt('20000', 'JPY'), asset('200', 'CHF'), debt('200', 'EUR')];
+    const rates = { ...ROUND, CHF: 2 };
+    for (const order of orders(rows).filter((_, i) => i % 7 === 0)) {
+      const result = aggregate(order, 'EUR', rates);
+      assert.equal(result.noShares, true);
+      const codes = result.positions.map((p) => p.code);
+      assert.equal(codes[0], 'EUR');
+      // The two of 1,000,000 come before the two of 100, in either order between equals.
+      assert.deepEqual(codes.slice(1, 3).sort(), ['GBP', 'USD']);
+      assert.deepEqual(codes.slice(3).sort(), ['CHF', 'JPY']);
+    }
+  });
+
+  it('without rates, puts the spending currency first and keeps the others as they were entered (#971)', () => {
+    const rows = [asset('1000000', 'JPY'), asset('5', 'USD'), asset('10000', 'EUR'), debt('70', 'GBP'), asset('3', 'JPY')];
+    assert.deepEqual(aggregate(rows, 'EUR', null).positions.map((p) => p.code), ['EUR', 'JPY', 'USD', 'GBP']);
+    assert.deepEqual(aggregate([...rows].reverse(), 'EUR', null).positions.map((p) => p.code), ['EUR', 'JPY', 'GBP', 'USD']);
+    // With no row in the spending currency, the order entered is the order shown.
+    assert.deepEqual(aggregate(rows, 'CHF', null).positions.map((p) => p.code), ['JPY', 'USD', 'EUR', 'GBP']);
   });
 
   it('puts the spending currency first and the others by the size of their share, whatever order the rows are in', () => {

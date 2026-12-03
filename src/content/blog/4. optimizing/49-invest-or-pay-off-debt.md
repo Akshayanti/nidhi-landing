@@ -32,7 +32,7 @@ glossary:
     definition: "Paying minimums on every debt and putting extra money on the highest-rate debt first."
 order: 49
 pubDate: 2026-11-04
-updatedDate: 2026-11-27
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-27
     note: "The world stock return now uses the 2026 figures: about 5.3% a year after inflation, 1900 to 2025 (Dimson, Marsh and Staunton, as reprinted in Exponential Wealth, 2026), where it said 5.2%, 1900 to 2024; with 2% inflation that is about 7.4% before inflation, still rounded to 7%."
@@ -140,7 +140,7 @@ The card: about €110 against about €17, because 22% is much higher than 3.4%
 
 ## An employer match can be a 100% return on the matched euros
 
-Where a workplace plan matches contributions, the [employer match](#term-employer-match) may add 50 cents or €1 for every euro contributed, up to a cap: an immediate 50% or 100% uplift before any market movement. It is not perfectly comparable with a card's yearly rate, because the matched money may be locked up or subject to vesting, but it is large enough that many people take the available match while also reducing the card. Capturing it means contributing at least the share of salary that triggers the full match: 6% of salary if the employer matches 100% up to 6%. In many US-style plans, match room not used during the plan year cannot be recovered later, while delaying a debt payment generally means another month of interest and, on a variable rate, a rate that may change.
+Where a workplace plan matches contributions, the [employer match](#term-employer-match) may add 50 cents or €1 for every euro contributed, up to a cap: an immediate 50% or 100% uplift before any market movement. It is not perfectly comparable with a card's yearly rate, because the matched money may be locked up or subject to vesting, but it is large enough that many people take the available match while also reducing the card. Capturing it means contributing at least the share of salary that triggers the full match: 6% of salary if the employer matches 100% up to 6%. In many US-style plans, match room not used during the plan year cannot be recovered later, while delaying a debt payment generally means another month of interest and, on a variable rate, a rate that may change. The lesson on [employer benefits](/blog/employer-benefits/) covers matches alongside the other parts of pay that are not salary.
 
 That is why many people take the match early, alongside paying down high-interest debt, and some even before clearing a card. The limits: matched money is usually locked until retirement age, some matches only [vest](#term-vesting) after a period of service, and someone struggling with minimum payments may need the cash now. Elsewhere, employer contributions may be fixed by law or absent.
 

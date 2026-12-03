@@ -270,8 +270,8 @@ describe('net worth spreadsheet: a rate is missing (#795)', () => {
     assert.deepEqual(sheets.map((s) => s.name), [common.sheets.about, common.sheets.inputs, x.sheets.byCurrency]);
     assert.deepEqual(sheets[2].rows, [
       head('Currency', 'Code', 'Net, in its own currency', 'Net, in EUR'),
-      [KORUNA, 'CZK', eur(3000), NO_RATE],
       [EURO, 'EUR', eur(1000), eur(1000)],
+      [KORUNA, 'CZK', eur(3000), NO_RATE],
     ]);
   });
 
@@ -367,8 +367,8 @@ describe('net worth spreadsheet: a shared view that hides amounts', () => {
     const unrated = aggregate(rows, 'EUR', null);
     assert.deepEqual(hidden(unrated)[1].rows, [
       head('Currency', 'Code', 'Concentration, %', 'Exposure, % of net worth', 'Share band'),
-      [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:unbanded'],
       [EURO, 'EUR', NO_SHARE, NO_SHARE, 'band:functional'],
+      [KORUNA, 'CZK', NO_RATE, NO_RATE, 'band:unbanded'],
     ]);
     const unflagged = hidden({ ...result, hasRates: 'none', positions: [shareOnly('EUR', 0, 'functional'), shareOnly('USD', 0, 'low')] });
     assert.deepEqual(unflagged[1].rows.slice(1), [[EURO, 'EUR', NO_SHARE, NO_SHARE, 'band:functional'], [DOLLAR, 'USD', NO_RATE, NO_RATE, 'band:low']]);

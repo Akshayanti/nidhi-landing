@@ -188,9 +188,14 @@ describe('the shares', () => {
       else assert.equal(p.riskLevel, Math.abs(p.pctOfTotal) < 20 ? 'low' : Math.abs(p.pctOfTotal) < 40 ? 'moderate' : 'elevated', about(p));
       assert.ok(p.riskLabel !== '');
     });
-    // After the spending currency, the largest share first.
-    const others = result.positions.filter((p) => p.code !== base).map((p) => Math.abs(p.pctOfTotal));
+    // After the spending currency, the largest converted amount first: with
+    // net worth above zero, the largest share first too.
+    const others = result.positions.filter((p) => p.code !== base).map((p) => Math.abs(p.netAmountFunctional));
     assert.deepEqual(others, [...others].sort((x, y) => y - x));
+    if (total > 0) {
+      const shares = result.positions.filter((p) => p.code !== base).map((p) => Math.abs(p.pctOfTotal));
+      shares.forEach((share, i) => assert.ok(i === 0 || share <= shares[i - 1] * (1 + 1e-12), about(result.positions)));
+    }
   });
 
   property('are written to one decimal and never as minus nothing', 9511, [fc.oneof(fc.double({ noNaN: true, min: -1e6, max: 1e6 }), fc.integer({ min: -2000, max: 2000 }).map((n) => n / 1000), fc.constantFrom(NaN, Infinity, -Infinity, -0, 0))], (pct) => {
@@ -219,8 +224,9 @@ describe('without a rate', () => {
       assert.equal(p.riskLevel, p.code === base ? 'functional' : p.netAmountOriginal < 0 ? 'net-debt' : 'unbanded', p.code);
       assert.ok(p.riskLabel !== '');
     }
-    const sizes = result.positions.map((p) => Math.abs(p.netAmountOriginal));
-    assert.deepEqual(sizes, [...sizes].sort((x, y) => y - x));
+    // The spending currency first, the others in the order they were entered: no order by size without a rate.
+    const entered = [...net.keys()];
+    assert.deepEqual(result.positions.map((p) => p.code), [...entered.filter((code) => code === base), ...entered.filter((code) => code !== base)]);
     const several = net.size > 0 && [...net.keys()].some((code) => code !== base);
     assert.equal(sharesUnknown(result, base), several);
     assert.equal(rateGap(result, base, true), several ? 'all' : null);
