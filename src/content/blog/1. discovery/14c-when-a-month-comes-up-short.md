@@ -29,9 +29,13 @@ tags: ["discovery", "saving", "debt"]
 localRules: [borrowing, credit, deposit-protection]
 reelPromise: "Seven places a missing €300 can come from with the price of each, and the two-line plan worth writing before a short month arrives"
 referentialReading:
-  - title: "Economic Well-Being of U.S. Households (SHED)"
+  - title: "Economic Well-Being of U.S. Households in 2025"
     author: "Board of Governors of the Federal Reserve System"
-    url: "https://www.federalreserve.gov/consumerscommunities/shed.htm"
+    url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm"
+    type: "paper"
+  - title: "The Global Findex Database 2025"
+    author: "World Bank"
+    url: "https://www.worldbank.org/globalfindex"
     type: "paper"
 relatedSlugs: ["where-leftover-money-goes", "emergency-fund", "liquidity", "budgeting", "cash-flow-101", "liabilities"]
 faq:
@@ -74,12 +78,15 @@ Here is the price of covering the same €300 for three months from each source.
 | Paying a bill later, by arrangement | Often nothing, sometimes a fee | Has to be asked for, ideally before the due date |
 | Credit card, repaid in full by the due date | Often nothing | Only works if next month can repay it |
 | Credit card, carried at 19% a year | About €14 | The balance competes with next month's spending |
+| Credit card, carried at 42% a year | About €32 | The same, at a rate common on cards in India |
 | Overdraft | From little to a lot: prices vary widely | Going below zero without an arrangement usually costs more |
 | Family or friends | Usually no interest | The relationship carries the cost if repayment slips |
 | Selling investments | No interest | The price on the day may be low, tax may be due, and the money can take days |
 | Short-term high-cost loan | Often several times the cost of a card | Easy to renew, which is how a small loan grows |
 
-The two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
+The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57.
+
+Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge 2.5% to 3.75% a month, which is 30% to 45% a year. Overdraft prices spread even more widely: many large banks in the United Kingdom charge close to 40% a year, and banks elsewhere charge a fraction of that. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
 
 The cheapest rows share a feature: they were prepared earlier. Slack and savings exist because of months that went well, which is the link to the previous lesson.
 
@@ -100,9 +107,13 @@ This is a common pattern, not a rule. The reasons for deciding in advance are pr
 
 ## How common this is
 
-A month like this is ordinary. The United States central bank asks adults every year how they would pay for an unexpected expense of $400. In 2023, 63% said they would cover it with cash, savings, or a card paid off at the next statement. The rest would borrow, sell something, or could not pay it.
+A month like this is ordinary, wherever it is measured.
 
-That is one country and one question about one size of expense. Surveys elsewhere ask it differently, so the figures cannot be laid side by side. What it shows is that needing a plan for a short month does not mean something has gone wrong.
+- **United States.** The central bank asks adults every year how they would pay for an unexpected expense of $400. In its survey of late 2025, 63% said they would cover it with cash, savings, or a card paid off at the next statement. The rest would borrow or sell something, and 12% said they could not pay it by any means.
+- **European Union.** In 2024, 30.0% of people lived in households that said they could not meet an unexpected expense from their own resources. In Bulgaria it was 45.6%.
+- **Low- and middle-income countries.** The World Bank's 2025 survey found that 56% of adults could reliably come up with emergency money within 30 days, a share that has not improved since 2021. It ranged from 78% in East Asia and the Pacific to 31% in South Asia.
+
+The three surveys ask different questions about different sizes of expense, so the figures cannot be laid side by side. What they show together is that needing a plan for a short month does not mean something has gone wrong.
 
 ## Where an order stops helping
 

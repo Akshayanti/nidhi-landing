@@ -13,6 +13,8 @@ takeaways:
     href: "#which-number-to-use-for-what"
   - text: "When the bigger number is the right one"
     href: "#which-number-to-use-for-what"
+  - text: "What your work costs your employer"
+    href: "#the-third-number-what-your-work-costs-your-employer"
   - text: "How to find your number without a payslip"
     href: "#if-nobody-hands-you-a-payslip"
 glossary:
@@ -27,11 +29,11 @@ primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]
 tags: ["discovery", "fundamentals", "taxes"]
 localRules: [tax, pensions, benefits]
-reelPromise: "A payslip read line by line, a table of which number to use for what, and why a €200 raise does not add €200 a month"
+reelPromise: "A payslip read line by line, the third number your employer sees, and why a €200 raise does not add €200 a month"
 referentialReading:
   - title: "Taxing Wages"
     author: "OECD"
-    url: "https://www.oecd.org/en/publications/serials/taxing-wages_g1g1c1f4.html"
+    url: "https://www.oecd.org/en/publications/2026/04/taxing-wages-2026_d1f39986.html"
     type: "paper"
 relatedSlugs: ["income-vs-wealth", "cash-flow-101", "budgeting", "gig-and-informal-economy-work"]
 faq:
@@ -80,13 +82,19 @@ Over a year, €36,000 of gross pay becomes €25,920 in the account. The €1,0
 
 ## How big the gap is depends on where you live
 
-The OECD, a group of 38 mostly high-income countries, compares this every year in a report called Taxing Wages. For a single person with no children earning the average wage, income tax and the employee's social contributions took about a quarter of gross pay on average across those countries in 2024. The spread is wide: close to nothing in Colombia, under a tenth in Chile, and close to four tenths in Belgium.
+The OECD, a group of mostly high-income countries, compares this every year in a report called Taxing Wages. In its 2026 edition, for a single person with no children earning the average wage, income tax and the employee's social contributions came to 25.1% of gross pay on average across its member countries in 2025. On that average, about three quarters of gross pay arrived.
 
 Three limits on that figure are worth knowing:
 
-- It describes one kind of household, a single person on the average wage. A family with children, a lower earner or a higher earner sits somewhere else in the same country.
+- It describes one kind of household, a single person on the average wage. A family with children, a lower earner or a higher earner sits somewhere else in the same country, and in many countries a family receives cash payments that narrow the gap.
 - It covers income tax and compulsory social contributions only. A pension contribution you choose to make, or one your employer's scheme sets, comes off on top.
-- A smaller gap is not simply a better deal. In a country that takes less from pay, people often pay for health care, schooling or retirement from what arrives. Comparing countries on take-home pay alone leaves that out.
+- It covers OECD members. Most of Africa and much of Asia are not in it, and in countries where many people work informally, a large share of workers have nothing taken from pay at all, and often no public pension or sick pay building up either.
+
+## The third number: what your work costs your employer
+
+There is a number above gross pay that never appears in a job advert. In most countries the employer also pays social contributions on top of your gross pay, straight to the public schemes. The same OECD report adds these in and measures the whole distance between what the employer pays out and what the worker takes home. In 2025 that distance averaged 35.1% of the employer's cost across its members. It ran from nothing in Colombia and 7.5% in Chile to 49.3% in Germany and 52.5% in Belgium.
+
+A smaller distance is not simply a better deal. Where less is taken, people often pay for health care, schooling or retirement out of what arrives. Comparing countries on take-home pay alone leaves that out.
 
 ## Which number to use for what
 

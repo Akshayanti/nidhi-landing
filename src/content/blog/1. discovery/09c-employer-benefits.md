@@ -37,7 +37,11 @@ referentialReading:
     type: "paper"
   - title: "Employer Costs for Employee Compensation"
     author: "US Bureau of Labor Statistics"
-    url: "https://www.bls.gov/news.release/ecec.nr0.htm"
+    url: "https://www.bls.gov/opub/ted/2026/compensation-costs-for-civilian-workers-averaged-49-32-per-hour-worked-in-march-2026.htm"
+    type: "paper"
+  - title: "EU hourly labour costs ranged from €12 to €57 in 2025"
+    author: "Eurostat"
+    url: "https://ec.europa.eu/eurostat/product?code=ddn-20260331-2"
     type: "paper"
 relatedSlugs: ["gross-and-take-home-pay", "income-vs-wealth", "growing-your-income", "gig-and-informal-economy-work"]
 faq:
@@ -82,13 +86,17 @@ It helps to sort benefits by how close they are to money.
 
 ## How much of pay this is
 
-In the United States, the Bureau of Labor Statistics measures what employers spend on staff. In 2024 about 31% of that cost for civilian workers was benefits and about 69% was wages and salaries.
+Two official measures give the scale, and they count different things.
 
-That figure needs care before it travels:
+- **United States.** The Bureau of Labor Statistics measures what employers spend on staff. In March 2026 employers spent on average $49.32 for each hour worked by civilian workers: $33.72 in wages and salaries and $15.60 in benefits. That is a little under a third of the total in benefits.
+- **European Union.** Eurostat reports what employers pay beyond wages, mainly their social contributions. In 2025 that was 24.8% of labour costs across the EU, from 4.8% in Romania to 32.3% in France.
 
-- It is an average over every kind of job. Part-time, low-paid and small-company jobs usually come with far less.
-- It counts contributions the law requires, such as the employer's share of the public pension, as benefits. Those are not something you can compare between offers in the same country.
-- It is a United States figure. Where the public system provides health care and pensions, employers provide less directly, and the picture is different.
+These figures need care before they travel:
+
+- They are averages over every kind of job. Part-time, low-paid and small-company jobs usually come with far less.
+- Both count contributions the law requires, such as the employer's share of a public pension. Those come with every job in the country, so they do not tell two offers apart.
+- The mix differs. In the United States much of the total is health insurance the employer buys. Where the public system provides health care, employers pay more to the state and provide less directly.
+- Neither covers people working informally or for themselves, who are most workers in many countries.
 
 What carries over is the scale: the part of pay that is not salary is often large enough to change which offer is better.
 
@@ -111,7 +119,7 @@ The totals are a starting point, not a verdict, because the two offers pay at di
 
 - **Money you cannot reach yet.** A pension contribution is real pay, but it does not pay this month's rent.
 - **Vesting.** Employer contributions and shares often become yours only over time. Leaving before a vesting date can mean giving up part of them, so the benefit is worth less to someone who expects to move on soon.
-- **A match you do not take.** A match is paid only if you contribute. In a study of seven United States companies, 36% of employees old enough to withdraw the money at once without penalty still contributed too little to get the full match, giving up on average 1.6% of their yearly pay. The study covers large US employers and one kind of retirement plan; the pattern, pay left unclaimed because claiming it takes a step, is the part that travels.
+- **A match you do not take.** A match is paid only if you contribute. In a study of seven United States companies, at the average company 36% of the employees who were old enough to withdraw the money at once without penalty still contributed too little to get the full match, giving up on average 1.6% of their yearly pay. The study covers large US employers and one kind of retirement plan; the pattern, pay left unclaimed because claiming it takes a step, is the part that travels.
 - **Tax.** Many tax systems count a benefit in kind, such as a company car or private health cover, as income. It can lower take-home pay even though no money changed hands.
 - **Shares in your employer.** If the company struggles, the shares can fall at the same moment the job is at risk. Pay and savings then depend on the same company.
 - **Benefits you would not use.** A benefit is worth what it saves you, not what it costs the employer.

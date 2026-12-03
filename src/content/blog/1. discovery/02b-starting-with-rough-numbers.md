@@ -32,6 +32,10 @@ referentialReading:
     author: "Johanna Peetz and Roger Buehler"
     url: "https://doi.org/10.1177/0146167209345160"
     type: "paper"
+  - title: "Understanding and Neutralizing the Expense Prediction Bias: The Role of Accessibility, Typicality, and Skewness"
+    author: "Chuck Howard, David J. Hardisty, Abigail B. Sussman and Marcel F. Lukas"
+    url: "https://doi.org/10.1177/00222437211068025"
+    type: "paper"
   - title: "The Exception Is the Rule: Underestimating and Overspending on Exceptional Expenses"
     author: "Abigail B. Sussman and Adam L. Alter"
     url: "https://doi.org/10.1086/665833"
@@ -45,7 +49,7 @@ faq:
   - question: "When is a rough figure not good enough?"
     answer: "When a decision depends on a detail the round figure hides. A debt's balance can be rounded, but its interest rate cannot: two debts of the same size can cost very different amounts. A pension's balance can be rounded, but the rules on when and how it can be taken cannot. A loan application, a tax return and any figure another person will rely on need the real number. Rough figures are for seeing the shape of things, not for signing anything."
   - question: "Why do rough spending estimates come out too low?"
-    answer: "Studies in which people predicted their spending and then recorded it found that the predictions fell short of what was spent. One reason researchers give is that people think of a typical week and leave out one-off costs, such as a repair or a gift, even though some one-off cost turns up in most months. The studies are small and mostly of students and online volunteers in North America, so the size of the gap may differ elsewhere. A simple check is to compare the estimate with the total that left your account last month."
+    answer: "Studies in which people predicted their spending and then recorded it found that the predictions fell short of what was spent; in one study of students the shortfall was about 30% over a week. The reason researchers give is that people think of a typical week and leave out one-off costs, such as a repair or a gift, even though some one-off cost turns up in most months. The people studied were mostly in North America, so the size of the gap may differ elsewhere. Two simple checks: ask what could make the coming month unusual, and compare the estimate with the total that left your account last month."
 ---
 
 The [previous lesson](/blog/how-to-calculate-net-worth/) gave a method: list what you own, list what you owe, subtract. Many people stop before they start, because the method seems to need every statement, every password and a free weekend.
@@ -97,11 +101,15 @@ What the rough column got right is what the first pass is for. She is above zero
 
 Guesses are not wrong at random. They tend to lean in a direction.
 
-For spending, the direction has been measured. In studies where people predicted what they would spend over the coming week or month and then recorded it, the predictions fell short of what they spent. One explanation, tested in a second set of studies, is that people picture an ordinary week and leave out the one-off costs: a repair, a gift, a trip. Each of those is unusual on its own. Taken together, something unusual turns up most months.
+For spending, the direction has been measured, in three sets of studies:
 
-The limits of that evidence: the studies are small, the people in them were mostly students and online volunteers in Canada and the United States, and the periods were short. The size of the gap in your country and at your age is not known from them. The direction is the useful part: a spending figure from memory is more likely to be too low than too high.
+- University students who predicted their spending for the coming week, and then recorded it, spent about 30% more than they had predicted (Peetz and Buehler, 2009).
+- In a second set, people forecast their ordinary costs quite well and spent close to twice what they expected on one-off costs: a repair, a gift, a trip (Sussman and Alter, 2012). Each of those is unusual on its own. Taken together, something unusual turns up most months.
+- A third set, ten studies with about 6,000 people, found the same shortfall and tested a remedy. People who first listed reasons their spending might differ from usual made predictions that were higher and closer to what they went on to spend (Howard and colleagues, 2022).
 
-That gives a simple check for later lessons, when monthly spending comes in. A single figure for "everything I spend in a month" can be set against one number from the bank: the total that left the account last month. If the two are far apart, the bank is right.
+The limits of that evidence: the people studied were mostly students and adults in North America, and the periods were weeks or months. The size of the gap in your country and at your age is not known from them. The direction is the useful part: a spending figure from memory is more likely to be too low than too high.
+
+That gives two simple checks for later lessons, when monthly spending comes in. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank is right.
 
 For balances the same caution applies in a milder form. People tend to know roughly what is in their main account, and are hazier on debts that grow quietly, such as a card balance.
 

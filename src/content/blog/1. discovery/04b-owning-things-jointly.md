@@ -35,10 +35,14 @@ referentialReading:
     author: "GOV.UK"
     url: "https://www.gov.uk/joint-property-ownership"
     type: "blog"
-  - title: "Joint accounts"
-    author: "MoneyHelper"
-    url: "https://www.moneyhelper.org.uk/en/everyday-money/banking/joint-accounts"
+  - title: "How joint debts affect me"
+    author: "StepChange Debt Charity"
+    url: "https://www.stepchange.org/debt-info/how-joint-debts-affect-me.aspx"
     type: "blog"
+  - title: "Directive 2014/49/EU on deposit guarantee schemes"
+    author: "European Parliament and Council"
+    url: "https://eur-lex.europa.eu/eli/dir/2014/49/oj/eng"
+    type: "paper"
 relatedSlugs: ["assets", "liabilities", "how-to-calculate-net-worth", "shared-households-money-for-three-or-more", "divorce-and-separation-finances"]
 faq:
   - question: "How do I count a joint asset in my net worth?"
@@ -80,7 +84,7 @@ This is the part most worth knowing before signing.
 
 When two people own a home in equal shares, each owns half. When two people sign a loan, each usually owes **all of it**. The contract term is often "joint and several liability": the lender can ask either borrower for the full amount.
 
-Between yourselves you may split each payment down the middle. That is an agreement between the two of you. The lender is not part of it. If one person stops paying, moves away or cannot be found, the other is asked for the whole payment, and unpaid amounts count against both.
+Between yourselves you may split each payment down the middle. That is an agreement between the two of you. The lender is not part of it. If one person stops paying, moves away or cannot be found, the other is asked for the whole payment, and unpaid amounts count against both. The same usually holds for an overdraft on a joint account, which means borrowing by letting the account go below zero: either holder can be asked to repay all of it.
 
 The same idea appears outside loans: a rental contract signed by several tenants often makes each one responsible for the whole rent. The lesson on [shared households](/blog/shared-households-money-for-three-or-more/) looks at that case.
 
@@ -102,7 +106,7 @@ Three points on the table:
 - **The mortgage is split here by the same shares.** That is the usual way to count it. It is not what the lender could ask for: each borrower could be asked for the full €200,000.
 - **A household total counts each thing once.** The mistake to avoid is two people each putting the whole flat in a personal total.
 
-For a joint account the usual starting point is an equal share: €4,000 in an account with two holders counts as €2,000 each, unless you have agreed something else.
+For a joint account the usual starting point is an equal share: €4,000 in an account with two holders counts as €2,000 each, unless you have agreed something else. The law often starts from the same place. Under the European Union's rules on protecting bank deposits, for example, a joint account is treated as divided equally among its holders unless its terms say otherwise, and the protected amount applies to each holder separately.
 
 ## When the arrangement ends
 
@@ -124,7 +128,7 @@ Friends buying together, siblings who inherit a house, a parent and an adult chi
 
 ## How far the evidence goes
 
-This lesson describes rules, not research. There is no study that says which arrangement is best, because it depends on the people and on the law where they live. The terms and examples here follow English law where a name was needed, and other countries differ in the names and in the rules themselves. The things worth carrying to any country are the questions: whose name is on it, in what shares, who can be asked to pay, and what happens when one person leaves or dies.
+This lesson describes rules, not research. There is no study that says which arrangement is best, because it depends on the people and on the law where they live. The terms and examples here follow the law of England and Wales where a name was needed, as the United Kingdom government's guidance sets it out, and other countries differ in the names and in the rules themselves. The rules for married couples differ most: France and Spain, for example, start from sharing what is acquired during the marriage, while Austria and most countries whose law follows the English tradition start from keeping each spouse's property separate. The things worth carrying to any country are the questions: whose name is on it, in what shares, who can be asked to pay, and what happens when one person leaves or dies.
 
 ## What depends on your situation
 
