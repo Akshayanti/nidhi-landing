@@ -29,7 +29,7 @@ primaryPersona: "petra"
 personas: ["eva", "petra", "jiri"]
 tags: ["discovery", "fundamentals", "saving"]
 localRules: [pensions, tax, benefits, insurance]
-reelPromise: "Two job offers side by side where the lower salary is worth €940 a year more, and the three questions that decide what a benefit is worth to you"
+reelPromise: "Two job offers side by side where the lower salary adds up to €940 a year more, and the three questions that decide what a benefit is worth to you"
 referentialReading:
   - title: "$100 Bills on the Sidewalk: Violations of No-Arbitrage in 401(k) Accounts"
     author: "James J. Choi, David Laibson and Brigitte C. Madrian"
@@ -50,7 +50,7 @@ faq:
   - question: "How do I compare two job offers with different benefits?"
     answer: "A common method is to put a yearly money value on each benefit you would actually use and add it to the salary. Employer pension contributions are the simplest: they are a stated percentage of pay. An allowance has its face value. Insurance can be valued at what the same cover would cost you to buy, if you would buy it. Then check three things for each benefit: whether you would use it, when you can reach the money, and whether you keep it if you leave. The totals are a starting point for the comparison, not the whole of it."
   - question: "Is an employer pension match free money?"
-    answer: "It is pay you receive only if you contribute, so not taking it means turning down part of your pay. It is not free in every sense: your own contribution lowers your take-home pay today, the money is usually locked until retirement age, and the employer's share may be yours only after a vesting period. One study of seven US companies found that, at the average company, 36% of older employees who could have taken the full match without any lock-in did not. Whether it suits you depends on how tight your month is and how long you expect to stay."
+    answer: "A match is paid only if you contribute, so someone who does not contribute receives less in total. It is not free in every sense: your own contribution lowers your take-home pay today, the money is usually locked until retirement age, and the employer's share may be yours only after a vesting period. One study of seven US companies found that, at the average company, 36% of older employees who could have taken the full match without any lock-in did not. Whether it suits you depends on how tight your month is and how long you expect to stay."
   - question: "What if my job has no benefits?"
     answer: "Many people are in that position: the self-employed, freelancers, people in informal work, and employees in places where the law requires little. The benefits do not disappear as needs; they become things to provide for yourself out of what you are paid, such as retirement saving, cover for illness, and time off without pay. When comparing self-employed income with a salaried offer, a common approach is to subtract what those would cost before comparing the two numbers."
 ---
@@ -63,7 +63,7 @@ The [previous lesson](/blog/gross-and-take-home-pay/) covered what is taken off 
 
 A benefit is anything of value a job gives you that is not salary. The common ones:
 
-- **Pension contributions.** Money the employer pays into a retirement account in your name, on top of your salary.
+- **Pension contributions.** Money the employer pays toward your retirement, on top of your salary. In some schemes it builds up a pot in your name; in others it earns a future pension worked out from your pay and years of service.
 - **Insurance.** Health cover, life insurance, or cover that pays part of your income if you cannot work.
 - **Paid time off.** Holiday, sick leave, parental leave.
 - **Allowances.** Money or vouchers for meals, transport, a phone, working from home.
@@ -113,14 +113,14 @@ A common method: put a yearly value on each benefit you would use, and add it to
 | Meal allowance | none | €1,200 |
 | **Total** | **€39,140** | **€40,080** |
 
-Offer B is worth €940 a year more, though its salary is €2,000 lower.
+Offer B's total is €940 a year higher, though its salary is €2,000 lower. That is before differences in tax, in when the money can be reached, and in whether you would qualify for all of it.
 
 The totals are a starting point, not a verdict, because the two offers pay at different times. Offer A puts more money in the account each month. Offer B puts more into a retirement account that cannot be touched for decades. Someone with a tight month and someone with room to spare can reasonably read the same table differently.
 
 ## Where the comparison breaks
 
 - **Money you cannot reach yet.** A pension contribution is real pay, but it does not pay this month's rent.
-- **Vesting.** Employer contributions and shares often become yours only over time. Leaving before a vesting date can mean giving up part of them, so the benefit is worth less to someone who expects to move on soon. India's gratuity, a lump sum an employer owes only after five years of service, works the same way.
+- **Vesting.** Employer contributions and shares often become yours only over time. Leaving before a vesting date can mean giving up part of them, so the benefit is worth less to someone who expects to move on soon. India's gratuity, a lump sum linked to length of service that usually requires five years with the employer (with exceptions, such as death or disablement), works in a similar way.
 - **A match you do not take.** A match is paid only if you contribute. In a study of seven United States companies, at the average company 36% of the employees who already owned their employer's contributions and were old enough to withdraw the money at once without penalty still contributed too little to get the full match, giving up on average 1.6% of their yearly pay. The study covers seven US employers and one kind of retirement plan; the pattern, pay left unclaimed because claiming it takes a step, is the part that travels.
 - **Amounts taxed differently.** The table adds salary, which is taxed now, to pension contributions and allowances that many systems tax later or less. A lower salary can also mean less of whatever is worked out from it, such as some public pension, sickness or parental payments, future raises set as a percentage, and what a lender will count. After tax, the gap can be larger or smaller than €940.
 - **Tax on benefits.** Many tax systems count a benefit in kind, such as a company car or private health cover, as income. It can lower take-home pay even though no money changed hands.

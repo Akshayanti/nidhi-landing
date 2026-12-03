@@ -80,9 +80,9 @@ Here is the same €180 divided three ways. None of them is the right one. Each 
 | Extra repayment of debt | none | €135 | none |
 | Long-term investing | none | none | €60 |
 | Free to spend | none | none | €60 |
-| Who tends to choose it | Someone still building [savings for emergencies](/blog/emergency-fund/) | Someone carrying [costly debt](/blog/how-to-get-out-of-debt/) | Someone whose savings are in place and who has no costly debt |
+| A situation it could fit | Someone still building [savings for emergencies](/blog/emergency-fund/) | Someone carrying [costly debt](/blog/how-to-get-out-of-debt/) | Someone whose savings are in place and who has no costly debt |
 
-The reasoning behind each comes from earlier lessons. Money for emergencies protects against borrowing at a high price when something breaks. Extra repayment of a debt saves the interest that debt charges, which on a credit card is usually more than savings earn. Investing suits money that will not be needed for years, as the lesson on [saving and investing](/blog/saving-vs-investing/) covered. And a share to spend freely is what makes many people keep a rule going.
+The reasoning behind each comes from earlier lessons. Money for emergencies protects against borrowing at a high price when something breaks. Extra repayment of a debt saves the interest that debt charges, which on a credit card is usually more than savings earn. Investing suits money that will not be needed for years, as the lesson on [saving and investing](/blog/saving-vs-investing/) covered. And a share to spend freely is a common way to make a rule easier to keep, though the studies below did not test that.
 
 ## Why decide once and not each month
 
@@ -105,7 +105,7 @@ The limits are real, and they matter for this lesson:
 - A default that sticks is not the same as a default that suits you. In the first study, many of the enrolled staff stayed at the 3% contribution and the single cautious investment the company had picked, a combination very few earlier staff had chosen. That 3% was below the 6% of pay up to which the employer added half as much again.
 - In the second programme, staff chose to join. It was not a test with a comparison group picked by chance, so how much of the rise the programme itself caused is not certain.
 
-So the evidence supports the mechanism when the rule runs by itself, as a bank's automatic transfer does. A rule that needs a transfer made by hand each month still depends on remembering, and these studies did not test that. Nor do they say what the shares should be.
+So the evidence is consistent with a rule that runs by itself holding better than one that depends on remembering. The studies did not test a bank transfer of leftover money, or a transfer made by hand each month. Nor do they say what the shares should be.
 
 ## Where a standing split breaks
 
@@ -118,7 +118,7 @@ So the evidence supports the mechanism when the rule runs by itself, as a bank's
 ## What depends on your situation
 
 - **Your debts and what they cost.** The higher the rate, the stronger the case for the debt's share.
-- **How much is set aside for emergencies.** Below your own target, that share usually comes first.
+- **How much is set aside for emergencies.** Thin savings, a costly debt and a bill coming up can each pull the same leftover money a different way.
 - **How steady your income is.** The less steady, the higher the floor.
 - **What your bank can automate.** A rule that runs itself is easier to keep than one that needs remembering.
 - **What keeps you going.** A split with nothing in it for enjoyment is one many people stop following.
@@ -126,5 +126,5 @@ So the evidence supports the mechanism when the rule runs by itself, as a bank's
 ## What you can do
 
 - Look at the last three months: on the day before pay arrived, how much was in the account?
-- Choose a floor you would not want the account to go below.
-- Write down a split in shares, and the two or three events that would make you change it.
+- Note the lowest the account went in those three months, as a guide to how much room an early bill needs.
+- Compare the three splits above with your own situation, and note which of their assumptions do not hold for you.

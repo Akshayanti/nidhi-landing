@@ -27,7 +27,7 @@ primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]
 tags: ["discovery", "saving", "debt"]
 localRules: [borrowing, credit, deposit-protection]
-reelPromise: "Eight places a missing €300 can come from with the price of each, and the two-line plan worth writing before a short month arrives"
+reelPromise: "Eight places a missing €300 can come from with the price of each, and the short note worth making before a short month arrives"
 referentialReading:
   - title: "Economic Well-Being of U.S. Households in 2025"
     author: "Board of Governors of the Federal Reserve System"
@@ -70,7 +70,7 @@ Not everyone has all of these. Someone with no savings and no access to bank cre
 
 ## What each source costs
 
-Here is the price of covering the same €300 for three months from each source. The rates are examples; yours are in your own account and card terms.
+Here is the price of covering the same €300 from each source. Interest is worked out over three months; the row for a card repaid in full assumes it is repaid by the due date, a few weeks on. The rates are examples; yours are in your own account and card terms.
 
 | Source | What €300 for three months costs | What else it costs |
 |---|---|---|
@@ -86,9 +86,9 @@ Here is the price of covering the same €300 for three months from each source.
 | Gold or pawn loan | Varies widely by lender | The item is lost if the loan is not repaid |
 | Short-term high-cost loan | Often many times the cost of a card | Easy to renew, which is how a small loan grows |
 
-The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. On many cards that period applies only if the last statement was paid in full, and never to cash withdrawals. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57 to €62, depending on how the card adds interest.
+The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have (the weeks before interest starts on purchases) can cost nothing. On many cards that period applies only if the last statement was paid in full, and never to cash withdrawals. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57 to €62, depending on how the card adds interest.
 
-Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge about 2.5% to 4% a month, roughly 30% to 48% a year. Overdraft prices spread even more widely: large banks in the United Kingdom charge 35% to 40% a year, and banks elsewhere charge a fraction of that. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
+Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge about 2.5% to 4% a month, roughly 30% to 48% a year. Overdraft prices spread even more widely: large banks in the United Kingdom charge 35% to 40% a year, and prices elsewhere vary widely. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
 
 The cheapest rows share a feature: they were prepared earlier. Slack and savings exist because of months that went well, which is the link to the previous lesson.
 
@@ -105,7 +105,7 @@ A **drawing order** is the list of sources you would use, first to last, written
 This is a common pattern, not a rule. The reasons for deciding in advance are practical. In a tight week people tend to reach for what is fastest, and the fastest source is often the most expensive. A note that says "savings first, then call the insurer, then the card" removes that choice from the worst moment. Two details make an order usable:
 
 - **Know the prices.** The yearly rate on your card and your overdraft, and any fee for going below zero without an arrangement.
-- **Know the speed.** Savings in an instant-access account arrive today. Money in a fixed-term account or in investments may take days, as the [liquidity lesson](/blog/liquidity/) covered.
+- **Know the speed.** Savings in an instant-access account arrive today. Money in a fixed-term account (one where it is locked for a set period) or in investments may take days, as the [liquidity lesson](/blog/liquidity/) covered.
 
 ## How common this is
 
@@ -139,4 +139,4 @@ If debts are already hard to keep up with, many countries have free and independ
 
 - Find the yearly rate on your card and on your overdraft, and the fee for going below zero without an arrangement.
 - Check how quickly you can reach each of your savings accounts.
-- Write your own order in two or three lines, and keep it where you would see it in a tight week.
+- Note, for each source you have, what it costs, how fast it arrives and what repaying it involves, and keep the note where you would see it in a tight week.

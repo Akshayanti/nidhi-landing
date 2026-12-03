@@ -40,11 +40,11 @@ faq:
   - question: "What is the difference between gross pay and take-home pay?"
     answer: "Gross pay is the amount a job pays before anything is taken off. Take-home pay, also called net pay, is what reaches your bank account after income tax, social contributions and any other deductions such as a pension contribution. A job advert, a contract and a pay rise are usually quoted before deductions, and in some countries the quoted figure also includes what the employer pays on top, as India's 'cost to company' does. Your rent, food and savings are paid from take-home pay. The gap between the two depends on the country, the level of pay and your own circumstances, so two people on the same gross pay can take home different amounts."
   - question: "Should a budget use gross or take-home pay?"
-    answer: "A budget for spending and saving usually starts from take-home pay, because that is the money that can actually be spent. Budget rules of thumb such as 50/30/20 are written for after-tax income. Gross pay is the right figure in other places: lenders often state their limits against gross income, job offers are compared gross, and pension contributions are usually set as a percentage of gross pay. When a rule does not say which figure it means, it is worth finding out, because the two can give very different answers."
+    answer: "A budget for spending and saving usually starts from take-home pay, because that is the money that can actually be spent. Rules of thumb for dividing income between needs, wants and saving are written for income after tax. Gross pay is the right figure in other places: lenders often state their limits against gross income, job offers are compared gross, and pension contributions are usually set as a percentage of gross pay. When a rule does not say which figure it means, it is worth finding out, because the two can give very different answers."
   - question: "Why did my pay rise add less than I expected?"
     answer: "A pay rise is quoted gross, and tax and contributions are taken from the extra pay too, often at a higher rate than the average on the rest of your pay. In the lesson's example an extra €200 a month of gross pay adds about €140 to take-home pay. The exact share depends on your country's rules and where your pay sits in them. In some systems a rise can also reduce a benefit or an allowance, which makes the gain smaller still. A pay calculator from your tax authority, or last month's payslip, shows what to expect."
   - question: "How do I work out take-home pay if I am self-employed?"
-    answer: "Nobody takes tax off before the money arrives, so what lands in your account is not yet take-home pay. A common way to estimate it is to start from what clients paid you, subtract what the work cost you, and then subtract the income tax and social contributions that will fall due on the rest. What remains is the figure comparable to an employee's take-home pay. Many self-employed people move the tax share into a separate account as each payment arrives, so that it is not spent before the bill comes."
+    answer: "Usually little or no tax is taken off before the money arrives, so what lands in your account is not yet take-home pay. A common way to estimate it is to start from what clients paid you, subtract what the work cost you, and then subtract the income tax and social contributions that will fall due on the rest, less any tax a client has already held back. What remains is the figure comparable to an employee's take-home pay. Many self-employed people move the tax share into a separate account as each payment arrives, so that it is not spent before the bill comes."
 ---
 
 A job is advertised at €36,000 a year. Twelve months later, about €26,000 has reached the account. Nothing went wrong. The advert quoted one number and the bank statement shows another, and most money decisions depend on knowing which of the two you are looking at.
@@ -65,7 +65,7 @@ The statement that comes with each payment of wages, the payslip, lists what was
 
 - **Income tax.** In many countries the employer takes it from each payment and passes it to the tax authority.
 - **Social contributions.** Payments, set by law in most countries, that fund public schemes such as the state pension, health care, and cover for sickness or unemployment.
-- **Pension contributions.** Money moved into a retirement account in your name. It is taken off your pay, but it is still yours: it is saving you do not see.
+- **Pension contributions.** Payments toward your retirement. In some schemes they build up a pot in your name; in others they earn a future pension worked out from your pay and years of service. Either way they are taken off your pay and are still yours: saving you do not see.
 - **Other deductions.** Depending on the job: health insurance, union dues, a meal or transport scheme, a loan from the employer.
 
 Here is a made-up payslip. The amounts are for illustration only and follow no one country's rules.
@@ -78,7 +78,7 @@ Here is a made-up payslip. The amounts are for illustration only and follow no o
 | Pension contribution | minus €90 |
 | **Take-home pay** | **€2,160** |
 
-Over a year, €36,000 of gross pay becomes €25,920 in the account. The €1,080 of pension contributions has not gone anywhere: it sits in a retirement account and counts toward [net worth](/blog/what-is-net-worth/). The tax and social contributions are spent on the reader's behalf, on things such as roads, schools, health care and a future state pension.
+Over a year, €36,000 of gross pay becomes €25,920 in the account. The €1,080 of pension contributions has not gone anywhere. In this example it sits in a retirement pot in the worker's name and counts toward [net worth](/blog/what-is-net-worth/). The tax and social contributions are spent on the reader's behalf, on things such as roads, schools, health care and a future state pension.
 
 ## How big the gap is depends on where you live
 
@@ -101,7 +101,6 @@ A smaller distance is not simply a better deal. Where less is taken, people ofte
 | Question | The number usually used |
 |---|---|
 | How much can I spend and save each month? | Take-home pay |
-| What did I earn in [cash flow](/blog/cash-flow-101/) terms? | Take-home pay |
 | Which of two job offers pays more? | Gross pay first, then an estimate of take-home pay for each |
 | How much will a lender consider? | Often gross pay, sometimes take-home: the lender's rule says which |
 | How much goes into my pension? | Usually a percentage of gross pay |
@@ -132,19 +131,19 @@ A common way to find a figure to plan with is to look at the last three payslips
 
 ## If nobody hands you a payslip
 
-Many people are paid without one: the self-employed, freelancers, people paid per job or per day, and people in informal work. For them the money that arrives is closer to gross pay than to take-home pay, because nothing has been taken off yet.
+Many people are paid without one: the self-employed, freelancers, people paid per job or per day, and people in informal work. For them the money that arrives is closer to gross pay than to take-home pay, because little or nothing has been taken off yet. In some countries a client holds back part of the fee as tax and pays it to the tax authority, as happens with many professional fees in India; that part counts toward the tax due, and the rest is still owed later.
 
 A common way to estimate take-home pay in that case:
 
 1. Start with what clients or customers paid you.
 2. Subtract what the work cost you (materials, travel, fees, equipment).
-3. Subtract the income tax and social contributions that will fall due on what is left.
+3. Subtract the income tax and social contributions that will fall due on what is left, less any tax a client has already held back.
 
 What remains is the figure comparable to an employee's take-home pay. Many people in this position move the tax share into a separate account as each payment arrives. The lesson on [gig, freelance and informal work](/blog/gig-and-informal-economy-work/) goes further into paying yourself a steady amount from uneven income.
 
 ## What depends on your situation
 
-- **Country.** The size of the gap, what it pays for, and whether tax is settled monthly or yearly. Also how pay is quoted: in India an offer is usually stated as "cost to company", which is larger than gross pay because it includes what the employer pays into the provident fund and other schemes on your behalf.
+- **Country.** The size of the gap, what it pays for, and whether tax is settled monthly or yearly. Also how pay is quoted: in India an offer is usually stated as "cost to company", which is larger than gross pay because it includes what the employer pays on your behalf into the provident fund, a retirement savings scheme, and into other schemes.
 - **Household.** Children, a partner's income and other circumstances change deductions in many systems.
 - **How you are paid.** Salary, hourly pay, commission and self-employment each make a different number arrive.
 - **What comes off by choice.** Extra pension contributions lower take-home pay and raise saving at the same time.

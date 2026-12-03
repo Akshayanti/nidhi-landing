@@ -58,7 +58,7 @@ It does not. A first picture needs a handful of round figures, and ten minutes.
 
 ## Why a rough figure is enough to begin
 
-The first time you work out where you stand, you are answering a rough question: am I above zero or below it, by a little or by a lot, and what are the biggest pieces? A figure that is right to the nearest thousand answers that as well as one that is right to the cent.
+The first time you work out where you stand, you are answering a rough question: am I above zero or below it, by a little or by a lot, and what are the biggest pieces? A figure that is right to the nearest thousand usually answers that as well as one that is right to the cent. The exception is a total close to zero, where rounding can change which side of zero it lands on.
 
 There is also a practical reason. A calculation that needs twelve logins tends to wait for a better day. One that needs five numbers you mostly know gets done, and a rough figure that exists can be improved. One that was never written down cannot.
 
@@ -67,7 +67,7 @@ There is also a practical reason. A calculation that needs twelve logins tends t
 Work in groups, not items. One figure for each:
 
 - Money in bank accounts
-- Investments and pensions
+- Investments and pensions (money set aside for retirement)
 - Property and vehicles
 - Each kind of debt (home loan, student loan, cards, other)
 
@@ -109,11 +109,11 @@ For spending, the direction has been measured, in three sets of studies:
 - In one small study of students, people forecast their ordinary costs well and reported spending close to twice what they had predicted on one-off costs: a repair, a gift, a trip (Sussman and Alter, 2012). Each of those is unusual on its own. Taken together, something unusual turns up most months.
 - A third set, ten studies with about 6,000 people, found the same shortfall and tested a remedy. People who first listed reasons their spending might differ from usual made predictions that were higher and closer to what they went on to spend (Howard and colleagues, 2022).
 
-The limits of that evidence: the people studied were mostly students and adults in North America and the United Kingdom, the first two sets were small (one study had 64 students), and in some of them spending was recalled afterwards, not recorded as it happened. The size of the gap in your country and at your age is not known from them. The direction is the useful part: a spending figure from memory is more likely to be too low than too high.
+The limits of that evidence: the people studied were mostly students and adults in North America and the United Kingdom, the first two sets were small (one study had 64 students), and in some of them spending was recalled afterwards, not recorded as it happened. The size of the gap in your country and at your age is not known from them. The direction is the useful part: in these studies a prediction of spending was more likely to be too low than too high.
 
-That gives two simple checks for later lessons, when monthly spending comes in. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank is right.
+That gives two simple checks for later lessons, when monthly spending comes in. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank total is the better guide, once money moved between your own accounts is taken out and spending from other accounts or in cash is added.
 
-For balances the same caution applies in a milder form. People tend to know roughly what is in their main account, and are hazier on debts that grow quietly, such as a card balance.
+The studies are about spending, not balances. For balances there is no such measurement to lean on. It is common to know roughly what is in a main account and to be less sure of a balance that changes quietly, such as a card, which is one more reason for step 3.
 
 ## What a round figure hides
 
