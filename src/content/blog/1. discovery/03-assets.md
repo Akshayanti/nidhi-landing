@@ -12,7 +12,7 @@ takeaways:
   - "Why a mix of cash and investments balances safety and growth"
 order: 3
 pubDate: 2026-04-23
-updatedDate: 2026-11-08
+updatedDate: 2026-12-03
 localRules: [pensions, tax]
 level: "discovery"
 primaryPersona: "eva"
@@ -45,7 +45,7 @@ Your [net worth](/blog/what-is-net-worth/) is the gap between what you own and w
 
 ## What counts as an asset
 
-An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income.
+An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income. If you own it together with someone else, what counts for you is your share, which the lesson on [owning things jointly](/blog/owning-things-jointly/) covers.
 
 Common assets:
 

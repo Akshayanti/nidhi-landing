@@ -13,7 +13,7 @@ takeaways:
   - "How people weigh paying down debt against investing"
 order: 4
 pubDate: 2026-04-25
-updatedDate: 2026-11-21
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-21
     note: "The summary said the interest rate alone decides whether a debt is manageable; the lesson also counts whether the payments fit your cash flow."
@@ -46,7 +46,7 @@ The previous lesson looked at [what you own](/blog/assets/). This one looks at w
 
 ## What is a liability?
 
-A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. Every liability reduces your net worth by its full amount.
+A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. Every liability reduces your net worth by its full amount. A debt signed together with someone else is the one case that needs care: the lesson on [owning things jointly](/blog/owning-things-jointly/) separates the part you count from the whole amount you could be asked for.
 
 Common liabilities:
 

@@ -46,7 +46,7 @@ referentialReading:
 relatedSlugs: ["assets", "liabilities", "how-to-calculate-net-worth", "shared-households-money-for-three-or-more", "divorce-and-separation-finances"]
 faq:
   - question: "How do I count a joint asset in my net worth?"
-    answer: "For your own net worth, count your share of the asset and your share of any loan against it. If you own half of a €300,000 home with a €200,000 mortgage, your part is €150,000 of the home less €100,000 of the loan, so €50,000. If the papers state unequal shares, use those. For a household's net worth, count the whole asset and the whole loan once. What to avoid is each owner counting the whole thing in a personal total, which counts it twice."
+    answer: "For your own net worth, count your share of the asset and your share of any loan against it. If you own half of a €300,000 home with a €200,000 mortgage, your part is €150,000 of the home less €100,000 of the loan, so €50,000. If the papers state unequal shares, use those. The example splits the loan in the same proportions as the home; owners can agree to divide the loan differently, and then each counts the part they have agreed to carry. For a household's net worth, count the whole asset and the whole loan once. What to avoid is each owner counting the whole thing in a personal total, which counts it twice."
   - question: "If I have a joint loan, do I only owe half?"
     answer: "Usually not. Most joint loans make each borrower responsible for the whole debt, a term often written as joint and several liability. Between yourselves you may each pay half, but if the other person stops paying, the lender can ask you for all of it. For your personal net worth many people count their agreed share, while keeping in mind that the whole balance is the amount they could be asked for. The loan contract says which rule applies."
   - question: "Who owns the money in a joint account?"
@@ -124,7 +124,7 @@ Joint arrangements are easy to enter and slower to leave.
 
 Most rules of thumb about shared money picture a married couple, and the law often gives married couples protections that others do not get: rights to a share of the home, to inherit, to a split on separation.
 
-Friends buying together, siblings who inherit a house, a parent and an adult child, partners who are not married: for all of these, less is assumed and more depends on what was written down. A common step in these cases is a written agreement that states the shares, who pays what, and what happens if one person wants to leave. The lessons on [unmarried couples](/blog/unmarried-and-cohabiting-couples/) and on [buying a home with friends or partners](/blog/owning-a-home-with-more-than-two-people/) go into each.
+Friends buying together, siblings who inherit a house, a parent and an adult child, partners who are not married: for all of these, less is assumed and more depends on what was written down. A common step in these cases is a written agreement that states the shares, who pays what, and what happens if one person wants to leave. Later guides in the Inclusive Finances collection, on unmarried couples and on buying a home with friends or partners, go into each.
 
 ## How far the evidence goes
 
