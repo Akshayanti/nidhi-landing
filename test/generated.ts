@@ -3,8 +3,8 @@
  * inputs made from a seed, not only the cases someone thought of.
  *
  * The inputs are the same on every run. Each property names its seed in the
- * test file, and the number of cases is fixed: 100 in `npm test`, the first 25
- * of those same 100 under Stryker, where every case runs once for every mutant
+ * test file, and the number of cases is fixed: 500 in `npm test`, the first 25
+ * of those same 500 under Stryker, where every case runs once for every mutant
  * the test covers. Mutation results are saved and reused, so a test whose
  * inputs changed from run to run could give a mutant one status today and
  * another tomorrow; running fewer cases under Stryker can only miss a kill,
@@ -24,7 +24,7 @@ import { it } from 'node:test';
 import fc from 'fast-check';
 
 /** Cases per property in `npm test`. */
-export const RUNS = 100;
+export const RUNS = 500;
 /** Cases per property under Stryker: the first of the same inputs. */
 export const MUTATION_RUNS = 25;
 
