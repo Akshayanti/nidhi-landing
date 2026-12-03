@@ -25,7 +25,7 @@ glossary:
   - term: "Ponzi scheme"
     definition: "A fraud that pays earlier investors with money from later ones, with no real returns behind it, until new money runs out."
 order: 59
-pubDate: 2099-01-27
+pubDate: 2026-12-14
 updatedDate: "2026-10-28"
 localRules: [investments, credit]
 level: "optimizing"

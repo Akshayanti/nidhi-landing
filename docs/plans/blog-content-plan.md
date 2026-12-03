@@ -299,6 +299,8 @@ Layering aims to keep the lesson's reasoning while helping readers reach a usefu
 
 ### Publishing order from post 43 onward (decided Sep 30, 2026)
 
+**Status (Dec 3, 2026):** every written lesson up to the start of Mastery is dated. 57 Dec 4, inc-6 Dec 7, 58 Dec 9, inc-7 Dec 11, 59 Dec 14, inc-7a Dec 15 (a Tuesday, as a sub-article), 60 Dec 16, inc-7b Dec 17 (a Thursday). The six new Discovery lessons follow from Dec 18 (see "Gaps found against the planner"). inc-9 to inc-16 keep their 2099 dates: their hosts are Mastery lessons, which are not written.
+
 **Status (Nov 16, 2026):** publishing restarted Oct 12, 2026. Dated so far: 43 Oct 12, 43b Oct 14, 44 Oct 16, 45 Oct 19, inc-1 Oct 21, 46 Oct 23, 47 Oct 26, inc-2 Oct 28, 48 Oct 30, inc-3 Nov 2, 49 Nov 4, 50 Nov 6, inc-4 Nov 9, 50b Nov 11, 50c Nov 13, 51 Nov 16, inc-8 Nov 19, 52 Nov 21 (each lesson starts the day after the previous lesson's last reel, PLAYBOOK §2.1). The rest carry 2099 placeholder dates in publishing order (53 is 2099-01-16); re-date them before they ship.
 
 **Open item, overdue: host callouts.** inc-1, inc-2 and inc-3 are live, but their hosts 45, 47 and 48 do not link to them, and the template adds no callout (Exposure item 3 below). Add the three now; the next pairs (50 to inc-4, 51 to inc-8) need theirs when the guides publish.
@@ -400,7 +402,7 @@ inc-2, inc-7a and inc-7b were split from a single draft, "Communal Living and Mu
 
 | Level | Label | Prerequisite | Target |
 |-------|-------|-------------|--------|
-| `discovery` | Discovery | For beginners | 16 posts |
+| `discovery` | Discovery | For beginners | 22 lessons (1 to 16, plus six at fractional orders, Dec 3, 2026) |
 | `building` | Building | Comfortable with basics | 16 posts |
 | `psychology` | Psychology | Knows the basics, ready to understand how the mind sabotages the math | 10 posts |
 | `optimizing` | Optimizing | Has a budget, investment plan, and bias awareness | 20 lessons (43 to 60 without 55, plus 43b, 50b, 50c) |
@@ -490,6 +492,23 @@ Rather than new standalone posts:
 | **Compound interest deep-dive** | Already covered deeply across #06 (appreciation), #13 (saving vs investing), #21 (cost of delay), #25 (retirement cost-of-delay). A fifth post would be redundant. |
 | **Debt payoff strategies** | Already covered deeply in #05 (snowball/avalanche/hybrid) and #27 (loan terms), plus #50 for the refinancing-timing decision specifically. |
 | **Index funds / ETFs as standalone** | Folded into #18 (intro) and #21 (practical application) rather than given a separate post. |
+
+### Gaps found against the planner, Dec 3, 2026
+
+**Source.** A check of the concepts the planner asks a reader for against the lessons that explain them (owner, Dec 3, 2026; issues #965 to #970, #973). Six had no lesson. All six are fundamentals, so they join Discovery at fractional `order` values, without renumbering any lesson (council, Dec 3, 2026):
+
+| Order | Lesson | Slug | Issue | Dated |
+|---|---|---|---|---|
+| 2.5 | Starting With Rough Numbers | `starting-with-rough-numbers` | #969 | Dec 23, 2026 |
+| 4.5 | Owning Things Jointly | `owning-things-jointly` | #967 | Jan 4, 2027 |
+| 9.5 | Gross Pay vs. Take-Home Pay | `gross-and-take-home-pay` | #965 | Dec 18, 2026 |
+| 9.7 | Employer Benefits | `employer-benefits` | #966 | Dec 21, 2026 |
+| 14.5 | Leftover Money: Deciding Once Where It Goes | `where-leftover-money-goes` | #970 | Jan 6, 2027 |
+| 14.7 | When a Month Comes Up Short | `when-a-month-comes-up-short` | #968 | Jan 8, 2027 |
+
+They are published in the order they were written (pay first, the pair 14.5 and 14.7 together), after Optimizing ends on Dec 17, with no lesson between Dec 24 and Jan 1 (PLAYBOOK §2, Holidays). A seventh concept, the order of drawing on savings in retirement, is already Post 68 (#973): see that entry. Income replacement is lesson 57.
+
+**Not done with them:** no figures, no reel kits, and no links from the older lessons' bodies (a body link to a lesson that is not live yet is not allowed, rule 2; `relatedSlugs` in the older lessons can name them at any time).
 
 ### Gaps heard from readers, Oct 25, 2026
 
@@ -1003,6 +1022,7 @@ Items 1, 3, and 5 do most of the work (visibility on the path page, reach at the
 ### Post 68: Withdrawal Sequencing -- Which Accounts to Tap First
 **Builds on:** Tax-Aware Investing (#67), SWR (#62), Retirement Planning (#63)
 **Key concept:** In retirement, the order you draw from different account types matters enormously for total tax paid and portfolio longevity. Taxable first, tax-deferred second, tax-free last (common strategy). Why Roth conversions / tax-free account strategies matter. How to think about it without jurisdiction-specific rules.
+**Asked for by the planner (Dec 3, 2026, #973):** the planner asks a reader for the order in which their savings are drawn on, so this lesson is one it will link to. Two things follow. (1) The beginner's half of that question, which account pays in a single month that comes up short, is now Discovery 14.7 (`when-a-month-comes-up-short`, #968); this post links back to it and does not repeat it. (2) The scope here is living from savings later in life: cash, taxable investments, tax-deferred pensions, tax-free accounts and property. Most of the research is on United States account types, so the lesson says that no universal order follows from it, and names pension access ages, penalties, means-tested benefits, a market fall early in retirement and a partner's separate savings as the places it breaks. Guardrail unchanged: common strategies side by side, never ranked.
 **App tie-in (add on launch day; future-conditional, not for current body):** model drawdown from multiple asset types with different tax treatment.
 
 ---
@@ -1208,24 +1228,30 @@ Items 1, 3, and 5 do most of the work (visibility on the path page, reach at the
 
 Full sequence across all five phases. Discovery shipped M/W/F through late May 2026; Building through late June; Psychology through mid-July; Optimizing restarted Oct 12, 2026 and runs into 2027; Mastery is not drafted yet.
 
-### Discovery (1-16) — fundamentals
+### Discovery (1-16, with six added at fractional orders Dec 3, 2026) — fundamentals
 
 Net worth → assets → liabilities → debt payoff → compounding → liquidity → emergency fund → income vs wealth → cash flow → purchasing power → currency → saving vs investing → budgeting → credit → insurance.
 
 1. What Is Net Worth
 2. How to Calculate Net Worth
+   - 2.5 **Starting With Rough Numbers** (NEW, Dec 3 2026)
 3. Assets
 4. Liabilities
+   - 4.5 **Owning Things Jointly** (NEW, Dec 3 2026)
 5. How to Get Out of Debt
 6. Appreciation vs Depreciation
 7. Liquidity
 8. Emergency Fund
 9. Income vs Wealth
+   - 9.5 **Gross Pay vs. Take-Home Pay** (NEW, Dec 3 2026)
+   - 9.7 **Employer Benefits** (NEW, Dec 3 2026)
 10. Cash Flow 101
 11. Purchasing Power
 12. Why Your Euro Buys More in Some Countries
 13. Saving vs Investing
 14. Budgeting
+   - 14.5 **Leftover Money: Deciding Once Where It Goes** (NEW, Dec 3 2026)
+   - 14.7 **When a Month Comes Up Short** (NEW, Dec 3 2026)
 15. Credit and Credit Scores
 16. Insurance Basics
 

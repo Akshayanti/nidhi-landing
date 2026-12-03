@@ -37,7 +37,7 @@ glossary:
     definition: "Each borrower owes the whole of a joint debt, so the lender can pursue any one of them for all of it."
 order: 58.5
 companionOf: "insurance-optimization"
-pubDate: 2099-01-24
+pubDate: 2026-12-11
 updatedDate: 2026-10-28
 localRules: [family-law, inheritance, pensions, tax]
 level: "inclusive-finances"

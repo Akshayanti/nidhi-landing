@@ -31,7 +31,7 @@ glossary:
     definition: "A non-profit that owns the land while residents own or lease the homes, usually with resale limits that keep them affordable."
 order: 58.6
 companionOf: "unmarried-and-cohabiting-couples"
-pubDate: 2099-01-25
+pubDate: 2026-12-15
 updatedDate: 2026-10-28
 localRules: [property, inheritance, tax]
 level: "inclusive-finances"
