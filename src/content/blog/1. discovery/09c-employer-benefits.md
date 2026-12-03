@@ -31,7 +31,7 @@ tags: ["discovery", "fundamentals", "saving"]
 localRules: [pensions, tax, benefits, insurance]
 reelPromise: "Two job offers side by side where the lower salary is worth €940 a year more, and the three questions that decide what a benefit is worth to you"
 referentialReading:
-  - title: "$100 Bills on the Sidewalk: Suboptimal Investment in 401(k) Plans"
+  - title: "$100 Bills on the Sidewalk: Violations of No-Arbitrage in 401(k) Accounts"
     author: "James J. Choi, David Laibson and Brigitte C. Madrian"
     url: "https://doi.org/10.1162/REST_a_00100"
     type: "paper"
@@ -55,7 +55,7 @@ faq:
     answer: "Many people are in that position: the self-employed, freelancers, people in informal work, and employees in places where the law requires little. The benefits do not disappear as needs; they become things to provide for yourself out of what you are paid, such as retirement saving, cover for illness, and time off without pay. When comparing self-employed income with a salaried offer, a common approach is to subtract what those would cost before comparing the two numbers."
 ---
 
-Two job offers arrive in the same week. One pays €38,000 a year, the other €36,000. The second one is worth more. The reason is everything in the offer letter that comes after the salary.
+Two job offers arrive in the same week. One pays €38,000 a year, the other €36,000. On paper, the second one is worth more. The reason is everything in the offer letter that comes after the salary.
 
 The [previous lesson](/blog/gross-and-take-home-pay/) covered what is taken off your pay before it arrives. This one covers the opposite: what a job gives you on top of the salary, and how to see it as part of your pay.
 
@@ -93,7 +93,8 @@ Two official measures give the scale, and they count different things.
 
 These figures need care before they travel:
 
-- They are averages over every kind of job. Part-time, low-paid and small-company jobs usually come with far less.
+- They are averages over every kind of job. Part-time, low-paid and small-company jobs usually come with less.
+- The United States figure counts paid holidays and sick leave as benefits, which many people think of as part of their salary.
 - Both count contributions the law requires, such as the employer's share of a public pension. Those come with every job in the country, so they do not tell two offers apart.
 - The mix differs. In the United States much of the total is health insurance the employer buys. Where the public system provides health care, employers pay more to the state and provide less directly.
 - Neither covers people working informally or for themselves, who are most workers in many countries.
@@ -118,9 +119,10 @@ The totals are a starting point, not a verdict, because the two offers pay at di
 ## Where the comparison breaks
 
 - **Money you cannot reach yet.** A pension contribution is real pay, but it does not pay this month's rent.
-- **Vesting.** Employer contributions and shares often become yours only over time. Leaving before a vesting date can mean giving up part of them, so the benefit is worth less to someone who expects to move on soon.
-- **A match you do not take.** A match is paid only if you contribute. In a study of seven United States companies, at the average company 36% of the employees who were old enough to withdraw the money at once without penalty still contributed too little to get the full match, giving up on average 1.6% of their yearly pay. The study covers large US employers and one kind of retirement plan; the pattern, pay left unclaimed because claiming it takes a step, is the part that travels.
-- **Tax.** Many tax systems count a benefit in kind, such as a company car or private health cover, as income. It can lower take-home pay even though no money changed hands.
+- **Vesting.** Employer contributions and shares often become yours only over time. Leaving before a vesting date can mean giving up part of them, so the benefit is worth less to someone who expects to move on soon. India's gratuity, a lump sum an employer owes only after five years of service, works the same way.
+- **A match you do not take.** A match is paid only if you contribute. In a study of seven United States companies, at the average company 36% of the employees who already owned their employer's contributions and were old enough to withdraw the money at once without penalty still contributed too little to get the full match, giving up on average 1.6% of their yearly pay. The study covers seven US employers and one kind of retirement plan; the pattern, pay left unclaimed because claiming it takes a step, is the part that travels.
+- **Amounts taxed differently.** The table adds salary, which is taxed now, to pension contributions and allowances that many systems tax later or less. A lower salary can also mean less of whatever is worked out from it, such as some public pension, sickness or parental payments, future raises set as a percentage, and what a lender will count. After tax, the gap can be larger or smaller than €940.
+- **Tax on benefits.** Many tax systems count a benefit in kind, such as a company car or private health cover, as income. It can lower take-home pay even though no money changed hands.
 - **Shares in your employer.** If the company struggles, the shares can fall at the same moment the job is at risk. Pay and savings then depend on the same company.
 - **Benefits you would not use.** A benefit is worth what it saves you, not what it costs the employer.
 
@@ -134,7 +136,7 @@ Public schemes matter here too. In many countries a state pension, public health
 
 ## What depends on your situation
 
-- **Country.** What the law requires of every employer, what the public system already covers, and how benefits are taxed.
+- **Country.** What the law requires of every employer, what the public system already covers, and how benefits are taxed. In some countries the quoted package already includes the employer's contributions, as India's "cost to company" does, so they are not added a second time.
 - **How long you expect to stay.** Vesting rules decide how much of a pension contribution or a share grant you would keep.
 - **How tight your month is.** Money in a retirement account does not help with this month's bills.
 - **What you would use.** Cover you already have, or a perk you would never use, adds nothing.

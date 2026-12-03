@@ -31,11 +31,11 @@ tags: ["discovery", "fundamentals", "relationships"]
 localRules: [property, family-law, inheritance, borrowing]
 reelPromise: "A shared flat and mortgage counted three ways (50/50, 60/40 and as a household), and the one line of a loan contract that makes each borrower owe all of it"
 referentialReading:
-  - title: "Joint property ownership"
+  - title: "Joint property ownership (England and Wales, as one country's example)"
     author: "GOV.UK"
     url: "https://www.gov.uk/joint-property-ownership"
     type: "blog"
-  - title: "How joint debts affect me"
+  - title: "How joint debts affect me (United Kingdom, as one country's example)"
     author: "StepChange Debt Charity"
     url: "https://www.stepchange.org/debt-info/how-joint-debts-affect-me.aspx"
     type: "blog"
@@ -50,7 +50,7 @@ faq:
   - question: "If I have a joint loan, do I only owe half?"
     answer: "Usually not. Most joint loans make each borrower responsible for the whole debt, a term often written as joint and several liability. Between yourselves you may each pay half, but if the other person stops paying, the lender can ask you for all of it. For your personal net worth many people count their agreed share, while keeping in mind that the whole balance is the amount they could be asked for. The loan contract says which rule applies."
   - question: "Who owns the money in a joint account?"
-    answer: "Each holder can usually withdraw or spend all of it, whoever paid it in. Who it belongs to, if that is ever disputed, depends on your country's law and on any agreement between you; in many places the starting assumption is equal shares. A joint account also means each holder can see every payment, and in some countries one holder's unpaid debts can lead a creditor to the account. For counting net worth, half each is the usual starting point unless you have agreed something else."
+    answer: "On most joint accounts each holder can withdraw or spend all of it, whoever paid it in; some are set up so that every holder has to sign. Who it belongs to, if that is ever disputed, depends on your country's law and on any agreement between you; in many places the starting assumption is equal shares. A joint account also means each holder can see every payment, and in some countries one holder's unpaid debts can lead a creditor to the account. For counting net worth, half each is the usual starting point unless you have agreed something else."
   - question: "What happens to a jointly owned home when one owner dies?"
     answer: "It depends on how the home is held and on your country's law. Under English law there are two forms: in a joint tenancy the surviving owner automatically owns the whole home, and in a tenancy in common each owner's share passes under their will or the inheritance rules. Other countries use different names and different rules, and in some a share of the estate is reserved for children or a spouse by law. The ownership papers, and local advice, say which applies to you."
 ---
@@ -61,7 +61,7 @@ The last two lessons covered [what you own](/blog/assets/) and [what you owe](/b
 
 ## Three things people share
 
-**A joint account.** A bank account with two or more holders. Each holder can usually pay in, spend and withdraw without asking the other, up to the whole balance.
+**A joint account.** A bank account with two or more holders. Depending on how the account was set up, any one holder can pay in, spend and withdraw up to the whole balance without asking the other, or every holder has to sign. Banks in India, for example, offer both, as "either or survivor" and "jointly".
 
 **A jointly owned asset.** A home, most often, but also a car, land or investments. Two or more people are named as owners.
 
@@ -76,7 +76,7 @@ For property, most legal systems separate two ideas, even where they use other n
 - **Owning the whole together.** Neither owner has a separate share. Under English law this is called a joint tenancy, and it carries a rule that surprises people: when one owner dies, the other automatically owns everything, whatever a will says.
 - **Owning stated shares.** Each owner holds a set part, such as half each or 60% and 40%. English law calls this a tenancy in common. Each share belongs to its owner, who can leave it to someone else.
 
-Those names come from England and Wales and countries whose law grew from theirs. Much of continental Europe, Latin America and Asia uses other systems: co-ownership in shares, and, for married couples, a property regime that decides what belongs to both from the day of the wedding. The question to ask is the same everywhere: do the papers name shares, and what happens to a share when its owner dies?
+Those names come from England and Wales and countries whose law grew from theirs. Much of continental Europe and Latin America, and some countries elsewhere, use other systems: co-ownership in shares, and, for married couples, a property regime that decides what belongs to both from the day of the wedding. The question to ask is the same everywhere: do the papers name shares, and what happens to a share when its owner dies?
 
 ## A joint loan is not half a loan
 
@@ -84,7 +84,7 @@ This is the part most worth knowing before signing.
 
 When two people own a home in equal shares, each owns half. When two people sign a loan, each usually owes **all of it**. The contract term is often "joint and several liability": the lender can ask either borrower for the full amount.
 
-Between yourselves you may split each payment down the middle. That is an agreement between the two of you. The lender is not part of it. If one person stops paying, moves away or cannot be found, the other is asked for the whole payment, and unpaid amounts count against both. The same usually holds for an overdraft on a joint account, which means borrowing by letting the account go below zero: either holder can be asked to repay all of it.
+Between yourselves you may split each payment down the middle. That is an agreement between the two of you. The lender is not part of it. If one person stops paying, moves away or cannot be found, the other is asked for the whole payment, and unpaid amounts count against both, on each borrower's credit record where the country keeps them. The same usually holds for an overdraft on a joint account, which means borrowing by letting the account go below zero: either holder can be asked to repay all of it.
 
 The same idea appears outside loans: a rental contract signed by several tenants often makes each one responsible for the whole rent. The lesson on [shared households](/blog/shared-households-money-for-three-or-more/) looks at that case.
 
@@ -102,7 +102,7 @@ Take a flat worth €300,000 with €200,000 still owed on the mortgage, held by
 
 Three points on the table:
 
-- **Use the shares on the papers**, where the papers state them. Who paid more toward the deposit does not change the shares unless that was written down.
+- **Use the shares on the papers**, where the papers state them. Where they do not, who paid what can matter, and a marriage's property rules can change the answer.
 - **The mortgage is split here by the same shares.** That is the usual way to count it. It is not what the lender could ask for: each borrower could be asked for the full €200,000.
 - **A household total counts each thing once.** The mistake to avoid is two people each putting the whole flat in a personal total.
 
@@ -112,13 +112,13 @@ For a joint account the usual starting point is an equal share: €4,000 in an a
 
 Joint arrangements are easy to enter and slower to leave.
 
-**Separation.** A joint account can usually be emptied by either holder. A jointly owned home cannot be sold, and a joint loan cannot be changed, without both. Until the loan is repaid or the lender agrees to release one borrower, both still owe all of it, whoever lives in the home. The lesson on [divorce and separation](/blog/divorce-and-separation-finances/) covers this in depth.
+**Separation.** A joint account can usually be emptied by either holder. A jointly owned home cannot usually be sold without both agreeing or a court order, and a joint loan cannot be changed without both borrowers and the lender. Until the loan is repaid or the lender agrees to release one borrower, both still owe all of it, whoever lives in the home. The lesson on [divorce and separation](/blog/divorce-and-separation-finances/) covers this in depth.
 
-**Death.** Whether the survivor owns everything, or a share passes to someone else, depends on the form of ownership and on local inheritance law. In some countries the law reserves part of a person's estate for children or a spouse, whatever the papers say. A joint account may pass to the survivor, or be partly frozen while the estate is settled.
+**Death.** Whether the survivor owns everything, or a share passes to someone else, depends on the form of ownership and on local inheritance law. In some countries the law reserves part of a person's estate for children or a spouse, whatever the will says; in some systems this is a claim to money and not to the home itself. A joint account may pass to the survivor, or be partly frozen while the estate is settled.
 
 **One owner's debts.** If one holder owes money elsewhere, a creditor may in some countries be able to reach a joint account or that person's share of a home.
 
-**Benefits and tax.** Help that depends on income or savings may count money in a joint account as yours. Interest on a joint account is usually taxed by share.
+**Benefits and tax.** Help that depends on income or savings may count money in a joint account as yours. How interest on a joint account is taxed (by share, to the first-named holder, or to whoever paid the money in) differs by country.
 
 ## When the owners are not a married couple
 
@@ -132,7 +132,7 @@ This lesson describes rules, not research. There is no study that says which arr
 
 ## What depends on your situation
 
-- **Country.** The forms of ownership, what marriage changes, and who inherits.
+- **Country.** The forms of ownership, what marriage changes, and who inherits. Family and religious property rules count here too, such as a Hindu undivided family in India, fixed inheritance shares under Islamic law, and community property in some states of the United States.
 - **Whether you are married or registered as partners.** Many protections apply only then.
 - **What is written down.** Shares, contributions and what happens on leaving.
 - **Each person's other debts.** They can reach shared money in some places.

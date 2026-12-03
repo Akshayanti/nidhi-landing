@@ -38,7 +38,7 @@ referentialReading:
 relatedSlugs: ["income-vs-wealth", "cash-flow-101", "budgeting", "gig-and-informal-economy-work"]
 faq:
   - question: "What is the difference between gross pay and take-home pay?"
-    answer: "Gross pay is the amount a job pays before anything is taken off. Take-home pay, also called net pay, is what reaches your bank account after income tax, social contributions and any other deductions such as a pension contribution. A job advert, a contract and a pay rise are almost always quoted gross. Your rent, food and savings are paid from take-home pay. The gap between the two depends on the country, the level of pay and your own circumstances, so two people on the same gross pay can take home different amounts."
+    answer: "Gross pay is the amount a job pays before anything is taken off. Take-home pay, also called net pay, is what reaches your bank account after income tax, social contributions and any other deductions such as a pension contribution. A job advert, a contract and a pay rise are usually quoted before deductions, and in some countries the quoted figure also includes what the employer pays on top, as India's 'cost to company' does. Your rent, food and savings are paid from take-home pay. The gap between the two depends on the country, the level of pay and your own circumstances, so two people on the same gross pay can take home different amounts."
   - question: "Should a budget use gross or take-home pay?"
     answer: "A budget for spending and saving usually starts from take-home pay, because that is the money that can actually be spent. Budget rules of thumb such as 50/30/20 are written for after-tax income. Gross pay is the right figure in other places: lenders often state their limits against gross income, job offers are compared gross, and pension contributions are usually set as a percentage of gross pay. When a rule does not say which figure it means, it is worth finding out, because the two can give very different answers."
   - question: "Why did my pay rise add less than I expected?"
@@ -53,7 +53,7 @@ The [previous lesson](/blog/income-vs-wealth/) separated what you earn from what
 
 ## Two numbers for the same job
 
-**Gross pay** is what a job pays before anything is taken off. It is the number in the advert, in the contract and in a pay rise.
+**Gross pay** is what a job pays before anything is taken off. It is usually the number in the advert, in the contract and in a pay rise.
 
 **Take-home pay** is what arrives in your account. Some countries call it net pay. It is the number your rent, your food and your savings come out of.
 
@@ -92,7 +92,7 @@ Three limits on that figure are worth knowing:
 
 ## The third number: what your work costs your employer
 
-There is a number above gross pay that never appears in a job advert. In most countries the employer also pays social contributions on top of your gross pay, straight to the public schemes. The same OECD report adds these in and measures the whole distance between what the employer pays out and what the worker takes home. In 2025 that distance averaged 35.1% of the employer's cost across its members. It ran from nothing in Colombia and 7.5% in Chile to 49.3% in Germany and 52.5% in Belgium.
+There is a number above gross pay that never appears in a job advert. In most countries the employer also pays social contributions on top of your gross pay, straight to the public schemes. The same OECD report adds these in and measures the whole distance between what the employer pays out and what the worker takes home. In 2025 that distance averaged 35.1% of the employer's cost across its members. It was highest in Belgium, at 52.5%, and Germany, at 49.3%. The lowest figures, 7.5% in Chile and zero in Colombia, need a warning: both countries make workers pay into pension and health schemes that the OECD does not count as taxes, so those payments are left out of the measure. They still come off the payslip.
 
 A smaller distance is not simply a better deal. Where less is taken, people often pay for health care, schooling or retirement out of what arrives. Comparing countries on take-home pay alone leaves that out.
 
@@ -144,7 +144,7 @@ What remains is the figure comparable to an employee's take-home pay. Many peopl
 
 ## What depends on your situation
 
-- **Country.** The size of the gap, what it pays for, and whether tax is settled monthly or yearly.
+- **Country.** The size of the gap, what it pays for, and whether tax is settled monthly or yearly. Also how pay is quoted: in India an offer is usually stated as "cost to company", which is larger than gross pay because it includes what the employer pays into the provident fund and other schemes on your behalf.
 - **Household.** Children, a partner's income and other circumstances change deductions in many systems.
 - **How you are paid.** Salary, hourly pay, commission and self-employment each make a different number arrive.
 - **What comes off by choice.** Extra pension contributions lower take-home pay and raise saving at the same time.

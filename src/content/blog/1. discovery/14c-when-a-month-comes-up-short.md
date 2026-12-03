@@ -27,7 +27,7 @@ primaryPersona: "eva"
 personas: ["eva", "petra", "jiri"]
 tags: ["discovery", "saving", "debt"]
 localRules: [borrowing, credit, deposit-protection]
-reelPromise: "Seven places a missing €300 can come from with the price of each, and the two-line plan worth writing before a short month arrives"
+reelPromise: "Eight places a missing €300 can come from with the price of each, and the two-line plan worth writing before a short month arrives"
 referentialReading:
   - title: "Economic Well-Being of U.S. Households in 2025"
     author: "Board of Governors of the Federal Reserve System"
@@ -44,7 +44,7 @@ faq:
   - question: "Is it bad to use my emergency savings for a short month?"
     answer: "It is what the savings are for. A month that costs more than it brings in, because of a repair, a bill that came early or a gap in pay, is the kind of event people keep that money for. The cost is that the cushion is thinner until it is rebuilt, so the next surprise finds less there. Where it stops fitting is when it happens most months: then the savings are covering ordinary spending, and the question is about the budget and not about one month."
   - question: "Is a credit card or an overdraft cheaper for a short month?"
-    answer: "Neither is cheaper as a rule. A credit card repaid in full by the due date often charges no interest on purchases, which can make it the cheapest borrowing for a few weeks; carried beyond that, rates of around 20% a year are common. Overdraft prices vary from low to very high depending on the country, the bank and whether the overdraft was arranged in advance. The figures that decide it are in your own card and account terms: the yearly rate, any fees, and whether there is an interest-free period."
+    answer: "Neither is cheaper as a rule. A credit card repaid in full by the due date often charges no interest on purchases, which can make it the cheapest borrowing for a few weeks; carried beyond that, rates range from under 20% to over 40% a year depending on the country and the card. Overdraft prices vary from low to very high depending on the country, the bank and whether the overdraft was arranged in advance. The figures that decide it are in your own card and account terms: the yearly rate, any fees, and whether there is an interest-free period."
   - question: "What if I am short every month?"
     answer: "Then the order of accounts is not the real question. Each source runs out or grows more expensive: savings empty, a card fills, an overdraft reaches its limit. A month that ends short again and again points to the gap between income and spending itself, which the lessons on cash flow and budgeting cover. If debts are already hard to keep up with, free and independent debt advice exists in many countries, through a public body or a charity, and creditors are often more flexible when contacted early."
 ---
@@ -62,6 +62,7 @@ There are only a few places:
 - **Time.** Paying a bill later, by arrangement with whoever is owed.
 - **Borrowing from a bank.** An overdraft, which means letting the everyday account go below zero, or a credit card.
 - **Borrowing from people.** Family or friends.
+- **Borrowing against something you own.** A loan against gold or another valuable, a mainstream source in India and common elsewhere.
 - **Selling something.** Investments, or a possession.
 - **A short-term high-cost loan.** Lenders that offer small sums quickly at a very high price.
 
@@ -82,9 +83,10 @@ Here is the price of covering the same €300 for three months from each source.
 | Overdraft | From little to a lot: prices vary widely | Going below zero without an arrangement usually costs more |
 | Family or friends | Usually no interest | The relationship carries the cost if repayment slips |
 | Selling investments | No interest | The price on the day may be low, tax may be due, and the money can take days |
-| Short-term high-cost loan | Often several times the cost of a card | Easy to renew, which is how a small loan grows |
+| Gold or pawn loan | Varies widely by lender | The item is lost if the loan is not repaid |
+| Short-term high-cost loan | Often many times the cost of a card | Easy to renew, which is how a small loan grows |
 
-The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57.
+The first two card rows use the same card. Borrowing €300 for a few weeks inside the interest-free period that many cards have can cost nothing. On many cards that period applies only if the last statement was paid in full, and never to cash withdrawals. Carrying it for three months at 19% a year costs about €14, and carrying it for a year about €57 to €62, depending on how the card adds interest.
 
 Card rates differ a great deal by country. In the United States the central bank put the average on card accounts that were charged interest at about 22% a year in the third quarter of 2026. In India card issuers commonly charge 2.5% to 3.75% a month, which is 30% to 45% a year. Overdraft prices spread even more widely: many large banks in the United Kingdom charge close to 40% a year, and banks elsewhere charge a fraction of that. The rate on your own card or account is the only one that counts. The [lesson on what you owe](/blog/liabilities/) covered why that rate matters more than the amount.
 
@@ -109,7 +111,7 @@ This is a common pattern, not a rule. The reasons for deciding in advance are pr
 
 A month like this is ordinary, wherever it is measured.
 
-- **United States.** The central bank asks adults every year how they would pay for an unexpected expense of $400. In its survey of late 2025, 63% said they would cover it with cash, savings, or a card paid off at the next statement. The rest would borrow or sell something, and 12% said they could not pay it by any means.
+- **United States.** The central bank asks adults every year how they would pay for an unexpected expense of $400. In its survey of late 2025, as in the three years before, 63% said they would cover it with cash, savings, or a card paid off at the next statement. The rest would borrow or sell something, and 12% said they could not pay it by any means.
 - **European Union.** In 2024, 30.0% of people lived in households that said they could not meet an unexpected expense from their own resources. In Bulgaria it was 45.6%.
 - **Low- and middle-income countries.** The World Bank's 2025 survey found that 56% of adults could reliably come up with emergency money within 30 days, a share that has not improved since 2021. It ranged from 78% in East Asia and the Pacific to 31% in South Asia.
 
@@ -123,7 +125,7 @@ The three surveys ask different questions about different sizes of expense, so t
 - **When the cheapest source is the most tempting to overuse.** A card that costs nothing if repaid in full costs a lot if it is not.
 - **When savings have a second job.** Money set aside for a known bill is not free to use twice.
 
-If debts are already hard to keep up with, many countries have free and independent debt advice through a public body or a charity, and creditors are usually more flexible when contacted early.
+If debts are already hard to keep up with, many countries have free and independent debt advice through a public body or a charity, and creditors are often more flexible when contacted early.
 
 ## What depends on your situation
 

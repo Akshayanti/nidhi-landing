@@ -48,7 +48,7 @@ faq:
     answer: "Common reasons are a month that ends short, a large bill coming next month, a drop in income, or savings for emergencies falling below the level you want. Many people also revisit the shares, without pausing, when something lasting changes: a debt is paid off, savings reach their target, or pay changes. A split is a default that saves a monthly decision. It is not a promise, and keeping to it in a month when it leaves the account short defeats its purpose."
 ---
 
-It is the day before payday and there is €180 in the account that nobody planned for. The month simply cost less than expected.
+It is the day before payday and there is €180 in the account, above the amount usually kept there, that nobody planned for. The month simply cost less than expected.
 
 A month later, the same thing happens with €95. Six months on, it is hard to say where any of that money went. This lesson is about that money: small, irregular, and decided by nobody.
 
@@ -94,18 +94,18 @@ That is the same logic as the automatic transfer in the budgeting lesson, applie
 
 The research here is about defaults: what happens when the option that takes effect without action is changed.
 
-- At one large United States company, new staff used to join the retirement plan only if they signed up. When the company changed the rule so that staff were enrolled unless they opted out, the share of new staff taking part rose by 48 percentage points (Madrian and Shea, 2001).
+- At one large United States company, new staff used to join the retirement plan only if they signed up. When the company changed the rule so that staff were enrolled unless they opted out, the share taking part changed sharply. Among staff with 3 to 15 months at the company, 37% of those hired just before the change were in the plan, against 86% of those enrolled automatically (Madrian and Shea, 2001).
 - In a programme first run in 1998 at a mid-sized United States manufacturer, staff agreed in advance to raise their saving each time their pay rose. Those who joined went from saving 3.5% of pay to 13.6% over 40 months (Thaler and Benartzi, 2004).
 
 Both show the same thing: what happens by default tends to stick, in either direction.
 
 The limits are real, and they matter for this lesson:
 
-- Both studies are of workplace retirement plans in the United States, with the employer setting the default. Nobody has run the same test on a personal rule for leftover money.
-- A default that sticks is not the same as a default that suits you. In the first study, a large share of the enrolled staff stayed at the starting contribution rate and the investment the company had picked for them, whether or not it fitted their own situation.
-- The second programme was offered to people who had turned down other advice, and they chose to join. Its authors note that this makes it hard to be sure how much of the rise the programme itself caused.
+- Both studies are of workplace retirement plans in the United States, with the employer setting the default. Neither tested a personal rule for leftover money.
+- A default that sticks is not the same as a default that suits you. In the first study, many of the enrolled staff stayed at the 3% contribution and the single cautious investment the company had picked, a combination very few earlier staff had chosen. That 3% was below the 6% of pay the employer would have matched.
+- In the second programme, staff chose to join. It was not a test with a comparison group picked by chance, so how much of the rise the programme itself caused is not certain.
 
-So the evidence supports the mechanism, a decision made once tends to hold. It does not say what the shares should be.
+So the evidence supports the mechanism when the rule runs by itself, as a bank's automatic transfer does. A rule that needs a transfer made by hand each month still depends on remembering, and these studies did not test that. Nor do they say what the shares should be.
 
 ## Where a standing split breaks
 

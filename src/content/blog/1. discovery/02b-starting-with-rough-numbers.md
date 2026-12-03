@@ -4,7 +4,7 @@ title: "Starting With Rough Numbers: Why a Round Figure Is Enough"
 description: "You do not need every statement to see where you stand. How to pick one honest round figure per group, where rough figures mislead, and how to replace them with real ones."
 tldr:
   - "One honest round figure for each group of things you own and owe is enough for a first picture."
-  - "Rough figures tend to lean one way: people remember what they own and underestimate what they spend."
+  - "Rough figures tend to lean one way: in studies, people predicted spending less than they later reported."
   - "A rough figure is a placeholder to replace, biggest item first, and some details cannot be rounded."
 takeaways:
   - text: "How to pick a round figure you can stand behind"
@@ -95,6 +95,8 @@ Eva does this on a train, from memory. A month later she looks everything up.
 
 The totals are €130 apart. This is a made-up example, and the errors happened to cancel: her pension was larger than she thought and her card balance was too. It will not always work out this neatly.
 
+She also skipped step 3. She rounded her bank balance and her car up, and both debts down. Leaning cautious would have meant about €3,000 and €5,000 for those two, and €13,000 and €2,000 for the debts: a net worth of about €3,000, well under the real figure. That is the direction the step aims for. A first figure that turns out too low is a better surprise than one that turns out too high.
+
 What the rough column got right is what the first pass is for. She is above zero. The student loan is her largest debt. The pension is her largest asset. None of that changed when the real figures arrived.
 
 ## Where rough figures lean
@@ -103,11 +105,11 @@ Guesses are not wrong at random. They tend to lean in a direction.
 
 For spending, the direction has been measured, in three sets of studies:
 
-- University students who predicted their spending for the coming week, and then recorded it, spent about 30% more than they had predicted (Peetz and Buehler, 2009).
+- University students who predicted their spending for the coming week, and later reported what they had spent, had spent about 30% more than they predicted. Those who most wanted to save predicted the lowest spending, which their later spending did not bear out (Peetz and Buehler, 2009).
 - In a second set, people forecast their ordinary costs quite well and spent close to twice what they expected on one-off costs: a repair, a gift, a trip (Sussman and Alter, 2012). Each of those is unusual on its own. Taken together, something unusual turns up most months.
 - A third set, ten studies with about 6,000 people, found the same shortfall and tested a remedy. People who first listed reasons their spending might differ from usual made predictions that were higher and closer to what they went on to spend (Howard and colleagues, 2022).
 
-The limits of that evidence: the people studied were mostly students and adults in North America, and the periods were weeks or months. The size of the gap in your country and at your age is not known from them. The direction is the useful part: a spending figure from memory is more likely to be too low than too high.
+The limits of that evidence: the people studied were mostly students and online volunteers in North America, the first two sets were small (one study had 64 students), and in some of them spending was recalled afterwards, not recorded as it happened. The size of the gap in your country and at your age is not known from them. The direction is the useful part: a spending figure from memory is more likely to be too low than too high.
 
 That gives two simple checks for later lessons, when monthly spending comes in. Before settling on a figure for "everything I spend in a month", ask what might make the coming month different from a usual one, and add it. Then set the figure against one number from the bank: the total that left the account last month. If the two are far apart, the bank is right.
 
