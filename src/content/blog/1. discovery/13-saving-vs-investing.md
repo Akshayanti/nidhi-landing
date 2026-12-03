@@ -138,7 +138,7 @@ The longer your time horizon, the stronger the case for investing over saving.
 
 ## The grey zone: 3-5 years
 
-Money you need in 3-5 years is the hardest to place. The stock market can drop significantly in any given year, and while most 5-year periods have ended higher, some have not, as the worst 5-year figure in the [risk lesson](/blog/understanding-risk/) shows.
+Money you need in 3-5 years is the hardest to place. The stock market can drop significantly in any given year, and while most 5-year periods have ended higher, some have not, as the worst 5-year figure in a later lesson on risk shows.
 
 Common approaches:
 

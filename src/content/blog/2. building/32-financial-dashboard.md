@@ -147,7 +147,7 @@ Some numbers invite checking without rewarding you for it:
 - **Daily portfolio value.** For a long-term investor, daily values are noise
 - **Individual stock prices** (if you hold index funds). The fund is the position; the stocks inside it are implementation detail
 - **News about specific markets.** Most market news is entertainment. Very little of it requires action from a long-term investor
-- **Your friends' finances.** Comparison is a drag on clarity. Decisions driven by what others are doing tend to go badly, as the [herd behaviour lesson](/blog/herd-behavior-and-fomo/) explains
+- **Your friends' finances.** Comparison is a drag on clarity. Decisions driven by what others are doing tend to go badly, as a later lesson on herd behaviour explains
 
 Removing these from your attention isn't neglect. It's focus.
 

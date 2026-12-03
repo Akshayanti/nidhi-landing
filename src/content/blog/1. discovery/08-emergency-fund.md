@@ -119,7 +119,7 @@ Common places people keep it (names and protections vary by country):
 - A high-yield savings account (an online savings account that pays a higher interest rate than a traditional bank)
 - A money market account, a US bank product (a savings account that typically offers slightly higher rates in exchange for a higher minimum balance). A money market fund, more common elsewhere, is an investment rather than a bank deposit, so deposit protection does not cover it
 
-Many countries guarantee bank deposits up to a limit through a deposit guarantee scheme: €100,000 per depositor per bank in the EU, £120,000 in the UK, $250,000 in the US and ₹5 lakh in India, for example. These are standard limits per depositor and bank; joint accounts, ownership categories and temporary high balances follow each scheme's own rules, and the [cash management lesson](/blog/cash-management/) lists more countries.
+Many countries guarantee bank deposits up to a limit through a deposit guarantee scheme: €100,000 per depositor per bank in the EU, £120,000 in the UK, $250,000 in the US and ₹5 lakh in India, for example. These are standard limits per depositor and bank; joint accounts, ownership categories and temporary high balances follow each scheme's own rules, and a later lesson on cash management lists more countries.
 
 Separation is what makes it work for many people. Money in the everyday account tends to get spent; money somewhere visible but not casually tappable tends to stay put.
 
@@ -138,7 +138,7 @@ A simple test: is it unexpected, urgent, and necessary?
 - Dental emergency? Emergency.
 - Phone upgrade? Not an emergency.
 
-If you're using the fund for non-emergencies, it won't be there when you actually need it. For a month that simply costs more than it brings in, the lesson on [which account pays](/blog/when-a-month-comes-up-short/) sets out the options and what each costs.
+If you're using the fund for non-emergencies, it won't be there when you actually need it. For a month that simply costs more than it brings in, a later lesson, on a month that comes up short, sets out the options and what each costs.
 
 ## The connection to everything else
 

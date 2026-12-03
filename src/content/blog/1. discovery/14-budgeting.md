@@ -138,7 +138,7 @@ This doesn't mean you spend everything. It means every euro is accounted for. If
 
 ### 3. Pay-yourself-first
 
-On the day salary arrives, a fixed amount moves automatically to savings and investments. Whatever remains is for spending. What happens to money that is still there at the end of the month is the subject of the lesson on [leftover money](/blog/where-leftover-money-goes/).
+On the day salary arrives, a fixed amount moves automatically to savings and investments. Whatever remains is for spending. What happens to money that is still there at the end of the month is the subject of the next lesson, on leftover money.
 
 The logic is simple: if savings happen first, spending is constrained by what's left. You never have to decide whether to save. It's already done.
 

@@ -86,7 +86,7 @@ When two people own a home in equal shares, each owns half. When two people sign
 
 Between yourselves you may split each payment down the middle. That is an agreement between the two of you. The lender is not part of it. If one person stops paying, moves away or cannot be found, the other is asked for the whole payment, and unpaid amounts count against both, on each borrower's credit record (the record of borrowing and repayment that lenders consult) where the country keeps them. The same usually holds for an overdraft on a joint account, which means borrowing by letting the account go below zero: either holder can be asked to repay all of it.
 
-The same idea appears outside loans: a rental contract signed by several tenants often makes each one responsible for the whole rent. The lesson on [shared households](/blog/shared-households-money-for-three-or-more/) looks at that case.
+The same idea appears outside loans: a rental contract signed by several tenants often makes each one responsible for the whole rent. A later guide on shared households looks at that case.
 
 ## Counting your part
 
@@ -112,7 +112,7 @@ For a joint account the usual starting point is an equal share: €4,000 in an a
 
 Joint arrangements are easy to enter and slower to leave.
 
-**Separation.** A joint account can usually be emptied by either holder. A jointly owned home cannot usually be sold without both agreeing or a court order, and a joint loan cannot be changed without both borrowers and the lender. Until the loan is repaid or the lender agrees to release one borrower, both still owe all of it, whoever lives in the home. The lesson on [divorce and separation](/blog/divorce-and-separation-finances/) covers this in depth.
+**Separation.** A joint account can usually be emptied by either holder. A jointly owned home cannot usually be sold without both agreeing or a court order, and a joint loan cannot be changed without both borrowers and the lender. Until the loan is repaid or the lender agrees to release one borrower, both still owe all of it, whoever lives in the home. A later guide on divorce and separation covers this in depth.
 
 **Death.** Whether the survivor owns everything, or a share passes to someone else, depends on the form of ownership and on local inheritance law. In some countries the law reserves part of a person's estate for children or a spouse, whatever the will says; in some systems this is a claim to money and not to the home itself. A joint account may pass to the survivor, or be partly frozen while the estate (the money and property the person left) is settled.
 

@@ -130,7 +130,7 @@ If debts are already hard to keep up with, many countries have free and independ
 ## What depends on your situation
 
 - **What you hold.** Savings, slack, and how fast each can be reached.
-- **What borrowing costs you.** Rates differ by country, lender and credit record; the lesson on [credit and credit scores](/blog/credit-and-credit-scores/) covers how that works.
+- **What borrowing costs you.** Rates differ by country, lender and credit record; the next lesson, on credit and credit scores, covers how that works.
 - **How steady your income is.** One-off gap or regular pattern.
 - **Who else is affected.** Money borrowed from family, or a shared account, involves someone else's month too.
 - **What your country provides.** Some systems offer hardship payments, payment plans for public bills, or wage advances through an employer.

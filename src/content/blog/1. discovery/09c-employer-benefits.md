@@ -131,7 +131,7 @@ The totals are a starting point, not a verdict, because the two offers pay at di
 
 Many people have none: the self-employed, freelancers, people in informal work, and employees where the law requires little.
 
-The needs do not go away. They become costs to cover from what you are paid: saving for retirement, cover for illness, and days off that earn nothing. So a self-employed income and a salary are not directly comparable. A common approach is to subtract what those would cost before comparing the two numbers. The lesson on [gig, freelance and informal work](/blog/gig-and-informal-economy-work/) covers building these for yourself.
+The needs do not go away. They become costs to cover from what you are paid: saving for retirement, cover for illness, and days off that earn nothing. So a self-employed income and a salary are not directly comparable. A common approach is to subtract what those would cost before comparing the two numbers. A later lesson on gig, freelance and informal work covers building these for yourself.
 
 Public schemes matter here too. In many countries a state pension, public health care or sickness benefit covers part of what an employer would otherwise provide, sometimes only for people who have paid contributions.
 

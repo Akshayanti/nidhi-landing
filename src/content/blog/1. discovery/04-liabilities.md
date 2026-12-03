@@ -46,7 +46,7 @@ The previous lesson looked at [what you own](/blog/assets/). This one looks at w
 
 ## What is a liability?
 
-A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. A liability reduces your net worth by the amount you count as yours. For a debt signed together with someone else, the lesson on [owning things jointly](/blog/owning-things-jointly/) separates the part you count from the whole amount you could be asked to repay.
+A liability is any financial obligation you have to someone else. It's money you owe, usually with interest. A liability reduces your net worth by the amount you count as yours. For a debt signed together with someone else, the next lesson, on owning things jointly, separates the part you count from the whole amount you could be asked to repay.
 
 Common liabilities:
 

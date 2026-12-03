@@ -45,7 +45,7 @@ Your [net worth](/blog/what-is-net-worth/) is the gap between what you own and w
 
 ## What counts as an asset
 
-An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income. If you own it together with someone else, what counts for you is your share, which the lesson on [owning things jointly](/blog/owning-things-jointly/) covers.
+An asset is something you own that has monetary value. It's either cash, something you can sell for cash, or something that generates income. If you own it together with someone else, what counts for you is your share, which a later lesson on owning things jointly covers.
 
 Common assets:
 

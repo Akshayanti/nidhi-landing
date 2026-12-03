@@ -108,7 +108,7 @@ A smaller distance is not simply a better deal. Where less is taken, people ofte
 
 Plans for spending start from take-home pay because that is the money that exists to be spent. A budget built on gross pay hands out money that never arrives.
 
-The table has a catch in each direction. Using take-home pay hides the saving that already happened: someone whose pension contribution comes off their pay is saving more than their bank statement shows. And using gross pay to compare two jobs can mislead when the jobs are in different countries, or when one comes with more on top of the salary than the other, which is the subject of the lesson on [employer benefits](/blog/employer-benefits/).
+The table has a catch in each direction. Using take-home pay hides the saving that already happened: someone whose pension contribution comes off their pay is saving more than their bank statement shows. And using gross pay to compare two jobs can mislead when the jobs are in different countries, or when one comes with more on top of the salary than the other, which is the subject of the next lesson, on employer benefits.
 
 ## Why a raise adds less than its headline
 
@@ -139,7 +139,7 @@ A common way to estimate take-home pay in that case:
 2. Subtract what the work cost you (materials, travel, fees, equipment).
 3. Subtract the income tax and social contributions due on what is left. Tax a client held back has already been paid toward that bill, so only the remainder is still to pay, and if too much was held back the difference may come back as a refund.
 
-What remains is the figure comparable to an employee's take-home pay. Many people in this position move the tax share into a separate account as each payment arrives. The lesson on [gig, freelance and informal work](/blog/gig-and-informal-economy-work/) goes further into paying yourself a steady amount from uneven income.
+What remains is the figure comparable to an employee's take-home pay. Many people in this position move the tax share into a separate account as each payment arrives. A later lesson on gig, freelance and informal work goes further into paying yourself a steady amount from uneven income.
 
 ## What depends on your situation
 

@@ -187,7 +187,7 @@ Here's the fundamental relationship: risk and return are linked. Higher potentia
 | Diversified stocks | About 5% (world shares, 1900 to 2025; single countries well above or below) | High (15-25%) |
 | Individual stocks | Varies widely | Very high (30%+) |
 
-*Long-run historical averages after inflation (purchasing-power change, not paper change), based on Dimson, Marsh and Staunton's data since 1900; the same figures as the [asset classes lesson](/blog/investing-101-asset-classes/). Past performance is not indicative of future results.*
+*Long-run historical averages after inflation (purchasing-power change, not paper change), based on Dimson, Marsh and Staunton's data since 1900; the same figures as the next lesson, on asset classes. Past performance is not indicative of future results.*
 
 You can't get stock-like returns with savings-account-like stability. Anyone promising that is either confused or dishonest. Understanding this trade-off is essential: you're not avoiding risk. You're choosing which type and how much.
 

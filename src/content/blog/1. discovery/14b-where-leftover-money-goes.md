@@ -113,7 +113,7 @@ So the evidence is consistent with a rule that runs by itself holding better tha
 - **No savings for emergencies yet.** A split that sends everything to long-term investing leaves nothing to reach when something breaks.
 - **Uneven income.** For someone paid per job or by commission, a large leftover in a good month may be next month's rent. A higher floor, or a split run every three months, is a common adjustment.
 - **A floor set too low.** A rule that empties the account to the last euro meets the first early bill with nothing, and the fee or interest that follows can undo the gain.
-- **A month with nothing left, or less than nothing.** The split does not apply, and nothing has failed. What to do then is the subject of the lesson on [a month that comes up short](/blog/when-a-month-comes-up-short/).
+- **A month with nothing left, or less than nothing.** The split does not apply, and nothing has failed. What to do then is the subject of the next lesson, on a month that comes up short.
 
 ## What depends on your situation
 
