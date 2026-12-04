@@ -15,6 +15,7 @@ Rules learnt from reviews Nov to Dec 2026. Each one caught a wrong verdict at le
 - **When something is removed:** cross-references elsewhere on the page can be stranded (a line pointing at "the barriers below"); a removed `@media` block can leave a stray `}`: brace-count the style block.
 - **When content moves to a new component:** grep the phone font-floor list in `global.css` for its old classes; new classes lose the 16px floor.
 - **Moving trees.** Other sessions and the author edit the same worktree; dev servers hot-reload, rebase, or pick up a newer commit mid-review. Check `git status`/`git log` before quoting, re-list test names before trusting "new test added", rerun before reporting a missing line, wrap probes in a retry.
+- **Pre-paint scripts:** when an inline script changes the page before paint and a module completes it, check every stored state with the module blocked. Keep a usable fallback if the module never runs (`LearnHome.astro` restores the initial card).
 - **Check old rules before believing "now X on phones":** the behaviour may already have existed on main.
 
 **What the text-size audit (`scripts/audit-text-size.mjs`) does not see:** anything below the fold (first-screen position must be measured), the cookie sheet unless `--banner` is passed, read-outs or popovers it never opens, squeezed boxes (they raise `forcedWords` without failing: a jump there is a signal), and amounts outside `/free/` (no amount rule applies there). A full `--path` run is over an hour: narrow `--width`/`--size`/`--locale`.

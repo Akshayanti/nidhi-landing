@@ -22,8 +22,8 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - "About" figures: two significant figures from 0.01 to 100, three above; "¥1.3" is fine because it measures buying power, not a payable sum.
 
 **Invest or pay off** (derived from math.ts, Dec 3)
-- Both paths put the same cash into debt plus investment each month. With g = net monthly growth after fee and R' = 1 + r(1 - relief): D(k+1) = g D(k) + (g - R') Delta(k), Delta = debt difference (>= 0). Level exactly at g = R'; sign follows g - R' when flat; gains tax puts investing behind for all g <= R'.
-- Monotone in return only at the payoff horizon; at +5/+10 years the gap can be U-shaped (a total market loss leaves both paths near level). Copy must not say "the worse the market, the more paying off wins", nor compare the before-fee return with the debt rate as the break-even when fee or tax is set.
+- Both paths put the same cash into debt plus investment each month. With g = net monthly growth after fee and R' = 1 + r(1 - relief): D(k+1) = g D(k) + (g - R') Delta(k), Delta = debt difference (>= 0). With flat returns and no tax on gains, the paths are level at g = R'. The gap's sign follows g - R' when extra payments are positive and the regular payment does not clear the debt in month one. At equality, gains tax reduces investing's result by the tax rate times the interest avoided, expressed in today's money; this can be zero in degenerate cases.
+- At the payoff horizon, the pathwise monotonicity guarantee excludes gains tax and interest relief being positive together; at +5/+10 years the gap can be U-shaped (a total market loss leaves both paths near level). Copy must not say "the worse the market, the more paying off wins", nor compare the before-fee return with the debt rate as the break-even when fee or tax is set.
 - Percentile wording: a percentile on the same side of zero as its tail is said "1 in 10 more than X ahead/behind"; one on the other side is said from the 9 in 10 ("in 9 scenarios in 10, investing ends at least X ahead").
 - Return wording: world history about 5.3% (1900 to 2025); the 4% and 6% settings are the model's cautious and optimistic choices either side of it.
 
@@ -31,6 +31,6 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - Uses daily official reference rates, not live mid-market rates, and knows nothing of future spending.
 - Exposure share = net_c / net worth is exactly the FX sensitivity (a move of x in c changes the total by x times the share): the right quantity to band. Concentration uses |net| per currency, so a hedged currency counts 0. Re-quoting in another spending currency scales the total and leaves shares unchanged.
 - Zero total at large gross: a rigorous tolerance needs per-currency sums in integer minor units; float sums over many rows are not bounded by (k+1) eps.
-- With net worth <= 0 shares are 0 and card order among holdings has no meaning; a net-debt card sentence has direction but no size.
+- With net worth <= 0, the cards omit exposure shares; the engine sets positive holdings' shares to 0, while debt positions can retain nonzero shares against a negative total. With exchange rates available, cards put the spending currency first, then sort by absolute converted amount. A net-debt card gives direction and the rounded size of a 10% currency move when amounts are shown and that size rounds above zero; otherwise it gives direction only.
 
 Related: [[editorial-voice-and-canonical-figures]]
