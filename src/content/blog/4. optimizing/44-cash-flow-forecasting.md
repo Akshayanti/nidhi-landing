@@ -30,7 +30,7 @@ glossary:
     definition: "What actually lands in your account after tax, pension contributions and other deductions."
 order: 44
 pubDate: 2026-10-16
-updatedDate: 2026-12-03
+updatedDate: 2026-12-04
 localRules: [tax]
 level: "optimizing"
 primaryPersona: "eva"
@@ -124,7 +124,7 @@ The lumpy items add €6,900 to the year, so his real costs average €4,575 a m
 <figcaption>Illustrative monthly cash flow with lumpy annual expenses. The average is positive. The five orange months are the ones a forecast catches and a monthly average hides.</figcaption>
 </figure>
 
-A common fix is the twelfth rule: add up the once-a-year costs, divide by 12, and set that amount aside every month, so the money is waiting when the bill lands. For Jiri, €6,900 ÷ 12 is €575 a month. Other fixes are moving a cost (paying insurance quarterly), keeping a bigger buffer in the current account, or timing a bonus or tax refund to land in the short month.
+A common fix is the twelfth rule: add up the once-a-year costs, divide by 12, and set that amount aside every month, so that after a full year the money is waiting when the bill lands. For a bill due sooner, the months left until it decide the amount. For Jiri, €6,900 ÷ 12 is €575 a month. Other fixes are moving a cost (paying insurance quarterly), keeping a bigger buffer in the current account, or timing a bonus or tax refund to land in the short month.
 
 <details class="quick-check">
 <summary class="disclosure">Quick check: Jiri's pay covers his average month. Why can January still come up short?</summary>

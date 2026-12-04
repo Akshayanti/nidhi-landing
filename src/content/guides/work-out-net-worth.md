@@ -21,7 +21,7 @@ steps:
     why: "Current and savings accounts, cash, investments, a home, pensions that show a pot value, and things you could sell, such as a car. Include only your share of anything owned jointly. Today's value is what it would fetch now, not what you paid."
     example: "A car bought for €12,000 a few years ago might sell for €6,000 today. €6,000 goes on the list."
   - action: "List what you owe, at today's balance."
-    why: "Cards, loans, an overdraft, a mortgage, buy now pay later plans and money owed to family. Use what is left to pay, not the monthly payment. For a loan in two names, list your agreed share, and note beside it that the lender can usually ask either borrower for all of it."
+    why: "Cards, loans, an overdraft, a mortgage, buy now pay later plans and money owed to family. Use what is left to pay, not the monthly payment. For a loan in two names, list your agreed share (or your share of the ownership, if nothing else is agreed), and note beside it that the lender can usually ask either borrower for all of it."
   - action: "Add up each list, then subtract what you owe from what you own."
     why: "That is your net worth. Round numbers are fine: a figure that is roughly right is more useful than no figure. A statement or a valuation matters once the number is used for a decision, such as a loan application."
   - action: "Write the date next to it."

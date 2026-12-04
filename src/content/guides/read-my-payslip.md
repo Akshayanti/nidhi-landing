@@ -6,7 +6,7 @@ outcome: "You'll have checked that your payslip adds up, sorted each deduction i
 group: stock
 answer:
   - "A payslip has three parts: what the job paid before anything was taken off (gross pay), the amounts taken off (deductions), and what was paid out to you (take-home pay, also called net pay). Gross pay minus the deductions equals take-home pay."
-  - "Most deductions are one of four kinds: income tax, payments into public schemes such as a state pension or health cover, saving in your own name such as a pension contribution, and other items such as union dues or a meal scheme. A line you can't place isn't a mistake. It's a question for whoever issued the payslip."
+  - "Most deductions are one of four kinds: income tax, payments into public schemes such as a state pension or health cover, saving in your own name such as a pension contribution, and other items such as union dues or a meal scheme. A line you can't place isn't necessarily a mistake. It's a question for whoever issued the payslip."
 scope:
   can: "Check that one payslip adds up, and say what kind of thing each line is."
   cannot: "Say whether the tax or any other deduction is the right amount under your country's rules, or predict next month's pay."
@@ -20,10 +20,10 @@ steps:
   - action: "Find the pay before deductions and the amount paid out."
     why: "They're often called gross pay and net pay; the names vary by country and by employer. The amount paid out should match what reached your bank account for that pay date."
   - action: "Add up every amount taken off, and subtract the sum from gross pay."
-    why: "The result should equal the amount paid out. If it doesn't, a line is missing from your sum: look for amounts added on, such as repaid expenses or an allowance, and for a second page."
+    why: "The result should equal the amount paid out. If it doesn't, check what your sum missed or counted that it shouldn't: amounts added on, such as repaid expenses or an allowance; lines that show only what the employer pays, or a total for the year so far, which aren't taken from your pay; and a second page. If it still doesn't add up, that's a question for payroll."
     example: "In the payslip above: €420 + €330 + €90 = €840, and €3,000 − €840 = €2,160."
   - action: "Beside each deduction, write which kind it is: tax, a public scheme, saving in your name, or other."
-    why: "It shows where the money went. Tax and payments into public schemes are spent on your behalf. A pension contribution is usually still yours, held where you can't reach it yet. Short codes are common: a key on the payslip or in the payroll portal often explains them."
+    why: "It shows where the money went. Tax and payments into public schemes are spent on your behalf. A pension contribution is usually still yours, held where you can't reach it yet. A line named after a pension can be either kind: a public pension paid for by everyone's contributions, or a plan in your own name. The payslip's key or payroll can say which. Short codes are common, and the same key often explains them."
     caution: "A deduction you didn't expect isn't necessarily wrong, and this page can't tell you whether an amount is correct. The rules for tax and contributions differ by country and by person."
   - action: "Write down any line you can't place, as a question."
     why: "“What is this line, and how is it worked out?” is an ordinary question for your employer's payroll or HR contact. Keep the payslip: a tax return or a loan application often asks for it later."
@@ -34,7 +34,7 @@ visual:
   lines:
     - label: "Gross pay"
       value: "€3,000.00"
-      note: "What the job paid before anything was taken off. Usually the figure in the contract."
+      note: "What the job paid before anything was taken off. A contract often states it for a year or an hour, and in some countries a year's pay is paid in 13 or 14 parts, not 12."
     - label: "Income tax"
       value: "−€420.00"
       note: "Tax. In many countries the employer takes it from each payment and passes it to the tax authority."

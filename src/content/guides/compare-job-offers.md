@@ -7,7 +7,7 @@ outcome: "Both offers on one page: salary, each benefit, the condition on each, 
 group: stock
 answer:
   - "Put both offers in one table, with a row for each thing the offer states in writing: salary first, then each benefit, such as an employer pension contribution, insurance, an allowance, paid leave or shares. Where the offer gives a yearly amount, write it down. Where it doesn't, write “not stated”."
-  - "Beside each row, note its condition: would you use it, when could you reach the money, and would you keep it if you left. The rows aren't added into one total here, because salary paid this month and a pension contribution locked until retirement aren't the same kind of money."
+  - "Beside each row, note its condition: would you use it, when could you reach the money, and would you keep it if you left. The rows aren't added into one total here, because salary paid this month and a pension contribution locked until retirement aren't the same kind of money. The lesson on employer benefits shows the common way of adding them, and where it breaks."
 scope:
   can: "Put two offers side by side, so salary, benefits and their conditions can be seen at once."
   cannot: "Say which job to take, work out what an offer is worth after tax, or put a value on shares."
@@ -19,13 +19,13 @@ taskTime: "about 20 minutes"
 form: steps
 steps:
   - action: "Write down each offer's salary on the same basis."
-    why: "A year, before deductions (gross), is the usual basis. Check both offers mean the same thing: some quote a monthly figure, and in some countries the quoted package already includes what the employer pays into schemes on your behalf, as India's “cost to company” does."
-    caution: "Keep a bonus or commission that isn't guaranteed on a row of its own. It isn't salary until it's paid."
+    why: "A year, before deductions (gross), is the usual basis. Check both offers mean the same thing: some quote a monthly figure, some quote pay after deductions, and in some countries a year's salary is paid in 13 or 14 payments. In some countries the quoted package already includes what the employer pays into schemes on your behalf, as India's “cost to company” does, so those amounts are already inside that figure."
+    caution: "Keep a bonus or commission that isn't guaranteed on a row of its own. Its amount isn't known until it's paid."
   - action: "Add a row for each benefit the offer states, with its yearly amount where one is given."
     why: "An employer pension contribution is usually a stated percentage of salary, and an allowance has a face value. Insurance can be noted at what the same cover would cost you, if you would buy it. Shares and options stay without an amount: what they'll be worth isn't known."
     example: "Offer B: 8% of €36,000 is €2,880 a year into a pension."
   - action: "Beside each benefit, answer three questions: would I use it, when can I reach it, do I keep it if I leave?"
-    why: "A benefit is worth what it saves you, not what it costs the employer. Pension money is real pay that doesn't pay this month's rent. Employer contributions and shares often become yours only over time, which is called vesting, so leaving early can mean giving part of them up."
+    why: "A benefit is worth what it saves you, not what it costs the employer. Pension money is real pay that doesn't pay this month's rent. If the employer only matches what you put in, it's paid only when part of your own pay goes in too. Employer contributions and shares often become yours only over time, which is called vesting, so leaving early can mean giving part of them up."
   - action: "Mark what the law requires of every employer where you live, and what the offer doesn't state."
     why: "A benefit every job comes with doesn't tell two offers apart. A gap is a question to ask before deciding: “What is the employer's pension contribution, and when does it become mine?” is an ordinary thing to ask a recruiter or HR."
 visual:
@@ -34,7 +34,7 @@ visual:
   columns: ["What the offer states", "Offer A", "Offer B", "To check"]
   rows:
     - ["Salary (gross, a year)", "€38,000", "€36,000", "Is all of it guaranteed?"]
-    - ["Employer pension contribution", "3% of salary: €1,140", "8% of salary: €2,880", "When does it become yours, and when can you reach it?"]
+    - ["Employer pension contribution", "3% of salary: €1,140", "8% of salary: €2,880", "Is it paid only if you pay in too? When does it become yours, and when can you reach it?"]
     - ["Meal allowance", "none", "€1,200", "Would you use it? Is it taxed?"]
     - ["Shares or bonus", "not stated", "not stated", "Ask both employers"]
 stopHere: "You have both offers on one page. In the example, Offer A pays €2,000 a year more in salary; Offer B puts €1,740 a year more into a pension and adds a €1,200 allowance. Which difference matters more is not something the table can say."

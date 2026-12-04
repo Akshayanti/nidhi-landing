@@ -13,7 +13,7 @@ takeaways:
   - "Why automating savings makes consistency the default"
 order: 14
 pubDate: 2026-05-18
-updatedDate: 2026-12-03
+updatedDate: 2026-12-04
 corrections:
   - date: 2026-11-21
     note: "The summary and body defined budgeting as assigning every euro before spending it; the lesson teaches several methods, and both now describe budgeting without making zero-based budgeting the definition."
@@ -193,7 +193,7 @@ The tool matters less than using one. A budgeting method paired with a tracker y
 
 **Not tracking.** A budget is a plan. If you don't check whether you followed it, it's just a wish. Many people review it weekly for the first few months.
 
-**Ignoring irregular expenses.** Car insurance paid annually. Holiday gifts in December. A dentist visit every six months. These aren't surprises. They're predictable expenses that happen to be non-monthly. Divide annual costs by 12 and include them monthly.
+**Ignoring irregular expenses.** Car insurance paid annually. Holiday gifts in December. A dentist visit every six months. These aren't surprises. They're predictable expenses that happen to be non-monthly. A common way to handle them is to divide each yearly cost by 12 and count that amount in every month.
 
 **Budgeting with money you don't have yet.** Budget based on money that has arrived, not money you expect. This is especially important with variable income.
 
@@ -203,7 +203,7 @@ The tool matters less than using one. A budgeting method paired with a tracker y
 2. **Look at what your bank already shows you.** Many bank apps have spending insights; dedicated budgeting apps go further. The tool matters less than whether you open it
 3. **Automation helps the habit stick.** A standing order on payday removes the monthly decision. Consistency tends to matter more than the amount, and the amount depends on what your budget can carry
 4. **Review weekly for the first two months.** Check your spending against your plan. Adjust categories that don't reflect reality. A budget should fit your life, not the other way around
-5. **Handle irregular expenses.** List all annual and semi-annual costs, divide by 12, and include them in your monthly budget
+5. **List irregular expenses.** Write down the costs that come once or twice a year and what each comes to per month (the yearly cost divided by 12), so the monthly budget can show them
 6. **Revisit quarterly.** Life changes. Income changes. Expenses change. A quarterly check keeps your budget aligned with reality
 
 A budget doesn't restrict your freedom. It creates it. When you know exactly where your money is going, you stop wondering where it went, and you start building toward everything that comes next.

@@ -29,7 +29,7 @@ steps:
   - action: "Add up each person's share, and check the shares come to the whole."
     why: "Together the shares should equal the total of the bills. If rounding leaves a cent or two over, agree who takes it."
   - action: "Note whose name is on each contract, and who pays whom by when."
-    why: "A landlord or a provider deals with the people named on the contract, whatever you've agreed between you."
+    why: "A landlord or a provider usually deals with the people named on the contract, whatever you've agreed between you. In some countries a spouse or registered partner who lives there can be responsible too, even if unnamed."
     caution: "Where several people are named on a rental contract, each can often be asked for the whole rent, not only their share. It depends on the contract and on the law where you live."
 visual:
   kind: table
