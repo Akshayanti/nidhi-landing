@@ -108,9 +108,13 @@ Second set (Dec 4, 2026; council design round after six Discovery lessons went l
 15. What is the monthly equivalent of a bill I pay once a year? (a cost figure with its due date, not a funding plan)
 16. How do I work out my share of rent and bills? (an agreed split applied, not what is fair; never inferred from income, ownership or relationship)
 
-Guides 15 and 16 were the first two of the wave 2 list of Nov 10. The other two follow, in this order, each after its own check: how much of my money I can get to, and when (an inventory, not where to hold money); checking the exchange rate my card used abroad (one transaction, no card recommendation).
+Guides 15 and 16 were the first two of the wave 2 list of Nov 10.
 
-After those, not dropped: what using savings or borrowing to cover this month's gap would cost (a bounded comparison from a gap already identified, with no ranking and no order, and unknown costs left unknown; the council's highest-risk item), and what was left from last month's income.
+Third set (Dec 4, 2026; the rest of that council round's list, which the owner asked for the same day):
+17. How much of my money can I get to, and when? (Taking stock; an inventory by time and cost, not where to hold money; borrowing limits are not on the list)
+18. How do I check the exchange rate my card used abroad? (one payment against a published rate; no card recommendation, and no verdict on the gap)
+19. What would it cost to cover this month's gap from savings or by borrowing? (a bounded comparison from a gap already measured, with no ranking and no order, and unknown costs left unknown; the council's highest-risk item)
+20. How do I work out what was left from last month's income? (one past month, checked against the change in balances; not what a month should leave)
 
 No guide of their own (council, Dec 4): rough numbers and the joint-ownership questions, which are lines in the net worth, what-I-owe and essential-costs guides; and where leftover money should go, which is allocation.
 

@@ -1,0 +1,68 @@
+---
+slug: "what-was-left-from-last-months-income"
+title: "How do I work out what was left from last month's income?"
+seoTitle: "What was left from last month's income?"
+description: "Add up what came in last month, subtract what went on bills, spending and debt payments. What remains is what was left, wherever it is now: savings or the account."
+outcome: "One figure for what last month's income left over, and where that money is now."
+group: month
+answer:
+  - "Add up the income that arrived last month. Subtract everything that went on bills, spending and debt payments. What remains is what the month left."
+  - "Money you moved to your own savings wasn't spent: it's part of what was left, held somewhere else. Checking the figure against how your balances changed catches most slips."
+scope:
+  can: "Work out what one past month's income left over, and show where that money is now."
+  cannot: "Say whether that is enough, what a month should leave, or where what's left should go."
+needs:
+  - "Last month's statements for every account and card you use"
+  - "The balance of each account at the start and the end of the month"
+  - "A calculator"
+taskTime: "about 30 minutes"
+form: steps
+steps:
+  - action: "Add up the income that arrived in the month."
+    why: "Pay as it reached the account, and anything else that came in for you to keep: benefits, a refund of an earlier cost, side income. Use the calendar month or your pay month, and keep to the same one throughout."
+    caution: "Borrowed money, and transfers in from your own savings, aren't income. They're left out here and show up in the check in step 4."
+  - action: "Add up what went on bills, spending and debt payments."
+    why: "Everything that left your accounts and didn't stay yours: rent, bills, shopping, cash taken out, loan and card payments. Statement totals do most of the work."
+    caution: "Purchases on a credit card count in the month they're made. If you add them, leave out the payment to the card itself, or the same spending is counted twice."
+  - action: "Subtract. Then note where the difference is."
+    why: "Income minus what went out is what the month left. Part of it may have moved to savings or investments on payday; the remainder is still in the everyday account."
+    example: "€2,160 in, €1,880 out: €280 left. €100 went to savings on payday, and €180 is still in the account."
+  - action: "Check it against your balances."
+    why: "Add up how much each of your accounts changed between the first and last day of the month, and subtract any rise in what you owe on cards. The total should match what was left. A mismatch usually points at something missed: cash, a forgotten account, a payment counted twice, or money borrowed."
+    example: "Everyday account from €400 to €580, up €180. Savings up €100. Card balance unchanged. Together €280."
+visual:
+  kind: table
+  caption: "A made-up example for one month."
+  columns: ["Line", "Amount", "How it's worked out"]
+  rows:
+    - ["Income that arrived", "€2,160", "From the statement"]
+    - ["Bills, spending and debt payments", "€1,880", "From the statements"]
+    - ["Left from the month's income", "€280", "€2,160 − €1,880"]
+    - ["Moved to savings on payday", "€100", "Part of the €280"]
+    - ["Still in the everyday account", "€180", "Part of the €280"]
+    - ["Check: change in all balances", "€280", "€180 + €100"]
+stopHere: "You know what last month's income left, where that money is now, and that the figure agrees with your balances."
+template:
+  title: "What a month left"
+  columns: ["Month", "Income", "Bills, spending, debt payments", "Left", "Where it is now"]
+  rows: 6
+leftToYou: "What to make of the figure, and what happens to money that's left, is your decision. It usually depends on:"
+dependsOn:
+  - "Whether the month was a typical one. A yearly bill or a one-off payment makes a single month a poor guide; several months side by side say more."
+  - "How steady your income is. With uneven income, a good month's surplus may be what covers a thin one."
+  - "What the debt payments were. A payment that only covers interest leaves the debt where it was."
+  - "A negative figure: the month cost more than it brought in, and the difference came from savings or borrowing."
+lessons: ["cash-flow-101", "where-leftover-money-goes", "budgeting"]
+related: ["will-my-money-last-until-payday", "how-do-i-work-out-a-month-of-essential-costs", "what-is-the-monthly-equivalent-of-a-yearly-bill"]
+references:
+  - title: "Cash flow"
+    publisher: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Cash_flow"
+  - title: "Personal budget"
+    publisher: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Personal_budget"
+searchTerms: ["what was left", "leftover money", "surplus", "cash flow", "how much did I save", "savings rate", "income minus expenses", "where did my money go", "monthly review", "end of month", "money left over", "spent more than I earned"]
+reviewTrigger: "A change to how the lessons on cash flow or leftover money define what a month leaves."
+pubDate: 2026-12-04
+lastChecked: 2026-12-04
+---

@@ -1,0 +1,69 @@
+---
+slug: "how-do-i-check-the-exchange-rate-my-card-used-abroad"
+title: "How do I check the exchange rate my card used abroad?"
+seoTitle: "Check the exchange rate your card used abroad"
+description: "Divide the amount in the foreign currency by the amount on your statement. That is the rate you got; set beside a published rate for the day, it shows the gap."
+outcome: "The rate one card payment was converted at, and how far it was from a published rate for the same day."
+group: borders
+answer:
+  - "Divide the amount in the foreign currency by the amount that left your account. A payment of 2,500 Czech koruna that cost €102.50 was converted at about 24.39 koruna per euro."
+  - "Set that beside a published reference rate for the same day. The gap, as a percentage, is what the conversion cost on this payment. Some gap is ordinary: reference rates are a yardstick, and a card payment isn't converted at them."
+scope:
+  can: "Work out the rate one card payment or cash withdrawal was converted at, and the gap to a published rate."
+  cannot: "Say whether that gap is too high, or which card, account or way of paying to use abroad."
+needs:
+  - "The receipt, or the amount in the foreign currency"
+  - "Your card statement or banking app, showing what the payment cost in your own currency"
+  - "A published reference rate for that day, such as your central bank's"
+taskTime: "about 10 minutes"
+form: steps
+steps:
+  - action: "Find the payment in both currencies."
+    why: "The receipt shows the amount in the foreign currency; the statement shows what left your account. Many statements show both, with the date the payment was processed, which can be a day or more after the purchase."
+    caution: "If the receipt is already in your own currency, the shop's or cash machine's provider did the conversion at its own rate (dynamic currency conversion). The rate is then on the receipt, and the steps below work the same way."
+  - action: "Add any separate fee for the same payment."
+    why: "Some cards put their charge inside the rate. Others show a line of its own, often called a foreign transaction fee or a currency conversion fee, and a cash withdrawal may carry a fee from the machine's owner as well. What the payment cost is everything it took from your account."
+  - action: "Divide the foreign amount by what it cost you."
+    why: "The result is the rate you got: how many units of the foreign currency each unit of yours bought."
+    example: "2,500 koruna ÷ €102.50 = about 24.39 koruna per euro."
+  - action: "Look up a published reference rate for the day the payment was processed."
+    why: "Central banks publish daily reference rates, and the card networks publish the rates they applied on each day. Either gives a fixed point to measure from. Rates move during the day, so a small gap can be timing alone."
+  - action: "Work out the gap as a percentage."
+    why: "Convert the foreign amount at the reference rate, subtract that from what you paid, and divide the difference by the converted amount."
+    example: "2,500 koruna at 25.00 per euro is €100.00. You paid €102.50: €2.50 more, or 2.5%."
+visual:
+  kind: table
+  caption: "A made-up example. The reference rate is invented for round numbers; look up the real one for your day."
+  columns: ["Line", "Figure", "Where it comes from"]
+  rows:
+    - ["Amount on the receipt", "2,500 koruna", "The receipt"]
+    - ["Cost on the statement, fees included", "€102.50", "The statement"]
+    - ["Rate you got", "24.39 koruna per euro", "2,500 ÷ 102.50"]
+    - ["Reference rate that day", "25.00 koruna per euro", "A published rate"]
+    - ["Cost at the reference rate", "€100.00", "2,500 ÷ 25.00"]
+    - ["Gap", "€2.50, or 2.5%", "€2.50 ÷ €100.00"]
+stopHere: "You know the rate this payment was converted at and how far, in money and as a percentage, it was from a published rate for the same day."
+template:
+  title: "One card payment abroad"
+  columns: ["Payment", "Foreign amount", "Cost to me, fees included", "Rate I got", "Reference rate", "Gap"]
+  rows: 6
+leftToYou: "Whether that gap is acceptable, and how you pay next time you're abroad, is your decision. It usually depends on:"
+dependsOn:
+  - "Your card's terms: its charge for payments in another currency, and whether cash withdrawals cost more."
+  - "How often and how much you spend in other currencies. A gap that is small on one meal adds up over months abroad."
+  - "Which reference rate you measured against. Central bank rates and card network rates differ slightly, and none of them is offered to customers."
+  - "The country and currency. Rules on how these charges are shown differ; in the European Union card issuers state theirs as a percentage over the European Central Bank's rate."
+lessons: ["managing-money-across-currencies"]
+related: ["how-do-i-compare-money-transfer-quotes", "what-does-the-minimum-payment-on-my-credit-card-mean", "how-do-i-list-my-accounts-and-regular-payments"]
+references:
+  - title: "Euro foreign exchange reference rates"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  - title: "Dynamic currency conversion"
+    publisher: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Dynamic_currency_conversion"
+searchTerms: ["card abroad", "exchange rate", "foreign transaction fee", "currency conversion fee", "paying by card on holiday", "travel card", "dynamic currency conversion", "pay in local currency", "cash machine abroad", "ATM abroad", "forex markup", "card statement foreign currency"]
+reviewTrigger: "A change to how the lesson on managing money across currencies describes conversion costs."
+pubDate: 2026-12-04
+lastChecked: 2026-12-04
+---

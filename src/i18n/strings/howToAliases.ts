@@ -34,6 +34,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-do-i-compare-two-job-offers-beyond-the-salary': ['नौकरी के ऑफ़र', 'जॉब ऑफ़र की तुलना', 'सीटीसी', 'वेतन और सुविधाएँ'],
     'what-is-the-monthly-equivalent-of-a-yearly-bill': ['सालाना बिल', 'साल में एक बार का खर्च', 'बीमा प्रीमियम', 'महीने के हिसाब से'],
     'how-do-i-work-out-my-share-of-rent-and-bills': ['किराए का बँटवारा', 'किराया और बिल', 'फ़्लैटमेट', 'खर्च का हिस्सा'],
+    'how-much-of-my-money-can-i-get-to-and-when': ['पैसा कब मिलेगा', 'एफ़डी तोड़ना', 'तुरंत निकाल सकने वाला पैसा', 'लिक्विडिटी'],
+    'how-do-i-check-the-exchange-rate-my-card-used-abroad': ['विदेश में कार्ड', 'विनिमय दर', 'फ़ॉरेक्स मार्कअप', 'विदेशी लेन-देन शुल्क'],
+    'what-would-covering-this-months-gap-cost': ['महीने में पैसे कम पड़ना', 'बचत या उधार', 'ओवरड्राफ़्ट', 'उधार का खर्च'],
+    'what-was-left-from-last-months-income': ['महीने में कितना बचा', 'आय और खर्च', 'बचत दर', 'पैसा कहाँ गया'],
   },
   es: {
     'will-my-money-last-until-payday': ['llegar a fin de mes', 'hasta el día de cobro', 'sueldo', 'quincena'],
@@ -52,6 +56,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-do-i-compare-two-job-offers-beyond-the-salary': ['oferta de trabajo', 'comparar ofertas de trabajo', 'salario y beneficios', 'prestaciones'],
     'what-is-the-monthly-equivalent-of-a-yearly-bill': ['pago anual', 'factura anual', 'gastos anuales', 'seguro anual'],
     'how-do-i-work-out-my-share-of-rent-and-bills': ['dividir el alquiler', 'repartir gastos', 'compañeros de piso', 'alquiler y facturas'],
+    'how-much-of-my-money-can-i-get-to-and-when': ['liquidez', 'dinero disponible', 'depósito a plazo', 'retirar ahorros'],
+    'how-do-i-check-the-exchange-rate-my-card-used-abroad': ['tarjeta en el extranjero', 'tipo de cambio', 'comisión por cambio de divisa', 'pagar en moneda local'],
+    'what-would-covering-this-months-gap-cost': ['no llego a fin de mes', 'ahorros o tarjeta', 'descubierto', 'cuánto cuesta pedir prestado'],
+    'what-was-left-from-last-months-income': ['cuánto me sobró', 'ingresos y gastos', 'tasa de ahorro', 'en qué se fue el dinero'],
   },
   cs: {
     'will-my-money-last-until-payday': ['vyjít do výplaty', 'do výplaty', 'výplata', 'měsíční výdaje'],
@@ -70,6 +78,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-do-i-compare-two-job-offers-beyond-the-salary': ['pracovní nabídka', 'porovnat nabídky práce', 'mzda a benefity', 'benefity'],
     'what-is-the-monthly-equivalent-of-a-yearly-bill': ['roční platba', 'roční poplatek', 'pojistné jednou ročně', 'čtvrtletní platba'],
     'how-do-i-work-out-my-share-of-rent-and-bills': ['rozdělit nájem', 'dělení nákladů', 'spolubydlící', 'nájem a energie'],
+    'how-much-of-my-money-can-i-get-to-and-when': ['likvidita', 'dostupné peníze', 'termínovaný vklad', 'výběr úspor'],
+    'how-do-i-check-the-exchange-rate-my-card-used-abroad': ['karta v zahraničí', 'směnný kurz', 'poplatek za konverzi měny', 'platba v místní měně'],
+    'what-would-covering-this-months-gap-cost': ['nevyjdu s penězi', 'úspory nebo kreditka', 'kontokorent', 'kolik stojí půjčka'],
+    'what-was-left-from-last-months-income': ['kolik mi zbylo', 'příjmy a výdaje', 'míra úspor', 'kam zmizely peníze'],
   },
   mr: {
     'will-my-money-last-until-payday': ['पगारापर्यंत पैसे', 'पगार', 'महिन्याचा खर्च'],
@@ -88,5 +100,9 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-do-i-compare-two-job-offers-beyond-the-salary': ['नोकरीची ऑफर', 'जॉब ऑफरची तुलना', 'सीटीसी', 'पगार आणि सुविधा'],
     'what-is-the-monthly-equivalent-of-a-yearly-bill': ['वार्षिक बिल', 'वर्षातून एकदा येणारा खर्च', 'विम्याचा हप्ता', 'महिन्याच्या हिशोबाने'],
     'how-do-i-work-out-my-share-of-rent-and-bills': ['भाड्याची वाटणी', 'भाडे आणि बिले', 'फ्लॅटमेट', 'खर्चाचा हिस्सा'],
+    'how-much-of-my-money-can-i-get-to-and-when': ['पैसे केव्हा मिळतील', 'एफडी मोडणे', 'लगेच काढता येणारे पैसे', 'लिक्विडिटी'],
+    'how-do-i-check-the-exchange-rate-my-card-used-abroad': ['परदेशात कार्ड', 'विनिमय दर', 'फॉरेक्स मार्कअप', 'परदेशी व्यवहार शुल्क'],
+    'what-would-covering-this-months-gap-cost': ['महिन्यात पैसे कमी पडणे', 'बचत की कर्ज', 'ओव्हरड्राफ्ट', 'कर्जाचा खर्च'],
+    'what-was-left-from-last-months-income': ['महिन्यात किती उरले', 'उत्पन्न आणि खर्च', 'बचतीचा दर', 'पैसे कुठे गेले'],
   },
 };
