@@ -44,3 +44,4 @@
 - [PR #977 review 3 Dec](pr977-review-2026-12-03.md) — card amounts signed since 4 Dec (owner); 14px secondary text; shared-link and large-text probe recipe
 - [A11y page currency 2 Dec](a11y-page-currency-2026-12-02.md) — after #944 page still true; heading-in-summary spread (unverified); charts keyboard line literal for loan/MC only
 - [How-to second set 4 Dec](howto-second-set-review-2026-12-04.md) — template headers letter-break at 400% (body anywhere); print widths by header; audit --path on guides
+- [How-to third set 4 Dec](howto-third-set-review-2026-12-04.md) — percent steps lack ×100; step bands vs example total; jargon before definition; snippet leads with borrowing
