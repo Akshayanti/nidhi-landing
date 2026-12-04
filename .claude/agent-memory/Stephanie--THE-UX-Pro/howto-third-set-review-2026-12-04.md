@@ -20,3 +20,5 @@ Related: [[howto-second-set-review-2026-12-04]]
 - Money guide: step 4 example counts bands separately ("€3,000 plus about €4,000 within a week") while the total row and caption are cumulative ("Within a week, at a known value €4,200" = today + savings). Same class as the first blocking item: check that example sentences and total rows use the same counting (separate vs running).
 - Month-left step 4 grew to ~150 words, nine rules in one `why`, with a back-reference to step 1 ("count interest ... in step 1"). Fix proposed without dropping a rule: move interest into step 1's list, borrowing sentences into the step's `caution` (schema allows caution on any step).
 - Accepted: cost table cells regrown for accuracy (box scrolls); card step 1 long but non-blocking (name which date step 4 uses).
+
+**Final verdict, 062384a (4 Dec 2026), source-only: SIGN OFF** for all four guides and the What's changed item. B1 and B2 applied word for word; card step 1 now glosses transaction vs posting date. Lesson for next time: a cumulative total row needs "Today and within ..." style labels, and the step example must say "more" for each added band.
