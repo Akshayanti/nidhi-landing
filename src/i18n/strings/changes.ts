@@ -45,11 +45,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'net-worth-debt-card-minus',
         text: {
-          en: "On the net worth calculator, the card for a currency you owe more in than you hold now shows its amount with a minus sign in front, as the total already did.",
-          hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आप पर बकाया आपके पास रखी रकम से ज़्यादा है, उसके कार्ड पर रकम के आगे अब माइनस का निशान दिखता है, जैसा कुल रकम में पहले से दिखता था।",
-          es: "En la calculadora de patrimonio neto, la tarjeta de una moneda en la que debes más de lo que tienes muestra ahora el importe con el signo menos delante, como ya hacía el total.",
-          cs: "V\u00a0kalkulačce čistého jmění teď karta měny, ve které dlužíte víc, než máte, ukazuje částku se znaménkem minus, stejně jako už dřív celkový součet.",
-          mr: "निव्वळ संपत्ती कॅल्क्युलेटरमध्ये, ज्या चलनात तुमच्याकडे असलेल्या रकमेपेक्षा तुमची देणी जास्त आहेत, त्याच्या कार्डावर रकमेच्या आधी आता उणे चिन्ह दिसते, जसे एकूण रकमेत आधीपासून दिसत होते.",
+          en: "On the net worth calculator, the card for a currency in which you owe more than you hold now shows a minus sign before its amount, as the total already does.",
+          hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आपकी बकाया रकम आपके पास मौजूद रकम से ज़्यादा है, उस मुद्रा के कार्ड पर अब रकम के आगे माइनस का निशान दिखता है, जैसा कुल रकम में पहले से दिखता है।",
+          es: "En la calculadora de patrimonio neto, la tarjeta de una moneda en la que debes más de lo que tienes muestra ahora un signo menos delante del importe, como ya hace el total.",
+          cs: "V\u00a0kalkulačce čistého jmění teď karta měny, ve které dlužíte víc, než máte, ukazuje před částkou znaménko minus, stejně jako už dřív celkový součet.",
+          mr: "निव्वळ संपत्ती कॅल्क्युलेटरमध्ये, ज्या चलनात तुमच्याकडे असलेल्या रकमेपेक्षा तुमची देणी जास्त आहेत, त्याच्या कार्डावर रकमेच्या आधी आता उणे चिन्ह दिसते, जसे एकूण रकमेत आधीपासून दिसते.",
         },
       },
     ],
