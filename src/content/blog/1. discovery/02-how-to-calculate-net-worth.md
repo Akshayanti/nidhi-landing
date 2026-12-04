@@ -12,7 +12,7 @@ takeaways:
   - "Why updating your number monthly reveals the trend"
 order: 2
 pubDate: 2026-04-21
-updatedDate: 2026-12-03
+updatedDate: 2026-12-04
 corrections:
   - date: 2026-11-17
     note: "The lesson said the free net worth calculator uses live mid-market exchange rates. It uses daily reference rates from central banks and other official sources, which can differ from the rate a bank or broker gives you."
@@ -40,7 +40,7 @@ faq:
   - question: "Should I use the loan balance or the monthly payment for liabilities?"
     answer: "Use the current outstanding balance, not the monthly payment. Your liability is the total amount you still owe, regardless of how you repay it. If your mortgage has €180,000 of principal remaining, that €180,000 is the liability, even though you might only pay €900 a month. The monthly payment matters for budgeting and cash flow, but for net worth you need the full remaining balance of every debt: mortgage principal, student loans, car loan, credit card balances, and personal loans."
   - question: "How do I calculate net worth with assets in different currencies?"
-    answer: "Convert every asset and liability into one base currency before subtracting. Pick a spending currency (usually the one you live and spend in), then convert each foreign balance using a recent exchange rate. Add up all assets in that single currency, add up all liabilities, and subtract. The risk is that a strong or weak currency quietly distorts your total. A multi-currency net-worth calculator handles the conversions with live mid-market rates and shows how each currency contributes, so you see one clean total rather than a misleading mix."
+    answer: "Convert every asset and liability into one base currency before subtracting. Pick a spending currency (usually the one you live and spend in), then convert each foreign balance using a recent exchange rate. Add up all assets in that single currency, add up all liabilities, and subtract. The risk is that a strong or weak currency quietly distorts your total. A multi-currency net-worth calculator handles the conversions with daily reference rates from central banks and other official sources and shows how each currency contributes, so you see one clean total rather than a misleading mix."
   - question: "How often should I update my net worth calculation?"
     answer: "Update it once a month. The first calculation is the hardest because you are gathering every balance and value for the first time; after that, refreshing the numbers takes only a few minutes. A monthly cadence is frequent enough to reveal the trend without reacting to short-term market noise. Take the snapshot on roughly the same date each month and record it somewhere you can compare over time. Whether the number is growing, stable, or shrinking tells you far more about your finances than any single reading ever could."
 ---

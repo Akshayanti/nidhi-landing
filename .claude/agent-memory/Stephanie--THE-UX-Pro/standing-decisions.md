@@ -1,0 +1,19 @@
+---
+name: standing-decisions
+description: Owner and council decisions that change verdicts; things not to report again, or to report only past a stated line
+metadata:
+  type: project
+---
+
+Decisions that affect what I call a finding. Verify the date-stamped ones still hold before relying on them.
+
+- **Amount drawn smaller than its label** at 400% on a 320 px phone: accepted (owner, Nov 17, 2026, CLAUDE.md "Layout Is Checked at Every Size at Once" rule 4). Reopen only below 16 px.
+- **Cookie sheet stays non-modal** (owner, Nov 2026): findings about room and button height are fair, style is not. Body-size cookie text, which pushes the buttons far down at 200-400%, is the owner's trade-off.
+- **Net worth card amounts are signed** with U+2212 (owner, Dec 4, 2026), matching the donut legend.
+- **Secondary text at `--text-small` (14px)** under the 16 px body floor is a site-wide choice, not a new finding per component.
+- **Loan chart's sticky y-axis copy** (`.lc-yPin`) taking about half a 320 px phone at 400% is the owner's design.
+- **Ranges straddling 10** that mix precisions in inflation: the owner's call, not filed.
+- **A compact newsletter "Subscribe" breaking mid-word at 400%/320** is the accepted cost of no sideways scroll.
+- **Stephanie signs off every frontend PR** before merge (CLAUDE.md). Blocking findings are fixed in the same PR; the verdict line is SIGN OFF or OBJECT.
+
+Related: [[review-method]], [[tool-specifics]].

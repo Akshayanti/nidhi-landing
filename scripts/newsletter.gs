@@ -116,7 +116,7 @@
 // Which source this is: a hash of this file, written by `npm run gs:version`
 // and checked by a test. The health answer reports it, so the deployed
 // script can be compared with main (docs/operations.md, #443).
-var VERSION = '44c9553259f5';
+var VERSION = 'dbfdfcf7b44d';
 
 /**
  * The mails' colours, each named for the site token it copies (:root in
@@ -525,6 +525,13 @@ function doGet(e) {
     // The message can name the spreadsheet, its tabs or the sending account,
     // so it is logged here and the caller gets a fixed sentence.
     console.error('[newsletter] GET failed: ' + err);
+    // The health check and the bounce scan are read by the workflow, not by
+    // a person: they get the fixed JSON doPost gives, so the workflow can
+    // tell a fault this script caught from Google's own error page, which
+    // it tries again (#987). `action` is unset if reading it was what threw.
+    if (action === 'health' || action === 'scan_bounces') {
+      return jsonResponse_({ ok: false, error: err && err.lockTimeout ? 'locked' : 'error' });
+    }
     return htmlResponse_(pageTemplate_(
       'Something went wrong',
       'Please try again in a little while.',

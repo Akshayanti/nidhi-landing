@@ -286,11 +286,11 @@ jobs:
           # now and then Google's endpoint returns nothing before the time
           # limit (five alerts from Nov 17 to Dec 3, 2026, each with the
           # send itself fine). A JSON answer, ok or not, ends the loop, so
-          # a fault the script reports that way alerts at once. An error
-          # the script catches comes back as a page, not JSON (doGet in
-          # newsletter.gs): it is tried again like no answer, and alerts
-          # if all three tries end that way. The scan is safe to repeat,
-          # and each try is signed with its own time.
+          # a fault the script reports that way alerts at once (#987). The
+          # one JSON answer tried again is `locked`: another execution
+          # held the sheet for the whole wait, and nothing was read or
+          # written. Three tries that end without ok alert. The scan is
+          # safe to repeat, and each try is signed with its own time.
           RESP=''
           for attempt in 1 2 3; do
             TS=$(date +%s)
@@ -299,8 +299,11 @@ jobs:
                   | awk '{print $NF}')
             URL="${NEWSLETTER_ENDPOINT}${SEP}action=scan_bounces&ts=${TS}&sig=${SIG}"
             RESP=$(curl -sSL --max-time 120 "$URL" || true)
-            case "$RESP" in '{'*) break ;; esac
-            echo "::warning title=Bounce scan::Try ${attempt} of 3 got no JSON answer from the script."
+            case "$RESP" in
+              *'"error":"locked"'*) ;;
+              '{'*) break ;;
+            esac
+            echo "::warning title=Bounce scan::Try ${attempt} of 3 got no JSON answer, or the sheet was busy."
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           echo "Response: $RESP"
@@ -326,13 +329,17 @@ jobs:
           SEP='?'
           case "$NEWSLETTER_ENDPOINT" in *\?*) SEP='&' ;; esac
           # Up to three tries, while the answer is not the script's JSON
-          # (see the bounce scan above). A JSON answer that is not ok is a
-          # fault the health check found, and alerts at once.
+          # or says `locked` (see the bounce scan above). Any other JSON
+          # answer that is not ok is a fault the health check found, and
+          # alerts at once.
           RESP=''
           for attempt in 1 2 3; do
             RESP=$(curl -sSL --max-time 60 "${NEWSLETTER_ENDPOINT}${SEP}action=health" || true)
-            case "$RESP" in '{'*) break ;; esac
-            echo "::warning title=Health check::Try ${attempt} of 3 got no JSON answer from the script."
+            case "$RESP" in
+              *'"error":"locked"'*) ;;
+              '{'*) break ;;
+            esac
+            echo "::warning title=Health check::Try ${attempt} of 3 got no JSON answer, or the sheet was busy."
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           echo "Response: $RESP"

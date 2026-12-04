@@ -1,0 +1,28 @@
+---
+name: large-text-and-layout
+description: Layout traps at 200-400% text and 320 px: em padding, px breakpoints vs rem text, nowrap cells, flex none badges, keep-with-word marks, static header vs z-index, cookie sheet room, first-screen load
+metadata:
+  type: project
+---
+
+Causes found repeatedly in the tools, guides and chrome (Nov to Dec 2026). Look here first before blaming wrap rules.
+
+- **Spacing that scales with text.** Side padding in em left a full-width `.btn` ~130 px for 64 px text, so "Reset" broke letter by letter; `.btn` now caps it (`min(1rem, 16px)`). Any new control with em padding, and two-up segmented controls side by side, need the same check at 400%/320.
+- **Breakpoints in px with text in rem.** A `min-width: 900px` hero kept two columns at 300% on a laptop and pushed the h1 ~1100 px down; a `width < 640px` stack left a `flex: none` pill squeezing titles to 1 em at 640/400%. Breakpoints that decide room for text go in em; flex rows with a fixed badge need `flex-wrap: wrap` and a basis on the title.
+- **Media queries in rem guard large text in or out.** `@media (height >= 30rem)` in `CookieConsent.astro` applies only at roughly 100-175% on phones; the header's `max-height: 30em` turns sticky off at large text. Work out at which text sizes a rem/em query is true before judging a change.
+- **`position: static` voids `z-index`.** A static header let the fixed cookie sheet cover the open phone menu. The header now uses `position: relative` in that query. Any change that unpositions an element: check every overlay that relied on it.
+- **Cookie sheet room.** With the sheet open, a sticky header could leave 1% to 24% of a laptop at 400%; an equal-weight button that wraps to three lines can be taller than the sheet. Run the audit with `--banner`. The non-modal style is the owner's (see [[standing-decisions]]).
+- **`white-space: nowrap` on cells that hold typed text** (chart read-out `dt`/`dd`, guide doc lines) pushes phones sideways at 200%+. Test with a long typed name ("State Bank of India", 38 chars), not defaults. `overflow-wrap: anywhere` on a label beside a nowrap value breaks letters one per line.
+- **Body `overflow-wrap: anywhere`** reaches table headers: blank guide sheets broke "T i m e s" until `.guide-template-table th` got `break-word`. Tables inside a scroller want `break-word` so words stay whole and the box scrolls.
+- **Keeping a mark with its word** (required "*", trailing chevron): a no-break space fails because labels allow emergency breaks. What held: a nowrap inline-block pair (last word + mark). Verify with per-node line rects at the longest label, 320 px, 400%, including hi and cs.
+- **Number disc beside text** (`.gv-notes`, guide steps) leaves a column narrower than a word at 400%; flowing under the number fixed notes.
+- **Focus ring inside an overflow scroller** is clipped (loan chart box): draw it on the scroller via `:has(:focus-visible)` or inset.
+- **Sticky header and anchors.** An anchor span at the end of a wrapped heading lands mid-heading under the header; put it first. Glossary ids on a span inside `<dt>` lose `:target` styles and `scroll-margin`: use `:has(:target)` and margin on the span.
+- **`fit-content` boxes that widen on open** make a title and chevron jump sideways: keep one width.
+- **Chart sampling by text size can thin a visible companion table** (loan split table lost rows at 400%): diff table rows at 100% and 400%.
+- **Floating cards** (chart read-out) can end above or below the viewport after a focus scroll: check at 1280x720 and 200% on 640-1280.
+- **Held space** (`steadyAbove`) keeps a box still while focused but leaves 560-630 px blank at 400%/320: report the cost, it is mostly off screen.
+
+**First-screen load.** Measure first input's page Y against viewport height (390x844 and 1280x800), not by eye. Blocks between lead and tool (use-case lists, open caveats, method and source walls, repeated ranges) pushed first fields below the fold; folding use cases brought them back (Nov 29). A pattern worth copying: the Monte Carlo "What this can't see" block (four short lines, reasons in a fold). Errors not in a live region that render far above the field (the loan card's error above its folds, thousands of px at 400%) are a recurring cost.
+
+Amount sizing at the far end of the range is settled in CLAUDE.md (rule 4); do not report it. Related: [[review-method]], [[probe-recipes]].

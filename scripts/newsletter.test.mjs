@@ -964,6 +964,38 @@ describe('newsletter.gs: one fan-out per lesson', () => {
   });
 });
 
+describe('newsletter.gs: a handler that throws on GET (#987)', () => {
+  // The workflow tries the health check and the bounce scan again when the
+  // answer is not JSON, since Google's own error page is not. A fault this
+  // script caught has to be told apart from that, so it is answered as JSON.
+  const throwing = (action, how) => {
+    const ctx = load([]);
+    ctx.console.error = () => {};
+    const handler = action === 'health' ? 'handleHealth_' : 'handleScanBounces_';
+    vm.runInContext(`${handler} = function () { throw ${how}; };`, ctx);
+    return ctx.doGet(req({ action }));
+  };
+
+  for (const action of ['health', 'scan_bounces']) {
+    it(`${action}: answers fixed JSON, with nothing of the error in it`, () => {
+      const out = throwing(action, "new Error('sheet 1AbC and sender@x.io')");
+      assert.deepEqual(json(out), { ok: false, error: 'error' });
+      assert.doesNotMatch(out.s, /1AbC|sender/);
+    });
+
+    it(`${action}: says locked when the wait for the sheet ran out`, () => {
+      assert.deepEqual(json(throwing(action, 'lockTimeout_()')), { ok: false, error: 'locked' });
+    });
+  }
+
+  it('a page a person opens still gets the page, not JSON', () => {
+    const ctx = load([]);
+    ctx.console.error = () => {};
+    vm.runInContext("handleConfirm_ = function () { throw new Error('x'); };", ctx);
+    assert.match(ctx.doGet(req({ action: 'confirm', t: tok('1') })).html, /Something went wrong/);
+  });
+});
+
 describe('newsletter.gs: bounce scan', () => {
   const TS = String(Math.floor(NOW / 1000));
   const scan = (ctx, ts = TS, sig = sign(`scan_bounces:${ts}`)) => json(ctx.doGet(req({ action: 'scan_bounces', ts, sig })));
