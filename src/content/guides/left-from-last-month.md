@@ -28,7 +28,7 @@ steps:
     why: "Income minus what went out is what the month left. It may show up in the everyday account, in cash, in savings or investments, or as a lower card balance."
     example: "€2,160 in, €1,880 out: €280 left. €100 went to savings on payday, and €180 is still in the account. The lesson on leftover money calls only that €180 leftover: the part that remains after planned saving."
   - action: "Check it against your balances."
-    why: "Add up how much your everyday and savings accounts, and any cash you hold, changed between the first and last day of the month. An account below zero counts as a negative balance. For investments, add what you paid in minus what you took out, not the change in value. Subtract any rise in what you owe on cards, or add any fall. Subtract money that came from a new loan. Count interest added to savings as income in step 1. The total should match what the month left: a mismatch points to something left out or counted twice."
+    why: "Add up how much your everyday and savings accounts, and any cash you hold, changed between the first and last day of the month. An account below zero counts as a negative balance. For investments, add what you paid in minus what you took out, not the change in value. Subtract any rise in what you owe on cards, or add any fall. Subtract borrowed money that arrived in your accounts; a loan paid straight to someone else never entered them, and is left out of both the spending and the check. Count interest added to savings as income in step 1. The total should match what the month left: a mismatch points to something left out or counted twice."
     example: "Everyday account from €400 to €580, up €180. Savings up €100. Card balance unchanged. Together €280."
 visual:
   kind: table

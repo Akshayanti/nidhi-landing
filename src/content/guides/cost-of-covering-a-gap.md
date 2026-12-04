@@ -40,7 +40,7 @@ visual:
     - ["Savings", "2% earned", "About €1.50 not earned", "A thinner cushion until it's rebuilt"]
     - ["Card purchase, repaid in full by the due date", "0% if the interest-free period applies", "€0 if that period applies and there is no fee; otherwise to ask", "The full amount is due within weeks, not three months"]
     - ["Card, carried", "19%", "About €14", "Competes with next month's spending"]
-    - ["Overdraft", "to ask", "Unknown until asked", "Charges depend on the account's terms, and on whether it was agreed with the bank first"]
+    - ["Overdraft", "to ask", "Unknown until asked; depends on the account's terms, and on whether it was agreed with the bank first", "The account still has to be brought back above zero"]
     - ["A bill paid later, by arrangement", "to ask", "Unknown until the terms are confirmed", "Has to be agreed; the bill is still due on the new date"]
 stopHere: "You have an approximate price, and the cost that isn't a number, beside each source you could use, and you know which prices you still have to ask for."
 template:
