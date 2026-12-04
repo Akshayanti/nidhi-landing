@@ -20,7 +20,7 @@ steps:
   - action: "Write down the bills that are the same every month."
     why: "Rent or mortgage, insurance, phone and internet, and the minimum payment on each other debt. Count each payment once, even if it fits more than one heading. Your statements and contracts show the amounts."
   - action: "Look back two or three months for costs that change: food, energy, transport."
-    why: "One month can be unusual. An average of a few months gives a starting figure. If heating, transport or other costs change with the seasons, older statements or yearly bills show what those months miss."
+    why: "One month can be unusual. An average of a few months gives a starting figure, and a round one is enough to begin with. If heating, transport or other costs change with the seasons, older statements or yearly bills show what those months miss."
     example: "Food was €290, €340 and €330 over three months: about €320 a month."
   - action: "Add the bills that come once or twice a year, divided by 12."
     why: "Insurance paid yearly, a licence, a membership you can't drop. They're easy to forget because they don't appear every month."
@@ -63,5 +63,5 @@ references:
 searchTerms: ["essential costs", "essential expenses", "monthly expenses", "cost of living", "bills", "how much do I spend", "emergency fund", "living costs", "fixed costs"]
 reviewTrigger: "A change to what the lesson on emergency funds counts as essential expenses."
 pubDate: 2026-11-10
-lastChecked: 2026-11-10
+lastChecked: 2026-12-04
 ---

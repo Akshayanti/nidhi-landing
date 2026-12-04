@@ -30,6 +30,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-much-will-the-same-shopping-cost-after-inflation': ['महँगाई', 'बढ़ती कीमतें', 'मुद्रास्फीति'],
     'how-do-i-list-my-accounts-and-regular-payments': ['बैंक खाते', 'खातों की सूची', 'सब्सक्रिप्शन', 'ऑटो डेबिट'],
     'how-can-i-check-a-money-website-is-real': ['नकली वेबसाइट', 'फ़र्ज़ी वेबसाइट', 'असली वेबसाइट'],
+    'how-do-i-read-my-payslip': ['सैलरी स्लिप', 'वेतन पर्ची', 'पे स्लिप', 'कटौतियाँ', 'हाथ में आने वाला वेतन'],
+    'how-do-i-compare-two-job-offers-beyond-the-salary': ['नौकरी के ऑफ़र', 'जॉब ऑफ़र की तुलना', 'सीटीसी', 'वेतन और सुविधाएँ'],
+    'what-is-the-monthly-equivalent-of-a-yearly-bill': ['सालाना बिल', 'साल में एक बार का खर्च', 'बीमा प्रीमियम', 'महीने के हिसाब से'],
+    'how-do-i-work-out-my-share-of-rent-and-bills': ['किराए का बँटवारा', 'किराया और बिल', 'फ़्लैटमेट', 'खर्च का हिस्सा'],
   },
   es: {
     'will-my-money-last-until-payday': ['llegar a fin de mes', 'hasta el día de cobro', 'sueldo', 'quincena'],
@@ -44,6 +48,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-much-will-the-same-shopping-cost-after-inflation': ['inflación', 'subida de precios', 'poder adquisitivo'],
     'how-do-i-list-my-accounts-and-regular-payments': ['cuentas bancarias', 'suscripciones', 'domiciliaciones', 'pagos recurrentes'],
     'how-can-i-check-a-money-website-is-real': ['web falsa', 'página falsa', 'sitio web falso'],
+    'how-do-i-read-my-payslip': ['nómina', 'recibo de sueldo', 'sueldo bruto', 'sueldo neto', 'deducciones'],
+    'how-do-i-compare-two-job-offers-beyond-the-salary': ['oferta de trabajo', 'comparar ofertas de trabajo', 'salario y beneficios', 'prestaciones'],
+    'what-is-the-monthly-equivalent-of-a-yearly-bill': ['pago anual', 'factura anual', 'gastos anuales', 'seguro anual'],
+    'how-do-i-work-out-my-share-of-rent-and-bills': ['dividir el alquiler', 'repartir gastos', 'compañeros de piso', 'alquiler y facturas'],
   },
   cs: {
     'will-my-money-last-until-payday': ['vyjít do výplaty', 'do výplaty', 'výplata', 'měsíční výdaje'],
@@ -58,6 +66,10 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-much-will-the-same-shopping-cost-after-inflation': ['inflace', 'zdražování', 'kupní síla'],
     'how-do-i-list-my-accounts-and-regular-payments': ['bankovní účty', 'předplatné', 'inkaso', 'trvalé příkazy'],
     'how-can-i-check-a-money-website-is-real': ['falešný web', 'podvodný web', 'pravý web'],
+    'how-do-i-read-my-payslip': ['výplatní páska', 'výplatnice', 'hrubá mzda', 'čistá mzda', 'srážky ze mzdy'],
+    'how-do-i-compare-two-job-offers-beyond-the-salary': ['pracovní nabídka', 'porovnat nabídky práce', 'mzda a benefity', 'benefity'],
+    'what-is-the-monthly-equivalent-of-a-yearly-bill': ['roční platba', 'roční poplatek', 'pojistné jednou ročně', 'čtvrtletní platba'],
+    'how-do-i-work-out-my-share-of-rent-and-bills': ['rozdělit nájem', 'dělení nákladů', 'spolubydlící', 'nájem a energie'],
   },
   mr: {
     'will-my-money-last-until-payday': ['पगारापर्यंत पैसे', 'पगार', 'महिन्याचा खर्च'],
@@ -72,5 +84,9 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-much-will-the-same-shopping-cost-after-inflation': ['महागाई', 'वाढत्या किमती', 'चलनवाढ'],
     'how-do-i-list-my-accounts-and-regular-payments': ['बँक खाती', 'खात्यांची यादी', 'सबस्क्रिप्शन', 'ऑटो डेबिट'],
     'how-can-i-check-a-money-website-is-real': ['बनावट वेबसाइट', 'खोटी वेबसाइट', 'खरी वेबसाइट'],
+    'how-do-i-read-my-payslip': ['पगार पावती', 'सॅलरी स्लिप', 'पे स्लिप', 'कपाती', 'हातात येणारा पगार'],
+    'how-do-i-compare-two-job-offers-beyond-the-salary': ['नोकरीची ऑफर', 'जॉब ऑफरची तुलना', 'सीटीसी', 'पगार आणि सुविधा'],
+    'what-is-the-monthly-equivalent-of-a-yearly-bill': ['वार्षिक बिल', 'वर्षातून एकदा येणारा खर्च', 'विम्याचा हप्ता', 'महिन्याच्या हिशोबाने'],
+    'how-do-i-work-out-my-share-of-rent-and-bills': ['भाड्याची वाटणी', 'भाडे आणि बिले', 'फ्लॅटमेट', 'खर्चाचा हिस्सा'],
   },
 };

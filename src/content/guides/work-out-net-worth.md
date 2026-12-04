@@ -21,9 +21,9 @@ steps:
     why: "Current and savings accounts, cash, investments, a home, pensions that show a pot value, and things you could sell, such as a car. Include only your share of anything owned jointly. Today's value is what it would fetch now, not what you paid."
     example: "A car bought for €12,000 a few years ago might sell for €6,000 today. €6,000 goes on the list."
   - action: "List what you owe, at today's balance."
-    why: "Cards, loans, an overdraft, a mortgage, buy now pay later plans and money owed to family. Use what is left to pay, not the monthly payment."
+    why: "Cards, loans, an overdraft, a mortgage, buy now pay later plans and money owed to family. Use what is left to pay, not the monthly payment. For a loan in two names, list your agreed share, and note beside it that the lender can usually ask either borrower for all of it."
   - action: "Add up each list, then subtract what you owe from what you own."
-    why: "That is your net worth. Round numbers are fine: a figure that is roughly right is more useful than no figure."
+    why: "That is your net worth. Round numbers are fine: a figure that is roughly right is more useful than no figure. A statement or a valuation matters once the number is used for a decision, such as a loan application."
   - action: "Write the date next to it."
     why: "The date shows when the balances and values were recorded. Some people repeat the count every few months or once a year to compare."
     caution: "A home or a pension can be hard to value, and may not be money you can spend. Some pensions promise an income later instead of showing a pot value; note those separately as not valued here. Net worth is not the cash you have available today."
@@ -65,5 +65,5 @@ references:
 searchTerms: ["net worth", "how much am I worth", "assets", "liabilities", "what I own", "what I owe", "wealth", "negative net worth"]
 reviewTrigger: "A change to the method in the lesson on calculating net worth, or to the net worth calculator."
 pubDate: 2026-11-10
-lastChecked: 2026-11-10
+lastChecked: 2026-12-04
 ---

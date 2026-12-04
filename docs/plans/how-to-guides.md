@@ -102,9 +102,19 @@ Launch (12):
 11. How do I list my accounts and regular payments? (Taking stock; an inventory, never credentials)
 12. How can I check a money website is the real one? (matching details don't prove an offer is safe)
 
-Wave 2 (separate pull request, about two weeks later, each after its own check): turning a yearly bill into a monthly amount; my share of rent and bills (an agreed split, not what is fair); how much of my money I can get to, and when (an inventory, not where to hold money); checking the exchange rate my card used abroad (one transaction, no card recommendation).
+Second set (Dec 4, 2026; council design round after six Discovery lessons went live on Dec 3, three stages, unanimous; the owner asked for all four in one pull request):
+13. How do I read my payslip? (Taking stock; the payslip adds up, each deduction is sorted into a kind, an unexplained line becomes a question and is never judged wrong)
+14. How do I compare two job offers beyond the salary? (Taking stock; a conditions column and no overall total, score or ranking)
+15. What is the monthly equivalent of a bill I pay once a year? (a cost figure with its due date, not a funding plan)
+16. How do I work out my share of rent and bills? (an agreed split applied, not what is fair; never inferred from income, ownership or relationship)
 
-Left for later: refinancing break-even (after the loan guide sets the format), savings growth ranges, savings interest, last month's earnings and spending, early-repayment quotes, an emergency-fund target. Next, a few beginners try the guides (no financial details collected). Growth then comes from questions readers report, consented usability sessions and observed misunderstandings. Still deferred: "I can't pay a bill this month" and country-specific topics (tax notices, credit reports, moving abroad).
+Guides 15 and 16 were the first two of the wave 2 list of Nov 10. The other two follow, in this order, each after its own check: how much of my money I can get to, and when (an inventory, not where to hold money); checking the exchange rate my card used abroad (one transaction, no card recommendation).
+
+After those, not dropped: what using savings or borrowing to cover this month's gap would cost (a bounded comparison from a gap already identified, with no ranking and no order, and unknown costs left unknown; the council's highest-risk item), and what was left from last month's income.
+
+No guide of their own (council, Dec 4): rough numbers and the joint-ownership questions, which are lines in the net worth, what-I-owe and essential-costs guides; and where leftover money should go, which is allocation.
+
+Left for later: refinancing break-even (after the loan guide sets the format), savings growth ranges, savings interest, early-repayment quotes, an emergency-fund target. Next, a few beginners try the guides (no financial details collected). Growth then comes from questions readers report, consented usability sessions and observed misunderstandings. Still deferred: "I can't pay a bill this month" and country-specific topics (tax notices, credit reports, moving abroad).
 
 ## Left out on purpose
 
