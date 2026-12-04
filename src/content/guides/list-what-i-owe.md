@@ -21,7 +21,7 @@ steps:
     why: "The list may take more than one sitting, and anything missing can be added later. Bank and card apps, recent statements and emails from lenders cover most of it; where your country has credit reports, one can show accounts you had forgotten."
     example: "Credit and store cards, an overdraft (spending below zero that the bank allows), personal, car or student loans, buy now pay later, a phone or furniture paid in instalments, a mortgage, unpaid bills, and money owed to family or friends."
   - action: "For each debt, write down who you owe, the balance, the interest rate and the minimum monthly payment."
-    why: "Together these say what the debt costs and what it asks of you every month. A due date is worth noting too."
+    why: "Together these say what the debt costs and what it asks of you every month. A due date is worth noting too. If a debt is in two names, the statement shows the whole balance; note your agreed share beside it, and note that the lender can usually ask either borrower for the whole balance, whatever you have agreed between you."
   - action: "Find each interest rate on the statement or contract."
     why: "A statement may show both an interest rate and an APR (annual percentage rate); depending on local rules, the APR can include fees. For the rough sum in step 5, the interest rate is the one to use. If you can't find it, you can ask the lender: “What is my balance, my interest rate and my minimum monthly payment?”"
     caution: "A 0% offer usually ends on a set date, after which a higher rate applies. Write that date down too."
@@ -76,5 +76,5 @@ sharedFigures:
     value: "| Personal loan | €4,000 | 9% | €120 |"
 reviewTrigger: "A change to the example table in the lesson on getting out of debt."
 pubDate: 2026-11-10
-lastChecked: 2026-11-10
+lastChecked: 2026-12-04
 ---
