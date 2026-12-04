@@ -29,7 +29,7 @@ steps:
     caution: "Daily limits on transfers and cash withdrawals, weekends and public holidays can slow down even an instant account. Your bank's terms give its limits."
   - action: "Add up by time."
     why: "One total for today, one for within a week, one for later, and one for money that can't be reached for now. Each amount is counted once. Money that can come out early only at a cost goes under the time it arrives without that cost. An amount whose value on the day is unknown is counted as an estimate."
-    example: "In the table below: €1,200 today, €3,000 plus about €4,000 within a week, €2,000 in June, and €9,000 not for now."
+    example: "In the table below: €1,200 today; within a week, €3,000 more at a known value and about €4,000 from the fund; €2,000 in June; and €9,000 not for now."
 visual:
   kind: table
   caption: "A made-up example. The amounts add up to €19,200; €4,200 of that could be spent within a week at a known value; the fund could add about €4,000, at whatever its price is that day."
@@ -40,7 +40,7 @@ visual:
     - ["Fixed-term account", "€2,000", "June, or sooner at a cost", "Interest given up if taken early"]
     - ["Investment fund", "€4,000 (estimate)", "A few days", "The price on the day; tax may be due"]
     - ["Workplace pension", "€9,000", "Not before pension age", "Can't be reached for now"]
-  total: ["Within a week, at a known value", "€4,200", "", ""]
+  total: ["Today and within a week, at a known value", "€4,200", "", ""]
 stopHere: "You have a list of where your money is, how soon each amount could be spent and what reaching it would cost, with a total for each stretch of time."
 template:
   title: "Money I can get to, and when"

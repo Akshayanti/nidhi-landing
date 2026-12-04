@@ -19,4 +19,6 @@ Terms: lesson 10 "cash flow" includes planned saving (guide's EUR 280); lesson 1
 
 Recurring wording trap: lists like "charges no interest on X ... and never on Y" invert meaning for Y. Check negations in card cautions.
 
+Re-check 2026-12-04 (after council rounds 1 to 4, head fa7f8f8): all four guides SOUND, blocking findings resolved. Final check algebra in the left guide: change in accounts + cash (overdraft as negative) + investments paid in minus taken out, minus rise in card balances, minus new loans into accounts, cash or cards; card cash advances and overdraft borrowing net out inside balances; a loan paid to a third party is left out of both sides. Verified by identity incl. cash advance into an account and a loan paid straight to a card. Non-blocking leftovers noted: overdraft interest/bank fees not named in step 2; money lent to a person makes the check mismatch; "otherwise to ask" on the card-repaid row (the card's purchase rate is in its terms).
+
 Related: [[how-to-guides-second-set]], [[editorial-voice-and-canonical-figures]]

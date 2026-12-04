@@ -19,7 +19,7 @@ taskTime: "about 30 minutes"
 form: steps
 steps:
   - action: "Add up the income that arrived in the month."
-    why: "Pay as it reached the account, and anything else that came in for you to keep: benefits, a refund of an earlier cost, side income. Use the calendar month or your pay month, and keep to the same one throughout."
+    why: "Pay as it reached the account, and anything else that came in for you to keep: benefits, interest paid on your savings, a refund of an earlier cost, side income. Use the calendar month or your pay month, and keep to the same one throughout."
     caution: "Borrowed money, and transfers in from your own savings, aren't income. They're left out here and show up in the check in step 4."
   - action: "Add up what went on bills, spending and debt payments."
     why: "Everything that didn't stay yours: rent, bills, shopping, loan payments, purchases made on a credit card, and what you paid for in cash. Taking cash out only moves money into your hand: count what you spent from it, not the withdrawal. Statement totals do most of the work."
@@ -28,7 +28,8 @@ steps:
     why: "Income minus what went out is what the month left. It may show up in the everyday account, in cash, in savings or investments, or as a lower card balance."
     example: "€2,160 in, €1,880 out: €280 left. €100 went to savings on payday, and €180 is still in the account. The lesson on leftover money calls only that €180 leftover: the part that remains after planned saving."
   - action: "Check it against your balances."
-    why: "Add up how much your everyday and savings accounts, and any cash you hold, changed between the first and last day of the month. An account below zero counts as a negative balance. For investments, add what you paid in minus what you took out, not the change in value. Subtract any rise in what you owe on cards, or add any fall. Subtract any new loan, from a lender or a person, whose money went into those accounts, your cash or those cards. Borrowing on the cards themselves or on an overdraft is already in their balances and isn't subtracted again. A loan paid straight to someone else is left out of both the spending and the check. Count interest added to savings as income in step 1. The total should match what the month left: a mismatch points to something left out or counted twice."
+    why: "Add up how much these changed between the first and last day of the month: your everyday and savings accounts, and any cash you hold. An account below zero counts as a negative balance. For investments, add what you paid in minus what you took out, not the change in value. Then subtract any rise in what you owe on cards, or add any fall. The total should match what the month left: a mismatch points to something left out or counted twice."
+    caution: "For borrowing: subtract any new loan, from a lender or a person, whose money went into those accounts, your cash or those cards. Borrowing on the cards themselves or on an overdraft is already in their balances, so it isn't subtracted again. A loan paid straight to someone else is left out of both the spending and the check."
     example: "Everyday account from €400 to €580, up €180. Savings up €100. Card balance unchanged. Together €280."
 visual:
   kind: table

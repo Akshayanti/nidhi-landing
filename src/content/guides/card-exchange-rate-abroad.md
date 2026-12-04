@@ -19,7 +19,7 @@ taskTime: "about 10 minutes"
 form: steps
 steps:
   - action: "Find the payment in both currencies."
-    why: "The receipt shows the amount in the foreign currency; the statement shows what left your account. Many statements show both, with a transaction date and a posting date. The card network's rate is usually the one for the day it processed the payment, which can be a day or more after the purchase. A payment still shown as pending may be an estimate: the amount once it has settled is the one to use."
+    why: "The receipt shows the amount in the foreign currency; the statement shows what left your account. Many statements show both, with two dates: the transaction date (the day you paid) and the posting date (the day it reached your account). The card network's rate is usually the one for the day it processed the payment, which can be a day or more after you paid. A payment still shown as pending may be an estimate: the amount once it has settled is the one to use."
     caution: "If the receipt is already in your own currency, the shop's or cash machine's provider did the conversion at its own rate (dynamic currency conversion). The rate is then on the receipt, your card may still add a fee of its own, and the steps below work the same way."
   - action: "Add any separate fee for the same payment."
     why: "Some cards put their charge inside the rate. Others show a line of its own, often called a foreign transaction fee or a currency conversion fee, and a cash withdrawal may carry a fee from the machine's owner as well. What the payment cost is everything it took from your account."

@@ -15,3 +15,8 @@ Source-only review of content/how-to-third-set (fac07f9, 4 Dec 2026), no server 
 - hi glossary asks for the English in brackets after विनिमय दर; mr glossary does not, so the difference between the hi and mr changes items is by design.
 
 Related: [[howto-second-set-review-2026-12-04]]
+
+**Final text check, fa7f8f8 (after Jan + council rounds 1 to 4), source-only: OBJECT on two.**
+- Money guide: step 4 example counts bands separately ("€3,000 plus about €4,000 within a week") while the total row and caption are cumulative ("Within a week, at a known value €4,200" = today + savings). Same class as the first blocking item: check that example sentences and total rows use the same counting (separate vs running).
+- Month-left step 4 grew to ~150 words, nine rules in one `why`, with a back-reference to step 1 ("count interest ... in step 1"). Fix proposed without dropping a rule: move interest into step 1's list, borrowing sentences into the step's `caution` (schema allows caution on any step).
+- Accepted: cost table cells regrown for accuracy (box scrolls); card step 1 long but non-blocking (name which date step 4 uses).
