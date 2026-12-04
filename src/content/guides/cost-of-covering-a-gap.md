@@ -25,7 +25,7 @@ steps:
   - action: "List the sources you really have, in any order."
     why: "Spare money in the everyday account, savings, more time from whoever is owed, a card, an overdraft, family or friends, something to sell or borrow against. A source you don't have, or wouldn't use, stays off the list."
   - action: "Find each source's yearly rate and any fee."
-    why: "Savings: the interest rate they earn, and any charge for taking money out of a fixed-term account early. A card or overdraft: the yearly rate in its terms, and any fee for going below zero without agreeing it with the bank first. Where the price is unknown or set case by case, write \"to ask\" and leave it unknown: a guess here looks more certain than it is."
+    why: "Savings: the interest rate they earn, and any charge for taking money out of a fixed-term account early. A card or overdraft: the yearly rate in its terms, and any fee for going below zero without agreeing it with the bank first. Where the price is unknown or set case by case, write “to ask” and leave it unknown: a guess here looks more certain than it is."
   - action: "Work out the interest: gap × yearly rate × months ÷ 12."
     why: "It's an approximation that assumes the whole amount is out for the whole time. Paying back in parts costs less; interest added to the balance each month costs slightly more. Any fee from step 3 is added to the interest: together they are the price."
     example: "€300 × 0.19 × 3 ÷ 12 = €14.25, about €14 (19% is 0.19)."
