@@ -328,7 +328,8 @@ const breadcrumbSchema = {
   .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-small); min-height: 36px; padding: 2px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
   .guide-template-wrap { overflow-x: auto; }
   .guide-template-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
-  .guide-template-table th { text-align: start; padding: var(--space-2); border: 1px solid var(--color-border); background: var(--color-border-light); }
+  /* A header word stays whole at large text; the sheet's box scrolls instead (as .gv-table does). */
+  .guide-template-table th { text-align: start; padding: var(--space-2); border: 1px solid var(--color-border); background: var(--color-border-light); overflow-wrap: break-word; }
   .guide-template-table td { height: 2.2rem; border: 1px solid var(--color-border); }
 
   .guide-depends ul { padding-inline-start: 1.2em; display: grid; gap: var(--space-2); }
@@ -356,6 +357,9 @@ const breadcrumbSchema = {
     .guide-print-foot { display: block; margin-top: var(--space-6); font-size: var(--text-small); border-top: 1px solid #999; padding-top: var(--space-2); }
     .guide-step, .guide-stop, .guide-protect, .guide-template { break-inside: avoid; }
     .guide-sources { display: block; }
+    /* On paper the columns are for handwriting: the first, a name, gets room; the rest share evenly. */
+    .guide-template-table { table-layout: fixed; }
+    .guide-template-table th:first-child { width: 28%; }
   }
   :global([data-theme="dark"]) .guide-answer { background: var(--color-bg-white); border: 1px solid var(--color-teal); }
   :global([data-theme="dark"]) .guide-step-n { background: var(--color-teal); color: var(--color-bg); }

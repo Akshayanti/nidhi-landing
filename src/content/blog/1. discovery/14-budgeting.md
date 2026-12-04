@@ -203,7 +203,7 @@ The tool matters less than using one. A budgeting method paired with a tracker y
 2. **Look at what your bank already shows you.** Many bank apps have spending insights; dedicated budgeting apps go further. The tool matters less than whether you open it
 3. **Automation helps the habit stick.** A standing order on payday removes the monthly decision. Consistency tends to matter more than the amount, and the amount depends on what your budget can carry
 4. **Review weekly for the first two months.** Check your spending against your plan. Adjust categories that don't reflect reality. A budget should fit your life, not the other way around
-5. **List irregular expenses.** Write down the costs that come once or twice a year and what each comes to per month (the yearly cost divided by 12), so the monthly budget can show them
+5. **List irregular expenses.** Write down the costs that come once or twice a year, total what each costs over a year, and divide each yearly total by 12, so the monthly budget can show them
 6. **Revisit quarterly.** Life changes. Income changes. Expenses change. A quarterly check keeps your budget aligned with reality
 
 A budget doesn't restrict your freedom. It creates it. When you know exactly where your money is going, you stop wondering where it went, and you start building toward everything that comes next.

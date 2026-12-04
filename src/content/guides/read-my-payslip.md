@@ -2,7 +2,7 @@
 slug: "how-do-i-read-my-payslip"
 title: "How do I read my payslip?"
 description: "Find three numbers: pay before deductions, the deductions, and what was paid out. The first minus the second equals the third. A line you can't place becomes a question."
-outcome: "You'll have checked that your payslip adds up, sorted each deduction into a kind, and written down any line you can't explain."
+outcome: "You'll have compared the pay and the deductions, grouped the deductions you can identify, and written down any difference or line you can't explain."
 group: stock
 answer:
   - "A payslip has three parts: what the job paid before anything was taken off (gross pay), the amounts taken off (deductions), and what was paid out to you (take-home pay, also called net pay). Gross pay minus the deductions equals take-home pay."
@@ -50,7 +50,7 @@ visual:
     - label: "Net pay, paid to your account"
       value: "€2,160.00"
       note: "€3,000 − €840. This is take-home pay: the amount to look for on the bank statement."
-stopHere: "You know that your payslip adds up, what kind of thing each deduction is, and which lines you still want explained."
+stopHere: "You have compared the figures, grouped the deductions you can identify, and noted any difference or line you still want explained."
 template:
   title: "My payslip, line by line"
   columns: ["Line on the payslip", "Amount", "Kind: tax, public scheme, my saving, other", "My question"]

@@ -48,7 +48,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
           en: "Four new how-to guides: how to read a payslip, how to compare two job offers beyond the salary, what a bill paid once a year comes to per month, and how to work out your share of rent and bills.",
           hi: "चार नई ‘कैसे करें’ गाइड जुड़ी हैं: सैलरी स्लिप कैसे पढ़ें, वेतन के अलावा नौकरी के दो ऑफ़र की तुलना कैसे करें, साल में एक बार चुकाया जाने वाला बिल महीने के हिसाब से कितना पड़ता है, और किराए और बिलों में अपना हिस्सा कैसे निकालें। गाइड अंग्रेज़ी में हैं।",
           es: "Cuatro guías nuevas de Cómo hacerlo: cómo leer una nómina, cómo comparar dos ofertas de trabajo más allá del sueldo, a cuánto equivale al mes una factura que se paga una vez al año y cómo calcular tu parte del alquiler y las facturas. Las guías están en inglés.",
-          cs: "Čtyři nové návody Jak na to: jak číst výplatní pásku, jak porovnat dvě pracovní nabídky i\u00a0jinak než podle mzdy, kolik měsíčně vychází účet placený jednou ročně a\u00a0jak spočítat svůj podíl na nájmu a\u00a0účtech. Návody jsou v\u00a0angličtině.",
+          cs: "Čtyři nové návody Jak na to: jak číst výplatní pásku, jak porovnat dvě pracovní nabídky i\u00a0jinak než podle mzdy, na kolik měsíčně vyjde účet placený jednou ročně a\u00a0jak spočítat svůj podíl na nájmu a\u00a0účtech. Návody jsou v\u00a0angličtině.",
           mr: "‘कसे करायचे’ मध्ये चार नवीन मार्गदर्शिका: पगार पावती कशी वाचावी, पगाराच्या पलीकडे नोकरीच्या दोन ऑफरची तुलना कशी करावी, वर्षातून एकदा भरले जाणारे बिल महिन्याला किती पडते, आणि भाडे व बिलांमधला आपला हिस्सा कसा काढावा. मार्गदर्शिका इंग्रजीत आहेत.",
         },
       },

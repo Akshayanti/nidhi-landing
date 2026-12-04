@@ -43,3 +43,4 @@
 - [Fold headings #951 2 Dec](fold-headings-review-2026-12-02.md) — overlay summary sound; fit-content uses fold jumps on open; AT activate on heading doesn't toggle; headless hover/forced traps
 - [PR #977 review 3 Dec](pr977-review-2026-12-03.md) — card amounts signed since 4 Dec (owner); 14px secondary text; shared-link and large-text probe recipe
 - [A11y page currency 2 Dec](a11y-page-currency-2026-12-02.md) — after #944 page still true; heading-in-summary spread (unverified); charts keyboard line literal for loan/MC only
+- [How-to second set 4 Dec](howto-second-set-review-2026-12-04.md) — template headers letter-break at 400% (body anywhere); print widths by header; audit --path on guides

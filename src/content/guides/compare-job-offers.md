@@ -22,12 +22,12 @@ steps:
     why: "A year, before deductions (gross), is the usual basis. Check both offers mean the same thing: some quote a monthly figure, some quote pay after deductions, and in some countries a year's salary is paid in 13 or 14 payments. In some countries the quoted package already includes what the employer pays into schemes on your behalf, as India's “cost to company” does, so those amounts are already inside that figure."
     caution: "Keep a bonus or commission that isn't guaranteed on a row of its own. Its amount isn't known until it's paid."
   - action: "Add a row for each benefit the offer states, with its yearly amount where one is given."
-    why: "An employer pension contribution is usually a stated percentage of salary, and an allowance has a face value. Insurance can be noted at what the same cover would cost you, if you would buy it. Shares and options stay without an amount: what they'll be worth isn't known."
+    why: "An employer pension contribution may be stated as a percentage of salary; check which salary amount the percentage applies to. An allowance may have a stated yearly amount. For insurance, record the cover described in the offer; if no yearly amount is stated, write “not stated”. For shares and options, record what is offered and its conditions, without giving them a money value."
     example: "Offer B: 8% of €36,000 is €2,880 a year into a pension."
   - action: "Beside each benefit, answer three questions: would I use it, when can I reach it, do I keep it if I leave?"
-    why: "A benefit is worth what it saves you, not what it costs the employer. Pension money is real pay that doesn't pay this month's rent. If the employer only matches what you put in, it's paid only when part of your own pay goes in too. Employer contributions and shares often become yours only over time, which is called vesting, so leaving early can mean giving part of them up."
+    why: "What a benefit gives you depends on whether you can use it and on its conditions; the employer's cost alone doesn't tell you that. Pension money doesn't necessarily become available when salary does. If the employer only matches what you put in, its contribution depends on part of your own pay going in too. Employer contributions and shares may become yours only over time, which is called vesting, so leaving early can mean giving part of them up."
   - action: "Mark what the law requires of every employer where you live, and what the offer doesn't state."
-    why: "A benefit every job comes with doesn't tell two offers apart. A gap is a question to ask before deciding: “What is the employer's pension contribution, and when does it become mine?” is an ordinary thing to ask a recruiter or HR."
+    why: "A benefit every job comes with doesn't tell two offers apart. A gap is a question to ask before deciding: “What is the employer's pension contribution, and when does it become mine?” is an ordinary thing to ask a recruiter or HR. A government employment website, or HR, can say what every employer has to provide."
 visual:
   kind: table
   caption: "A made-up example, the same two offers as in the lesson on employer benefits. Amounts are a year, before tax. Nothing is added up across rows: the rows pay at different times and under different conditions."
@@ -44,7 +44,7 @@ template:
   rows: 8
 leftToYou: "Which offer suits you is your decision, and pay is only part of it. On the money side it usually depends on:"
 dependsOn:
-  - "How tight your month is. More salary helps now; more pension helps decades from now."
+  - "How tight your month is. More salary helps now; more pension helps when you can reach it."
   - "How long you expect to stay, because of vesting."
   - "Tax where you live. Salary, pension contributions and benefits provided instead of money are often taxed differently, so the differences after tax can be larger or smaller than the stated amounts."
   - "What you already have. Cover that repeats the public system or a partner's plan adds little."
@@ -58,7 +58,7 @@ references:
   - title: "Vesting"
     publisher: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Vesting"
-searchTerms: ["job offer", "job offers", "compare job offers", "two job offers", "salary", "benefits", "employee benefits", "perks", "pension contribution", "employer match", "vesting", "compensation package", "total compensation", "CTC", "new job"]
+searchTerms: ["job offer", "job offers", "compare job offers", "two job offers", "salary", "benefits", "employee benefits", "perks", "pension contribution", "employer match", "vesting", "compensation package", "total compensation", "CTC", "cost to company", "new job"]
 sharedFigures:
   - lesson: "employer-benefits"
     value: "| Salary (gross, per year) | €38,000 | €36,000 |"
