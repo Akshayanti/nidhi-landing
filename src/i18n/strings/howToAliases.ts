@@ -102,7 +102,7 @@ export const HOW_TO_ALIASES: Partial<Record<Locale, GuideAliases>> = {
     'how-do-i-work-out-my-share-of-rent-and-bills': ['भाड्याची वाटणी', 'भाडे आणि बिले', 'फ्लॅटमेट', 'खर्चाचा हिस्सा'],
     'how-much-of-my-money-can-i-get-to-and-when': ['पैसे केव्हा मिळतील', 'एफडी मोडणे', 'लगेच काढता येणारे पैसे', 'लिक्विडिटी'],
     'how-do-i-check-the-exchange-rate-my-card-used-abroad': ['परदेशात कार्ड', 'विनिमय दर', 'फॉरेक्स मार्कअप', 'परदेशी व्यवहार शुल्क'],
-    'what-would-covering-this-months-gap-cost': ['महिन्यात पैसे कमी पडणे', 'बचत की कर्ज', 'ओव्हरड्राफ्ट', 'कर्जाचा खर्च'],
+    'what-would-covering-this-months-gap-cost': ['महिन्यात पैसे कमी पडणे', 'बचत किंवा कर्ज', 'ओव्हरड्राफ्ट', 'कर्जाचा खर्च'],
     'what-was-left-from-last-months-income': ['महिन्यात किती उरले', 'उत्पन्न आणि खर्च', 'बचतीचा दर', 'पैसे कुठे गेले'],
   },
 };

@@ -7,7 +7,7 @@ outcome: "The rate one card payment was converted at, and how far it was from a 
 group: borders
 answer:
   - "Divide the amount in the foreign currency by the amount that left your account. A payment of 2,500 Czech koruna that cost €102.50 was converted at about 24.39 koruna per euro."
-  - "Set that beside a published reference rate for the same day: a daily rate that a central bank publishes as a yardstick. The gap, as a percentage, is what the conversion cost on this payment. Some gap is ordinary: a card payment isn't converted at a central bank's rate."
+  - "Set that beside a published reference rate for the same day: a daily rate that a central bank publishes as a yardstick. The gap, as a percentage, shows how much more or less you paid, fees included, than at that reference rate. It can include charges and movement in the rate between the reference time and the conversion."
 scope:
   can: "Work out the rate one card payment or cash withdrawal was converted at, and the gap to a published rate."
   cannot: "Say whether that gap is too high, or which card, account or way of paying to use abroad."

@@ -3,7 +3,7 @@ slug: "how-much-of-my-money-can-i-get-to-and-when"
 title: "How much of my money can I get to, and when?"
 seoTitle: "How much of my money can I get to, and when?"
 description: "List each place your money sits, with how soon it could be in your hand and what taking it out would cost. The total you own and the total you can reach differ."
-outcome: "A list of where your money is, sorted by how soon each amount could be spent and at what cost."
+outcome: "A list of where your money is, with how soon each amount could be spent and what reaching it would cost."
 group: stock
 answer:
   - "For each place your money sits, write three things: the amount, how soon it could be in your everyday account, and what taking it out would cost."
