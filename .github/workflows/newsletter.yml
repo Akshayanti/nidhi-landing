@@ -282,12 +282,15 @@ jobs:
           SEP='?'
           case "$NEWSLETTER_ENDPOINT" in *\?*) SEP='&' ;; esac
           echo "Scanning bounces…"
-          # Up to three tries, only while the script gives no answer at
-          # all: now and then Google's endpoint returns nothing before the
-          # time limit (five alerts from Nov 17 to Dec 3, 2026, each with
-          # the send itself fine). An answer from the script, ok or not,
-          # ends the loop: a real fault still alerts at once. The scan is
-          # safe to repeat, and each try is signed with its own time.
+          # Up to three tries, while the answer is not the script's JSON:
+          # now and then Google's endpoint returns nothing before the time
+          # limit (five alerts from Nov 17 to Dec 3, 2026, each with the
+          # send itself fine). A JSON answer, ok or not, ends the loop, so
+          # a fault the script reports that way alerts at once. An error
+          # the script catches comes back as a page, not JSON (doGet in
+          # newsletter.gs): it is tried again like no answer, and alerts
+          # if all three tries end that way. The scan is safe to repeat,
+          # and each try is signed with its own time.
           RESP=''
           for attempt in 1 2 3; do
             TS=$(date +%s)
@@ -297,7 +300,7 @@ jobs:
             URL="${NEWSLETTER_ENDPOINT}${SEP}action=scan_bounces&ts=${TS}&sig=${SIG}"
             RESP=$(curl -sSL --max-time 120 "$URL" || true)
             case "$RESP" in '{'*) break ;; esac
-            echo "::warning title=Bounce scan::Try ${attempt} of 3 got no answer from the script."
+            echo "::warning title=Bounce scan::Try ${attempt} of 3 got no JSON answer from the script."
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           echo "Response: $RESP"
@@ -322,14 +325,14 @@ jobs:
           set -euo pipefail
           SEP='?'
           case "$NEWSLETTER_ENDPOINT" in *\?*) SEP='&' ;; esac
-          # Up to three tries, only while the script gives no answer at
-          # all (see the bounce scan above). An answer that is not ok is a
-          # fault the script found, and alerts at once.
+          # Up to three tries, while the answer is not the script's JSON
+          # (see the bounce scan above). A JSON answer that is not ok is a
+          # fault the health check found, and alerts at once.
           RESP=''
           for attempt in 1 2 3; do
             RESP=$(curl -sSL --max-time 60 "${NEWSLETTER_ENDPOINT}${SEP}action=health" || true)
             case "$RESP" in '{'*) break ;; esac
-            echo "::warning title=Health check::Try ${attempt} of 3 got no answer from the script."
+            echo "::warning title=Health check::Try ${attempt} of 3 got no JSON answer from the script."
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           echo "Response: $RESP"

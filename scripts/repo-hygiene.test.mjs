@@ -669,14 +669,14 @@ describe('the newsletter workflow says so when something went wrong', () => {
     }
   });
 
-  it('the bounce scan and the health check try again only while the script gives no answer', () => {
+  it('the bounce scan and the health check try again only while the answer is not JSON', () => {
     // One unanswered request used to open an alert: five between Nov 17 and
-    // Dec 3, 2026, each with the send itself fine. An answer that is not ok
-    // is a fault the script found, so it must not be retried away.
+    // Dec 3, 2026, each with the send itself fine. A JSON answer that is not
+    // ok is a fault the script reported, so it must not be retried away.
     for (const id of ['bounce_scan', 'health']) {
       const body = step(id);
       assert.match(body, /for attempt in 1 2 3; do/, id);
-      assert.match(body, /case "\$RESP" in '\{'\*\) break ;; esac/, `${id}: any answer from the script ends the tries`);
+      assert.match(body, /case "\$RESP" in '\{'\*\) break ;; esac/, `${id}: any JSON answer ends the tries`);
       assert.ok(body.indexOf('for attempt in 1 2 3; do') < body.indexOf('RESP=$(curl'), `${id}: the request is made inside the loop`);
       assert.ok(body.indexOf('\n          done\n') < body.indexOf('echo "ok=true"'), `${id}: the result is read after the last try`);
     }
