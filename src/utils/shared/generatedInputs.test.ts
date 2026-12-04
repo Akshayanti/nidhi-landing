@@ -26,9 +26,9 @@ import {
 import { PROSE_NUMBER_LOCALE } from '../../i18n/config.ts';
 
 describe('the inputs are the same on every run', () => {
-  it('runs 100 cases from the property\'s own seed', () => {
+  it('runs 500 cases from the property\'s own seed', () => {
     assert.deepEqual(budget(7, {}), { seed: 7, numRuns: RUNS, endOnFailure: false });
-    assert.equal(RUNS, 100);
+    assert.equal(RUNS, 500);
   });
 
   it('runs the first 25 under Stryker, without shrinking', () => {
@@ -65,7 +65,7 @@ describe('the inputs are the same on every run', () => {
     return seen;
   }
 
-  it('gives Stryker the first 25 of the same 100 inputs, whatever the inputs are made of', () => {
+  it('gives Stryker the first 25 of the same 500 inputs, whatever the inputs are made of', () => {
     // The shared amounts and spellings, and the kinds the property tests build
     // themselves: lists and strings, whose length the generator chooses.
     const kinds: Array<[string, fc.Arbitrary<unknown>]> = [

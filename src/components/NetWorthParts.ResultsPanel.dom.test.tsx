@@ -201,12 +201,12 @@ describe('several currencies, all with rates', () => {
     assert.equal(total()?.value, '€3,000.00');
   });
 
-  it('a debt in another currency: the share and amount as sizes, banded as a debt', () => {
+  it('a debt in another currency: the share and the amount with their minus, banded as a debt', () => {
     // 5,000 euros, 2,000 dollars (1,000 euros) owed: 4,000 euros, of which the euro is 125%.
     panel(worked([own('5000'), owe('2000', 'USD')]));
     assert.deepEqual(cards().map((c) => [c.band, c.head, c.badge?.[0]]), [
       ['functional', `${name.EUR} · 125.0% of net worth · €5,000.00`, 'Spending currency'],
-      ['net-debt', `${name.USD} · ${MINUS}25.0% of net worth · €1,000.00`, 'Net debt'],
+      ['net-debt', `${name.USD} · ${MINUS}25.0% of net worth · ${MINUS}€1,000.00`, 'Net debt'],
     ]);
     assert.equal(total()?.value, '€4,000.00');
   });
@@ -216,14 +216,14 @@ describe('several currencies, all with rates', () => {
     const over = worked([own('10000'), owe('19980', 'USD')]);
     panel(over);
     assert.equal(heads()[0], `${name.EUR} · over 999% of net worth · €10,000.00`);
-    assert.equal(heads()[1], `${name.USD} · over 999% of net worth · €9,990.00`);
+    assert.equal(heads()[1], `${name.USD} · over 999% of net worth · ${MINUS}€9,990.00`);
   });
 
   it('a share of exactly 999% is still a number', () => {
     const result = worked([own('5000'), owe('2000', 'USD')]);
     const at = { ...result, positions: result.positions.map((p) => ({ ...p, pctOfTotal: p.isFunctional ? 999 : -999 })) };
     panel(at);
-    assert.deepEqual(heads(), [`${name.EUR} · 999.0% of net worth · €5,000.00`, `${name.USD} · ${MINUS}999.0% of net worth · €1,000.00`]);
+    assert.deepEqual(heads(), [`${name.EUR} · 999.0% of net worth · €5,000.00`, `${name.USD} · ${MINUS}999.0% of net worth · ${MINUS}€1,000.00`]);
   });
 
   it('a currency that comes to nothing states no share and no amount', () => {
@@ -232,12 +232,12 @@ describe('several currencies, all with rates', () => {
     assert.deepEqual(heads(), [name.EUR, `${name.USD} · 100.0% of net worth · €1,000.00`]);
   });
 
-  it('nothing left after debts: no shares, amounts as sizes, the total with its minus', () => {
+  it('nothing left after debts: no shares, what is owed and the total with their minus', () => {
     // 5,000 euros owed, 2,000 dollars (1,000 euros) held: minus 4,000.
     panel(worked([owe('5000'), own('2000', 'USD')]));
     assert.equal(total()?.value, `${MINUS}€4,000.00`);
     assert.deepEqual(cards().map((c) => [c.band, c.head, c.badge, c.label]), [
-      ['functional', `${name.EUR} · €5,000.00`, ['Spending currency', 'var(--risk-functional)'], 'Your spending currency'],
+      ['functional', `${name.EUR} · ${MINUS}€5,000.00`, ['Spending currency', 'var(--risk-functional)'], 'Your spending currency'],
       ['unbanded', `${name.USD} · €1,000.00`, ['No band', 'var(--risk-unbanded)'], 'No share of net worth'],
     ]);
     assert.equal(chart(), 1);
@@ -249,7 +249,7 @@ describe('several currencies, all with rates', () => {
     assert.equal(total()?.value, '€0.00');
     assert.deepEqual(cards().map((c) => [c.band, c.head]), [
       ['functional', `${name.EUR} · €1,000.20`],
-      ['net-debt', `${name.USD} · €1,000.20`],
+      ['net-debt', `${name.USD} · ${MINUS}€1,000.20`],
     ]);
     assert.ok(!document.body.textContent!.includes('of net worth ·'), 'no card states a share');
   });
@@ -311,32 +311,32 @@ describe('a currency missing its rate', () => {
     ]);
   });
 
-  it('with no rates at all: the amounts as they were typed, largest first', () => {
+  it('with no rates at all: the amounts as they were typed, the spending currency first (#971)', () => {
     // 1,000 euros and 2,000 dollars, unconverted.
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null));
     assert.ok(total() === null);
-    assert.deepEqual(heads(), [`${name.USD} · Rate unavailable · $2,000.00\u00a0USD`, `${name.EUR} · €1,000.00`]);
+    assert.deepEqual(heads(), [`${name.EUR} · €1,000.00`, `${name.USD} · Rate unavailable · $2,000.00\u00a0USD`]);
   });
 
   it('a view without amounts or rates bands a currency with no rate as no band, never low', () => {
     // 1,000 euros and 2,000 dollars, with no rates fetched.
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true });
-    assert.deepEqual(cards()[0], { band: 'unbanded', head: `${name.USD} · Rate unavailable`, badge: ['No band', 'var(--risk-unbanded)'], label: null, sentences: 1 });
+    assert.deepEqual(cards()[1], { band: 'unbanded', head: `${name.USD} · Rate unavailable`, badge: ['No band', 'var(--risk-unbanded)'], label: null, sentences: 1 });
   });
 
   it('a view without amounts or rates gives the spending currency no share either: words, and no sentence about 0% (#887)', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true });
     // The euro's own rate is 1: what is not known is its share, and its card says that (#922).
-    assert.deepEqual(heads(), [`${name.USD} · Rate unavailable`, `${name.EUR} · Share unknown: no exchange rates`]);
-    assert.deepEqual(cards()[1], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 0 });
+    assert.deepEqual(heads(), [`${name.EUR} · Share unknown: no exchange rates`, `${name.USD} · Rate unavailable`]);
+    assert.deepEqual(cards()[0], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 0 });
     assert.ok(!document.body.textContent!.includes('0%'), 'no share of nothing');
     // The dollar's sentence says once why it is left out, as before.
-    assert.equal(cards()[0].sentences, 1);
+    assert.equal(cards()[1].sentences, 1);
   });
 
   it('the same view while its rates are still on the way calls nothing unavailable yet (#887)', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true, pendingRates: true });
-    assert.deepEqual(heads(), [name.USD, name.EUR]);
+    assert.deepEqual(heads(), [name.EUR, name.USD]);
   });
 
   it('a link without amounts or rates still gives the shares it carried', () => {

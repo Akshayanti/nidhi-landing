@@ -154,6 +154,19 @@ describe('a link written by hand, or damaged on the way', () => {
     assert.equal(decodeState('y=5')?.from, null);
   });
 
+  it('a starting year never begins with a zero: its own link would not give it back', () => {
+    assert.equal(decodeState('f=0000')?.from, null);
+    assert.equal(decodeState('f=0999')?.from, null);
+    assert.equal(decodeState('f=1000')?.from, 1000);
+    assert.deepEqual(decodeState(encodeState({ ...DEFAULTS, from: 1000 })), { ...DEFAULTS, from: 1000 });
+  });
+
+  it('a question is one of the four codes, never a name every object has', () => {
+    for (const code of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf']) {
+      assert.equal(decodeState(`m=${code}`)?.mode, 'buy', code);
+    }
+  });
+
   it('a country code is three letters and nothing else', () => {
     assert.equal(decodeState('n=IN')?.country, '');
     assert.equal(decodeState('n=INDX')?.country, '');

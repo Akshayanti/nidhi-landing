@@ -604,6 +604,8 @@ export default function MultiCurrencyNetWorth({
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
   };
   const addLimitId = useId();
+  // The save button is described by the line that says what its file is for (#964).
+  const csvNoteId = useId();
   const atLimit = rows.length >= MAX_ROWS;
   const toolReady = useToolReady();
   return (
@@ -755,6 +757,7 @@ export default function MultiCurrencyNetWorth({
                 }}
                 disabled={!hasData || isReadOnlyView || Boolean(withheld)}
                 title={strings.table.downloadTitle}
+                aria-describedby={csvNoteId}
                 data-attr="mcnw-csv-download"
               >
                 {strings.table.downloadCsv}
@@ -774,6 +777,9 @@ export default function MultiCurrencyNetWorth({
                   e.target.value = '';
                 }}
               />
+              <p className="mcnw-csvNote" id={csvNoteId}>
+                {format(strings.table.csvNote, { button: exportStrings.spreadsheet, heading: exportStrings.heading })}
+              </p>
           </div>
         </details>
 
@@ -1204,9 +1210,11 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
   // says so, as the sheet does, and has no sentence about "0%" (#887).
   const unknown = sharesUnknown(result, functionalCurrency);
   const totalWord = partial ? strings.results.totalPartial : strings.results.totalLabel;
-  // Without a band to say "debt", the amount carries its sign.
+  // What is owed, net, carries its minus sign on every card: a badge can say
+  // "debt", but the spending currency's card has no such badge, and the same
+  // amount is signed in the sheet, the report and the file.
   const cardMoney = (value: number, code: string) =>
-    formatMoney(Math.round((gap ? value : Math.abs(value)) * getFactor(code)), code).replace('-', '\u2212');
+    formatMoney(Math.round(value * getFactor(code)), code).replace('-', '\u2212');
   const displayCurrency = ratesUsable ? functionalCurrency : result.positions[0].code;
   // Stryker disable next-line LogicalOperator: equivalent. The label is read only where amounts are shown and the rates are usable (the two conditions below), so what it holds anywhere else is never read.
   const totalLabel = !hideAmounts && ratesUsable
@@ -1402,9 +1410,15 @@ function Recommendation({ pos, functionalCurrency, hidePct = false, noShares = f
     );
   }
   if (pos.riskLevel === 'net-debt') {
+    // Which way a move goes, and how much: a tenth of what is owed, net, in
+    // the spending currency, as the card for a holding with no share says it
+    // (#972). A shared view without amounts says only the direction.
+    const tenth = Math.round(Math.abs(pos.netAmountFunctional) / 10);
+    const values = { code, currency: functionalCurrency };
     return (
       <p className="mcnw-riskRec">
-        {format(strings.rec.netDebt, { code, currency: functionalCurrency })}
+        {format(strings.rec.netDebt, values)}
+        {!hidePct && tenth > 0 && ` ${format(strings.rec.netDebtSize, { ...values, amount: formatAmount(tenth, functionalCurrency) })}`}
       </p>
     );
   }
@@ -2191,11 +2205,22 @@ function downloadCSV(rows: AssetRow[], mode: 'full' | 'anon') {
   const lines = rows.map((r) => {
     // A name that would start a spreadsheet formula is led with an
     // apostrophe; `parseCSV` takes it off again when the file comes back.
-    const guarded = guardText(r.name.replace(/[\r\n]+/g, ' '));
+    // Space at a name's ends is not kept when the file is read, so it is not
+    // written: guarded as it will be read, " '=1" keeps its apostrophe and a
+    // name that is one tab does not come back as an apostrophe (#931).
+    const guarded = guardText(r.name.replace(/[\r\n]+/g, ' ').trim());
     const name = /[",]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
     const type = r.type === 'liability' ? 'Liability' : 'Asset';
     if (mode === 'full') {
-      return `${name},${r.value},${r.currency},${type}`;
+      // An amount from a link written before the boxes held plain digits may
+      // be grouped with commas ("250,000"): written as it is, it was three
+      // columns, and the tool refused its own file (#931). The digits the
+      // tool reads are written, made whole (".5" and "5." are 0.5 and 5 to the
+      // tool, and not numbers to its import); what it cannot read is quoted
+      // where it must be.
+      const amount = !isUnreadableAmount(r.value) ? r.value.replace(/[\s,]/g, '').replace(/^\./, '0.').replace(/\.$/, '') : r.value;
+      const value = /[",\r\n]/.test(amount) ? `"${amount.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"` : amount;
+      return `${name},${value},${r.currency},${type}`;
     }
     return `${name},${r.currency},${type}`;
   });

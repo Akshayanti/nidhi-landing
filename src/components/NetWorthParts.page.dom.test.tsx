@@ -130,6 +130,11 @@ describe('the net worth calculator on its page', () => {
       assert.deepEqual([save.type, save.className, save.title, save.textContent, save.disabled], ['button', 'btn btn--outline mcnw-downloadBtn', tb.downloadTitle, tb.downloadCsv, true]);
       const input = fileInput();
       assert.deepEqual([input.accept, input.className, input.getAttribute('aria-label'), input.tabIndex], ['.csv', 'mcnw-srOnly', tb.uploadCsvAria, -1]);
+      // what the file is for, last in the fold, naming the spreadsheet export by its own labels (#964)
+      const note = one('.mcnw-csvNote');
+      assert.ok(note.parentElement === uploadButton.parentElement && note.nextElementSibling === null && note.tagName === 'P');
+      assert.ok(note.id.length > 1 && save.getAttribute('aria-describedby') === note.id);
+      assert.equal(note.textContent, 'This CSV file is for uploading your rows here again, and it writes decimals with a point. To open your figures in a spreadsheet, use “Download as a spreadsheet (Excel, Google Sheets)” under “Save or share these results”.');
       // the upload button opens the file picker
       let picked = 0;
       input.addEventListener('click', (e) => { picked++; e.preventDefault(); });

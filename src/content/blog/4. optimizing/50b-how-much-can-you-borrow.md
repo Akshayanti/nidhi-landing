@@ -47,6 +47,7 @@ glossary:
     definition: "A UK limit on mortgages of 4.5 times income or more: they may make up only about 15% of new lending. It caps how much of the market is lent at that level, not what any one borrower can get."
 order: 50.6
 pubDate: 2026-11-11
+updatedDate: 2026-12-03
 localRules: [borrowing, credit, property]
 level: "optimizing"
 primaryPersona: "marcus"
@@ -69,7 +70,7 @@ relatedTool:
   cta: "Compare what two loan offers cost in total, side by side"
   idea: "Comparing offers by total cost shows what a loan costs; this lesson's ratios show whether your income can carry it."
 reelPromise: "How the same salary gets mortgage answers from about €120,000 to €430,000, where the 28/36 and 20-30-40 rules come from, and the stress test many people run before signing"
-relatedSlugs: ["understanding-loan-terms", "invest-or-pay-off-debt", "refinancing-timing", "liabilities", "emergency-fund"]
+relatedSlugs: ["understanding-loan-terms", "gross-and-take-home-pay", "invest-or-pay-off-debt", "refinancing-timing", "liabilities", "emergency-fund"]
 referentialReading:
   - title: "Digging Deeper: Evidence on the Effects of Macroprudential Policies from a New Database (IMF Working Paper 19/66, on loan-to-value and other borrowing limits in 134 countries)"
     author: "Zohair Alam, Adrian Alter, Jesse Eiseman, Heedon Kang, Machiko Narita, Erlend Nier and Naixi Wang"
@@ -96,7 +97,7 @@ Almost every rule, from a rule of thumb to a national regulation, is built from 
 - **The deposit.** How much of the price you pay yourself, which sets the [loan-to-value ratio](#term-loan-to-value-ratio).
 - **The term.** How many years the loan runs. A longer term lowers the payment and raises the total interest.
 
-Two details change the answer more than people expect. Whether a percentage is of [gross or take-home income](#term-gross-and-take-home-income): in a country with high taxes and social contributions, 30% of gross pay can be 40% of take-home. And whether a loan is measured by its payment or by its size: the [loan-to-income ratio](#term-loan-to-income-ratio) ignores the interest rate entirely.
+Two details change the answer more than people expect. Whether a percentage is of [gross or take-home income](#term-gross-and-take-home-income): in a country with high taxes and social contributions, 30% of gross pay can be 40% of take-home. And whether a loan is measured by its payment or by its size: the [loan-to-income ratio](#term-loan-to-income-ratio) ignores the interest rate entirely. The lesson on [gross and take-home pay](/blog/gross-and-take-home-pay/) explains the gap between the two.
 
 ## The same income gets very different answers
 

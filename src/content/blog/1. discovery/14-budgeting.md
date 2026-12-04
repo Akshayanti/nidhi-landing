@@ -13,7 +13,7 @@ takeaways:
   - "Why automating savings makes consistency the default"
 order: 14
 pubDate: 2026-05-18
-updatedDate: 2026-11-21
+updatedDate: 2026-12-03
 corrections:
   - date: 2026-11-21
     note: "The summary and body defined budgeting as assigning every euro before spending it; the lesson teaches several methods, and both now describe budgeting without making zero-based budgeting the definition."
@@ -27,7 +27,7 @@ referentialReading:
     author: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Personal_budget"
     type: "blog"
-relatedSlugs: ["cash-flow-101", "saving-vs-investing", "income-vs-wealth", "what-is-net-worth", "emergency-fund"]
+relatedSlugs: ["cash-flow-101", "where-leftover-money-goes", "when-a-month-comes-up-short", "gross-and-take-home-pay", "saving-vs-investing", "income-vs-wealth", "what-is-net-worth", "emergency-fund"]
 faq:
   - question: "What is the 50/30/20 budgeting rule?"
     answer: "The 50/30/20 rule splits your after-tax income into three buckets: 50% for needs (rent, groceries, insurance), 30% for wants (dining out, entertainment, hobbies), and 20% for savings and debt repayment. It was popularized by Elizabeth Warren and Amelia Warren Tyagi's 2005 book All Your Worth, written for US households, and is often described as one of the simplest methods; in expensive cities or on low incomes, needs often take more than half."
@@ -138,7 +138,7 @@ This doesn't mean you spend everything. It means every euro is accounted for. If
 
 ### 3. Pay-yourself-first
 
-On the day salary arrives, a fixed amount moves automatically to savings and investments. Whatever remains is for spending.
+On the day salary arrives, a fixed amount moves automatically to savings and investments. Whatever remains is for spending. What happens to money that is still there at the end of the month is the subject of the next lesson, on leftover money.
 
 The logic is simple: if savings happen first, spending is constrained by what's left. You never have to decide whether to save. It's already done.
 

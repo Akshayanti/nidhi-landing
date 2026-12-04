@@ -338,6 +338,9 @@ export const multiCurrencyNetWorthEn = {
       uploadCsvAria: 'Upload CSV file',
       downloadCsv: 'Save rows as CSV (to upload later)',
       downloadTitle: 'Download your assets as CSV',
+      /** Under the two CSV buttons: what the file is for (#964). `{button}` and `{heading}` are the spreadsheet export's own labels. */
+      csvNote:
+        'This CSV file is for uploading your rows here again, and it writes decimals with a point. To open your figures in a spreadsheet, use “{button}” under “{heading}”.',
       /** `{count}` is how many rows the file carried. */
       errorTitleOne: '{count} row could not be imported:',
       errorTitleMany: '{count} rows could not be imported:',
@@ -460,6 +463,9 @@ export const multiCurrencyNetWorthEn = {
         'You owe more than you hold in your spending currency ({currency}), so your net worth sits in other currencies and moves with their exchange rates.',
       netDebt:
         'You owe more than you hold in {code} (a “net debt” position). When you have more liabilities than assets in a currency, it works the other way round: if {code} strengthens against {currency}, what you owe grows and your net worth falls; if {code} weakens, your net worth rises.',
+      /** After `netDebt`, when amounts are shown: how much a 10% move changes net worth (#972). */
+      netDebtSize:
+        'A 10% rise in {code} against {currency} lowers your net worth by about {amount}; a 10% fall raises it by about the same.',
       elevatedHidden:
         'Your {code} position is a large share of net worth in this share. If {code} rises or falls 10% against {currency}, your net worth rises or falls with it by a meaningful amount.',
       elevatedShown:
@@ -801,6 +807,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       uploadCsvAria: 'CSV फ़ाइल अपलोड करें',
       downloadCsv: 'पंक्तियाँ CSV में सेव करें (बाद में अपलोड के लिए)',
       downloadTitle: 'अपनी संपत्तियाँ CSV में डाउनलोड करें',
+      /** Under the two CSV buttons: what the file is for (#964). `{button}` and `{heading}` are the spreadsheet export's own labels. */
+      csvNote:
+        'यह CSV फ़ाइल आपकी पंक्तियाँ यहीं दोबारा अपलोड करने के लिए है, और इसमें दशमलव बिंदु (.) से लिखे जाते हैं। अपने आँकड़े स्प्रेडशीट में खोलने के लिए “{heading}” में “{button}” चुनें।',
       errorTitleOne: '{count} पंक्ति आयात नहीं हो सकी:',
       errorTitleMany: '{count} पंक्तियाँ आयात नहीं हो सकीं:',
       errorTitleFew: '{count} पंक्तियाँ आयात नहीं हो सकीं:',
@@ -893,6 +902,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         'आपकी खर्च की मुद्रा ({currency}) में आपके पास जितना है, उससे ज़्यादा आप पर बकाया है, इसलिए आपकी शुद्ध संपत्ति दूसरी मुद्राओं में है और उनकी विनिमय दरों के साथ घटती-बढ़ती है।',
       netDebt:
         '{code} में आपके पास जितना है, उससे ज़्यादा आप पर बकाया है (यानी “शुद्ध देनदारी” (net\u00A0debt) की स्थिति)। जब किसी मुद्रा में देनदारियाँ संपत्तियों से ज़्यादा हों, तो असर उलटा होता है: अगर {currency} के मुक़ाबले {code} मज़बूत हो, तो आप पर जो बकाया है वह बढ़ता है और आपकी शुद्ध संपत्ति घटती है; अगर {code} कमज़ोर हो, तो आपकी शुद्ध संपत्ति बढ़ती है।',
+      /** After `netDebt`, when amounts are shown: how much a 10% move changes net worth (#972). */
+      netDebtSize:
+        'अगर {currency} के मुक़ाबले {code} 10% मज़बूत हो, तो आपकी शुद्ध संपत्ति क़रीब {amount} घटेगी; 10% कमज़ोर हो, तो क़रीब उतनी ही बढ़ेगी।',
       elevatedHidden:
         'इस शेयर किए गए हिसाब में आपकी {code} वाली स्थिति शुद्ध संपत्ति का बड़ा हिस्सा है। अगर {currency} के मुक़ाबले {code} 10% मज़बूत या कमज़ोर हो, तो आपकी शुद्ध संपत्ति भी उसके साथ काफ़ी बढ़ेगी या घटेगी।',
       elevatedShown:
@@ -1235,6 +1247,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       uploadCsvAria: 'Subir archivo CSV',
       downloadCsv: 'Guardar filas como CSV (para subirlas después)',
       downloadTitle: 'Descarga tus activos en CSV',
+      /** Under the two CSV buttons: what the file is for (#964). `{button}` and `{heading}` are the spreadsheet export's own labels. */
+      csvNote:
+        'Este archivo CSV sirve para volver a subir tus filas aquí, y escribe los decimales con punto. Para abrir tus cifras en una hoja de cálculo, usa «{button}» en «{heading}».',
       errorTitleOne: 'No se pudo importar {count} fila:',
       errorTitleMany: 'No se pudieron importar {count} filas:',
       errorTitleFew: 'No se pudieron importar {count} filas:',
@@ -1329,6 +1344,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         'En la moneda en la que gastas ({currency}) debes más de lo que tienes, así que tu patrimonio neto está en otras monedas y varía con sus tipos de cambio.',
       netDebt:
         'En {code} debes más de lo que tienes (una posición de «deuda neta»). Cuando en una moneda tienes más pasivos que activos, el efecto es el contrario: si el {code} se fortalece frente al {currency}, lo que debes aumenta y tu patrimonio neto baja; si el {code} se debilita, tu patrimonio neto sube.',
+      /** After `netDebt`, when amounts are shown: how much a 10% move changes net worth (#972). */
+      netDebtSize:
+        'Si el {code} sube un 10 % frente al {currency}, tu patrimonio neto baja aproximadamente {amount}; si baja un 10 %, sube más o menos lo mismo.',
       elevatedHidden:
         'En lo que se ha compartido, tu posición en {code} es una parte grande del patrimonio neto. Si el {code} sube o baja un 10 % frente al {currency}, tu patrimonio neto sube o baja con él en una cantidad considerable.',
       elevatedShown:
@@ -1677,6 +1695,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       uploadCsvAria: 'Nahrát soubor CSV',
       downloadCsv: 'Uložit řádky jako CSV (k pozdějšímu nahrání)',
       downloadTitle: 'Stáhnout aktiva jako CSV',
+      /** Under the two CSV buttons: what the file is for (#964). `{button}` and `{heading}` are the spreadsheet export's own labels. */
+      csvNote:
+        'Tento soubor CSV slouží k opětovnému nahrání řádků sem a desetinná místa zapisuje s tečkou. Chcete-li čísla otevřít v tabulkovém procesoru, použijte „{button}“ v části „{heading}“.',
       errorTitleOne: '{count} řádek se nepodařilo importovat:',
       errorTitleMany: '{count} řádků se nepodařilo importovat:',
       errorTitleFew: '{count} řádky se nepodařilo importovat:',
@@ -1770,6 +1791,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         'V měně vašich výdajů ({currency}) dlužíte víc, než máte, takže vaše čisté jmění je v jiných měnách a pohybuje se s jejich kurzy.',
       netDebt:
         'V {code} dlužíte víc, než máte (pozice „čistý dluh“). Když máte v nějaké měně víc závazků než aktiv, funguje to obráceně: pokud {code} posílí vůči {currency}, váš dluh roste a čisté jmění klesá; pokud {code} oslabí, čisté jmění roste.',
+      /** After `netDebt`, when amounts are shown: how much a 10% move changes net worth (#972). */
+      netDebtSize:
+        'Pokud {code} vůči {currency} posílí o 10 %, vaše čisté jmění se sníží zhruba o {amount}; pokud o 10 % oslabí, zvýší se zhruba o stejnou částku.',
       elevatedHidden:
         'Vaše pozice v {code} tvoří v tomto sdílení velký podíl čistého jmění. Pokud {code} vůči {currency} posílí nebo oslabí o 10 %, vaše čisté jmění se s ním znatelně zvýší nebo sníží.',
       elevatedShown:
@@ -2077,6 +2101,9 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       uploadCsvAria: 'CSV फाइल अपलोड करा',
       downloadCsv: 'ओळी CSV म्हणून सेव्ह करा (नंतर अपलोड करण्यासाठी)',
       downloadTitle: 'तुमची मालमत्ता CSV म्हणून डाउनलोड करा',
+      /** Under the two CSV buttons: what the file is for (#964). `{button}` and `{heading}` are the spreadsheet export's own labels. */
+      csvNote:
+        'ही CSV फाइल तुमच्या ओळी इथे पुन्हा अपलोड करण्यासाठी आहे, आणि तिच्यात दशांश टिंब (.) वापरून लिहिले जातात. तुमचे आकडे स्प्रेडशीटमध्ये उघडण्यासाठी “{heading}” मधील “{button}” वापरा.',
       errorTitleOne: '{count} ओळ आयात होऊ शकली नाही:',
       errorTitleMany: '{count} ओळी आयात होऊ शकल्या नाहीत:',
       errorTitleFew: '{count} ओळी आयात होऊ शकल्या नाहीत:',
@@ -2161,6 +2188,9 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       functionalDebt:
         'तुमच्या खर्चाच्या चलनात ({currency}) तुमच्याकडे जितके आहे त्यापेक्षा तुमची देणी जास्त आहेत, त्यामुळे तुमची निव्वळ संपत्ती इतर चलनांमध्ये आहे आणि त्यांच्या विनिमय दरांनुसार हलते.',
       netDebt: '{code} मध्ये तुमच्याकडे जितके आहे त्यापेक्षा तुमची देणी जास्त आहेत (“निव्वळ कर्ज” (net debt) स्थिती). एखाद्या चलनात मालमत्तेपेक्षा देणी जास्त असतात तेव्हा परिणाम उलटा होतो: {currency} च्या तुलनेत {code} मजबूत झाले, तर तुमची देणी वाढतात आणि निव्वळ संपत्ती घटते; {code} कमकुवत झाले, तर निव्वळ संपत्ती वाढते.',
+      /** After `netDebt`, when amounts are shown: how much a 10% move changes net worth (#972). */
+      netDebtSize:
+        '{currency} च्या तुलनेत {code} 10% वाढले, तर तुमची निव्वळ संपत्ती साधारण {amount} ने घटते; 10% घटले, तर साधारण तेवढ्यानेच वाढते.',
       elevatedHidden: 'या शेअरमध्ये तुमची {code} स्थिती निव्वळ संपत्तीचा मोठा हिस्सा आहे. {currency} च्या तुलनेत {code} 10% वाढले किंवा घटले, तर तुमची निव्वळ संपत्तीही लक्षणीय प्रमाणात वाढते किंवा घटते.',
       elevatedShown: 'तुमच्या निव्वळ संपत्तीपैकी {pct}% {code} मध्ये आहे. {currency} च्या तुलनेत {code} 10% वाढले किंवा घटले, तर तुमची निव्वळ संपत्ती साधारण {sensitivity}% ने वाढते किंवा घटते.',
       moderateHidden: 'तुमच्या निव्वळ संपत्तीचा मध्यम हिस्सा {code} मध्ये आहे. {currency} च्या तुलनेत {code} 10% वाढले किंवा घटले, तर तुमची निव्वळ संपत्ती {code} मधील हिश्श्याच्या सुमारे एक दशांश इतकी वाढते किंवा घटते.',

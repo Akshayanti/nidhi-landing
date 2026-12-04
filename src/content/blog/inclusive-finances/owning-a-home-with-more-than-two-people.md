@@ -31,8 +31,8 @@ glossary:
     definition: "A non-profit that owns the land while residents own or lease the homes, usually with resale limits that keep them affordable."
 order: 58.6
 companionOf: "unmarried-and-cohabiting-couples"
-pubDate: 2099-01-25
-updatedDate: 2026-10-28
+pubDate: 2026-12-15
+updatedDate: 2026-12-03
 localRules: [property, inheritance, tax]
 level: "inclusive-finances"
 primaryPersona: "eva"
@@ -88,7 +88,7 @@ The two survivors, between them. The first two owners' shares passed to the othe
 
 ## Being on the title and being on the mortgage are separate
 
-The title says who owns the house. The loan says who owes the money. They do not have to match, and the mismatches are where people get hurt. Lenders often limit borrowers to between two and four, and some count only the two highest incomes. Everyone named on the loan owes the whole debt, not a share of it ([joint and several liability](#term-joint-and-several-liability)): if one stops paying, the lender can pursue any of the others for all of it (the [loan terms lesson](/blog/understanding-loan-terms/) covers how mortgages work). And paying is not owning: someone who contributes without being on the loan or the title, as Kai did, carries the cost without the ownership.
+The title says who owns the house. The loan says who owes the money. They do not have to match, and the mismatches are where people get hurt. Lenders often limit borrowers to between two and four, and some count only the two highest incomes. Everyone named on the loan owes the whole debt, not a share of it ([joint and several liability](#term-joint-and-several-liability)): if one stops paying, the lender can pursue any of the others for all of it (the [loan terms lesson](/blog/understanding-loan-terms/) covers how mortgages work). And paying is not owning: someone who contributes without being on the loan or the title, as Kai did, carries the cost without the ownership. The lesson on [owning things jointly](/blog/owning-things-jointly/) works one example through: a flat and its mortgage counted for each owner and for the household.
 
 | On the title | On the loan | Position |
 |---|---|---|

@@ -276,10 +276,16 @@ export function aggregate(
   }
 
   if (!rates) {
-    // No conversion rates available; sort by absolute original amount.
-    positions.sort((a, b) => Math.abs(b.netAmountOriginal) - Math.abs(a.netAmountOriginal));
+    // No conversion rates: the spending currency first, the others in the
+    // order the reader entered them. Amounts in different currencies cannot be
+    // compared without a rate, so no order by size is implied: 1,000,000 yen
+    // was listed above 10,000 euros (#971).
+    positions.sort((a, b) => Number(b.isFunctional) - Number(a.isFunctional));
     for (const pos of positions) {
-      if (!pos.isFunctional) pos.rateUnavailable = true;
+      if (!pos.isFunctional) {
+        pos.rateUnavailable = true;
+        [pos.riskLevel, pos.riskLabel] = unrated(pos.netAmountOriginal);
+      }
       // The spending currency needs no rate: it is the reader's own, with
       // rates or without, never "Low" (#874).
       else [pos.riskLevel, pos.riskLabel] = assessRisk(0, true, pos.netAmountOriginal);
@@ -338,13 +344,17 @@ export function aggregate(
       pos.riskLevel = 'unbanded';
       pos.riskLabel = 'No share to work out';
     }
+    if (pos.rateUnavailable) [pos.riskLevel, pos.riskLabel] = unrated(pos.netAmountOriginal);
   }
 
-  // Sort: functional currency first, then by absolute percentage descending.
+  // Sort: the spending currency first, then by the size of the converted
+  // amount. With net worth above zero that is the order of the shares. With
+  // nothing left after debts every holding's share is 0, and by share a
+  // holding of 1,000,000 was listed below a debt of 50 (#971).
   positions.sort((a, b) => {
     if (a.isFunctional && !b.isFunctional) return -1;
     if (!a.isFunctional && b.isFunctional) return 1;
-    return Math.abs(b.pctOfTotal) - Math.abs(a.pctOfTotal);
+    return Math.abs(b.netAmountFunctional) - Math.abs(a.netAmountFunctional);
   });
 
   return {
@@ -443,6 +453,16 @@ function assessRisk(
     if (absPct < t.maxPct) return [t.level, t.label];
   }
   return ['elevated', 'Elevated exposure'];
+}
+
+/**
+ * The band of a currency with no rate: none. Its size in the spending currency
+ * is not known, so "low exposure" at a share of 0 said something nobody had
+ * worked out, and it may be most of what the reader has (#931). A debt is
+ * still a debt: that is told by its sign, with a rate or without.
+ */
+function unrated(netAmountOriginal: number): [RiskLevel, string] {
+  return netAmountOriginal < 0 ? ['net-debt', 'Net debt in this currency'] : ['unbanded', 'No share to work out'];
 }
 
 // ---------------------------------------------------------------------------

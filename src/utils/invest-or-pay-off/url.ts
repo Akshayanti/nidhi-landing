@@ -76,6 +76,11 @@ const RETURN_BY_CODE: Record<string, ReturnChoice> = { c: 'cautious', h: 'histor
 const HORIZON_CODES: Record<Horizon, string> = { payoff: 'p', plus5: '5', plus10: '0' };
 const HORIZON_BY_CODE: Record<string, Horizon> = { p: 'payoff', '5': 'plus5', '0': 'plus10' };
 
+/** What a table of codes holds for `code`, and nothing for a name every object has ("toString"). */
+function own<T>(table: Record<string, T>, code: string | null): T | undefined {
+  return code !== null && Object.hasOwn(table, code) ? table[code] : undefined;
+}
+
 /** The tool's own address, for the nav, the hub, the home page and its lesson. */
 export const INVEST_OR_PAY_OFF_URL = '/free/invest-or-pay-off/';
 
@@ -170,11 +175,11 @@ export function decodeState(search: string): ToolState | null {
     relief: round2(clamp(num('l', DEFAULTS.relief), 0, 100)),
     country: /^[A-Z]{3}$/.test(country) ? country : DEFAULTS.country,
     inflation,
-    returns: RETURN_BY_CODE[p.get('s') ?? ''] ?? DEFAULTS.returns,
+    returns: own(RETURN_BY_CODE, p.get('s')) ?? DEFAULTS.returns,
     ownReturn: round2(clamp(num('o', DEFAULTS.ownReturn), -99.99, MAX_INFLATION)),
     feePct: round2(clamp(num('f', DEFAULTS.feePct), 0, MAX_FEE_PCT)),
     gainsTax: round2(clamp(num('t', DEFAULTS.gainsTax), 0, 100)),
-    horizon: HORIZON_BY_CODE[p.get('h') ?? ''] ?? DEFAULTS.horizon,
+    horizon: own(HORIZON_BY_CODE, p.get('h')) ?? DEFAULTS.horizon,
     todayAt: p.get('a') === 'e' ? 'end' : DEFAULTS.todayAt,
   };
 }

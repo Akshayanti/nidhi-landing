@@ -196,7 +196,7 @@ A priority framework commonly used in personal finance literature:
 6. **Medium-term goals.** House deposit, specific life events
 7. **Short-term discretionary goals.** Travel, lifestyle, hobbies
 
-This is an illustrative framework: the exact ordering depends on your situation, including liquidity, taxes, any match terms and what each debt costs. The [invest or pay off debt lesson](/blog/invest-or-pay-off-debt/) sets out the same order for debts in more detail. High-interest debt usually wins against investing. Medium-term goals sometimes jump ahead of full retirement contributions if a specific life event is coming. The *principle* is that priorities come from maths and timelines, not from whichever goal currently feels most exciting.
+This is an illustrative framework: the exact ordering depends on your situation, including liquidity, taxes, any match terms and what each debt costs. A later lesson on investing or paying off debt sets out the same order for debts in more detail. High-interest debt usually wins against investing. Medium-term goals sometimes jump ahead of full retirement contributions if a specific life event is coming. The *principle* is that priorities come from maths and timelines, not from whichever goal currently feels most exciting.
 
 ## The "number and a date" check
 
