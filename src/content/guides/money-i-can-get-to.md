@@ -19,27 +19,28 @@ taskTime: "about 20 minutes"
 form: steps
 steps:
   - action: "List every place that holds your money, with today's amount."
-    why: "Everyday accounts, savings accounts, cash at home, fixed-term and notice accounts, investments, a pension. An account in two names is listed with a note of who else can take money out of it."
-    caution: "Money you could borrow, such as an unused overdraft or a card limit, isn't yours and isn't on this list."
-  - action: "Beside each, write how soon the money could be in your everyday account."
+    why: "Everyday accounts, savings accounts, cash at home, fixed-term accounts (money left for a set time, such as a year), notice accounts (money paid out a set number of days after you ask), investments, a pension, and a home or other property you own. An account in two names is listed with a note of who else can take money out of it."
+    caution: "Money you could borrow, such as an unused overdraft (an amount the bank lets your account go below zero) or a card limit, isn't yours and isn't on this list."
+  - action: "Beside each, write how soon the money could be in your everyday account or in your hand."
     why: "The account's terms say this: instantly, after a transfer of a day or two, after a notice period, at the end of a fixed term, or only from a set age. Investments usually take a few days after a sale. Where you can't find the answer, write \"to ask\" and leave the time open."
     example: "A notice account that asks for 30 days' notice is written as \"30 days\", even though the money is yours today."
   - action: "Write what taking it out would cost."
-    why: "Some money arrives whole. Other money can be reached early at a price: interest given up on a fixed term, a penalty, tax, or a sale at whatever the price is that day. An amount whose value on the day is unknown is marked as an estimate."
+    why: "Some money arrives whole. Other money can be reached early at a price, and some not until its term ends: interest given up on a fixed term, a penalty, tax, or a sale at whatever the price is that day. An amount whose value on the day is unknown is marked as an estimate."
     caution: "Daily limits on transfers and cash withdrawals, weekends and public holidays can slow down even an instant account. Your bank's terms give its limits."
   - action: "Add up by time."
-    why: "One total for today, one for within a week, one for later, one for money that can't be reached for now. Each amount is counted once, under the earliest time it arrives whole."
+    why: "One total for today, one for within a week, one for later, and one for money that can't be reached for now. Each amount is counted once. Money that can come out early only at a cost goes under the time it arrives without that cost. An amount whose value on the day is unknown is counted as an estimate."
+    example: "In the table below: €1,200 today, €3,000 plus about €4,000 within a week, €2,000 in June, and €9,000 not for now."
 visual:
   kind: table
-  caption: "A made-up example. The amounts add up to €19,200; €4,200 of that could be spent within two days at its full value."
+  caption: "A made-up example. The amounts add up to €19,200; €4,200 of that could be spent within a week at a known value; the fund could add about €4,000, at whatever its price is that day."
   columns: ["Where", "Amount", "How soon", "What it costs to take out"]
   rows:
     - ["Everyday account", "€1,200", "Today", "Nothing"]
     - ["Savings account", "€3,000", "1 to 2 days", "Nothing"]
     - ["Fixed-term account", "€2,000", "June, or sooner at a cost", "Interest given up if taken early"]
-    - ["Index fund", "€4,000 (estimate)", "A few days", "The price on the day; tax may be due"]
+    - ["Investment fund", "€4,000 (estimate)", "A few days", "The price on the day; tax may be due"]
     - ["Workplace pension", "€9,000", "Not before pension age", "Can't be reached for now"]
-  total: ["Within two days, at full value", "€4,200", "", ""]
+  total: ["Within a week, at a known value", "€4,200", "", ""]
 stopHere: "You have a list of where your money is, how soon each amount could be spent and what reaching it would cost, with a total for each stretch of time."
 template:
   title: "Money I can get to, and when"

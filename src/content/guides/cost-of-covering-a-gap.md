@@ -2,12 +2,12 @@
 slug: "what-would-covering-this-months-gap-cost"
 title: "What would it cost to cover this month's gap from savings or by borrowing?"
 seoTitle: "What covering this month's gap would cost"
-description: "For each source you have, multiply the gap by its yearly rate and by the months until it's repaid, divided by 12. €300 for three months at 19% costs about €14."
+description: "For each source, multiply the gap by its yearly rate and by the months until it's repaid, then divide by 12. Beside each price, write the cost that isn't a number."
 outcome: "A price beside each source you could use to cover a gap you've already measured, with unknown prices marked as unknown."
 group: month
 answer:
-  - "For each source you actually have, multiply the gap by the source's yearly rate, then by the number of months until the money is back, and divide by 12."
-  - "€300 carried on a card at 19% a year for three months costs about €14. The same €300 taken from savings that earn 2% costs about €1.50 of interest not earned."
+  - "For each source you actually have, multiply the gap by the source's yearly rate, then by the number of months until the money is back, and divide by 12. Then add any fee."
+  - "€300 taken for three months from savings that earn 2% costs about €1.50 of interest not earned. The same €300 carried on a card at 19% a year costs about €14."
   - "Interest is one cost among several. Each source also has a cost that isn't a number, and some prices can't be known until you ask."
 scope:
   can: "Put an approximate price on covering one known gap from each source open to you, over a period you choose."
@@ -23,25 +23,25 @@ steps:
     why: "The price depends on both. The time is your own estimate: what next month and the ones after could spare."
     example: "A gap of €300, put back over three months."
   - action: "List the sources you really have, in any order."
-    why: "Slack in the everyday account, savings, more time from whoever is owed, a card, an overdraft, family or friends, something to sell or borrow against. A source you don't have, or wouldn't use, stays off the list."
+    why: "Spare money in the everyday account, savings, more time from whoever is owed, a card, an overdraft, family or friends, something to sell or borrow against. A source you don't have, or wouldn't use, stays off the list."
   - action: "Find each source's yearly rate and any fee."
-    why: "Savings: the interest rate they earn. A card or overdraft: the yearly rate in its terms, and any fee for going below zero without an arrangement. Where the price is unknown or set case by case, write \"to ask\" and leave it unknown: a guess here looks more certain than it is."
+    why: "Savings: the interest rate they earn, and any charge for taking money out of a fixed-term account early. A card or overdraft: the yearly rate in its terms, and any fee for going below zero without agreeing it with the bank first. Where the price is unknown or set case by case, write \"to ask\" and leave it unknown: a guess here looks more certain than it is."
   - action: "Work out the interest: gap × yearly rate × months ÷ 12."
-    why: "It's an approximation that assumes the whole amount is out for the whole time. Paying back in parts costs less; interest added to the balance each month costs slightly more."
-    example: "€300 × 19% × 3 ÷ 12 = €14.25, about €14."
-    caution: "A card repaid in full by its due date often charges no interest on purchases, on many cards only if the last statement was also paid in full, and never on cash withdrawals."
+    why: "It's an approximation that assumes the whole amount is out for the whole time. Paying back in parts costs less; interest added to the balance each month costs slightly more. Any fee from step 3 is added to the interest: together they are the price."
+    example: "€300 × 0.19 × 3 ÷ 12 = €14.25, about €14 (19% is 0.19)."
+    caution: "A card repaid in full by its due date often charges no interest on purchases, on many cards only if the last statement was also paid in full. Cash taken out on a card usually costs interest from the day it's taken, often with a fee as well, even when the card is repaid in full."
   - action: "Write the other cost beside each one."
-    why: "Savings used are a thinner cushion until rebuilt. A card balance competes with next month's spending. Money from family rests on the relationship. Something pledged can be lost. These don't reduce to a number, and they belong beside the number."
+    why: "Savings used are a thinner cushion until rebuilt. A card balance competes with next month's spending. Money from family rests on the relationship. Something used as security for a loan, such as a pawned item, can be lost. These don't reduce to a number, and they belong beside the number."
 visual:
   kind: table
-  caption: "A made-up example for a gap of €300 over three months. The rows are in no particular order, and the rates are examples: yours are in your own terms."
+  caption: "A made-up example for a gap of €300 over three months. The rows are in no particular order, and the rates are examples: yours are in your own terms. The row for a card repaid in full assumes it's repaid by the due date, a few weeks on."
   columns: ["Source", "Yearly rate", "€300 for three months", "What else it costs"]
   rows:
     - ["Savings", "2% earned", "About €1.50 not earned", "A thinner cushion until it's rebuilt"]
-    - ["Card, repaid in full by the due date", "none charged", "Often nothing", "Only works if next month can repay it"]
-    - ["Card, carried", "19%", "About €14", "The balance competes with next month's spending"]
-    - ["Overdraft", "to ask", "Unknown until asked", "Going below zero without an arrangement usually costs more"]
-    - ["A bill paid later, by arrangement", "none, or a fee", "Often nothing", "Has to be asked for, ideally before the due date"]
+    - ["Card, repaid in full by the due date", "none charged", "Often nothing", "Next month has to repay it"]
+    - ["Card, carried", "19%", "About €14", "Competes with next month's spending"]
+    - ["Overdraft", "to ask", "Unknown until asked", "Costs more if not agreed with the bank first"]
+    - ["A bill paid later, by arrangement", "none, or a fee", "Often nothing", "Asked for, ideally before the due date"]
 stopHere: "You have an approximate price, and the cost that isn't a number, beside each source you could use, and you know which prices you still have to ask for."
 template:
   title: "What covering a gap would cost"

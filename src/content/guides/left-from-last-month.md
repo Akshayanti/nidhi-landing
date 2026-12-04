@@ -22,24 +22,24 @@ steps:
     why: "Pay as it reached the account, and anything else that came in for you to keep: benefits, a refund of an earlier cost, side income. Use the calendar month or your pay month, and keep to the same one throughout."
     caution: "Borrowed money, and transfers in from your own savings, aren't income. They're left out here and show up in the check in step 4."
   - action: "Add up what went on bills, spending and debt payments."
-    why: "Everything that left your accounts and didn't stay yours: rent, bills, shopping, cash taken out, loan and card payments. Statement totals do most of the work."
-    caution: "Purchases on a credit card count in the month they're made. If you add them, leave out the payment to the card itself, or the same spending is counted twice."
+    why: "Everything that left your accounts and didn't stay yours: rent, bills, shopping, cash taken out, loan payments, and purchases made on a credit card. Statement totals do most of the work."
+    caution: "Count credit card purchases in the month they're made, with any interest or fees the card charged, and leave out the payment to the card itself, or the same spending is counted twice."
   - action: "Subtract. Then note where the difference is."
     why: "Income minus what went out is what the month left. Part of it may have moved to savings or investments on payday; the remainder is still in the everyday account."
-    example: "€2,160 in, €1,880 out: €280 left. €100 went to savings on payday, and €180 is still in the account."
+    example: "€2,160 in, €1,880 out: €280 left. €100 went to savings on payday, and €180 is still in the account. The lesson on leftover money calls only that €180 leftover: the part that remains after planned saving."
   - action: "Check it against your balances."
-    why: "Add up how much each of your accounts changed between the first and last day of the month, and subtract any rise in what you owe on cards. The total should match what was left. A mismatch usually points at something missed: cash, a forgotten account, a payment counted twice, or money borrowed."
+    why: "Add up how much each of your accounts changed between the first and last day of the month, and subtract any rise in what you owe on cards. The total should match what was left. A mismatch usually points at something missed: cash, a forgotten account, a payment counted twice, or money borrowed. For an investment account, count what you paid in, not its change in value, and count interest added to savings as income in step 1."
     example: "Everyday account from €400 to €580, up €180. Savings up €100. Card balance unchanged. Together €280."
 visual:
   kind: table
   caption: "A made-up example for one month."
-  columns: ["Line", "Amount", "How it's worked out"]
+  columns: ["What", "Amount", "How it's worked out"]
   rows:
     - ["Income that arrived", "€2,160", "From the statement"]
     - ["Bills, spending and debt payments", "€1,880", "From the statements"]
     - ["Left from the month's income", "€280", "€2,160 − €1,880"]
-    - ["Moved to savings on payday", "€100", "Part of the €280"]
-    - ["Still in the everyday account", "€180", "Part of the €280"]
+    - ["Of that, moved to savings on payday", "€100", "Part of the €280"]
+    - ["Of that, still in the everyday account", "€180", "Part of the €280"]
     - ["Check: change in all balances", "€280", "€180 + €100"]
 stopHere: "You know what last month's income left, where that money is now, and that the figure agrees with your balances."
 template:
@@ -51,7 +51,7 @@ dependsOn:
   - "Whether the month was a typical one. A yearly bill or a one-off payment makes a single month a poor guide; several months side by side say more."
   - "How steady your income is. With uneven income, a good month's surplus may be what covers a thin one."
   - "What the debt payments were. A payment that only covers interest leaves the debt where it was."
-  - "A negative figure: the month cost more than it brought in, and the difference came from savings or borrowing."
+  - "A negative figure: the month cost more than it brought in, and the difference came from the account's own balance, from savings or from borrowing."
 lessons: ["cash-flow-101", "where-leftover-money-goes", "budgeting"]
 related: ["will-my-money-last-until-payday", "how-do-i-work-out-a-month-of-essential-costs", "what-is-the-monthly-equivalent-of-a-yearly-bill"]
 references:
