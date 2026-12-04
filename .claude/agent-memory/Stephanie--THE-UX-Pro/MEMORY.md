@@ -1,47 +1,9 @@
-- [Contrast audit pitfalls](contrast-audit-pitfalls.md) — color-mix parses as color(srgb), 1.5px borders render 1px, sr-only false overlaps, dark level-5 number
-- [Dark-mode deep-blue flip](dark-mode-deep-blue-flip.md) — deep-blue token turns light in dark mode; white-on-deep-blue fills fail (~1.7:1)
-- [Full audit Nov 2026](full-audit-2026-11.md) — recurring causes found (white on flipped fills, colour-only links, placeholders, live regions) and what was sound
-- [Tool redesign review Nov 2026](tool-redesign-review-2026-11.md) — self-removing buttons drop focus, folds hiding errors, half-filled state words, .btn size overrides
-- [Loan steps review Nov 2026](loan-steps-review-2026-11.md) — mixed plain/multi-line cells, weight mismatch, large-text grid overlap, fold-open vs template
-- [UI review 12 Nov 2026](ui-review-2026-11-12.md) — fixed 60px scroll-padding vs wrapped header, dialog focus scroll, disabled primary, phone tabs at 200%
-- [Negative net worth review 12 Nov](negative-networth-review-2026-11-12.md) — redacted links skip noShares, chart vs card %, badge 6.9:1, band words vs FAQ
-- [One look review 12 Nov](one-look-review-2026-11-12.md) — late CSS block keeps old flex:1 1 0 on tabs (mid-word breaks), Returns overlap at 200%, fill 1.05:1
-- [A11y statement review 12 Nov](a11y-statement-review-2026-11-12.md) — barrier list drifts (#486, #403 wrong evidence, #491 missing); re-run repros; Devanagari line-height; no-switch decision
-- [Tool page shell 14 Nov](tool-page-shell-review-2026-11-14.md) — #594/#595 shell: fixes verified, one focus style, unnamed notes aside, servers rebuilt mid-review
-- [Share link review 14 Nov](share-link-review-2026-11-14.md) — #601: swap label top-aligned, CSS order vs tab order, nw dialog steals focus on copy
-- [Links underlined 14 Nov](links-underlined-review-2026-11-14.md) — #628: rule is (0,1,2) despite :where; navs are link-only; colour-only link scan recipe
-- [Contrast PR 14 Nov](contrast-pr-review-2026-11-14.md) — #629: placeholders fixed; newsletter box focus rings 1.07:1 light on callout blue; en search hint cut at 375
-- [Forms PR 14 Nov](forms-pr-review-2026-11-14.md) — #630: aria-disabled sending verified; group name = description; faded Change it vs "nothing fades"; safe form-test recipe
-- [Phone pass Nov 2026](phone-pass-2026-11.md) — touch, hydration, print, forced-colour and email causes; emulation pitfalls (smooth scroll, font flags, widened viewport)
-- [Announcements review 20 Nov](announce-review-2026-11-20.md) — spoken abbreviations (es "a.", cs "měs.."), right-aligned long hints, overridden section fill, live-region log recipe
-- [Large text review 17 Nov](large-text-review-2026-11-17.md) — #667: .btn em padding causes letter breaks at 400%; fitted amounts smaller than labels; old-vs-new via addStyleTag
-- [PR #752 review 21 Nov](pr752-review-2026-11-21.md) — px hero breakpoint hides h1/button at 150%+ laptop; loan split table loses rows; no-sandbox preload recipe
-- [Post-merge #746/#748 21 Nov](postmerge-746-748-2026-11-21.md) — sticky header + cookie sheet leave 1-24% at 400% laptop; smooth-scroll and body-transition probe traps
-- [PR #764 review 21 Nov](pr764-review-2026-11-21.md) — static header voids z-index: cookie sheet covers phone menu; "Sure" 310px in 256px sheet; audit needs --banner
-- [Tokens PR #754 21 Nov](tokens-pr754-review-2026-11-21.md) — scoped `.privacy-container p` beats global .eyebrow; lesson "All terms" sideways at 300-400%
-- [Minus sign review 24 Nov](minus-sign-review-2026-11-24.md) — NVDA reads "CHF-1"/"-₹1" as positive; spoken total formatted apart; invest tool 25 Nov leftovers; preview recipe
-- [Numbers review 25 Nov](numbers-review-2026-11-25.md) — −0 left in pct/report cells; compact path is any non-en currency locale; tests via tsx
-- [PR #772 review 22 Nov](pr772-review-2026-11-22.md) — pre-paint swap blanks card if module fails; moved content loses phone floor; pill squeezes titles at 400%
-- [Timing review 25 Nov](timing-review-2026-11-25.md) — quiet={!hydrated} misses late history (non-default country link still announced); scratch probe recipe
-- [LinkField review 25 Nov](linkfield-review-2026-11-25.md) — e51afdc: uncontrolled share box safe (layout effect before focus); refusedOld copy; plain privacy bullets
-- [Hero + sticky cookie answers 25 Nov](hero-cookie-sticky-review-2026-11-25.md) — pinning and 39dvh only at ~100-175% on phones (rem guard); #769 unchanged; planner focus partly under sheet at 400%
-- [Loan rate change review 26 Nov](loan-rate-change-review-2026-11-26.md) — required box vs FAQ; error far above fold; comma-decimal lump month; orphaned "*" at 400%
-- [Inflation month review 25 Nov](inflation-month-review-2026-11-25.md) — legend lacked the month despite brief; 12k px answer at 400%; hi/mr desc postposition clash
-- [Number edges review 27 Nov](number-edges-review-2026-11-27.md) — flat 0% sentences, U+2212, nw zero; real-data probe countries; rates intercept recipe
-- [Loan links and notes 27 Nov](loan-links-notes-review-2026-11-27.md) — NBSP mark still drops alone at 400%/320 (emergency breaks); damaged-link view sound; probe recipe
-- [Number edges round 2 27 Nov](number-edges-round2-2026-11-27.md) — 2-sig-fig amounts per locale via one Intl call; #887 donut empty state; straddling-10 ranges
-- [Old-anchor spans 27 Nov](old-anchor-spans-review-2026-11-27.md) — span at heading end lands mid-heading; dt span loses :target/scroll-margin; worktree dev islands 403
-- [Tool loose ends 27 Nov](toolcode-loose-ends-review-2026-11-27.md) — c3012bf: arrived ? marks all required boxes with one "This value" message; useChartRem flushSync untested
-- [Site pages a11y 27 Nov](sitepages-review-2026-11-27.md) — email label 1.87:1 on blue boxes; #841 still letter-breaks; dead :has padding; Chrome socket path symlink
-- [Tools a11y 28 Nov](toolsa11y-review-2026-11-28.md) — loan chart ring clipped by scroller (pre-existing); export stack <640 already on main; guide notes disc column
-- [Share cards + signs 28 Nov](share-cards-signs-review-2026-11-28.md) — e905ee9: sharedSigns sound in all currencies; card teal 7.6:1, guide footer collision, empty tool card
-- [Barrier trim 28 Nov](a11y-barriers-trim-2026-11-28.md) — works.keyboard pointer reworded; no empty-list guard yet; read a whole changes item before calling one missing
-- [Info load review 29 Nov](info-load-review-2026-11-29.md) — uses list pushes first field below fold (nw, loan, inflation); open caveat walls; MC can't-see pattern; probe recipe
-- [Sign-up pass sign-off 29 Nov](signup-pass-signoff-2026-11-29.md) — first fields now on screen; lang="en" link holds translated "(read)"; theme key nidhi-theme-mode
-- [Newsletter panel 29 Nov](newsletter-panel-review-2026-11-29.md) — tint drops teal to 4.82 dark, danger 4.98 light; stray } after removed @media; endpoint intercept
-- [Balance chart controls 2 Dec](balance-chart-controls-review-2026-12-02.md) — #950: native disabled at ends closes read-out; readout dd nowrap sideways at 200% phone; CDP hides aria-valuetext
-- [Fold headings #951 2 Dec](fold-headings-review-2026-12-02.md) — overlay summary sound; fit-content uses fold jumps on open; AT activate on heading doesn't toggle; headless hover/forced traps
-- [PR #977 review 3 Dec](pr977-review-2026-12-03.md) — card amounts signed since 4 Dec (owner); 14px secondary text; shared-link and large-text probe recipe
-- [A11y page currency 2 Dec](a11y-page-currency-2026-12-02.md) — after #944 page still true; heading-in-summary spread (unverified); charts keyboard line literal for loan/MC only
-- [How-to second set 4 Dec](howto-second-set-review-2026-12-04.md) — template headers letter-break at 400% (body anywhere); print widths by header; audit --path on guides
-- [How-to third set 4 Dec](howto-third-set-review-2026-12-04.md) — percent steps lack ×100; step bands vs example total; jargon before definition; snippet leads with borrowing
+- [Review method](review-method.md): check claims not briefs, sibling paths, computed styles, moving trees; what the audit and source-only reviews miss
+- [Probe recipes](probe-recipes.md): puppeteer, servers and state on this machine; headless traps (smooth scroll, dark default, hover, worktree hydration)
+- [Contrast and colour](contrast-and-colour.md): dark-mode deep-blue flip, tints lowering teal and danger, white-text box children, measuring traps
+- [Large text and layout](large-text-and-layout.md): em padding, px breakpoints, nowrap cells, static header vs z-index, cookie sheet room, first-screen load
+- [Focus and announcements](focus-and-announcements.md): self-disabling buttons drop focus, late async vs quiet on load, spoken abbreviations, lang wrappers, fold headings
+- [Numbers and amounts](numbers-and-amounts.md): NVDA hyphen vs U+2212, sign and rounding fixes miss siblings, compact path, locale digits
+- [Guides and site copy](guides-and-site-copy.md): worked-example counting, × 100, jargon order, print widths, Accessibility page and catalog traps
+- [Tool specifics](tool-specifics.md): loan defaults and error placement, chart read-out, inflation join note, net worth zero state
+- [Standing decisions](standing-decisions.md): owner and council calls not to report again (amount size, non-modal sheet, signed cards, 14px notes)

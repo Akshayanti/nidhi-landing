@@ -1,0 +1,33 @@
+---
+name: probe-recipes
+description: Puppeteer and server recipes that work on this machine, and headless traps that give wrong numbers (smooth scroll, dark default, hover, forced colours, worktree hydration)
+metadata:
+  type: reference
+---
+
+**Running things**
+- Every run in a `systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 timeout N` scope (CLAUDE.md). `npx astro dev --port N` and `astro preview` daemonise and leave the scope, so the cap does not hold on the server: say so, and kill only the pid you started (it prints it; `pkill -f` can exit the calling shell with 144 and can hit other sessions). Never wait on `pgrep -f audit-text-size`: other sessions run it too.
+- A dev server may already run for a worktree (`astro dev` refuses a second and names its port): use it.
+- In `.claude/worktrees/*` checkouts whose node_modules resolve into another worktree, `astro dev` 403s `/@fs/` and islands never hydrate. Build to `dist` and use `astro preview`, or inject strings into SSR markup.
+- The dev server lists unpublished lessons; compare with main using published ones. Dev pages show a "Dev only: waitlist count" line and the Astro toolbar: ignore both.
+
+**Puppeteer**
+- Import: `createRequire('<repo>/package.json')('puppeteer')`, or the absolute path `node_modules/puppeteer/lib/puppeteer/puppeteer.js`, so scripts can live in the scratchpad. Needs `--no-sandbox`: for the audit, preload a module that wraps `puppeteer.launch` (`node --import <preload> scripts/audit-text-size.mjs`), never edit the script.
+- Chrome fails "Socket path too long" with a profile under the scratchpad: symlink a short path in `/tmp/claude-1000/` and set `TMPDIR` to it.
+- Text size: CDP `Page.setFontSizes` (standard 64 = 400%). Element screenshots after it can come out blank: trust measurements.
+- Before load (evaluateOnNewDocument): `nidhi-cookie-consent` = declined (or the banner takes focus), `nidhi-theme-mode`, `nidhi-reading-progress` (array of row ids). Also emulate `prefers-color-scheme`: headless defaults to dark even with `data-theme="light"`.
+- Emulate `prefers-reduced-motion: reduce` or use `behavior:'instant'`: html has smooth scroll and focus-scroll measurements read mid-animation (first try showed 38 of 39 targets "hidden"). Body has a background transition: read page colour from a probe element.
+- Headless traps: `(hover: hover)` is false; forced-colors emulation flips the media query but does not repaint computed colours; `goto` to the same path with a new hash is a same-document navigation; shot scripts that open every `<details>` also open the language picker.
+- Typing into `LocaleNumberInput`: focus, Ctrl+A, type. Triple-click appends.
+- Live regions: a MutationObserver on `[aria-live],[role=status],[role=alert]` logging text with timestamps; it misses an inserted `role=alert` node unless observing its parent.
+- Hide elements with addStyleTag (a Bash command containing `.remove()` trips the rm safety check). Compare old vs new CSS by injecting the old rule, not by stashing.
+- Sideways-scroll culprit: list the deepest elements with right edge past `clientWidth`, filtering the sticky header. SVG text past the edge inside self-scrolling figures is not a culprit. Mid-word breaks: `Range.getClientRects` per word (split on hyphens first) or per child node.
+- `getComputedStyle` returns `color(srgb r g b)` for `color-mix()` tokens: scale by 255, a naive rgb regex reads near-black.
+
+**Driving state**
+- Net worth rates: intercept `api.frankfurter.dev` and answer with CORS headers; abort it for the no-rates path. Tool state from tsx (`encodeFullData`, `encodeShared`), opened after `#`.
+- Newsletter and form states: `PUBLIC_NEWSLETTER_ENDPOINT` is a `.invalid` host locally; intercept the POST (500 for error, `{"ok":true}` for success).
+- Probe a component without touching the tree: copy a committed test with `git show`, make imports absolute, run `npx tsx --test --test-name-pattern=PROBE <file>` from the worktree. Unit tests are node:test via tsx, not vitest. tsx scripts need `.mts` for top-level await. Format checks are one Intl call per locale, no server.
+- Hub and lesson search: a fresh page per query (retyping concatenates). The index is English only; "money" is a stop word except when it is the whole query (`TOPIC_ALONE` in `siteSearch.ts`, which also maps dinero, peníze and the hi/mr words to it).
+
+Related: [[review-method]].
