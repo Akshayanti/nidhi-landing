@@ -279,15 +279,30 @@ jobs:
           github.event.inputs.skip_bounce_scan != 'true'
         run: |
           set -euo pipefail
-          TS=$(date +%s)
-          SIG=$(printf 'scan_bounces:%s' "$TS" \
-                | openssl dgst -sha256 -hmac "$NEWSLETTER_HMAC_SECRET" \
-                | awk '{print $NF}')
           SEP='?'
           case "$NEWSLETTER_ENDPOINT" in *\?*) SEP='&' ;; esac
-          URL="${NEWSLETTER_ENDPOINT}${SEP}action=scan_bounces&ts=${TS}&sig=${SIG}"
           echo "Scanning bounces…"
-          RESP=$(curl -sSL --max-time 120 "$URL" || true)
+          # Up to three tries, while the answer is not the script's JSON:
+          # now and then Google's endpoint returns nothing before the time
+          # limit (five alerts from Nov 17 to Dec 3, 2026, each with the
+          # send itself fine). A JSON answer, ok or not, ends the loop, so
+          # a fault the script reports that way alerts at once. An error
+          # the script catches comes back as a page, not JSON (doGet in
+          # newsletter.gs): it is tried again like no answer, and alerts
+          # if all three tries end that way. The scan is safe to repeat,
+          # and each try is signed with its own time.
+          RESP=''
+          for attempt in 1 2 3; do
+            TS=$(date +%s)
+            SIG=$(printf 'scan_bounces:%s' "$TS" \
+                  | openssl dgst -sha256 -hmac "$NEWSLETTER_HMAC_SECRET" \
+                  | awk '{print $NF}')
+            URL="${NEWSLETTER_ENDPOINT}${SEP}action=scan_bounces&ts=${TS}&sig=${SIG}"
+            RESP=$(curl -sSL --max-time 120 "$URL" || true)
+            case "$RESP" in '{'*) break ;; esac
+            echo "::warning title=Bounce scan::Try ${attempt} of 3 got no JSON answer from the script."
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
           echo "Response: $RESP"
           # The step itself never fails, so the steps after it always run;
           # it says how it went in `ok`, and the alert and the last step
@@ -310,7 +325,16 @@ jobs:
           set -euo pipefail
           SEP='?'
           case "$NEWSLETTER_ENDPOINT" in *\?*) SEP='&' ;; esac
-          RESP=$(curl -sSL --max-time 60 "${NEWSLETTER_ENDPOINT}${SEP}action=health" || true)
+          # Up to three tries, while the answer is not the script's JSON
+          # (see the bounce scan above). A JSON answer that is not ok is a
+          # fault the health check found, and alerts at once.
+          RESP=''
+          for attempt in 1 2 3; do
+            RESP=$(curl -sSL --max-time 60 "${NEWSLETTER_ENDPOINT}${SEP}action=health" || true)
+            case "$RESP" in '{'*) break ;; esac
+            echo "::warning title=Health check::Try ${attempt} of 3 got no JSON answer from the script."
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
           echo "Response: $RESP"
           if echo "$RESP" | grep -q '^{"ok":true'; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
