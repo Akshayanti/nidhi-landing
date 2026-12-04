@@ -57,7 +57,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
         text: {
           en: "On the net worth calculator, the card for a currency in which you owe more than you hold now shows a minus sign before its amount, as the total already does.",
           hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आपकी बकाया रकम आपके पास मौजूद रकम से ज़्यादा है, उस मुद्रा के कार्ड पर अब रकम के आगे माइनस का निशान दिखता है, जैसा कुल रकम में पहले से दिखता है।",
-          es: "En la calculadora de patrimonio neto, la tarjeta de una moneda en la que debes más de lo que tienes muestra ahora un signo menos delante del importe, como ya hace el total.",
+          es: "En la calculadora de patrimonio neto, la tarjeta de una moneda en la que debes más de lo que tienes muestra ahora un signo menos delante de la cantidad, como ya hace el total.",
           cs: "V\u00a0kalkulačce čistého jmění teď karta měny, ve které dlužíte víc, než máte, ukazuje před částkou znaménko minus, stejně jako už dřív celkový součet.",
           mr: "निव्वळ संपत्ती कॅल्क्युलेटरमध्ये, ज्या चलनात तुमच्याकडे असलेल्या रकमेपेक्षा तुमची देणी जास्त आहेत, त्याच्या कार्डावर रकमेच्या आधी आता उणे चिन्ह दिसते, जसे एकूण रकमेत आधीपासून दिसते.",
         },
