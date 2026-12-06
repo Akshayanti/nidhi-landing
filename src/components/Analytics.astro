@@ -165,8 +165,8 @@ const clickLabels = { exact, prefixes };
     // An answer given, or withdrawn, before the SDK finished loading could
     // not be applied by the banner (the pre-load stub has no set_config), so
     // apply the current one here, both ways. consentRuntime.js also keeps
-    // heatmaps off while the learning path's level helper is open, so no
-    // click position shows which answer was picked (LearnHome.tsx).
+    // heatmaps off on the lesson finder and the level check, so no click
+    // position shows which answer was picked (LessonFinderPage.astro).
     loaded: function() {
       window.nidhiConsent.apply();
     },

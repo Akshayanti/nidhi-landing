@@ -1,18 +1,17 @@
 /**
- * The level helper's ideas: four per ladder level, each taught by one lesson.
+ * The level check's ideas: four per ladder level, each taught by one lesson.
  *
  * This list is build-time only. It names lessons in every level, including
- * levels whose lessons are still held back, so it must never be imported by
- * the page's script (in `src/components/LearnHome.astro`): whatever a script
- * imports is shipped to every reader, published or not (#464). The page
- * (`src/layouts/BlogIndex.astro`) picks the ideas of the levels that are fully
- * published with `conceptsFor` and writes only those into the page's data.
- * `levelHelper.test.ts` fails if the script imports this module.
+ * lessons still held back, so it must never be imported by a script a page
+ * ships: whatever a script imports is sent to every reader, published or not
+ * (#464). The page (`src/components/pages/LevelCheckPage.astro`) picks the
+ * ideas whose lesson is published with `conceptsFor` and renders only those.
+ * `levelCheck.test.ts` fails if a shipped script imports this module.
  *
  * The words a reader sees for each idea are in the catalog under
  * `blogIndex.island.concepts`; only structure lives here.
  */
-import type { Concept } from './levelHelper.ts';
+import type { Concept } from './levelCheck.ts';
 
 export const CONCEPTS: Concept[] = [
   { id: 'net-worth', level: 'discovery', slug: 'what-is-net-worth' },
@@ -29,15 +28,19 @@ export const CONCEPTS: Concept[] = [
   { id: 'glide-path', level: 'optimizing', slug: 'advanced-rebalancing' },
 ];
 
-/** The ideas of the levels the helper may suggest, in order. */
-export function conceptsFor(eligible: readonly string[]): Concept[] {
-  return CONCEPTS.filter((c) => eligible.includes(c.level));
+/**
+ * The ideas a reader may be asked about, in order: those whose lesson is
+ * published. An idea goes live with its lesson, so a level that is still
+ * being published asks about fewer ideas rather than none.
+ */
+export function conceptsFor(liveLessons: ReadonlySet<string>): Concept[] {
+  return CONCEPTS.filter((c) => liveLessons.has(c.slug));
 }
 
 /** Fails the build when a concept names a lesson that does not exist. */
 export function assertConceptSlugs(slugs: ReadonlySet<string>): void {
   const missing = CONCEPTS.filter((c) => !slugs.has(c.slug)).map((c) => `${c.id} -> ${c.slug}`);
   if (missing.length > 0) {
-    throw new Error(`Level helper ideas name lessons that do not exist: ${missing.join(', ')}. Fix CONCEPTS in src/utils/levelConcepts.ts.`);
+    throw new Error(`Level check ideas name lessons that do not exist: ${missing.join(', ')}. Fix CONCEPTS in src/utils/levelConcepts.ts.`);
   }
 }

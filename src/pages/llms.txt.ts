@@ -51,7 +51,9 @@ export async function GET(context: APIContext) {
     guides: guides.map((g) => ({ title: g.data.title, description: g.data.description, href: guidePath(g.data.slug) })),
     pages: [
       { title: 'Home', description: 'What nidhi is, where a reader in a given situation might begin, which lesson goes with which free tool, and the planner waitlist.', href: '/' },
-      { title: 'Learning path', description: 'Every published lesson in reading order, grouped by level, with a two-question helper that suggests a level.', href: '/blog/' },
+      { title: 'Learning path', description: 'Every published lesson in reading order, grouped by level, each with a line on what it covers.', href: '/blog/' },
+      { title: 'Lesson finder', description: t.lessonFinder.meta.description, href: '/blog/find/' },
+      { title: 'Level check', description: t.levelCheck.meta.description, href: '/blog/level-check/' },
       { title: 'Glossary', description: t.glossaryPage.description, href: '/blog/glossary/' },
       { title: 'How-to guides', description: t.howTo.meta.description, href: GUIDE_HUB },
       { title: 'Free tools', description: 'The free calculators listed below, on one page.', href: '/free/' },

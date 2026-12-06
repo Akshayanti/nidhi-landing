@@ -26,6 +26,21 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 6, 2026',
+    iso: '2026-12-06',
+    material: true,
+    summary: 'The level helper on the learning path is replaced by two pages, a lesson finder and a level check. As before, what you pick or answer is not stored, put in the address or sent anywhere, and nothing records it. Nine click labels are new and two are gone.',
+    details: [
+      'Lesson finder, a new page at /blog/find/ in every language: you pick what you would like to understand and the page shows a hand-picked set of lessons and how-to guides for it. What you pick is kept only while the page is open: it is not stored in your browser, never put in the address (there is no link to a set) and not sent anywhere. The whole tool is excluded from recorded clicks, and click heatmaps are never started on this page, so that, even if you accepted the cookie banner, nothing records which option you picked.',
+      'Level check, a new page at /blog/level-check/ in every language: for a few ideas from each level you say how confidently you could explain each one, and the page shows your answers counted level by level, with the lessons for the ideas you marked "Partly" or "Not yet". Your answers are kept only while the page is open: not stored, not in the address, not sent anywhere. The whole tool is excluded from recorded clicks and click heatmaps are never started on this page, in the same way.',
+      'Like every page, both send the anonymous pageview and page-leave events. Opening a lesson or guide from either page is an ordinary page view of that lesson or guide, which names the page you came from (the finder or the level check) but not what you picked or answered there.',
+      'The lesson finder shows the same "read" tick as the learning path beside lessons you have opened. It reads the existing nidhi-reading-progress list in your browser to do so, as the learning path does; the list still never leaves your browser, and nothing new is stored.',
+      'The level helper ("Help me choose a level") is removed from the learning path, with its click label blog-level-helper and the home page\'s home-level-helper. Since no page pauses heatmaps part of the time any more, the learning path page no longer changes that setting.',
+      'New data-attr labels on links only, recorded only if you accept the cookie banner, as before: blog-lesson-finder and blog-level-check (the card on the learning path that leads to the two pages), home-lesson-finder and home-level-check (the same two links on the home page), finder-browse-all and finder-level-check (the links under the lesson finder), level-check-finder, level-check-find-lessons and level-check-browse-all (the links on the level check). None is on an option or an answer. The home page\'s "Find yours" link keeps its label, home-hero-find, and now opens the lesson finder.',
+      'Lesson lists now show what each lesson covers, taken from the lesson\'s own "In this lesson" list. This is page content: nothing is stored or sent for it.',
+    ],
+  },
+  {
     date: 'Nov 29, 2026',
     iso: '2026-11-29',
     material: false,

@@ -1,0 +1,254 @@
+---
+/**
+ * The level check (/blog/level-check/), in whichever language it was asked
+ * for: a few ideas from each ladder level, and for each one how confidently
+ * the reader could explain it. The result is a count per level with the
+ * lessons behind the ideas marked Partly or Not yet (src/utils/levelCheck.ts).
+ * It names no level as the reader's and suggests none as a start (council,
+ * Dec 6 2026); finding lessons is the lesson finder's job (/blog/find/), and
+ * nothing passes between the two.
+ *
+ * Only the ladder levels with ideas take part (Discovery, Building,
+ * Optimizing). Psychology, Inclusive Finances and the How-to guides are
+ * themes and tasks, and the result says so.
+ *
+ * Plain HTML first. Without a script the page shows "The lesson behind each
+ * idea", every idea with the lesson that teaches it. The questions are in the
+ * page from the start but stay hidden until the script runs, so nobody meets
+ * a control that does nothing.
+ *
+ * An idea is asked about once its lesson is published: `conceptsFor` is given
+ * the live lessons, and the full list is never shipped (#464).
+ *
+ * Privacy (see the privacy notice): answers stay in the page's memory. They
+ * are not stored and never written to the address. The whole tool is marked
+ * ph-no-capture and the page keeps heatmaps off, so no click event or click
+ * position records an answer.
+ *
+ * English is served from `src/pages/blog/level-check.astro`, the other
+ * languages through `src/pages/[locale]/blog/level-check.astro`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonsInEnglish from '../LessonsInEnglish.astro';
+import { getCollection } from 'astro:content';
+import { getPathPosts } from '../../utils/learnPosts';
+import { GUIDE_HUB } from '../../utils/guides';
+import { assertConceptSlugs, conceptsFor } from '../../utils/levelConcepts';
+import { ANSWERS } from '../../utils/levelCheck';
+import { DEFAULT_LOCALE, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const strings = dict(locale);
+const { learn, blogIndex, levelCheck: t } = strings;
+const s = blogIndex.island;
+
+assertConceptSlugs(new Set((await getCollection('blog')).map((p) => p.data.slug)));
+const posts = await getPathPosts();
+const postById = new Map(posts.map((p) => [p.id, p]));
+const ideas = conceptsFor(new Set(postById.keys())).map((c) => ({ ...c, label: s.concepts[c.id], lesson: postById.get(c.slug)! }));
+const levels = [...new Set(ideas.map((i) => i.level))].map((id) => ({
+  id,
+  label: learn.levels[id] ?? id,
+  href: localizedPath(locale, `/blog/${id}/`),
+  ideas: ideas.filter((i) => i.level === id),
+}));
+const themes = [
+  { label: learn.levels.psychology, href: localizedPath(locale, '/blog/psychology/'), on: posts.some((p) => p.level === 'psychology') },
+  { label: learn.levels['inclusive-finances'], href: localizedPath(locale, '/blog/inclusive-finances/'), on: posts.some((p) => p.level === 'inclusive-finances') },
+  { label: blogIndex.directory.guidesName, href: localizedPath(locale, GUIDE_HUB), on: true },
+].filter((x) => x.on);
+const counts = [
+  { key: 'yes', label: t.scale.yes },
+  { key: 'partly', label: t.scale.partly },
+  { key: 'no', label: t.scale.no },
+  { key: 'unanswered', label: t.notAnswered },
+];
+const colour = (level: string) => `--lc: var(--level-${level}); --lct: var(--level-${level}-text)`;
+
+const CHECK_PATH = '/blog/level-check/';
+const siteUrl = 'https://nidhi.today';
+const pageUrl = new URL(localizedPath(locale, CHECK_PATH), siteUrl).href;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: blogIndex.schema.breadcrumbLearn, item: new URL(localizedPath(locale, '/blog/'), siteUrl).href },
+    { '@type': 'ListItem', position: 2, name: t.h1, item: pageUrl },
+  ],
+}];
+---
+
+<BaseLayout
+  locale={locale}
+  sheets={['learn']}
+  alternates={LOCALES}
+  title={t.meta.title}
+  description={t.meta.description}
+  jsonLd={jsonLd}
+>
+  {/* Heatmaps record where a click lands and ignore ph-no-capture, so this
+      page never starts them: a click position would show which answer was picked. */}
+  <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
+  <div class="container learn-tool">
+    <nav class="crumbs" aria-label={strings.a11y.breadcrumb}><a href={localizedPath(locale, '/blog/')}>{strings.nav.items.blog}</a></nav>
+    <h1>{t.h1}</h1>
+    <p class="learn-toolIntro">{t.intro}</p>
+
+    <div class="learn-toolBody ph-no-capture" data-level-check>
+      <form class="learn-card" data-check-form hidden novalidate>
+        <h2 class="learn-toolQuestionText" tabindex="-1" data-check-question>{t.question}</h2>
+        {levels.map((level) => (
+          <section class="check-level" aria-labelledby={`check-${level.id}`} style={colour(level.id)}>
+            <h3 id={`check-${level.id}`}>{level.label}</h3>
+            {level.ideas.map((idea) => (
+              <fieldset class="check-idea" data-idea={idea.id} data-level={idea.level}>
+                <legend>{idea.label}</legend>
+                <div class="check-scale">
+                  {ANSWERS.map((a) => (
+                    <label class="learn-check">
+                      <input type="radio" name={`idea-${idea.id}`} value={a} />
+                      <span>{t.scale[a]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </section>
+        ))}
+        <p class="learn-toolError" role="alert" data-check-error hidden>{t.answerFirst}</p>
+        <div class="learn-actions">
+          <button type="submit" class="btn btn--primary">{t.show}</button>
+        </div>
+        <p class="learn-note">{t.privacy}</p>
+      </form>
+
+      <section class="learn-card check-result" aria-labelledby="check-result-h" data-check-result hidden>
+        <h2 id="check-result-h" tabindex="-1">{t.resultHeading}</h2>
+        {levels.map((level) => (
+          <div class="check-resultLevel" data-result-level={level.id} style={colour(level.id)}>
+            <h3>{level.label}</h3>
+            <dl class="check-counts">
+              {counts.map((c) => (
+                <div>
+                  <dt>{c.label}</dt>
+                  <dd data-count={c.key}>0</dd>
+                </div>
+              ))}
+            </dl>
+            <div data-result-lessons hidden>
+              <p class="learn-note">{t.lessonsNote}</p>
+              <ul class="check-lessons">
+                {level.ideas.map((idea) => (
+                  <li data-result-idea={idea.id} hidden>
+                    <a href={idea.lesson.href} hreflang="en"><span lang="en">{idea.lesson.title}</span></a>
+                    <span class="learn-muted">{idea.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p class="check-levelLink"><a href={level.href}>{format(s.seeAll, { level: level.label })}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+        ))}
+        <p class="learn-sub">{t.closing}</p>
+        <p class="learn-sub">{t.themes}</p>
+        <ul class="check-themes" role="list">
+          {themes.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
+        </ul>
+        <div class="learn-actions">
+          <a class="btn btn--primary" href={localizedPath(locale, '/blog/find/')} data-attr="level-check-finder">{t.finder}</a>
+          <button type="button" class="btn btn--quiet" data-check-restart>{t.startOver}</button>
+        </div>
+      </section>
+    </div>
+
+    {/* The static alternative: every idea with its lesson, with or without a script. */}
+    <section class="check-behind" aria-labelledby="check-behind-h">
+      <h2 id="check-behind-h">{t.behindHeading}</h2>
+      <LessonsInEnglish locale={locale} />
+      {levels.map((level) => (
+        <div style={colour(level.id)}>
+          <h3>{level.label}</h3>
+          <ul class="check-lessons">
+            {level.ideas.map((idea) => (
+              <li>
+                <span>{idea.label}</span>
+                <a href={idea.lesson.href} hreflang="en"><span lang="en">{idea.lesson.title}</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <nav class="learn-toolNext" aria-label={strings.topic.nav.label}>
+      <a href={localizedPath(locale, '/blog/find/')} data-attr="level-check-find-lessons">{t.finder}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+      <a href={localizedPath(locale, '/blog/')} data-attr="level-check-browse-all">{strings.lessonFinder.browse}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  import { hasAnswers, tallyLevels, type Concept } from '../../utils/levelCheck.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-level-check]');
+  const form = root?.querySelector<HTMLFormElement>('[data-check-form]');
+  const result = root?.querySelector<HTMLElement>('[data-check-result]');
+  const error = root?.querySelector<HTMLElement>('[data-check-error]');
+
+  if (root && form && result && error) {
+    const fields = [...form.querySelectorAll<HTMLElement>('[data-idea]')];
+    // The ideas as the page lists them; the lesson behind each is in the result's own markup.
+    const ideas: Concept[] = fields.map((f) => ({ id: f.dataset.idea ?? '', level: f.dataset.level ?? '', slug: '' }));
+
+    const focusOn = (el: HTMLElement | null | undefined) => {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'start' });
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // Answers are read here and kept nowhere: not stored, not in the address.
+      const answers = new Map<string, string>();
+      for (const f of fields) {
+        const picked = f.querySelector<HTMLInputElement>('input:checked')?.value;
+        if (picked) answers.set(f.dataset.idea ?? '', picked);
+      }
+      if (!hasAnswers(answers)) {
+        error.hidden = false;
+        return;
+      }
+      error.hidden = true;
+      for (const t of tallyLevels(ideas, answers)) {
+        const box = result.querySelector<HTMLElement>(`[data-result-level="${t.level}"]`);
+        if (!box) continue;
+        for (const key of ['yes', 'partly', 'no', 'unanswered'] as const) {
+          const cell = box.querySelector<HTMLElement>(`[data-count="${key}"]`);
+          if (cell) cell.textContent = String(t[key]);
+        }
+        const explore = new Set(t.toExplore);
+        box.querySelectorAll<HTMLElement>('[data-result-idea]').forEach((li) => {
+          li.hidden = !explore.has(li.dataset.resultIdea ?? '');
+        });
+        const lessons = box.querySelector<HTMLElement>('[data-result-lessons]');
+        if (lessons) lessons.hidden = explore.size === 0;
+      }
+      form.hidden = true;
+      result.hidden = false;
+      focusOn(result.querySelector<HTMLElement>('h2'));
+    });
+
+    root.querySelector('[data-check-restart]')?.addEventListener('click', () => {
+      form.reset();
+      result.hidden = true;
+      form.hidden = false;
+      focusOn(form.querySelector<HTMLElement>('[data-check-question]'));
+    });
+
+    form.hidden = false;
+  }
+</script>

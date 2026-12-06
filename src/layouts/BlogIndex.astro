@@ -13,15 +13,14 @@
  * Every word the reader sees comes from the catalog, including the JSON-LD, and
  * every link is built here with `localizedPath` and handed to `LearnHome.astro`
  * as a plain string. The page ships no framework: Astro renders it, and small
- * scripts in LearnHome.astro add progress, the level helper and search (#721).
+ * scripts in LearnHome.astro add progress and search (#721).
  */
 import BaseLayout from './BaseLayout.astro';
 import LearnHome from '../components/LearnHome.astro';
 import LessonsInEnglish from '../components/LessonsInEnglish.astro';
 import SubscribeSection from '../components/SubscribeSection.astro';
 import { LADDER_LEVELS } from '../utils/home/startingPoints';
-import { getHelperLevels, getPathPosts } from '../utils/learnPosts';
-import { conceptsFor } from '../utils/levelConcepts';
+import { getPathPosts } from '../utils/learnPosts';
 import { getCollection } from 'astro:content';
 import { GUIDE_HUB, getGuides, guidePath } from '../utils/guides';
 import { inclusiveHostLevels, inclusiveLine } from '../utils/inclusiveGuides';
@@ -41,7 +40,6 @@ const blogUrl = new URL(localizedPath(locale, '/blog/'), siteUrl).href;
 const levelHref = (id: string) => localizedPath(locale, `/blog/${id}/`);
 
 const posts = await getPathPosts();
-const helperLevels = await getHelperLevels();
 const ladder = posts.filter((p) => p.level !== 'inclusive-finances' && p.pathLevel);
 const inclusive = posts.filter((p) => p.level === 'inclusive-finances');
 
@@ -64,7 +62,7 @@ const collections = {
 // `href` is the lesson's own English address, set by `getPathPosts`: a lesson
 // is one document, not one per language, while the level links above are chrome.
 const pathLessons = [...ladder, ...inclusive];
-const lessons = pathLessons.map(({ id, title, level, readingTime, href }) => ({ id, title, level, readingTime, href }));
+const lessons = pathLessons.map(({ id, title, level, readingTime, covers, href }) => ({ id, title, level, readingTime, covers, href }));
 
 // Search also reads each lesson's FAQ questions and "In this lesson" phrases,
 // which are worded the way readers ask, and the live How-to guides. Only the
@@ -179,8 +177,8 @@ const blogItemListSchema = {
           inEnglish: locale === DEFAULT_LOCALE ? undefined : howTo.allInEnglish,
         }}
         collections={collections}
-        helperLevels={helperLevels}
-        concepts={conceptsFor(helperLevels)}
+        finderHref={localizedPath(locale, '/blog/find/')}
+        levelCheckHref={localizedPath(locale, '/blog/level-check/')}
         inclusiveHref={localizedPath(locale, '/blog/inclusive-finances/')}
         topicsHref={localizedPath(locale, '/blog/tag/')}
         glossaryHref={localizedPath(locale, '/blog/glossary/')}

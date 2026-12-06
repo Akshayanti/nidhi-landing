@@ -1,19 +1,22 @@
 ---
 /**
- * The learning path's front page (/blog/): where to start or continue, an
- * optional two-question helper that suggests a level (src/utils/levelHelper.ts),
- * the five levels and the two collections (Inclusive Finances, How-to guides)
+ * The learning path's front page (/blog/): where to start or continue, a card
+ * that leads to the lesson finder (/blog/find/) and the level check
+ * (/blog/level-check/), the five levels and the two collections (Inclusive Finances, How-to guides)
  * as one list that unfolds to every lesson and guide, and a search across
  * them. One list, not a level list and a directory below it (owner, Nov 29
  * 2026): the folds are the levels.
  *
  * Plain HTML first (council, Nov 21 2026, #721). Astro renders the whole page
  * as a new reader sees it, so every lesson is a link without any script, and
- * the Discovery fold is open. Three small controllers in the script below then
- * add what needs the browser: reading progress, the level helper and search.
- * Each starts on its own, so one that fails leaves the others working. The
- * search box and the helper's button are in the page from the start but stay
- * hidden until their script runs, so nobody meets a control that does nothing.
+ * the Discovery fold is open. Two small controllers in the script below then
+ * add what needs the browser: reading progress and search. Each starts on its
+ * own, so one that fails leaves the other working. The search box is in the
+ * page from the start but stays hidden until its script runs, so nobody meets
+ * a control that does nothing.
+ *
+ * A row says what its lesson covers: the first of its "In this lesson"
+ * phrases, under the title (council, Dec 6 2026).
  *
  * One source per kind of data. A lesson's id, title, address, level and
  * reading time are on its row inside a fold, and every controller reads them from
@@ -26,15 +29,11 @@
  *   never leaves the browser. Nothing new is stored.
  * - Search terms stay in memory. A ?q= that arrives from a search engine is
  *   read once and removed from the address; typing never writes to it.
- * - The helper's answers stay in the page's memory. Its panel is marked
- *   ph-no-capture and heatmaps are paused while it is open, so no click
- *   event or click position records which answer was picked.
  */
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import { dict, type Locale } from '../i18n';
 import { jsonForScript } from '../utils/shared/jsonForScript.ts';
-import { goalsFor, type Concept } from '../utils/levelHelper.ts';
 import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup } from '../utils/learnDirectory.ts';
 
 export interface LearnLesson {
@@ -42,6 +41,8 @@ export interface LearnLesson {
   title: string;
   level: string;
   readingTime: number;
+  /** What the lesson covers: its "In this lesson" phrases. The row shows the first. */
+  covers?: string[];
   /** The lesson's one address, built by the page. */
   href: string;
 }
@@ -84,17 +85,16 @@ interface Props {
   };
   /** The collections group after the levels: its heading and the Inclusive Finances line, built by the page. */
   collections: { heading: string; inclusiveName: string; inclusiveLine: string };
-  /** Levels the helper may suggest: fully published (src/utils/levelHelper.ts). */
-  helperLevels: string[];
-  /** The helper's ideas for those levels, picked by the page at build time (#464). */
-  concepts: Concept[];
+  /** The lesson finder and the level check, in this language. */
+  finderHref: string;
+  levelCheckHref: string;
   inclusiveHref: string;
   topicsHref: string;
   glossaryHref: string;
 }
 
 const {
-  locale, lang, levels, lessons, guides, searchText, howTo, collections, helperLevels, concepts, inclusiveHref, topicsHref, glossaryHref,
+  locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, levelCheckHref, inclusiveHref, topicsHref, glossaryHref,
 } = Astro.props;
 const { learn, blogIndex } = dict(locale);
 const s = blogIndex.island;
@@ -106,8 +106,6 @@ const first = core[0] ?? null;
 const firstLevel = first ? levels.find((l) => l.id === first.level)?.label ?? '' : '';
 const [newBefore, newAfter = ''] = s.newSub.split('{title}');
 
-
-const goals = goalsFor(helperLevels);
 
 const groups: DirectoryGroup[] = directoryGroups(levels.map((l) => l.id), lessons, guides);
 // The ladder in reading order, for the start card's early script (#779):
@@ -132,8 +130,8 @@ const foldColour = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(
 /** A level's colour as text: 8:1 or more on every surface (#761). */
 const foldText = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(--color-teal))' : `var(--level-${id}-text)`);
 
-// What the controllers need beyond the markup: words with a value to fill in,
-// and the helper's rule. Lesson titles and addresses are read from the rows.
+// What the controllers need beyond the markup: words with a value to fill in.
+// Lesson titles and addresses are read from the rows.
 const pageData = {
   lang,
   levels: Object.fromEntries(levels.map((l) => [l.id, { label: l.label, href: l.href }])),
@@ -141,18 +139,6 @@ const pageData = {
     returningSub: s.returningSub,
     returningNote: s.returningNote,
     pathProgress: s.pathProgress,
-    helperOpen: s.helperOpen,
-    helperClose: s.helperClose,
-    resultHeading: s.resultHeading,
-    resultSuffix: s.resultSuffix,
-    resultReasonFoundation: s.resultReasonFoundation,
-    resultReasonGoalPsych: s.resultReasonGoalPsych,
-    resultReasonGoal: s.resultReasonGoal,
-    resultReasonGoalKnown: s.resultReasonGoalKnown,
-    resultReasonAllKnownPsych: s.resultReasonAllKnownPsych,
-    resultReasonAllKnown: s.resultReasonAllKnown,
-    gapsNote: s.gapsNote,
-    firstLessonNote: s.firstLessonNote,
     seeAll: s.seeAll,
     noMatches: s.noMatches,
     lessonOne: s.lessonOne,
@@ -163,11 +149,6 @@ const pageData = {
     guideMany: dir.guideMany,
     showAll: s.showAll,
   },
-  helper: {
-    levels: helperLevels,
-    concepts,
-    topics: Object.fromEntries(goals.map((g) => [g.id, s.goals[g.id]?.topic ?? ''])),
-  },
 };
 ---
 
@@ -177,12 +158,11 @@ const pageData = {
       2026), so this card stands alone. */}
   <section>
     <div>
-      {/* `level-helper` is where the home page's "answer two questions" link
-          lands (/blog/#level-helper). The card holds three versions of its
+      {/* The card holds three versions of its
           text (new, returning, finished); the page is built as a new reader
           sees it, and the progress script shows another. Without a lesson
           to start, the card has no heading of its own. */}
-      <section id="level-helper" class="learn-card" aria-labelledby={first ? 'learn-start-h' : undefined}>
+      <section id="learn-start" class="learn-card" aria-labelledby={first ? 'learn-start-h' : undefined}>
         {first && (
           <div class="learn-startText" data-start-state="new">
             <p class="eyebrow eyebrow--muted learn-eyebrow">{s.newEyebrow}</p>
@@ -217,25 +197,15 @@ const pageData = {
             </>
           )}
           <a class="btn btn--primary" href={inclusiveHref} data-start-action="finished" data-attr="blog-start-inclusive" hidden>{s.exploreInclusive}</a>
-          <button
-            type="button"
-            class="btn btn--outline"
-            aria-expanded="false"
-            aria-controls="learn-helper"
-            data-attr="blog-level-helper"
-            data-helper-toggle
-            hidden
-          >{s.helperOpen}</button>
         </div>
       </section>
       {/* Runs as soon as the card is parsed, before it is drawn: a browser
-          with reading progress gets the returning version's shape at once,
-          and the helper's button keeps its place until its script starts.
+          with reading progress gets the returning version's shape at once.
           Reads the same local key as the progress script; nothing leaves
           the browser. */}
       <script is:inline define:vars={{ ladder }}>
         (function () {
-          var card = document.getElementById('level-helper');
+          var card = document.getElementById('learn-start');
           if (!card) return;
           var read = [];
           try { read = JSON.parse(localStorage.getItem('nidhi-reading-progress') || '[]'); } catch (e) { read = []; }
@@ -254,68 +224,28 @@ const pageData = {
             var title = back.querySelector('[data-start-title]');
             if (title) title.textContent = next[1];
           }
-          var toggle = card.querySelector('[data-helper-toggle]');
-          if (toggle) { toggle.hidden = false; toggle.style.visibility = 'hidden'; }
           // The page's module runs before this event and marks the card. If
           // it never ran, the card goes back to what a new reader sees.
           document.addEventListener('DOMContentLoaded', function () {
             if (card.dataset.start) return;
             if (newer) newer.hidden = false;
             if (back) back.hidden = true;
-            if (toggle) toggle.hidden = true;
           });
         })();
       </script>
     </div>
-    <div id="learn-helper" class="learn-card learn-helper ph-no-capture" hidden data-helper>
-      <fieldset class="learn-helperQuestion" data-step="0">
-        <legend tabindex="-1" data-helper-focus>
-          <span class="learn-note">{s.q1Note}</span>
-          <span class="learn-helperText">{s.q1Text}</span>
-          <span class="learn-note">{s.q1Hint}</span>
-        </legend>
-        <div class="learn-checks">
-          {concepts.map((c) => (
-            <label class="learn-check">
-              <input type="checkbox" value={c.id} data-helper-tick />
-              <span>{s.concepts[c.id]}</span>
-            </label>
-          ))}
-        </div>
-        <div class="learn-actions learn-helperNav">
-          <button type="button" class="btn btn--primary" data-helper-next>{s.next}</button>
-        </div>
-      </fieldset>
-      <fieldset class="learn-helperQuestion" data-step="1" hidden>
-        <legend tabindex="-1" data-helper-focus>
-          <span class="learn-note">{s.q2Note}</span>
-          <span class="learn-helperText">{s.q2Text}</span>
-        </legend>
-        <div class="learn-options">
-          {goals.map((g) => (
-            <button type="button" class="learn-option" data-helper-goal={g.id}>{s.goals[g.id].label}</button>
-          ))}
-        </div>
-        <div class="learn-actions learn-helperNav">
-          <button type="button" class="btn btn--quiet" data-helper-back>{s.back}</button>
-        </div>
-      </fieldset>
-      <div class="learn-helperResult" aria-live="polite" data-step="2" hidden>
-        <h3 tabindex="-1" data-helper-focus data-result-heading></h3>
-        <p class="learn-sub" data-result-reason></p>
-        <div class="learn-helperLessons" data-result-lessons>
-          <p class="learn-note" data-result-note></p>
-          <ul data-result-list></ul>
-        </div>
-        <p class="learn-sub" data-result-also hidden>{s.alsoLead}<a data-result-also-link></a>{s.alsoEnd}</p>
-        <div class="learn-actions">
-          <a class="btn btn--primary" data-result-all></a>
-          <button type="button" class="btn btn--quiet" data-helper-restart>{s.startOver}</button>
-        </div>
+    {/* The two tools that replaced the level helper (council, Dec 6 2026):
+        the lesson finder and, quieter, the level check. Plain links to their
+        own pages, so nothing a reader picks is on this one. `level-helper` is
+        where older links to the helper land (/blog/#level-helper). */}
+    <section id="level-helper" class="learn-card learn-finderCard" aria-labelledby="learn-finder-h">
+      <h2 id="learn-finder-h">{s.finderHeading}</h2>
+      <p class="learn-sub">{s.finderBody}</p>
+      <div class="learn-actions">
+        <a class="btn btn--outline" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
+        <a class="learn-topics" href={levelCheckHref} data-attr="blog-level-check">{s.checkLink}</a>
       </div>
-      <p class="learn-note">{s.answersNote}</p>
-      <template data-result-item><li><a lang="en" hreflang="en"></a></li></template>
-    </div>
+    </section>
   </section>
 
   {/* The levels and the collections, each a fold that opens on its lessons
@@ -411,6 +341,7 @@ const pageData = {
                     <li>
                       <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                       <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
                     </li>
                   ))}
@@ -454,6 +385,7 @@ const pageData = {
                     <li>
                       <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
+                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                       <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
                     </li>
                   ))}
@@ -513,7 +445,6 @@ const pageData = {
 
 <script>
   import { format } from '../i18n/format.ts';
-  import { helperReason, suggestLevel, type Concept, type ReasonWords } from '../utils/levelHelper.ts';
   import { parseProgress, progressState, startState } from '../utils/learnProgress.ts';
   import { queryFromAddress, resultView } from '../utils/learnResults.ts';
   import { prepare, search, type SearchItem } from '../utils/siteSearch.ts';
@@ -521,8 +452,7 @@ const pageData = {
   interface PageData {
     lang: string;
     levels: Record<string, { label: string; href: string }>;
-    words: Record<string, string> & ReasonWords;
-    helper: { levels: string[]; concepts: Concept[]; topics: Record<string, string> };
+    words: Record<string, string>;
   }
 
   interface Row {
@@ -573,9 +503,9 @@ const pageData = {
       link,
     }));
     const rowById = new Map(rows.map((r) => [r.id, r]));
-    // The ladder in reading order: what progress and the helper count.
+    // The ladder in reading order: what progress counts.
     const core = rows.filter((r) => r.seq >= 0).sort((a, b) => a.seq - b.seq);
-    const card = document.getElementById('level-helper');
+    const card = document.getElementById('learn-start');
 
     start(() => {
       if (!card) return;
@@ -667,112 +597,6 @@ const pageData = {
     });
 
     start(() => {
-      const toggle = card?.querySelector<HTMLButtonElement>('[data-helper-toggle]');
-      const panel = document.getElementById('learn-helper');
-      if (!card || !toggle || !panel) return;
-      const steps = [...panel.querySelectorAll<HTMLElement>('[data-step]')];
-      const ticks = [...panel.querySelectorAll<HTMLInputElement>('[data-helper-tick]')];
-      const ticked = new Set<string>();
-      let goal: string | null = null;
-      let open = false;
-
-      const show = (step: number) => {
-        if (step === 2) drawResult();
-        steps.forEach((el) => { el.hidden = Number(el.dataset.step) !== step; });
-        // Focus moves to the new question or the suggestion, so keyboard and
-        // screen reader users follow along.
-        // A question taller than the screen (very large text) starts at its
-        // top, not wherever focus would scroll it to (#779).
-        const target = open ? panel.querySelector<HTMLElement>(`[data-step="${step}"] [data-helper-focus]`) : null;
-        if (target) {
-          target.focus({ preventScroll: true });
-          const box = target.closest<HTMLElement>('[data-step]') ?? target;
-          const r = box.getBoundingClientRect();
-          box.scrollIntoView({ block: r.top < 0 || r.height > window.innerHeight ? 'start' : 'nearest' });
-        }
-      };
-      const restart = () => {
-        ticked.clear();
-        ticks.forEach((t) => { t.checked = false; });
-        goal = null;
-        show(0);
-      };
-      const setOpen = (next: boolean) => {
-        open = next;
-        panel.hidden = !open;
-        toggle.ariaExpanded = String(open);
-        toggle.textContent = open ? w.helperClose : w.helperOpen;
-        pauseHeatmaps(open);
-        restart();
-      };
-
-      function drawResult() {
-        const result = panel!.querySelector<HTMLElement>('[data-step="2"]');
-        if (!result) return;
-        const sug = suggestLevel(ticked, goal, data!.helper.levels, data!.helper.concepts);
-        const level = data!.levels[sug.level];
-        const name = level?.label ?? sug.level;
-        const heading = result.querySelector<HTMLElement>('[data-result-heading]')!;
-        heading.textContent = format(w.resultHeading, { level: name });
-        heading.style.color = `var(--level-${sug.level}-text)`;
-        const goalTopic = goal ? data!.helper.topics[goal] : undefined;
-        result.querySelector<HTMLElement>('[data-result-reason]')!.textContent = `${helperReason(sug, name, w, goalTopic || undefined)} ${w.resultSuffix}`;
-
-        const gaps = sug.gapSlugs.map((slug) => rowById.get(slug)).filter((r): r is Row => Boolean(r));
-        const firstOfLevel = core.find((r) => r.level === sug.level);
-        const listed = gaps.length > 0 ? gaps : firstOfLevel ? [firstOfLevel] : [];
-        const box = result.querySelector<HTMLElement>('[data-result-lessons]')!;
-        box.hidden = listed.length === 0;
-        box.querySelector<HTMLElement>('[data-result-note]')!.textContent = gaps.length > 0 ? w.gapsNote : w.firstLessonNote;
-        const item = panel!.querySelector<HTMLTemplateElement>('[data-result-item]')!;
-        box.querySelector<HTMLElement>('[data-result-list]')!.replaceChildren(...listed.map((r) => {
-          const li = item.content.firstElementChild!.cloneNode(true) as HTMLElement;
-          const a = li.querySelector('a')!;
-          a.href = r.href;
-          a.textContent = r.title;
-          return li;
-        }));
-
-        const also = sug.also ? data!.levels[sug.also] : undefined;
-        const alsoLine = result.querySelector<HTMLElement>('[data-result-also]')!;
-        alsoLine.hidden = !also;
-        if (also) {
-          const a = alsoLine.querySelector<HTMLAnchorElement>('[data-result-also-link]')!;
-          a.href = also.href;
-          a.textContent = also.label;
-        }
-        const all = result.querySelector<HTMLAnchorElement>('[data-result-all]')!;
-        all.href = level?.href ?? '';
-        all.textContent = format(w.seeAll, { level: name });
-      }
-
-      ticks.forEach((t) => t.addEventListener('change', () => {
-        if (t.checked) ticked.add(t.value); else ticked.delete(t.value);
-      }));
-      panel.querySelector('[data-helper-next]')?.addEventListener('click', () => show(1));
-      panel.querySelector('[data-helper-back]')?.addEventListener('click', () => show(0));
-      panel.querySelector('[data-helper-restart]')?.addEventListener('click', restart);
-      panel.querySelectorAll<HTMLButtonElement>('[data-helper-goal]').forEach((b) => b.addEventListener('click', () => {
-        goal = b.dataset.helperGoal ?? null;
-        show(2);
-      }));
-      toggle.addEventListener('click', () => setOpen(!open));
-
-      // A reader who has read every lesson is offered Inclusive Finances instead.
-      toggle.hidden = card.dataset.start === 'finished';
-      toggle.style.visibility = '';
-      // The home page links to /blog/#level-helper: open the helper on arrival.
-      if (window.location.hash === '#level-helper' && !toggle.hidden) {
-        setOpen(true);
-        // The browser's own move to the #target comes after this script and
-        // takes focus back to the page: hand it to the first question again.
-        const refocus = () => { if (open && !panel.contains(document.activeElement)) show(0); };
-        if (document.readyState === 'complete') window.setTimeout(refocus, 0);
-        else window.addEventListener('load', () => window.setTimeout(refocus, 0), { once: true });
-      }
-    });
-
-    start(() => {
       const area = root.querySelector<HTMLElement>('[data-search]');
       const input = root.querySelector<HTMLInputElement>('#learn-search');
       const results = root.querySelector<HTMLElement>('[data-search-results]');
@@ -859,22 +683,5 @@ const pageData = {
       area.hidden = false;
       if (input.value) draw();
     });
-  }
-
-  /**
-   * Heatmaps record where every click lands and ignore ph-no-capture, so the
-   * helper switches them off while it is open. Analytics.astro reads the same
-   * flag when PostHog finishes loading later.
-   */
-  function pauseHeatmaps(paused: boolean) {
-    window.nidhiHeatmapsPaused = paused;
-    // PostHog is called where it stands, never kept in a variable
-    // (src/utils/privacySurface.test.ts).
-    if (!window.posthog?.__loaded || typeof window.posthog.set_config !== 'function') return;
-    if (paused) {
-      window.posthog.set_config?.({ enable_heatmaps: false });
-    } else {
-      if (window.nidhiConsent?.accepted()) window.posthog.set_config?.({ enable_heatmaps: true });
-    }
   }
 </script>

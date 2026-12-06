@@ -32,6 +32,8 @@ export interface PostData {
   level: 'discovery' | 'building' | 'psychology' | 'optimizing' | 'mastery' | 'inclusive-finances';
   readingTime: number;
   tags: string[];
+  /** What the lesson covers: its "In this lesson" phrases (utils/learnPosts.ts). */
+  covers?: string[];
   /** Locale-aware link to the lesson, built by the page with localizedPath. */
   href: string;
   /** Ladder level whose section shows this post (see utils/companions.ts). */
@@ -220,6 +222,21 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
           {post.title}
         </a>
         <p className="lp-cardDesc" lang="en">{post.description}</p>
+        {/* What the lesson covers, so a reader can tell whether it is the one
+            they want before opening it (council, Dec 6 2026): two phrases,
+            the rest in a native fold. */}
+        {post.covers && post.covers.length > 0 && (
+          <div className="lp-covers">
+            <p className="lp-coversLabel">{strings.covers}</p>
+            <ul lang="en">{post.covers.slice(0, 2).map((c) => <li key={c}>{c}</li>)}</ul>
+            {post.covers.length > 2 && (
+              <details>
+                <summary>{strings.moreCovers}</summary>
+                <ul lang="en">{post.covers.slice(2).map((c) => <li key={c}>{c}</li>)}</ul>
+              </details>
+            )}
+          </div>
+        )}
         {post.tags.length > 0 && (
           <div className="lp-cardTags">
             {post.tags.slice(0, 3).map((tag) => (

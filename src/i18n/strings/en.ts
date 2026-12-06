@@ -1430,7 +1430,8 @@ export const en = {
       /** A link to the learning path; the page adds the arrow. */
       heading: 'Learn the idea, with free lessons',
       body: 'Short lessons, for any country. Route 1 assumes no prior knowledge.',
-      helperLink: 'Not sure? Answer two questions',
+      finderLink: 'Not sure? Find lessons for what you need',
+      checkLink: 'Check what you already know',
       /** Read before each route line, and hidden: the intro names "Route 1" and the badge is drawn, not read. */
       routeN: 'Route {n}: ',
       foot: 'See all lessons',

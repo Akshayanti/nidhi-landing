@@ -40,6 +40,31 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-06',
+    items: [
+      {
+        id: 'lesson-finder-and-level-check',
+        text: {
+          en: "The learning path has two new pages in place of “Help me choose a level”. The lesson finder asks what you would like to understand and shows a hand-picked set of lessons and how-to guides for it, from any level, for you to choose from. The level check is separate: you say how confidently you could explain a few ideas from each level and see your answers level by level. Neither names a level for you, and nothing you pick is saved.",
+          hi: "सीखने के रास्ते पर “स्तर चुनने में मेरी मदद करें” की जगह अब दो नए पन्ने हैं। पाठ खोजक पूछता है कि आप क्या समझना चाहते हैं, और उसके लिए किसी भी स्तर से चुने हुए पाठ और ‘कैसे करें’ गाइड दिखाता है, जिनमें से आप ख़ुद चुनते हैं। स्तर जाँच अलग है: हर स्तर के कुछ विचारों पर आप बताते हैं कि उन्हें कितने भरोसे से समझा सकते हैं, और अपने जवाब स्तर-दर-स्तर देखते हैं। दोनों में से कोई आपके लिए स्तर तय नहीं करता, और आप जो चुनते हैं वह सहेजा नहीं जाता।",
+          es: "La ruta de aprendizaje tiene dos páginas nuevas en lugar de «Ayúdame a elegir un nivel». El buscador de lecciones pregunta qué quieres entender y muestra una selección hecha a mano de lecciones y guías Cómo hacerlo, de cualquier nivel, para que elijas. La comprobación de nivel va aparte: indicas con cuánta seguridad podrías explicar algunas ideas de cada nivel y ves tus respuestas nivel por nivel. Ninguna de las dos te asigna un nivel, y nada de lo que eliges se guarda.",
+          cs: "Vzdělávací cesta má místo „Pomozte mi vybrat úroveň“ dvě nové stránky. Hledání lekcí se ptá, čemu chcete porozumět, a\u00a0ukáže ručně sestavený výběr lekcí a\u00a0návodů Jak na to z\u00a0kterékoli úrovně, ze kterého si vyberete. Kontrola úrovně je zvlášť: u\u00a0několika myšlenek z\u00a0každé úrovně uvedete, jak jistě je umíte vysvětlit, a\u00a0uvidíte své odpovědi po úrovních. Ani jedna vám úroveň neurčuje a\u00a0nic z\u00a0toho, co vyberete, se neukládá.",
+          mr: "शिकण्याच्या मार्गावर “पातळी निवडायला मदत करा” याच्या जागी आता दोन नवीन पाने आहेत. धडा शोधक विचारतो की तुम्हाला काय समजून घ्यायचे आहे, आणि त्यासाठी कोणत्याही पातळीतून निवडलेले धडे आणि ‘कसे करायचे’ मार्गदर्शिका दाखवतो; त्यातून निवड तुमची. पातळी तपासणी वेगळी आहे: प्रत्येक पातळीतील काही कल्पना तुम्ही किती खात्रीने समजावू शकाल ते सांगता, आणि तुमची उत्तरे पातळीनुसार दिसतात. दोन्हीपैकी काहीही तुमच्यासाठी पातळी ठरवत नाही, आणि तुम्ही जे निवडता ते साठवले जात नाही.",
+        },
+      },
+      {
+        id: 'lessons-say-what-they-cover',
+        text: {
+          en: "Lesson lists now say what each lesson covers, so you can tell whether it is the one you want before opening it.",
+          hi: "पाठों की सूचियों में अब लिखा है कि हर पाठ में क्या है, ताकि खोलने से पहले ही पता चल जाए कि वह आपके काम का है या नहीं।",
+          es: "Las listas de lecciones dicen ahora qué cubre cada lección, para que sepas si es la que buscas antes de abrirla.",
+          cs: "Seznamy lekcí teď u\u00a0každé lekce říkají, o\u00a0čem je, takže ještě před otevřením poznáte, jestli je to ta, kterou hledáte.",
+          mr: "धड्यांच्या याद्यांमध्ये आता प्रत्येक धड्यात काय आहे ते लिहिले आहे, त्यामुळे उघडण्याआधीच कळते की तो तुम्हाला हवा तोच आहे का.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-04',
     items: [
       {

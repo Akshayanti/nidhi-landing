@@ -1,0 +1,239 @@
+---
+/**
+ * The lesson finder (/blog/find/), in whichever language it was asked for:
+ * the reader picks what they would like to understand and sees that need's
+ * shelf, a hand-picked set of lessons and How-to guides from the whole
+ * library (src/utils/finderShelves.ts). It replaced the level helper, which
+ * ended in one suggested level (council and owner, Dec 6 2026). Nothing is
+ * marked as the place to start: the reader chooses.
+ *
+ * Plain HTML first. The page is built with every shelf on it, one after
+ * another, each lesson a plain link, so it is a browsable page without any
+ * script. The script then shows the question and hides the shelves until one
+ * is picked. The question is in the page from the start but stays hidden until
+ * the script runs, so nobody meets a control that does nothing.
+ *
+ * Only published lessons and guides reach the page: `shelvesFor` is given what
+ * is live, and the registry itself is never shipped (#464).
+ *
+ * Privacy (see the privacy notice):
+ * - What is picked stays in the page's memory: it is not stored, and it is
+ *   never written to the address, so there is no link to a shelf.
+ * - The whole tool is marked ph-no-capture and the page keeps heatmaps off, so
+ *   no click event or click position records which need was picked.
+ * - The "read" ticks come from the existing nidhi-reading-progress key, which
+ *   never leaves the browser. Nothing new is stored.
+ *
+ * English is served from `src/pages/blog/find.astro`, the other languages
+ * through `src/pages/[locale]/blog/find.astro`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonsInEnglish from '../LessonsInEnglish.astro';
+import { getCollection } from 'astro:content';
+import { getPathPosts } from '../../utils/learnPosts';
+import { getGuides, guidePath, guideReadingMinutes } from '../../utils/guides';
+import { shelfProblems, shelvesFor } from '../../utils/finderShelves';
+import { DEFAULT_LOCALE, LOCALES, dict, localizedPath, type Locale } from '../../i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const strings = dict(locale);
+const { learn, blogIndex, lessonFinder: t } = strings;
+const s = blogIndex.island;
+
+const posts = await getPathPosts();
+const liveGuides = await getGuides();
+const [allLessons, allGuides] = await Promise.all([getCollection('blog'), getCollection('guides')]);
+const problems = shelfProblems(new Set(allLessons.map((p) => p.data.slug)), new Set(allGuides.map((g) => g.data.slug)));
+if (problems.length > 0) throw new Error(`The lesson finder's shelves are wrong:\n${problems.join('\n')}\nFix SHELVES in src/utils/finderShelves.ts.`);
+
+const postById = new Map(posts.map((p) => [p.id, p]));
+const guideById = new Map(liveGuides.map((g) => [g.data.slug, g]));
+const shelves = shelvesFor(new Set(postById.keys()), new Set(guideById.keys())).map((shelf) => ({
+  need: shelf.need,
+  // "I'm not sure" is an answer, not a heading: its shelf is named for what it holds.
+  heading: shelf.need === 'unsure' ? t.unsureHeading : t.needs[shelf.need],
+  lessons: shelf.lessons.map((id) => postById.get(id)!),
+  guides: shelf.guides.map((id) => guideById.get(id)!),
+}));
+
+const pill = (level: string) => (level === 'inclusive-finances' ? s.inclusivePill : learn.levels[level] ?? level);
+
+const FINDER_PATH = '/blog/find/';
+const siteUrl = 'https://nidhi.today';
+const pageUrl = new URL(localizedPath(locale, FINDER_PATH), siteUrl).href;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: blogIndex.schema.breadcrumbLearn, item: new URL(localizedPath(locale, '/blog/'), siteUrl).href },
+    { '@type': 'ListItem', position: 2, name: t.h1, item: pageUrl },
+  ],
+}];
+---
+
+<BaseLayout
+  locale={locale}
+  sheets={['learn']}
+  alternates={LOCALES}
+  title={t.meta.title}
+  description={t.meta.description}
+  jsonLd={jsonLd}
+>
+  {/* Heatmaps record where a click lands and ignore ph-no-capture, so this
+      page never starts them: a click position would show which need was picked. */}
+  <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
+  <div class="container learn-tool">
+    <nav class="crumbs" aria-label={strings.a11y.breadcrumb}><a href={localizedPath(locale, '/blog/')}>{strings.nav.items.blog}</a></nav>
+    <h1>{t.h1}</h1>
+    <p class="learn-toolIntro">{t.intro}</p>
+    <LessonsInEnglish locale={locale} />
+
+    <div class="learn-toolBody ph-no-capture" data-finder>
+      <form class="learn-card" data-finder-form hidden novalidate>
+        <fieldset class="learn-toolQuestion">
+          <legend tabindex="-1" data-finder-question>{t.question}</legend>
+          <div class="learn-checks">
+            {shelves.map((shelf) => (
+              <label class="learn-check">
+                <input type="radio" name="need" value={shelf.need} />
+                <span>{t.needs[shelf.need]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p class="learn-toolError" role="alert" data-finder-error hidden>{t.pickFirst}</p>
+        <div class="learn-actions">
+          <button type="submit" class="btn btn--primary">{t.show}</button>
+          <button type="button" class="btn btn--quiet" data-finder-all>{t.everySet}</button>
+        </div>
+        <p class="learn-note">{t.privacy}</p>
+      </form>
+
+      <div class="finder-shelves" data-finder-shelves>
+        {shelves.map((shelf) => (
+          <section class="finder-shelf" data-shelf={shelf.need} aria-labelledby={`shelf-${shelf.need}`}>
+            <h2 id={`shelf-${shelf.need}`} tabindex="-1">{shelf.heading}</h2>
+            <p class="learn-sub">{t.shelfLine}</p>
+            {shelf.lessons.length > 0 && (
+              <ul class="finder-list" role="list">
+                {shelf.lessons.map((l) => (
+                  <li class="finder-item" style={`--lc: var(--level-${l.level}); --lct: var(--level-${l.level}-text)`}>
+                    <a class="finder-title" href={l.href} hreflang="en" data-row={l.id}><span lang="en">{l.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
+                    <p class="finder-meta">
+                      <span class="learn-pill">{pill(l.level)}</span>
+                      <span class="learn-muted">{l.readingTime} {s.minRead}</span>
+                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
+                    </p>
+                    {l.covers.length > 0 && (
+                      <div class="lp-covers">
+                        <p class="lp-coversLabel">{learn.island.covers}</p>
+                        <ul lang="en">{l.covers.slice(0, 2).map((c) => <li>{c}</li>)}</ul>
+                        {l.covers.length > 2 && (
+                          <details>
+                            <summary>{learn.island.moreCovers}</summary>
+                            <ul lang="en">{l.covers.slice(2).map((c) => <li>{c}</li>)}</ul>
+                          </details>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {shelf.guides.length > 0 && (
+              <div class="finder-guides">
+                <h3>{t.shortAnswers}</h3>
+                <p class="learn-note">{t.shortAnswersNote}</p>
+                <ul class="finder-guideList" role="list">
+                  {shelf.guides.map((g) => (
+                    <li>
+                      <a href={guidePath(g.data.slug)} hreflang="en"><span lang="en">{g.data.title}</span></a>
+                      <span class="learn-muted">{guideReadingMinutes(g.data)} {s.minRead}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <div class="learn-actions" data-finder-after hidden>
+        <button type="button" class="btn btn--outline" data-finder-change>{t.change}</button>
+      </div>
+    </div>
+
+    <nav class="learn-toolNext" aria-label={strings.topic.nav.label}>
+      <a href={localizedPath(locale, '/blog/')} data-attr="finder-browse-all">{t.browse}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+      <a href={localizedPath(locale, '/blog/level-check/')} data-attr="finder-level-check">{t.check}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  import { parseProgress } from '../../utils/learnProgress.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-finder]');
+  const form = root?.querySelector<HTMLFormElement>('[data-finder-form]');
+  const after = root?.querySelector<HTMLElement>('[data-finder-after]');
+  const error = root?.querySelector<HTMLElement>('[data-finder-error]');
+
+  if (root && form && after && error) {
+    const shelves = [...root.querySelectorAll<HTMLElement>('[data-shelf]')];
+
+    // Lessons already read show their tick, as on the learning path: the same
+    // local list, read here and never sent anywhere.
+    try {
+      const read = parseProgress(localStorage.getItem('nidhi-reading-progress'));
+      root.querySelectorAll<HTMLAnchorElement>('[data-row]').forEach((link) => {
+        if (!read.has(link.dataset.row ?? '')) return;
+        const item = link.closest('li');
+        item?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
+        link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
+      });
+    } catch {
+      /* storage blocked: no ticks */
+    }
+
+    /** Shows the shelves `keep` says to, and whether the question is the thing on screen. */
+    const show = (keep: (need: string) => boolean, asking: boolean) => {
+      shelves.forEach((el) => { el.hidden = !keep(el.dataset.shelf ?? ''); });
+      form.hidden = !asking;
+      after.hidden = asking;
+      error.hidden = true;
+    };
+    const focusOn = (el: HTMLElement | null | undefined) => {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'start' });
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // What was picked is read here and kept nowhere: not stored, not in the address.
+      const picked = form.querySelector<HTMLInputElement>('input[name="need"]:checked')?.value;
+      if (!picked) {
+        error.hidden = false;
+        return;
+      }
+      show((need) => need === picked, false);
+      focusOn(shelves.find((el) => el.dataset.shelf === picked)?.querySelector<HTMLElement>('h2'));
+    });
+    root.querySelector('[data-finder-all]')?.addEventListener('click', () => {
+      show(() => true, false);
+      focusOn(shelves[0]?.querySelector<HTMLElement>('h2'));
+    });
+    root.querySelector('[data-finder-change]')?.addEventListener('click', () => {
+      show(() => false, true);
+      focusOn(form.querySelector<HTMLElement>('[data-finder-question]'));
+    });
+
+    // The page arrives with every shelf showing; with the script running it
+    // starts at the question instead.
+    show(() => false, true);
+  }
+</script>

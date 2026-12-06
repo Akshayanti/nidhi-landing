@@ -240,7 +240,7 @@ const faqSchema = {
         </ul>
         <p class="sits-more">
           <span>{t(home.situations.more, { lessons: lessonTotal, tools: toolTotal })}</span>
-          {' '}<a class="jump" href="#start" data-attr="home-hero-find">{home.situations.moreLink}&nbsp;<span aria-hidden="true">&darr;</span></a>
+          {' '}<a class="jump" href={href('/blog/find/')} data-attr="home-hero-find">{home.situations.moreLink}&nbsp;<span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
     </div>
@@ -254,7 +254,8 @@ const faqSchema = {
       <div class="section-head">
         <h2 id="start-heading"><a class="hlink" href={href('/blog/')} data-attr="home-lessons-head">{home.lessons.heading}&nbsp;<span aria-hidden="true">&rarr;</span></a></h2>
         <p class="cap-body">
-          {home.lessons.body} <a class="inline-link" href={href('/blog/#level-helper')} data-attr="home-level-helper">{home.lessons.helperLink}</a>
+          {home.lessons.body} <a class="inline-link" href={href('/blog/find/')} data-attr="home-lesson-finder">{home.lessons.finderLink}</a>
+          {' '}<a class="inline-link" href={href('/blog/level-check/')} data-attr="home-level-check">{home.lessons.checkLink}</a>
         </p>
       </div>
 

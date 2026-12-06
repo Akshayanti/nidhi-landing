@@ -3,8 +3,8 @@
  * every published lesson as a plain link, grouped by level in folds, then the
  * Inclusive Finances lessons and the How-to guides (council, Nov 21 2026, #721).
  *
- * The rows are the page's one list of lessons: the start card, the level
- * helper and search all read a lesson's title and address from its row. Search
+ * The rows are the page's one list of lessons: the start card and search
+ * both read a lesson's title and address from its row. Search
  * text that only search needs sits once in a JSON block, keyed by the same
  * ids. `directoryProblems` is the build's check that the two agree and that
  * every published item is listed exactly once; the page throws on any problem.
@@ -27,6 +27,8 @@ export interface DirectoryRow {
   minutes?: number;
   /** Place in reading order among the ladder lessons, from 0; absent off the ladder. */
   seq?: number;
+  /** The first thing the lesson covers, shown under its title. */
+  covers?: string;
 }
 
 export interface DirectoryGroup {
@@ -41,6 +43,7 @@ export interface DirectoryLesson {
   href: string;
   level: string;
   readingTime: number;
+  covers?: readonly string[];
 }
 
 export interface DirectoryGuide {
@@ -58,7 +61,7 @@ export function directoryGroups(levels: readonly string[], lessons: readonly Dir
   const ladder = lessons.filter((l) => l.level !== INCLUSIVE);
   const seq = new Map(ladder.map((l, i) => [l.id, i]));
   const row = (l: DirectoryLesson): DirectoryRow => ({
-    id: l.id, title: l.title, href: l.href, level: l.level, minutes: l.readingTime, seq: seq.get(l.id),
+    id: l.id, title: l.title, href: l.href, level: l.level, minutes: l.readingTime, seq: seq.get(l.id), covers: l.covers?.[0],
   });
   const groups: DirectoryGroup[] = levels.map((id) => ({ id, rows: lessons.filter((l) => l.level === id).map(row) }));
   groups.push({ id: INCLUSIVE, rows: lessons.filter((l) => l.level === INCLUSIVE).map(row) });

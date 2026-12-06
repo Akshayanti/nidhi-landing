@@ -14,7 +14,6 @@ import { getCollection } from 'astro:content';
 import { getLayeredReadingTime } from './readingTime';
 import { assertCompanionHosts, assertCompanionOrder, placeOnPath } from './companions';
 import { LADDER_LEVELS } from './home/startingPoints';
-import { assertConceptSlugs } from './levelConcepts';
 import { lessonPath } from '../i18n/config.ts';
 
 export interface PathPost {
@@ -25,6 +24,12 @@ export interface PathPost {
   level: 'discovery' | 'building' | 'psychology' | 'optimizing' | 'mastery' | 'inclusive-finances';
   readingTime: number;
   tags: string[];
+  /**
+   * What the lesson covers: its "In this lesson" phrases, as plain text. Lists
+   * show the first one or two so a reader can tell what a lesson is about
+   * before opening it (council, Dec 6 2026).
+   */
+  covers: string[];
   /** The lesson's one address, built here so no caller can localize it. */
   href: string;
   /** Level section that shows the post; absent when its host is not live. */
@@ -42,25 +47,15 @@ export interface PathPost {
 const NEW_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
- * Levels the level helper may suggest: every one of their lessons is
- * published (src/utils/levelHelper.ts). Also checks that the helper's ideas
- * name lessons that exist.
+ * Pages of the path that sit beside the lessons at /blog/<name>/: a lesson
+ * with one of these slugs would be hidden by the page.
  */
-export async function getHelperLevels(): Promise<string[]> {
-  const isDev = import.meta.env.DEV;
-  const now = new Date();
-  const allPosts = await getCollection('blog');
-  assertConceptSlugs(new Set(allPosts.map((p) => p.data.slug)));
-  return LADDER_LEVELS.filter((level) => {
-    const inLevel = allPosts.filter((p) => p.data.level === level);
-    return inLevel.length > 0 && inLevel.every((p) => isDev || p.data.pubDate <= now);
-  });
-}
+const PATH_PAGES = ['find', 'level-check'];
 
-/** A level page at /blog/<level>/ would hide a post with the same slug. */
+/** A level page at /blog/<level>/, the lesson finder or the level check would hide a post with the same slug. */
 export function assertNoLevelSlug(slugs: string[]): void {
-  const clash = slugs.find((slug) => (LADDER_LEVELS as readonly string[]).includes(slug));
-  if (clash) throw new Error(`Post slug "${clash}" is taken by the level page /blog/${clash}/. Rename the post's slug.`);
+  const clash = slugs.find((slug) => (LADDER_LEVELS as readonly string[]).includes(slug) || PATH_PAGES.includes(slug));
+  if (clash) throw new Error(`Post slug "${clash}" is taken by the page /blog/${clash}/. Rename the post's slug.`);
 }
 
 /** Every visible post; `pathLevel` is set on those placed on the path. */
@@ -86,6 +81,7 @@ export async function getPathPosts(): Promise<PathPost[]> {
       // The main path: what a reader commits to by opening the lesson.
       readingTime: getLayeredReadingTime(post.body || '').main,
       tags: post.data.tags,
+      covers: (post.data.takeaways ?? []).map((t) => (typeof t === 'string' ? t : t.text)),
       ...placements.get(post.data.slug),
       isNew: now.getTime() - post.data.pubDate.getTime() < NEW_FOR_MS,
       // Last, so the key order of the object a page hydrates an island with is

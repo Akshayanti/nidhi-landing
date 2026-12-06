@@ -53,9 +53,9 @@ const EXPECTED_LABEL_PREFIXES = [
 const EXPECTED_LABELS: string[] = [
   'about', 'about-cta-email', 'about-cta-instagram', 'beliefs', 'beliefs-cta-email', 'beliefs-cta-instagram', 'blog',
   'blog-glossary', 'blog-index-any-country', 'blog-index-browse-topics', 'blog-index-glossary',
-  'blog-index-inclusive-hub', 'blog-level-helper', 'blog-search-result', 'blog-search-show-all',
+  'blog-index-inclusive-hub', 'blog-lesson-finder', 'blog-level-check', 'blog-search-result', 'blog-search-show-all',
   'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes-rss', 'contact',
-  'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'footer-about',
+  'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'finder-level-check', 'footer-about',
   'footer-accessibility', 'footer-all-tools', 'footer-beliefs', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
   'footer-changes', 'footer-cookie-settings', 'footer-editorial-policy', 'footer-email',
   'footer-inflation-calculator', 'footer-instagram', 'footer-invest-or-pay-off', 'footer-loan-comparison',
@@ -68,10 +68,10 @@ const EXPECTED_LABELS: string[] = [
   'free-monte-carlo-export-pdf', 'free-monte-carlo-export-xlsx', 'free-monte-carlo-net-worth-link',
   'free-monte-carlo-reset', 'free-monte-carlo-share', 'home-cta-about', 'home-cta-beliefs', 'home-cta-blog',
   'home-editorial-policy', 'home-help-volunteer', 'home-hero-find', 'home-hero-lesson-1', 'home-hero-planner', 'home-inclusive-finances',
-  'home-lessons-head', 'home-level-helper', 'home-planner-head', 'home-privacy', 'home-tools-head',
+  'home-lesson-finder', 'home-lessons-head', 'home-level-check', 'home-planner-head', 'home-privacy', 'home-tools-head',
   'home-tools-privacy', 'home-volunteers', 'instagram', 'lc-export-pdf', 'lc-export-xlsx', 'lc-reset',
   'lc-share-copy', 'lc-vendor-add', 'lc-vendor-remove', 'learn-editorial', 'lesson-copy-link', 'lesson-save-pdf',
-  'lesson-share-email', 'lesson-share-native', 'lesson-share-whatsapp', 'level-page-all', 'level-page-any-country',
+  'lesson-share-email', 'lesson-share-native', 'lesson-share-whatsapp', 'level-check-browse-all', 'level-check-find-lessons', 'level-check-finder', 'level-page-all', 'level-page-any-country',
   'level-page-crumb', 'level-page-inclusive', 'level-page-next', 'level-page-prev', 'mcnw-asset-add',
   'mcnw-asset-remove', 'mcnw-csv-download', 'mcnw-csv-overwrite-cancel', 'mcnw-csv-overwrite-confirm',
   'mcnw-csv-upload', 'mcnw-export-pdf', 'mcnw-export-xlsx', 'mcnw-rates-retry', 'mcnw-reset', 'mcnw-share-cancel',
@@ -226,7 +226,6 @@ const EXPECTED_POSTHOG_CALLS = [
   'components/Analytics.astro: init',
   // Heatmaps are paused while a page shows what a click position could give away.
   'components/InvestOrPayOff.tsx: set_config',
-  'components/LearnHome.astro: set_config',
   // The subscriber's distinct id: a hash of the address, as the notice describes.
   'components/SubscribeSection.astro: identify',
   // The cookie banner's answer, applied to a running PostHog.
@@ -298,11 +297,9 @@ const EXPECTED_MENTIONS = [
   'components/InvestOrPayOff.tsx: navigator x2',
   'components/InvestOrPayOff.tsx: posthog x4',
   'components/InvestOrPayOff.tsx: track x9',
-  'components/LearnHome.astro: capture x3',
   'components/LearnHome.astro: getItem x2',
   'components/LearnHome.astro: localStorage x2',
-  'components/LearnHome.astro: location x2',
-  'components/LearnHome.astro: posthog x4',
+  'components/LearnHome.astro: location x1',
   'components/LearningPath.tsx: getItem x3',
   'components/LearningPath.tsx: localStorage x6',
   'components/LearningPath.tsx: setItem x3',
@@ -355,6 +352,15 @@ const EXPECTED_MENTIONS = [
   'components/pages/HowToHubPage.astro: submit x1',
   'components/pages/InflationCalculatorPage.astro: location x1',
   'components/pages/InvestOrPayOffPage.astro: location x1',
+  // The lesson finder and the level check: "capture" is the ph-no-capture mark
+  // that keeps them out of click data, "submit" their own forms, which send
+  // nothing. The finder reads reading progress for its "read" ticks.
+  'components/pages/LessonFinderPage.astro: capture x3',
+  'components/pages/LessonFinderPage.astro: getItem x1',
+  'components/pages/LessonFinderPage.astro: localStorage x1',
+  'components/pages/LessonFinderPage.astro: submit x2',
+  'components/pages/LevelCheckPage.astro: capture x3',
+  'components/pages/LevelCheckPage.astro: submit x2',
   'components/pages/MonteCarloPage.astro: setAttribute x1',
   'components/pages/MultiCurrencyNetWorthPage.astro: fetch x1',
   'i18n/config.ts: navigator x1',
@@ -395,6 +401,7 @@ const EXPECTED_MENTIONS = [
   'types/posthog.d.ts: capture x1',
   'types/posthog.d.ts: cookie x1',
   'types/posthog.d.ts: posthog x2',
+  'utils/finderShelves.ts: location x1',
   'utils/levelConcepts.ts: location x1',
   'utils/listCount.ts: fetch x1',
   'utils/multi-currency-net-worth/math.ts: fetch x1',
@@ -445,7 +452,7 @@ const EXPECTED_MENTIONS = [
 // quiet the test.
 const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/shared/consentRuntime.js'];
 const EXPECTED_WHOLE_FILES = [
-  'components/Analytics.astro: sha256 32ec5ad9ed1cfcd5',
+  'components/Analytics.astro: sha256 a6ce437f518b1527',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
   'utils/shared/consentRuntime.js: sha256 5108ae8eca7ad0ff',
 ];

@@ -2157,8 +2157,9 @@ body[data-page="landing"] .site-footer {
   }
 }
 
-/* The home page's "answer two questions" link lands here (/blog/#level-helper):
-   clear of the sticky header, with a little space above the card. */
+/* Older links to the level helper land here (/blog/#level-helper), on the
+   card that leads to the lesson finder: clear of the sticky header, with a
+   little space above the card. */
 #level-helper {
   scroll-margin-top: calc(var(--site-header-block-size) + 1rem);
 }

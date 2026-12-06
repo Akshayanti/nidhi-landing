@@ -168,8 +168,8 @@ export default function InvestOrPayOff({
   // setting or comparison date was picked, or that a figure was typed
   // (council, Oct 30, 2026). So the form is marked ph-no-capture, its choices
   // carry no click labels, and heatmaps, which record where a click lands and
-  // ignore ph-no-capture, are paused on this page, as the learning path's
-  // helper does. The page sets the same flag in its head, so analytics
+  // ignore ph-no-capture, are paused on this page, as the lesson finder
+  // does. The page sets the same flag in its head, so analytics
   // never starts heatmaps here; this covers a page that was already running.
   useEffect(() => {
     window.nidhiHeatmapsPaused = true;
