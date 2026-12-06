@@ -8,7 +8,7 @@ export const READ_THE_SOURCE = [
   'src/content.config.test.ts', 'src/i18n/plural.test.ts', 'src/i18n/routeParity.test.ts', 'src/i18n/strings/catalog.used.test.ts',
   'src/styles/cssTokens.test.ts', 'src/styles/palette.test.ts', 'src/styles/sheets.test.ts',
   'src/utils/finderShelves.test.ts', 'src/utils/glossaryLinks.test.ts', 'src/utils/guides.test.ts', 'src/utils/learnPosts.test.ts', 'src/utils/lessonDates.test.ts',
-  'src/utils/lessonLinks.test.ts', 'src/utils/lessonRules.test.ts', 'src/utils/levelCheck.test.ts', 'src/utils/longDate.test.ts',
+  'src/utils/lessonLinks.test.ts', 'src/utils/lessonRules.test.ts', 'src/utils/longDate.test.ts',
   'src/utils/newsletterIds.test.ts', 'src/utils/privacyNoticeGuard.test.ts', 'src/utils/qr/destinations.test.ts', 'src/utils/qr/encode.test.ts',
   // Reads the drawn share cards under public/ (#743); reaches no tool code.
   'src/utils/shareCard.test.ts',

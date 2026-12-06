@@ -1068,7 +1068,6 @@ export const mr: Dict = {
       heading: 'मोफत धड्यांतून कल्पना समजून घ्या',
       body: 'छोटे धडे, कोणत्याही देशासाठी. मार्ग 1 साठी आधीच्या ज्ञानाची गरज नाही.',
       finderLink: 'खात्री नाही? तुमच्या गरजेचे धडे शोधा',
-      checkLink: 'तुमच्या परिस्थितीला जुळणारी पातळी शोधा',
       routeN: 'मार्ग {n}: ',
       foot: 'सर्व धडे पाहा',
       /** A route whose lessons are still scheduled: shown, not linked. */

@@ -50,9 +50,9 @@ const NEW_FOR_MS = 7 * 24 * 60 * 60 * 1000;
  * Pages of the path that sit beside the lessons at /blog/<name>/: a lesson
  * with one of these slugs would be hidden by the page.
  */
-const PATH_PAGES = ['find', 'level-check'];
+const PATH_PAGES = ['find'];
 
-/** A level page at /blog/<level>/, the lesson finder or the level check would hide a post with the same slug. */
+/** A level page at /blog/<level>/ or the lesson finder would hide a post with the same slug. */
 export function assertNoLevelSlug(slugs: string[]): void {
   const clash = slugs.find((slug) => (LADDER_LEVELS as readonly string[]).includes(slug) || PATH_PAGES.includes(slug));
   if (clash) throw new Error(`Post slug "${clash}" is taken by the page /blog/${clash}/. Rename the post's slug.`);

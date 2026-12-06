@@ -1254,7 +1254,6 @@ export const hi: Dict = {
       heading: 'मुफ़्त पाठों से बात समझें',
       body: 'छोटे पाठ, किसी भी देश के लिए। रास्ता 1 के लिए पहले से कुछ जानना ज़रूरी नहीं।',
       finderLink: 'तय नहीं? अपनी ज़रूरत के पाठ खोजें',
-      checkLink: 'देखें कि आपकी स्थिति से कौन-सा स्तर मेल खाता है',
       routeN: 'रास्ता {n}: ',
       foot: 'सभी पाठ देखें',
       /** A route whose lessons are still scheduled: shown, not linked. */

@@ -664,7 +664,7 @@
   outline-offset: 2px;
 }
 
-/* The question of the lesson finder and of the level check: a fieldset with
+/* The question of the lesson finder: a fieldset with
    its legend as the question. */
 .learn-toolQuestion {
   margin: 0;
@@ -687,8 +687,7 @@
 .learn-toolQuestion legend:focus,
 .learn-toolQuestionText:focus,
 .finder-shelf h2:focus,
-.finder-result > h2:focus,
-.check-result h2:focus {
+.finder-result > h2:focus {
   outline: none;
 }
 
@@ -1250,7 +1249,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * The lesson finder (/blog/find/) and the level check (/blog/level-check/):
+ * The lesson finder (/blog/find/):
  * one column, a question card, then what it shows.
  * ------------------------------------------------------------------------- */
 .learn-tool {
@@ -1298,9 +1297,7 @@
   border-top: 1px solid var(--color-border);
 }
 
-.learn-toolNext a,
-.check-levelLink a,
-.check-themes a {
+.learn-toolNext a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1348,8 +1345,7 @@
 }
 
 .finder-title,
-.finder-guideList a,
-.check-lessons a {
+.finder-guideList a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1399,101 +1395,6 @@
   margin: 0;
   font-size: var(--text-lg);
   line-height: 1.3;
-}
-
-/* The level check: the levels without a script, under the questions. */
-.check-behind h3 {
-  margin: 0;
-  color: var(--lct, var(--color-text-primary));
-  font-size: var(--text-lead);
-}
-
-/* "I'm not sure", "Prefer not to say" and "None of these" are answers of another kind: set a little apart. */
-.learn-check:not(.check-aside) + .check-aside {
-  margin-top: var(--space-5);
-}
-
-.check-result h2,
-.check-behind h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  line-height: 1.3;
-}
-
-.check-verdict {
-  margin: 0;
-  font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-/* A lesson named inside a sentence reads as part of it. */
-.check-also a {
-  display: inline;
-  min-height: 0;
-}
-
-.check-also li {
-  padding: var(--space-2) 0;
-}
-
-.check-chose {
-  margin: 0;
-  padding-left: var(--space-5);
-  font-weight: 600;
-}
-
-.check-levelLinks {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.check-lessons {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.check-lessons li {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: var(--space-1) 0;
-}
-
-.check-lessons li + li {
-  border-top: 1px solid var(--color-border-light);
-}
-
-.check-levelLink {
-  margin: 0;
-}
-
-.check-themes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.check-behind {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-width: 0;
-}
-
-.check-behind > div {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding-top: var(--space-3);
-  border-top: 2px solid var(--lc);
 }
 
 /* The finder card sits under the start card, a step apart. */

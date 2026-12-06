@@ -133,7 +133,7 @@ describe('what the page ships', () => {
   });
 
   it('writes nothing a reader picks into the address or storage', () => {
-    for (const file of ['src/components/pages/LessonFinderPage.astro', 'src/components/pages/LevelCheckPage.astro']) {
+    for (const file of ['src/components/pages/LessonFinderPage.astro']) {
       const page = readFileSync(file, 'utf8');
       const script = page.slice(page.indexOf('<script>'));
       assert.doesNotMatch(script, /replaceState|pushState|location\.(hash|search|href)|setItem|sessionStorage|document\.cookie|posthog/, file);

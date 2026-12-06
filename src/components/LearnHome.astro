@@ -1,8 +1,8 @@
 ---
 /**
  * The learning path's front page (/blog/): where to start or continue, a card
- * that leads to the lesson finder (/blog/find/) and the level check
- * (/blog/level-check/), the five levels and the two collections (Inclusive Finances, How-to guides)
+ * that leads to the lesson finder (/blog/find/), the five levels and the two
+ * collections (Inclusive Finances, How-to guides)
  * as one list that unfolds to every lesson and guide, and a search across
  * them. One list, not a level list and a directory below it (owner, Nov 29
  * 2026): the folds are the levels.
@@ -85,16 +85,15 @@ interface Props {
   };
   /** The collections group after the levels: its heading and the Inclusive Finances line, built by the page. */
   collections: { heading: string; inclusiveName: string; inclusiveLine: string };
-  /** The lesson finder and the level check, in this language. */
+  /** The lesson finder, in this language. */
   finderHref: string;
-  levelCheckHref: string;
   inclusiveHref: string;
   topicsHref: string;
   glossaryHref: string;
 }
 
 const {
-  locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, levelCheckHref, inclusiveHref, topicsHref, glossaryHref,
+  locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
 } = Astro.props;
 const { learn, blogIndex } = dict(locale);
 const s = blogIndex.island;
@@ -234,16 +233,15 @@ const pageData = {
         })();
       </script>
     </div>
-    {/* The two tools that replaced the level helper (council, Dec 6 2026):
-        the lesson finder and, quieter, the level check. Plain links to their
-        own pages, so nothing a reader picks is on this one. `level-helper` is
-        where older links to the helper land (/blog/#level-helper). */}
+    {/* The lesson finder, which replaced the level helper (owner, Dec 7 2026).
+        A plain link to its own page, so nothing a reader picks is on this one.
+        `level-helper` is where older links to the helper land
+        (/blog/#level-helper). */}
     <section id="level-helper" class="learn-card learn-finderCard" aria-labelledby="learn-finder-h">
       <h2 id="learn-finder-h">{s.finderHeading}</h2>
       <p class="learn-sub">{s.finderBody}</p>
       <div class="learn-actions">
         <a class="btn btn--outline" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
-        <a class="learn-topics" href={levelCheckHref} data-attr="blog-level-check">{s.checkLink}</a>
       </div>
     </section>
   </section>

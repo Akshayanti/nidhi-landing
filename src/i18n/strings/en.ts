@@ -1431,7 +1431,6 @@ export const en = {
       heading: 'Learn the idea, with free lessons',
       body: 'Short lessons, for any country. Route 1 assumes no prior knowledge.',
       finderLink: 'Not sure? Find lessons for what you need',
-      checkLink: 'Find the level that fits where you are',
       /** Read before each route line, and hidden: the intro names "Route 1" and the badge is drawn, not read. */
       routeN: 'Route {n}: ',
       foot: 'See all lessons',
