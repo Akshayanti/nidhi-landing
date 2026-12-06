@@ -10,10 +10,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import {
-  LEVELS, NEUTRAL, ROUTINES, ROUTINE_ANSWERS, SITUATIONS, SITUATION_ALONE, SITUATION_LESSON,
+  LATER, LEVELS, NEUTRAL, ROUTINES, ROUTINE_ANSWERS, SITUATIONS, SITUATION_ALONE, SITUATION_LESSON, URGENT,
   levelLessons, levelOf, situationLessons, suggest,
 } from './levelCheck.ts';
-import { LESSONS, allKeys, assertLessonSlugs, keysForLevel } from './levelCheckLessons.ts';
+import { readdirSync } from 'node:fs';
+import { LESSONS, allKeys, assertLessonSlugs, keysForLevel, lessonOf } from './levelCheckLessons.ts';
 import { learnEn } from '../i18n/strings/learn.ts';
 
 describe('the level an answer points to', () => {
@@ -53,7 +54,16 @@ describe('suggest', () => {
   });
 
   it('does not let one Discovery answer outweigh two others', () => {
-    assert.equal(suggest({ tracking: 'map-ahead', arrangements: 'not-yet', decisions: 'outcomes' }).level, 'optimizing');
+    assert.equal(suggest({ tracking: 'map-ahead', arrangements: 'unsure', decisions: 'outcomes' }).level, 'optimizing');
+    assert.equal(suggest({ tracking: 'as-it-comes', arrangements: 'review', decisions: 'outcomes' }).level, 'optimizing');
+  });
+
+  it('suggests Building, not Optimizing, when longer-term arrangements are not put together yet', () => {
+    assert.equal(suggest({ tracking: 'map-ahead', arrangements: 'not-yet', decisions: 'outcomes' }).level, 'building');
+    // Only that explicit answer: an unsure, private, someone-else or missing one changes nothing.
+    for (const arrangements of ['unsure', 'private', 'someone-else', undefined]) {
+      assert.equal(suggest({ tracking: 'map-ahead', arrangements, decisions: 'outcomes' }).level, 'optimizing');
+    }
   });
 
   it('makes a provisional suggestion from one usable answer, and none from none', () => {
@@ -72,33 +82,58 @@ describe('the lessons a result lists', () => {
     for (const level of LEVELS) assert.equal(levelLessons(level, {}).length, 2);
   });
 
-  it('shows getting started first at Building when nothing is put together yet', () => {
-    assert.deepEqual(levelLessons('building', { arrangements: 'not-yet' }), ['getting-started', 'goals']);
+  it('shows goals and risk at Building when nothing is put together yet', () => {
+    assert.deepEqual(levelLessons('building', { arrangements: 'not-yet' }), ['goals', 'risk']);
     assert.deepEqual(levelLessons('building', { arrangements: 'goals' }), ['goals', 'dashboard']);
   });
 
-  it('adds one lesson per circumstance, in the order shown, never changing the level', () => {
-    assert.deepEqual(situationLessons(['parents', 'debt', 'none'], ['goals', 'dashboard']), ['debt', 'parents']);
-    assert.deepEqual(situationLessons([], ['goals']), []);
-    // The level comes from the routine answers alone.
+  it('lists forecasting once at Optimizing when income has stopped: as that circumstance\'s line', () => {
+    assert.deepEqual(levelLessons('optimizing', {}, ['stopped']), ['what-if']);
+    assert.deepEqual(levelLessons('optimizing', {}, ['debt']), ['forecasting', 'what-if']);
+    assert.equal(lessonOf('runway')?.slug, lessonOf('forecasting')?.slug);
+  });
+
+  it('puts debt, stopped income and no cushion first, and the rest after, never changing the level', () => {
+    assert.deepEqual(situationLessons(['parents', 'cushion', 'debt', 'uneven', 'stopped']), { first: ['debt', 'stopped', 'cushion'], after: ['uneven', 'parents'] });
+    assert.deepEqual(situationLessons(['none']), { first: [], after: [] });
+    assert.deepEqual([...URGENT, ...LATER].sort(), [...SITUATIONS].sort());
     assert.equal(suggest({ tracking: 'map-ahead', arrangements: 'review', decisions: 'outcomes' }).level, 'optimizing');
   });
 
-  it('never repeats a lesson the level already lists', () => {
-    assert.deepEqual(situationLessons(['debt'], ['debt']), []);
-  });
-
-  it('keeps the circumstance lessons apart from the levels\' own', () => {
+  it('keeps the circumstance keys apart from the levels\' own', () => {
     const levelKeys = new Set(LEVELS.flatMap((l) => keysForLevel(l)));
-    for (const s of SITUATIONS) assert.ok(!levelKeys.has(SITUATION_LESSON[s]), `${s} adds a lesson a level already lists`);
+    for (const s of SITUATIONS) assert.ok(!levelKeys.has(SITUATION_LESSON[s]), `${s} adds a key a level already lists`);
   });
 });
 
 describe('the lesson map', () => {
-  const slugs = new Set(Object.values(LESSONS));
+  const slugs = new Set(Object.keys(LESSONS).map((k) => lessonOf(k)!.slug));
 
   it('has a lesson for every key the check can list, and no other', () => {
     assert.deepEqual([...allKeys()].sort(), Object.keys(LESSONS).sort());
+  });
+
+  it('opens a section only where the lesson has a heading with that id', () => {
+    const files = new Map<string, string>();
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith('.md')) {
+          const text = readFileSync(path, 'utf8');
+          const slug = /^slug:\s*["']?([^"'\n]+)["']?\s*$/m.exec(text)?.[1];
+          if (slug) files.set(slug, text);
+        }
+      }
+    };
+    walk('src/content/blog');
+    const id = (heading: string) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
+    for (const key of Object.keys(LESSONS)) {
+      const target = lessonOf(key)!;
+      if (!target.hash) continue;
+      const headings = [...(files.get(target.slug) ?? '').matchAll(/^#{2,3} (.+)$/gm)].map((m) => id(m[1]));
+      assert.ok(headings.includes(target.hash), `${key}: no heading #${target.hash} in ${target.slug}`);
+    }
   });
 
   it('passes when every lesson exists, and fails when one is missing', () => {
@@ -138,7 +173,7 @@ describe('what the pages ship', () => {
       .map((f) => [f, readFileSync(f, 'utf8')] as const);
     for (const [file, text] of shipped) {
       assert.doesNotMatch(text, /from ['"][^'"]*levelCheckLessons/, `${file} imports the build-time lesson map`);
-      for (const slug of Object.values(LESSONS)) {
+      for (const slug of Object.keys(LESSONS).map((k) => lessonOf(k)!.slug)) {
         assert.ok(!text.includes(`'${slug}'`), `${slug} is named in ${file}, which the page ships`);
       }
     }

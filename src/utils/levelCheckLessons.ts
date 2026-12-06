@@ -10,20 +10,21 @@
  */
 import { LEVELS, ROUTINE_ANSWERS, SITUATIONS, SITUATION_LESSON, levelLessons, type Level } from './levelCheck.ts';
 
+/** Each key's lesson slug, and after a `#` the section it opens at. */
 export const LESSONS: Record<string, string> = {
   // Each level's own (levelLessons).
   'cash-flow': 'cash-flow-101',
   'rough-numbers': 'starting-with-rough-numbers',
-  'getting-started': 'getting-started-investing',
   goals: 'setting-financial-goals',
   dashboard: 'financial-dashboard',
+  risk: 'understanding-risk',
   forecasting: 'cash-flow-forecasting',
   'what-if': 'what-if-scenarios',
   // Each circumstance's (SITUATION_LESSON).
-  debt: 'how-to-get-out-of-debt',
+  arrears: 'when-a-month-comes-up-short#where-an-order-stops-helping',
   cushion: 'emergency-fund',
   'uneven-income': 'gig-and-informal-economy-work',
-  'short-month': 'when-a-month-comes-up-short',
+  runway: 'cash-flow-forecasting#cash-runway-how-long-your-money-lasts-if-your-pay-stops',
   parents: 'multi-generational-household-economics',
 };
 
@@ -48,10 +49,18 @@ export function keysForLevel(level: Level): string[] {
   return [...keys];
 }
 
+/** A key's lesson and, where it points into one section, that section's id. */
+export function lessonOf(key: string): { slug: string; hash: string } | undefined {
+  const value = LESSONS[key];
+  if (!value) return undefined;
+  const [slug, hash = ''] = value.split('#');
+  return { slug, hash };
+}
+
 /** Fails the build when a key has no lesson or names a lesson that does not exist. */
 export function assertLessonSlugs(slugs: ReadonlySet<string>): void {
   const problems = allKeys()
-    .filter((key) => !LESSONS[key] || !slugs.has(LESSONS[key]))
+    .filter((key) => !lessonOf(key) || !slugs.has(lessonOf(key)!.slug))
     .map((key) => `${key} -> ${LESSONS[key] ?? '(none)'}`);
   if (problems.length > 0) {
     throw new Error(`Level check lessons that do not exist: ${problems.join(', ')}. Fix LESSONS in src/utils/levelCheckLessons.ts.`);

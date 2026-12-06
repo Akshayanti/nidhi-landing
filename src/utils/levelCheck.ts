@@ -15,8 +15,9 @@
  * The fourth question asks about pressures and circumstances (debt payments
  * that are hard to cover, no money for surprises, uneven or stopped income,
  * supporting parents). It never changes the level: hardship is not a reading
- * level. Each choice adds the one lesson written for it, beside the level's
- * own lessons.
+ * level. Each choice adds the one lesson (or section) written for it; debt,
+ * stopped income and no cushion come before the level's own lessons, since
+ * waiting costs most there.
  *
  * Only keys live here, and only what the page's script may carry: which lesson
  * each key stands for is in `levelCheckLessons.ts`, read at build time and
@@ -94,31 +95,47 @@ export function suggest(answers: RoutineAnswers): Suggestion {
   if (levels.length === 0) return { level: null, usable: 0, used };
   const counts = new Map<Level, number>();
   for (const l of levels) counts.set(l, (counts.get(l) ?? 0) + 1);
-  const top = LEVELS.find((l) => (counts.get(l) ?? 0) * 2 > levels.length);
-  return { level: top ?? 'building', usable: levels.length, used };
+  const top = LEVELS.find((l) => (counts.get(l) ?? 0) * 2 > levels.length) ?? 'building';
+  // Optimizing's lessons assume holdings: with longer-term arrangements not yet
+  // put together, the suggestion is Building. Only that explicit answer does
+  // this, never an unanswered, unsure, private or someone-else one (Jan and the
+  // council, Dec 7 2026).
+  const level = top === 'optimizing' && answers.arrangements === 'not-yet' ? 'building' : top;
+  return { level, usable: levels.length, used };
 }
 
 /**
- * The two lessons the result lists for a level, as keys, before any lesson a
- * circumstance adds. At Building, a reader who has not yet put longer-term
- * arrangements together is shown getting started first.
+ * The lessons the result lists for a level, as keys, after the time-sensitive
+ * circumstances and before the others. At Building, a reader who has not yet
+ * put longer-term arrangements together is shown goals and risk, which come
+ * before investing in the site's own order. At Optimizing, when income has
+ * stopped, the forecasting lesson is listed once, as that circumstance's line
+ * (it links the runway section), so the level lists what-if alone.
  */
-export function levelLessons(level: Level, answers: RoutineAnswers): string[] {
+export function levelLessons(level: Level, answers: RoutineAnswers, picked: readonly string[] = []): string[] {
   if (level === 'discovery') return ['cash-flow', 'rough-numbers'];
-  if (level === 'optimizing') return ['forecasting', 'what-if'];
-  return answers.arrangements === 'not-yet' ? ['getting-started', 'goals'] : ['goals', 'dashboard'];
+  if (level === 'optimizing') return picked.includes('stopped') ? ['what-if'] : ['forecasting', 'what-if'];
+  return answers.arrangements === 'not-yet' ? ['goals', 'risk'] : ['goals', 'dashboard'];
 }
 
 /** The lesson each circumstance adds, as a key. */
 export const SITUATION_LESSON: Record<Situation, string> = {
-  debt: 'debt',
+  debt: 'arrears',
   cushion: 'cushion',
   uneven: 'uneven-income',
-  stopped: 'short-month',
+  stopped: 'runway',
   parents: 'parents',
 };
 
-/** The circumstances picked, in the order shown, dropping any whose lesson the level already lists. */
-export function situationLessons(picked: readonly string[], listed: readonly string[]): Situation[] {
-  return SITUATIONS.filter((s) => picked.includes(s) && !listed.includes(SITUATION_LESSON[s]));
+/** Circumstances whose lessons come before the level's own, the costliest to leave first. */
+export const URGENT: readonly Situation[] = ['debt', 'stopped', 'cushion'];
+/** The rest, listed after the level's own lessons. */
+export const LATER: readonly Situation[] = ['uneven', 'parents'];
+
+/** The circumstances picked, as the result lists them: the urgent ones first, then the rest. */
+export function situationLessons(picked: readonly string[]): { first: Situation[]; after: Situation[] } {
+  return {
+    first: URGENT.filter((s) => picked.includes(s)),
+    after: LATER.filter((s) => picked.includes(s)),
+  };
 }

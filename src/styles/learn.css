@@ -1410,7 +1410,7 @@
 
 /* "I'm not sure", "Prefer not to say" and "None of these" are answers of another kind: set a little apart. */
 .learn-check:not(.check-aside) + .check-aside {
-  margin-top: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .check-result h2,

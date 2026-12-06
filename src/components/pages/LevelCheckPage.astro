@@ -32,8 +32,8 @@ import LessonsInEnglish from '../LessonsInEnglish.astro';
 import { getCollection } from 'astro:content';
 import { getPathPosts } from '../../utils/learnPosts';
 import { GUIDE_HUB } from '../../utils/guides';
-import { LEVELS, NEUTRAL, ROUTINES, ROUTINE_ANSWERS, SITUATIONS, SITUATION_ALONE, SITUATION_LESSON } from '../../utils/levelCheck';
-import { LESSONS, assertLessonSlugs, keysForLevel } from '../../utils/levelCheckLessons';
+import { LATER, LEVELS, NEUTRAL, ROUTINES, ROUTINE_ANSWERS, SITUATIONS, SITUATION_ALONE, SITUATION_LESSON, URGENT } from '../../utils/levelCheck';
+import { assertLessonSlugs, keysForLevel, lessonOf as keyLesson } from '../../utils/levelCheckLessons';
 import { DEFAULT_LOCALE, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
 
 interface Props {
@@ -48,18 +48,23 @@ const s = blogIndex.island;
 assertLessonSlugs(new Set((await getCollection('blog')).map((p) => p.data.slug)));
 const posts = await getPathPosts();
 const postById = new Map(posts.map((p) => [p.id, p]));
-/** The lesson behind a key, if it is published. */
-const lessonOf = (key: string) => postById.get(LESSONS[key]);
+/** The lesson behind a key, if it is published, with the section it opens at. */
+const lessonOf = (key: string) => {
+  const target = keyLesson(key);
+  const post = target ? postById.get(target.slug) : undefined;
+  return post && target ? { title: post.title, href: target.hash ? `${post.href}#${target.hash}` : post.href } : undefined;
+};
 const levelName = (id: string) => learn.levels[id] ?? id;
 type Words = Record<string, string>;
 
 const neutral = NEUTRAL.map((id) => ({ id, label: id === 'unsure' ? t.unsure : t.private }));
 const routines = ROUTINES.map((id) => {
   const words = t.questions[id] as Words;
-  return { id, q: words.q, answers: ROUTINE_ANSWERS[id].map((a) => ({ id: a.id, label: words[a.id] })) };
+  return { id, q: words.q, answers: ROUTINE_ANSWERS[id].map((a) => ({ id: a.id, label: words[a.id], aside: a.level === null })) };
 });
 const sit = t.questions.situation as Words;
 const situations = SITUATIONS.map((id) => ({ id, label: sit[id], lesson: lessonOf(SITUATION_LESSON[id]) }));
+const situationsIn = (group: readonly string[]) => group.map((id) => situations.find((x) => x.id === id)!).filter((x) => x.lesson);
 const alone = SITUATION_ALONE.map((id) => ({ id, label: id === 'none' ? sit.none : id === 'unsure' ? t.unsure : t.private }));
 const steps = [...routines.map((r) => ({ id: r.id, label: r.q })), { id: 'situation', label: sit.q }];
 
@@ -141,7 +146,7 @@ const jsonLd = [{
               <legend tabindex="-1"><span class="finder-progress" data-progress></span>{r.q}</legend>
               <div class="learn-checks finder-stack">
                 {r.answers.map((a) => (
-                  <label class="learn-check">
+                  <label class:list={['learn-check', { 'check-aside': a.aside }]}>
                     <input type="radio" name={r.id} value={a.id} />
                     <span>{a.label}</span>
                   </label>
@@ -172,6 +177,7 @@ const jsonLd = [{
                 </label>
               ))}
             </div>
+            <p class="lp-srOnly" role="status" data-check-status data-t-cleared={t.cleared}></p>
           </fieldset>
           <p class="learn-toolError" id="check-error" role="alert" data-check-error hidden>{t.pickFirst}</p>
           <div class="learn-actions">
@@ -186,12 +192,20 @@ const jsonLd = [{
         <h2 id="check-result-h" tabindex="-1">{t.resultHeading}</h2>
         <p class="check-verdict" data-check-verdict></p>
         <p class="learn-note" data-check-so-far hidden>{t.soFar}</p>
+        <p class="learn-note" data-check-one hidden>{t.oneAnswer}</p>
         <div data-check-chose hidden>
           <p class="learn-sub">{t.youChose}</p>
           <ul class="check-chose">
             {routines.map((r) => <li data-chose={r.id} hidden></li>)}
           </ul>
         </div>
+        <ul class="check-lessons check-also" data-check-also-first hidden>
+          {situationsIn(URGENT).map((x) => (
+            <li data-situation={x.id} hidden>
+              <span>{alsoBefore}<a href={x.lesson!.href} hreflang="en"><span lang="en">{x.lesson!.title}</span></a>{format(alsoAfter ?? '', { answer: x.label })}</span>
+            </li>
+          ))}
+        </ul>
         <div data-check-level-lessons hidden>
           <p class="learn-sub" data-check-level-lead></p>
           <ul class="check-lessons">
@@ -202,8 +216,8 @@ const jsonLd = [{
             )))}
           </ul>
         </div>
-        <ul class="check-lessons check-also" data-check-also hidden>
-          {situations.filter((x) => x.lesson).map((x) => (
+        <ul class="check-lessons check-also" data-check-also-after hidden>
+          {situationsIn(LATER).map((x) => (
             <li data-situation={x.id} hidden>
               <span>{alsoBefore}<a href={x.lesson!.href} hreflang="en"><span lang="en">{x.lesson!.title}</span></a>{format(alsoAfter ?? '', { answer: x.label })}</span>
             </li>
@@ -220,6 +234,7 @@ const jsonLd = [{
           {themes.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
         </ul>
         <div class="learn-actions">
+          <button type="button" class="btn btn--outline" data-check-change>{t.changeAnswers}</button>
           <a class="btn btn--outline" href={localizedPath(locale, '/blog/find/')} data-attr="level-check-finder">{t.finder}</a>
           <button type="button" class="btn btn--quiet" data-check-restart>{t.startOver}</button>
         </div>
@@ -266,7 +281,7 @@ const jsonLd = [{
 
 <script>
   import {
-    ROUTINES, SITUATIONS, levelLessons, situationLessons, suggest,
+    ROUTINES, levelLessons, situationLessons, suggest,
     type Routine, type RoutineAnswers,
   } from '../../utils/levelCheck.ts';
 
@@ -341,7 +356,10 @@ const jsonLd = [{
       const verdict = one('[data-check-verdict]');
       const name = level ? one(`[data-level-link="${level}"]`)?.dataset.name ?? level : '';
       if (verdict) verdict.textContent = level ? fill(text.tLevel, { level: name }) : (text.tNoLevel ?? '');
-      one('[data-check-so-far]')?.toggleAttribute('hidden', !level || usable >= ROUTINES.length);
+      // One usable answer is said as such; otherwise "so far" when a question was left unanswered.
+      const unanswered = ROUTINES.some((r) => answers[r] === undefined);
+      one('[data-check-one]')?.toggleAttribute('hidden', !level || usable !== 1);
+      one('[data-check-so-far]')?.toggleAttribute('hidden', !level || usable === 1 || !unanswered);
 
       // "You chose": the answers the suggestion rests on.
       all('[data-chose]').forEach((li) => {
@@ -353,7 +371,7 @@ const jsonLd = [{
       one('[data-check-chose]')?.toggleAttribute('hidden', !level || used.length === 0);
 
       // The level's own two lessons, then one for each circumstance.
-      const keys = level ? levelLessons(level, answers) : [];
+      const keys = level ? levelLessons(level, answers, situation) : [];
       let shownLessons = 0;
       all('[data-check-level-lessons] li').forEach((li) => {
         li.hidden = li.dataset.level !== level || !keys.includes(li.dataset.key ?? '');
@@ -362,13 +380,16 @@ const jsonLd = [{
       const lead = one('[data-check-level-lead]');
       if (lead) lead.textContent = fill(text.tLevelLessons, { level: name });
       one('[data-check-level-lessons]')?.toggleAttribute('hidden', shownLessons === 0);
-      const extra = situationLessons(situation, keys);
-      let shownAlso = 0;
-      all('[data-situation]').forEach((li) => {
-        li.hidden = !extra.includes(li.dataset.situation as (typeof SITUATIONS)[number]);
-        if (!li.hidden) shownAlso += 1;
-      });
-      one('[data-check-also]')?.toggleAttribute('hidden', shownAlso === 0);
+      // The circumstances: the urgent ones above the level's lessons, the rest below.
+      const { first, after } = situationLessons(situation);
+      for (const [attr, picked] of [['first', first], ['after', after]] as const) {
+        let shown = 0;
+        all(`[data-check-also-${attr}] [data-situation]`).forEach((li) => {
+          li.hidden = !(picked as readonly string[]).includes(li.dataset.situation ?? '');
+          if (!li.hidden) shown += 1;
+        });
+        one(`[data-check-also-${attr}]`)?.toggleAttribute('hidden', shown === 0);
+      }
 
       // The suggested level's page; every level's when there is no suggestion.
       all('[data-level-link]').forEach((li) => { li.hidden = Boolean(level) && li.dataset.levelLink !== level; });
@@ -379,12 +400,22 @@ const jsonLd = [{
     };
 
     // In the last question, "None of these", "I'm not sure" and "Prefer not to say" stand alone.
+    // Said once when it happens (the hint says it will), not on every change.
+    const status = one('[data-check-status]');
     fieldOf('situation')?.addEventListener('change', (event) => {
       const box = event.target as HTMLInputElement;
       if (!box.checked) return;
+      let cleared = false;
       fieldOf('situation')?.querySelectorAll<HTMLInputElement>('input').forEach((other) => {
-        if (other !== box && (box.hasAttribute('data-alone') || other.hasAttribute('data-alone'))) other.checked = false;
+        if (other !== box && other.checked && (box.hasAttribute('data-alone') || other.hasAttribute('data-alone'))) {
+          other.checked = false;
+          cleared = true;
+        }
       });
+      if (status && cleared) {
+        status.textContent = '';
+        window.setTimeout(() => { status.textContent = status.dataset.tCleared ?? ''; }, 50);
+      }
     });
 
     form.addEventListener('submit', (event) => {
@@ -406,12 +437,10 @@ const jsonLd = [{
     });
 
     one('[data-check-now]')?.addEventListener('click', () => {
-      // An answer picked but not yet sent with Continue still counts.
+      // What the open question shows now still counts, an emptied last question included.
       const picked = checked(step);
-      if (picked.length > 0) {
-        if (step === 'situation') situation = picked.map((i) => i.value);
-        else answers = { ...answers, [step]: picked[0].value };
-      }
+      if (step === 'situation') situation = picked.map((i) => i.value);
+      else if (picked.length > 0) answers = { ...answers, [step]: picked[0].value };
       showResult();
     });
 
@@ -419,8 +448,12 @@ const jsonLd = [{
       button.addEventListener('click', () => open(button.dataset.change as Step));
     });
 
+    // Back to the last question with every answer kept, and "Your answers" to change any of them.
+    one('[data-check-change]')?.addEventListener('click', () => open('situation'));
+
     one('[data-check-restart]')?.addEventListener('click', () => {
       form.reset();
+      if (status) status.textContent = '';
       answers = {};
       situation = [];
       open(STEPS[0]);
