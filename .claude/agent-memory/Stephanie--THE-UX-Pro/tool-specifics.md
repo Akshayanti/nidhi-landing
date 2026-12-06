@@ -30,3 +30,5 @@ metadata:
 **Tool pages** (`ToolPageShell.astro`, `ToolWaitlist.astro`): planner block plus waitlist box is about one phone screen.
 
 Related: [[large-text-and-layout]], [[focus-and-announcements]], [[standing-decisions]].
+
+**Level check (situation version, Dec 7, 2026)**: answers counted as evidence exclude "I'm not sure", "Prefer not to say" and "Someone else manages them", so `usable < 3` is not the same as "questions left unanswered" (the "so far" note fires for a reader who answered all three). Q4's stand-alone choices clear others silently. In dev, the Astro toolbar can sit over the Continue button at 320 px and swallow puppeteer clicks: dispatch `.click()` in the page instead.

@@ -133,6 +133,9 @@ describe('the lesson map', () => {
       if (!target.hash) continue;
       const headings = [...(files.get(target.slug) ?? '').matchAll(/^#{2,3} (.+)$/gm)].map((m) => id(m[1]));
       assert.ok(headings.includes(target.hash), `${key}: no heading #${target.hash} in ${target.slug}`);
+      assert.ok(target.section, `${key} opens a section but names no heading`);
+      assert.equal(id(target.section), target.hash, `${key}: its heading and its id disagree`);
+      assert.match(files.get(target.slug) ?? '', new RegExp(`^#{2,3} ${target.section.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'));
     }
   });
 

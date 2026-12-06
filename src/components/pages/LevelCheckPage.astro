@@ -52,7 +52,12 @@ const postById = new Map(posts.map((p) => [p.id, p]));
 const lessonOf = (key: string) => {
   const target = keyLesson(key);
   const post = target ? postById.get(target.slug) : undefined;
-  return post && target ? { title: post.title, href: target.hash ? `${post.href}#${target.hash}` : post.href } : undefined;
+  if (!post || !target) return undefined;
+  // A section is named first, with its lesson after it: both are the lesson's own English words.
+  return {
+    title: target.section ? `${target.section} (${post.title})` : post.title,
+    href: target.hash ? `${post.href}#${target.hash}` : post.href,
+  };
 };
 const levelName = (id: string) => learn.levels[id] ?? id;
 type Words = Record<string, string>;

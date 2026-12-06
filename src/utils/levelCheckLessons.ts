@@ -49,12 +49,22 @@ export function keysForLevel(level: Level): string[] {
   return [...keys];
 }
 
-/** A key's lesson and, where it points into one section, that section's id. */
-export function lessonOf(key: string): { slug: string; hash: string } | undefined {
+/**
+ * The heading of each section a key opens at, as the lesson writes it: the
+ * link names the section first, so a reader sees why a lesson with another
+ * title answers their choice (Stephanie, Dec 7 2026).
+ */
+export const SECTION_TITLES: Record<string, string> = {
+  arrears: 'Where an order stops helping',
+  runway: 'Cash runway: how long your money lasts if your pay stops',
+};
+
+/** A key's lesson and, where it points into one section, that section's id and heading. */
+export function lessonOf(key: string): { slug: string; hash: string; section: string } | undefined {
   const value = LESSONS[key];
   if (!value) return undefined;
   const [slug, hash = ''] = value.split('#');
-  return { slug, hash };
+  return { slug, hash, section: hash ? SECTION_TITLES[key] ?? '' : '' };
 }
 
 /** Fails the build when a key has no lesson or names a lesson that does not exist. */
