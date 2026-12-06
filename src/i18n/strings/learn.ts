@@ -472,8 +472,7 @@ export const learnEn = {
     familiarity: {
       new: 'New to it',
       basics: 'I know the basics',
-      depth: 'No item answering your chosen question matches that depth exactly.',
-      depthSet: 'No item in this set matches that depth exactly.',
+      depth: 'I want more depth',
       unsure: 'Unsure',
     },
     form: {
@@ -501,7 +500,8 @@ export const learnEn = {
       need: 'Part of the set for this need',
     },
     notes: {
-      depth: 'Nothing here is written at exactly that depth, so the closest come first.',
+      depth: 'No item answering your chosen question matches that depth exactly.',
+      depthSet: 'No item in this set matches that depth exactly.',
       form: 'This part of the set has nothing of that kind, so the closest come first.',
     },
     questions: {
@@ -1054,8 +1054,7 @@ export const learnHi: typeof learnEn = {
     familiarity: {
       new: 'मेरे लिए नया है',
       basics: 'बुनियादी बातें पता हैं',
-      depth: 'आपके चुने सवाल का जवाब देने वाली कोई भी चीज़ ठीक उसी गहराई की नहीं है।',
-      depthSet: 'इस संग्रह में कोई भी चीज़ ठीक उसी गहराई की नहीं है।',
+      depth: 'और गहराई चाहिए',
       unsure: 'कह नहीं सकते',
     },
     form: {
@@ -1083,7 +1082,8 @@ export const learnHi: typeof learnEn = {
       need: 'इस ज़रूरत के संग्रह का हिस्सा',
     },
     notes: {
-      depth: 'यहाँ ठीक उसी गहराई का कुछ नहीं है, इसलिए सबसे क़रीबी पहले दिख रहे हैं।',
+      depth: 'आपके चुने सवाल का जवाब देने वाली कोई भी चीज़ ठीक उसी गहराई की नहीं है।',
+      depthSet: 'इस संग्रह में कोई भी चीज़ ठीक उसी गहराई की नहीं है।',
       form: 'संग्रह के इस हिस्से में उस तरह का कुछ नहीं है, इसलिए सबसे क़रीबी पहले दिख रहे हैं।',
     },
     questions: {
@@ -1627,8 +1627,7 @@ export const learnEs: typeof learnEn = {
     familiarity: {
       new: 'Es nuevo para mí',
       basics: 'Conozco lo básico',
-      depth: 'Nada de lo que responde a la pregunta que elegiste tiene exactamente esa profundidad.',
-      depthSet: 'Nada de esta selección tiene exactamente esa profundidad.',
+      depth: 'Quiero más profundidad',
       unsure: 'No lo sé',
     },
     form: {
@@ -1656,7 +1655,8 @@ export const learnEs: typeof learnEn = {
       need: 'Forma parte de la selección para esta necesidad',
     },
     notes: {
-      depth: 'Aquí no hay nada escrito exactamente a esa profundidad, así que primero va lo más cercano.',
+      depth: 'Nada de lo que responde a la pregunta que elegiste tiene exactamente esa profundidad.',
+      depthSet: 'Nada de esta selección tiene exactamente esa profundidad.',
       form: 'Esta parte de la selección no tiene nada de ese tipo, así que primero va lo más cercano.',
     },
     questions: {
@@ -2210,8 +2210,7 @@ export const learnCs: typeof learnEn = {
     familiarity: {
       new: 'Je to pro mě nové',
       basics: 'Základy znám',
-      depth: 'Nic z toho, co odpovídá na vámi zvolenou otázku, nemá přesně tuto hloubku.',
-      depthSet: 'Nic v tomto výběru nemá přesně tuto hloubku.',
+      depth: 'Chci jít víc do hloubky',
       unsure: 'Nevím',
     },
     form: {
@@ -2239,7 +2238,8 @@ export const learnCs: typeof learnEn = {
       need: 'Součást výběru k této potřebě',
     },
     notes: {
-      depth: 'Nic tu není napsáno přesně v této hloubce, proto je první to nejbližší.',
+      depth: 'Nic z toho, co odpovídá na vámi zvolenou otázku, nemá přesně tuto hloubku.',
+      depthSet: 'Nic v tomto výběru nemá přesně tuto hloubku.',
       form: 'Tato část výběru nic takového neobsahuje, proto je první to nejbližší.',
     },
     questions: {
@@ -2777,8 +2777,7 @@ export const learnMr: typeof learnEn = {
     familiarity: {
       new: 'माझ्यासाठी नवीन आहे',
       basics: 'मूलभूत गोष्टी माहीत आहेत',
-      depth: 'तुम्ही निवडलेल्या प्रश्नाचे उत्तर देणारे काहीही नेमक्या त्या खोलीचे नाही.',
-      depthSet: 'या संचातील काहीही नेमक्या त्या खोलीचे नाही.',
+      depth: 'आणखी खोलात जायचे आहे',
       unsure: 'सांगता येत नाही',
     },
     form: {
@@ -2806,7 +2805,8 @@ export const learnMr: typeof learnEn = {
       need: 'या गरजेच्या संचाचा भाग',
     },
     notes: {
-      depth: 'इथे नेमक्या त्या खोलीचे काही नाही, म्हणून सर्वांत जवळचे आधी दाखवले आहे.',
+      depth: 'तुम्ही निवडलेल्या प्रश्नाचे उत्तर देणारे काहीही नेमक्या त्या खोलीचे नाही.',
+      depthSet: 'या संचातील काहीही नेमक्या त्या खोलीचे नाही.',
       form: 'संचाच्या या भागात त्या प्रकारचे काही नाही, म्हणून सर्वांत जवळचे आधी दाखवले आहे.',
     },
     questions: {

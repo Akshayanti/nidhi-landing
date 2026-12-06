@@ -162,7 +162,7 @@ const steps = [
                 {shelf.questions.map((q) => (
                   <label class="learn-check">
                     <input type="radio" name={`question-${shelf.need}`} value={q.id} data-items={q.items.join(' ')} />
-                    <span>{t.questions[q.id]}</span>
+                    <span>{t.questions[q.id as keyof typeof t.questions]}</span>
                   </label>
                 ))}
                 <label class="learn-check">
