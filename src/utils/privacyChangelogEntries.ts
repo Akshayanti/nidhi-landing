@@ -26,13 +26,13 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
-    date: 'Dec 6, 2026',
-    iso: '2026-12-06',
+    date: 'Dec 7, 2026',
+    iso: '2026-12-07',
     material: true,
     summary: 'The level helper on the learning path is replaced by two pages, a lesson finder and a level check. As before, what you pick or answer is not stored, put in the address or sent anywhere, and nothing records it. Nine click labels are new and two are gone.',
     details: [
       'Lesson finder, a new page at /blog/find/ in every language: you answer up to four short questions (what you would like to understand, the question closest to yours, how familiar the topic is, and the kind of help you want), and after each answer the page shows a hand-picked set of lessons and how-to guides that fits. What you answer is kept only while the page is open: it is not stored in your browser, never put in the address (there is no link to a set) and not sent anywhere. The whole tool is excluded from recorded clicks, and click heatmaps are never started on this page, so that, even if you accepted the cookie banner, nothing records which option you picked.',
-      'Level check, a new page at /blog/level-check/ in every language: a few short questions with a right answer, asked one at a time and each explained once you answer. At the end the page shows a provisional reading of where the lessons might start to be new to you, with the lessons behind the questions you missed or were unsure of. Your answers, and that reading, are kept only while the page is open: not stored, not in the address, not sent anywhere. The whole tool is excluded from recorded clicks and click heatmaps are never started on this page, in the same way.',
+      'Level check, a new page at /blog/level-check/ in every language: four short questions about how you manage money and about your situation today (for example whether debt payments are hard to cover, or whether income has stopped), asked one at a time, suggest the level whose lessons fit. It asks for no amounts and nothing typed, and every question can be answered "Prefer not to say". Your answers, and the suggestion, are kept only while the page is open: not stored, not in the address, not sent anywhere. The whole tool is excluded from recorded clicks and click heatmaps are never started on this page, in the same way.',
       'Like every page, both send the anonymous pageview and page-leave events. Opening a lesson or guide from either page is an ordinary page view of that lesson or guide, which names the page you came from (the finder or the level check) but not what you picked or answered there.',
       'The lesson finder shows the same "read" tick as the learning path beside lessons you have opened. It reads the existing nidhi-reading-progress list in your browser to do so, as the learning path does; the list still never leaves your browser, and nothing new is stored.',
       'The level helper ("Help me choose a level") is removed from the learning path, with its click label blog-level-helper and the home page\'s home-level-helper. Since no page pauses heatmaps part of the time any more, the learning path page no longer changes that setting.',

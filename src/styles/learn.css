@@ -1401,58 +1401,20 @@
   line-height: 1.3;
 }
 
-/* The level check: each idea a small fieldset with its four answers. */
+/* The level check: the levels without a script, under the questions. */
 .check-behind h3 {
   margin: 0;
   color: var(--lct, var(--color-text-primary));
   font-size: var(--text-lead);
 }
 
-/* One scenario question: its level, the question, the answers, then the
- * explanation once the answer is checked. */
-.check-question legend .learn-pill {
-  margin-right: var(--space-2);
-  vertical-align: middle;
-}
-
-/* Unsure and Skip are answers of another kind: set a little apart. */
+/* "I'm not sure", "Prefer not to say" and "None of these" are answers of another kind: set a little apart. */
 .learn-check:not(.check-aside) + .check-aside {
   margin-top: var(--space-2);
 }
 
-.check-feedback {
-  display: grid;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border-left: 4px solid var(--lc);
-  border-radius: 10px;
-  background: var(--color-bg-subtle);
-  scroll-margin-top: var(--space-4);
-}
-
-.check-feedback:focus {
-  outline: none;
-}
-
-.check-feedback p {
-  margin: 0;
-}
-
-.check-feedbackHead {
-  font-weight: 700;
-}
-
-.check-feedbackLesson a {
-  color: var(--color-deep-blue);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .check-result h2,
-.check-behind h2,
-.check-soFar h2 {
+.check-behind h2 {
   margin: 0;
   font-size: var(--text-lg);
   line-height: 1.3;
@@ -1465,24 +1427,28 @@
   line-height: 1.5;
 }
 
+/* A lesson named inside a sentence reads as part of it. */
+.check-also a {
+  display: inline;
+  min-height: 0;
+}
+
+.check-also li {
+  padding: var(--space-2) 0;
+}
+
+.check-chose {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-weight: 600;
+}
+
 .check-levelLinks {
   display: grid;
   gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.check-soFar {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.check-outcome {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
 }
 
 .check-lessons {

@@ -1193,7 +1193,7 @@ export const es: Dict = {
       heading: 'Entiende la idea, con lecciones gratuitas',
       body: 'Lecciones breves, para cualquier país. La ruta 1 no da nada por sabido.',
       finderLink: '¿No lo tienes claro? Encuentra lecciones para lo que necesitas',
-      checkLink: 'Comprueba lo que ya sabes',
+      checkLink: 'Encuentra el nivel que encaja con tu situación',
       routeN: 'Ruta {n}: ',
       foot: 'Ver todas las lecciones',
       /** A route whose lessons are still scheduled: shown, not linked. */

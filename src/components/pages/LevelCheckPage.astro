@@ -1,28 +1,23 @@
 ---
 /**
  * The level check (/blog/level-check/), in whichever language it was asked
- * for: four short scenario questions, one at a time, each explained once it
- * is answered, ending in a provisional reading of where the lessons might
- * start to be new (council, Dec 6 2026, after the owner asked for a
- * drill-down that judges a level; issue #993). The routing and the reading
- * are in src/utils/levelCheck.ts. Finding lessons is the lesson finder's job
- * (/blog/find/), and nothing passes between the two.
+ * for: four questions about the reader's situation, one at a time, that
+ * suggest the level whose lessons fit it (owner, Dec 6 2026: "about your
+ * situation ... not quiz questions"; council design the same day). Three
+ * questions about how money is managed set the level; the fourth, about
+ * pressures and circumstances, adds lessons and never changes it. The rules
+ * are in src/utils/levelCheck.ts. Finding lessons for a question is the lesson
+ * finder's job (/blog/find/), and nothing passes between the two.
  *
- * Only the ladder levels with scenarios take part (Discovery, Building,
- * Optimizing). Psychology, Inclusive Finances and the How-to guides are
- * themes and tasks, and the result says so.
+ * Plain HTML first. Without a script the page shows "The levels and where they
+ * start": each level with the lessons the check lists for it, and the lessons
+ * it adds for particular situations. The questions are in the page from the
+ * start but stay hidden until the script runs, so nobody meets a control that
+ * does nothing.
  *
- * Plain HTML first. Without a script the page shows "The lesson behind each
- * idea", every idea with the lesson that teaches it. The questions are in the
- * page from the start but stay hidden until the script runs, so nobody meets
- * a control that does nothing.
- *
- * A scenario is asked once its lesson is published: `scenariosFor` and
- * `conceptsFor` are given the live lessons, and the full lists are never
- * shipped (#464).
- *
- * An answer is fixed once it is checked, because the explanation shows the
- * right one: there is no going back to change it, only "Start over".
+ * A lesson is listed once it is published: the page renders only the keys of
+ * `levelCheckLessons.ts` whose lesson is live, and that map is never shipped
+ * (#464).
  *
  * Privacy (see the privacy notice): answers stay in the page's memory. They
  * are not stored and never written to the address. The whole tool is marked
@@ -37,8 +32,8 @@ import LessonsInEnglish from '../LessonsInEnglish.astro';
 import { getCollection } from 'astro:content';
 import { getPathPosts } from '../../utils/learnPosts';
 import { GUIDE_HUB } from '../../utils/guides';
-import { assertConceptSlugs, conceptsFor } from '../../utils/levelConcepts';
-import { assertScenarioSlugs, scenariosFor } from '../../utils/levelScenarios';
+import { LEVELS, NEUTRAL, ROUTINES, ROUTINE_ANSWERS, SITUATIONS, SITUATION_ALONE, SITUATION_LESSON } from '../../utils/levelCheck';
+import { LESSONS, assertLessonSlugs, keysForLevel } from '../../utils/levelCheckLessons';
 import { DEFAULT_LOCALE, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
 
 interface Props {
@@ -47,28 +42,36 @@ interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const strings = dict(locale);
-const { learn, blogIndex, levelCheck: t } = strings;
+const { learn, blogIndex, levelCheck: t, lessonFinder: lf } = strings;
 const s = blogIndex.island;
 
-const allSlugs = new Set((await getCollection('blog')).map((p) => p.data.slug));
-assertConceptSlugs(allSlugs);
-assertScenarioSlugs(allSlugs);
+assertLessonSlugs(new Set((await getCollection('blog')).map((p) => p.data.slug)));
 const posts = await getPathPosts();
 const postById = new Map(posts.map((p) => [p.id, p]));
-const live = new Set(postById.keys());
+/** The lesson behind a key, if it is published. */
+const lessonOf = (key: string) => postById.get(LESSONS[key]);
 const levelName = (id: string) => learn.levels[id] ?? id;
+type Words = Record<string, string>;
 
-// The questions, in the order the script may ask them.
-const scenarios = scenariosFor(live).map((sc) => ({ ...sc, words: t.scenarios[sc.id], lesson: postById.get(sc.slug)! }));
-const askedLevels = [...new Set(scenarios.map((sc) => sc.level))].map((id) => ({ id, label: levelName(id), href: localizedPath(locale, `/blog/${id}/`) }));
+const neutral = NEUTRAL.map((id) => ({ id, label: id === 'unsure' ? t.unsure : t.private }));
+const routines = ROUTINES.map((id) => {
+  const words = t.questions[id] as Words;
+  return { id, q: words.q, answers: ROUTINE_ANSWERS[id].map((a) => ({ id: a.id, label: words[a.id] })) };
+});
+const sit = t.questions.situation as Words;
+const situations = SITUATIONS.map((id) => ({ id, label: sit[id], lesson: lessonOf(SITUATION_LESSON[id]) }));
+const alone = SITUATION_ALONE.map((id) => ({ id, label: id === 'none' ? sit.none : id === 'unsure' ? t.unsure : t.private }));
+const steps = [...routines.map((r) => ({ id: r.id, label: r.q })), { id: 'situation', label: sit.q }];
 
-// The static list under the check: every idea with the lesson that teaches it.
-const ideas = conceptsFor(live).map((c) => ({ ...c, label: s.concepts[c.id], lesson: postById.get(c.slug)! }));
-const levels = [...new Set(ideas.map((i) => i.level))].map((id) => ({
+const levels = LEVELS.map((id) => ({
   id,
   label: levelName(id),
-  ideas: ideas.filter((i) => i.level === id),
+  summary: learn.summaries[id],
+  href: localizedPath(locale, `/blog/${id}/`),
+  lessons: keysForLevel(id).map((key) => ({ key, post: lessonOf(key) })).filter((x) => x.post),
 }));
+// "Also for your situation: {lesson}, because you chose “{answer}”.", split around the lesson's link.
+const [alsoBefore, alsoAfter] = t.also.split('{lesson}');
 const themes = [
   { label: learn.levels.psychology, href: localizedPath(locale, '/blog/psychology/'), on: posts.some((p) => p.level === 'psychology') },
   { label: learn.levels['inclusive-finances'], href: localizedPath(locale, '/blog/inclusive-finances/'), on: posts.some((p) => p.level === 'inclusive-finances') },
@@ -108,178 +111,189 @@ const jsonLd = [{
     <div
       class="learn-toolBody ph-no-capture"
       data-level-check
-      data-t-step={strings.lessonFinder.stepOf}
-      data-t-answer={t.rightAnswer}
-      data-t-more={t.more}
-      data-t-coverage={t.coverage}
-      data-t-feedback-right={t.feedback.right}
-      data-t-feedback-wrong={t.feedback.wrong}
-      data-t-feedback-unsure={t.feedback.unsure}
-      data-t-feedback-skip={t.feedback.skip}
-      data-t-outcome-right={t.outcome.right}
-      data-t-outcome-wrong={t.outcome.wrong}
-      data-t-outcome-unsure={t.outcome.unsure}
-      data-t-outcome-skip={t.outcome.skip}
-      data-t-verdict-level={t.verdict.level}
-      data-t-verdict-all={t.verdict.all}
-      data-t-verdict-mixed={t.verdict.mixed}
-      data-t-verdict-incomplete={t.verdict.incomplete}
+      data-t-step={lf.stepOf}
+      data-t-level={t.level}
+      data-t-no-level={t.noLevel}
+      data-t-level-lessons={t.levelLessons}
+      data-t-not-answered={lf.notAnswered}
+      data-t-change={lf.changeAnswer}
+      data-t-answer-step={lf.answerStep}
     >
-      <form class="learn-card" data-check-form hidden novalidate>
-        {scenarios.map((sc) => (
-          <fieldset
-            class="learn-toolQuestion check-question"
-            data-question={sc.id}
-            data-level={sc.level}
-            data-level-name={levelName(sc.level)}
-            aria-describedby="check-error"
-            style={colour(sc.level)}
-            hidden
-          >
-            <legend tabindex="-1"><span class="finder-progress" data-progress></span><span class="learn-pill">{levelName(sc.level)}</span> <span data-question-text>{sc.words.q}</span></legend>
+      <div data-check-ask hidden>
+        <section class="learn-card finder-answers" aria-labelledby="check-answers-h" data-check-answers hidden>
+          <h2 id="check-answers-h">{lf.answersHeading}</h2>
+          <dl>
+            {steps.map((step) => (
+              <div data-answer={step.id} hidden>
+                <dt>{step.label}</dt>
+                <dd>
+                  <span data-answer-text></span>
+                  <button type="button" class="btn btn--quiet" data-change={step.id}><span data-change-label>{lf.changeAnswer}</span><span class="lp-srOnly">: {step.label}</span></button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <form class="learn-card" data-check-form novalidate>
+          {routines.map((r) => (
+            <fieldset class="learn-toolQuestion" data-step={r.id} aria-describedby="check-error" hidden>
+              <legend tabindex="-1"><span class="finder-progress" data-progress></span>{r.q}</legend>
+              <div class="learn-checks finder-stack">
+                {r.answers.map((a) => (
+                  <label class="learn-check">
+                    <input type="radio" name={r.id} value={a.id} />
+                    <span>{a.label}</span>
+                  </label>
+                ))}
+                {neutral.map((a) => (
+                  <label class="learn-check check-aside">
+                    <input type="radio" name={r.id} value={a.id} />
+                    <span>{a.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <fieldset class="learn-toolQuestion" data-step="situation" aria-describedby="check-situation-hint check-error" hidden>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{sit.q}</legend>
+            <p class="learn-note" id="check-situation-hint">{sit.hint}</p>
             <div class="learn-checks finder-stack">
-              {sc.order.map((key) => (
+              {situations.map((x) => (
                 <label class="learn-check">
-                  <input type="radio" name={`q-${sc.id}`} value={key === 'a' ? 'right' : 'wrong'} data-right={key === 'a' ? '' : undefined} />
-                  <span>{sc.words[key]}</span>
+                  <input type="checkbox" name="situation" value={x.id} />
+                  <span>{x.label}</span>
                 </label>
               ))}
-              <label class="learn-check check-aside">
-                <input type="radio" name={`q-${sc.id}`} value="unsure" />
-                <span>{t.unsure}</span>
-              </label>
-              <label class="learn-check check-aside">
-                <input type="radio" name={`q-${sc.id}`} value="skip" />
-                <span>{t.skip}</span>
-              </label>
-            </div>
-            <div class="check-feedback" data-feedback tabindex="-1" hidden>
-              <p class="check-feedbackHead" data-feedback-head></p>
-              <p data-feedback-answer hidden></p>
-              <p>{sc.words.why}</p>
-              <p class="check-feedbackLesson">{t.lessonLine} <a href={sc.lesson.href} hreflang="en"><span lang="en">{sc.lesson.title}</span></a></p>
+              {alone.map((x) => (
+                <label class="learn-check check-aside">
+                  <input type="checkbox" name="situation" value={x.id} data-alone />
+                  <span>{x.label}</span>
+                </label>
+              ))}
             </div>
           </fieldset>
-        ))}
-        <p class="learn-note" data-check-lock>{t.lockNote}</p>
-        <p class="learn-toolError" id="check-error" role="alert" data-check-error hidden>{t.pickFirst}</p>
-        <div class="learn-actions">
-          <button type="submit" class="btn btn--primary" data-check-submit data-t-check={t.check} data-t-next={t.next}>{t.check}</button>
-          <button type="button" class="btn btn--outline" data-check-now>{t.showNow}</button>
-        </div>
-        <p class="learn-note">{t.privacy}</p>
-      </form>
+          <p class="learn-toolError" id="check-error" role="alert" data-check-error hidden>{t.pickFirst}</p>
+          <div class="learn-actions">
+            <button type="submit" class="btn btn--primary">{t.next}</button>
+            <button type="button" class="btn btn--outline" data-check-now>{t.showNow}</button>
+          </div>
+          <p class="learn-note">{t.privacy}</p>
+        </form>
+      </div>
 
-      <section class="learn-card check-result" aria-labelledby="check-result-h" data-check-result hidden>
+      <section class="learn-card finder-result check-result" aria-labelledby="check-result-h" data-check-result hidden>
         <h2 id="check-result-h" tabindex="-1">{t.resultHeading}</h2>
         <p class="check-verdict" data-check-verdict></p>
-        <p class="learn-note" data-check-coverage></p>
-        <div data-check-lessons hidden>
-          <p class="learn-note">{t.lessonsNote}</p>
-          <ul class="check-lessons">
-            {scenarios.map((sc) => (
-              <li data-result-question={sc.id} hidden>
-                <a href={sc.lesson.href} hreflang="en"><span lang="en">{sc.lesson.title}</span></a>
-                <span class="learn-muted">{levelName(sc.level)}</span>
-              </li>
-            ))}
+        <p class="learn-note" data-check-so-far hidden>{t.soFar}</p>
+        <div data-check-chose hidden>
+          <p class="learn-sub">{t.youChose}</p>
+          <ul class="check-chose">
+            {routines.map((r) => <li data-chose={r.id} hidden></li>)}
           </ul>
         </div>
-        <ul class="check-levelLinks" role="list">
-          {askedLevels.map((level) => (
-            <li class="check-levelLink" style={colour(level.id)}><a href={level.href}>{format(s.seeAll, { level: level.label })}&nbsp;<span aria-hidden="true">&rarr;</span></a></li>
+        <div data-check-level-lessons hidden>
+          <p class="learn-sub" data-check-level-lead></p>
+          <ul class="check-lessons">
+            {levels.map((level) => level.lessons.map((x) => (
+              <li data-level={level.id} data-key={x.key} hidden>
+                <a href={x.post!.href} hreflang="en"><span lang="en">{x.post!.title}</span></a>
+              </li>
+            )))}
+          </ul>
+        </div>
+        <ul class="check-lessons check-also" data-check-also hidden>
+          {situations.filter((x) => x.lesson).map((x) => (
+            <li data-situation={x.id} hidden>
+              <span>{alsoBefore}<a href={x.lesson!.href} hreflang="en"><span lang="en">{x.lesson!.title}</span></a>{format(alsoAfter ?? '', { answer: x.label })}</span>
+            </li>
           ))}
         </ul>
-        <p class="learn-sub">{t.closing}</p>
+        <p class="learn-sub">{t.rating} {t.closing}</p>
+        <ul class="check-levelLinks" role="list">
+          {levels.map((level) => (
+            <li class="check-levelLink" data-level-link={level.id} data-name={level.label} style={colour(level.id)} hidden><a href={level.href}>{format(s.seeAll, { level: level.label })}&nbsp;<span aria-hidden="true">&rarr;</span></a></li>
+          ))}
+        </ul>
         <p class="learn-sub">{t.themes}</p>
         <ul class="check-themes" role="list">
           {themes.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
         </ul>
         <div class="learn-actions">
-          <button type="button" class="btn btn--primary" data-check-more hidden></button>
           <a class="btn btn--outline" href={localizedPath(locale, '/blog/find/')} data-attr="level-check-finder">{t.finder}</a>
           <button type="button" class="btn btn--quiet" data-check-restart>{t.startOver}</button>
         </div>
       </section>
-
-      <section class="check-soFar" aria-labelledby="check-sofar-h" data-check-sofar hidden>
-        <h2 id="check-sofar-h">{t.soFar}</h2>
-        <ol class="check-lessons">
-          {scenarios.map((sc) => (
-            <li data-sofar={sc.id} hidden>
-              <span>{sc.words.q}</span>
-              <span class="check-outcome"><span class="learn-pill" style={colour(sc.level)}>{levelName(sc.level)}</span> <strong data-sofar-outcome></strong></span>
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
 
-    {/* The static alternative: every idea with its lesson, with or without a script. */}
+    {/* The static alternative: each level with the lessons the check lists for it. */}
     <section class="check-behind" aria-labelledby="check-behind-h">
-      <h2 id="check-behind-h">{t.behindHeading}</h2>
+      <h2 id="check-behind-h">{t.levelsHeading}</h2>
+      <p>{t.levelsIntro}</p>
       <LessonsInEnglish locale={locale} />
-      {levels.map((level) => (
+      {levels.filter((level) => level.lessons.length > 0).map((level) => (
         <div style={colour(level.id)}>
           <h3>{level.label}</h3>
+          {level.summary && <p class="learn-muted">{level.summary}</p>}
           <ul class="check-lessons">
-            {level.ideas.map((idea) => (
-              <li>
-                <span>{idea.label}</span>
-                <a href={idea.lesson.href} hreflang="en"><span lang="en">{idea.lesson.title}</span></a>
-              </li>
+            {level.lessons.map((x) => (
+              <li><a href={x.post!.href} hreflang="en"><span lang="en">{x.post!.title}</span></a></li>
             ))}
           </ul>
         </div>
       ))}
+      {situations.some((x) => x.lesson) && (
+        <div>
+          <h3>{t.situationsHeading}</h3>
+          <ul class="check-lessons">
+            {situations.filter((x) => x.lesson).map((x) => (
+              <li>
+                <span>{x.label}</span>
+                <a href={x.lesson!.href} hreflang="en"><span lang="en">{x.lesson!.title}</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
 
     <nav class="learn-toolNext" aria-label={strings.topic.nav.label}>
       <a href={localizedPath(locale, '/blog/find/')} data-attr="level-check-find-lessons">{t.finder}&nbsp;<span aria-hidden="true">&rarr;</span></a>
-      <a href={localizedPath(locale, '/blog/')} data-attr="level-check-browse-all">{strings.lessonFinder.browse}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+      <a href={localizedPath(locale, '/blog/')} data-attr="level-check-browse-all">{lf.browse}&nbsp;<span aria-hidden="true">&rarr;</span></a>
     </nav>
   </div>
 </BaseLayout>
 
 <script>
-  import { nextQuestion, OUTCOMES, reading, remaining, type Asked, type Outcome } from '../../utils/levelCheck.ts';
+  import {
+    ROUTINES, SITUATIONS, levelLessons, situationLessons, suggest,
+    type Routine, type RoutineAnswers,
+  } from '../../utils/levelCheck.ts';
 
   const root = document.querySelector<HTMLElement>('[data-level-check]');
+  const ask = root?.querySelector<HTMLElement>('[data-check-ask]');
   const form = root?.querySelector<HTMLFormElement>('[data-check-form]');
   const result = root?.querySelector<HTMLElement>('[data-check-result]');
   const error = root?.querySelector<HTMLElement>('[data-check-error]');
-  const submit = root?.querySelector<HTMLButtonElement>('[data-check-submit]');
 
-  if (root && form && result && error && submit) {
+  if (root && ask && form && result && error) {
     const text = root.dataset;
     const fill = (template: string | undefined, values: Record<string, string | number>) =>
       (template ?? '').replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
-    const cap = (word: string) => word[0].toUpperCase() + word.slice(1);
     const one = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector);
+    const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)];
     const message = error.textContent ?? '';
 
-    const fields = [...form.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
-    // The questions as the page lists them; the lesson behind each is in the page's own markup.
-    const questions: Asked[] = fields.map((f) => ({ id: f.dataset.question ?? '', level: f.dataset.level ?? '' }));
-    const fieldOf = (id: string) => fields.find((f) => f.dataset.question === id);
-    const levelNames = new Map(fields.map((f) => [f.dataset.level ?? '', f.dataset.levelName ?? '']));
+    const STEPS = [...ROUTINES, 'situation'] as const;
+    type Step = (typeof STEPS)[number];
+    const fieldOf = (step: Step) => form.querySelector<HTMLFieldSetElement>(`[data-step="${step}"]`);
+    const checked = (step: Step) => [...(fieldOf(step)?.querySelectorAll<HTMLInputElement>('input:checked') ?? [])];
+    const labelOf = (input: HTMLInputElement) => input.closest('label')?.textContent?.trim() ?? '';
 
-    // What became of each question, kept here and nowhere else: not stored, not in the address.
-    const outcomes = new Map<string, Outcome>();
-    let current: Asked | null = null;
-    /** True once the open question's answer is checked and its explanation is showing. */
-    let checked = false;
-    /** After "check more", the rest are asked in order. */
-    let extra = false;
-
-    const upNext = () => (extra ? remaining(questions, outcomes)[0] ?? null : nextQuestion(questions, outcomes));
-    /** How many questions this run has: three or four at first, all of them after "check more". */
-    const runLength = () => {
-      if (extra) return questions.length;
-      const levels = new Set(questions.map((q) => q.level));
-      const hasSecond = [...levels].some((l) => questions.filter((q) => q.level === l).length > 1);
-      return levels.size + (hasSecond ? 1 : 0);
-    };
+    // The answers, kept here and nowhere else: not stored, not in the address.
+    let answers: RoutineAnswers = {};
+    let situation: string[] = [];
+    let step: Step = STEPS[0];
 
     /** Focus `el`; bring `frame` (or `el`) to the top of the screen, below the sticky header. */
     const focusOn = (el: HTMLElement | null | undefined, frame?: HTMLElement | null) => {
@@ -288,131 +302,131 @@ const jsonLd = [{
       (frame ?? el).scrollIntoView({ block: 'start' });
     };
 
-    const showSoFar = () => {
+    const answered = (s: Step) => (s === 'situation' ? situation.length > 0 : answers[s as Routine] !== undefined);
+
+    /** The open question, its progress, and every other step's row in "Your answers". */
+    const render = () => {
+      STEPS.forEach((s) => { const f = fieldOf(s); if (f) f.hidden = s !== step; });
+      const progress = fill(text.tStep, { n: STEPS.indexOf(step) + 1, total: STEPS.length });
+      form.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => { el.textContent = progress; });
       let any = false;
-      root.querySelectorAll<HTMLElement>('[data-sofar]').forEach((row) => {
-        const outcome = outcomes.get(row.dataset.sofar ?? '');
-        row.hidden = !outcome;
-        const slot = row.querySelector<HTMLElement>('[data-sofar-outcome]');
-        if (slot && outcome) slot.textContent = text[`tOutcome${cap(outcome)}`] ?? '';
-        any = any || Boolean(outcome);
+      const started = STEPS.some(answered);
+      STEPS.forEach((s) => {
+        const row = one(`[data-answer="${s}"]`);
+        if (!row) return;
+        const shown = started && s !== step;
+        row.hidden = !shown;
+        if (!shown) return;
+        const label = checked(s).map(labelOf).join(', ');
+        const slot = row.querySelector<HTMLElement>('[data-answer-text]');
+        if (slot) slot.textContent = label || (text.tNotAnswered ?? '');
+        const verb = row.querySelector<HTMLElement>('[data-change-label]');
+        if (verb) verb.textContent = (label ? text.tChange : text.tAnswerStep) ?? '';
+        any = true;
       });
-      one('[data-check-sofar]')?.toggleAttribute('hidden', !any);
+      one('[data-check-answers]')?.toggleAttribute('hidden', !any);
+      error.hidden = true;
     };
 
-    const ask = (question: Asked) => {
-      current = question;
-      checked = false;
-      fields.forEach((f) => { f.hidden = f.dataset.question !== question.id; });
-      submit.textContent = submit.dataset.tCheck ?? '';
-      one('[data-check-lock]')?.removeAttribute('hidden');
-      // The progress is the first part of the question's legend, so it is read with it.
-      const progress = fill(text.tStep, { n: outcomes.size + 1, total: runLength() });
-      form.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => { el.textContent = progress; });
-      error.hidden = true;
+    const open = (s: Step, moveFocus = true) => {
+      step = s;
       result.hidden = true;
-      form.hidden = false;
-      showSoFar();
-      focusOn(fieldOf(question.id)?.querySelector<HTMLElement>('legend'), form);
+      ask.hidden = false;
+      render();
+      if (moveFocus) focusOn(fieldOf(s)?.querySelector<HTMLElement>('legend'), ask);
     };
 
     const showResult = () => {
-      const r = reading(questions, outcomes);
+      const { level, usable, used } = suggest(answers);
       const verdict = one('[data-check-verdict]');
-      if (verdict) verdict.textContent = fill(text[`tVerdict${cap(r.kind)}`], { level: levelNames.get(r.level ?? '') ?? '', n: r.answered });
-      const coverage = one('[data-check-coverage]');
-      if (coverage) coverage.textContent = fill(text.tCoverage, { total: questions.length, n: r.answered });
-      const toRead = new Set(r.toRead);
-      result.querySelectorAll<HTMLElement>('[data-result-question]').forEach((li) => {
-        li.hidden = !toRead.has(li.dataset.resultQuestion ?? '');
+      const name = level ? one(`[data-level-link="${level}"]`)?.dataset.name ?? level : '';
+      if (verdict) verdict.textContent = level ? fill(text.tLevel, { level: name }) : (text.tNoLevel ?? '');
+      one('[data-check-so-far]')?.toggleAttribute('hidden', !level || usable >= ROUTINES.length);
+
+      // "You chose": the answers the suggestion rests on.
+      all('[data-chose]').forEach((li) => {
+        const r = li.dataset.chose as Routine;
+        const input = checked(r)[0];
+        li.hidden = !level || !used.includes(r) || !input;
+        li.textContent = input ? labelOf(input) : '';
       });
-      one('[data-check-lessons]')?.toggleAttribute('hidden', toRead.size === 0);
-      const left = remaining(questions, outcomes).length;
-      const more = one('[data-check-more]');
-      if (more) {
-        more.hidden = left === 0;
-        more.textContent = fill(text.tMore, { count: left });
-      }
-      current = null;
-      form.hidden = true;
+      one('[data-check-chose]')?.toggleAttribute('hidden', !level || used.length === 0);
+
+      // The level's own two lessons, then one for each circumstance.
+      const keys = level ? levelLessons(level, answers) : [];
+      let shownLessons = 0;
+      all('[data-check-level-lessons] li').forEach((li) => {
+        li.hidden = li.dataset.level !== level || !keys.includes(li.dataset.key ?? '');
+        if (!li.hidden) shownLessons += 1;
+      });
+      const lead = one('[data-check-level-lead]');
+      if (lead) lead.textContent = fill(text.tLevelLessons, { level: name });
+      one('[data-check-level-lessons]')?.toggleAttribute('hidden', shownLessons === 0);
+      const extra = situationLessons(situation, keys);
+      let shownAlso = 0;
+      all('[data-situation]').forEach((li) => {
+        li.hidden = !extra.includes(li.dataset.situation as (typeof SITUATIONS)[number]);
+        if (!li.hidden) shownAlso += 1;
+      });
+      one('[data-check-also]')?.toggleAttribute('hidden', shownAlso === 0);
+
+      // The suggested level's page; every level's when there is no suggestion.
+      all('[data-level-link]').forEach((li) => { li.hidden = Boolean(level) && li.dataset.levelLink !== level; });
+
+      ask.hidden = true;
       result.hidden = false;
-      showSoFar();
       focusOn(result.querySelector<HTMLElement>('h2'));
     };
 
-    /** Fixes the open question's answer and shows its explanation. False when nothing is picked. */
-    const check = () => {
-      if (!current) return false;
-      const field = fieldOf(current.id);
-      const picked = field?.querySelector<HTMLInputElement>('input:checked')?.value as Outcome | undefined;
-      if (!field || !picked || !OUTCOMES.includes(picked)) {
+    // In the last question, "None of these", "I'm not sure" and "Prefer not to say" stand alone.
+    fieldOf('situation')?.addEventListener('change', (event) => {
+      const box = event.target as HTMLInputElement;
+      if (!box.checked) return;
+      fieldOf('situation')?.querySelectorAll<HTMLInputElement>('input').forEach((other) => {
+        if (other !== box && (box.hasAttribute('data-alone') || other.hasAttribute('data-alone'))) other.checked = false;
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const picked = checked(step);
+      if (picked.length === 0) {
         // Shown again from empty, so a second try with nothing picked is announced again.
         error.textContent = '';
         error.hidden = false;
         window.setTimeout(() => { error.textContent = message; }, 50);
-        return false;
-      }
-      error.hidden = true;
-      outcomes.set(current.id, picked);
-      checked = true;
-      // The explanation names the right answer, so this answer is now fixed.
-      field.querySelectorAll<HTMLInputElement>('input').forEach((r) => { r.disabled = true; });
-      const head = field.querySelector<HTMLElement>('[data-feedback-head]');
-      if (head) head.textContent = text[`tFeedback${cap(picked)}`] ?? '';
-      const answer = field.querySelector<HTMLElement>('[data-feedback-answer]');
-      if (answer) {
-        answer.hidden = picked === 'right';
-        answer.textContent = fill(text.tAnswer, { answer: field.querySelector('input[data-right]')?.closest('label')?.textContent?.trim() ?? '' });
-      }
-      const feedback = field.querySelector<HTMLElement>('[data-feedback]');
-      feedback?.removeAttribute('hidden');
-      submit.textContent = submit.dataset.tNext ?? '';
-      one('[data-check-lock]')?.setAttribute('hidden', '');
-      showSoFar();
-      // Keep the question and the reader's own choice on screen with the
-      // explanation. Where the whole question is taller than the screen
-      // (large text on a phone), the reader's choice leads instead.
-      feedback?.focus({ preventScroll: true });
-      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      if (field.getBoundingClientRect().height <= window.innerHeight - header) field.scrollIntoView({ block: 'end' });
-      else field.querySelector<HTMLElement>('input:checked')?.closest('label')?.scrollIntoView({ block: 'start' });
-      return true;
-    };
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!checked) {
-        check();
         return;
       }
-      const next = upNext();
-      if (next) ask(next);
+      if (step === 'situation') situation = picked.map((i) => i.value);
+      else answers = { ...answers, [step]: picked[0].value };
+      // The next step not yet answered, or the result once every step has an answer.
+      const next = STEPS.slice(STEPS.indexOf(step) + 1).find((s) => !answered(s)) ?? STEPS.find((s) => !answered(s));
+      if (next) open(next);
       else showResult();
     });
-    one('[data-check-now]')?.addEventListener('click', showResult);
-    one('[data-check-more]')?.addEventListener('click', () => {
-      extra = true;
-      const next = upNext();
-      if (next) ask(next);
-    });
-    one('[data-check-restart]')?.addEventListener('click', () => {
-      form.reset();
-      outcomes.clear();
-      extra = false;
-      fields.forEach((f) => {
-        f.querySelectorAll<HTMLInputElement>('input').forEach((r) => { r.disabled = false; });
-        f.querySelector<HTMLElement>('[data-feedback]')?.setAttribute('hidden', '');
-      });
-      const first = upNext();
-      if (first) ask(first);
+
+    one('[data-check-now]')?.addEventListener('click', () => {
+      // An answer picked but not yet sent with Continue still counts.
+      const picked = checked(step);
+      if (picked.length > 0) {
+        if (step === 'situation') situation = picked.map((i) => i.value);
+        else answers = { ...answers, [step]: picked[0].value };
+      }
+      showResult();
     });
 
-    const first = upNext();
-    if (first) {
-      ask(first);
-      // The page has only just loaded: leave the reader at the top of it.
-      (document.activeElement as HTMLElement | null)?.blur();
-      window.scrollTo(0, 0);
-    }
+    root.querySelectorAll<HTMLButtonElement>('[data-change]').forEach((button) => {
+      button.addEventListener('click', () => open(button.dataset.change as Step));
+    });
+
+    one('[data-check-restart]')?.addEventListener('click', () => {
+      form.reset();
+      answers = {};
+      situation = [];
+      open(STEPS[0]);
+    });
+
+    ask.hidden = false;
+    open(STEPS[0], false);
   }
 </script>
