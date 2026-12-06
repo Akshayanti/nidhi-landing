@@ -445,7 +445,7 @@ export const learnEn = {
   lessonFinder: {
     meta: {
       title: 'Lesson finder: lessons for what you want to understand | nidhi',
-      description: 'Pick what you would like to understand about money and see a short, hand-picked set of free lessons and how-to guides for it. Nothing you pick is saved.',
+      description: 'Pick what you would like to understand about money and see a hand-picked set of free lessons and how-to guides for it. Nothing you pick is saved.',
     },
     h1: 'Lesson finder',
     intro: 'Pick what you would like to understand. You get a hand-picked set of lessons and short how-to guides for it, from any level. Which ones you read, and in what order, is up to you.',
@@ -507,6 +507,8 @@ export const learnEn = {
     themes: 'Psychology, Inclusive Finances and the How-to guides are themes and tasks, not higher or lower levels: they are open at any point.',
     finder: 'Find lessons for what you want to understand',
     startOver: 'Start over',
+    changeAnswers: 'Change my answers',
+    noneAnswered: 'No answers given for this level\'s ideas.',
     privacy: 'Your answers are not saved, and no analytics record which ones you pick.',
     behindHeading: 'The lesson behind each idea',
   },
@@ -937,6 +939,8 @@ export const learnHi: typeof learnEn = {
     themes: 'मनोविज्ञान, सबके लिए वित्त और “कैसे करें” गाइडें विषय और काम हैं, ऊँचे या नीचे स्तर नहीं: इन्हें कभी भी पढ़ा जा सकता है।',
     finder: 'जो समझना है, उसके पाठ खोजें',
     startOver: 'फिर से शुरू करें',
+    changeAnswers: 'जवाब बदलें',
+    noneAnswered: 'इस स्तर के विचारों पर कोई जवाब नहीं दिया गया।',
     privacy: 'आपके जवाब सहेजे नहीं जाते, और कोई एनालिटिक्स यह दर्ज नहीं करती कि आपने क्या चुना।',
     behindHeading: 'हर विचार के पीछे का पाठ',
   },
@@ -1306,7 +1310,7 @@ export const learnEs: typeof learnEn = {
   lessonFinder: {
     meta: {
       title: 'Buscador de lecciones: lecciones para lo que quieres entender | nidhi',
-      description: 'Elige qué quieres entender sobre el dinero y ve una selección breve de lecciones y guías gratuitas, hecha a mano. Lo que eliges no se guarda.',
+      description: 'Elige qué quieres entender sobre el dinero y ve una selección de lecciones y guías gratuitas, hecha a mano. Lo que eliges no se guarda.',
     },
     h1: 'Buscador de lecciones',
     intro: 'Elige qué quieres entender. Verás una selección hecha a mano de lecciones y guías breves, de cualquier nivel. Cuáles lees, y en qué orden, lo decides tú.',
@@ -1363,6 +1367,8 @@ export const learnEs: typeof learnEn = {
     themes: 'Psicología, Finanzas inclusivas y las guías Cómo hacerlo son temas y tareas, no niveles más altos o más bajos: están abiertos en cualquier momento.',
     finder: 'Encuentra lecciones para lo que quieres entender',
     startOver: 'Empezar de nuevo',
+    changeAnswers: 'Cambiar mis respuestas',
+    noneAnswered: 'No hay respuestas para las ideas de este nivel.',
     privacy: 'Tus respuestas no se guardan, y ninguna analítica registra cuáles eliges.',
     behindHeading: 'La lección detrás de cada idea',
   },
@@ -1742,7 +1748,7 @@ export const learnCs: typeof learnEn = {
   lessonFinder: {
     meta: {
       title: 'Hledání lekcí: lekce k tomu, čemu chcete porozumět | nidhi',
-      description: 'Vyberte, čemu chcete u peněz porozumět, a zobrazí se krátký, ručně sestavený výběr bezplatných lekcí a návodů. Váš výběr se neukládá.',
+      description: 'Vyberte, čemu chcete u peněz porozumět, a zobrazí se ručně sestavený výběr bezplatných lekcí a návodů. Váš výběr se neukládá.',
     },
     h1: 'Hledání lekcí',
     intro: 'Vyberte, čemu chcete porozumět. Zobrazí se ručně sestavený výběr lekcí a krátkých návodů z kterékoli úrovně. Co si přečtete a v jakém pořadí, je na vás.',
@@ -1799,6 +1805,8 @@ export const learnCs: typeof learnEn = {
     themes: 'Psychologie, Inkluzivní finance a návody Jak na to jsou témata a úkoly, ne vyšší nebo nižší úrovně: jsou otevřené kdykoli.',
     finder: 'Najděte lekce k tomu, čemu chcete porozumět',
     startOver: 'Začít znovu',
+    changeAnswers: 'Změnit odpovědi',
+    noneAnswered: 'U myšlenek této úrovně není žádná odpověď.',
     privacy: 'Vaše odpovědi se neukládají a žádná analytika nezaznamenává, které vyberete.',
     behindHeading: 'Lekce ke každé myšlence',
   },
@@ -2219,6 +2227,8 @@ export const learnMr: typeof learnEn = {
     themes: 'मानसशास्त्र, सर्वसमावेशक वित्त आणि “कसे करायचे” मार्गदर्शिका हे विषय आणि कामे आहेत, वरच्या किंवा खालच्या पातळ्या नाहीत: त्या कधीही वाचता येतात.',
     finder: 'जे समजून घ्यायचे आहे त्यासाठी धडे शोधा',
     startOver: 'पुन्हा सुरुवात करा',
+    changeAnswers: 'उत्तरे बदला',
+    noneAnswered: 'या पातळीतील कल्पनांवर कोणतेही उत्तर दिलेले नाही.',
     privacy: 'तुमची उत्तरे साठवली जात नाहीत, आणि वापराच्या विश्लेषणातही तुम्ही कोणती निवडता याची नोंद होत नाही.',
     behindHeading: 'प्रत्येक कल्पनेमागचा धडा',
   },

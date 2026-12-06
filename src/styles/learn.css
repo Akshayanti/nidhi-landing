@@ -1199,11 +1199,34 @@
 .lp-covers summary {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
   color: var(--color-deep-blue);
   font-size: var(--text-small);
   font-weight: 500;
   cursor: pointer;
+  list-style: none;
+}
+
+.lp-covers summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that turns when the fold opens, so it reads as a fold, not a link. */
+.lp-covers summary::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.2em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.lp-covers details[open] > summary::after {
+  margin-top: 0.2em;
+  transform: rotate(-135deg);
 }
 
 .lp-covers summary:focus-visible {
@@ -1248,7 +1271,7 @@
 
 .learn-toolError {
   margin: 0;
-  color: var(--color-error, #b3261e);
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -1398,7 +1421,8 @@
 
 .check-scale {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  /* In em, so larger text drops to fewer columns before a word would break. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr));
   gap: var(--space-2);
 }
 
@@ -1411,7 +1435,7 @@
 
 .check-counts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
   gap: var(--space-2);
   margin: 0;
 }

@@ -131,7 +131,8 @@ const jsonLd = [{
         {levels.map((level) => (
           <div class="check-resultLevel" data-result-level={level.id} style={colour(level.id)}>
             <h3>{level.label}</h3>
-            <dl class="check-counts">
+            <p class="learn-note" data-result-none hidden>{t.noneAnswered}</p>
+            <dl class="check-counts" data-result-counts>
               {counts.map((c) => (
                 <div>
                   <dt>{c.label}</dt>
@@ -160,6 +161,7 @@ const jsonLd = [{
         </ul>
         <div class="learn-actions">
           <a class="btn btn--primary" href={localizedPath(locale, '/blog/find/')} data-attr="level-check-finder">{t.finder}</a>
+          <button type="button" class="btn btn--outline" data-check-change>{t.changeAnswers}</button>
           <button type="button" class="btn btn--quiet" data-check-restart>{t.startOver}</button>
         </div>
       </section>
@@ -210,6 +212,14 @@ const jsonLd = [{
       el.scrollIntoView({ block: 'start' });
     };
 
+    // Shown again from empty, so a second try with nothing answered is announced again.
+    const message = error.textContent ?? '';
+    const say = () => {
+      error.textContent = '';
+      error.hidden = false;
+      window.setTimeout(() => { error.textContent = message; }, 50);
+    };
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       // Answers are read here and kept nowhere: not stored, not in the address.
@@ -219,7 +229,7 @@ const jsonLd = [{
         if (picked) answers.set(f.dataset.idea ?? '', picked);
       }
       if (!hasAnswers(answers)) {
-        error.hidden = false;
+        say();
         return;
       }
       error.hidden = true;
@@ -230,6 +240,10 @@ const jsonLd = [{
           const cell = box.querySelector<HTMLElement>(`[data-count="${key}"]`);
           if (cell) cell.textContent = String(t[key]);
         }
+        // A level with no answers says so in a line: a row of zeros reads like a score.
+        const none = t.yes + t.partly + t.no === 0;
+        box.querySelector<HTMLElement>('[data-result-none]')?.toggleAttribute('hidden', !none);
+        box.querySelector<HTMLElement>('[data-result-counts]')?.toggleAttribute('hidden', none);
         const explore = new Set(t.toExplore);
         box.querySelectorAll<HTMLElement>('[data-result-idea]').forEach((li) => {
           li.hidden = !explore.has(li.dataset.resultIdea ?? '');
@@ -242,12 +256,15 @@ const jsonLd = [{
       focusOn(result.querySelector<HTMLElement>('h2'));
     });
 
-    root.querySelector('[data-check-restart]')?.addEventListener('click', () => {
-      form.reset();
+    /** Back to the questions: with the answers as they were, or cleared. */
+    const back = (clear: boolean) => {
+      if (clear) form.reset();
       result.hidden = true;
       form.hidden = false;
       focusOn(form.querySelector<HTMLElement>('[data-check-question]'));
-    });
+    };
+    root.querySelector('[data-check-change]')?.addEventListener('click', () => back(false));
+    root.querySelector('[data-check-restart]')?.addEventListener('click', () => back(true));
 
     form.hidden = false;
   }

@@ -94,7 +94,7 @@ const jsonLd = [{
 
     <div class="learn-toolBody ph-no-capture" data-finder>
       <form class="learn-card" data-finder-form hidden novalidate>
-        <fieldset class="learn-toolQuestion">
+        <fieldset class="learn-toolQuestion" aria-describedby="finder-error">
           <legend tabindex="-1" data-finder-question>{t.question}</legend>
           <div class="learn-checks">
             {shelves.map((shelf) => (
@@ -105,7 +105,7 @@ const jsonLd = [{
             ))}
           </div>
         </fieldset>
-        <p class="learn-toolError" role="alert" data-finder-error hidden>{t.pickFirst}</p>
+        <p class="learn-toolError" id="finder-error" role="alert" data-finder-error hidden>{t.pickFirst}</p>
         <div class="learn-actions">
           <button type="submit" class="btn btn--primary">{t.show}</button>
           <button type="button" class="btn btn--quiet" data-finder-all>{t.everySet}</button>
@@ -184,6 +184,7 @@ const jsonLd = [{
 
   if (root && form && after && error) {
     const shelves = [...root.querySelectorAll<HTMLElement>('[data-shelf]')];
+    const message = error.textContent ?? '';
 
     // Lessons already read show their tick, as on the learning path: the same
     // local list, read here and never sent anywhere.
@@ -217,7 +218,10 @@ const jsonLd = [{
       // What was picked is read here and kept nowhere: not stored, not in the address.
       const picked = form.querySelector<HTMLInputElement>('input[name="need"]:checked')?.value;
       if (!picked) {
+        // Shown again from empty, so a second try with nothing picked is announced again.
+        error.textContent = '';
         error.hidden = false;
+        window.setTimeout(() => { error.textContent = message; }, 50);
         return;
       }
       show((need) => need === picked, false);

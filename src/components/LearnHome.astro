@@ -341,8 +341,8 @@ const pageData = {
                     <li>
                       <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                       <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
+                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                     </li>
                   ))}
                 </ol>
@@ -385,8 +385,8 @@ const pageData = {
                     <li>
                       <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
                       {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                       <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
+                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
                     </li>
                   ))}
                 </ul>
