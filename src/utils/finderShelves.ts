@@ -344,7 +344,7 @@ export const QUESTIONS: Record<Need, readonly { id: string; items: readonly stri
   fit: [
     { id: 'fit-household', items: ['when-the-default-plan-does-not-fit-you', 'shared-households-money-for-three-or-more', 'solo-agers-and-single-income-households', 'unmarried-and-cohabiting-couples', 'owning-a-home-with-more-than-two-people', 'multi-partner-households', 'chosen-family-and-next-of-kin', 'blended-and-non-traditional-families', 'multi-generational-household-economics'] },
     { id: 'fit-work', items: ['gig-and-informal-economy-work', 'when-the-default-plan-does-not-fit-you', 'caregiving-and-the-career-break-wealth-gap', 'financial-planning-with-a-disability'] },
-    { id: 'fit-rules', items: ['interest-free-and-sharia-compliant-finance', 'immigrants-expats-and-cross-border-households', 'divorce-and-separation-finances', 'when-your-marriage-is-not-recognised-abroad', 'widowhood-and-sudden-single-income', 'building-your-own-default'] },
+    { id: 'fit-rules', items: ['when-the-default-plan-does-not-fit-you', 'interest-free-and-sharia-compliant-finance', 'immigrants-expats-and-cross-border-households', 'divorce-and-separation-finances', 'when-your-marriage-is-not-recognised-abroad', 'widowhood-and-sudden-single-income', 'building-your-own-default'] },
   ],
   unsure: [],
 };

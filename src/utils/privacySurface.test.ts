@@ -361,7 +361,7 @@ const EXPECTED_MENTIONS = [
   'components/pages/LessonFinderPage.astro: setAttribute x1',
   'components/pages/LessonFinderPage.astro: submit x2',
   'components/pages/LevelCheckPage.astro: capture x3',
-  'components/pages/LevelCheckPage.astro: setAttribute x1',
+  'components/pages/LevelCheckPage.astro: setAttribute x2',
   'components/pages/LevelCheckPage.astro: submit x10',
   'components/pages/MonteCarloPage.astro: setAttribute x1',
   'components/pages/MultiCurrencyNetWorthPage.astro: fetch x1',

@@ -162,6 +162,7 @@ const jsonLd = [{
             </div>
           </fieldset>
         ))}
+        <p class="learn-note" data-check-lock>{t.lockNote}</p>
         <p class="learn-toolError" id="check-error" role="alert" data-check-error hidden>{t.pickFirst}</p>
         <div class="learn-actions">
           <button type="submit" class="btn btn--primary" data-check-submit data-t-check={t.check} data-t-next={t.next}>{t.check}</button>
@@ -304,6 +305,7 @@ const jsonLd = [{
       checked = false;
       fields.forEach((f) => { f.hidden = f.dataset.question !== question.id; });
       submit.textContent = submit.dataset.tCheck ?? '';
+      one('[data-check-lock]')?.removeAttribute('hidden');
       const progress = one('[data-check-progress]');
       if (progress) progress.textContent = fill(text.tStep, { n: outcomes.size + 1, total: runLength() });
       error.hidden = true;
@@ -364,6 +366,7 @@ const jsonLd = [{
       const feedback = field.querySelector<HTMLElement>('[data-feedback]');
       feedback?.removeAttribute('hidden');
       submit.textContent = submit.dataset.tNext ?? '';
+      one('[data-check-lock]')?.setAttribute('hidden', '');
       showSoFar();
       focusOn(feedback);
       return true;

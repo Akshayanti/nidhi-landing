@@ -4,7 +4,11 @@
  * asked for three or four questions that narrow the set).
  *
  * Answers rank, they never remove: every item of the shelf is always in the
- * result, so no combination of answers can end in nothing. The first three
+ * result, so no combination of answers can end in nothing. Items answering
+ * the chosen question come first; within that group, and then among the
+ * rest of the shelf, the kind of help asked for and closeness to the
+ * familiarity answer decide, and the question's reading order (or the
+ * shelf's editorial order) breaks ties (council, Dec 6 2026). The first three
  * are what the page shows as a suggested first read and two follow-ups; the
  * rest stay one fold away. Where nothing matches an answer exactly, `notes`
  * says so and the closest items lead.

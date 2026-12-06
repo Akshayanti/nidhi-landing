@@ -206,6 +206,7 @@ const steps = [
         <h2 id="finder-result-h" tabindex="-1" data-finder-result-h>{t.soFar}</h2>
         <p class="learn-sub" data-finder-count></p>
         <p class="learn-note" data-finder-note="depth" hidden>{t.notes.depth}</p>
+        <p class="learn-note" data-finder-note="depthSet" hidden>{t.notes.depthSet}</p>
         <p class="learn-note" data-finder-note="form" hidden>{t.notes.form}</p>
         <h3>{t.firstRead}</h3>
         <p class="learn-note">{t.firstReadNote}</p>
@@ -389,7 +390,11 @@ const steps = [
       const count = fill(text.tCount, { shown, total });
       const countLine = one('[data-finder-count]');
       if (countLine) countLine.textContent = count;
-      (['depth', 'form'] as const).forEach((n) => one(`[data-finder-note="${n}"]`)?.toggleAttribute('hidden', !picked.notes.includes(n)));
+      // The depth note names what was judged: the chosen question's items, or the whole set.
+      const depthNote = question ? 'depth' : 'depthSet';
+      one('[data-finder-note="depth"]')?.toggleAttribute('hidden', !(picked.notes.includes('depth') && depthNote === 'depth'));
+      one('[data-finder-note="depthSet"]')?.toggleAttribute('hidden', !(picked.notes.includes('depth') && depthNote === 'depthSet'));
+      one('[data-finder-note="form"]')?.toggleAttribute('hidden', !picked.notes.includes('form'));
       const heading = one('[data-finder-result-h]');
       if (heading) heading.textContent = (done ? text.tResult : text.tSoFar) ?? '';
       const status = one('[data-finder-status]');
