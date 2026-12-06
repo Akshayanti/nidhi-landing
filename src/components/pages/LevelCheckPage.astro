@@ -126,7 +126,6 @@ const jsonLd = [{
       data-t-verdict-incomplete={t.verdict.incomplete}
     >
       <form class="learn-card" data-check-form hidden novalidate>
-        <p class="learn-note finder-progress" data-check-progress></p>
         {scenarios.map((sc) => (
           <fieldset
             class="learn-toolQuestion check-question"
@@ -137,7 +136,7 @@ const jsonLd = [{
             style={colour(sc.level)}
             hidden
           >
-            <legend tabindex="-1"><span class="learn-pill">{levelName(sc.level)}</span> <span data-question-text>{sc.words.q}</span></legend>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span><span class="learn-pill">{levelName(sc.level)}</span> <span data-question-text>{sc.words.q}</span></legend>
             <div class="learn-checks finder-stack">
               {sc.order.map((key) => (
                 <label class="learn-check">
@@ -282,10 +281,11 @@ const jsonLd = [{
       return levels.size + (hasSecond ? 1 : 0);
     };
 
-    const focusOn = (el: HTMLElement | null | undefined) => {
+    /** Focus `el`; bring `frame` (or `el`) to the top of the screen, below the sticky header. */
+    const focusOn = (el: HTMLElement | null | undefined, frame?: HTMLElement | null) => {
       if (!el) return;
       el.focus({ preventScroll: true });
-      el.scrollIntoView({ block: 'start' });
+      (frame ?? el).scrollIntoView({ block: 'start' });
     };
 
     const showSoFar = () => {
@@ -306,13 +306,14 @@ const jsonLd = [{
       fields.forEach((f) => { f.hidden = f.dataset.question !== question.id; });
       submit.textContent = submit.dataset.tCheck ?? '';
       one('[data-check-lock]')?.removeAttribute('hidden');
-      const progress = one('[data-check-progress]');
-      if (progress) progress.textContent = fill(text.tStep, { n: outcomes.size + 1, total: runLength() });
+      // The progress is the first part of the question's legend, so it is read with it.
+      const progress = fill(text.tStep, { n: outcomes.size + 1, total: runLength() });
+      form.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => { el.textContent = progress; });
       error.hidden = true;
       result.hidden = true;
       form.hidden = false;
       showSoFar();
-      focusOn(fieldOf(question.id)?.querySelector<HTMLElement>('legend'));
+      focusOn(fieldOf(question.id)?.querySelector<HTMLElement>('legend'), form);
     };
 
     const showResult = () => {
@@ -368,7 +369,13 @@ const jsonLd = [{
       submit.textContent = submit.dataset.tNext ?? '';
       one('[data-check-lock]')?.setAttribute('hidden', '');
       showSoFar();
-      focusOn(feedback);
+      // Keep the question and the reader's own choice on screen with the
+      // explanation. Where the whole question is taller than the screen
+      // (large text on a phone), the reader's choice leads instead.
+      feedback?.focus({ preventScroll: true });
+      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (field.getBoundingClientRect().height <= window.innerHeight - header) field.scrollIntoView({ block: 'end' });
+      else field.querySelector<HTMLElement>('input:checked')?.closest('label')?.scrollIntoView({ block: 'start' });
       return true;
     };
 

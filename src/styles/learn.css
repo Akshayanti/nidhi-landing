@@ -687,8 +687,23 @@
 .learn-toolQuestion legend:focus,
 .learn-toolQuestionText:focus,
 .finder-shelf h2:focus,
+.finder-result > h2:focus,
 .check-result h2:focus {
   outline: none;
+}
+
+/* "Question 2 of 4", read as the first part of each question. */
+.finder-progress {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.finder-progress:empty {
+  display: none;
 }
 
 .learn-checks {

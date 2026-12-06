@@ -123,6 +123,9 @@ const steps = [
       data-t-why-depth={t.why.depth}
       data-t-why-form={t.why.form}
       data-t-why-need={t.why.need}
+      data-t-not-answered={t.notAnswered}
+      data-t-change={t.changeAnswer}
+      data-t-answer-step={t.answerStep}
     >
       <div data-finder-ask hidden>
         <section class="learn-card finder-answers" aria-labelledby="finder-answers-h" data-finder-answers hidden>
@@ -133,7 +136,7 @@ const steps = [
                 <dt>{step.label}</dt>
                 <dd>
                   <span data-answer-text></span>
-                  <button type="button" class="btn btn--quiet" data-change={step.id}>{t.changeAnswer}<span class="lp-srOnly">: {step.label}</span></button>
+                  <button type="button" class="btn btn--quiet" data-change={step.id}><span data-change-label>{t.changeAnswer}</span><span class="lp-srOnly">: {step.label}</span></button>
                 </dd>
               </div>
             ))}
@@ -141,9 +144,8 @@ const steps = [
         </section>
 
         <form class="learn-card" data-finder-form novalidate>
-          <p class="learn-note finder-progress" data-finder-progress></p>
           <fieldset class="learn-toolQuestion" data-step="need" aria-describedby="finder-error">
-            <legend tabindex="-1">{t.question}</legend>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.question}</legend>
             <div class="learn-checks">
               {shelves.map((shelf) => (
                 <label class="learn-check">
@@ -155,7 +157,7 @@ const steps = [
           </fieldset>
           {shelves.filter((shelf) => shelf.questions.length > 0).map((shelf) => (
             <fieldset class="learn-toolQuestion" data-step="question" data-for={shelf.need} hidden>
-              <legend tabindex="-1">{t.steps.question}</legend>
+              <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.question}</legend>
               <div class="learn-checks finder-stack">
                 {shelf.questions.map((q) => (
                   <label class="learn-check">
@@ -171,7 +173,7 @@ const steps = [
             </fieldset>
           ))}
           <fieldset class="learn-toolQuestion" data-step="familiarity" hidden>
-            <legend tabindex="-1">{t.steps.familiarity}</legend>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.familiarity}</legend>
             <div class="learn-checks finder-stack">
               {FAMILIARITY.map((f) => (
                 <label class="learn-check">
@@ -182,7 +184,7 @@ const steps = [
             </div>
           </fieldset>
           <fieldset class="learn-toolQuestion" data-step="form" hidden>
-            <legend tabindex="-1">{t.steps.form} <span class="learn-muted">({t.optional})</span></legend>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.form} <span class="learn-muted">({t.optional})</span></legend>
             <div class="learn-checks finder-stack">
               {FORMS.map((f) => (
                 <label class="learn-check">
@@ -337,10 +339,11 @@ const steps = [
     const stepsNow = () => ORDER.filter((s) => s !== 'question' || fieldsetFor('question') !== null);
     const checkedIn = (which: Step) => fieldsetFor(which)?.querySelector<HTMLInputElement>('input:checked') ?? null;
 
-    const focusOn = (el: HTMLElement | null | undefined) => {
+    /** Focus `el`; bring `frame` (or `el`) to the top of the screen, below the sticky header. */
+    const focusOn = (el: HTMLElement | null | undefined, frame?: HTMLElement | null) => {
       if (!el) return;
       el.focus({ preventScroll: true });
-      el.scrollIntoView({ block: 'start' });
+      (frame ?? el).scrollIntoView({ block: 'start' });
     };
 
     /** The chosen need's shelf, as the page listed it. */
@@ -397,8 +400,9 @@ const steps = [
       one('[data-finder-note="form"]')?.toggleAttribute('hidden', !picked.notes.includes('form'));
       const heading = one('[data-finder-result-h]');
       if (heading) heading.textContent = (done ? text.tResult : text.tSoFar) ?? '';
+      // Said only when it changes: the legend is read on every step already.
       const status = one('[data-finder-status]');
-      if (status) status.textContent = count;
+      if (status && status.textContent !== count) status.textContent = count;
     };
 
     const render = () => {
@@ -406,18 +410,25 @@ const steps = [
       form.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => { el.hidden = true; });
       if (!done) fieldsetFor(step)?.removeAttribute('hidden');
       form.hidden = done;
-      const progress = one('[data-finder-progress]');
-      if (progress) progress.textContent = fill(text.tStep, { n: steps.indexOf(step) + 1, total: steps.length });
+      // The progress is the first part of each question's legend, so it is read with it.
+      const progress = fill(text.tStep, { n: steps.indexOf(step) + 1, total: steps.length });
+      form.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => { el.textContent = progress; });
 
+      // Every step but the open one has a row once a need is chosen: its answer
+      // with Change, or "Not answered" with Answer for a step passed over or not reached.
       let any = false;
       ORDER.forEach((s) => {
         const row = one(`[data-answer="${s}"]`);
         if (!row) return;
-        const label = answers[s] != null && steps.includes(s) && (done || s !== step) ? checkedIn(s)?.closest('label')?.textContent?.trim() : '';
-        row.hidden = !label;
+        const shown = Boolean(answers.need) && steps.includes(s) && (done || s !== step);
+        row.hidden = !shown;
+        if (!shown) return;
+        const label = answers[s] != null ? checkedIn(s)?.closest('label')?.textContent?.trim() : '';
         const slot = row.querySelector<HTMLElement>('[data-answer-text]');
-        if (slot) slot.textContent = label ?? '';
-        any = any || Boolean(label);
+        if (slot) slot.textContent = label || (text.tNotAnswered ?? '');
+        const verb = row.querySelector<HTMLElement>('[data-change-label]');
+        if (verb) verb.textContent = (label ? text.tChange : text.tAnswerStep) ?? '';
+        any = true;
       });
       one('[data-finder-answers]')?.toggleAttribute('hidden', !any);
 
@@ -459,7 +470,7 @@ const steps = [
       if (next) step = next;
       else done = true;
       render();
-      focusOn(done ? one('[data-finder-result-h]') : fieldsetFor(step)?.querySelector<HTMLElement>('legend'));
+      focusOn(done ? one('[data-finder-result-h]') : fieldsetFor(step)?.querySelector<HTMLElement>('legend'), done ? null : form);
     });
     one('[data-finder-now]')?.addEventListener('click', () => {
       if (!take()) return;
@@ -472,7 +483,7 @@ const steps = [
         step = button.dataset.change as Step;
         done = false;
         render();
-        focusOn(fieldsetFor(step)?.querySelector<HTMLElement>('legend'));
+        focusOn(fieldsetFor(step)?.querySelector<HTMLElement>('legend'), form);
       });
     });
     one('[data-finder-restart]')?.addEventListener('click', () => {
@@ -481,7 +492,7 @@ const steps = [
       step = 'need';
       done = false;
       render();
-      focusOn(fieldsetFor('need')?.querySelector<HTMLElement>('legend'));
+      focusOn(fieldsetFor('need')?.querySelector<HTMLElement>('legend'), form);
     });
 
     // Every shelf, as the page arrives without a script, stays one button away.
