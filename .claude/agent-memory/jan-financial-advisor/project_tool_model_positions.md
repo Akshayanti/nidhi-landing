@@ -33,4 +33,10 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - Zero total at large gross: a rigorous tolerance needs per-currency sums in integer minor units; float sums over many rows are not bounded by (k+1) eps.
 - With net worth <= 0, the cards omit exposure shares; the engine sets positive holdings' shares to 0, while debt positions can retain nonzero shares against a negative total. With exchange rates available, cards put the spending currency first, then sort by absolute converted amount. A net-debt card gives direction and the rounded size of a 10% currency move when amounts are shown and that size rounds above zero; otherwise it gives direction only.
 
+**Level check scenarios** (Dec 6 review, `src/utils/levelScenarios.ts`)
+- A return in a scenario must say "before fees" if fees are subtracted: statement and fund returns are normally already net of fund costs, so "6%, fees 1%, inflation 4%" lets "about 2%" be defensible.
+- A fee gap "widens every year" is true as a share of the balance, not in money: a falling-market year shrinks the money gap. Say "grows over the years".
+- Real return is taught at Discovery (purchasing-power); an Optimizing marker should test what only Optimizing teaches (matched benchmark, contributions vs return).
+- "Prices rise 5%" is an average: never "each price is 5% higher".
+
 Related: [[editorial-voice-and-canonical-figures]]

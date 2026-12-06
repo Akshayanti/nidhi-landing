@@ -21,6 +21,8 @@ metadata:
 - Typing into `LocaleNumberInput`: focus, Ctrl+A, type. Triple-click appends.
 - Live regions: a MutationObserver on `[aria-live],[role=status],[role=alert]` logging text with timestamps; it misses an inserted `role=alert` node unless observing its parent.
 - Hide elements with addStyleTag (a Bash command containing `.remove()` trips the rm safety check). Compare old vs new CSS by injecting the old rule, not by stashing.
+- Mid-word break detectors: skip Latin words where `hyphens:auto` (by design), and distrust Devanagari hits from `getClientRects` tops (marks give rects on different tops: `बुनियादी` 90 px in a 158 px box flagged). Compare word width with the box's content width before reporting.
+- Focused element's AX node: `Runtime.evaluate('document.activeElement')` → `DOM.describeNode` → `Accessibility.getPartialAXTree({backendNodeId})`; scanning the full tree for `focused` returns the RootWebArea.
 - Sideways-scroll culprit: list the deepest elements with right edge past `clientWidth`, filtering the sticky header. SVG text past the edge inside self-scrolling figures is not a culprit. Mid-word breaks: `Range.getClientRects` per word (split on hyphens first) or per child node.
 - `getComputedStyle` returns `color(srgb r g b)` for `color-mix()` tokens: scale by 255, a naive rgb regex reads near-black.
 

@@ -13,6 +13,8 @@ metadata:
 - **Dark-theme selectors outrank state selectors**: `[data-theme="dark"] .x:not(.y)` (0,3,0) beat `.levelSoon .x` and made a number page-coloured. Look for an explicit dark rule for every state.
 - **Surfaces that match the page**: light lesson background #f8f9fa is about `--color-bg-subtle` (1.03:1), so a bg-subtle card shows only by its border.
 
+- **Undefined tokens with a hex fallback**: `var(--color-error, #b3261e)` (no `--color-error` exists; the token is `--color-danger`) gave 6.5:1 light but 2.55:1 dark on the finder/level-check error (Dec 6, 2026). Grep every new `var(--x, #hex)` for the token's definition.
+
 **Measuring traps**
 - `color-mix()` tokens compute as `color(srgb ...)`: parse 0 to 1 channels, or numbers come out wrong in both themes.
 - Chrome renders `1.5px` borders as 1px.
