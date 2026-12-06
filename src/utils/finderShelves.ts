@@ -300,7 +300,7 @@ export const QUESTIONS: Record<Need, readonly { id: string; items: readonly stri
   cushion: [
     { id: 'cushion-what', items: ['emergency-fund', 'g:how-do-i-work-out-a-month-of-essential-costs', 'solo-agers-and-single-income-households'] },
     { id: 'cushion-where', items: ['liquidity', 'cash-management', 'g:how-much-of-my-money-can-i-get-to-and-when'] },
-    { id: 'cushion-use', items: ['when-a-month-comes-up-short', 'g:what-would-covering-this-months-gap-cost', 'insurance-basics', 'insurance-optimization'] },
+    { id: 'cushion-use', items: ['when-a-month-comes-up-short', 'emergency-fund', 'g:what-would-covering-this-months-gap-cost', 'insurance-basics', 'insurance-optimization'] },
   ],
   invest: [
     { id: 'invest-why', items: ['saving-vs-investing', 'purchasing-power', 'invest-or-pay-off-debt'] },
@@ -333,7 +333,7 @@ export const QUESTIONS: Record<Need, readonly { id: string; items: readonly stri
     { id: 'fees-borrow', items: ['understanding-loan-terms', 'g:how-do-i-compare-two-loan-offers', 'zero-percent-instalments', 'g:what-does-a-zero-percent-instalment-plan-really-cost', 'g:how-do-i-compare-money-transfer-quotes', 'g:how-do-i-check-the-exchange-rate-my-card-used-abroad'] },
   ],
   sharing: [
-    { id: 'sharing-bills', items: ['shared-households-money-for-three-or-more', 'g:how-do-i-work-out-my-share-of-rent-and-bills', 'owning-things-jointly'] },
+    { id: 'sharing-bills', items: ['g:how-do-i-work-out-my-share-of-rent-and-bills', 'shared-households-money-for-three-or-more', 'owning-things-jointly'] },
     { id: 'sharing-own', items: ['owning-things-jointly', 'owning-a-home-with-more-than-two-people', 'unmarried-and-cohabiting-couples', 'multi-partner-households'] },
     { id: 'sharing-change', items: ['divorce-and-separation-finances', 'owning-things-jointly', 'blended-and-non-traditional-families', 'multi-generational-household-economics', 'unmarried-and-cohabiting-couples'] },
   ],
@@ -363,6 +363,8 @@ export const DEPTH_OVERRIDES: Readonly<Record<string, 1 | 2 | 3>> = {
   'when-the-default-plan-does-not-fit-you': 1,
   'shared-households-money-for-three-or-more': 1,
   'introduction-to-financial-independence': 1,
+  // Practical warning signs, and newcomers are the ones most targeted.
+  'recognizing-and-avoiding-financial-scams-and-fraud': 1,
 };
 
 const LEVEL_DEPTH: Readonly<Record<string, 1 | 2 | 3>> = { discovery: 1, building: 2, optimizing: 3 };

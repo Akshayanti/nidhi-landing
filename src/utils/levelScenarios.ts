@@ -31,7 +31,7 @@ export const SCENARIOS: Scenario[] = [
   { id: 'inflation', level: 'discovery', slug: 'purchasing-power', order: ['c', 'b', 'a'] },
   { id: 'diversification', level: 'building', slug: 'diversification', order: ['b', 'c', 'a'] },
   { id: 'rebalancing', level: 'building', slug: 'rebalancing-your-portfolio', order: ['b', 'a', 'c'] },
-  { id: 'real-returns', level: 'optimizing', slug: 'real-returns-and-benchmarking', order: ['c', 'a', 'b'] },
+  { id: 'benchmark', level: 'optimizing', slug: 'real-returns-and-benchmarking', order: ['b', 'a', 'c'] },
   { id: 'fees', level: 'optimizing', slug: 'fee-optimization', order: ['a', 'c', 'b'] },
 ];
 
