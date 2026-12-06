@@ -7,7 +7,7 @@ tldr:
   - "Paying off the highest rate first costs the least interest, though the difference is often modest."
   - "Both keep up minimum payments everywhere, and the method someone sticks with tends to matter more."
 takeaways:
-  - "Why both methods rely on minimum payments on every debt"
+  - "How the snowball and avalanche methods differ, and what they share"
   - "How the snowball method builds momentum with quick wins"
   - "How the avalanche method keeps total interest lowest"
   - "Why sticking with a method can matter more than which one"

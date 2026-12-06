@@ -7,7 +7,7 @@ tldr:
   - "Fear of missing out adds emotional fuel, especially when a friend's apparent winnings make a steady plan feel foolish."
   - "Defences include keeping finances private, automating and judging decisions against your own goals."
 takeaways:
-  - "Why following the crowd means buying high and selling low"
+  - "Why following the crowd can mean buying high and selling low"
   - "How a rising price becomes its own social proof"
   - "Why other people's wins are a highlight reel, not the full story"
 order: 39

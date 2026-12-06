@@ -7,7 +7,7 @@ tldr:
   - "A common approach is one month of essential costs first, then three to six months, adjusted for income stability and your safety net."
   - "It usually sits somewhere accessible but separate from daily accounts."
 takeaways:
-  - "Why an emergency fund stops a crisis becoming debt"
+  - "Why an emergency fund can stop a crisis becoming debt"
   - "How to size it from one month to three to six months of essentials"
   - "Why it belongs in a separate, accessible savings account"
   - "How to tell if an expense is a genuine emergency"

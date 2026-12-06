@@ -8,7 +8,7 @@ tldr:
   - "The rate usually matters most: a mortgage at 3.5% and a card at 22% are very different debts."
   - "When debt costs more than investments could realistically earn after tax, reducing that debt usually leaves more money overall."
 takeaways:
-  - "Why the interest rate matters more than the balance"
+  - "Why the interest rate, not only the balance, decides what a debt costs"
   - "How to judge any debt with three questions"
   - "How people weigh paying down debt against investing"
 order: 4
