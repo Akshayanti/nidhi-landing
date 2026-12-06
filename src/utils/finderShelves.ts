@@ -271,3 +271,149 @@ export function unshelved(lessons: readonly string[], guides: readonly string[])
     guides: guides.filter((s) => !onShelf.guides.has(s)),
   };
 }
+
+/**
+ * The second step, "Which question is closest?" (council, Dec 6 2026, after
+ * the owner asked for a drill-down): two or three questions per need, each an
+ * ordered reading list drawn from that need's own shelf. A guide is written
+ * `g:` and its slug. An item may answer more than one question, and one that
+ * answers none is only reported. The questions' words are in the catalog
+ * under `lessonFinder.questions`. "I'm not sure" has none: its shelf is
+ * already a short spread.
+ */
+export const QUESTIONS: Record<Need, readonly { id: string; items: readonly string[] }[]> = {
+  own: [
+    { id: 'own-what', items: ['what-is-net-worth', 'how-to-calculate-net-worth', 'g:how-do-i-work-out-my-net-worth', 'starting-with-rough-numbers'] },
+    { id: 'own-counts', items: ['assets', 'liabilities', 'g:how-do-i-list-what-i-owe', 'owning-things-jointly', 'g:how-do-i-list-my-accounts-and-regular-payments'] },
+    { id: 'own-reach', items: ['liquidity', 'appreciation-vs-depreciation', 'g:how-much-of-my-money-can-i-get-to-and-when', 'income-vs-wealth', 'managing-money-across-currencies'] },
+  ],
+  money: [
+    { id: 'money-where', items: ['cash-flow-101', 'g:what-was-left-from-last-months-income', 'budgeting', 'g:how-do-i-list-my-accounts-and-regular-payments', 'g:what-is-the-monthly-equivalent-of-a-yearly-bill', 'purchasing-power', 'g:how-much-will-the-same-shopping-cost-after-inflation'] },
+    { id: 'money-pay', items: ['gross-and-take-home-pay', 'g:how-do-i-read-my-payslip', 'employer-benefits', 'income-vs-wealth'] },
+    { id: 'money-short', items: ['when-a-month-comes-up-short', 'g:will-my-money-last-until-payday', 'where-leftover-money-goes', 'g:how-do-i-work-out-a-month-of-essential-costs', 'cash-flow-forecasting', 'gig-and-informal-economy-work'] },
+  ],
+  debt: [
+    { id: 'debt-cost', items: ['liabilities', 'g:how-do-i-list-what-i-owe', 'g:what-does-the-minimum-payment-on-my-credit-card-mean', 'credit-and-credit-scores', 'zero-percent-instalments', 'g:what-does-a-zero-percent-instalment-plan-really-cost'] },
+    { id: 'debt-down', items: ['how-to-get-out-of-debt', 'liabilities', 'invest-or-pay-off-debt', 'refinancing-timing', 'g:what-would-covering-this-months-gap-cost'] },
+    { id: 'debt-new', items: ['understanding-loan-terms', 'g:how-do-i-compare-two-loan-offers', 'how-much-can-you-borrow', 'credit-and-credit-scores', 'interest-free-and-sharia-compliant-finance'] },
+  ],
+  cushion: [
+    { id: 'cushion-what', items: ['emergency-fund', 'g:how-do-i-work-out-a-month-of-essential-costs', 'solo-agers-and-single-income-households'] },
+    { id: 'cushion-where', items: ['liquidity', 'cash-management', 'g:how-much-of-my-money-can-i-get-to-and-when'] },
+    { id: 'cushion-use', items: ['when-a-month-comes-up-short', 'g:what-would-covering-this-months-gap-cost', 'insurance-basics', 'insurance-optimization'] },
+  ],
+  invest: [
+    { id: 'invest-why', items: ['saving-vs-investing', 'purchasing-power', 'invest-or-pay-off-debt'] },
+    { id: 'invest-what', items: ['investing-101-asset-classes', 'understanding-risk', 'diversification', 'real-estate-as-investment', 'satellite-assets-commodities-and-cryptocurrency', 'interest-free-and-sharia-compliant-finance'] },
+    { id: 'invest-how', items: ['getting-started-investing', 'tax-advantaged-accounts', 'fee-optimization'] },
+  ],
+  risk: [
+    { id: 'risk-what', items: ['understanding-risk', 'diversification', 'rebalancing-your-portfolio', 'advanced-rebalancing'] },
+    { id: 'risk-mind', items: ['loss-aversion-and-the-disposition-effect', 'herd-behavior-and-fomo', 'narrative-economics-and-bubbles', 'satellite-assets-commodities-and-cryptocurrency'] },
+    { id: 'risk-fraud', items: ['recognizing-and-avoiding-financial-scams-and-fraud', 'g:how-can-i-check-a-suspicious-money-message', 'g:how-can-i-check-a-money-website-is-real', 'narrative-economics-and-bubbles'] },
+  ],
+  goal: [
+    { id: 'goal-set', items: ['setting-financial-goals', 'saving-vs-investing', 'life-events'] },
+    { id: 'goal-numbers', items: ['financial-projections', 'what-if-scenarios', 'saving-vs-investing', 'growing-your-income', 'g:how-do-i-compare-two-job-offers-beyond-the-salary'] },
+    { id: 'goal-enough', items: ['introduction-to-financial-independence', 'income-replacement-ratio', 'passive-income-streams', 'caregiving-and-the-career-break-wealth-gap'] },
+  ],
+  habits: [
+    { id: 'habits-why', items: ['why-smart-people-make-dumb-money-decisions', 'present-bias-and-your-future-self', 'mental-accounting', 'overconfidence-and-the-planning-fallacy'] },
+    { id: 'habits-beliefs', items: ['money-scripts', 'framing-anchoring-and-price-psychology', 'why-smart-people-make-dumb-money-decisions'] },
+    { id: 'habits-build', items: ['where-leftover-money-goes', 'building-an-anti-bias-financial-life', 'windfall-management', 'present-bias-and-your-future-self'] },
+  ],
+  plan: [
+    { id: 'plan-track', items: ['financial-health-metrics', 'financial-dashboard', 'g:how-do-i-work-out-my-net-worth', 'real-returns-and-benchmarking'] },
+    { id: 'plan-costs', items: ['fee-optimization', 'real-returns-and-benchmarking', 'account-consolidation-and-financial-data-hygiene', 'cash-management', 'g:how-do-i-list-my-accounts-and-regular-payments'] },
+    { id: 'plan-change', items: ['what-if-scenarios', 'rebalancing-your-portfolio', 'windfall-management', 'advanced-rebalancing', 'insurance-optimization', 'building-your-own-default'] },
+  ],
+  fees: [
+    { id: 'fees-invest', items: ['fee-optimization', 'real-returns-and-benchmarking', 'account-consolidation-and-financial-data-hygiene'] },
+    { id: 'fees-tax', items: ['gross-and-take-home-pay', 'g:how-do-i-read-my-payslip', 'taxes-and-your-financial-plan', 'tax-advantaged-accounts', 'tax-loss-harvesting-and-asset-location'] },
+    { id: 'fees-borrow', items: ['understanding-loan-terms', 'g:how-do-i-compare-two-loan-offers', 'zero-percent-instalments', 'g:what-does-a-zero-percent-instalment-plan-really-cost', 'g:how-do-i-compare-money-transfer-quotes', 'g:how-do-i-check-the-exchange-rate-my-card-used-abroad'] },
+  ],
+  sharing: [
+    { id: 'sharing-bills', items: ['shared-households-money-for-three-or-more', 'g:how-do-i-work-out-my-share-of-rent-and-bills', 'owning-things-jointly'] },
+    { id: 'sharing-own', items: ['owning-things-jointly', 'owning-a-home-with-more-than-two-people', 'unmarried-and-cohabiting-couples', 'multi-partner-households'] },
+    { id: 'sharing-change', items: ['divorce-and-separation-finances', 'owning-things-jointly', 'blended-and-non-traditional-families', 'multi-generational-household-economics', 'unmarried-and-cohabiting-couples'] },
+  ],
+  borders: [
+    { id: 'borders-currency', items: ['managing-money-across-currencies', 'g:how-do-i-check-the-exchange-rate-my-card-used-abroad', 'g:how-do-i-compare-money-transfer-quotes', 'purchasing-power'] },
+    { id: 'borders-move', items: ['immigrants-expats-and-cross-border-households', 'why-your-euro-buys-more-in-some-countries', 'geographic-arbitrage', 'when-your-marriage-is-not-recognised-abroad'] },
+  ],
+  fit: [
+    { id: 'fit-household', items: ['when-the-default-plan-does-not-fit-you', 'shared-households-money-for-three-or-more', 'solo-agers-and-single-income-households', 'unmarried-and-cohabiting-couples', 'owning-a-home-with-more-than-two-people', 'multi-partner-households', 'chosen-family-and-next-of-kin', 'blended-and-non-traditional-families', 'multi-generational-household-economics'] },
+    { id: 'fit-work', items: ['gig-and-informal-economy-work', 'when-the-default-plan-does-not-fit-you', 'caregiving-and-the-career-break-wealth-gap', 'financial-planning-with-a-disability'] },
+    { id: 'fit-rules', items: ['interest-free-and-sharia-compliant-finance', 'immigrants-expats-and-cross-border-households', 'divorce-and-separation-finances', 'when-your-marriage-is-not-recognised-abroad', 'widowhood-and-sudden-single-income', 'building-your-own-default'] },
+  ],
+  unsure: [],
+};
+
+/** A question is asked once this many of its items are published. */
+export const QUESTION_MIN_ITEMS = 2;
+
+/**
+ * How far into a subject an item goes, where its level would mislead (council,
+ * Dec 6 2026): 1 for a first look, 2 for the basics in use, 3 for the finer
+ * points. Everything else takes its depth from its level (`depthOf`). Used
+ * sparingly: this is an override, not a second tag on every lesson.
+ */
+export const DEPTH_OVERRIDES: Readonly<Record<string, 1 | 2 | 3>> = {
+  'why-smart-people-make-dumb-money-decisions': 1,
+  'when-the-default-plan-does-not-fit-you': 1,
+  'shared-households-money-for-three-or-more': 1,
+  'introduction-to-financial-independence': 1,
+};
+
+const LEVEL_DEPTH: Readonly<Record<string, 1 | 2 | 3>> = { discovery: 1, building: 2, optimizing: 3 };
+
+/** An item's depth: its override, else its level's; themes sit in the middle and a How-to guide is a first look. */
+export function depthOf(item: string, level: string | undefined): 1 | 2 | 3 {
+  const slug = item.replace(/^g:/, '');
+  if (DEPTH_OVERRIDES[slug]) return DEPTH_OVERRIDES[slug];
+  if (item.startsWith('g:')) return 1;
+  return LEVEL_DEPTH[level ?? ''] ?? 2;
+}
+
+/** The questions a need may ask, each with only its published items; a question with too few is left out. */
+export function questionsFor(need: Need, liveLessons: ReadonlySet<string>, liveGuides: ReadonlySet<string>): { id: string; items: string[] }[] {
+  const live = (item: string) => (item.startsWith('g:') ? liveGuides.has(item.slice(2)) : liveLessons.has(item));
+  return QUESTIONS[need]
+    .map((q) => ({ id: q.id, items: q.items.filter(live) }))
+    .filter((q) => q.items.length >= QUESTION_MIN_ITEMS);
+}
+
+/** What is wrong with the questions, as sentences: an item that is not on the need's shelf, a repeat, or too many questions. */
+export function questionProblems(): string[] {
+  const problems: string[] = [];
+  const ids = new Set<string>();
+  for (const need of NEEDS) {
+    const onShelf = new Set([...SHELVES[need].lessons, ...SHELVES[need].guides.map((g) => `g:${g}`)]);
+    if (QUESTIONS[need].length > 3) problems.push(`need "${need}" asks more than three questions`);
+    for (const q of QUESTIONS[need]) {
+      if (ids.has(q.id)) problems.push(`question id ${q.id} is used twice`);
+      ids.add(q.id);
+      if (q.items.length < QUESTION_MIN_ITEMS) problems.push(`question ${q.id} has fewer than ${QUESTION_MIN_ITEMS} items`);
+      const seen = new Set<string>();
+      for (const item of q.items) {
+        if (!onShelf.has(item)) problems.push(`question ${q.id} names ${item}, which is not on the "${need}" shelf`);
+        if (seen.has(item)) problems.push(`question ${q.id} lists ${item} twice`);
+        seen.add(item);
+      }
+    }
+  }
+  return problems;
+}
+
+/** Shelf items that answer none of their need's questions: a report for the editor, never a failure. */
+export function unasked(): string[] {
+  const out: string[] = [];
+  for (const need of NEEDS) {
+    if (QUESTIONS[need].length === 0) continue;
+    const asked = new Set(QUESTIONS[need].flatMap((q) => q.items));
+    for (const item of [...SHELVES[need].lessons, ...SHELVES[need].guides.map((g) => `g:${g}`)]) {
+      if (!asked.has(item)) out.push(`${need}: ${item}`);
+    }
+  }
+  return out;
+}

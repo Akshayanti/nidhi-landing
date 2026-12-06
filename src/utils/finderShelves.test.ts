@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { NEEDS, SHELVES, shelfProblems, shelvesFor, unshelved } from './finderShelves.ts';
+import { DEPTH_OVERRIDES, NEEDS, QUESTIONS, SHELVES, depthOf, questionProblems, questionsFor, shelfProblems, shelvesFor, unasked, unshelved } from './finderShelves.ts';
 import { learnEn } from '../i18n/strings/learn.ts';
 
 /** Every file's `slug:` under a content folder, read as text. */
@@ -84,6 +84,41 @@ describe('shelvesFor', () => {
 
   it('offers every need once everything is published', () => {
     assert.deepEqual(shelvesFor(new Set(lessons), new Set(guides)).map((s) => s.need), [...NEEDS]);
+  });
+});
+
+describe('the questions', () => {
+  it('draw every item from their own need\'s shelf, each once', () => {
+    assert.deepEqual(questionProblems(), []);
+  });
+
+  it('have words for every question, and no words without a question', () => {
+    const ids = NEEDS.flatMap((n) => QUESTIONS[n].map((q) => q.id));
+    assert.deepEqual(Object.keys(learnEn.lessonFinder.questions).sort(), [...ids].sort());
+  });
+
+  it('ask only about what is published, and drop a question left with one item', () => {
+    const qs = questionsFor('debt', new Set(['liabilities', 'how-to-get-out-of-debt']), new Set(['how-do-i-list-what-i-owe']));
+    assert.deepEqual(qs, [
+      { id: 'debt-cost', items: ['liabilities', 'g:how-do-i-list-what-i-owe'] },
+      { id: 'debt-down', items: ['how-to-get-out-of-debt', 'liabilities'] },
+    ]);
+    assert.deepEqual(questionsFor('unsure', new Set(lessons), new Set(guides)), []);
+  });
+
+  it('reports shelf items no question covers', (t) => {
+    t.diagnostic(`Lesson finder: answers no question: ${unasked().join(', ') || 'nothing'}`);
+    assert.ok(Array.isArray(unasked()));
+  });
+
+  it('takes depth from the level unless an override says otherwise', () => {
+    assert.equal(depthOf('budgeting', 'discovery'), 1);
+    assert.equal(depthOf('x', 'building'), 2);
+    assert.equal(depthOf('x', 'optimizing'), 3);
+    assert.equal(depthOf('x', 'psychology'), 2);
+    assert.equal(depthOf('g:anything', undefined), 1);
+    assert.equal(depthOf('why-smart-people-make-dumb-money-decisions', 'psychology'), 1);
+    for (const slug of Object.keys(DEPTH_OVERRIDES)) assert.ok(lessons.includes(slug) || guides.includes(slug), slug);
   });
 });
 

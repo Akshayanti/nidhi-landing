@@ -1,5 +1,6 @@
 /**
- * Unit tests for src/utils/levelCheck.ts and src/utils/levelConcepts.ts.
+ * Unit tests for src/utils/levelCheck.ts, the level check's routing and
+ * reading, and for the lists behind it.
  *
  * Run with:  npm test
  */
@@ -8,89 +9,131 @@ import assert from 'node:assert/strict';
 
 import { readFileSync } from 'node:fs';
 
-import { ANSWERS, hasAnswers, tallyLevels } from './levelCheck.ts';
+import { nextQuestion, reading, remaining, type Asked, type Outcome } from './levelCheck.ts';
 import { assertConceptSlugs, CONCEPTS, conceptsFor } from './levelConcepts.ts';
+import { assertScenarioSlugs, SCENARIOS, scenariosFor } from './levelScenarios.ts';
+import { learnEn } from '../i18n/strings/learn.ts';
 
+const Q: Asked[] = [
+  { id: 'd1', level: 'discovery' }, { id: 'd2', level: 'discovery' },
+  { id: 'b1', level: 'building' }, { id: 'b2', level: 'building' },
+  { id: 'o1', level: 'optimizing' }, { id: 'o2', level: 'optimizing' },
+];
+const got = (o: Record<string, Outcome>) => new Map(Object.entries(o));
 const all = new Set(CONCEPTS.map((c) => c.slug));
 
-describe('which ideas are asked about', () => {
-  it('asks about an idea once its lesson is published', () => {
-    const live = new Set(['what-is-net-worth', 'liabilities', 'fee-optimization']);
-    assert.deepEqual(conceptsFor(live).map((c) => c.id), ['net-worth', 'interest', 'fees']);
-  });
-
-  it('asks about four ideas in each of three levels when everything is published', () => {
-    const ideas = conceptsFor(all);
-    assert.equal(ideas.length, 12);
-    for (const level of ['discovery', 'building', 'optimizing']) {
-      assert.equal(ideas.filter((c) => c.level === level).length, 4, level);
-    }
-  });
-
-  it('asks nothing while nothing is published', () => {
+describe('which ideas the static list names', () => {
+  it('names an idea once its lesson is published', () => {
+    assert.deepEqual(conceptsFor(new Set(['what-is-net-worth'])).map((c) => c.id), ['net-worth']);
+    assert.equal(conceptsFor(new Set(CONCEPTS.map((c) => c.slug))).length, CONCEPTS.length);
     assert.deepEqual(conceptsFor(new Set()), []);
   });
 });
 
-describe('tallyLevels', () => {
-  const ideas = conceptsFor(all);
-
-  it('counts every idea as unanswered when nothing is answered', () => {
-    const tallies = tallyLevels(ideas, new Map());
-    assert.deepEqual(tallies.map((t) => t.level), ['discovery', 'building', 'optimizing']);
-    for (const t of tallies) {
-      assert.deepEqual([t.total, t.yes, t.partly, t.no, t.unanswered], [4, 0, 0, 0, 4]);
-      assert.deepEqual(t.toExplore, []);
+describe('the scenarios', () => {
+  it('are two per level, each shown as three answers with the right one in a different place', () => {
+    for (const level of ['discovery', 'building', 'optimizing']) {
+      assert.equal(SCENARIOS.filter((s) => s.level === level).length, 2, level);
     }
+    for (const s of SCENARIOS) assert.deepEqual([...s.order].sort(), ['a', 'b', 'c'], s.id);
+    assert.ok(new Set(SCENARIOS.map((s) => s.order.indexOf('a'))).size > 1, 'the right answer is not always in the same place');
   });
 
-  it('counts each answer in its own level, and Skip apart from Not yet', () => {
-    const answers = new Map([
-      ['net-worth', 'yes'], ['interest', 'partly'], ['emergency-fund', 'no'], ['inflation', 'skip'],
-      ['asset-classes', 'yes'], ['diversification', 'yes'],
-    ]);
-    const [discovery, building, optimizing] = tallyLevels(ideas, answers);
-    assert.deepEqual([discovery.yes, discovery.partly, discovery.no, discovery.unanswered], [1, 1, 1, 1]);
-    assert.deepEqual([building.yes, building.partly, building.no, building.unanswered], [2, 0, 0, 2]);
-    assert.deepEqual([optimizing.yes, optimizing.partly, optimizing.no, optimizing.unanswered], [0, 0, 0, 4]);
+  it('have words for every scenario, and no words without one', () => {
+    assert.deepEqual(Object.keys(learnEn.levelCheck.scenarios).sort(), SCENARIOS.map((s) => s.id).sort());
   });
 
-  it('lists the ideas answered Partly or Not yet, in the order asked, and no others', () => {
-    const answers = new Map([['inflation', 'no'], ['net-worth', 'partly'], ['interest', 'yes'], ['emergency-fund', 'skip']]);
-    assert.deepEqual(tallyLevels(ideas, answers)[0].toExplore, ['net-worth', 'inflation']);
+  it('are asked only once their lesson is published', () => {
+    assert.deepEqual(scenariosFor(new Set(['diversification'])).map((s) => s.id), ['diversification']);
+    assert.deepEqual(scenariosFor(new Set()), []);
   });
 
-  it('treats an answer it does not know as unanswered', () => {
-    const [discovery] = tallyLevels(ideas, new Map([['net-worth', 'certainly']]));
-    assert.equal(discovery.unanswered, 4);
-    assert.equal(discovery.yes, 0);
-  });
-
-  it('adds up to the level total, whatever is answered', () => {
-    const answers = new Map(ideas.map((c, i) => [c.id, ANSWERS[i % ANSWERS.length]] as const));
-    for (const t of tallyLevels(ideas, answers)) {
-      assert.equal(t.yes + t.partly + t.no + t.unanswered, t.total);
-    }
-  });
-
-  it('ignores an answer to an idea that was not asked', () => {
-    const live = conceptsFor(new Set(['what-is-net-worth']));
-    const tallies = tallyLevels(live, new Map([['fees', 'yes'], ['net-worth', 'no']]));
-    assert.equal(tallies.length, 1);
-    assert.deepEqual([tallies[0].total, tallies[0].no, tallies[0].yes], [1, 1, 0]);
+  it('fail the build on a lesson that does not exist', () => {
+    assert.doesNotThrow(() => assertScenarioSlugs(new Set(SCENARIOS.map((s) => s.slug))));
+    assert.throws(() => assertScenarioSlugs(new Set()), /net-worth -> what-is-net-worth/);
   });
 });
 
-describe('hasAnswers', () => {
-  it('is false with nothing answered, or only skips', () => {
-    assert.equal(hasAnswers(new Map()), false);
-    assert.equal(hasAnswers(new Map([['net-worth', 'skip'], ['fees', 'skip']])), false);
+describe('nextQuestion', () => {
+  it('asks the first question of each level in turn', () => {
+    assert.equal(nextQuestion(Q, got({}))?.id, 'd1');
+    assert.equal(nextQuestion(Q, got({ d1: 'right' }))?.id, 'b1');
+    assert.equal(nextQuestion(Q, got({ d1: 'skip', b1: 'wrong' }))?.id, 'o1');
   });
 
-  it('is true once one idea has a real answer', () => {
-    for (const a of ['yes', 'partly', 'no']) {
-      assert.equal(hasAnswers(new Map([['net-worth', 'skip'], ['fees', a]])), true, a);
-    }
+  it('asks the fourth at the earliest level missed or unsure', () => {
+    assert.equal(nextQuestion(Q, got({ d1: 'right', b1: 'wrong', o1: 'wrong' }))?.id, 'b2');
+    assert.equal(nextQuestion(Q, got({ d1: 'unsure', b1: 'right', o1: 'right' }))?.id, 'd2');
+  });
+
+  it('asks a second question at the last level when nothing was missed, a skip included', () => {
+    assert.equal(nextQuestion(Q, got({ d1: 'right', b1: 'right', o1: 'right' }))?.id, 'o2');
+    assert.equal(nextQuestion(Q, got({ d1: 'skip', b1: 'right', o1: 'right' }))?.id, 'o2');
+  });
+
+  it('stops after the fourth', () => {
+    assert.equal(nextQuestion(Q, got({ d1: 'right', b1: 'wrong', o1: 'wrong', b2: 'right' })), null);
+    assert.equal(nextQuestion(Q, got({ d1: 'right', b1: 'right', o1: 'right', o2: 'skip' })), null);
+  });
+
+  it('asks three when a level has one question, and none when there are none', () => {
+    const short = Q.filter((q) => q.id !== 'o2');
+    assert.equal(nextQuestion(short, got({ d1: 'right', b1: 'right', o1: 'right' })), null);
+    assert.equal(nextQuestion([], got({})), null);
+  });
+
+  it('lists what is left for "check more"', () => {
+    assert.deepEqual(remaining(Q, got({ d1: 'right', b1: 'wrong', o1: 'wrong', b2: 'right' })).map((q) => q.id), ['d2', 'o2']);
+  });
+});
+
+describe('reading', () => {
+  it('names the earliest missed level when its second question agrees', () => {
+    const r = reading(Q, got({ d1: 'right', b1: 'wrong', o1: 'wrong', b2: 'unsure' }));
+    assert.equal(r.kind, 'level');
+    assert.equal(r.level, 'building');
+    assert.deepEqual(r.toRead, ['b1', 'b2', 'o1']);
+    assert.equal(r.answered, 4);
+  });
+
+  it('is mixed when one answer at that level was right and one missed', () => {
+    const r = reading(Q, got({ d1: 'right', b1: 'wrong', o1: 'right', b2: 'right' }));
+    assert.equal(r.kind, 'mixed');
+    assert.equal(r.level, 'building');
+  });
+
+  it('names the last level checked when nothing was missed and one level was confirmed', () => {
+    const r = reading(Q, got({ d1: 'right', b1: 'right', o1: 'right', o2: 'right' }));
+    assert.equal(r.kind, 'all');
+    assert.equal(r.level, 'optimizing');
+    assert.deepEqual(r.toRead, []);
+  });
+
+  it('is incomplete without a confirming answer', () => {
+    assert.equal(reading(Q, got({})).kind, 'incomplete');
+    assert.equal(reading(Q, got({ d1: 'right', b1: 'wrong' })).kind, 'incomplete');
+    assert.equal(reading(Q, got({ d1: 'right', b1: 'right', o1: 'right' })).kind, 'incomplete');
+    assert.equal(reading(Q, got({ d1: 'right', b1: 'wrong', o1: 'wrong', b2: 'skip' })).kind, 'incomplete');
+  });
+
+  it('never counts a skip as right, or as confirming a level', () => {
+    // Discovery skipped: there is a gap under any reading of Building.
+    assert.equal(reading(Q, got({ d1: 'skip', b1: 'wrong', o1: 'wrong', b2: 'wrong' })).kind, 'incomplete');
+    assert.equal(reading(Q, got({ d1: 'right', b1: 'right', o1: 'skip', o2: 'skip' })).kind, 'incomplete');
+    const r = reading(Q, got({ d1: 'skip', b1: 'skip', o1: 'skip' }));
+    assert.equal(r.answered, 0);
+    assert.deepEqual(r.evidence.map((e) => e.none), [2, 2, 2]);
+  });
+
+  it('takes more answers into account after "check more"', () => {
+    const r = reading(Q, got({ d1: 'right', b1: 'wrong', o1: 'right', b2: 'right', d2: 'right', o2: 'wrong' }));
+    assert.equal(r.kind, 'mixed');
+    assert.equal(r.level, 'building');
+    assert.deepEqual(r.evidence.find((e) => e.level === 'optimizing'), { level: 'optimizing', right: 1, missed: 1, none: 0 });
+  });
+
+  it('ignores an outcome for a question that was not asked', () => {
+    assert.equal(reading(Q, got({ zzz: 'wrong' })).answered, 0);
   });
 });
 
@@ -102,7 +145,7 @@ describe('what the pages ship', () => {
     const shipped = ['src/utils/levelCheck.ts', 'src/utils/learnProgress.ts', 'src/utils/learnResults.ts', 'src/utils/siteSearch.ts']
       .map((f) => [f, readFileSync(f, 'utf8')] as const);
     for (const [file, text] of shipped) {
-      assert.doesNotMatch(text, /from ['"][^'"]*levelConcepts/, `${file} imports the list of ideas`);
+      assert.doesNotMatch(text, /from ['"][^'"]*level(Concepts|Scenarios)/, `${file} imports a build-time list`);
       for (const { slug } of CONCEPTS) {
         assert.ok(!text.includes(`'${slug}'`), `${slug} is named in ${file}, which the page ships`);
       }
@@ -113,7 +156,8 @@ describe('what the pages ship', () => {
     const page = readFileSync('src/components/pages/LevelCheckPage.astro', 'utf8');
     const script = page.slice(page.indexOf('<script>'));
     assert.match(page, /from '\.\.\/\.\.\/utils\/levelConcepts'/);
-    assert.doesNotMatch(script, /levelConcepts/);
+    assert.match(page, /from '\.\.\/\.\.\/utils\/levelScenarios'/);
+    assert.doesNotMatch(script, /levelConcepts|levelScenarios/);
     assert.doesNotMatch(readFileSync('src/components/LearnHome.astro', 'utf8'), /levelConcepts/);
   });
 });

@@ -1387,79 +1387,87 @@
 }
 
 /* The level check: each idea a small fieldset with its four answers. */
-.check-level,
-.check-resultLevel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-  padding-top: var(--space-4);
-  border-top: 2px solid var(--lc);
-}
-
-.check-level h3,
-.check-resultLevel h3,
 .check-behind h3 {
   margin: 0;
   color: var(--lct, var(--color-text-primary));
   font-size: var(--text-lead);
 }
 
-.check-idea {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+/* One scenario question: its level, the question, the answers, then the
+ * explanation once the answer is checked. */
+.check-question legend .learn-pill {
+  margin-right: var(--space-2);
+  vertical-align: middle;
 }
 
-.check-idea legend {
-  padding: 0;
-  margin-bottom: var(--space-2);
-  font-weight: 600;
-  color: var(--color-text-primary);
+/* Unsure and Skip are answers of another kind: set a little apart. */
+.learn-check:not(.check-aside) + .check-aside {
+  margin-top: var(--space-2);
 }
 
-.check-scale {
+.check-feedback {
   display: grid;
-  /* In em, so larger text drops to fewer columns before a word would break. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr));
   gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-left: 4px solid var(--lc);
+  border-radius: 10px;
+  background: var(--color-bg-subtle);
+  scroll-margin-top: var(--space-4);
+}
+
+.check-feedback:focus {
+  outline: none;
+}
+
+.check-feedback p {
+  margin: 0;
+}
+
+.check-feedbackHead {
+  font-weight: 700;
+}
+
+.check-feedbackLesson a {
+  color: var(--color-deep-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .check-result h2,
-.check-behind h2 {
+.check-behind h2,
+.check-soFar h2 {
   margin: 0;
   font-size: var(--text-lg);
   line-height: 1.3;
 }
 
-.check-counts {
+.check-verdict {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.check-levelLinks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
-  gap: var(--space-2);
+  gap: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.check-counts > div {
-  display: flex;
+.check-soFar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check-outcome {
+  display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-}
-
-.check-counts dt {
-  color: var(--color-text-secondary);
-  font-size: var(--text-small);
-}
-
-.check-counts dd {
-  margin: 0;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .check-lessons {
@@ -1510,4 +1518,120 @@
 /* The finder card sits under the start card, a step apart. */
 .learn-finderCard {
   margin-top: var(--space-4);
+}
+
+/* The finder's drill-down: the answers given so far, the open question, and
+ * the set that fits. */
+.finder-answers h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+
+.finder-answers dl {
+  margin: 0;
+}
+
+.finder-answers dl > div {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.finder-answers dt {
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+}
+
+.finder-answers dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Longer options read better one to a line. */
+.finder-stack {
+  grid-template-columns: 1fr;
+}
+
+.finder-result {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.finder-result > h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.finder-result h3 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+
+.finder-result .learn-sub,
+.finder-result .learn-note {
+  margin: 0;
+}
+
+.finder-why {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+}
+
+/* In the result a guide is a card like a lesson; in the full shelf it stays a plain row. */
+.finder-guideList .finder-guidePill,
+.finder-guideList .finder-why {
+  display: none;
+}
+
+.finder-result li[data-kind="guide"] {
+  --lc: var(--color-deep-blue);
+  --lct: var(--color-deep-blue);
+}
+
+.finder-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--color-deep-blue);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.finder-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.finder-more > summary::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.2em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.finder-more[open] > summary::after {
+  margin-top: 0.2em;
+  transform: rotate(-135deg);
+}
+
+.finder-more > summary:focus-visible {
+  outline: 2px solid var(--color-deep-blue);
+  outline-offset: 2px;
+}
+
+.finder-more > .finder-list {
+  margin-top: var(--space-3);
 }
