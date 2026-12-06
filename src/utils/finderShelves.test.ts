@@ -79,6 +79,7 @@ describe('shelvesFor', () => {
     assert.deepEqual(shelvesFor(new Set(), new Set()), []);
     const only = shelvesFor(new Set(['budgeting']), new Set());
     assert.deepEqual(only.map((s) => s.need), ['money']);
+    assert.deepEqual(shelvesFor(new Set(['assets']), new Set()).map((s) => s.need), ['own']);
   });
 
   it('offers every need once everything is published', () => {

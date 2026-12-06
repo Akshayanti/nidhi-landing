@@ -18,7 +18,7 @@
  */
 
 export const NEEDS = [
-  'money', 'debt', 'cushion', 'invest', 'risk', 'goal', 'habits', 'plan', 'fees', 'sharing', 'borders', 'fit', 'unsure',
+  'own', 'money', 'debt', 'cushion', 'invest', 'risk', 'goal', 'habits', 'plan', 'fees', 'sharing', 'borders', 'fit', 'unsure',
 ] as const;
 export type Need = (typeof NEEDS)[number];
 
@@ -30,6 +30,19 @@ export interface Shelf {
 }
 
 export const SHELVES: Record<Need, Shelf> = {
+  // Net worth, the site's first idea, has a need of its own (council, Dec 6
+  // 2026): what is owned and owed is a stock, where "money" is a flow.
+  own: {
+    lessons: [
+      'what-is-net-worth', 'how-to-calculate-net-worth', 'starting-with-rough-numbers', 'assets', 'liabilities',
+      'liquidity', 'income-vs-wealth', 'appreciation-vs-depreciation', 'owning-things-jointly',
+      'managing-money-across-currencies',
+    ],
+    guides: [
+      'how-do-i-work-out-my-net-worth', 'how-do-i-list-what-i-owe', 'how-do-i-list-my-accounts-and-regular-payments',
+      'how-much-of-my-money-can-i-get-to-and-when',
+    ],
+  },
   money: {
     lessons: [
       'cash-flow-101',
@@ -83,7 +96,6 @@ export const SHELVES: Record<Need, Shelf> = {
       'diversification',
       'tax-advantaged-accounts',
       'fee-optimization',
-      'appreciation-vs-depreciation',
       'real-estate-as-investment',
       'satellite-assets-commodities-and-cryptocurrency',
       'interest-free-and-sharia-compliant-finance',
@@ -197,14 +209,13 @@ export const SHELVES: Record<Need, Shelf> = {
     ],
     guides: [],
   },
-  // "I'm not sure": a few contrasting first lessons, one from each part of the library.
+  // "I'm not sure": contrasting starting points, one from each part of the library.
   unsure: {
     lessons: [
-      'what-is-net-worth', 'how-to-calculate-net-worth', 'starting-with-rough-numbers', 'assets',
-      'cash-flow-101', 'emergency-fund', 'saving-vs-investing', 'why-smart-people-make-dumb-money-decisions',
-      'when-the-default-plan-does-not-fit-you',
+      'what-is-net-worth', 'cash-flow-101', 'emergency-fund', 'saving-vs-investing',
+      'why-smart-people-make-dumb-money-decisions', 'when-the-default-plan-does-not-fit-you',
     ],
-    guides: ['how-do-i-work-out-my-net-worth', 'how-do-i-list-my-accounts-and-regular-payments'],
+    guides: [],
   },
 };
 
