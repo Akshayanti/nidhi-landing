@@ -74,3 +74,4 @@ gross-and-take-home-pay
 owning-things-jointly
 starting-with-rough-numbers
 income-replacement-ratio
+solo-agers-and-single-income-households
