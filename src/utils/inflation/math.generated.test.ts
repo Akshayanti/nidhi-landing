@@ -16,7 +16,7 @@ import {
   BAND_POINTS, MAX_AMOUNT, MAX_GROWTH, MAX_RATE, MAX_YEARS, MIN_GROWTH, MIN_RATE, MIN_YEARS, MODES,
   answer, answerPath, bandRates, cumulativeFactor, extremes, geometricAverage, growthFactor, historyPath, keepingUp,
   missingYears, parseAmount, parsePercent, parseYears, realRate, recentAverage, round2, roundAbout, seriesYears,
-  unbrokenStart, whatItBuys, whatItCosts, yearRuns, type Series,
+  earliestFrom, unbrokenStart, whatItBuys, whatItCosts, yearRuns, type Series,
 } from './math.ts';
 
 const about = (s: unknown) => JSON.stringify(s);
@@ -354,12 +354,14 @@ describe('a country\'s history', () => {
     });
   });
 
-  property('from any year of the unbroken run no year is left out, and the average rate over the span, compounded over it, is the same rise', 9425, [series, amount, fc.nat()], (s, a, pick) => {
+  property('from the year before the unbroken run, or any year of it, no year is left out, and the average rate over the span, compounded over it, is the same rise', 9425, [series, amount, fc.nat()], (s, a, pick) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
     const start = unbrokenStart(s);
     assert.ok(start !== null);
-    const from = start + (pick % (last - start + 1));
+    assert.equal(earliestFrom(s), Math.max(0, start - 1));
+    const first = Math.max(0, start - 1);
+    const from = first + (pick % (last - first + 1));
     const { factor, missing } = cumulativeFactor(s, from);
     assert.deepEqual(missing, []);
     // Any earlier year would skip the gap that ends the run.

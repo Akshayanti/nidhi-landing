@@ -179,9 +179,10 @@ describe('the answer of the inflation calculator', () => {
     assert.deepEqual(text('svg.ifc-chart > text.ifc-axis:not(.ifc-axisTitle)'), ['2019', '2020', '2021']);
     assert.deepEqual(text('svg.ifc-chart > text.ifc-axisTitle tspan'), [island.chart.axis.pastCountry]);
     clear();
-    // With no starting year chosen it starts ten years back, or where the figures start: 2018, so 1.1 x 1.1 = 1.21.
+    // With no starting year chosen it starts ten years back, or the year before the figures start: 2017, the year
+    // 2018's 5% is measured from, so 1.05 x 1.1 x 1.1 x 1 = 1.2705.
     results({ state: { ...DEFAULTS, mode: 'past', amount: 1000, country: 'TST' }, country: TESTLAND, series, historyStatus: 'ready' });
-    assert.equal(lines()[0][1], 'In Testland, €1,000 at average prices in 2018 bought what about €1,210 bought at average prices in 2021.');
+    assert.equal(lines()[0][1], 'In Testland, €1,000 at average prices in 2017 bought what about €1,270 bought at average prices in 2021.');
     clear();
     // A history that could not be loaded leaves the rate that was typed: 10,000 x 1.343916 = 13,439.
     results({ state: { ...DEFAULTS, mode: 'past', country: 'TST' }, country: TESTLAND, series: null, historyStatus: 'error' });

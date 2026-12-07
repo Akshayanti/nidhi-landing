@@ -28,6 +28,7 @@ import {
   round2,
   roundAbout,
   seriesYears,
+  earliestFrom,
   unbrokenStart,
   whatItBuys,
   whatItCosts,
@@ -233,6 +234,17 @@ describe('past to today with a country\'s history', () => {
     assert.equal(unbrokenStart({ 2012: 25, 2013: 10, 2017: 20, 2018: 30 }), 2017);
     assert.equal(unbrokenStart(series), 2019);
     assert.equal(unbrokenStart({}), null);
+  });
+
+  it('can be asked from the year before that run: the year its first figure is measured from', () => {
+    // 2016 has no figure, and needs none: the rise from 2016 is 2017's 20% and 2018's 30%.
+    assert.equal(earliestFrom({ 2012: 25, 2013: 10, 2017: 20, 2018: 30 }), 2016);
+    assert.deepEqual(cumulativeFactor({ 2012: 25, 2013: 10, 2017: 20, 2018: 30 }, 2016), { factor: 1.2 * 1.3, toYear: 2018, missing: [] });
+    // A year earlier would leave 2016's change out, which has no figure.
+    assert.deepEqual(cumulativeFactor({ 2012: 25, 2013: 10, 2017: 20, 2018: 30 }, 2015).missing, [2016]);
+    assert.equal(earliestFrom({ 2022: 4 }), 2021);
+    assert.equal(earliestFrom({ 0: 1, 1: 2 }), 0);
+    assert.equal(earliestFrom({}), null);
   });
 
   it('draws the path year by year from the starting amount', () => {

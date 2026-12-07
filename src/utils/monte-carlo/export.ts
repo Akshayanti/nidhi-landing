@@ -12,7 +12,7 @@
 import type { Dict } from '../../i18n/strings/types.ts';
 import { format } from '../../i18n/format.ts';
 import { typedRate, type Cell, type Sheet } from '../shared/xlsx.ts';
-import { QUOTED_RATES, type SimulationResult } from './math.ts';
+import { QUOTED_RATES, averageRates, type SimulationResult } from './math.ts';
 import type { ToolState } from './url.ts';
 
 type Island = Dict['tools']['monteCarlo']['island'];
@@ -69,6 +69,9 @@ export function monteCarloSheets({ island, common, state, result, date, page }: 
   const inputs: Sheet = { name: common.sheets.inputs, widths: [34, 18], rows: [head(common.columns.item, common.columns.value), ...inputRows] };
 
   const rates = QUOTED_RATES[state.returns];
+  // The single line grows at the average returns, not the compound ones above
+  // (the gap is the cost of ups and downs), so the sheet says which it uses.
+  const line = averageRates(state.returns);
   const assumptions: Sheet = {
     name: x.sheets.assumptions,
     widths: [48, 18],
@@ -77,6 +80,8 @@ export function monteCarloSheets({ island, common, state, result, date, page }: 
       [island.settings.legend, island.returns[state.returns]],
       [x.stocksGrowth, percent(rates.stocks)],
       [x.bondsGrowth, percent(rates.bonds)],
+      [x.lineStocks, percent(line.stocks)],
+      [x.lineBonds, percent(line.bonds)],
       [island.settings.pathsLabel, whole(result.paths)],
       [x.rebalanced, island.fields.mixHint],
     ],

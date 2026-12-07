@@ -452,8 +452,8 @@ describe('the inflation calculator on its page', () => {
     none('.ifc-results .ifc-headline');
     none('.ifc-note--warn');
     settle();
-    // 10,000 x 1.5.
-    assert.equal(sentences()[0], 'In Testland, $10,000 at average prices in 2018 bought what about $15,000 bought at average prices in 2019.');
+    // 10,000 x 1 x 1.5, from 2017: the year 2018's figure is measured from.
+    assert.equal(sentences()[0], 'In Testland, $10,000 at average prices in 2017 bought what about $15,000 bought at average prices in 2019.');
   });
 
   it('a country’s history: asked for once chosen, said to be loading, said to have failed, asked for again, and then used', async () => {
@@ -520,24 +520,31 @@ describe('the inflation calculator on its page', () => {
       assert.deepEqual(notes(), [t.export.note]);
     }
     {
-      // a third try, and it arrives. Otherland has no unbroken run of years, so "Past to today" keeps the typed rate
+      // a third try, and it arrives. Otherland's latest figure follows a gap, so "Past to today" starts only from 2020,
+      // the year 2021's figure is measured from
       choose(island.history.label, 'TST');
       choose(island.history.label, 'OTH');
       assert.equal(asked.length, 3);
       await answerFetch('history');
       assert.deepEqual(historyNotes(), [['ifc-note', fill(island.history.currencyOther, { currency: 'USD', country: 'Otherland' })]]);
-      assert.equal(question(), island.questions.past);
-      assert.deepEqual(labels(), [f.currency, f.amount.past, f.rate, f.years.past]);
+      assert.equal(question(), fill(island.questions.pastCountry, { country: 'Otherland' }));
+      assert.deepEqual(labels(), [f.currency, f.amount.past, f.from]);
+      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['2020']);
       assert.equal(one('.ifc-historyAvg strong').textContent, 'Otherland, the 2 most recent years with a figure (2019 to 2021): about 10% a year on average.');
       assert.equal(one('.ifc-barsSvg').getAttribute('viewBox')?.split(' ')[2], '760');
-      // Its average can be used as the rate: the root of 1.21, less one.
+      settle();
+      // 2021's 0%: 10,000 stays 10,000.
+      assert.equal(headline(), 'about $10,000');
+      // Where the rate box is shown, its average can be used as the rate: the root of 1.21, less one.
+      fireEvent.click(tab('cost'));
       fireEvent.click(screen.getByRole('button', { name: island.history.use }));
       assert.deepEqual(events.at(-1), ['free_inflation_average_used', undefined]);
       assert.equal(box(f.rate).value, '10');
       settle();
       // 10,000 x 1.1^10 = 25,937.
       assert.equal(headline(), 'about $25,900');
-      assert.deepEqual(reportEntered().map((r) => r[0]), ['Question', f.amount.past, f.rate, f.years.past]);
+      assert.deepEqual(reportEntered().map((r) => r[0]), ['Question', f.amount.cost, f.rate, f.years.cost]);
+      fireEvent.click(tab('past'));
     }
     {
       // Testland has every year: the starting year takes the place of the rate and the years, and nothing is asked for again
@@ -548,9 +555,9 @@ describe('the inflation calculator on its page', () => {
       assert.deepEqual(labels(), [f.currency, f.amount.past, f.from]);
       const from = choice(f.from);
       assert.equal(from.className, 'ifc-input');
-      assert.deepEqual([...from.options].map((o) => [o.value, o.textContent]), [['2015', '2015'], ['2016', '2016'], ['2017', '2017'], ['2018', '2018'], ['2019', '2019']]);
-      // Ten years back, or as far as the figures go.
-      assert.equal(from.value, '2015');
+      assert.deepEqual([...from.options].map((o) => [o.value, o.textContent]), [['2014', '2014'], ['2015', '2015'], ['2016', '2016'], ['2017', '2017'], ['2018', '2018'], ['2019', '2019']]);
+      // Ten years back, or as far as the figures go: the year 2015's figure is measured from.
+      assert.equal(from.value, '2014');
       const hint = one(`#${CSS.escape(from.getAttribute('aria-describedby') ?? '')}`);
       assert.equal(hint.textContent, 'Up to 2020, the latest year with a figure.');
       assert.equal(hint.className, 'ifc-hint');
@@ -559,8 +566,8 @@ describe('the inflation calculator on its page', () => {
       none('.ifc-linkBtn');
       none('.ifc-history .ifc-note');
       settle();
-      // 10,000 x 1.1^5 = 16,105.
-      assert.deepEqual(sentences(), ['In Testland, $10,000 at average prices in 2015 bought what about $16,100 bought at average prices in 2020.', 'Prices rose about 61% in total over those 5 years, an average of 10% a year.', '2020 is the latest year with a figure here. Price changes after it are not included.', 'The starting amount is treated as the average for 2015. If your pay or a price was set in a particular month, prices since then may have risen more or less than this.']);
+      // 10,000 x 1.1^6 = 17,716.
+      assert.deepEqual(sentences(), ['In Testland, $10,000 at average prices in 2014 bought what about $17,700 bought at average prices in 2020.', 'Prices rose about 77% in total over those 6 years, an average of 10% a year.', '2020 is the latest year with a figure here. Price changes after it are not included.', 'The starting amount is treated as the average for 2014. If your pay or a price was set in a particular month, prices since then may have risen more or less than this.']);
       choose(f.from, '2018');
       assert.equal(choice(f.from).value, '2018');
       settle();
@@ -585,8 +592,8 @@ describe('the inflation calculator on its page', () => {
       choose(island.history.label, 'EMU');
       assert.equal(choice(f.currency).value, 'EUR');
       assert.equal(question(), island.questions.pastEuroArea);
-      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['1998', '1999']);
-      assert.equal(choice(f.from).value, '1998');
+      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['1997', '1998', '1999']);
+      assert.equal(choice(f.from).value, '1997');
       assert.equal(shared(), 'm=p&r=10&n=EMU');
     }
     {
@@ -623,7 +630,8 @@ describe('the inflation calculator on its page', () => {
       // every event was a choice
       assert.deepEqual(events.map(([name, sent]) => [name, sent && Object.keys(sent).join()]), [
         ['free_inflation_country_changed', 'country'], ['free_inflation_country_changed', 'country'], ['free_inflation_mode_changed', 'mode'],
-        ['free_inflation_country_changed', 'country'], ['free_inflation_country_changed', 'country'], ['free_inflation_average_used', undefined],
+        ['free_inflation_country_changed', 'country'], ['free_inflation_country_changed', 'country'], ['free_inflation_mode_changed', 'mode'],
+        ['free_inflation_average_used', undefined], ['free_inflation_mode_changed', 'mode'],
         ['free_inflation_country_changed', 'country'], ['free_inflation_exported', 'format'], ['free_inflation_country_changed', 'country'],
         ['free_inflation_country_changed', 'country'], ['free_inflation_mode_changed', 'mode'], ['free_inflation_country_changed', 'country'], ['free_inflation_country_changed', 'country'],
       ]);
@@ -637,19 +645,21 @@ describe('the inflation calculator on its page', () => {
     fireEvent.click(tab('past'));
     settle();
     assert.equal(headline(), 'about ₹18,000');
-    assert.deepEqual(sentences().slice(0, 3), [
-      'In Testland, ₹10,000 at average prices in 2018 bought what about ₹18,000 bought at prices in March 2020.',
-      'Prices were about 80% higher in March 2020 than on average in 2018.',
+    // From 2017, the year 2018's 0% is measured from: 1 x 1.5, then 20% more to March 2020.
+    assert.deepEqual(sentences().slice(0, 4), [
+      'In Testland, ₹10,000 at average prices in 2017 bought what about ₹18,000 bought at prices in March 2020.',
+      'Prices were about 80% higher in March 2020 than on average in 2017.',
+      'From 2017 to 2019, they rose 22.5% a year on average.',
       'Prices were 20% higher in March 2020 than on average in 2019.',
     ]);
     assert.equal(all('rect.ifc-dot--month').length, 1);
-    assert.deepEqual(reportLines()?.slice(0, 2), ['about ₹18,000', 'In Testland, ₹10,000 at average prices in 2018 bought what about ₹18,000 bought at prices in March 2020.']);
+    assert.deepEqual(reportLines()?.slice(0, 2), ['about ₹18,000', 'In Testland, ₹10,000 at average prices in 2017 bought what about ₹18,000 bought at prices in March 2020.']);
     assert.deepEqual(reportMethod(), [island.results.methodHistory, fill(island.results.joinNote, { to: 2019, source: island.results.monthlySource.bis }), island.export.monthRow]);
     fireEvent.click(xlsxButton());
     const file = await fileText(downloads[0].blob);
     assert.ok(file.includes('>2020-03</t>'));
     assert.ok(file.includes(`>${island.export.monthEnd}</t>`));
-    assert.ok(file.includes('>2018 to 2019</t>'));
+    assert.ok(file.includes('>2017 to 2019</t>'));
     assert.ok(file.includes(`>${island.export.sourceText} ${island.export.sourceTextMonthly.bis}</t>`));
     {
       // a country fetched later brings its own join with it: 0%, 10%, 0% from 1998, and June 2001 50% above the 2000 average
@@ -659,8 +669,8 @@ describe('the inflation calculator on its page', () => {
         choose(island.history.label, 'EMU');
         await historyArrives();
         settle();
-        // 10,000 x 1.1 x 1.5 = 16,500.
-        assert.equal(sentences()[0], 'In the euro area, 10,000 at average prices in 1998 bought what about €16,500 bought at prices in June 2001.');
+        // From 1997: 10,000 x 1 x 1.1 x 1 x 1.5 = 16,500.
+        assert.equal(sentences()[0], 'In the euro area, 10,000 at average prices in 1997 bought what about €16,500 bought at prices in June 2001.');
         assert.equal(all('rect.ifc-dot--month').length, 1);
         // The method names the World Bank's own monthly index for this one.
         assert.equal(text('.ifc-answer > p.ifc-method')[1], fill(island.results.joinNote, { to: 2000, source: island.results.monthlySource.worldBank }));
@@ -683,16 +693,16 @@ describe('the inflation calculator on its page', () => {
     assert.equal(one('.ifc-historyAvg strong').textContent, 'Testland, 2018 to 2019: about 22.5% a year on average.');
     fireEvent.click(tab('past'));
     settle();
-    // 10,000 x 1.5.
-    assert.equal(sentences()[0], 'In Testland, ₹10,000 at average prices in 2018 bought what about ₹15,000 bought at average prices in 2019.');
+    // 10,000 x 1 x 1.5, from 2017: the year 2018's figure is measured from.
+    assert.equal(sentences()[0], 'In Testland, ₹10,000 at average prices in 2017 bought what about ₹15,000 bought at average prices in 2019.');
     assert.equal(shared(), 'm=p&c=INR&n=TST');
     {
       // the other countries arrive, and the page's own figures for its country stand
       choose(island.history.label, 'EMU');
       await historyArrives();
-      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['1998', '1999']);
+      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['1997', '1998', '1999']);
       choose(island.history.label, 'TST');
-      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['2018']);
+      assert.deepEqual([...choice(f.from).options].map((o) => o.value), ['2017', '2018']);
     }
     {
       // the euros picked on this page are named for the page they are carried to

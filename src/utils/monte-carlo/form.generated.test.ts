@@ -16,7 +16,7 @@ import fc from 'fast-check';
 import { PAGE_LOCALES, PAGE_NUMBER_LOCALES, amount, property, spell, spellingsOf } from '../../../test/generated.ts';
 import { canonicalNumber } from '../shared/parseLocaleNumber.ts';
 import { toolState } from './generated/arbitraries.ts';
-import { MAX_MONTHLY, MAX_START, MAX_WITHDRAWAL, simulate } from './math.ts';
+import { MAX_MONTHLY, MAX_START, MAX_WITHDRAWAL, sanitizeInputs, simulate } from './math.ts';
 import { formErrors, formFromLink, openedPlan, publishableForm, toForm, toState, type BoxField, type FormState } from './form.ts';
 import { DEFAULTS, STATE_KEYS, decodeState, publishableState, type ToolState } from './url.ts';
 
@@ -105,7 +105,7 @@ describe('a box that is wrong', () => {
 
   const outside = fc.constantFrom<[BoxField, string]>(
     ['start', '1000000000000.01'], ['start', '-1'], ['monthly', '10000000001'], ['monthly', '-0.5'],
-    ['saveYears', '61'], ['saveYears', '12.5'], ['saveYears', '-1'], ['stockPct', '100.5'], ['stockPct', '-3'],
+    ['saveYears', '61'], ['saveYears', '12.5'], ['saveYears', '-1'], ['stockPct', '100.5'], ['stockPct', '-3'], ['stockPct', '0.5'], ['stockPct', '42.25'],
     ['withdrawal', '0'], ['withdrawal', '0.5'], ['withdrawal', '100000000001'], ['withdrawYears', '0'], ['withdrawYears', '61'], ['withdrawYears', '2.5'],
     ['feePct', '5.01'], ['feePct', '-0.01'],
   );
@@ -152,5 +152,8 @@ describe('whatever a link holds', () => {
       assert.equal(read[key], Number(form[key].trim() === '' ? 0 : form[key]), `${key} "${form[key]}" from ${text}`);
     }
     assert.equal(read.withdrawal > 0, form.withdrawOn, text);
+    // And the engine runs exactly that plan: nothing a box shows is rounded or clamped on the way.
+    const run = sanitizeInputs(read);
+    for (const key of BOXES) if (shown(form, key)) assert.equal(run[key], read[key], `${key} "${form[key]}" from ${text}`);
   });
 });

@@ -34,7 +34,7 @@ import {
   round2,
   roundAbout,
   seriesYears,
-  unbrokenStart,
+  earliestFrom,
   yearRuns,
   type Mode,
   type Series,
@@ -186,7 +186,7 @@ function yearsPhrase(n: number, strings: Strings, numberLocale: string): string 
 function fromYearsFor(series: Series | null): number[] {
   if (!series) return [];
   const years = seriesYears(series);
-  const start = unbrokenStart(series);
+  const start = earliestFrom(series);
   if (start === null) return [];
   const last = years[years.length - 1];
   const out: number[] = [];
@@ -787,7 +787,7 @@ function HistoryPanel({
   const years = series ? seriesYears(series) : [];
   const recent = series ? recentAverage(series) : null;
   const gaps = series ? missingYears(series) : [];
-  const runStart = series ? unbrokenStart(series) : null;
+  const runStart = series ? earliestFrom(series) : null;
   const ext = series ? extremes(series, years) : null;
   const code = currency;
   const avgOk = recent !== null && recent.average >= MIN_RATE && recent.average <= MAX_RATE;

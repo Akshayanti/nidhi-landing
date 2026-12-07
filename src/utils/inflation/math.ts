@@ -173,9 +173,9 @@ export function missingYears(series: Series): number[] {
 }
 
 /**
- * The first year of the unbroken run that ends with the latest year. A
- * starting year before it would have to skip a year with no figure, which
- * would leave that year's change out of the rise, so the tool starts no earlier.
+ * The first year of the unbroken run of figures that ends with the latest
+ * year. The year before it is the earliest an answer can start from
+ * (`earliestFrom`): a year's figure is the change from the year before.
  */
 export function unbrokenStart(series: Series): number | null {
   const years = seriesYears(series);
@@ -183,6 +183,19 @@ export function unbrokenStart(series: Series): number | null {
   let start = years[years.length - 1];
   while (start - 1 in series) start -= 1;
   return start;
+}
+
+/**
+ * The earliest year an answer from a country's history can start from: the
+ * year before the unbroken run. The rise from a year is the change of every
+ * year after it, each year's figure being the change from the year before, so
+ * the starting year needs no figure of its own. Any earlier year would skip a
+ * year with no figure and leave that year's change out of the rise.
+ */
+export function earliestFrom(series: Series): number | null {
+  const start = unbrokenStart(series);
+  // No year before year 0: figures that begin there (a malformed file, or a test) start at 0.
+  return start === null ? null : Math.max(0, start - 1);
 }
 
 /**

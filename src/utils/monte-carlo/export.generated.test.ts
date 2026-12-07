@@ -29,6 +29,8 @@ const PAGE = 'https://nidhi.today/free/monte-carlo-simulator/';
 
 /** The compound yearly rates each setting's description quotes, in percent (the notes in math.ts). */
 const QUOTED: Record<ReturnSetting, [number, number]> = { cautious: [4, 1], historical: [5.3, 1.7], optimistic: [6, 3] };
+/** The average yearly returns the single line grows at, in percent to two places: (1 + target) x sqrt(1 + (sd / (1 + mean))^2) - 1, and the published averages for historical. */
+const AVERAGE: Record<ReturnSetting, [number, number]> = { cautious: [5.36, 1.6], historical: [6.8, 2.3], optimistic: [7.38, 3.62] };
 
 interface Shown { state: ToolState; result: SimulationResult }
 
@@ -86,10 +88,13 @@ describe('the spreadsheet of any plan', () => {
     ]);
 
     const [stocks, bonds] = QUOTED[s.returns];
-    assert.deepEqual(assumptions.rows.slice(1, 5), [
+    const [lineStocks, lineBonds] = AVERAGE[s.returns];
+    assert.deepEqual(assumptions.rows.slice(1, 7), [
       [island.settings.legend, island.returns[s.returns]],
       [x.stocksGrowth, { n: stocks, fmt: 'decimal2' }],
       [x.bondsGrowth, { n: bonds, fmt: 'decimal2' }],
+      [x.lineStocks, { n: lineStocks, fmt: 'decimal2' }],
+      [x.lineBonds, { n: lineBonds, fmt: 'decimal2' }],
       [island.settings.pathsLabel, whole(s.paths)],
     ]);
 

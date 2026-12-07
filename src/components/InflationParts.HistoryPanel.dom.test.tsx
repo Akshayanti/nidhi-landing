@@ -177,7 +177,7 @@ describe('the country history of the inflation calculator', () => {
   it('a history with gaps says how many years the average counts, which years have no figure, and where “Past to today” can start', () => {
     panel({ country: OTHERLAND, currency: 'USD', state: 'ready', series: GAPPED, narrow: true });
     assert.equal(one('.ifc-historyAvg strong').textContent, 'Otherland, the 4 most recent years with a figure (2001 to 2005): about 10% a year on average.');
-    assert.deepEqual(hints(), ['Figures cover 2001 to 2005. No figure for 2003. “What is an old amount worth today?” starts no earlier than 2004, so that no year is skipped.']);
+    assert.deepEqual(hints(), ['Figures cover 2001 to 2005. No figure for 2003. “What is an old amount worth today?” starts no earlier than 2003, so that no year is skipped.']);
     assert.equal(one('.ifc-historyBody svg').getAttribute('aria-label'), 'Yearly inflation in Otherland, 2001 to 2005. Highest 21% in 2004, lowest 0% in 2002.');
     // A phone's drawing.
     assert.equal(one('.ifc-historyBody svg').getAttribute('viewBox')?.split(' ')[2], '360');
@@ -188,7 +188,7 @@ describe('the country history of the inflation calculator', () => {
     clear();
     // Several runs of missing years: single years alone, longer runs as a range.
     panel({ country: TESTLAND, state: 'ready', series: { 2000: 1, 2002: 1, 2005: 1 } });
-    assert.equal(hints()[0], 'Figures cover 2000 to 2005. No figure for 2001, 2003 to 2004. “What is an old amount worth today?” starts no earlier than 2005, so that no year is skipped.');
+    assert.equal(hints()[0], 'Figures cover 2000 to 2005. No figure for 2001, 2003 to 2004. “What is an old amount worth today?” starts no earlier than 2004, so that no year is skipped.');
   });
 
   it('only the ten most recent years are marked as the average’s', () => {

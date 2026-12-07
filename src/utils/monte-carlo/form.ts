@@ -91,7 +91,9 @@ export function formErrors(f: FormState): Record<BoxField, boolean> {
     start: !isValidNumber(f.start, 0, MAX_START),
     monthly: !isValidNumber(f.monthly, 0, MAX_MONTHLY),
     saveYears: !isValidNumber(f.saveYears, 0, 60, true),
-    stockPct: !isValidNumber(f.stockPct, 0, 100),
+    // Whole percents, as the slider moves: the engine rounds a fraction, so a
+    // link's 0.5 would read "0.5% stocks" beside a result for 1%.
+    stockPct: !isValidNumber(f.stockPct, 0, 100, true),
     withdrawal: f.withdrawOn && !isValidNumber(f.withdrawal, 1, MAX_WITHDRAWAL),
     withdrawYears: f.withdrawOn && !isValidNumber(f.withdrawYears, 1, 60, true),
     feePct: !isValidNumber(f.feePct, 0, MAX_FEE_PCT),

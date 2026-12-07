@@ -16,7 +16,7 @@ import fc from 'fast-check';
 import { property } from '../../test/generated.ts';
 import { inflationEn } from '../i18n/strings/tools/inflation.ts';
 import { amount, growth, rate, series, years } from '../utils/inflation/generated/arbitraries.ts';
-import { seriesYears, unbrokenStart, type Series } from '../utils/inflation/math.ts';
+import { seriesYears, type Series } from '../utils/inflation/math.ts';
 import type { MonthlyJoin } from '../utils/inflation/monthly.ts';
 import { defaultState, type ToolState } from '../utils/inflation/url.ts';
 import { computeAnswer, type CountryOption } from './InflationCalculator.tsx';
@@ -78,8 +78,11 @@ describe('an answer from a country\'s history', () => {
   property('states the amount carried through every recorded year from the year chosen, then the step to the month', 9463, [series, amount, fc.nat(), join], (s, a, pick, step) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
-    const start = unbrokenStart(s) as number;
-    // The page offers the unbroken run's years before the latest.
+    // The page offers the year before the unbroken run, whose own figure may be missing (the run's first figure is
+    // measured from it), and every year of the run before the latest. Worked out here, not from earliestFrom.
+    let start = last;
+    while (start - 1 in s) start--;
+    start = Math.max(0, start - 1);
     if (start >= last) return;
     const from = start + (pick % (last - start));
     const end: MonthlyJoin | null = step && { month: `${last + 1}-${String(step.month).padStart(2, '0')}`, factor: step.factor, source: 'bis' };
