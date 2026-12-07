@@ -67,7 +67,7 @@ describe('Monte Carlo spreadsheet', () => {
   it('has five sheets in order, with their names and column widths', () => {
     const all = sheets();
     assert.deepEqual(all.map((s) => s.name), [common.sheets.about, common.sheets.inputs, x.sheets.assumptions, x.sheets.byYear, x.sheets.outcome]);
-    assert.deepEqual(all.map((s) => s.widths), [[22, 90], [34, 18], [48, 18], [10, 16, 16, 16, 16, 16, 16], [56, 18]]);
+    assert.deepEqual(all.map((s) => s.widths), [[22, 90], [34, 18], [100, 18], [10, 16, 16, 16, 16, 16, 16], [56, 18]]);
   });
 
   it('says what the file is, when and where it was made, and in which currency', () => {

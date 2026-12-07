@@ -2913,6 +2913,10 @@ legend.lc-fieldLabel--required {
 .mcs-input[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
+.mcs-range[aria-invalid="true"] {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
 .mcs-range {
   width: 100%;
   min-height: 44px;

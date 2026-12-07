@@ -487,8 +487,11 @@ export default function MonteCarloSimulator({
             step={5}
             value={errors.stockPct ? DEFAULTS.stockPct : form.stockPct}
             onChange={update('stockPct')}
-            aria-describedby={`${ids.stockPct}-hint`}
+            aria-invalid={errors.stockPct || undefined}
+            aria-describedby={errors.stockPct ? `${ids.stockPct}-error ${ids.stockPct}-hint` : `${ids.stockPct}-hint`}
           />
+          {/* Only a link can bring a share the slider cannot make (a fraction, or out of range). */}
+          {errors.stockPct && <span className="ifc-error" id={`${ids.stockPct}-error`}><ErrorText>{strings.fields.mixError}</ErrorText></span>}
           <span className="mcs-hint" id={`${ids.stockPct}-hint`}>
             {strings.fields.mixHint}
             {!errors.stockPct && Number(form.stockPct) === DEFAULTS.stockPct && <> {t(strings.fields.mixExample, { pct: DEFAULTS.stockPct })}</>}

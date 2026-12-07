@@ -74,7 +74,8 @@ export function monteCarloSheets({ island, common, state, result, date, page }: 
   const line = averageRates(state.returns);
   const assumptions: Sheet = {
     name: x.sheets.assumptions,
-    widths: [48, 18],
+    // Wide enough for the longest label in any edition (Spanish, about 95 characters): a cell does not wrap.
+    widths: [100, 18],
     rows: [
       head(common.columns.item, common.columns.value),
       [island.settings.legend, island.returns[state.returns]],

@@ -14,7 +14,9 @@
  * reader's own currency and are not that country's money at all. Changes at
  * par (Slovenia's tolar for the dinar in 1991, Croatia's dinar in 1991,
  * Brazil's cruzeiro in 1990, the Czech and Slovak korunas in 1993) change no
- * amount and are left out, as are changes before a country's figures begin.
+ * amount and are left out, as are changes before the earliest year an answer
+ * can start from: the year before a country's first figure, since a year's
+ * figure is the change from the year before (`earliestFrom` in math.ts).
  *
  * `ratio` is how many units of the old money became one unit of the new.
  * `year` is the year from which everyday amounts were in the new unit. For
@@ -24,7 +26,9 @@
  *
  * Every ratio and date was read from the source named beside it (a central
  * bank, the law itself, the ECB or the IMF), on 14 November 2026; Latvia's and
- * Ecuador's dates on 18 November 2026. Two dates are not confirmed from such a
+ * Ecuador's dates on 18 November 2026; France's 1960 and Estonia's 1992
+ * changes on 7 December 2026, when the earliest starting year moved back to
+ * reach them. Two dates are not confirmed from such a
  * source: the days of Angola's 1995 and 1999 changes (1 July and 1 December)
  * are the ones Wikipedia gives, without a citation, read on 19 November 2026.
  * For 1999 the IMF notes say 12 November; the owner chose 1 December (#693).
@@ -83,6 +87,14 @@ const YUGOSLAV_DINAR_1990: CurrencyChange = { year: 1990, ratio: 10_000 };
 
 export const CURRENCY_CHANGES: Record<string, CurrencyChange[]> = {
   ...Object.fromEntries(Object.entries(EURO_2002).map(([code, ratio]) => [code, [{ year: 2002, ratio }]])),
+  // Sénat, rapport n° 104 (1959-1960): the ordonnance of 27 December 1958 and
+  // the decree of 18 November 1959 create, from 1 January 1960, a new franc
+  // worth one hundred old francs. Then the euro (ECB, above).
+  // https://www.senat.fr/rap/1959-1960/i1959_1960_0104.pdf
+  FRA: [
+    { year: 1960, ratio: 100 },
+    { year: 2002, ratio: EURO_2002.FRA },
+  ],
   // Bank of Finland Monthly Bulletin, January 1963: "one new mark equal to one
   // hundred old marks", from 1 January 1963. Then the euro (ECB, above).
   FIN: [
@@ -94,7 +106,11 @@ export const CURRENCY_CHANGES: Record<string, CurrencyChange[]> = {
   CYP: [{ year: 2008, ratio: 0.585274 }],
   MLT: [{ year: 2008, ratio: 0.4293 }],
   SVK: [{ year: 2009, ratio: 30.126 }],
-  EST: [{ year: 2011, ratio: 15.6466 }],
+  // Eesti Pank's governor, BIS central bankers' speech r220622b (2022), and the
+  // Bundesbank's speech on 30 years of Estonia's monetary reform: the kroon
+  // replaced the Soviet rouble on 20 June 1992, 1 kroon for 10 roubles. Then
+  // the euro. https://www.bis.org/review/r220622b.pdf
+  EST: [{ year: 1992, ratio: 10, on: { year: 1992, month: 6, day: 20 } }, { year: 2011, ratio: 15.6466 }],
   // Latvijas Banka, "Transition from Latvian ruble to lats": "The first 5 lats
   // notes were put into circulation on March 5, 1993", "according to the rate
   // 1 LVL = 200 LVR"; the "Latvian ruble ceased to be legal tender starting

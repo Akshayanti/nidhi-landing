@@ -35,7 +35,11 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - Pathwise monotone in spending, years withdrawing, fee, start, monthly, and return setting (same sigma, higher mu); median run-out year is NOT monotone in spending (new late failures join).
 
 **Inflation calculator, from-years**
-- From year F needs figures for F+1..latest, so unbrokenStart - 1 is also a valid start; the page offers unbrokenStart..latest-1 (one year conservative).
+- From year F needs figures for F+1..latest, so unbrokenStart - 1 is a valid start; adopted Dec 7, 2026 (`earliestFrom`). Arithmetic sound, but it exposes currency changes dated in a country's first-figure year, which the change table had left out as "before the figures": France's new franc (1 Jan 1960, 100 old = 1 new, ordonnance 58-1341) with FRA figures from 1960 gives a 1959 answer 100x too high; Estonia's kroon (20 Jun 1992, 10 roubles = 1) makes 1992 a mixed year with no note. Any future move of the earliest year must re-audit the change table against first years, including its test (`c.year > first`).
+- A start year can be a year the panel lists as "No figure" (gap ends the year before the run): wording must explain, not just say "no year is skipped".
+
+**Monte Carlo export** (Dec 7)
+- Assumptions sheet: compound rows (QUOTED_RATES, historical = published 5.3/1.7, model's own fit 5.43/1.69) sit beside the line's arithmetic rows (6.8/2.3 etc). Label both "before fees"; fee is multiplicative: line rate after fee = (1+avg)(1-fee)-1. Historical gap (1.5 pts) differs from cautious/optimistic (1.36) because 5.3 is published, not fitted.
 
 **Net worth calculator**
 - Uses daily official reference rates, not live mid-market rates, and knows nothing of future spending.

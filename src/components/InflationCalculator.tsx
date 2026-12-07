@@ -853,7 +853,7 @@ function HistoryPanel({
           <p className="ifc-hint">
             {t(h.coverage, { first: years[0], last: years[years.length - 1] })}
             {gaps.length > 0 && <> {t(h.gaps, { years: ranges })}</>}
-            {gaps.length > 0 && runStart !== null && <> {t(h.gapStart, { start: runStart })}</>}
+            {runStart !== null && <> {t(h.gapStart, { start: runStart })}</>}
           </p>
           {showUse &&
             (avgOk ? (
