@@ -408,6 +408,19 @@ describe('a loan that cannot be paid off says why, and shows no figures', () => 
     assert.deepEqual(r.warnings, [APR_LIMIT]);
   });
 
+  it('at a very high rate, a lump sum can raise the interest of a recast loan that runs past its term (#925; owner decision in #1000)', () => {
+    // Pinned as the engine works today, found at 20,000 generated cases: 86,175.31 at 46.583% over 360 months,
+    // the rate "changing" to the same rate in month 29. The recast payment is rounded half up; the part of a
+    // unit it falls short by compounds into more than a payment, so the loan runs on past its term. With a
+    // lump sum of 67.69 in month 1 the rounding falls differently and it runs on longer. When #1000 is decided
+    // (round the recast payment up, or end on the term), this case changes with it.
+    const rateSpec: RateSpec = { kind: 'hybrid', initialAnnualRate: 0.46583, initialMonths: 28, subsequentAnnualRate: 0.46583 };
+    const plain = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec }, { kind: 'term', months: 360 });
+    const lumped = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec, lumpSums: [{ month: 1, amountMinor: 6_769 }] }, { kind: 'term', months: 360 });
+    assert.deepEqual([plain.months, lumped.months], [367, 374]);
+    assert.deepEqual([plain.totalInterestMinor, lumped.totalInterestMinor], [113_941_182, 116_016_382]);
+  });
+
   it('a required payment that never repays the loan, while extra payments do, gives no APR and says so (#999)', () => {
     // 1,000.00 at 12%: 10.00 of interest in month 1. 10.00 a month required never repays it; 10.00 extra does.
     const r = computeLoan({ principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 1_000 }, byPayment(1_000));

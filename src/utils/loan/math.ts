@@ -239,7 +239,7 @@ export interface LoanResult {
   /**
    * Why there is no APR although the reader's own payments repay the loan:
    * the payments the contract requires never repay it (`never`: the payment
-   * does not cover the first month's interest; `afterChange`: the payment
+   * is no more than the first month's interest; `afterChange`: the payment
    * worked out again after the rate changes covers no more than the
    * interest) or do not within the calculation limit (`limit`). A note in
    * `warnings` says the same (#999).
@@ -338,7 +338,7 @@ export const INITIAL_FIXED_MONTHS = 'Initial fixed period must be a whole number
  * says it in the reader's language (`ENGINE_PHRASES`, key `termWhole`).
  */
 /** The note for an offer whose required payment never repays the loan, while the reader's own payments do (#999). */
-export const APR_NEVER = 'No APR: the required payment alone never repays this loan, as it does not cover the first month\'s interest.';
+export const APR_NEVER = 'No APR: the required payment alone never repays this loan, as it covers no more than the first month\'s interest.';
 /** The same, for a payment worked out again when the rate changes that covers no more than the interest (#999). */
 export const APR_AFTER_CHANGE = 'No APR: after the rate changes, the required payment covers only the interest, so it alone never repays this loan.';
 /** The same, for required payments that do not repay it within the calculation limit (#999). */
@@ -947,7 +947,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   const aprNominal = unpaid || contract.error ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
   // Said, not only left out (#999): the reader's own payments repay the loan,
   // so a missing APR would otherwise look like a fault. Each reason is its
-  // own: a payment that does not cover the first month's interest; one that,
+  // own: a payment no more than the first month's interest; one that,
   // worked out again when the rate changes, stops repaying anything (it
   // rounds to the interest); or payments that still repay, too slowly for
   // the limit.
