@@ -1926,19 +1926,23 @@ function VendorCard({
   const errorKey = result.error ? engineErrorKey(result.error) : undefined;
   // A term with part of a month is the term box's alone (#930).
   const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : errorKey === 'termWhole' ? 'termMonths' : null;
-  // The optional boxes that cannot be read: each is marked and pointed at
-  // the card's message, as the required boxes are.
-  const badOptional = unreadableRequired ? new Set<OptionalField>() : new Set<OptionalField>([
-    ...unreadableOptionalFields(vendor),
-    // A points cost above the fee it is part of is marked the same way.
-    ...(pointsCostAboveFee(vendor) ? (['pointsCostMajor'] as const) : []),
-    // So is a box of a changing rate that is left out: both are needed.
-    ...missingRateChangeFields(vendor),
-    // And a month of the change that is part of a month (#914).
-    ...(fixedPeriodFault(vendor) ? (['initialFixedMonths'] as const) : []),
-    // And a last month of the penalty that is part of a month (#930).
-    ...(penaltyMonthFault(vendor) ? (['prepayPenaltyUntilMonth'] as const) : []),
-  ]);
+  // The optional boxes the card's message is about: each is marked and
+  // pointed at it, as the required boxes are. Only the fault the message
+  // names is marked: a second box marked as well would point a screen reader
+  // at a message about another box (#930 review). Its own message comes
+  // once the first is put right.
+  const badOptional = new Set<OptionalField>(
+    errorKey === 'optionalUnreadable' || errorKey === 'lumpMonth' ? unreadableOptionalFields(vendor)
+      // A last month of the penalty that is part of a month (#930).
+      : errorKey === 'penaltyMonth' ? (penaltyMonthFault(vendor) ? ['prepayPenaltyUntilMonth'] : [])
+      // A box of a changing rate that is left out: both are needed.
+      : errorKey === 'rateChangeIncomplete' ? missingRateChangeFields(vendor)
+      // A month of the change that is part of a month (#914).
+      : errorKey === 'initialFixed' ? (fixedPeriodFault(vendor) ? ['initialFixedMonths'] : [])
+      // A points cost above the fee it is part of.
+      : errorKey === 'pointsAboveFee' ? (pointsCostAboveFee(vendor) ? ['pointsCostMajor'] : [])
+      : [],
+  );
   // When that is what is wrong, the required boxes are not marked as well.
   // Nor for a changing rate on a loan set by its payment: the message says
   // where to go, and the amount, rate and payment are not what is wrong.
