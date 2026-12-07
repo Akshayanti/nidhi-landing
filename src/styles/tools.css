@@ -2917,6 +2917,11 @@ legend.lc-fieldLabel--required {
   outline: 2px solid var(--color-danger);
   outline-offset: 2px;
 }
+/* Focus arriving still shows on a wrong slider; the error text carries the error. */
+.mcs-range[aria-invalid="true"]:focus-visible {
+  outline-color: var(--color-teal);
+  outline-width: 3px;
+}
 .mcs-range {
   width: 100%;
   min-height: 44px;

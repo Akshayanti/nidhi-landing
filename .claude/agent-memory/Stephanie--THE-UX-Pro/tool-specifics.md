@@ -26,7 +26,7 @@ metadata:
 
 **Invest or pay off**: one `money` formatter feeds answer, live region, paths, chart labels and report; silence on open covers links whose country history loads late.
 
-**Monte Carlo**: the stocks-share slider (step 5) is wrong only from a crafted link (fraction, or out of range); in that state it gets "?" in its label but no aria-invalid, no error text and no highlight, while the status says "Fix the highlighted fields" (reviewed Dec 7, 2026). Spreadsheet column A is 48 chars wide with no wrap, so long labels are clipped by the value cell. The returns tip at 400%/320 mr is ~1150 px tall and sits above the options, far from the focused one.
+**Monte Carlo**: the stocks-share slider (step 5) is wrong only from a crafted link (fraction, or out of range); since Dec 7, 2026 that state has aria-invalid, an `ifc-error` (`mixError`) and a danger outline, which sits after `:focus-visible` in tools.css and so replaces the teal focus ring while it shows. Spreadsheet cells do not wrap: column widths must fit the longest edition's label (Assumptions column A is 100). The returns tip at 400%/320 mr is ~1150 px tall and sits above the options, far from the focused one.
 
 **Tool pages** (`ToolPageShell.astro`, `ToolWaitlist.astro`): planner block plus waitlist box is about one phone screen.
 
