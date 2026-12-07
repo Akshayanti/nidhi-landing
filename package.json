@@ -38,9 +38,9 @@
   "description": "",
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -53,7 +53,7 @@
     "fsevents": false
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.15.0",
+    "@anthropic-ai/sdk": "^1.16.0",
     "@babel/parser": "7.29.15",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/tap-runner": "10.1.1",
