@@ -333,7 +333,7 @@ describe('whatever reaches the engine', () => {
   const raw = fc.record({
     start: anything, monthly: anything, saveYears: anything, stockPct: anything, withdrawal: anything,
     withdrawYears: anything, feePct: anything, paths: anything,
-    returns: fc.oneof(fc.constantFrom(...RETURN_SETTINGS), fc.constantFrom('toString', 'constructor', '', 'Historical') as fc.Arbitrary<ReturnSetting>),
+    returns: fc.oneof(fc.constantFrom(...RETURN_SETTINGS), (fc.constantFrom('toString', 'constructor', '', 'Historical') as fc.Arbitrary<string> as fc.Arbitrary<ReturnSetting>)),
   });
 
   property('is brought within the page\'s limits, each field on its own, a missing number taking its fallback', 9613, [raw], (i) => {

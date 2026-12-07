@@ -153,7 +153,7 @@ describe('the printed report of any plan', () => {
     else {
       assert.ok(report.chart?.kind === 'lines');
       assert.ok(report.chart.title.includes(s.currency));
-      assert.deepEqual(report.chart.bands.map((b) => [b.lower, b.upper]), [
+      assert.deepEqual((report.chart.bands ?? []).map((b) => [b.lower, b.upper]), [
         [at((y) => r.bands[y].p10), at((y) => r.bands[y].p90)],
         [at((y) => r.bands[y].p25), at((y) => r.bands[y].p75)],
       ]);
