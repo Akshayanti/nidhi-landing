@@ -243,6 +243,16 @@ describe('sheetNames, case by case', () => {
     assert.deepEqual(sheetNames([name]), ['a'.repeat(30)]);
   });
 
+  it('never cuts a character in two, so names that differ only past the cut are still told apart (#930)', () => {
+    const emoji = '\u{1F600}';
+    const [first, second] = sheetNames([`${'a'.repeat(30)}${emoji}b`, 'a'.repeat(30)]);
+    assert.equal(first, 'a'.repeat(30));
+    assert.equal(second, `${'a'.repeat(27)} (2)`);
+    assert.ok(first.isWellFormed() && second.isWellFormed());
+    // A whole pair that fits is kept.
+    assert.deepEqual(sheetNames([`${'a'.repeat(29)}${emoji}b`]), [`${'a'.repeat(29)}${emoji}`]);
+  });
+
   it('counts repeats upwards: (2), (3)', () => {
     assert.deepEqual(sheetNames(['Plan', 'plan', 'PLAN']), ['Plan', 'plan (2)', 'PLAN (3)']);
   });

@@ -41,6 +41,7 @@ import {
   MAX_PRINCIPAL_MINOR,
   OPTIONAL_UNREADABLE,
   LUMP_MONTH,
+  TERM_WHOLE,
   monthlyInterestMinor,
   shownMonths,
   type LoanInputs,
@@ -2021,7 +2022,10 @@ describe('the engine refuses what it cannot use (issue 352)', () => {
   it('half a month is no term', () => {
     assert.match(computeLoan(base, { kind: 'term', months: 0.5 }).error ?? '', /term of at least one month/);
     assert.match(computeLoan(base, { kind: 'term', months: 0.99 }).error ?? '', /term of at least one month/);
-    assert.equal(computeLoan(base, { kind: 'term', months: 1.5 }).months, 1);
+    // Past a whole month, part of one is said on its own, never worked out as fewer months (#930).
+    assert.equal(computeLoan(base, { kind: 'term', months: 1.5 }).error, TERM_WHOLE);
+    assert.equal(computeLoan(base, { kind: 'term', months: 360.4 }).error, TERM_WHOLE);
+    assert.equal(computeLoan(base, { kind: 'term', months: 2 }).months, 2);
   });
 
   it('a loan whose payment rounds to nothing says the loan is too small, not that a payment is missing', () => {

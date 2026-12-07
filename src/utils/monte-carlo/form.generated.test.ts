@@ -154,6 +154,7 @@ describe('whatever a link holds', () => {
     assert.equal(read.withdrawal > 0, form.withdrawOn, text);
     // And the engine runs exactly that plan: nothing a box shows is rounded or clamped on the way.
     const run = sanitizeInputs(read);
-    for (const key of BOXES) if (shown(form, key)) assert.equal(run[key], read[key], `${key} "${form[key]}" from ${text}`);
+    // `===`, not `assert.equal`: a link's "-0" is read as -0 and run as 0, the same amount (found at 1,000 cases).
+    for (const key of BOXES) if (shown(form, key)) assert.ok(run[key] === read[key], `${key} "${form[key]}" from ${text}: ${run[key]} against ${read[key]}`);
   });
 });

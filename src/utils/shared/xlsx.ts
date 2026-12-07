@@ -147,6 +147,17 @@ function sheetXml(sheet: Sheet): string {
 }
 
 /**
+ * The first `max` UTF-16 units of `text`, the 31 a sheet name may have,
+ * without half of a character: a cut through an emoji left half of its pair,
+ * which the file drops, so two names that differed only there came out the
+ * same, and a workbook with two sheets of one name does not open (#930).
+ */
+function cut(text: string, max: number): string {
+  const head = text.slice(0, max);
+  return /[\uD800-\uDBFF]$/.test(head) ? head.slice(0, -1) : head;
+}
+
+/**
  * Sheet names as every app accepts them: at most 31 characters, none of
  * `[]:*?/\`, not starting or ending with an apostrophe, not empty, and unique
  * ignoring case.
@@ -156,10 +167,10 @@ export function sheetNames(names: string[]): string[] {
   return names.map((raw, i) => {
     let base = raw.replace(INVALID_XML, '').replace(/[[\]:*?/\\]/g, ' ').replace(/\s+/g, ' ').trim();
     base = base.replace(/^'+|'+$/g, '').trim() || `Sheet ${i + 1}`;
-    let name = base.slice(0, 31).trim();
+    let name = cut(base, 31).trim();
     for (let k = 2; used.has(name.toLowerCase()); k++) {
       const suffix = ` (${k})`;
-      name = base.slice(0, 31 - suffix.length).trim() + suffix;
+      name = cut(base, 31 - suffix.length).trim() + suffix;
     }
     used.add(name.toLowerCase());
     return name;

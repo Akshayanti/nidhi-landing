@@ -266,7 +266,9 @@ export interface LoanResult {
    *     payoff exists but was not computed.
    * When the outcome is not `'paid'`, `months`, the totals and the APR are
    * not figures of a finished loan: `totalPaidMinor`, `totalInterestMinor`
-   * and `aprNominal` are `NaN`, and `schedule` runs to the limit.
+   * and `aprNominal` are `NaN`, and `schedule` runs to the limit, or to the
+   * last month whose growing balance is still a whole number a double holds
+   * exactly.
    */
   keptPayment?: {
     outcome: 'paid' | 'never' | 'limit';
@@ -322,6 +324,13 @@ export const LUMP_MONTH = 'A lump sum needs a whole month from 1 to 1200, writte
 export const INITIAL_FIXED_MONTHS = 'Initial fixed period must be a whole number of months, from 1 up.';
 
 /**
+ * A term with part of a month in it. 36.6 used to be worked out as 37 months
+ * without a word (#930), as a fixed period of 60.4 was as 60 (#914). The page
+ * says it in the reader's language (`ENGINE_PHRASES`, key `termWhole`).
+ */
+export const TERM_WHOLE = 'The term must be a whole number of months.';
+
+/**
  * A note, not an error: the fixed period is as long as the term or longer, so
  * every payment is made at the first rate and the later rate the reader typed
  * changes nothing (#914). The loan is worked out as a fixed one, and says so.
@@ -363,8 +372,11 @@ export function computeScheduledPaymentMinor(
     return roundMinor(principalMinor / months);
   }
   const r = annualRate / 12;
-  const factor = Math.pow(1 + r, -months);
-  const payment = (principalMinor * r) / (1 - factor);
+  // 1 - (1 + r)^-n, written so that a small r loses no digits: `1 - Math.pow(...)`
+  // subtracted two numbers close to 1, and a loan in the billions at a low
+  // rate came out up to 129 minor units off the exact payment (#930).
+  const discounted = -Math.expm1(-months * Math.log1p(r));
+  const payment = (principalMinor * r) / discounted;
   return roundMinor(payment);
 }
 
@@ -626,6 +638,11 @@ export function buildScheduleAdvanced(spec: {
       payment = principal + interest;
       balance = 0;
     } else {
+      // A kept payment that no longer covers the interest lets the balance
+      // grow. Past the largest whole number a double holds exactly, its rows
+      // would no longer add up to the minor unit (#930): the schedule stops
+      // at the last month that does, and the loan is not paid off, as before.
+      if (balance - principal > Number.MAX_SAFE_INTEGER) break;
       balance -= principal;
     }
 
@@ -764,10 +781,11 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   let totalMonths: number;
   let scheduledPayment: number;
   if (mode.kind === 'term') {
-    // Whole months, counted before the check: half a month is no term.
+    // Under a whole month is no term at all; past one, part of a month is said on its own.
     if (!Number.isFinite(mode.months) || Math.floor(mode.months) < 1) {
       return emptyResult(feeMinor, 'Enter a term of at least one month.');
     }
+    if (!Number.isInteger(mode.months)) return emptyResult(feeMinor, TERM_WHOLE);
     if (mode.months > MAX_TERM_MONTHS) {
       return emptyResult(feeMinor, `Term cannot exceed ${MAX_TERM_MONTHS} months.`);
     }
@@ -862,7 +880,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
         lumpSums: [],
         endsAtTerm: mode.kind === 'term',
       })
-    : { schedule, unpaid };
+    : { schedule, unpaid, error };
   // With the payment kept, the scheduled payments alone may never pay the
   // loan off although the reader's extras do. There is then no contractual
   // payment stream to solve an APR on, so the reader's own schedule is used.
@@ -880,9 +898,12 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // loan off strictly earlier than the contract would, AND the early
   // payoff falls on or before `untilMonth`. We charge on the balance at
   // the moment of the early payoff (the row right before the loan
-  // clears).
+  // clears). A contract that is never paid off has no end, so any payoff is
+  // earlier than it: its rows, cut at the limit or at the first month's
+  // interest, used to be counted as its length (#930).
   let prepaymentPenaltyMinor = 0;
-  if (penalty && schedule.length < contract.schedule.length) {
+  const contractMonths = contract.unpaid || contract.error ? Infinity : contract.schedule.length;
+  if (penalty && !unpaid && schedule.length < contractMonths) {
     const lastRow = schedule[schedule.length - 1];
     if (lastRow && lastRow.month <= penalty.untilMonth) {
       // The balance at the moment of payoff is the balance the row
@@ -903,7 +924,11 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   const totalInterest = schedule.reduce((s, row) => s + row.interest, 0);
   const totalPaid = totalPayments + feeMinor + prepaymentPenaltyMinor;
 
-  const aprNominal = unpaid ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
+  // A loan whose required payments alone fall short has no APR: there is no
+  // payment stream that repays what was lent. When they ran to the limit with
+  // the loan still owed, the APR used to be worked out on those payments, as
+  // if what was owed then were never repaid, and came out too low (#930).
+  const aprNominal = unpaid || contract.error ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
 
   // The payment after the rate change, read from the schedule the reader's own
   // plan produces. When the only payment at the new rate is the closing one,

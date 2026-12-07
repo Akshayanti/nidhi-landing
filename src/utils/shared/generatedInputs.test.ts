@@ -26,9 +26,9 @@ import {
 import { PROSE_NUMBER_LOCALE } from '../../i18n/config.ts';
 
 describe('the inputs are the same on every run', () => {
-  it('runs 500 cases from the property\'s own seed', () => {
+  it('runs 1,000 cases from the property\'s own seed', () => {
     assert.deepEqual(budget(7, {}), { seed: 7, numRuns: RUNS, endOnFailure: false });
-    assert.equal(RUNS, 500);
+    assert.equal(RUNS, 1000);
   });
 
   it('runs the first 25 under Stryker, without shrinking', () => {
@@ -37,7 +37,7 @@ describe('the inputs are the same on every run', () => {
   });
 
   it('lets a person try another seed or count by hand', () => {
-    assert.deepEqual(budget(7, { NIDHI_PROPERTY_SEED: '42', NIDHI_PROPERTY_RUNS: '1000' }), { seed: 42, numRuns: 1000, endOnFailure: false });
+    assert.deepEqual(budget(7, { NIDHI_PROPERTY_SEED: '42', NIDHI_PROPERTY_RUNS: '2000' }), { seed: 42, numRuns: 2000, endOnFailure: false });
     assert.deepEqual(budget(7, { NIDHI_PROPERTY_SEED: '42' }), { seed: 42, numRuns: RUNS, endOnFailure: false });
     assert.deepEqual(budget(7, { CI: 'false', NIDHI_PROPERTY_RUNS: '5' }), { seed: 7, numRuns: 5, endOnFailure: false });
   });
@@ -50,7 +50,7 @@ describe('the inputs are the same on every run', () => {
   });
 
   it('ignores both under Stryker and in CI', () => {
-    const tried = { NIDHI_PROPERTY_SEED: '42', NIDHI_PROPERTY_RUNS: '1000' };
+    const tried = { NIDHI_PROPERTY_SEED: '42', NIDHI_PROPERTY_RUNS: '2000' };
     assert.deepEqual(budget(7, { ...tried, NIDHI_MUTATION_RUN: '1' }), { seed: 7, numRuns: MUTATION_RUNS, endOnFailure: true });
     assert.deepEqual(budget(7, { ...tried, CI: 'true' }), { seed: 7, numRuns: RUNS, endOnFailure: false });
     assert.deepEqual(budget(7, { ...tried, CI: '1' }), { seed: 7, numRuns: RUNS, endOnFailure: false });
@@ -65,7 +65,7 @@ describe('the inputs are the same on every run', () => {
     return seen;
   }
 
-  it('gives Stryker the first 25 of the same 500 inputs, whatever the inputs are made of', () => {
+  it('gives Stryker the first 25 of the same 1,000 inputs, whatever the inputs are made of', () => {
     // The shared amounts and spellings, and the kinds the property tests build
     // themselves: lists and strings, whose length the generator chooses.
     const kinds: Array<[string, fc.Arbitrary<unknown>]> = [

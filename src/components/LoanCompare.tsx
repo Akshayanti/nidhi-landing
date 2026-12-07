@@ -59,6 +59,7 @@ import {
   parseNumber,
   pointsCostAboveFee,
   fixedPeriodFault,
+  penaltyMonthFault,
   missingRateChangeFields,
   unreadableOptionalFields,
   type OptionalField,
@@ -205,6 +206,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['enter a non-negative interest rate', 'rate'],
   ['initial fixed period must be a whole number', 'initialFixed'],
   ['enter a term of at least one month', 'termMin'],
+  ['term must be a whole number of months', 'termWhole'],
   ['term cannot exceed', 'termMax'],
   ['enter a monthly payment greater than zero', 'paymentEnter'],
   ['loans need a fixed term', 'hybridMode'],
@@ -224,6 +226,8 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['changing offer needs both of its boxes', 'rateChangeIncomplete'],
   // `computeLoan` and `computeFromInput`.
   ['lump sum needs a whole month', 'lumpMonth'],
+  // `computeFromInput`.
+  ['last month of the penalty must be a whole month', 'penaltyMonth'],
 ];
 
 /** The two messages that carry a count of months, which goes back in as `{months}`. */
@@ -274,6 +278,7 @@ export const VALIDATION_REASONS = {
   rate: 'missing_rate',
   term: 'missing_term',
   termMin: 'missing_term',
+  termWhole: 'missing_term',
   termMax: 'term_out_of_range',
   payment: 'missing_payment',
   paymentEnter: 'missing_payment',
@@ -289,6 +294,7 @@ export const VALIDATION_REASONS = {
   paymentUnreadable: 'missing_payment',
   pointsAboveFee: 'optional_field',
   lumpMonth: 'optional_field',
+  penaltyMonth: 'optional_field',
   refiMonth: 'other',
   refiMonthEnd: 'other',
   refiRate: 'other',
@@ -1918,7 +1924,8 @@ function VendorCard({
   // An amount or payment that cannot be read is named by itself, and only
   // its box is marked: not an optional box, nor the rate or term (#898, council).
   const errorKey = result.error ? engineErrorKey(result.error) : undefined;
-  const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : null;
+  // A term with part of a month is the term box's alone (#930).
+  const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : errorKey === 'termWhole' ? 'termMonths' : null;
   // The optional boxes that cannot be read: each is marked and pointed at
   // the card's message, as the required boxes are.
   const badOptional = unreadableRequired ? new Set<OptionalField>() : new Set<OptionalField>([
@@ -1929,6 +1936,8 @@ function VendorCard({
     ...missingRateChangeFields(vendor),
     // And a month of the change that is part of a month (#914).
     ...(fixedPeriodFault(vendor) ? (['initialFixedMonths'] as const) : []),
+    // And a last month of the penalty that is part of a month (#930).
+    ...(penaltyMonthFault(vendor) ? (['prepayPenaltyUntilMonth'] as const) : []),
   ]);
   // When that is what is wrong, the required boxes are not marked as well.
   // Nor for a changing rate on a loan set by its payment: the message says
