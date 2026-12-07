@@ -11,11 +11,12 @@
  *
  * Run with:  npm test
  */
-import { describe } from 'node:test';
+import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fc from 'fast-check';
 
 import { property } from '../../../test/generated.ts';
+import { MUTATION_RUN } from '../../../test/mutationRun.ts';
 import { fee, monthly, plan, seed, start, withdrawal, withdrawingPlan, withdrawYears, years } from './generated/arbitraries.ts';
 import {
   BONDS, DEFAULT_PATHS, DEFAULT_SEED, MAX_FEE_PCT, MAX_MONTHLY, MAX_START, MAX_WITHDRAWAL, QUOTED_RATES, RETURN_SETTINGS, RUN_OPTIONS,
@@ -232,6 +233,10 @@ describe('every plan the page can run', () => {
     }
   });
 
+  // The single line is the average-return path: for the cautious and optimistic
+  // settings it grows faster than their compound targets, so it is not "the
+  // setting with its ups and downs taken out". That it is the paths' mean is
+  // checked against the published statistics below.
   property('draws the single line at the average return, a year of monthly flows at a time', 9604, [plan, seed], (i, s) => {
     const { straightLine: line } = simulate(i, { seed: s });
     const g = lineGrowth(i);
@@ -289,6 +294,10 @@ describe('every plan the page can run', () => {
 });
 
 describe('a plan that asks more of the money', () => {
+  // Not asserted: that the median year of running out comes sooner as spending
+  // rises. It need not: paths that lasted before join the ones that run out
+  // late, and can move the median later.
+
   property('lasts no more often when it spends more a year', 9609, [withdrawingPlan, withdrawal, seed], (i, w, s) => {
     const [low, high] = i.withdrawal <= w ? [i.withdrawal, w] : [w, i.withdrawal];
     const less = simulate({ ...i, withdrawal: low }, { seed: s });
@@ -321,6 +330,53 @@ describe('a plan that asks more of the money', () => {
     const hi = simulate(higher, { seed: s });
     bandsAtMost(lo, hi, 'more money');
     if (lo.lasted !== null) assert.ok(lo.lasted <= (hi.lasted ?? 0));
+  });
+});
+
+describe('the return settings', () => {
+  property('end no lower, and last no less often, from cautious to historical to optimistic, path by path', 9617, [plan, seed], (i, s) => {
+    // The three share their spread; the centre rises for stocks (4%, about 5.4%, 6%) and bonds (1%, about 1.7%, 3%).
+    const [cautious, historical, optimistic] = (['cautious', 'historical', 'optimistic'] as const).map((returns) => simulate({ ...i, returns }, { seed: s }));
+    bandsAtMost(cautious, historical, 'cautious against historical');
+    bandsAtMost(historical, optimistic, 'historical against optimistic');
+    for (const [low, high] of [[cautious, historical], [historical, optimistic]]) {
+      low.straightLine.forEach((v, y) => assert.ok(v <= high.straightLine[y] * (1 + 1e-12) + 1e-9, `line year ${y}`));
+      if (low.lasted !== null) assert.ok(low.lasted <= (high.lasted ?? 0), about(i));
+    }
+  });
+});
+
+// Fixed cases, not generated: 10,000 paths, so the sample's own error is small.
+// Left out under Stryker, where they would run once for every mutant still
+// alive and slow a shard close to its limit; the path-by-path reference above
+// catches the same faults there, and `npm test` runs these on every pull request.
+const statistical = MUTATION_RUN ? 'ten thousand paths, for every mutant' : false;
+
+describe('the spread against the published statistics', { skip: statistical }, () => {
+  const N = 10_000;
+  const lump: SimulationInputs = { start: 1000, monthly: 0, saveYears: 30, stockPct: 100, withdrawal: 0, withdrawYears: 0, feePct: 0, returns: 'historical', paths: N };
+
+  it('a lump sum in stocks has a median that grows at the lognormal\'s compound rate, about 5.4% a year', () => {
+    const r = simulate(lump);
+    const { mu, sigma } = asset('historical', 'stocks');
+    for (let y = 1; y <= lump.saveYears; y++) {
+      // The median of a sum of y normal log-returns is y times the centre; its sample error is about 1.25 sd / sqrt(N).
+      const error = (1.2533 * sigma * Math.sqrt(y)) / Math.sqrt(N);
+      const got = Math.log(r.bands[y].p50 / lump.start);
+      assert.ok(Math.abs(got - y * mu) <= 4 * error, `year ${y}: ${got} against ${y * mu}`);
+    }
+  });
+
+  it('with no money in or out, the single line is the mean of the paths, year by year', () => {
+    const i: SimulationInputs = { ...lump, stockPct: 60, feePct: 0.5 };
+    const r = simulate(i);
+    const { balances } = reference(i, DEFAULT_SEED);
+    for (let y = 1; y <= i.saveYears; y++) {
+      const values = balances.map((path) => path[y]);
+      const mean = values.reduce((sum, v) => sum + v, 0) / N;
+      const sd = Math.sqrt(values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / (N - 1));
+      assert.ok(Math.abs(mean - r.straightLine[y]) <= (4 * sd) / Math.sqrt(N), `year ${y}: mean ${mean} against the line ${r.straightLine[y]}`);
+    }
   });
 });
 

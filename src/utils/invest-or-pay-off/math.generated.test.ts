@@ -28,6 +28,7 @@ import {
   RETURN_CHOICES,
   compare,
   effectiveAnnual,
+  inflationDefault,
   inputProblem,
   rates,
   resultProblem,
@@ -445,6 +446,73 @@ describe('every comparison, worked out from its inputs', () => {
 
   property('without the ups and downs, gives each path\'s money grown at the compound return, taxed and less the debt', 9358, [comparison], (i) => {
     matches(i, compare(i, { paths: 3, flat: true }), worked(i, 3, 49, true));
+  });
+
+  property('with money that neither grows nor shrinks, puts investing behind by exactly the interest avoided', 9359, [comparison], (raw) => {
+    // Each month both paths spend the same cash on the debt and the investment
+    // (the payment, the extra and that month's relief). With no growth there
+    // is no gain to tax, so what separates them on the date is the interest
+    // the pay-off path did not pay, after relief.
+    const i: Inputs = { ...raw, returns: 'own', ownReturn: 0, feePct: 0 };
+    const r = compare(i, { paths: 3, flat: true });
+    const deflate = Math.pow(1 + i.inflation / 100, r.months / 12);
+    const size = (r.months * (i.payment + i.extra) + i.balance) / deflate;
+    assert.ok(Math.abs(r.diff.p50 + r.interestAvoidedTodayAtEnd) <= 1e-9 * size + 1e-5, `${r.diff.p50} against ${-r.interestAvoidedTodayAtEnd} in ${about(i)}`);
+  });
+});
+
+describe('the rates the page states', () => {
+  property('are the debt after relief, made yearly and real, and the setting\'s compound return, or the reader\'s own', 9360, [comparison], (i) => {
+    const r = rates(i);
+    const close = (actual: number, expected: number, what: string) =>
+      assert.ok(Math.abs(actual - expected) <= 1e-9 * (1 + Math.abs(expected)), `${what}: ${actual} against ${expected} in ${about(i)}`);
+    close(r.debtAfterRelief, i.debtRate * (100 - i.relief) / 100, 'the debt after relief');
+    // Twelve months at a twelfth of the rate, then the year's inflation taken out.
+    let year = 1;
+    for (let m = 0; m < 12; m++) year *= 1 + r.debtAfterRelief / 1200;
+    close(r.debtReal, (year / (1 + i.inflation / 100) - 1) * 100, 'the debt after inflation');
+    const real = 100 * realYearly(i);
+    close(r.investReal, real, 'the return after inflation');
+    close(r.investNominal, ((1 + real / 100) * (1 + i.inflation / 100) - 1) * 100, 'the return before inflation');
+    // The figures the page quotes for the three settings.
+    if (i.returns === 'cautious') close(r.investReal, 4, 'cautious');
+    if (i.returns === 'optimistic') close(r.investReal, 6, 'optimistic');
+    // The lognormal fitted to the world record's 6.8% mean and 17.3% spread: 1.068 / sqrt(1 + (0.173 / 1.068)²) - 1, about 5.43%.
+    if (i.returns === 'historical') assert.ok(Math.abs(r.investReal - 5.43) < 0.005, String(r.investReal));
+  });
+});
+
+describe('the inflation figure the page starts with', () => {
+  const history = fc.tuple(
+    fc.integer({ min: 1990, max: 2020 }),
+    fc.array(fc.oneof({ weight: 3, arbitrary: hundredths(-5, 40) }, { weight: 1, arbitrary: fc.constant(null) }), { minLength: 1, maxLength: 20 }),
+    hundredths(-5, 40),
+  ).map(([first, earlier, latest]) => {
+    const s: Record<number, number> = {};
+    earlier.forEach((v, n) => { if (v !== null) s[first + n] = v; });
+    s[first + earlier.length] = latest;
+    return s;
+  });
+
+  property('is the average of the last ten calendar years with a figure, when at least five have one and the latest is recent', 9370, [history, fc.integer({ min: 0, max: 6 })], (s, age) => {
+    const years = Object.keys(s).map(Number).sort((a, b) => a - b);
+    const last = years[years.length - 1];
+    const got = inflationDefault(s, last + age);
+    const window = years.filter((y) => y > last - 10);
+    if (age > 3 || window.length < 5) { assert.equal(got, null, `${age} years old, ${window.length} figures`); return; }
+    assert.ok(got !== null);
+    assert.deepEqual([got.first, got.last, got.count, got.latest], [last - 9, last, window.length, s[last]]);
+    // The steady rate that, over those years, gives the same rise as the figures one after another.
+    const product = (ys: number[]) => ys.reduce((p, y) => p * (1 + s[y] / 100), 1);
+    const close = (rate: number, ys: number[], what: string) =>
+      assert.ok(Math.abs(Math.pow(1 + rate / 100, ys.length) / product(ys) - 1) <= 1e-9, `${what}: ${rate} over ${JSON.stringify(ys.map((y) => s[y]))}`);
+    close(got.average, window, 'ten years');
+    // The five-year figure only when each of the last five calendar years has one.
+    const five = [last - 4, last - 3, last - 2, last - 1, last];
+    if (five.every((y) => y in s)) {
+      assert.ok(got.fiveYear !== null);
+      close(got.fiveYear, five, 'five years');
+    } else assert.equal(got.fiveYear, null);
   });
 });
 

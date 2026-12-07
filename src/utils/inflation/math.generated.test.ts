@@ -120,10 +120,15 @@ describe('each answer, worked out from what was typed', () => {
     assert.ok(Math.abs(real - want) <= 1e-11 * (100 + Math.abs(want)), `${g}% against ${r}%: ${real} against ${want}`);
   });
 
-  property('from a country\'s history, is the amount carried through every recorded year to that year, a missing year changing nothing', 9428, [series, amount, fc.nat()], (s, a, pick) => {
+  property('from a country\'s history, is the amount carried through every recorded year to that year, and a gap is named, never counted as a year of no change', 9428, [series, amount, fc.nat()], (s, a, pick) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
     const from = ys[0] - 1 + (pick % (last - ys[0] + 2));
+    // A year with no figure carries the amount on unchanged in the path, so the
+    // rise across a gap is not the whole rise: it is listed as missing, and the
+    // page offers no starting year before the unbroken run (9425).
+    const gaps = Array.from({ length: last - from }, (_, n) => from + 1 + n).filter((y) => !(y in s));
+    assert.deepEqual(cumulativeFactor(s, from).missing, gaps, `from ${from}`);
     let value = a;
     historyPath(s, from, a).forEach((p, n) => {
       if (n > 0 && p.year in s) value *= 1 + s[p.year] / 100;

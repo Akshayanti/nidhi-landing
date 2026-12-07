@@ -1,4 +1,4 @@
 - [Canonical figures and voice](project_editorial_voice_and_canonical_figures.md) — world equities 5.3% real (DMS 2026), bonds, cash 0-1%, housing, withdrawal, debt line, priority order, overclaim patterns
-- [Tool model positions](project_tool_model_positions.md) — amount display, Canada APR, refinance break-even, inflation joins, 0% wording, invest-or-pay-off and net worth invariants
+- [Tool model positions](project_tool_model_positions.md) — amount display, Canada APR, refinance break-even, inflation joins, 0% wording, invest-or-pay-off, Monte Carlo line and net worth invariants
 - [Guides and lessons facts](project_guides_and_lessons_facts.md) — verified pay, card, overdraft, EU conversion, joint liability, shock and behavioural-study figures by country
 - [Level check positions](project_level_check_positions.md) — weak Optimizing markers, arrears and stopped-income lessons, getting-started misfit

@@ -27,6 +27,16 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - Percentile wording: a percentile on the same side of zero as its tail is said "1 in 10 more than X ahead/behind"; one on the other side is said from the 9 in 10 ("in 9 scenarios in 10, investing ends at least X ahead").
 - Return wording: world history about 5.3% (1900 to 2025); the 4% and 6% settings are the model's cautious and optimistic choices either side of it.
 
+- Accounting identity (Dec 7 review): at a 0% nominal return (own return 0, fee 0), flat, any relief, tax, inflation or horizon, gap B minus A = minus interest avoided at the date's prices (`interestAvoidedTodayAtEnd`). Follows from equal monthly cash in both paths; a good working-out that is not a re-simulation.
+- Historical compound return after inflation (lognormal fit to 6.8% / 17.3%): 1.068 / sqrt(1 + (0.173/1.068)^2) - 1 = 5.43%, not 5.38% (a slip in the Dec 7 review, caught by the test). The page quotes the published 5.3%.
+
+**Monte Carlo simulator** (Dec 7 review of generated tests)
+- Single line = arithmetic-mean path: historical 6.8% stocks / 2.3% bonds; cautious 5.36% / 1.60%; optimistic 7.38% / 3.62% (target x sqrt(1 + (sd/(1+mean))^2)). It is the sigma-to-0 limit only for historical (mean held); for cautious/optimistic the sigma-to-0 limit at fixed mu would be the 4%/6% target. Exports quote the compound rates, not the line's.
+- Pathwise monotone in spending, years withdrawing, fee, start, monthly, and return setting (same sigma, higher mu); median run-out year is NOT monotone in spending (new late failures join).
+
+**Inflation calculator, from-years**
+- From year F needs figures for F+1..latest, so unbrokenStart - 1 is also a valid start; the page offers unbrokenStart..latest-1 (one year conservative).
+
 **Net worth calculator**
 - Uses daily official reference rates, not live mid-market rates, and knows nothing of future spending.
 - Exposure share = net_c / net worth is exactly the FX sensitivity (a move of x in c changes the total by x times the share): the right quantity to band. Concentration uses |net| per currency, so a hedged currency counts 0. Re-quoting in another spending currency scales the total and leaves shares unchanged.
