@@ -217,8 +217,13 @@ describe('past to today at a typed rate', () => {
     assert.deepEqual(answerOf(s, USA, rising(2019), 'error').sentences, [typed]);
     assert.deepEqual(answerOf(s, USA, rising(2019), 'none').sentences, [typed]);
     assert.deepEqual(answerOf(s, USA, null, 'ready').sentences, [typed]);
-    assert.deepEqual(answerOf(s, USA, { 2022: 4 }, 'ready').sentences, [typed]);
     assert.deepEqual(answerOf(s, USA, {}, 'ready').sentences, [typed]);
+  });
+
+  it('from a single figure, starts from the year before it: the year that figure is measured from', () => {
+    const a = answerOf(state({ mode: 'past', currency: 'USD', from: 2019 }), USA, { 2022: 4 }, 'ready');
+    assert.equal(a.sentences[0], 'In United States, $1,000 at average prices in 2021 bought what about $1,040 bought at average prices in 2022.');
+    assert.equal(a.sentences[1], 'Prices rose about 4% in that one year.');
   });
 
   it('is what the reader gets with no country chosen, whatever history is at hand', () => {

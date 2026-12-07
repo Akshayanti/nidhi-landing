@@ -2913,6 +2913,15 @@ legend.lc-fieldLabel--required {
 .mcs-input[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
+.mcs-range[aria-invalid="true"] {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+/* Focus arriving still shows on a wrong slider; the error text carries the error. */
+.mcs-range[aria-invalid="true"]:focus-visible {
+  outline-color: var(--color-teal);
+  outline-width: 3px;
+}
 .mcs-range {
   width: 100%;
   min-height: 44px;

@@ -67,7 +67,7 @@ describe('Monte Carlo spreadsheet', () => {
   it('has five sheets in order, with their names and column widths', () => {
     const all = sheets();
     assert.deepEqual(all.map((s) => s.name), [common.sheets.about, common.sheets.inputs, x.sheets.assumptions, x.sheets.byYear, x.sheets.outcome]);
-    assert.deepEqual(all.map((s) => s.widths), [[22, 90], [34, 18], [48, 18], [10, 16, 16, 16, 16, 16, 16], [56, 18]]);
+    assert.deepEqual(all.map((s) => s.widths), [[22, 90], [34, 18], [100, 18], [10, 16, 16, 16, 16, 16, 16], [56, 18]]);
   });
 
   it('says what the file is, when and where it was made, and in which currency', () => {
@@ -112,11 +112,23 @@ describe('Monte Carlo spreadsheet', () => {
       [island.settings.legend, island.returns.cautious],
       [x.stocksGrowth, pct(Math.round(rates.stocks * 10_000) / 100)],
       [x.bondsGrowth, pct(Math.round(rates.bonds * 10_000) / 100)],
+      [x.lineStocks, pct(5.36)],
+      [x.lineBonds, pct(1.6)],
       [island.settings.pathsLabel, whole(1_000)],
       [x.rebalanced, island.fields.mixHint],
     ]);
     // The cautious setting runs stocks at 4% and bonds at 1%.
     assert.deepEqual(sheets()[2].rows.slice(2, 4).map((r) => r[1]), [pct(4), pct(1)]);
+  });
+
+  it('says the single line grows at the average returns, above the compound ones by the cost of the ups and downs', () => {
+    // A lognormal's mean is its median times e to half its variance: (1 + target) x sqrt(1 + (sd / (1 + mean))^2) - 1.
+    // Cautious: 1.04 x sqrt(1 + (0.173 / 1.068)^2) - 1 = 5.36%, and 1.01 x sqrt(1 + (0.112 / 1.023)^2) - 1 = 1.60%.
+    // Optimistic: 7.38% and 3.62%. Historical: the published averages themselves, 6.8% and 2.3%.
+    const line = (returns: ToolState['returns']) => sheets({ ...STATE, returns })[2].rows.slice(4, 6);
+    assert.deepEqual(line('cautious'), [[x.lineStocks, pct(5.36)], [x.lineBonds, pct(1.6)]]);
+    assert.deepEqual(line('optimistic'), [[x.lineStocks, pct(7.38)], [x.lineBonds, pct(3.62)]]);
+    assert.deepEqual(line('historical'), [[x.lineStocks, pct(6.8)], [x.lineBonds, pct(2.3)]]);
   });
 
   it('writes a percentage to two places, not more', () => {

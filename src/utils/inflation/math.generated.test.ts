@@ -16,7 +16,7 @@ import {
   BAND_POINTS, MAX_AMOUNT, MAX_GROWTH, MAX_RATE, MAX_YEARS, MIN_GROWTH, MIN_RATE, MIN_YEARS, MODES,
   answer, answerPath, bandRates, cumulativeFactor, extremes, geometricAverage, growthFactor, historyPath, keepingUp,
   missingYears, parseAmount, parsePercent, parseYears, realRate, recentAverage, round2, roundAbout, seriesYears,
-  unbrokenStart, whatItBuys, whatItCosts, yearRuns, type Series,
+  earliestFrom, unbrokenStart, whatItBuys, whatItCosts, yearRuns, type Series,
 } from './math.ts';
 
 const about = (s: unknown) => JSON.stringify(s);
@@ -87,6 +87,53 @@ describe('an answer at a typed rate', () => {
       if (m === 'buy' || (m === 'keep' && real <= 0)) assert.ok(path[t] <= path[t - 1], `${m} year ${t}: ${about(path)}`);
       if (m === 'cost' || m === 'past' || (m === 'keep' && real >= 0)) assert.ok(path[t] >= path[t - 1], `${m} year ${t}: ${about(path)}`);
     }
+  });
+});
+
+describe('each answer, worked out from what was typed', () => {
+  // A year at a time, as a person with a calculator would: the price index
+  // times (1 + rate) once for each year, the money times (1 + raise).
+  const compound = (ratePct: number, years: number) => {
+    let index = 1;
+    for (let t = 0; t < years; t++) index *= 1 + ratePct / 100;
+    return index;
+  };
+
+  property('is the amount carried through each year\'s inflation, and the raise where there is one, every year of the path', 9426, [mode, amount, rate, years, growth], (m, a, r, n, g) => {
+    const want = (t: number) =>
+      m === 'buy' ? a / compound(r, t)
+      : m === 'keep' ? (a * compound(g, t)) / compound(r, t)
+      : a * compound(r, t);
+    near(answer(m, a, r, n, g), want(n), `${m} ${a} at ${r}% for ${n} years, raise ${g}%`, 1e-9);
+    answerPath(m, a, r, n, g).forEach((v, t) => near(v, want(t), `${m} year ${t}`, 1e-9));
+    near(whatItCosts(a, r, n), a * compound(r, n), 'cost', 1e-9);
+    near(whatItBuys(a, r, n), a / compound(r, n), 'buy', 1e-9);
+    near(keepingUp(a, g, r, n), (a * compound(g, n)) / compound(r, n), 'keeping up', 1e-9);
+    near(growthFactor(r, n), compound(r, n), 'the rise', 1e-9);
+  });
+
+  property('states the real rate as one year of the raise against one year of prices', 9427, [rate, growth], (r, g) => {
+    // 100 grown by the raise, priced in a year's inflation, less the 100 it started as.
+    const want = (100 * (100 + g)) / (100 + r) - 100;
+    // To within the rounding of the division, in points of the hundreds it is worked from.
+    const real = realRate(g, r);
+    assert.ok(Math.abs(real - want) <= 1e-11 * (100 + Math.abs(want)), `${g}% against ${r}%: ${real} against ${want}`);
+  });
+
+  property('from a country\'s history, is the amount carried through every recorded year to that year, and a gap is named, never counted as a year of no change', 9428, [series, amount, fc.nat()], (s, a, pick) => {
+    const ys = seriesYears(s);
+    const last = ys[ys.length - 1];
+    const from = ys[0] - 1 + (pick % (last - ys[0] + 2));
+    // A year with no figure carries the amount on unchanged in the path, so the
+    // rise across a gap is not the whole rise: it is listed as missing, and the
+    // page offers no starting year before the unbroken run (9425).
+    const gaps = Array.from({ length: last - from }, (_, n) => from + 1 + n).filter((y) => !(y in s));
+    assert.deepEqual(cumulativeFactor(s, from).missing, gaps, `from ${from}`);
+    let value = a;
+    historyPath(s, from, a).forEach((p, n) => {
+      if (n > 0 && p.year in s) value *= 1 + s[p.year] / 100;
+      near(p.value, value, `${p.year} from ${from}`, 1e-12);
+    });
   });
 });
 
@@ -307,12 +354,14 @@ describe('a country\'s history', () => {
     });
   });
 
-  property('from any year of the unbroken run no year is left out, and the average rate over the span, compounded over it, is the same rise', 9425, [series, amount, fc.nat()], (s, a, pick) => {
+  property('from the year before the unbroken run, or any year of it, no year is left out, and the average rate over the span, compounded over it, is the same rise', 9425, [series, amount, fc.nat()], (s, a, pick) => {
     const ys = seriesYears(s);
     const last = ys[ys.length - 1];
     const start = unbrokenStart(s);
     assert.ok(start !== null);
-    const from = start + (pick % (last - start + 1));
+    assert.equal(earliestFrom(s), Math.max(0, start - 1));
+    const first = Math.max(0, start - 1);
+    const from = first + (pick % (last - first + 1));
     const { factor, missing } = cumulativeFactor(s, from);
     assert.deepEqual(missing, []);
     // Any earlier year would skip the gap that ends the run.

@@ -135,7 +135,7 @@ describe('the country history of the inflation calculator', () => {
       // the average, to one decimal, then what kind of average it is
       assert.equal(one('.ifc-historyAvg strong').textContent, 'Testland, 2010 to 2011: about 2.1% a year on average.');
       assert.equal(one('.ifc-historyAvg').textContent, `Testland, 2010 to 2011: about 2.1% a year on average. ${h.averageNote}`);
-      assert.deepEqual(hints(), ['Figures cover 2010 to 2011.']);
+      assert.deepEqual(hints(), ['Figures cover 2010 to 2011. “What is an old amount worth today?” starts no earlier than 2009. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.']);
     }
     {
       // the average can be used as the rate, exactly as worked out
@@ -171,13 +171,13 @@ describe('the country history of the inflation calculator', () => {
     // Where the rate box is not shown there is nothing to use the average for.
     panel({ country: TESTLAND, state: 'ready', series: PLAIN, showUse: false });
     none('.ifc-linkBtn');
-    assert.deepEqual(hints(), ['Figures cover 2010 to 2011.']);
+    assert.deepEqual(hints(), ['Figures cover 2010 to 2011. “What is an old amount worth today?” starts no earlier than 2009. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.']);
   });
 
   it('a history with gaps says how many years the average counts, which years have no figure, and where “Past to today” can start', () => {
     panel({ country: OTHERLAND, currency: 'USD', state: 'ready', series: GAPPED, narrow: true });
     assert.equal(one('.ifc-historyAvg strong').textContent, 'Otherland, the 4 most recent years with a figure (2001 to 2005): about 10% a year on average.');
-    assert.deepEqual(hints(), ['Figures cover 2001 to 2005. No figure for 2003. “What is an old amount worth today?” starts no earlier than 2004, so that no year is skipped.']);
+    assert.deepEqual(hints(), ['Figures cover 2001 to 2005. No figure for 2003. “What is an old amount worth today?” starts no earlier than 2003. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.']);
     assert.equal(one('.ifc-historyBody svg').getAttribute('aria-label'), 'Yearly inflation in Otherland, 2001 to 2005. Highest 21% in 2004, lowest 0% in 2002.');
     // A phone's drawing.
     assert.equal(one('.ifc-historyBody svg').getAttribute('viewBox')?.split(' ')[2], '360');
@@ -188,7 +188,7 @@ describe('the country history of the inflation calculator', () => {
     clear();
     // Several runs of missing years: single years alone, longer runs as a range.
     panel({ country: TESTLAND, state: 'ready', series: { 2000: 1, 2002: 1, 2005: 1 } });
-    assert.equal(hints()[0], 'Figures cover 2000 to 2005. No figure for 2001, 2003 to 2004. “What is an old amount worth today?” starts no earlier than 2005, so that no year is skipped.');
+    assert.equal(hints()[0], 'Figures cover 2000 to 2005. No figure for 2001, 2003 to 2004. “What is an old amount worth today?” starts no earlier than 2004. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.');
   });
 
   it('only the ten most recent years are marked as the average’s', () => {
@@ -210,7 +210,7 @@ describe('the country history of the inflation calculator', () => {
     // Falling prices are not.
     panel({ country: TESTLAND, state: 'ready', series: { 2000: -5 } });
     none('.ifc-linkBtn');
-    assert.deepEqual(hints(), ['Figures cover 2000 to 2000.', outside]);
+    assert.deepEqual(hints(), ['Figures cover 2000 to 2000. “What is an old amount worth today?” starts no earlier than 1999. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.', outside]);
     clear();
     // 10,000% a year is the most the box takes.
     panel({ country: TESTLAND, state: 'ready', series: { 2000: 10_000 } });
@@ -226,7 +226,7 @@ describe('the country history of the inflation calculator', () => {
     assert.equal(hints()[1], fill(h.useOutside, { min: '0', max: '10.000' }));
     clear();
     panel({ country: TESTLAND, state: 'ready', series: { 2000: -5 }, showUse: false });
-    assert.deepEqual(hints(), ['Figures cover 2000 to 2000.']);
+    assert.deepEqual(hints(), ['Figures cover 2000 to 2000. “What is an old amount worth today?” starts no earlier than 1999. Each year’s figure is the change from the year before, so the starting year needs no figure, but every year after it does.']);
     clear();
     // Below zero with the true minus sign, as the page writes it (#888).
     const pct = (v: number, digits: number) => new Intl.NumberFormat('es', { style: 'percent', maximumFractionDigits: digits }).format(v / 100).replace('-', '\u2212');

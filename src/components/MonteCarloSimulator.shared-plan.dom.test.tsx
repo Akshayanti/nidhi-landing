@@ -5,7 +5,7 @@
 import { t, island, w, settle, events, mountWith, openPlan, heading, text, one, money, describedBy, typeInto } from '../../test/monteCarloPage.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { SHARED_STATE_GLOBAL } from '../utils/monte-carlo/url.ts';
 import { roundedResult, simulate } from '../utils/monte-carlo/math.ts';
 
@@ -71,12 +71,42 @@ describe('a shared plan', () => {
       assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: ?% stocks, ?% bonds');
       assert.equal(slider.value, '80');
       assert.equal(one('.mcs-mix .mcs-hint').textContent, island.fields.mixHint);
+      // and says so on the slider itself, which is marked wrong
+      assert.equal(slider.getAttribute('aria-invalid'), 'true');
+      assert.deepEqual(describedBy(slider), [`Error: ${island.fields.mixError}`, island.fields.mixHint]);
     }
     {
       // an unreadable box retyped wrong says the range instead
       const box = await typeInto(island.fields.start, '-3');
       assert.equal(describedBy(box)[0], 'Error: Enter an amount from 0 to 1,000,000,000,000.');
     }
+  });
+
+  it('with a stocks share the slider cannot make says so on the slider, and moving it clears that', async () => {
+    // The engine rounds 42.5: the page would have read "42.5% stocks" beside a result for 43%.
+    w[SHARED_STATE_GLOBAL] = 'k=42.5';
+    mountWith();
+    await settle(20);
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: ?% stocks, ?% bonds');
+    assert.equal(slider.getAttribute('aria-invalid'), 'true');
+    assert.deepEqual(describedBy(slider), [`Error: ${island.fields.mixError}`, island.fields.mixHint]);
+    assert.equal(heading().textContent, t.export.report.answer);
+    fireEvent.change(slider, { target: { value: '45' } });
+    await settle(20);
+    assert.equal(slider.getAttribute('aria-invalid'), null);
+    assert.deepEqual(describedBy(slider), [island.fields.mixHint]);
+    assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: 45% stocks, 55% bonds');
+  });
+
+  it('with a whole stocks share off the slider\'s step says so too: a browser would draw 42 at 40', async () => {
+    w[SHARED_STATE_GLOBAL] = 'k=42';
+    mountWith();
+    await settle(20);
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    assert.equal(slider.getAttribute('aria-invalid'), 'true');
+    assert.deepEqual(describedBy(slider), [`Error: ${island.fields.mixError}`, island.fields.mixHint]);
+    assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: ?% stocks, ?% bonds');
   });
 
   it('with a box out of range says the range, not that the box cannot be read', async () => {

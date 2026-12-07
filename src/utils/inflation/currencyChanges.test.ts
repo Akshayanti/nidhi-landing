@@ -28,13 +28,16 @@ describe('currency changes: the table', () => {
     }
   });
 
-  it('has positive ratios, none at par, in year order, each after the first year with a figure', () => {
+  it('has positive ratios, none at par, in year order, each reachable from the earliest starting year', () => {
     for (const [code, changes] of Object.entries(CURRENCY_CHANGES)) {
       assert.ok(changes.length > 0, code);
       const { first } = span(code);
       changes.forEach((c, i) => {
         assert.ok(Number.isFinite(c.ratio) && c.ratio > 0 && c.ratio !== 1, `${code} ${c.year}: ${c.ratio}`);
-        assert.ok(Number.isInteger(c.year) && c.year > first, `${code} ${c.year} is not after its first figure (${first})`);
+        // An answer can start from the year before the first figure: a change from 1 January of the first year is
+        // crossed from there, and one during the year before makes that year mixed.
+        assert.ok(Number.isInteger(c.year) && c.year >= first - 1, `${code} ${c.year} is before the earliest starting year (${first - 1})`);
+        if (c.year === first - 1) assert.ok(c.on?.year === c.year, `${code} ${c.year}: a change from 1 January of the starting year changes nothing`);
         if (i > 0) assert.ok(c.year > changes[i - 1].year, `${code}: ${c.year} is out of order`);
       });
     }
@@ -64,6 +67,21 @@ describe('currency changes: what a span of years crosses', () => {
     const c = currencyChangesBetween('ITA', 1990, span('ITA').last);
     assert.equal(c.ratio, 1936.27);
     assert.equal(c.crossed[0].year, 2002);
+  });
+
+  it('France from 1959, the earliest year its figures allow: old francs to new at 100, then to euros', () => {
+    const c = currencyChangesBetween('FRA', 1959, span('FRA').last);
+    assert.deepEqual(c.crossed.map((x) => x.year), [1960, 2002]);
+    assert.equal(c.ratio, 100 * 6.55957);
+    // From 1960 the amount is already in new francs.
+    assert.equal(currencyChangesBetween('FRA', 1960, span('FRA').last).ratio, 6.55957);
+  });
+
+  it('Estonia from 1992, the earliest year its figures allow: a year in roubles and kroons, said as mixed', () => {
+    assert.equal(span('EST').first - 1, 1992);
+    assert.deepEqual(mixedYearChange('EST', 1992), { year: 1992, ratio: 10, on: { year: 1992, month: 6, day: 20 } });
+    // Read as kroons, as an amount from the year the kroon came in; the note says it could be roubles.
+    assert.equal(currencyChangesBetween('EST', 1992, span('EST').last).ratio, 15.6466);
   });
 
   it('a change is crossed when the first year is before it, not in it', () => {

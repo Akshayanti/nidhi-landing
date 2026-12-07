@@ -16,6 +16,7 @@ metadata:
 
 **Inflation** (`InflationCalculator.tsx`, `inflation.ts`)
 - The answer block before the chart is 10-13k px at 320/400%; the BIS join note (`joinNote`) is method, not answer, and still sits inside `.ifc-answer`: moving it below the chart is the open lever.
+- Since Dec 7, 2026 (owner) the from-year can be the year before the unbroken run (`earliestFrom`), which is always the last "No figure" year when the panel's `gapStart` hint shows: the hint must say why a year without a figure can be a start.
 - Its live region carries a % only in "Keeping up" (negative growth). Real-data cases for flat and negative answers: BRN month from 2022, IRQ/MAC 2024, CYM 2012, LKA 2023.
 
 **Net worth** (`MultiCurrencyNetWorth.tsx`)
@@ -25,7 +26,7 @@ metadata:
 
 **Invest or pay off**: one `money` formatter feeds answer, live region, paths, chart labels and report; silence on open covers links whose country history loads late.
 
-**Monte Carlo**: the returns tip at 400%/320 mr is ~1150 px tall and sits above the options, far from the focused one.
+**Monte Carlo**: the stocks-share slider (step 5) is wrong only from a crafted link (fraction, or out of range); since Dec 7, 2026 that state has aria-invalid, an `ifc-error` (`mixError`) and a danger outline, which sits after `:focus-visible` in tools.css and so replaces the teal focus ring while it shows. Spreadsheet cells do not wrap: column widths must fit the longest edition's label (Assumptions column A is 100). The returns tip at 400%/320 mr is ~1150 px tall and sits above the options, far from the focused one.
 
 **Tool pages** (`ToolPageShell.astro`, `ToolWaitlist.astro`): planner block plus waitlist box is about one phone screen.
 

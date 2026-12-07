@@ -49,10 +49,12 @@ export const COUNTRIES: CountryOption[] = [
 ];
 
 /**
- * Testland: 10% every year from 2015 to 2020, so prices rose 1.1^5 = 1.61051
- * from 2015 and 1.1^2 = 1.21 from 2018, and the average is 10%.
- * Otherland: 21% in 2019 and none in 2021, with no figure for 2020, so no unbroken run to
- * start from; its average is the square root of 1.21, less one: 10%.
+ * Testland: 10% every year from 2015 to 2020, so prices rose 1.1^6 = 1.771561
+ * from 2014 (the year 2015's figure is measured from) and 1.1^2 = 1.21 from
+ * 2018, and the average is 10%.
+ * Otherland: 21% in 2019 and none in 2021, with no figure for 2020, so the one
+ * year to start from is 2020, the year 2021's figure is measured from; its
+ * average is the square root of 1.21, less one: 10%.
  * The euro area: 1998 to 2000, 10% in 1999; its average is the cube root of 1.1, less one: 3.23%.
  */
 export const HISTORY: CompactHistory = {

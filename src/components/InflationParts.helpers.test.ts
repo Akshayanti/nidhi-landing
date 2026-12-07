@@ -205,19 +205,25 @@ describe('a number of years in words', () => {
 });
 
 describe('the starting years a history offers', () => {
-  it('are every year of the unbroken run up to the latest, except that last year', () => {
-    assert.deepEqual(fromYearsFor(run(2018, 2022)), [2018, 2019, 2020, 2021]);
-    assert.deepEqual(fromYearsFor({ 2021: 3, 2022: 4 }), [2021]);
+  it('are the year before the unbroken run and every year of it up to the latest, except that last year', () => {
+    // A year's figure is the change from the year before, so the run's first figure starts from the year before it.
+    assert.deepEqual(fromYearsFor(run(2018, 2022)), [2017, 2018, 2019, 2020, 2021]);
+    assert.deepEqual(fromYearsFor({ 2021: 3, 2022: 4 }), [2020, 2021]);
   });
 
-  it('start after the last gap, so no year is skipped', () => {
-    assert.deepEqual(fromYearsFor({ 2012: 25, 2013: 10, 2017: 20, 2018: 30, 2019: 5 }), [2017, 2018]);
+  it('start no earlier than the last gap, so no year is skipped', () => {
+    // 2014 to 2016 have no figure: from 2016 the rise is 2017, 2018 and 2019's figures, all there.
+    assert.deepEqual(fromYearsFor({ 2012: 25, 2013: 10, 2017: 20, 2018: 30, 2019: 5 }), [2016, 2017, 2018]);
   });
 
-  it('are none for a single year, an empty history or no history', () => {
-    assert.deepEqual(fromYearsFor({ 2022: 4 }), []);
+  it('are the year before for a single figure, and none for an empty history or no history', () => {
+    assert.deepEqual(fromYearsFor({ 2022: 4 }), [2021]);
     assert.deepEqual(fromYearsFor({}), []);
     assert.deepEqual(fromYearsFor(null), []);
+  });
+
+  it('never start before year 0', () => {
+    assert.deepEqual(fromYearsFor({ 0: 1, 1: 2, 2: 3 }), [0, 1]);
   });
 });
 

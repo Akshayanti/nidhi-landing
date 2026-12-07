@@ -68,11 +68,35 @@ describe('a choice made while a box is invalid is kept (#789)', () => {
 });
 
 describe('a value this page accepts is accepted where it arrives (#789)', () => {
-  for (const field of ['start', 'monthly', 'stockPct', 'feePct'] as const) {
+  for (const field of ['start', 'monthly', 'feePct'] as const) {
     it(`${field}: a very small number`, () => {
       const arrived = carried(formWith({ [field]: '1e-7' }));
       assert.equal(Number(arrived[field]), 1e-7);
       assert.equal(formErrors(arrived)[field], false);
+    });
+  }
+});
+
+describe('the stocks share is on the slider\'s step of five, as every link the page made is', () => {
+  // The engine rounds a fraction: a link's 0.5 read "0.5% stocks" beside a result for 1%.
+  it('1e-7 typed on the page is wrong', () => {
+    assert.ok(formErrors(formWith({ stockPct: '1e-7' })).stockPct);
+  });
+  for (const value of ['0.5', '79.5', '99.99', '42', '1', '99']) {
+    it(`${value} is wrong, on the page and where a link takes it`, () => {
+      assert.ok(formErrors(formWith({ stockPct: value })).stockPct);
+      const opened = formFromLink(`k=${value}`);
+      assert.ok(opened);
+      assert.equal(opened.stockPct, value);
+      assert.ok(formErrors(opened).stockPct);
+      // The page then shows the plan the link decodes to, not one at another share.
+      assert.equal(openedPlan(opened, decodeState(`k=${value}`)!).stockPct, Math.round(Number(value)));
+    });
+  }
+  for (const value of ['0', '5', '55', '100']) {
+    it(`${value} is read as it is`, () => {
+      assert.equal(formErrors(formWith({ stockPct: value })).stockPct, false);
+      assert.equal(toState(formWith({ stockPct: value })).stockPct, Number(value));
     });
   }
 });

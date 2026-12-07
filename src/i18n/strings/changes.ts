@@ -62,6 +62,26 @@ export const CHANGE_DAYS: ChangeDay[] = [
           mr: "धड्यांच्या याद्यांमध्ये आता प्रत्येक धड्यात काय आहे ते लिहिले आहे, त्यामुळे उघडण्याआधीच कळते की तो तुम्हाला हवा तोच आहे का.",
         },
       },
+      {
+        id: 'inflation-one-year-earlier',
+        text: {
+          en: "In the inflation calculator, “What is an old amount worth today?” can now start one year earlier for each country: the year before the first figure of its unbroken run. Each year’s figure is the change from the year before, so that year needs no figure of its own.",
+          hi: "महँगाई कैलकुलेटर में “पुरानी रकम आज कितनी है?” अब हर देश के लिए एक साल पहले से शुरू हो सकता है: बिना रुकावट वाले आँकड़ों के पहले साल से ठीक पहले वाले साल से। हर साल का आँकड़ा पिछले साल की तुलना में बदलाव होता है, इसलिए उस साल का अपना आँकड़ा होना ज़रूरी नहीं।",
+          es: "En la calculadora de inflación, «¿Cuánto vale hoy una cantidad antigua?» puede empezar ahora un año antes en cada país: el año anterior a la primera cifra de su serie sin interrupciones. La cifra de cada año es el cambio respecto al año anterior, así que ese año no necesita una cifra propia.",
+          cs: "V\u00a0inflační kalkulačce teď může „Kolik je dnes stará částka?“ u\u00a0každé země začít o\u00a0rok dřív: v\u00a0roce před prvním číslem nepřerušené řady. Číslo každého roku je změna oproti roku předchozímu, takže ten rok vlastní číslo nepotřebuje.",
+          mr: "महागाई कॅल्क्युलेटरमध्ये “जुनी रक्कम आज किती?” आता प्रत्येक देशासाठी एक वर्ष आधीपासून सुरू होऊ शकते: अखंड आकड्यांच्या पहिल्या वर्षाच्या आधीच्या वर्षापासून. प्रत्येक वर्षाचा आकडा हा आधीच्या वर्षाच्या तुलनेतला बदल असतो, त्यामुळे त्या वर्षाचा स्वतःचा आकडा लागत नाही.",
+        },
+      },
+      {
+        id: 'monte-carlo-line-average-returns',
+        text: {
+          en: "The Monte Carlo simulator’s spreadsheet now gives the average yearly returns the single line grows at, beside the growth a year the chosen setting describes. The average is the higher of the two, which is why the line sits above most paths.",
+          hi: "मोंटे कार्लो सिम्युलेटर की स्प्रेडशीट में अब वे सालाना औसत रिटर्न भी हैं जिनसे सीधी लकीर बढ़ती है, चुनी गई सेटिंग में बताई गई सालाना बढ़त के साथ। औसत इन दोनों में ज़्यादा होता है, इसीलिए लकीर ज़्यादातर रास्तों से ऊपर रहती है।",
+          es: "La hoja de cálculo del simulador de Monte Carlo da ahora las rentabilidades medias anuales con las que crece la línea única, junto al crecimiento anual que describe el ajuste elegido. La media es la mayor de las dos, y por eso la línea queda por encima de la mayoría de las trayectorias.",
+          cs: "Tabulka simulátoru Monte Carlo teď uvádí průměrné roční výnosy, se kterými roste jedna čára, vedle ročního růstu, který popisuje zvolené nastavení. Průměr je z\u00a0obou vyšší, a\u00a0proto čára leží nad většinou trajektorií.",
+          mr: "मॉन्टे कार्लो सिम्युलेटरच्या स्प्रेडशीटमध्ये आता एकच रेषा ज्या सरासरी वार्षिक परताव्याने वाढते तो परतावाही दिला आहे, निवडलेल्या सेटिंगमध्ये सांगितलेल्या वार्षिक वाढीच्या बाजूला. सरासरी या दोघांमध्ये जास्त असते, म्हणूनच रेषा बहुतेक मार्गांच्या वर राहते.",
+        },
+      },
     ],
   },
   {

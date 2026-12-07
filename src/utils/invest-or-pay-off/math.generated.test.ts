@@ -28,6 +28,7 @@ import {
   RETURN_CHOICES,
   compare,
   effectiveAnnual,
+  inflationDefault,
   inputProblem,
   rates,
   resultProblem,
@@ -39,6 +40,7 @@ import {
   type Percentiles,
   type Result,
 } from './math.ts';
+import { mulberry32 } from '../monte-carlo/math.ts';
 
 /** Few scenarios: the properties hold for each one, and every case runs once per mutant. */
 const PATHS = 40;
@@ -278,6 +280,239 @@ describe('whatever a link hands the engine', () => {
         assert.equal(resultProblem({ ...fine, [row]: { ...fine[row], [q]: Infinity } }), 'too-large', `${row}.${q}`);
       }
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Every figure, worked out from the inputs a second way.
+// ---------------------------------------------------------------------------
+
+/** One path's debt, a month at a time, as a statement would show it. */
+interface Statement {
+  /** Interest charged in each month, before relief. */
+  interest: number[];
+  /** Owed at the end of each month. */
+  owed: number[];
+  /** Put into the investment at the end of each month. */
+  invested: number[];
+  /** The month the debt was cleared in, counted from 1. */
+  cleared: number;
+}
+
+/**
+ * The debt run for `months` months (or until cleared): each month a twelfth
+ * of the yearly rate is charged, then the payment and whatever extra goes to
+ * the debt is paid, a balance under a hundredth of a cent counting as paid.
+ * What is not needed for the debt is invested, with the relief on the month's
+ * interest; the path that invests the extra invests it every month.
+ */
+function statement(i: Inputs, extraToDebt: boolean, months: number): Statement {
+  const out: Statement = { interest: [], owed: [], invested: [], cleared: 0 };
+  const pays = i.payment + (extraToDebt ? i.extra : 0);
+  const aside = extraToDebt ? 0 : i.extra;
+  let owed = i.balance;
+  for (let m = 1; months === 0 ? out.cleared === 0 && m <= MAX_MONTHS + 1 : m <= months; m++) {
+    if (owed === 0) {
+      out.interest.push(0);
+      out.invested.push(pays + aside);
+    } else {
+      const charged = (owed * i.debtRate) / 1200;
+      const due = owed + charged;
+      const paid = Math.min(due, pays);
+      owed = due - paid < 1e-6 ? 0 : due - paid;
+      out.interest.push(charged);
+      out.invested.push(pays - paid + aside + (charged * i.relief) / 100);
+      if (owed === 0) out.cleared = m;
+    }
+    out.owed.push(owed);
+  }
+  return out;
+}
+
+/**
+ * The yearly real return the comparison compounds at: the world record's
+ * lognormal median (mean 6.8%, sd 17.3%), the cautious and optimistic
+ * targets, or the reader's own return after inflation.
+ */
+function realYearly(i: Inputs): number {
+  const fit = Math.sqrt(1 + (0.173 / 1.068) ** 2);
+  const compound = { historical: 1.068 / fit - 1, cautious: 0.04, optimistic: 0.06, own: (1 + i.ownReturn / 100) / (1 + i.inflation / 100) - 1 };
+  return compound[i.returns];
+}
+
+/** What a list of monthly amounts grows to, each from the end of its month to the end of the last, at `yearly` growth a year. */
+const grown = (invested: number[], yearlyGrowth: number[]): number => {
+  let balance = 0;
+  invested.forEach((v, m) => { balance = balance * Math.pow(yearlyGrowth[Math.floor(m / 12)], 1 / 12) + v; });
+  return balance;
+};
+
+const sumOf = (xs: number[]) => xs.reduce((s, v) => s + v, 0);
+
+function quantile(values: number[], q: number): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  return sorted[lo] + (sorted[Math.min(lo + 1, sorted.length - 1)] - sorted[lo]) * (pos - lo);
+}
+
+interface Worked {
+  payoffA: number;
+  payoffB: number;
+  months: number;
+  interestA: number;
+  interestB: number;
+  avoidedToday: number;
+  avoidedAtEnd: number;
+  remainingB: number;
+  /** Each scenario's net wealth on the date, today's money: pay off, invest. */
+  net: Array<[number, number]>;
+}
+
+/**
+ * The comparison worked out from the inputs. Each scenario's year draws one
+ * standard normal, as the engine documents (Box-Muller from the path's own
+ * mulberry32, seeded seed * 0x9e3779b1 + p, a zero first uniform drawn
+ * again); without the ups and downs every year is the compound return.
+ */
+function worked(i: Inputs, paths: number, seed: number, flat: boolean): Worked {
+  const payoffA = statement(i, true, 0).cleared;
+  const payoffB = statement(i, false, 0).cleared;
+  const months = payoffA + EXTRA_MONTHS[i.horizon];
+  const A = statement(i, true, months);
+  const B = statement(i, false, months);
+  const keep = 1 - i.relief / 100;
+  const interestA = sumOf(A.interest) * keep;
+  const interestB = sumOf(B.interest) * keep;
+  const deflate = Math.pow(1 + i.inflation / 100, months / 12);
+  const avoidedToday = sumOf(B.interest.map((v, m) => ((v - A.interest[m]) * keep) / Math.pow(1 + i.inflation / 100, (m + 1) / 12)));
+  const remainingB = months > 0 ? B.owed[months - 1] : 0;
+  // The world stock record's ups and downs (arithmetic mean 6.8%, sd 17.3%), as a lognormal's log-space spread.
+  const sigma = Math.sqrt(Math.log(1 + (0.173 / 1.068) ** 2));
+  const mu = Math.log(1 + realYearly(i));
+  const years = Math.ceil(months / 12);
+  const net: Array<[number, number]> = [];
+  for (let p = 0; p < paths; p++) {
+    const draw = mulberry32((Math.imul(seed, 0x9e3779b1) + p) >>> 0);
+    const growth: number[] = [];
+    for (let y = 0; y < years; y++) {
+      let u = draw();
+      while (u === 0) u = draw();
+      const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * draw());
+      // The real return made nominal with the reader's inflation, less the fund's fee.
+      growth.push(Math.exp(mu + (flat ? 0 : sigma) * z) * (1 + i.inflation / 100) * (1 - i.feePct / 100));
+    }
+    const afterTax = (s: Statement) => {
+      const balance = grown(s.invested, growth);
+      return balance - (i.gainsTax / 100) * Math.max(0, balance - sumOf(s.invested));
+    };
+    net.push([afterTax(A) / deflate, (afterTax(B) - remainingB) / deflate]);
+  }
+  return { payoffA, payoffB, months, interestA, interestB, avoidedToday, avoidedAtEnd: (interestB - interestA) / deflate, remainingB, net };
+}
+
+describe('every comparison, worked out from its inputs', () => {
+  function matches(i: Inputs, r: Result, w: Worked): void {
+    const close = (actual: number, expected: number, what: string, size: number) =>
+      assert.ok(Math.abs(actual - expected) <= 1e-9 * size + 1e-9, `${what}: ${actual} against ${expected} in ${about(i)}`);
+    assert.equal(r.payoffMonthA, w.payoffA, about(i));
+    assert.equal(r.payoffMonthB, w.payoffB, about(i));
+    assert.equal(r.months, w.months, about(i));
+    const debtSize = i.balance + sumOf([w.interestA, w.interestB]);
+    close(r.interestA, w.interestA, 'interest, pay off', debtSize);
+    close(r.interestB, w.interestB, 'interest, invest', debtSize);
+    close(r.interestAvoided, w.interestB - w.interestA, 'interest avoided', debtSize);
+    close(r.interestAvoidedToday, w.avoidedToday, 'interest avoided, each month at its prices', debtSize);
+    close(r.interestAvoidedTodayAtEnd, w.avoidedAtEnd, 'interest avoided, at the date\'s prices', debtSize);
+    close(r.remainingB, w.remainingB, 'still owed', i.balance);
+    // Net wealth and the gap, as the spread of the scenarios.
+    const size = Math.max(...w.net.flat().map(Math.abs)) + w.remainingB + i.balance;
+    const gaps = w.net.map(([a, b]) => b - a);
+    for (const [name, got, values] of [['pay off', r.a, w.net.map(([a]) => a)], ['invest', r.b, w.net.map(([, b]) => b)], ['gap', r.diff, gaps]] as const) {
+      close(got.p10, quantile(values, 0.1), `${name} 10th`, size);
+      close(got.p50, quantile(values, 0.5), `${name} median`, size);
+      close(got.p90, quantile(values, 0.9), `${name} 90th`, size);
+    }
+    // Investing ahead in the share of scenarios whose gap is above nothing; a gap within rounding of nothing may count either way.
+    const tolerance = 1e-9 * size + 1e-9;
+    const surely = gaps.filter((g) => g > tolerance).length;
+    const maybe = gaps.filter((g) => g > -tolerance).length;
+    assert.ok(r.bAhead * r.paths >= surely - 1e-9 && r.bAhead * r.paths <= maybe + 1e-9, `${r.bAhead} of ${r.paths}, ${surely} to ${maybe} in ${about(i)}`);
+  }
+
+  property('gives the debt\'s months, interest, debt still owed, interest avoided and every scenario\'s net wealth', 9357, [comparison, fc.integer({ min: 1, max: 12 }), fc.integer({ min: 0, max: 2 ** 32 - 1 })], (i, paths, seed) => {
+    matches(i, compare(i, { paths, seed }), worked(i, paths, seed, false));
+  });
+
+  property('without the ups and downs, gives each path\'s money grown at the compound return, taxed and less the debt', 9358, [comparison], (i) => {
+    matches(i, compare(i, { paths: 3, flat: true }), worked(i, 3, 49, true));
+  });
+
+  property('with money that neither grows nor shrinks, puts investing behind by exactly the interest avoided', 9359, [comparison], (raw) => {
+    // Each month both paths spend the same cash on the debt and the investment
+    // (the payment, the extra and that month's relief). With no growth there
+    // is no gain to tax, so what separates them on the date is the interest
+    // the pay-off path did not pay, after relief.
+    const i: Inputs = { ...raw, returns: 'own', ownReturn: 0, feePct: 0 };
+    const r = compare(i, { paths: 3, flat: true });
+    const deflate = Math.pow(1 + i.inflation / 100, r.months / 12);
+    const size = (r.months * (i.payment + i.extra) + i.balance) / deflate;
+    assert.ok(Math.abs(r.diff.p50 + r.interestAvoidedTodayAtEnd) <= 1e-9 * size + 1e-5, `${r.diff.p50} against ${-r.interestAvoidedTodayAtEnd} in ${about(i)}`);
+  });
+});
+
+describe('the rates the page states', () => {
+  property('are the debt after relief, made yearly and real, and the setting\'s compound return, or the reader\'s own', 9360, [comparison], (i) => {
+    const r = rates(i);
+    const close = (actual: number, expected: number, what: string) =>
+      assert.ok(Math.abs(actual - expected) <= 1e-9 * (1 + Math.abs(expected)), `${what}: ${actual} against ${expected} in ${about(i)}`);
+    close(r.debtAfterRelief, i.debtRate * (100 - i.relief) / 100, 'the debt after relief');
+    // Twelve months at a twelfth of the rate, then the year's inflation taken out.
+    let year = 1;
+    for (let m = 0; m < 12; m++) year *= 1 + r.debtAfterRelief / 1200;
+    close(r.debtReal, (year / (1 + i.inflation / 100) - 1) * 100, 'the debt after inflation');
+    const real = 100 * realYearly(i);
+    close(r.investReal, real, 'the return after inflation');
+    close(r.investNominal, ((1 + real / 100) * (1 + i.inflation / 100) - 1) * 100, 'the return before inflation');
+    // The figures the page quotes for the three settings.
+    if (i.returns === 'cautious') close(r.investReal, 4, 'cautious');
+    if (i.returns === 'optimistic') close(r.investReal, 6, 'optimistic');
+    // The lognormal fitted to the world record's 6.8% mean and 17.3% spread: 1.068 / sqrt(1 + (0.173 / 1.068)²) - 1, about 5.43%.
+    if (i.returns === 'historical') assert.ok(Math.abs(r.investReal - 5.43) < 0.005, String(r.investReal));
+  });
+});
+
+describe('the inflation figure the page starts with', () => {
+  const history = fc.tuple(
+    fc.integer({ min: 1990, max: 2020 }),
+    fc.array(fc.oneof({ weight: 3, arbitrary: hundredths(-5, 40) }, { weight: 1, arbitrary: fc.constant(null) }), { minLength: 1, maxLength: 20 }),
+    hundredths(-5, 40),
+  ).map(([first, earlier, latest]) => {
+    const s: Record<number, number> = {};
+    earlier.forEach((v, n) => { if (v !== null) s[first + n] = v; });
+    s[first + earlier.length] = latest;
+    return s;
+  });
+
+  property('is the average of the last ten calendar years with a figure, when at least five have one and the latest is recent', 9370, [history, fc.integer({ min: 0, max: 6 })], (s, age) => {
+    const years = Object.keys(s).map(Number).sort((a, b) => a - b);
+    const last = years[years.length - 1];
+    const got = inflationDefault(s, last + age);
+    const window = years.filter((y) => y > last - 10);
+    if (age > 3 || window.length < 5) { assert.equal(got, null, `${age} years old, ${window.length} figures`); return; }
+    assert.ok(got !== null);
+    assert.deepEqual([got.first, got.last, got.count, got.latest], [last - 9, last, window.length, s[last]]);
+    // The steady rate that, over those years, gives the same rise as the figures one after another.
+    const product = (ys: number[]) => ys.reduce((p, y) => p * (1 + s[y] / 100), 1);
+    const close = (rate: number, ys: number[], what: string) =>
+      assert.ok(Math.abs(Math.pow(1 + rate / 100, ys.length) / product(ys) - 1) <= 1e-9, `${what}: ${rate} over ${JSON.stringify(ys.map((y) => s[y]))}`);
+    close(got.average, window, 'ten years');
+    // The five-year figure only when each of the last five calendar years has one.
+    const five = [last - 4, last - 3, last - 2, last - 1, last];
+    if (five.every((y) => y in s)) {
+      assert.ok(got.fiveYear !== null);
+      close(got.fiveYear, five, 'five years');
+    } else assert.equal(got.fiveYear, null);
   });
 });
 

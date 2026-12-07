@@ -27,6 +27,20 @@ Positions that still hold as of 2026-12-04. Re-derive from `src/utils/<tool>/mat
 - Percentile wording: a percentile on the same side of zero as its tail is said "1 in 10 more than X ahead/behind"; one on the other side is said from the 9 in 10 ("in 9 scenarios in 10, investing ends at least X ahead").
 - Return wording: world history about 5.3% (1900 to 2025); the 4% and 6% settings are the model's cautious and optimistic choices either side of it.
 
+- Accounting identity (Dec 7 review): at a 0% nominal return (own return 0, fee 0), flat, any relief, tax, inflation or horizon, gap B minus A = minus interest avoided at the date's prices (`interestAvoidedTodayAtEnd`). Follows from equal monthly cash in both paths; a good working-out that is not a re-simulation.
+- Historical compound return after inflation (lognormal fit to 6.8% / 17.3%): 1.068 / sqrt(1 + (0.173/1.068)^2) - 1 = 5.43%, not 5.38% (a slip in the Dec 7 review, caught by the test). The page quotes the published 5.3%.
+
+**Monte Carlo simulator** (Dec 7 review of generated tests)
+- Single line = arithmetic-mean path: historical 6.8% stocks / 2.3% bonds; cautious 5.36% / 1.60%; optimistic 7.38% / 3.62% (target x sqrt(1 + (sd/(1+mean))^2)). It is the sigma-to-0 limit only for historical (mean held); for cautious/optimistic the sigma-to-0 limit at fixed mu would be the 4%/6% target. Exports quote the compound rates, not the line's.
+- Pathwise monotone in spending, years withdrawing, fee, start, monthly, and return setting (same sigma, higher mu); median run-out year is NOT monotone in spending (new late failures join).
+
+**Inflation calculator, from-years**
+- From year F needs figures for F+1..latest, so unbrokenStart - 1 is a valid start; adopted Dec 7, 2026 (`earliestFrom`). Arithmetic sound, but it exposes currency changes dated in a country's first-figure year, which the change table had left out as "before the figures": France's new franc (1 Jan 1960, 100 old = 1 new, ordonnance 58-1341) with FRA figures from 1960 gives a 1959 answer 100x too high; Estonia's kroon (20 Jun 1992, 10 roubles = 1) makes 1992 a mixed year with no note. Both added Dec 7 (FRA 1960 x100; EST 1992 mixed year), test now `c.year >= first - 1`; a full 83-country audit found no other crossing (par changes such as East African shilling, Malaya dollar, Latvian rouble, talonas, novo kwanza 1990 need none). Any future move of the earliest year must re-audit the change table against first years, including its test (`c.year > first`).
+- A start year can be a year the panel lists as "No figure" (gap ends the year before the run): wording must explain, not just say "no year is skipped".
+
+**Monte Carlo export** (Dec 7)
+- Assumptions sheet: compound rows (QUOTED_RATES, historical = published 5.3/1.7, model's own fit 5.43/1.69) sit beside the line's arithmetic rows (6.8/2.3 etc). Label both "before fees"; fee is multiplicative: line rate after fee = (1+avg)(1-fee)-1. Historical gap (1.5 pts) differs from cautious/optimistic (1.36) because 5.3 is published, not fitted.
+
 **Net worth calculator**
 - Uses daily official reference rates, not live mid-market rates, and knows nothing of future spending.
 - Exposure share = net_c / net worth is exactly the FX sensitivity (a move of x in c changes the total by x times the share): the right quantity to band. Concentration uses |net| per currency, so a hedged currency counts 0. Re-quoting in another spending currency scales the total and leaves shares unchanged.
