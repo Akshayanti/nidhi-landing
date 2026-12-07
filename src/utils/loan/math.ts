@@ -239,10 +239,12 @@ export interface LoanResult {
   /**
    * Why there is no APR although the reader's own payments repay the loan:
    * the payments the contract requires never repay it (`never`: the payment
-   * does not cover the first month's interest) or do not within the
-   * calculation limit (`limit`). A note in `warnings` says the same (#999).
+   * does not cover the first month's interest; `afterChange`: the payment
+   * worked out again after the rate changes covers no more than the
+   * interest) or do not within the calculation limit (`limit`). A note in
+   * `warnings` says the same (#999).
    */
-  aprWithheld?: 'never' | 'limit';
+  aprWithheld?: 'never' | 'afterChange' | 'limit';
   /**
    * Prepayment penalty (in minor units) charged because of early payoff
    * under the supplied `prepaymentPenalty` clause. Already included in
@@ -337,6 +339,8 @@ export const INITIAL_FIXED_MONTHS = 'Initial fixed period must be a whole number
  */
 /** The note for an offer whose required payment never repays the loan, while the reader's own payments do (#999). */
 export const APR_NEVER = 'No APR: the required payment alone never repays this loan, as it does not cover the first month\'s interest.';
+/** The same, for a payment worked out again when the rate changes that covers no more than the interest (#999). */
+export const APR_AFTER_CHANGE = 'No APR: after the rate changes, the required payment covers only the interest, so it alone never repays this loan.';
 /** The same, for required payments that do not repay it within the calculation limit (#999). */
 export const APR_LIMIT = `No APR: the required payments alone do not repay this loan within ${MAX_TERM_MONTHS} months.`;
 
@@ -939,17 +943,19 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // A loan whose required payments alone fall short has no APR: there is no
   // payment stream that repays what was lent. When they ran to the limit with
   // the loan still owed, the APR used to be worked out on those payments, as
-  // if what was owed then were never repaid, and came out too low (#930).
+  // if what was owed then were never repaid, and could be far from right (#930).
   const aprNominal = unpaid || contract.error ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
   // Said, not only left out (#999): the reader's own payments repay the loan,
-  // so a missing APR would otherwise look like a fault. "Never" is a payment
-  // that does not cover the first month's interest, or one that stopped
-  // repaying anything (a recast payment that rounds to the interest);
-  // otherwise the payments still repay, too slowly for the limit.
+  // so a missing APR would otherwise look like a fault. Each reason is its
+  // own: a payment that does not cover the first month's interest; one that,
+  // worked out again when the rate changes, stops repaying anything (it
+  // rounds to the interest); or payments that still repay, too slowly for
+  // the limit.
   const lastDue = contract.schedule[contract.schedule.length - 1];
-  const aprWithheld: LoanResult['aprWithheld'] = !unpaid && contract.error
-    ? (/does not even cover the first month/.test(contract.error) || (lastDue !== undefined && lastDue.principal <= 0) ? 'never' : 'limit')
-    : undefined;
+  const aprWithheld: LoanResult['aprWithheld'] = unpaid || !contract.error ? undefined
+    : /does not even cover the first month/.test(contract.error) ? 'never'
+    : lastDue !== undefined && lastDue.principal <= 0 ? 'afterChange'
+    : 'limit';
 
   // The payment after the rate change, read from the schedule the reader's own
   // plan produces. When the only payment at the new rate is the closing one,
@@ -974,7 +980,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   if (partLumpMonth !== undefined) warnings.push(lumpPartUsedNote(partLumpMonth, partLumpSeveral));
   if (unusedLumps) warnings.push(lumpsUnusedNote(unusedLumps, schedule.length));
   // About the offer as a whole, so after the notes on its months.
-  if (aprWithheld) warnings.push(aprWithheld === 'never' ? APR_NEVER : APR_LIMIT);
+  if (aprWithheld) warnings.push(aprWithheld === 'never' ? APR_NEVER : aprWithheld === 'afterChange' ? APR_AFTER_CHANGE : APR_LIMIT);
 
   return {
     monthlyPaymentMinor: scheduledPayment,

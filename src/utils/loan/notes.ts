@@ -34,6 +34,7 @@ export function engineNote(raw: string, notes: Notes): string {
   if (/rate does not change within this term/i.test(raw)) return notes.rateNeverChanges;
   // No APR although the reader's own payments repay the loan (#999).
   if (/required payment alone never repays/i.test(raw)) return notes.aprNever;
+  if (/after the rate changes, the required payment covers only the interest/i.test(raw)) return notes.aprAfterChange;
   if (/required payments alone do not repay this loan within/i.test(raw)) return notes.aprLimit;
   const part = LUMP_PART.exec(raw);
   if (part) return (part[1] ? notes.lumpsPartUsed : notes.lumpPartUsed).replace('{month}', part[2]);

@@ -23,6 +23,7 @@ import { inputsOf, loan, principal, rate, term, type Loan } from './generated/ar
 import {
   MAX_TERM_MONTHS, RATE_NEVER_CHANGES,
   APR_NEVER,
+  APR_AFTER_CHANGE,
   APR_LIMIT, computeLoan, computeScheduledPaymentMinor, equityAtMonth, lumpPartUsedNote, lumpsUnusedNote,
   pointsBreakEven, refinanceComparison, type AmortizationRow, type LoanResult,
 } from './math.ts';
@@ -208,11 +209,11 @@ function reference(l: Loan): Reference {
     ? { outcome: own.unpaid ? own.unpaid.outcome : 'paid', termMonths: term, ...(own.unpaid?.covers ? { covers: own.unpaid.covers, fromMonth: own.unpaid.fromMonth } : {}) }
     : undefined;
   // Paid off by the reader, while what is due alone never pays it off, or not within the limit: no APR, and
-  // a note that says which (#999). "Never" is a required payment no bigger than the first month's interest,
-  // or one that, where it stopped, no longer repaid anything.
+  // a note that says which (#999): a required payment no bigger than the first month's interest; one that,
+  // worked out again at the change of rate, no longer repaid anything where it stopped; or one too slow.
   const stopped = contract.rows[contract.rows.length - 1];
   const aprWithheld: LoanResult['aprWithheld'] = !own.unpaid && contract.failed
-    ? ((l.rate > 0 && base <= interest(l.principal, l.rate)) || (stopped !== undefined && stopped.principal <= 0) ? 'never' : 'limit')
+    ? (l.rate > 0 && base <= interest(l.principal, l.rate) ? 'never' : stopped !== undefined && stopped.principal <= 0 ? 'afterChange' : 'limit')
     : undefined;
   return {
     schedule: rows,
@@ -225,7 +226,7 @@ function reference(l: Loan): Reference {
     // In the order they happen: the rate, then the lump sum that ended the loan, then those after it.
     notes: [
       ...own.notes, ...(later && !changes ? [RATE_NEVER_CHANGES] : []), ...own.lumpNotes,
-      ...(aprWithheld === 'never' ? [APR_NEVER] : aprWithheld === 'limit' ? [APR_LIMIT] : []),
+      ...(aprWithheld === 'never' ? [APR_NEVER] : aprWithheld === 'afterChange' ? [APR_AFTER_CHANGE] : aprWithheld === 'limit' ? [APR_LIMIT] : []),
     ],
   };
 }
@@ -348,7 +349,9 @@ describe('every schedule the engine gives', () => {
       // payment is rounded by compounds into more than a payment, which the engine leaves to run on rather than
       // double the last one (math.ts, `endsAtTerm`; #925). A lump sum shifts that rounding, so there it can
       // cost more (found at 20,000 cases: 46.583% over 360 months, recast in month 29). Within the term it never does.
-      const pastTerm = (x: LoanResult) => l.mode.kind === 'term' && x.months > l.mode.months;
+      // Only a payment worked out again at the change of rate overruns this way: a kept payment runs past its
+      // term for a reason of its own, and there a lump sum only ever lowers what is owed (Jan, #999).
+      const pastTerm = (x: LoanResult) => l.mode.kind === 'term' && x.months > l.mode.months && x.rateChange !== undefined && !x.keptPayment;
       if (pastTerm(without) || pastTerm(r)) continue;
       assert.ok(r.totalInterestMinor <= without.totalInterestMinor, `${what}: ${about(l)}: ${r.totalInterestMinor} against ${without.totalInterestMinor}`);
       // Nor runs longer. A loan with a term may still end on it where the plain loan's rounding ended a month

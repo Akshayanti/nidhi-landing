@@ -15,7 +15,7 @@ import {
   loanComparisonHi,
   loanComparisonMr,
 } from '../../i18n/strings/tools/loanComparison.ts';
-import { APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
+import { APR_AFTER_CHANGE, APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
 import { engineNote, resultNotes } from './notes.ts';
 
 const en = loanComparisonEn.island.engine.warnings;
@@ -44,7 +44,8 @@ describe('a note the engine writes is shown in the reader\'s language', () => {
     for (const [lang, notes] of Object.entries(ALL)) {
       assert.equal(engineNote(APR_NEVER, notes), notes.aprNever, lang);
       assert.equal(engineNote(APR_LIMIT, notes), notes.aprLimit, lang);
-      assert.notEqual(notes.aprNever, notes.aprLimit, lang);
+      assert.equal(engineNote(APR_AFTER_CHANGE, notes), notes.aprAfterChange, lang);
+      assert.equal(new Set([notes.aprNever, notes.aprAfterChange, notes.aprLimit]).size, 3, lang);
     }
     // A reader with extra payments on top of a payment that only covers the interest: 1,000.00 at 12%
     // is 10.00 of interest in month 1, which a payment of 10.00 never repays, and 10.00 more does.

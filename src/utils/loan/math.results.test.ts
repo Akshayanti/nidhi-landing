@@ -27,6 +27,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  APR_AFTER_CHANGE,
   APR_LIMIT,
   APR_NEVER,
   INITIAL_FIXED_MONTHS,
@@ -415,6 +416,17 @@ describe('a loan that cannot be paid off says why, and shows no figures', () => 
     assert.ok(Number.isNaN(r.aprNominal));
     assert.equal(r.aprWithheld, 'never');
     assert.deepEqual(r.warnings, [APR_NEVER]);
+    // A payment worked out again when the rate changes that rounds to the interest: 1,000.00 at 12% for a
+    // month, then 60% over the 359 months left, where the payment covers 5% a month and no more. The first
+    // payment did cover the first month's interest, so the reason given is the change of rate.
+    const changed = computeLoan(
+      { principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 100, rateSpec: { kind: 'hybrid', initialAnnualRate: 0.12, initialMonths: 1, subsequentAnnualRate: 0.6 } },
+      { kind: 'term', months: 360 },
+    );
+    assert.equal(changed.error, undefined);
+    assert.ok(Number.isNaN(changed.aprNominal));
+    assert.equal(changed.aprWithheld, 'afterChange');
+    assert.deepEqual(changed.warnings, [APR_AFTER_CHANGE]);
     // Paid by the required payment alone, there is an APR and nothing withheld.
     const plain = computeLoan({ principalMinor: 100_000, annualRate: 0.12 }, byPayment(2_000));
     assert.equal(plain.aprWithheld, undefined);
