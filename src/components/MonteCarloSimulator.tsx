@@ -24,7 +24,7 @@ import {
   type SimulationResult,
 } from '../utils/monte-carlo/math.ts';
 import { DEFAULTS, SHARED_STATE_GLOBAL, decodeState, defaultState, isPristineState, type ToolState } from '../utils/monte-carlo/url.ts';
-import { formErrors, formFromLink, openedPlan, publishableForm, toForm, toState, type FormState } from '../utils/monte-carlo/form.ts';
+import { STOCK_STEP, formErrors, formFromLink, openedPlan, publishableForm, toForm, toState, type FormState } from '../utils/monte-carlo/form.ts';
 import { tooLongForLink } from '../utils/monte-carlo/inputs.ts';
 import type { WorkerReply, WorkerRequest } from '../utils/monte-carlo/worker.ts';
 import { format } from '../i18n/format.ts';
@@ -484,13 +484,13 @@ export default function MonteCarloSimulator({
             type="range"
             min={0}
             max={100}
-            step={5}
+            step={STOCK_STEP}
             value={errors.stockPct ? DEFAULTS.stockPct : form.stockPct}
             onChange={update('stockPct')}
             aria-invalid={errors.stockPct || undefined}
             aria-describedby={errors.stockPct ? `${ids.stockPct}-error ${ids.stockPct}-hint` : `${ids.stockPct}-hint`}
           />
-          {/* Only a link can bring a share the slider cannot make (a fraction, or out of range). */}
+          {/* Only a link can bring a share the slider cannot make (off its step, or out of range). */}
           {errors.stockPct && <span className="ifc-error" id={`${ids.stockPct}-error`}><ErrorText>{strings.fields.mixError}</ErrorText></span>}
           <span className="mcs-hint" id={`${ids.stockPct}-hint`}>
             {strings.fields.mixHint}

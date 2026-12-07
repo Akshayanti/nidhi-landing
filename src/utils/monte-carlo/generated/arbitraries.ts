@@ -40,7 +40,10 @@ export const fee = fc.oneof(
 export const years = fc.integer({ min: 0, max: 60 });
 export const withdrawYears = fc.integer({ min: 1, max: 60 });
 /** The stocks share is a slider of whole percents. */
+/** Any share the engine takes: a whole percent. */
 export const stockPct = fc.integer({ min: 0, max: 100 });
+/** A share the slider can make, and so a link or the page can hold: a multiple of five. */
+export const sliderStockPct = fc.integer({ min: 0, max: 20 }).map((n) => n * 5);
 export const returns = fc.constantFrom(...RETURN_SETTINGS);
 
 /**
@@ -82,7 +85,7 @@ export const toolState: fc.Arbitrary<ToolState> = fc.noBias(fc.record({
   start: hundredths(0, MAX_START),
   monthly: hundredths(0, MAX_MONTHLY),
   saveYears: years,
-  stockPct,
+  stockPct: sliderStockPct,
   withdrawal: fc.oneof(fc.constant(0), hundredths(1, MAX_WITHDRAWAL)),
   withdrawYears,
   feePct: fee,

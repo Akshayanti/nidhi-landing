@@ -105,7 +105,7 @@ describe('a box that is wrong', () => {
 
   const outside = fc.constantFrom<[BoxField, string]>(
     ['start', '1000000000000.01'], ['start', '-1'], ['monthly', '10000000001'], ['monthly', '-0.5'],
-    ['saveYears', '61'], ['saveYears', '12.5'], ['saveYears', '-1'], ['stockPct', '100.5'], ['stockPct', '-3'], ['stockPct', '0.5'], ['stockPct', '42.25'],
+    ['saveYears', '61'], ['saveYears', '12.5'], ['saveYears', '-1'], ['stockPct', '100.5'], ['stockPct', '-3'], ['stockPct', '0.5'], ['stockPct', '42.25'], ['stockPct', '42'], ['stockPct', '1'],
     ['withdrawal', '0'], ['withdrawal', '0.5'], ['withdrawal', '100000000001'], ['withdrawYears', '0'], ['withdrawYears', '61'], ['withdrawYears', '2.5'],
     ['feePct', '5.01'], ['feePct', '-0.01'],
   );

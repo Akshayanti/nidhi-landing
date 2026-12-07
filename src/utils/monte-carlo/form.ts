@@ -85,15 +85,19 @@ export function toState(f: FormState): ToolState {
   };
 }
 
+/** The stocks share's slider moves in steps of five percent, and every link the page has made carries such a share. */
+export const STOCK_STEP = 5;
+
 /** Which boxes are wrong. The withdrawal boxes are on the page only with withdrawals on. */
 export function formErrors(f: FormState): Record<BoxField, boolean> {
   return {
     start: !isValidNumber(f.start, 0, MAX_START),
     monthly: !isValidNumber(f.monthly, 0, MAX_MONTHLY),
     saveYears: !isValidNumber(f.saveYears, 0, 60, true),
-    // Whole percents, as the slider moves: the engine rounds a fraction, so a
-    // link's 0.5 would read "0.5% stocks" beside a result for 1%.
-    stockPct: !isValidNumber(f.stockPct, 0, 100, true),
+    // On the slider's step: the engine rounds a fraction, so a link's 0.5 read
+    // "0.5% stocks" beside a result for 1%, and a browser draws a link's 42 on
+    // the slider at 40 while the page runs 42.
+    stockPct: !isValidNumber(f.stockPct, 0, 100, true) || Number(f.stockPct) % STOCK_STEP !== 0,
     withdrawal: f.withdrawOn && !isValidNumber(f.withdrawal, 1, MAX_WITHDRAWAL),
     withdrawYears: f.withdrawOn && !isValidNumber(f.withdrawYears, 1, 60, true),
     feePct: !isValidNumber(f.feePct, 0, MAX_FEE_PCT),

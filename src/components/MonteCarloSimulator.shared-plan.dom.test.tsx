@@ -99,6 +99,16 @@ describe('a shared plan', () => {
     assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: 45% stocks, 55% bonds');
   });
 
+  it('with a whole stocks share off the slider\'s step says so too: a browser would draw 42 at 40', async () => {
+    w[SHARED_STATE_GLOBAL] = 'k=42';
+    mountWith();
+    await settle(20);
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    assert.equal(slider.getAttribute('aria-invalid'), 'true');
+    assert.deepEqual(describedBy(slider), [`Error: ${island.fields.mixError}`, island.fields.mixHint]);
+    assert.equal(document.querySelector(`label[for="${slider.id}"]`)?.textContent, 'Mix: ?% stocks, ?% bonds');
+  });
+
   it('with a box out of range says the range, not that the box cannot be read', async () => {
     w[SHARED_STATE_GLOBAL] = 's=-5';
     mountWith();
