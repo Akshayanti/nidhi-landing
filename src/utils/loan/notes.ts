@@ -32,6 +32,9 @@ export function engineNote(raw: string, notes: Notes): string {
   }
   if (/recast payment barely covers/i.test(raw)) return notes.subsequentRate;
   if (/rate does not change within this term/i.test(raw)) return notes.rateNeverChanges;
+  // No APR although the reader's own payments repay the loan (#999).
+  if (/required payment alone never repays/i.test(raw)) return notes.aprNever;
+  if (/required payments alone do not repay this loan within/i.test(raw)) return notes.aprLimit;
   const part = LUMP_PART.exec(raw);
   if (part) return (part[1] ? notes.lumpsPartUsed : notes.lumpPartUsed).replace('{month}', part[2]);
   const lump = LUMP_MONTHS.exec(raw);

@@ -21,7 +21,9 @@ import fc from 'fast-check';
 import { property } from '../../../test/generated.ts';
 import { inputsOf, loan, principal, rate, term, type Loan } from './generated/arbitraries.ts';
 import {
-  MAX_TERM_MONTHS, RATE_NEVER_CHANGES, computeLoan, computeScheduledPaymentMinor, equityAtMonth, lumpPartUsedNote, lumpsUnusedNote,
+  MAX_TERM_MONTHS, RATE_NEVER_CHANGES,
+  APR_NEVER,
+  APR_LIMIT, computeLoan, computeScheduledPaymentMinor, equityAtMonth, lumpPartUsedNote, lumpsUnusedNote,
   pointsBreakEven, refinanceComparison, type AmortizationRow, type LoanResult,
 } from './math.ts';
 
@@ -96,6 +98,7 @@ interface Reference {
   penalty: number;
   kept?: LoanResult['keptPayment'];
   rateChange?: LoanResult['rateChange'];
+  aprWithheld?: LoanResult['aprWithheld'];
   notes: string[];
 }
 
@@ -204,15 +207,26 @@ function reference(l: Loan): Reference {
   const kept: LoanResult['keptPayment'] = keeps && rows.length > later.months
     ? { outcome: own.unpaid ? own.unpaid.outcome : 'paid', termMonths: term, ...(own.unpaid?.covers ? { covers: own.unpaid.covers, fromMonth: own.unpaid.fromMonth } : {}) }
     : undefined;
+  // Paid off by the reader, while what is due alone never pays it off, or not within the limit: no APR, and
+  // a note that says which (#999). "Never" is a required payment no bigger than the first month's interest,
+  // or one that, where it stopped, no longer repaid anything.
+  const stopped = contract.rows[contract.rows.length - 1];
+  const aprWithheld: LoanResult['aprWithheld'] = !own.unpaid && contract.failed
+    ? ((l.rate > 0 && base <= interest(l.principal, l.rate)) || (stopped !== undefined && stopped.principal <= 0) ? 'never' : 'limit')
+    : undefined;
   return {
     schedule: rows,
     contract: contractRows,
+    ...(aprWithheld ? { aprWithheld } : {}),
     payment: base,
     penalty,
     ...(kept ? { kept } : {}),
     ...(rateChange ? { rateChange } : {}),
     // In the order they happen: the rate, then the lump sum that ended the loan, then those after it.
-    notes: [...own.notes, ...(later && !changes ? [RATE_NEVER_CHANGES] : []), ...own.lumpNotes],
+    notes: [
+      ...own.notes, ...(later && !changes ? [RATE_NEVER_CHANGES] : []), ...own.lumpNotes,
+      ...(aprWithheld === 'never' ? [APR_NEVER] : aprWithheld === 'limit' ? [APR_LIMIT] : []),
+    ],
   };
 }
 
@@ -243,6 +257,8 @@ describe('the engine, against a loan worked out month by month', () => {
     assert.deepEqual(got.keptPayment, want.kept, about(l));
     assert.deepEqual(got.rateChange, want.rateChange, about(l));
     assert.deepEqual(got.warnings, want.notes, about(l));
+    assert.equal(got.aprWithheld, want.aprWithheld, about(l));
+    if (want.aprWithheld) assert.ok(Number.isNaN(got.aprNominal), about(l));
     if (unpaid(got)) {
       // A loan that is not paid off has no totals and no APR.
       assert.ok(Number.isNaN(got.totalPaidMinor) && Number.isNaN(got.totalInterestMinor) && Number.isNaN(got.aprNominal));
@@ -328,8 +344,17 @@ describe('every schedule the engine gives', () => {
     for (const [what, r] of [['lump sums', computed({ ...l, extra: 0 })], ['an extra payment', computed({ ...l, lumps: [] })], ['both', computed(l)]] as const) {
       if (r.error) continue;
       assert.ok(!unpaid(r), `${what}: ${about(l)}`);
+      // Past its term, a loan runs on by rounding: at a very high rate over a very long term the half unit a
+      // payment is rounded by compounds into more than a payment, which the engine leaves to run on rather than
+      // double the last one (math.ts, `endsAtTerm`; #925). A lump sum shifts that rounding, so there it can
+      // cost more (found at 20,000 cases: 46.583% over 360 months, recast in month 29). Within the term it never does.
+      const pastTerm = (x: LoanResult) => l.mode.kind === 'term' && x.months > l.mode.months;
+      if (pastTerm(without) || pastTerm(r)) continue;
       assert.ok(r.totalInterestMinor <= without.totalInterestMinor, `${what}: ${about(l)}: ${r.totalInterestMinor} against ${without.totalInterestMinor}`);
-      assert.ok(r.months <= without.months, `${what}: ${about(l)}`);
+      // Nor runs longer. A loan with a term may still end on it where the plain loan's rounding ended a month
+      // sooner (found at 20,000 cases: 359 months against 360, with far less interest).
+      const end = l.mode.kind === 'term' ? Math.max(without.months, l.mode.months) : without.months;
+      assert.ok(r.months <= end, `${what}: ${about(l)}: ${r.months} against ${without.months}`);
     }
   });
 });

@@ -27,6 +27,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  APR_LIMIT,
+  APR_NEVER,
   INITIAL_FIXED_MONTHS,
   OPTIONAL_UNREADABLE,
   RATE_NEVER_CHANGES,
@@ -400,6 +402,23 @@ describe('a loan that cannot be paid off says why, and shows no figures', () => 
     // The required 1.00 a month comes to 1,200.00 at the limit, 0.50 short of what was lent.
     assert.equal(sum(r.contractSchedule, 'payment'), 120000);
     assert.ok(Number.isNaN(r.aprNominal));
+    // And it says why: the required payments still repay, too slowly for the limit (#999).
+    assert.equal(r.aprWithheld, 'limit');
+    assert.deepEqual(r.warnings, [APR_LIMIT]);
+  });
+
+  it('a required payment that never repays the loan, while extra payments do, gives no APR and says so (#999)', () => {
+    // 1,000.00 at 12%: 10.00 of interest in month 1. 10.00 a month required never repays it; 10.00 extra does.
+    const r = computeLoan({ principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 1_000 }, byPayment(1_000));
+    assert.equal(r.error, undefined);
+    assert.ok(Number.isFinite(r.totalPaidMinor));
+    assert.ok(Number.isNaN(r.aprNominal));
+    assert.equal(r.aprWithheld, 'never');
+    assert.deepEqual(r.warnings, [APR_NEVER]);
+    // Paid by the required payment alone, there is an APR and nothing withheld.
+    const plain = computeLoan({ principalMinor: 100_000, annualRate: 0.12 }, byPayment(2_000));
+    assert.equal(plain.aprWithheld, undefined);
+    assert.ok(Number.isFinite(plain.aprNominal));
   });
 
   it('an optional amount that is not a number stops the loan before anything is worked out', () => {

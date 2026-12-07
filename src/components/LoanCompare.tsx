@@ -2255,8 +2255,9 @@ function VendorCard({
               <ResultRow
                 label={strings.results.apr}
                 value={notPaid ? strings.results.notAvailable : aprText(result.aprNominal, currency, strings, amountLocale)}
-                hint={notPaid ? undefined : result.feeMinor > 0 ? strings.results.aprFees : strings.results.aprNoFees}
-                note={notPaid ? undefined : strings.results.aprBasis}
+                // With no APR because the required payments do not repay the loan, the hint says so; the note under the result says why (#999).
+                hint={notPaid ? undefined : result.aprWithheld ? strings.results.aprWithheld : result.feeMinor > 0 ? strings.results.aprFees : strings.results.aprNoFees}
+                note={notPaid || result.aprWithheld ? undefined : strings.results.aprBasis}
               />
               <ResultRow
                 label={strings.results.totalPaid}

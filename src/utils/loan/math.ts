@@ -237,6 +237,13 @@ export interface LoanResult {
    */
   aprNominal: number;
   /**
+   * Why there is no APR although the reader's own payments repay the loan:
+   * the payments the contract requires never repay it (`never`: the payment
+   * does not cover the first month's interest) or do not within the
+   * calculation limit (`limit`). A note in `warnings` says the same (#999).
+   */
+  aprWithheld?: 'never' | 'limit';
+  /**
    * Prepayment penalty (in minor units) charged because of early payoff
    * under the supplied `prepaymentPenalty` clause. Already included in
    * `totalPaidMinor`. Zero when no penalty applies, either because no
@@ -328,6 +335,11 @@ export const INITIAL_FIXED_MONTHS = 'Initial fixed period must be a whole number
  * without a word (#930), as a fixed period of 60.4 was as 60 (#914). The page
  * says it in the reader's language (`ENGINE_PHRASES`, key `termWhole`).
  */
+/** The note for an offer whose required payment never repays the loan, while the reader's own payments do (#999). */
+export const APR_NEVER = 'No APR: the required payment alone never repays this loan, as it does not cover the first month\'s interest.';
+/** The same, for required payments that do not repay it within the calculation limit (#999). */
+export const APR_LIMIT = `No APR: the required payments alone do not repay this loan within ${MAX_TERM_MONTHS} months.`;
+
 export const TERM_WHOLE = 'The term must be a whole number of months.';
 
 /**
@@ -929,6 +941,15 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // the loan still owed, the APR used to be worked out on those payments, as
   // if what was owed then were never repaid, and came out too low (#930).
   const aprNominal = unpaid || contract.error ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
+  // Said, not only left out (#999): the reader's own payments repay the loan,
+  // so a missing APR would otherwise look like a fault. "Never" is a payment
+  // that does not cover the first month's interest, or one that stopped
+  // repaying anything (a recast payment that rounds to the interest);
+  // otherwise the payments still repay, too slowly for the limit.
+  const lastDue = contract.schedule[contract.schedule.length - 1];
+  const aprWithheld: LoanResult['aprWithheld'] = !unpaid && contract.error
+    ? (/does not even cover the first month/.test(contract.error) || (lastDue !== undefined && lastDue.principal <= 0) ? 'never' : 'limit')
+    : undefined;
 
   // The payment after the rate change, read from the schedule the reader's own
   // plan produces. When the only payment at the new rate is the closing one,
@@ -952,6 +973,8 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // In the order they happen: the lump sum that ended the loan, then the ones after it.
   if (partLumpMonth !== undefined) warnings.push(lumpPartUsedNote(partLumpMonth, partLumpSeveral));
   if (unusedLumps) warnings.push(lumpsUnusedNote(unusedLumps, schedule.length));
+  // About the offer as a whole, so after the notes on its months.
+  if (aprWithheld) warnings.push(aprWithheld === 'never' ? APR_NEVER : APR_LIMIT);
 
   return {
     monthlyPaymentMinor: scheduledPayment,
@@ -965,6 +988,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
     schedule,
     contractSchedule,
     aprNominal,
+    ...(aprWithheld ? { aprWithheld } : {}),
     prepaymentPenaltyMinor,
     ...(rateChange ? { rateChange } : {}),
     ...(keptPayment ? { keptPayment } : {}),

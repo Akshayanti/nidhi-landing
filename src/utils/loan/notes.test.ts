@@ -15,7 +15,7 @@ import {
   loanComparisonHi,
   loanComparisonMr,
 } from '../../i18n/strings/tools/loanComparison.ts';
-import { RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
+import { APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
 import { engineNote, resultNotes } from './notes.ts';
 
 const en = loanComparisonEn.island.engine.warnings;
@@ -38,6 +38,18 @@ describe('a note the engine writes is shown in the reader\'s language', () => {
       assert.equal(engineNote(RATE_NEVER_CHANGES, notes), notes.rateNeverChanges, lang);
       if (lang !== 'en') assert.notEqual(notes.rateNeverChanges, RATE_NEVER_CHANGES, lang);
     }
+  });
+
+  it('no APR, because the required payments alone never repay the loan, or not within the limit (#999)', () => {
+    for (const [lang, notes] of Object.entries(ALL)) {
+      assert.equal(engineNote(APR_NEVER, notes), notes.aprNever, lang);
+      assert.equal(engineNote(APR_LIMIT, notes), notes.aprLimit, lang);
+      assert.notEqual(notes.aprNever, notes.aprLimit, lang);
+    }
+    // A reader with extra payments on top of a payment that only covers the interest: 1,000.00 at 12%
+    // is 10.00 of interest in month 1, which a payment of 10.00 never repays, and 10.00 more does.
+    const never = computeLoan({ principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 1_000 }, { kind: 'payment', monthlyMinor: 1_000 });
+    assert.deepEqual(resultNotes(never, ALL.hi), [ALL.hi.aprNever]);
   });
 
   it('one lump sum after the payoff, with its month and the payoff month put back (issue 915)', () => {
