@@ -26,6 +26,20 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 7, 2026',
+    iso: '2026-12-07',
+    material: true,
+    summary: 'The level helper on the learning path is replaced by a new page, the lesson finder. As before, what you pick is not stored, put in the address or sent anywhere, and nothing records it. Four click labels are new and two are gone.',
+    details: [
+      'Lesson finder, a new page at /blog/find/ in every language: you answer up to four short questions (what you would like to understand, the question closest to yours, how familiar the topic is, and the kind of help you want), and after each answer the page shows a hand-picked set of lessons and how-to guides that fits. What you answer is kept only while the page is open: it is not stored in your browser, never put in the address (there is no link to a set) and not sent anywhere. The whole tool is excluded from recorded clicks, and click heatmaps are never started on this page, so that, even if you accepted the cookie banner, nothing records which option you picked.',
+      'Like every page, it sends the anonymous pageview and page-leave events. Opening a lesson or guide from it is an ordinary page view of that lesson or guide, which names the page you came from (the finder) but not what you picked there.',
+      'The lesson finder shows the same "read" tick as the learning path beside lessons you have opened. It reads the existing nidhi-reading-progress list in your browser to do so, as the learning path does; the list still never leaves your browser, and nothing new is stored.',
+      'The level helper ("Help me choose a level") is removed from the learning path, with its click label blog-level-helper and the home page\'s home-level-helper. Since no page pauses heatmaps part of the time any more, the learning path page no longer changes that setting.',
+      'New data-attr labels on links only, recorded only if you accept the cookie banner, as before: blog-lesson-finder (the card on the learning path that leads to the finder), home-lesson-finder (the same link on the home page), finder-browse-all (the link under the lesson finder). None is on an option or an answer. The home page\'s "Find yours" link keeps its label, home-hero-find, and now opens the lesson finder.',
+      'Lesson lists now show what each lesson covers, taken from the lesson\'s own "In this lesson" list. This is page content: nothing is stored or sent for it.',
+    ],
+  },
+  {
     date: 'Nov 29, 2026',
     iso: '2026-11-29',
     material: false,

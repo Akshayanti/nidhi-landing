@@ -1,0 +1,511 @@
+---
+/**
+ * The lesson finder (/blog/find/), in whichever language it was asked for:
+ * up to four questions, one at a time, that narrow the library to a small
+ * set (council, Dec 6 2026, after the owner asked for a drill-down). The
+ * reader picks what they would like to understand (a need, with its
+ * hand-picked shelf in src/utils/finderShelves.ts), then the question closest
+ * to theirs, how familiar the topic is, and the kind of help wanted. After
+ * every answer the page shows a suggested first read and two more, with why
+ * each is there; the rest of the shelf is one fold away. Answers rank and
+ * never remove (src/utils/finderPick.ts), and the reader can stop at any
+ * step or change an earlier answer. A suggested first read is a reading
+ * order, never a step to take with money.
+ *
+ * Plain HTML first. The page is built with every shelf on it, one after
+ * another, each lesson a plain link, so it is a browsable page without any
+ * script. The script then shows the questions and hides the shelves; what it
+ * shows is copied from those same shelves. The questions are in the page
+ * from the start but stay hidden until the script runs, so nobody meets a
+ * control that does nothing.
+ *
+ * Only published lessons and guides reach the page: `shelvesFor` is given what
+ * is live, and the registry itself is never shipped (#464).
+ *
+ * Privacy (see the privacy notice):
+ * - What is picked stays in the page's memory: it is not stored, and it is
+ *   never written to the address, so there is no link to a shelf.
+ * - The whole tool is marked ph-no-capture and the page keeps heatmaps off, so
+ *   no click event or click position records which need was picked.
+ * - The "read" ticks come from the existing nidhi-reading-progress key, which
+ *   never leaves the browser. Nothing new is stored.
+ *
+ * English is served from `src/pages/blog/find.astro`, the other languages
+ * through `src/pages/[locale]/blog/find.astro`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonsInEnglish from '../LessonsInEnglish.astro';
+import { getCollection } from 'astro:content';
+import { getPathPosts } from '../../utils/learnPosts';
+import { getGuides, guidePath, guideReadingMinutes } from '../../utils/guides';
+import { depthOf, questionProblems, questionsFor, shelfProblems, shelvesFor } from '../../utils/finderShelves';
+import { FAMILIARITY, FORMS } from '../../utils/finderPick';
+import { DEFAULT_LOCALE, LOCALES, dict, localizedPath, type Locale } from '../../i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const strings = dict(locale);
+const { learn, blogIndex, lessonFinder: t } = strings;
+const s = blogIndex.island;
+
+const posts = await getPathPosts();
+const liveGuides = await getGuides();
+const [allLessons, allGuides] = await Promise.all([getCollection('blog'), getCollection('guides')]);
+const problems = [...shelfProblems(new Set(allLessons.map((p) => p.data.slug)), new Set(allGuides.map((g) => g.data.slug))), ...questionProblems()];
+if (problems.length > 0) throw new Error(`The lesson finder's shelves are wrong:\n${problems.join('\n')}\nFix SHELVES in src/utils/finderShelves.ts.`);
+
+const postById = new Map(posts.map((p) => [p.id, p]));
+const guideById = new Map(liveGuides.map((g) => [g.data.slug, g]));
+const liveLessons = new Set(postById.keys());
+const liveGuideIds = new Set(guideById.keys());
+const shelves = shelvesFor(liveLessons, liveGuideIds).map((shelf) => ({
+  need: shelf.need,
+  // The second step's questions, each with the published items that answer it.
+  questions: questionsFor(shelf.need, liveLessons, liveGuideIds),
+  // "I'm not sure" is an answer, not a heading: its shelf is named for what it holds.
+  heading: shelf.need === 'unsure' ? t.unsureHeading : t.needs[shelf.need],
+  lessons: shelf.lessons.map((id) => postById.get(id)!),
+  guides: shelf.guides.map((id) => guideById.get(id)!),
+}));
+
+const pill = (level: string) => (level === 'inclusive-finances' ? s.inclusivePill : learn.levels[level] ?? level);
+
+const FINDER_PATH = '/blog/find/';
+const siteUrl = 'https://nidhi.today';
+const pageUrl = new URL(localizedPath(locale, FINDER_PATH), siteUrl).href;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: blogIndex.schema.breadcrumbLearn, item: new URL(localizedPath(locale, '/blog/'), siteUrl).href },
+    { '@type': 'ListItem', position: 2, name: t.h1, item: pageUrl },
+  ],
+}];
+
+// The four steps, as the answers summary names them.
+const steps = [
+  { id: 'need', label: t.question },
+  { id: 'question', label: t.steps.question },
+  { id: 'familiarity', label: t.steps.familiarity },
+  { id: 'form', label: t.steps.form },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  sheets={['learn']}
+  alternates={LOCALES}
+  title={t.meta.title}
+  description={t.meta.description}
+  jsonLd={jsonLd}
+>
+  {/* Heatmaps record where a click lands and ignore ph-no-capture, so this
+      page never starts them: a click position would show which answer was picked. */}
+  <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
+  <div class="container learn-tool">
+    <nav class="crumbs" aria-label={strings.a11y.breadcrumb}><a href={localizedPath(locale, '/blog/')}>{strings.nav.items.blog}</a></nav>
+    <h1>{t.h1}</h1>
+    <p class="learn-toolIntro">{t.intro}</p>
+    <LessonsInEnglish locale={locale} />
+
+    <div
+      class="learn-toolBody ph-no-capture"
+      data-finder
+      data-t-step={t.stepOf}
+      data-t-count={t.count}
+      data-t-more={t.more}
+      data-t-so-far={t.soFar}
+      data-t-result={t.resultHeading}
+      data-t-why-question={t.why.question}
+      data-t-why-depth={t.why.depth}
+      data-t-why-form={t.why.form}
+      data-t-why-need={t.why.need}
+      data-t-not-answered={t.notAnswered}
+      data-t-change={t.changeAnswer}
+      data-t-answer-step={t.answerStep}
+    >
+      <div data-finder-ask hidden>
+        <section class="learn-card finder-answers" aria-labelledby="finder-answers-h" data-finder-answers hidden>
+          <h2 id="finder-answers-h">{t.answersHeading}</h2>
+          <dl>
+            {steps.map((step) => (
+              <div data-answer={step.id} hidden>
+                <dt>{step.label}</dt>
+                <dd>
+                  <span data-answer-text></span>
+                  <button type="button" class="btn btn--quiet" data-change={step.id}><span data-change-label>{t.changeAnswer}</span><span class="lp-srOnly">: {step.label}</span></button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <form class="learn-card" data-finder-form novalidate>
+          <fieldset class="learn-toolQuestion" data-step="need" aria-describedby="finder-error">
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.question}</legend>
+            <div class="learn-checks">
+              {shelves.map((shelf) => (
+                <label class="learn-check">
+                  <input type="radio" name="need" value={shelf.need} />
+                  <span>{t.needs[shelf.need]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {shelves.filter((shelf) => shelf.questions.length > 0).map((shelf) => (
+            <fieldset class="learn-toolQuestion" data-step="question" data-for={shelf.need} hidden>
+              <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.question}</legend>
+              <div class="learn-checks finder-stack">
+                {shelf.questions.map((q) => (
+                  <label class="learn-check">
+                    <input type="radio" name={`question-${shelf.need}`} value={q.id} data-items={q.items.join(' ')} />
+                    <span>{t.questions[q.id as keyof typeof t.questions]}</span>
+                  </label>
+                ))}
+                <label class="learn-check">
+                  <input type="radio" name={`question-${shelf.need}`} value="" />
+                  <span>{t.notSure}</span>
+                </label>
+              </div>
+            </fieldset>
+          ))}
+          <fieldset class="learn-toolQuestion" data-step="familiarity" hidden>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.familiarity}</legend>
+            <div class="learn-checks finder-stack">
+              {FAMILIARITY.map((f) => (
+                <label class="learn-check">
+                  <input type="radio" name="familiarity" value={f} />
+                  <span>{t.familiarity[f]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="learn-toolQuestion" data-step="form" hidden>
+            <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.steps.form} <span class="learn-muted">({t.optional})</span></legend>
+            <div class="learn-checks finder-stack">
+              {FORMS.map((f) => (
+                <label class="learn-check">
+                  <input type="radio" name="form" value={f} />
+                  <span>{t.form[f]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <p class="learn-toolError" id="finder-error" role="alert" data-finder-error hidden>{t.pickFirst}</p>
+          <div class="learn-actions">
+            <button type="submit" class="btn btn--primary">{t.next}</button>
+            <button type="button" class="btn btn--outline" data-finder-now>{t.show}</button>
+          </div>
+          <p class="learn-note">{t.privacy}</p>
+        </form>
+      </div>
+
+      <p class="lp-srOnly" role="status" data-finder-status></p>
+      <section class="finder-result" aria-labelledby="finder-result-h" data-finder-result hidden>
+        <h2 id="finder-result-h" tabindex="-1" data-finder-result-h>{t.soFar}</h2>
+        <p class="learn-sub" data-finder-count></p>
+        <p class="learn-note" data-finder-note="depth" hidden>{t.notes.depth}</p>
+        <p class="learn-note" data-finder-note="depthSet" hidden>{t.notes.depthSet}</p>
+        <p class="learn-note" data-finder-note="form" hidden>{t.notes.form}</p>
+        <h3>{t.firstRead}</h3>
+        <p class="learn-note">{t.firstReadNote}</p>
+        <ul class="finder-list" role="list" data-finder-first></ul>
+        <div data-finder-then-wrap>
+          <h3>{t.followUps}</h3>
+          <ul class="finder-list" role="list" data-finder-then></ul>
+        </div>
+        <details class="finder-more" data-finder-more-wrap>
+          <summary><span data-finder-more-label></span></summary>
+          <ul class="finder-list" role="list" data-finder-more></ul>
+        </details>
+        <div class="learn-actions" data-finder-after hidden>
+          <button type="button" class="btn btn--outline" data-finder-restart>{t.startOver}</button>
+        </div>
+      </section>
+
+      <p class="learn-actions" data-finder-all-wrap hidden>
+        <button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="finder-shelves" data-finder-all>{t.everySet}</button>
+      </p>
+      <div class="finder-shelves" id="finder-shelves" data-finder-shelves>
+        {shelves.map((shelf) => (
+          <section class="finder-shelf" data-shelf={shelf.need} aria-labelledby={`shelf-${shelf.need}`}>
+            <h2 id={`shelf-${shelf.need}`}>{shelf.heading}</h2>
+            <p class="learn-sub">{t.shelfLine}</p>
+            {shelf.lessons.length > 0 && (
+              <ul class="finder-list" role="list">
+                {shelf.lessons.map((l) => (
+                  <li class="finder-item" data-item={l.id} data-kind="lesson" data-depth={depthOf(l.id, l.level)} style={`--lc: var(--level-${l.level}); --lct: var(--level-${l.level}-text)`}>
+                    <a class="finder-title" href={l.href} hreflang="en" data-row={l.id}><span lang="en">{l.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
+                    <p class="finder-meta">
+                      <span class="learn-pill">{pill(l.level)}</span>
+                      <span class="learn-muted">{l.readingTime} {s.minRead}</span>
+                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
+                    </p>
+                    <p class="finder-why" data-why hidden></p>
+                    {l.covers.length > 0 && (
+                      <div class="lp-covers">
+                        <p class="lp-coversLabel">{learn.island.covers}</p>
+                        <ul lang="en">{l.covers.slice(0, 2).map((c) => <li>{c}</li>)}</ul>
+                        {l.covers.length > 2 && (
+                          <details>
+                            <summary>{learn.island.moreCovers}</summary>
+                            <ul lang="en">{l.covers.slice(2).map((c) => <li>{c}</li>)}</ul>
+                          </details>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {shelf.guides.length > 0 && (
+              <div class="finder-guides">
+                <h3>{t.shortAnswers}</h3>
+                <p class="learn-note">{t.shortAnswersNote}</p>
+                <ul class="finder-guideList" role="list">
+                  {shelf.guides.map((g) => (
+                    <li data-item={`g:${g.data.slug}`} data-kind="guide" data-depth={depthOf(`g:${g.data.slug}`, undefined)}>
+                      <a class="finder-title" href={guidePath(g.data.slug)} hreflang="en"><span lang="en">{g.data.title}</span></a>
+                      <p class="finder-meta">
+                        <span class="learn-pill finder-guidePill">{t.guidePill}</span>
+                        <span class="learn-muted">{guideReadingMinutes(g.data)} {s.minRead}</span>
+                      </p>
+                      <p class="finder-why" data-why hidden></p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <nav class="learn-toolNext" aria-label={strings.topic.nav.label}>
+      <a href={localizedPath(locale, '/blog/')} data-attr="finder-browse-all">{t.browse}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  import { parseProgress } from '../../utils/learnProgress.ts';
+  import { pick, SHOWN, type Familiarity, type Form, type PickItem } from '../../utils/finderPick.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-finder]');
+  const ask = root?.querySelector<HTMLElement>('[data-finder-ask]');
+  const form = root?.querySelector<HTMLFormElement>('[data-finder-form]');
+  const result = root?.querySelector<HTMLElement>('[data-finder-result]');
+  const error = root?.querySelector<HTMLElement>('[data-finder-error]');
+  const shelvesBox = root?.querySelector<HTMLElement>('[data-finder-shelves]');
+
+  if (root && ask && form && result && error && shelvesBox) {
+    const text = root.dataset;
+    const fill = (template: string | undefined, values: Record<string, string | number>) =>
+      (template ?? '').replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
+    const one = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector);
+    const message = error.textContent ?? '';
+
+    // Lessons already read show their tick, as on the learning path: the same
+    // local list, read here and never sent anywhere. Done before anything is
+    // copied into the result, so the copies carry it.
+    try {
+      const read = parseProgress(localStorage.getItem('nidhi-reading-progress'));
+      root.querySelectorAll<HTMLAnchorElement>('[data-row]').forEach((link) => {
+        if (!read.has(link.dataset.row ?? '')) return;
+        link.closest('li')?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
+        link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
+      });
+    } catch {
+      /* storage blocked: no ticks */
+    }
+
+    type Step = 'need' | 'question' | 'familiarity' | 'form';
+    const ORDER: Step[] = ['need', 'question', 'familiarity', 'form'];
+    // What was answered, kept here and nowhere else: not stored, not in the
+    // address. `undefined` is a step not reached yet, `null` one passed over.
+    const answers: Partial<Record<Step, string | null>> = {};
+    let step: Step = 'need';
+    let done = false;
+
+    const fieldsetFor = (which: Step) =>
+      which === 'question'
+        ? one<HTMLFieldSetElement>(`[data-step="question"][data-for="${answers.need ?? ''}"]`)
+        : one<HTMLFieldSetElement>(`[data-step="${which}"]`);
+    /** The steps this need has: one without questions of its own skips the second. */
+    const stepsNow = () => ORDER.filter((s) => s !== 'question' || fieldsetFor('question') !== null);
+    const checkedIn = (which: Step) => fieldsetFor(which)?.querySelector<HTMLInputElement>('input:checked') ?? null;
+
+    /** Focus `el`; bring `frame` (or `el`) to the top of the screen, below the sticky header. */
+    const focusOn = (el: HTMLElement | null | undefined, frame?: HTMLElement | null) => {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      (frame ?? el).scrollIntoView({ block: 'start' });
+    };
+
+    /** The chosen need's shelf, as the page listed it. */
+    const shelfItems = () => [...shelvesBox.querySelectorAll<HTMLElement>(`[data-shelf="${answers.need ?? ''}"] [data-item]`)];
+
+    const showResult = () => {
+      const items = shelfItems();
+      const byId = new Map(items.map((el) => [el.dataset.item ?? '', el]));
+      const shelf: PickItem[] = items.map((el) => ({
+        id: el.dataset.item ?? '',
+        kind: el.dataset.kind === 'guide' ? 'guide' : 'lesson',
+        depth: Number(el.dataset.depth) || 2,
+      }));
+      const question = answers.question ? checkedIn('question')?.dataset.items?.split(' ').filter(Boolean) : undefined;
+      const picked = pick(shelf, {
+        question,
+        familiarity: (answers.familiarity ?? undefined) as Familiarity | undefined,
+        form: (answers.form ?? undefined) as Form | undefined,
+      });
+
+      const lists = {
+        first: one('[data-finder-first]'),
+        then: one('[data-finder-then]'),
+        more: one('[data-finder-more]'),
+      };
+      Object.values(lists).forEach((list) => list?.replaceChildren());
+      picked.order.forEach((id, index) => {
+        const source = byId.get(id);
+        if (!source) return;
+        const copy = source.cloneNode(true) as HTMLElement;
+        copy.classList.add('finder-item');
+        const why = copy.querySelector<HTMLElement>('[data-why]');
+        if (why) {
+          const reasons = picked.reasons[id] ?? [];
+          why.textContent = (reasons.length > 0 ? reasons.map((r) => text[`tWhy${r[0].toUpperCase()}${r.slice(1)}`] ?? '') : [text.tWhyNeed ?? '']).join(' · ');
+          why.hidden = false;
+        }
+        (index === 0 ? lists.first : index < SHOWN ? lists.then : lists.more)?.append(copy);
+      });
+
+      const total = picked.order.length;
+      const shown = Math.min(SHOWN, total);
+      one('[data-finder-then-wrap]')?.toggleAttribute('hidden', total < 2);
+      one('[data-finder-more-wrap]')?.toggleAttribute('hidden', total <= SHOWN);
+      const moreLabel = one('[data-finder-more-label]');
+      if (moreLabel) moreLabel.textContent = fill(text.tMore, { count: total - shown });
+      const count = fill(text.tCount, { shown, total });
+      const countLine = one('[data-finder-count]');
+      if (countLine) countLine.textContent = count;
+      // The depth note names what was judged: the chosen question's items, or the whole set.
+      const depthNote = question ? 'depth' : 'depthSet';
+      one('[data-finder-note="depth"]')?.toggleAttribute('hidden', !(picked.notes.includes('depth') && depthNote === 'depth'));
+      one('[data-finder-note="depthSet"]')?.toggleAttribute('hidden', !(picked.notes.includes('depth') && depthNote === 'depthSet'));
+      one('[data-finder-note="form"]')?.toggleAttribute('hidden', !picked.notes.includes('form'));
+      const heading = one('[data-finder-result-h]');
+      if (heading) heading.textContent = (done ? text.tResult : text.tSoFar) ?? '';
+      // Said only when it changes: the legend is read on every step already.
+      const status = one('[data-finder-status]');
+      if (status && status.textContent !== count) status.textContent = count;
+    };
+
+    const render = () => {
+      const steps = stepsNow();
+      form.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => { el.hidden = true; });
+      if (!done) fieldsetFor(step)?.removeAttribute('hidden');
+      form.hidden = done;
+      // The progress is the first part of each question's legend, so it is read with it.
+      const progress = fill(text.tStep, { n: steps.indexOf(step) + 1, total: steps.length });
+      form.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => { el.textContent = progress; });
+
+      // Every step but the open one has a row once a need is chosen: its answer
+      // with Change, or "Not answered" with Answer for a step passed over or not reached.
+      let any = false;
+      ORDER.forEach((s) => {
+        const row = one(`[data-answer="${s}"]`);
+        if (!row) return;
+        const shown = Boolean(answers.need) && steps.includes(s) && (done || s !== step);
+        row.hidden = !shown;
+        if (!shown) return;
+        const label = answers[s] != null ? checkedIn(s)?.closest('label')?.textContent?.trim() : '';
+        const slot = row.querySelector<HTMLElement>('[data-answer-text]');
+        if (slot) slot.textContent = label || (text.tNotAnswered ?? '');
+        const verb = row.querySelector<HTMLElement>('[data-change-label]');
+        if (verb) verb.textContent = (label ? text.tChange : text.tAnswerStep) ?? '';
+        any = true;
+      });
+      one('[data-finder-answers]')?.toggleAttribute('hidden', !any);
+
+      result.hidden = !answers.need;
+      one('[data-finder-after]')?.toggleAttribute('hidden', !done);
+      if (answers.need) showResult();
+      error.hidden = true;
+    };
+
+    /** Takes the open step's answer. False when the need is still missing. */
+    const take = () => {
+      const picked = checkedIn(step);
+      if (step === 'need') {
+        if (!picked) {
+          // Shown again from empty, so a second try with nothing picked is announced again.
+          error.textContent = '';
+          error.hidden = false;
+          window.setTimeout(() => { error.textContent = message; }, 50);
+          return false;
+        }
+        if (answers.need !== picked.value) {
+          // A new need has its own questions: the old need's answer to them no longer applies.
+          form.querySelectorAll<HTMLInputElement>('[data-step="question"] input:checked').forEach((r) => { r.checked = false; });
+          if (answers.question !== undefined) answers.question = undefined;
+        }
+        answers.need = picked.value;
+      } else {
+        answers[step] = picked ? picked.value || null : null;
+      }
+      return true;
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!take()) return;
+      // On to the next step not yet reached; answers given earlier are kept.
+      const steps = stepsNow();
+      const next = steps.slice(steps.indexOf(step) + 1).find((s) => answers[s] === undefined);
+      if (next) step = next;
+      else done = true;
+      render();
+      focusOn(done ? one('[data-finder-result-h]') : fieldsetFor(step)?.querySelector<HTMLElement>('legend'), done ? null : form);
+    });
+    one('[data-finder-now]')?.addEventListener('click', () => {
+      if (!take()) return;
+      done = true;
+      render();
+      focusOn(one('[data-finder-result-h]'));
+    });
+    root.querySelectorAll<HTMLElement>('[data-change]').forEach((button) => {
+      button.addEventListener('click', () => {
+        step = button.dataset.change as Step;
+        done = false;
+        render();
+        focusOn(fieldsetFor(step)?.querySelector<HTMLElement>('legend'), form);
+      });
+    });
+    one('[data-finder-restart]')?.addEventListener('click', () => {
+      form.reset();
+      ORDER.forEach((s) => { delete answers[s]; });
+      step = 'need';
+      done = false;
+      render();
+      focusOn(fieldsetFor('need')?.querySelector<HTMLElement>('legend'), form);
+    });
+
+    // Every shelf, as the page arrives without a script, stays one button away.
+    const all = one('[data-finder-all]');
+    all?.addEventListener('click', () => {
+      shelvesBox.hidden = !shelvesBox.hidden;
+      all.setAttribute('aria-expanded', String(!shelvesBox.hidden));
+    });
+
+    // The page arrives with every shelf showing; with the script running it
+    // starts at the first question instead.
+    shelvesBox.hidden = true;
+    one('[data-finder-all-wrap]')?.removeAttribute('hidden');
+    ask.hidden = false;
+    render();
+  }
+</script>

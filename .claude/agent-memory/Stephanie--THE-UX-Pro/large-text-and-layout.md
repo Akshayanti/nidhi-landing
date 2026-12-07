@@ -23,6 +23,8 @@ Causes found repeatedly in the tools, guides and chrome (Nov to Dec 2026). Look 
 - **Floating cards** (chart read-out) can end above or below the viewport after a focus scroll: check at 1280x720 and 200% on 640-1280.
 - **Held space** (`steadyAbove`) keeps a box still while focused but leaves 560-630 px blank at 400%/320: report the cost, it is mostly off screen.
 
+- **Choice grids with px minimums** (`minmax(min(100%,150px),1fr)` on the level check's answers) stay two-up at 200% on a 375 phone and, with `overflow-wrap: anywhere`, break "Confid/ently". Use em minimums so large text drops to one column. My break detector must skip hyphenation (es/cs/en hyphenate at 9em by design).
+
 **First-screen load.** Measure first input's page Y against viewport height (390x844 and 1280x800), not by eye. Blocks between lead and tool (use-case lists, open caveats, method and source walls, repeated ranges) pushed first fields below the fold; folding use cases brought them back (Nov 29). A pattern worth copying: the Monte Carlo "What this can't see" block (four short lines, reasons in a fold). Errors not in a live region that render far above the field (the loan card's error above its folds, thousands of px at 400%) are a recurring cost.
 
 Amount sizing at the far end of the range is settled in CLAUDE.md (rule 4); do not report it. Related: [[review-method]], [[probe-recipes]].

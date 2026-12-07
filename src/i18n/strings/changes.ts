@@ -40,6 +40,31 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-07',
+    items: [
+      {
+        id: 'lesson-finder',
+        text: {
+          en: "The learning path has a new page in place of “Help me choose a level”. The lesson finder asks a few short questions, starting with what you would like to understand, and narrows the library to a small hand-picked set: a suggested first read and two more, from any level. Every level stays open, and nothing you answer is saved.",
+          hi: "सीखने के रास्ते पर “स्तर चुनने में मेरी मदद करें” की जगह अब एक नया पन्ना है। पाठ खोजक कुछ छोटे सवाल पूछता है, सबसे पहले यह कि आप क्या समझना चाहते हैं, और पूरे संग्रह में से एक छोटा, चुना हुआ चयन निकालता है: पहले पढ़ने का एक सुझाव और दो और, किसी भी स्तर से। हर स्तर खुला रहता है, और आपके जवाब सहेजे नहीं जाते।",
+          es: "La ruta de aprendizaje tiene una página nueva en lugar de «Ayúdame a elegir un nivel». El buscador de lecciones hace unas pocas preguntas breves, empezando por qué quieres entender, y reduce la biblioteca a una selección pequeña hecha a mano: una primera lectura sugerida y dos más, de cualquier nivel. Todos los niveles siguen abiertos, y nada de lo que respondes se guarda.",
+          cs: "Vzdělávací cesta má místo „Pomozte mi vybrat úroveň“ novou stránku. Hledání lekcí položí několik krátkých otázek, nejdřív čemu chcete porozumět, a zúží knihovnu na malý, ručně sestavený výběr: návrh prvního čtení a dvě další lekce z kterékoli úrovně. Každá úroveň zůstává otevřená a žádná odpověď se neukládá.",
+          mr: "शिकण्याच्या मार्गावर “पातळी निवडायला मदत करा” याच्या जागी आता एक नवीन पान आहे. धडा शोधक काही छोटे प्रश्न विचारतो, आधी हा की तुम्हाला काय समजून घ्यायचे आहे, आणि संपूर्ण संग्रहातून एक लहान, निवडक संच काढतो: आधी वाचण्यासाठी एक सुचवलेला धडा आणि आणखी दोन, कोणत्याही पातळीतून. प्रत्येक पातळी खुली राहते, आणि तुमची उत्तरे साठवली जात नाहीत.",
+        },
+      },
+      {
+        id: 'lessons-say-what-they-cover',
+        text: {
+          en: "Lesson lists now say what each lesson covers, so you can tell whether it is the one you want before opening it.",
+          hi: "पाठों की सूचियों में अब लिखा है कि हर पाठ में क्या है, ताकि खोलने से पहले ही पता चल जाए कि वह आपके काम का है या नहीं।",
+          es: "Las listas de lecciones dicen ahora qué cubre cada lección, para que sepas si es la que buscas antes de abrirla.",
+          cs: "Seznamy lekcí teď u\u00a0každé lekce říkají, o\u00a0čem je, takže ještě před otevřením poznáte, jestli je to ta, kterou hledáte.",
+          mr: "धड्यांच्या याद्यांमध्ये आता प्रत्येक धड्यात काय आहे ते लिहिले आहे, त्यामुळे उघडण्याआधीच कळते की तो तुम्हाला हवा तोच आहे का.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-04',
     items: [
       {

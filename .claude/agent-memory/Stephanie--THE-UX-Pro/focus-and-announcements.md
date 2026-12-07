@@ -16,4 +16,8 @@ metadata:
 - **Uncontrolled share box** (`LinkField` in `toolShared.tsx`) is safe because its value is set in a layout effect, before any passive-effect focus selects it. A focus from a ref callback or during render would select an empty box: recheck if that changes.
 - **Damaged share link** view (loan): one alert paragraph and one button replace the island; focus goes to the example after. A sound pattern for a recoverable error.
 
+- **Focus to a block below the question scrolls the question away.** Level check (Dec 6, 2026): focusing the explanation with `scrollIntoView({block:'start'})` put the legend ~300 px and the chosen answer ~200 px above the viewport at 375 and 1280. Scroll the fieldset/card start into view, focus the target with `preventScroll`. Same pattern hides a progress line ("Question 2 of 4") sitting above a focused legend under the sticky header: measure `getBoundingClientRect().top` of what sits just above every focus target.
+- **A focusable generic div** (`tabindex="-1"`, no role) gets its whole text as its name in Chrome's AX tree, so focus on an explanation block reads it all. Real AT unverified.
+- **A status line refilled with the same text** at every step (finder count) is noise beside a focus move: announce only when the text changes.
+
 **How to apply:** for any control that changes state on activation, ask where focus goes; for any new spoken sentence, read the live region text in every language. Related: [[numbers-and-amounts]].

@@ -5,18 +5,20 @@ seoTitle: "Liabilities: What You Owe and Why the Rate Matters"
 description: "Liabilities are everything you owe. Interest rates affect borrowing costs; whether debt is manageable also depends on how payments fit your cash flow."
 tldr:
   - "A liability is money you owe, usually with interest."
-  - "The rate usually matters most: a mortgage at 3.5% and a card at 22% are very different debts."
+  - "The rate sets what each euro borrowed costs: a mortgage at 3.5% and a card at 22% are very different debts."
   - "When debt costs more than investments could realistically earn after tax, reducing that debt usually leaves more money overall."
 takeaways:
-  - "Why the interest rate matters more than the balance"
+  - "Why the interest rate, not only the balance, decides what a debt costs"
   - "How to judge any debt with three questions"
   - "How people weigh paying down debt against investing"
 order: 4
 pubDate: 2026-04-25
-updatedDate: 2026-12-03
+updatedDate: 2026-12-07
 corrections:
   - date: 2026-11-21
     note: "The summary said the interest rate alone decides whether a debt is manageable; the lesson also counts whether the payments fit your cash flow."
+  - date: 2026-12-07
+    note: "The summary, a heading and a question said the interest rate matters most, more than the balance. The lesson's own example shows the balance can matter as much: the mortgage costs far more interest in total than the card. Both now say the rate decides what each euro borrowed costs, and the balance and the time it runs decide the total."
 localRules: [tax, borrowing]
 level: "discovery"
 primaryPersona: "eva"
@@ -32,8 +34,8 @@ relatedSlugs: ["what-is-net-worth", "owning-things-jointly", "assets", "how-to-c
 faq:
   - question: "What is a liability?"
     answer: "A liability is any financial obligation you owe to someone else, usually money borrowed with interest. Common liabilities include a mortgage, student loans, a car loan, credit card balances, and personal loans from banks or individuals. Every liability reduces your net worth by its full outstanding balance. On a net worth statement, you list each debt at the amount still owed (the remaining principal), not the monthly payment. Liabilities are the other side of the equation from assets: what you own minus what you owe equals your net worth, so debt directly offsets the value of what you have built."
-  - question: "Why does the interest rate matter more than the balance?"
-    answer: "Because the rate determines how expensive a debt becomes over time, not just how big it looks today. A €200,000 mortgage at 3.5% costs roughly €100,000 in interest over 25 years, but it buys an asset that may appreciate while you build equity. A €3,000 credit card balance at 22%, paid only at the minimum, can cost more in interest than the original purchases, meaning you pay for them twice; that assumes a minimum of 1% of the balance plus interest, and a card with a higher minimum costs much less. Same act of borrowing, wildly different outcomes. Two debts of identical size can be worlds apart in danger depending purely on the rate attached to them."
+  - question: "Why does the interest rate matter, not only the balance?"
+    answer: "Because the rate determines what each euro borrowed costs over time, not just how big the debt looks today. A €200,000 mortgage at 3.5% costs roughly €100,000 in interest over 25 years, but it buys an asset that may appreciate while you build equity. A €3,000 credit card balance at 22%, paid only at the minimum, can cost more in interest than the original purchases, meaning you pay for them twice; that assumes a minimum of 1% of the balance plus interest, and a card with a higher minimum costs much less. Same act of borrowing, wildly different outcomes. The rate decides what each euro borrowed costs; the balance and how long the debt runs decide the total, which is why the larger mortgage still costs more interest in euros than the card."
   - question: "How do I tell good debt from bad debt?"
     answer: "Good-versus-bad labels oversimplify, so many people use three questions instead. First, what is the interest rate? In low-inflation economies, anything above roughly 8 to 10% after tax is usually treated as expensive, and many people pay it down quickly; in higher-inflation countries, the rate is weighed against local inflation, income growth and after-tax returns instead. Second, what did the debt buy? Borrowing for something that appreciates, like education or a home, has a different character than borrowing for consumption, like a holiday or a dinner. Third, can you comfortably make the payments? Even low-interest debt becomes a problem if it eats too much of your monthly cash flow. The answers tell you how worried to be far better than any label."
   - question: "Should I pay off debt or invest first?"
@@ -56,15 +58,15 @@ Common liabilities:
 - **Credit card balances**: revolving debt, often at high interest
 - **Personal loans**: borrowed money from banks or individuals
 
-## Why the interest rate matters more than the balance?
+## Why the interest rate, not only the balance, decides what a debt costs
 
-Not all liabilities are equally dangerous. The interest rate determines how expensive a debt is over time.
+Not all liabilities are equally dangerous. The interest rate sets what each euro borrowed costs, year after year.
 
 A mortgage at 3.5% on €200,000 costs roughly €100,000 in interest over 25 years. That's significant, but the home may appreciate and you're building equity.
 
 A credit card at 22% on a €3,000 balance, if you only make minimum payments, can cost more than the original amount in interest alone. That assumes a minimum of 1% of the balance plus that month's interest, or €25 if higher: about €4,400 of interest over roughly 15 years. Minimum rules differ by card and country, and a higher minimum costs much less. You pay for your purchases twice: once at the register, once to the bank.
 
-The same concept: borrowing money but with wildly different outcomes. The interest rate is the difference.
+The same concept: borrowing money but with wildly different outcomes. The rate sets what each euro borrowed costs a year; the balance and how long the debt runs set the total. That is why the mortgage costs more interest in euros, while the card costs far more for every euro borrowed.
 
 ## A framework for evaluating debt
 

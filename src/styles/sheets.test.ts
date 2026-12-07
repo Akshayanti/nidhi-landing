@@ -36,9 +36,12 @@ const PARTS = {
     files: [
       /^components\/(LearnHome\.astro|LearningPath\.tsx)$/,
       /^layouts\/(BlogIndex|LevelPage)\.astro$/,
-      /^components\/pages\/(TagPage|InclusiveFinancesPage)\.astro$/,
+      /^components\/pages\/(TagPage|InclusiveFinancesPage|LessonFinderPage)\.astro$/,
     ],
-    pages: ['layouts/BlogIndex.astro', 'layouts/LevelPage.astro', 'components/pages/TagPage.astro', 'components/pages/InclusiveFinancesPage.astro'],
+    pages: [
+      'layouts/BlogIndex.astro', 'layouts/LevelPage.astro', 'components/pages/TagPage.astro', 'components/pages/InclusiveFinancesPage.astro',
+      'components/pages/LessonFinderPage.astro',
+    ],
   },
 } as const;
 

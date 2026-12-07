@@ -6,7 +6,7 @@ import type { PathPost } from './learnPosts.ts';
 const { assertNoLevelSlug, topicGroups } = await import('./learnPosts.ts');
 
 const post = (id: string, level: PathPost['level'], tags: string[], onPath = true): PathPost => ({
-  id, title: id, description: '', pubDate: '2026-01-01T00:00:00.000Z', level, readingTime: 5, tags,
+  id, title: id, description: '', pubDate: '2026-01-01T00:00:00.000Z', level, readingTime: 5, tags, covers: [],
   isNew: false, href: `/blog/${id}/`, ...(onPath ? { pathLevel: level } : {}),
 });
 
@@ -50,7 +50,7 @@ describe('lesson slugs and level pages', () => {
   it('a lesson cannot take a level page\'s address', () => {
     assert.doesNotThrow(() => assertNoLevelSlug(['compound-growth', 'building-an-emergency-fund']));
     for (const level of ['discovery', 'building', 'psychology', 'optimizing', 'mastery']) {
-      assert.throws(() => assertNoLevelSlug(['compound-growth', level]), new RegExp(`taken by the level page /blog/${level}/`));
+      assert.throws(() => assertNoLevelSlug(['compound-growth', level]), new RegExp(`taken by the page /blog/${level}/`));
     }
   });
 });

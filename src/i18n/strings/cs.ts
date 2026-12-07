@@ -1150,7 +1150,7 @@ export const cs: Dict = {
     lessons: {
       heading: 'Pochopte myšlenku, s lekcemi zdarma',
       body: 'Krátké lekce pro jakoukoli zemi. Cesta 1 nepředpokládá žádné předchozí znalosti.',
-      helperLink: 'Nevíte? Odpovězte na dvě otázky',
+      finderLink: 'Nevíte? Najděte lekce k tomu, co potřebujete',
       routeN: 'Cesta {n}: ',
       foot: 'Zobrazit všechny lekce',
       /** A route whose lessons are still scheduled: shown, not linked. */
