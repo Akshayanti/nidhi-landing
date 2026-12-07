@@ -1262,6 +1262,23 @@
   overflow-wrap: anywhere;
 }
 
+/* The breadcrumb back to the lessons: a tap height like the guides' crumbs,
+   24 px everywhere and 44 px on phones. */
+.learn-tool .crumbs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  vertical-align: middle;
+}
+
+@media (width < 640px) {
+  .learn-tool .crumbs a {
+    min-height: 44px;
+  }
+}
+
 .learn-tool [hidden] {
   display: none !important;
 }
