@@ -23,9 +23,11 @@ import {
   fixedPeriodFault,
   missingRateChangeFields,
   pointsCostAboveFee,
+  PENALTY_MONTH,
+  penaltyMonthFault,
 } from './inputs.ts';
 import { canonicalLumpSums, decodeFromQueryString, makeDefaultVendor, type VendorInput } from './url.ts';
-import { AMOUNT_UNREADABLE, INITIAL_FIXED_MONTHS, PAYMENT_UNREADABLE, RATE_NEVER_CHANGES, pointsBreakEven } from './math.ts';
+import { AMOUNT_UNREADABLE, INITIAL_FIXED_MONTHS, PAYMENT_UNREADABLE, RATE_NEVER_CHANGES, TERM_WHOLE, pointsBreakEven } from './math.ts';
 
 /** Compose a fully-populated VendorInput by spreading the slot-0 default
  *  and overriding the fields we care about. Keeps each test focused. */
@@ -272,6 +274,24 @@ describe('buildAdvancedFields', () => {
 // ---------------------------------------------------------------------------
 
 describe('computeFromInput', () => {
+  it('says a term or a last penalty month with part of a month in it, never rounding it to one nobody typed (#930)', () => {
+    for (const termMonths of ['36.6', '1.5', '360.4']) assert.equal(computeFromInput(vendor({ termMonths }), 'EUR').error, TERM_WHOLE, termMonths);
+    // Under one month is no term at all, said as that.
+    assert.equal(computeFromInput(vendor({ termMonths: '0.5' }), 'EUR').error, 'Enter a term of at least one month.');
+    // The penalty's month is refused even with no penalty: the box says something nobody can mean, and
+    // "clear the box" gets the reader on (Stephanie, #930). Zero or empty is no penalty.
+    for (const prepayPenaltyPct of ['', '0', '2']) {
+      const v = vendor({ prepayPenaltyPct, prepayPenaltyUntilMonth: '11.5' });
+      assert.ok(penaltyMonthFault(v), prepayPenaltyPct);
+      assert.equal(computeFromInput(v, 'EUR').error, PENALTY_MONTH, prepayPenaltyPct);
+    }
+    for (const prepayPenaltyUntilMonth of ['', '0', '12']) {
+      assert.equal(penaltyMonthFault(vendor({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth })), false, prepayPenaltyUntilMonth);
+    }
+    // Whole months, as typed: 12 is month 12.
+    assert.equal(computeFromInput(vendor({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '12' }), 'EUR').error, undefined);
+  });
+
   it('says an amount or payment that is not a number could not be read, and an empty one is asked for (#898)', () => {
     for (const bad of ['abc', '1,234\u066B5', 'NaN']) {
       assert.equal(computeFromInput(vendor({ principal: bad }), 'EUR').error, AMOUNT_UNREADABLE, bad);

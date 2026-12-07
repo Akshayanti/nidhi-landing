@@ -253,6 +253,18 @@ describe('sheetNames, case by case', () => {
     assert.deepEqual(sheetNames([`${'a'.repeat(29)}${emoji}b`]), [`${'a'.repeat(29)}${emoji}`]);
   });
 
+  it('never starts or ends a name in an apostrophe, whatever spaces lie between them (#930 council)', () => {
+    assert.deepEqual(sheetNames(["' 'A", "B ' '", " ' ' "]), ['A', 'B', 'Sheet 3']);
+  });
+
+  it('never ends a name in an apostrophe or a space that the cut left there (#930 council)', () => {
+    // Cut before the B, these would end "A'" and "A ", and the second again before its suffix.
+    assert.deepEqual(
+      sheetNames([`${'A'.repeat(30)}'B`, `${'A'.repeat(30)}'C`, `${'A'.repeat(30)} D`, `${'A'.repeat(30)}''x`]),
+      ['A'.repeat(30), `${'A'.repeat(27)} (2)`, `${'A'.repeat(27)} (3)`, `${'A'.repeat(27)} (4)`],
+    );
+  });
+
   it('counts repeats upwards: (2), (3)', () => {
     assert.deepEqual(sheetNames(['Plan', 'plan', 'PLAN']), ['Plan', 'plan (2)', 'PLAN (3)']);
   });

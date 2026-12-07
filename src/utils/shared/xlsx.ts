@@ -166,11 +166,16 @@ export function sheetNames(names: string[]): string[] {
   const used = new Set<string>();
   return names.map((raw, i) => {
     let base = raw.replace(INVALID_XML, '').replace(/[[\]:*?/\\]/g, ' ').replace(/\s+/g, ' ').trim();
-    base = base.replace(/^'+|'+$/g, '').trim() || `Sheet ${i + 1}`;
-    let name = cut(base, 31).trim();
+    // Apostrophes and spaces together: "' 'A" stripped of one, then the other, still began with one (#930 council).
+    base = base.replace(/^['\s]+|['\s]+$/g, '') || `Sheet ${i + 1}`;
+    // The cut can leave an apostrophe or a space at the end ("AAA…A'B" cut
+    // before the B): both come off again, so the name never ends in one (#930
+    // council). The first character is neither, so something is always left.
+    const fit = (max: number) => cut(base, max).replace(/['\s]+$/, '');
+    let name = fit(31);
     for (let k = 2; used.has(name.toLowerCase()); k++) {
       const suffix = ` (${k})`;
-      name = cut(base, 31 - suffix.length).trim() + suffix;
+      name = fit(31 - suffix.length) + suffix;
     }
     used.add(name.toLowerCase());
     return name;

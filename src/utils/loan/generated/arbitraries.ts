@@ -144,9 +144,10 @@ export const box = fc.oneof(
 
 /** An offer's name: any text a reader may type, up to what a link carries, never empty. */
 export const name = fc.oneof(
-  { weight: 9, arbitrary: fc.string({ unit: fc.constantFrom('A', 'z', '7', ' ', '~', '&', '#', '%', '=', ';', ':', '+', '/', '?', 'é', 'ब', '्', '😀', '·', '"'), minLength: 1, maxLength: 40 }) },
-  // Names that run to the 31 characters a sheet name may have, with a character of two halves where it is cut.
-  { weight: 1, arbitrary: fc.tuple(fc.integer({ min: 28, max: 32 }), fc.constantFrom('😀', 'é', 'ब्', '')).map(([n, c]) => `${'A'.repeat(n)}${c}B`) },
+  { weight: 9, arbitrary: fc.string({ unit: fc.constantFrom('A', 'z', '7', ' ', '~', '&', '#', '%', '=', ';', ':', '+', '/', '?', 'é', 'ब', '्', '😀', '·', '"', "'"), minLength: 1, maxLength: 40 }) },
+  // Names that run to the 31 characters a sheet name may have, with a character of two halves, an apostrophe
+  // or a space where it is cut.
+  { weight: 1, arbitrary: fc.tuple(fc.integer({ min: 28, max: 32 }), fc.constantFrom('😀', 'é', 'ब्', '', "'", ' ', "''")).map(([n, c]) => `${'A'.repeat(n)}${c}B`) },
 );
 
 /** A lump-sum list as the box holds it: "12:5000;36:3000.5". */

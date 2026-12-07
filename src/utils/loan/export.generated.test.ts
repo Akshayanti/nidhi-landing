@@ -180,7 +180,7 @@ describe('the file written from any comparison', () => {
     assert.equal(names.length, sheets.length);
     assert.equal(new Set(names.map((s) => s.toLowerCase())).size, names.length, JSON.stringify(names));
     for (const name of names) {
-      assert.ok(name.length >= 1 && name.length <= 31 && !/[[\]:*?/\\]/.test(name) && !/^'|'$/.test(name), JSON.stringify(name));
+      assert.ok(name.length >= 1 && name.length <= 31 && !/[[\]:*?/\\]/.test(name) && !/^['\s]|['\s]$/.test(name), JSON.stringify(name));
       // Whole characters only: half of a pair of surrogates is not text, and the file would not open.
       assert.ok(name.isWellFormed(), JSON.stringify(name));
     }
@@ -189,8 +189,9 @@ describe('the file written from any comparison', () => {
 });
 
 describe('offers named alike up to the 31 characters a sheet name may have', () => {
-  // Every name on the edge of the cut: a run of one letter, then nothing, a character of two halves, or a letter.
-  const edgeName = fc.tuple(fc.integer({ min: 29, max: 31 }), fc.constantFrom('', '😀', 'B', '😀B', 'é')).map(([n, tail]) => `${'A'.repeat(n)}${tail}`);
+  // Every name on the edge of the cut: a run of one letter, then nothing, a character of two halves, a letter,
+  // or an apostrophe or a space the cut could leave at the end.
+  const edgeName = fc.tuple(fc.integer({ min: 29, max: 31 }), fc.constantFrom('', '😀', 'B', '😀B', 'é', "'B", ' B', "''B")).map(([n, tail]) => `${'A'.repeat(n)}${tail}`);
   const alike: fc.Arbitrary<Shown> = fc.tuple(fc.array(fc.tuple(readableVendor, edgeName), { minLength: 2, maxLength: 5 }), fc.constantFrom('EUR', 'JPY'))
     .map(([pairs, currency]) => {
       const vendors = pairs.map(([v, n]) => ({ ...v, name: n, modeKind: 'term' as const, rateKind: 'fixed' as const, pointsCostMajor: '0', lumpSumsEncoded: '' }));
@@ -203,16 +204,77 @@ describe('offers named alike up to the 31 characters a sheet name may have', () 
     const names = [...workbook.matchAll(/<sheet name="([^"]*)"/g)].map((m) => m[1]);
     assert.equal(names.length, sheets.length);
     assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, JSON.stringify(names));
-    for (const name of names) assert.ok(name.isWellFormed() && name.length <= 31, JSON.stringify(name));
+    for (const name of names) assert.ok(name.isWellFormed() && name.length <= 31 && !/['\s]$/.test(name), JSON.stringify(name));
   });
 });
 
 describe('the printed report of any comparison', () => {
+  const label = (cell: Cell | undefined) => (typeof cell === 'object' && cell !== null && 't' in cell ? cell.t : cell);
+  const isNumber = (cell: Cell | undefined) => numberOf(cell) !== null;
+  // What the report may print where a loan that is not paid off has no figure.
+  const inWords = new Set<unknown>([island.results.notPaidOff, island.results.beyondLimit, island.results.noFiniteTotal, island.results.notAvailable]);
+
   property('gives the comparison and what was entered as the spreadsheet does, and each balance from the amount lent', 9734, [shown, fc.array(fc.constantFrom('One line.', 'Another.'), { minLength: 1, maxLength: 3 })], (e, answer) => {
     const names = e.vendors.map((v) => v.name);
     const report = loanReport({ island, common, currency: e.currency, vendors: e.vendors, results: e.results, names, answer });
     assert.equal(report.currency, e.currency);
     assert.deepEqual(report.answer, answer);
+    // The sheets the properties above check against the engine, cell by cell.
+    const [, summary, inputs] = sheetsOf(e);
+
+    // What was entered: the inputs sheet, every row that holds anything past its label, cell for cell.
+    const holdsSomething = (row: Cell[]) => row.slice(1).some((cell) => !(cell === null || cell === '' || numberOf(cell) === 0));
+    assert.ok(report.entered !== null);
+    assert.deepEqual(report.entered.head, inputs.rows[0].map(label));
+    assert.deepEqual(report.entered.rows, inputs.rows.slice(1).filter(holdsSomething));
+
+    // The comparison. The sheet's header says whether payments change (four payment columns, not one) and
+    // whether there are notes (a last column): on paper the notes are lines under the table, and the later
+    // payments a second table.
+    const head = summary.rows[0].map(label);
+    const noted = head[head.length - 1] === x.notes;
+    // Name, the payment (one column or four), months, interest, fees, penalty, total, APR, worked out.
+    const later = head.length - (noted ? 1 : 0) === 12;
+    const columns = (row: Cell[]) => {
+      const kept = noted ? row.slice(0, -1) : row;
+      return later ? [kept[0], kept[1], ...kept.slice(5)] : kept;
+    };
+    const tables = report.tables;
+    assert.equal(tables.length, later ? 2 : 1);
+    const [first] = tables;
+    assert.equal(first.caption, island.delta.heading);
+    const wantHead = columns(summary.rows[0]).map(label);
+    // The APR's basis is a line under the table, not part of its heading.
+    wantHead[wantHead.length - 2] = x.aprPct;
+    assert.deepEqual(first.head, wantHead);
+    assert.equal(first.rows.length, e.vendors.length);
+    first.rows.forEach((row, i) => {
+      const want = columns(summary.rows[i + 1]);
+      assert.equal(row.length, want.length, names[i]);
+      assert.equal(row[0], names[i]);
+      row.forEach((cell, k) => {
+        // Every figure is the sheet's own; where the sheet has none, a loan not paid off says why in words.
+        if (isNumber(want[k]) || want[k] !== null) assert.deepEqual(cell, want[k], `${names[i]}, column ${k}`);
+        else if (cell !== null) assert.ok(inWords.has(cell) && isNotPaidOff(e.results[i]), `${names[i]}, column ${k}: ${JSON.stringify(cell)}`);
+      });
+    });
+    const notes = ([] as string[]).concat(first.note ?? []);
+    assert.deepEqual(notes.slice(0, 2), [island.delta.aprNote, x.schedulesNote]);
+    // A note for each offer whose card has one, after its name.
+    e.results.forEach((r, i) => {
+      const has = ok(r) && r.warnings.length > 0;
+      if (has) assert.ok(notes.slice(2).some((line) => line.startsWith(`${names[i]}: `)), names[i]);
+    });
+    assert.equal(noted, e.results.some((r) => ok(r) && r.warnings.length > 0));
+    if (later) {
+      // The payments by period, for the offers that were worked out: the sheet's four payment cells.
+      const payments = tables[1];
+      assert.equal(payments.caption, island.delta.monthlyPayment);
+      assert.deepEqual(payments.head, summary.rows[0].slice(0, 5).map(label));
+      const workedRows = summary.rows.slice(1).filter((_, i) => ok(e.results[i]));
+      assert.deepEqual(payments.rows, workedRows.map((row) => row.slice(0, 5)));
+    }
+
     const worked = e.results.map((r, i) => [r, i] as const).filter(([r]) => ok(r));
     if (worked.length === 0) { assert.equal(report.chart, null); return; }
     assert.ok(report.chart?.kind === 'lines');
@@ -230,10 +292,6 @@ describe('the printed report of any comparison', () => {
       }
       if (!isNotPaidOff(r)) assert.equal(s.points[s.points.length - 1].y, 0);
     });
-    // The comparison: a row for each offer, named as the page names them. A table of the payments by
-    // period, when a payment changes, lists only the offers that were worked out.
-    const [first, ...rest] = report.tables;
-    assert.deepEqual(first.rows.map((row) => row[0]), names);
-    for (const table of rest) assert.deepEqual(table.rows.map((row) => row[0]), worked.map(([, i]) => names[i]));
   });
 });
+
