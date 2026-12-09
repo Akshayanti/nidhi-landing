@@ -114,7 +114,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   'github-slugger': '^2.0.0',
   // The test browser of the component tests (test/dom.ts). Pinned exactly.
   jsdom: '31.0.1',
-  puppeteer: '^25.19.0',
+  puppeteer: '^26.0.0',
   // Imported by scripts/render-logo-with-url.mjs. It was there only because
   // astro lists it as optional, so an astro update could have removed it.
   sharp: '^0.35.6',
@@ -205,11 +205,11 @@ describe('package.json: dependencies snapshot', () => {
     // (npm ls qs minimatch), and never add one without a reason here.
     //   qs 6.16.1: typed-rest-client 2.3 pins 6.15.1 (GHSA advisories on
     //     qs.stringify crashes).
-    //   minimatch 11.0.9: Stryker pins ~10.2.4, and only 11.0.1 and later
+    //   minimatch 11.0.10: Stryker pins ~10.2.4, and only 11.0.1 and later
     //     fix the pattern-expansion denial of service.
     //   glob 14.0.6: the tap runner pins 13, and only 14.0.2 and later fix
     //     the AbortSignal cancellation bypass (GHSA-3g3m-2fjr-6pw4).
-    const pins = { qs: '6.16.1', minimatch: '11.0.9', glob: '14.0.6' };
+    const pins = { qs: '6.16.1', minimatch: '11.0.10', glob: '14.0.6' };
     assert.deepEqual(pkg.overrides ?? {}, { '@stryker-mutator/core': pins, '@stryker-mutator/tap-runner': pins });
   });
 
