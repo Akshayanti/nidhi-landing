@@ -450,6 +450,17 @@ describe('buildScheduleAdvanced: a loan with a term ends on it', () => {
     assert.deepEqual([byPayment.schedule.length, byPayment.largeLastMonth], [4, undefined]);
   });
 
+  it('measures the last payment against what the months before it paid, also when it is worked out again in the last month', () => {
+    // 361.79 at 1.00 a month over 360 months, worked out again after month 359: the last payment is
+    // the 2.79 left, more than twice the 1.00 of every other month (council, #998).
+    const lastMonth: RateSpec = { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 359, subsequentAnnualRate: 0 };
+    const r = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: lastMonth, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual([r.schedule.length, r.schedule[359].payment, r.largeLastMonth], [360, 279, 360]);
+    // Worked out again a month sooner, 1.90 is paid twice: that is the usual payment, and the last is no more.
+    const sooner = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: { ...lastMonth, initialMonths: 358 }, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual([sooner.schedule[358].payment, sooner.schedule[359].payment, sooner.largeLastMonth], [190, 189, undefined]);
+  });
+
   it('with the payment kept at a change of rate, the term\'s last month closes the loan only when less than a payment is left', () => {
     // 1,000 at 100 a month, no interest, the "rate" changing to 1% a month after month 2, over a term of 4.
     const kept: RateSpec = { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 2, subsequentAnnualRate: 0.12, keeps: 'payment' };

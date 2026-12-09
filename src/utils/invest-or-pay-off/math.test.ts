@@ -634,7 +634,16 @@ describe('a debt its first payment clears', () => {
         assert.equal(r.payoffMonthB, 1);
         assert.deepEqual([r.diff.p10, r.diff.p50, r.diff.p90, r.bAhead], [0, 0, 0, 0], `${horizon} at ${ownReturn}`);
         assert.deepEqual(r.b, r.a);
+        assert.equal(r.onePath, 'cleared-at-once');
       }
     }
+    // With no extra money that is the reason given, also when the first payment clears the debt; otherwise none is.
+    assert.equal(compare({ ...debt, extra: 0 }, { paths: 5 }).onePath, 'no-extra');
+    assert.equal(compare({ ...debt, balance: 5000 }, { paths: 5 }).onePath, undefined);
+    // A first payment that leaves under a hundredth of a cent, which the schedule then calls paid, is not
+    // such a debt: the extra money pays that remainder, so the two paths are worked out apart (council).
+    const dust = compare({ ...debt, balance: 0.01, debtRate: 0.06, payment: 0.01, extra: 0.01 }, { paths: 5 });
+    assert.deepEqual([dust.payoffMonthB, dust.onePath], [1, undefined]);
+    assert.ok(dust.b.p50 > dust.a.p50);
   });
 });

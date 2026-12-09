@@ -12,6 +12,7 @@ metadata:
 - The balance chart has a slider and step buttons; the read-out card goes under the controls for slider and button picks and is scrolled into view only as far as needed (`readoutNeedsScroll` in `src/utils/shared/chartReveal.ts`, counting scroll-padding and the cookie notice).
 - On phones the chart only scrubs on tap (`useChartPointer(..., scrub)` in `ChartReadout.tsx`: loan passes false, Monte Carlo passes a narrow-screen flag). The sticky y-axis copy (`.lc-yPin`) takes about half the width at 400%/320: owner's design.
 - At large text the header is not sticky, so `element.focus()` after an artificial scroll can leave a control under the cookie notice (focus scroll ignores scroll-padding-bottom): not the tool's doing.
+- The `lastPayment` note (#1000, Dec 9, 2026) fires when the rounded-down payment leaves owed more than a payment by the term's end: driven by a SMALL payment over a long term (1000 at 6.5% over 480 months: last 16.47 vs 5.85), not only by a high rate. Copy blaming "a high rate" misleads; kept-payment hybrids are exempt by design.
 - Spreadsheet lump sums over 32,767 characters continue in rows with an empty label: accepted.
 
 **Inflation** (`InflationCalculator.tsx`, `inflation.ts`)

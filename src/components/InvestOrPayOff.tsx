@@ -695,7 +695,8 @@ export function resultLines(exact: Result, strings: Strings, locale: string, mon
   const even = exact.diff.p10 === 0 && exact.diff.p90 === 0;
   return [
     t(s.on, { when }),
-    even ? s.shareEven : t(s.share, { invest: investAhead, payoff: 100 - investAhead }),
+    // Level for one of two reasons, and the sentence names the one that applies.
+    even ? (exact.onePath === 'cleared-at-once' ? s.shareEvenFirstPayment : s.shareEven) : t(s.share, { invest: investAhead, payoff: 100 - investAhead }),
     gapSentence(r.diff, s.gap, money),
     t(s.avoided, { amount: money(r.interestAvoided), today: money(todayAt === 'end' ? r.interestAvoidedTodayAtEnd : r.interestAvoidedToday) }),
   ];

@@ -154,6 +154,12 @@ export interface Result {
   /** Months until the debt is paid in each path, counted from today. */
   payoffMonthA: number;
   payoffMonthB: number;
+  /**
+   * Why both choices are one path, when they are: there is no extra money, or
+   * the first required payment clears the debt and leaves the extra money
+   * nothing to pay off. The page says which.
+   */
+  onePath?: 'no-extra' | 'cleared-at-once';
   /** The comparison date, in months from today. */
   months: number;
   /** Net wealth on the comparison date, today's money. */
@@ -362,11 +368,17 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   const payoffMonthB = schedule(i, 0).payoffMonth;
   const months = payoffMonthA + HORIZON_EXTRA_MONTHS[i.horizon];
   const A = schedule(i, i.extra, months);
+  // Whether the first required payment pays the whole debt with its first
+  // month's interest, worked out as `schedule` does. A debt that month leaves
+  // under a hundredth of a cent of, which `schedule` then calls paid, is not
+  // one: there the extra money still pays that remainder (council, #998).
+  const firstCharge = i.balance * (i.debtRate / 100 / 12);
+  const clearedAtOnce = payoffMonthB === 1 && i.payment >= i.balance + firstCharge;
   // A debt its first required payment clears leaves the extra money nothing
   // to do: both choices are one path, so they share one schedule. Worked out
   // apart, the same sums added in another order differed in the last digit,
   // and that dust counted every scenario as "investing ahead" (#998 review).
-  const B = payoffMonthB === 1 ? A : schedule(i, 0, months, i.extra);
+  const B = clearedAtOnce ? A : schedule(i, 0, months, i.extra);
 
   const sum = (a: Float64Array) => a.reduce((s, v) => s + v, 0);
   const keepRelief = 1 - i.relief / 100;
@@ -441,6 +453,7 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   return {
     payoffMonthA,
     payoffMonthB,
+    ...(i.extra === 0 ? { onePath: 'no-extra' as const } : clearedAtOnce ? { onePath: 'cleared-at-once' as const } : {}),
     months,
     a: percentilesOf(netA),
     b: percentilesOf(netB),

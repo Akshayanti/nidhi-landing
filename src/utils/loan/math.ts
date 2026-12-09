@@ -342,8 +342,10 @@ export const APR_LIMIT = `No APR: the required payments alone do not repay this 
 /**
  * The note for a loan whose last payment, in the term's last month, is more
  * than twice the usual one (#1000): the payment is rounded to the minor unit,
- * and over a long term, above all at a high rate, what the rounding leaves
- * owed grows into more than a payment. The term's last payment clears it.
+ * and over a long term, above all with a small payment, what the rounding
+ * leaves owed each month adds up, with its interest, to more than a payment
+ * (1,000.00 at 6.5% over 480 months ends on 16.47 against 5.85). The term's
+ * last payment clears it.
  * No amount is named: the schedule shows it.
  */
 export function lastPaymentNote(month: number): string {
@@ -516,7 +518,8 @@ export function buildScheduleAdvanced(spec: {
    * last payment can be a few cents too much); a lender puts that difference
    * into the final payment, and so does this. Without it a 360-month loan
    * runs to a 361st payment of a few cents in about half of all cases.
-   * It applies while the difference is smaller than one scheduled payment.
+   * Whatever is left is cleared, however much (#1000); with a payment kept
+   * at a change of rate, only while it is smaller than one scheduled payment.
    * Not set for a loan entered by its payment, which has no term to end on.
    */
   endsAtTerm?: boolean;
@@ -590,6 +593,10 @@ export function buildScheduleAdvanced(spec: {
   const schedule: AmortizationRow[] = [];
   let balance = principalMinor;
   let currentPayment = spec.basePaymentMinor;
+  // What the months before the last one pay, for the note on a far larger
+  // last payment: the scheduled payment, or the one worked out again at the
+  // change of rate when more than the last month is left to pay it in.
+  let usualPayment = spec.basePaymentMinor;
   let recastApplied = false;
   let recastPaymentMinor: number | undefined;
   const keepsPayment = spec.rateSpec.kind === 'hybrid' && spec.rateSpec.keeps === 'payment';
@@ -625,6 +632,7 @@ export function buildScheduleAdvanced(spec: {
       // Stryker disable next-line BooleanLiteral: equivalent. The recast runs only in the month after the fixed period, which comes once, so whether it was marked as applied is never asked again.
       recastApplied = true;
       recastPaymentMinor = currentPayment;
+      if (remainingMonths > 1) usualPayment = currentPayment;
       if (spec.rateSpec.subsequentAnnualRate > 0) {
         const monthsInterest = monthlyInterestMinor(balance, spec.rateSpec.subsequentAnnualRate);
         if (currentPayment + extraMonthlyMinor <= monthsInterest) {
@@ -657,9 +665,9 @@ export function buildScheduleAdvanced(spec: {
 
     // A term is the date the loan ends: what is still owed in its last month
     // is due then, whatever it comes to (#1000; Jan). Usually that is within
-    // a unit or two of the scheduled payment. Over a very long term, above
-    // all at a very high rate, the half unit the payment was rounded by grows
-    // into several payments, which used to be left to run on past the term
+    // a unit or two of the scheduled payment. Over a very long term, with a
+    // small payment or at a very high rate, the part of a unit the payment was
+    // rounded down by adds up to several payments, which used to be left to run on past the term
     // (#925): a note then says the last payment is far larger. A kept payment
     // is the exception: there the term moves by design, and its last month
     // closes the loan only when less than one more payment would be left.
@@ -671,7 +679,7 @@ export function buildScheduleAdvanced(spec: {
       principal = balance;
       payment = principal + interest;
       balance = 0;
-      if (payment > 2 * (currentPayment + extraMonthlyMinor)) largeLastMonth = month;
+      if (payment > 2 * (usualPayment + extraMonthlyMinor)) largeLastMonth = month;
     } else {
       // A kept payment that no longer covers the interest lets the balance
       // grow. Past the largest whole number a double holds exactly, its rows

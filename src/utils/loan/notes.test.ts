@@ -55,7 +55,7 @@ describe('a note the engine writes is shown in the reader\'s language', () => {
 
   it('a last payment more than twice the usual one, with its month put back and no amount (#1000)', () => {
     const raw = lastPaymentNote(480);
-    assert.ok(engineNote(raw, en).startsWith('The last payment, in month 480, is more than twice the usual payment.'));
+    assert.ok(engineNote(raw, en).startsWith('The last payment, in month 480, is more than twice the monthly payment.'));
     for (const [lang, notes] of Object.entries(ALL)) {
       const shown = engineNote(raw, notes);
       assert.equal(shown, notes.lastPayment.replace('{month}', '480'), lang);
