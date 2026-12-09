@@ -130,7 +130,7 @@ export const monteCarloEn = {
       "Comparing a cautious and an optimistic return setting for the same plan.",
     ],
     plannerPoints: [
-      "Every account will be projected together, each in its own currency, not as one pot.",
+      "Every account will be projected together, each with its own growth, not as one pot.",
       "It will show the year your savings could cover your spending, under assumptions you enter.",
     ],
     how: {
@@ -540,7 +540,7 @@ export const monteCarloHi: typeof monteCarloEn = {
       "एक ही योजना के लिए सतर्क और आशावादी रिटर्न सेटिंग की तुलना करना।",
     ],
     plannerPoints: [
-      "आपके सारे खाते, हर एक अपनी मुद्रा में, एक साथ आगे के हिसाब में होंगे, एक रकम की तरह नहीं।",
+      "आपके सारे खाते, हर एक अपनी बढ़त के साथ, एक साथ आगे के हिसाब में होंगे, एक रकम की तरह नहीं।",
       "यह दिखाएगा कि आपकी डाली मान्यताओं पर किस साल से आपकी बचत आपका खर्च उठा सकती है।",
     ],
     how: {
@@ -887,7 +887,7 @@ export const monteCarloEs: typeof monteCarloEn = {
       "Comparar un ajuste de rentabilidad prudente y uno optimista para el mismo plan.",
     ],
     plannerPoints: [
-      "Todas tus cuentas se proyectarán juntas, cada una en su moneda, no como un solo fondo.",
+      "Todas tus cuentas se proyectarán juntas, cada una con su propio crecimiento, no como un solo fondo.",
       "Mostrará el año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
     ],
     how: {
@@ -1236,7 +1236,7 @@ export const monteCarloCs: typeof monteCarloEn = {
       "Porovnat opatrné a optimistické nastavení výnosu pro tentýž plán.",
     ],
     plannerPoints: [
-      "Všechny vaše účty budou promítnuté dohromady, každý ve své měně, ne jako jedna částka.",
+      "Všechny vaše účty budou promítnuté dohromady, každý s vlastním růstem, ne jako jedna částka.",
       "Ukáže rok, kdy by úspory mohly pokrýt vaše výdaje, při předpokladech, které zadáte.",
     ],
     how: {
@@ -1577,7 +1577,7 @@ export const monteCarloMr: typeof monteCarloEn = {
       "एकाच योजनेसाठी सावध आणि आशावादी परताव्याच्या सेटिंगची तुलना करणे.",
     ],
     plannerPoints: [
-      "तुमची सगळी खाती, प्रत्येक आपापल्या चलनात, एकत्र पुढे मोजली जातील, एकाच रकमेसारखी नाहीत.",
+      "तुमची सगळी खाती, प्रत्येक आपापल्या वाढीसह, एकत्र पुढे मोजली जातील, एकाच रकमेसारखी नाहीत.",
       "तुम्ही दिलेल्या गृहीतकांवर तुमची बचत कोणत्या वर्षापासून तुमचा खर्च भागवू शकेल, ते तो दाखवेल.",
     ],
     how: {
