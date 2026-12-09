@@ -523,8 +523,8 @@ export const es: Dict = {
     lead: "Estoy creando un planificador para vidas reales: lo que tienes, debes, ganas y prevés gastar en un solo lugar, en una moneda o en varias, proyectado hacia el futuro con los supuestos a la vista. La beta es gratuita y está previsto que se abra en enero de 2027. El acceso puede abrirse antes, por etapas.",
     inHeading: "Qué incluye el planificador",
     in: {
-      netWorth: "Tu patrimonio neto de hoy, en cada moneda que tienes y cuánto hay en cada una. Después, proyectado años hacia delante, con los supuestos a la vista.",
-      stop: "El año en que tus ahorros podrían cubrir tus gastos con tu tasa de ahorro actual, con los supuestos que indiques, y cuánto más al mes lo acercaría.",
+      netWorth: "Tu patrimonio neto de hoy, en las monedas que elijas, y cuánto hay en cada moneda que tienes. Después, proyectado años hacia delante, con los supuestos a la vista.",
+      stop: "El año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
       whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
       not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
     },
@@ -534,7 +534,7 @@ export const es: Dict = {
       during: "Las funciones de pago son gratuitas durante la beta.",
       freeYear: "Tras el lanzamiento, las funciones de pago siguen siendo gratuitas durante 12 meses.",
       founding: "Después de ese año, puedes conservarlas a un precio de fundador, con facturación anual, fijo mientras mantengas la suscripción.",
-      noCard: "No se pide tarjeta durante la beta ni durante el año gratuito. No se cobra nada automáticamente.",
+      noCard: "No se pide tarjeta durante la beta ni durante el año gratuito. No se cobra nada a menos que decidas suscribirte.",
     },
     whoHeading: "Quién forma parte de la beta",
     who: "Cualquier persona que cree una cuenta mientras la beta está abierta. Durante la beta, las cuentas son solo por invitación y las invitaciones se envían por etapas, así que no todo el mundo podrá crear una enseguida.",
@@ -677,7 +677,7 @@ export const es: Dict = {
     },
     title: 'Privacidad, con franqueza',
     intro:
-      'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras.',
+      'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras. El planificador aún no está en marcha. Lo que este aviso dice sobre cómo el planificador trata los datos se aplicará cuando esté en marcha.',
     // The trailing space is the one before the date.
     updatedLabel: 'Última actualización: ',
     updatedLink: 'ver qué cambió',
@@ -896,7 +896,7 @@ export const es: Dict = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Fráncfort, Alemania; región FRA1, en la UE): aloja la base de datos del planificador, que guarda solo las direcciones de correo que invita alguien con acceso de administración y los registros de invitación descritos en «Cuánto tiempo lo conservamos». Los datos de cuenta los cubre el aviso de privacidad del propio planificador.',
+            ' (Fráncfort, Alemania; región FRA1, en la UE): está previsto que aloje la base de datos del planificador cuando el planificador esté en marcha. Hasta entonces no se guarda nada allí. Esa base de datos guardará solo las direcciones de correo que invita alguien con acceso de administración y los registros de invitación descritos en «Cuánto tiempo lo conservamos». Los datos de cuenta los cubrirá el aviso de privacidad del propio planificador.',
         },
         github: {
           name: 'GitHub Pages',
@@ -945,7 +945,7 @@ export const es: Dict = {
       invites: {
         lead: 'Invitaciones a la beta del planificador:',
         rest:
-          ' si alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guarda tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
+          ' si alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guardará tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Quien tiene acceso de administración puede añadir además una nota breve a la invitación, por ejemplo para quién es; solo la ven quienes administran nidhi, y se elimina con el registro. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
       },
       bounced: {
         lead: 'Correos rebotados o no válidos:',

@@ -635,8 +635,8 @@ export const en = {
     inHeading: "What's in the planner",
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
-      netWorth: "Your net worth today, in every currency you hold, and how much of it sits in each. Then projected years ahead, with the assumptions on screen.",
-      stop: "The year your savings could cover your spending at your current savings rate, under the assumptions you enter, and how much more each month would bring it closer.",
+      netWorth: "Your net worth today, in the currencies you choose, and how much of it sits in each currency you hold. Then projected years ahead, with the assumptions on screen.",
+      stop: "The year your savings could cover your spending, under the assumptions you enter.",
       whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
       not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
     },
@@ -647,7 +647,7 @@ export const en = {
       during: "The paid features are free during the beta.",
       freeYear: "After launch, the paid features stay free for 12 months.",
       founding: "After that year, you can keep them at a founding price, billed yearly, locked for as long as you stay subscribed.",
-      noCard: "No card is asked for during the beta or the free year. Nothing is charged automatically.",
+      noCard: "No card is asked for during the beta or the free year. Nothing is charged unless you choose to subscribe.",
     },
     whoHeading: "Who counts as a beta tester",
     who: "Anyone who creates an account while the beta is open. During the beta, accounts are by invite only, and invites go out in stages, so not everyone can create one straight away.",
@@ -827,7 +827,7 @@ export const en = {
     },
     title: 'Privacy, honestly',
     intro:
-      'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want.',
+      'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want. The planner is not running yet. What this notice says about how the planner handles data applies once it is running.',
     /** The label before the date. The trailing space is the one before `<time>`. */
     updatedLabel: 'Last updated: ',
     updatedLink: 'see what changed',
@@ -1068,7 +1068,7 @@ export const en = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Frankfurt, Germany; region FRA1, in the EU): hosts the planner’s database, which holds only the email addresses an admin invites and the invitation records described under “How long we keep it”. Account data is covered by the planner’s own privacy notice.',
+            ' (Frankfurt, Germany; region FRA1, in the EU): planned to host the planner’s database once the planner is running. Until then nothing is stored there. That database will hold only the email addresses an admin invites and the invitation records described under “How long we keep it”. Account data will be covered by the planner’s own privacy notice.',
         },
         github: {
           name: 'GitHub Pages',
@@ -1119,7 +1119,7 @@ export const en = {
       invites: {
         lead: 'Planner beta invitations:',
         rest:
-          ' if an admin invites you from either list, the planner stores your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
+          ' if an admin invites you from either list, the planner will store your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. An admin may also add a short note to an invitation, such as who it is for; only nidhi admins see it, and it is deleted with the record. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
       },
       bounced: {
         lead: 'Bounced or invalid emails:',

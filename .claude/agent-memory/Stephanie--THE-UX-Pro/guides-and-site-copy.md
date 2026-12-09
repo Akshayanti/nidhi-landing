@@ -27,6 +27,7 @@ metadata:
 - The hi glossary asks for the English in brackets after विनिमय दर, the mr one does not: hi/mr differences there are by design.
 - The cs catalog can hold literal NBSP (invisible) beside escapes: check with `cat -A`.
 - Privacy changelog bullets drafted by coordinators drift into technical words ("percent-encoding", "markup"): suggest plain wording, non-blocking.
-- An unreleased planner described in the present tense is a copy finding; say what it will do.
+- An unreleased planner described in the present tense is a copy finding; say what it will do. When one privacy paragraph moves to "planned", grep the sibling paragraphs (invites, retention) for present tense: Dec 9, 2026 the host went future, invites stayed "stores".
+- Hindi plural "एडमिन देखते हैं" is grammatically masculine; make the note the subject ("एडमिन को दिखती है") when the brief asks for no gender. Marathi plural "-तात" is neutral.
 
 Related: [[numbers-and-amounts]], [[large-text-and-layout]].

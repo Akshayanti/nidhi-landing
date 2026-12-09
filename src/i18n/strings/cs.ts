@@ -498,8 +498,8 @@ export const cs: Dict = {
     lead: "Stavím plánovač pro skutečné životy: co vlastníte, dlužíte, vyděláváte a očekáváte, že utratíte, na jednom místě, v jedné měně i ve více měnách, promítnuté do budoucnosti s viditelnými předpoklady. Beta je zdarma a otevřít se má v lednu 2027. Přístup se může otevírat i dřív, postupně.",
     inHeading: "Co plánovač umí",
     in: {
-      netWorth: "Vaše čisté jmění dnes, v každé měně, kterou držíte, a kolik z něj je v které. Pak výhled na roky dopředu, s předpoklady na očích.",
-      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při dnešní míře úspor a předpokladech, které zadáte, a o kolik víc měsíčně by ho přiblížilo.",
+      netWorth: "Vaše čisté jmění dnes, v měnách, které si zvolíte, a kolik z něj je v každé měně, kterou držíte. Pak výhled na roky dopředu, s předpoklady na očích.",
+      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při předpokladech, které zadáte.",
       whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
       not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
     },
@@ -509,7 +509,7 @@ export const cs: Dict = {
       during: "Placené funkce jsou během bety zdarma.",
       freeYear: "Po spuštění zůstanou placené funkce zdarma ještě 12 měsíců.",
       founding: "Po tomto roce si je můžete ponechat za zakladatelskou cenu s ročním účtováním, pevnou po celou dobu, kdy budete mít předplatné.",
-      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se automaticky neúčtuje.",
+      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se neúčtuje, dokud si nezvolíte předplatné.",
     },
     whoHeading: "Kdo patří do bety",
     who: "Každý, kdo si založí účet, dokud je beta otevřená. Během bety lze účet založit jen na pozvánku a pozvánky se rozesílají postupně, takže si ho nemůže hned založit každý.",
@@ -645,7 +645,7 @@ export const cs: Dict = {
     },
     title: 'Soukromí, upřímně',
     intro:
-      'Krátce: sbíráme co nejméně, nic neprodáváme a to, co o vás máme, si můžete nechat kdykoli smazat.',
+      'Krátce: sbíráme co nejméně, nic neprodáváme a to, co o vás máme, si můžete nechat kdykoli smazat. Plánovač ještě neběží. To, co tyto zásady říkají o tom, jak nakládá s údaji, bude platit, až poběží.',
     updatedLabel: 'Naposledy upraveno: ',
     updatedLink: 'podívejte se, co se změnilo',
     englishIsAuthoritative:
@@ -862,7 +862,7 @@ export const cs: Dict = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Frankfurt, Německo; region FRA1, v EU): hostuje databázi plánovače, která obsahuje jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Údaje o účtu pokrývají vlastní zásady ochrany soukromí plánovače.',
+            ' (Frankfurt, Německo; region FRA1, v EU): má hostovat databázi plánovače, až plánovač poběží. Do té doby se tam nic neukládá. Databáze bude obsahovat jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Na údaje o účtu se budou vztahovat vlastní zásady ochrany soukromí plánovače.',
         },
         github: {
           name: 'GitHub Pages',
@@ -911,7 +911,7 @@ export const cs: Dict = {
       invites: {
         lead: 'Pozvánky do bety plánovače:',
         rest:
-          ' pokud vás někdo s administrátorským přístupem pozve z kterékoli ze dvou listin, plánovač uloží vaši e-mailovou adresu, kdy pozvánka vznikla, kdy vyprší, zda byla odvolána nebo použita a jaký účet ji použil. Záznamy o nepoužitých pozvánkách se mažou 30 dní po vypršení nebo odvolání. Pozvánka bez data konce zůstává, dokud není odvolána nebo použita. Záznamy o použitých pozvánkách se mažou spolu s účtem. Chcete-li je odstranit dříve, napište na hello@nidhi.today: týká se to záznamu v tabulce i záznamu v plánovači.',
+          ' pokud vás někdo s administrátorským přístupem pozve z kterékoli ze dvou listin, plánovač uloží vaši e-mailovou adresu, kdy pozvánka vznikla, kdy vyprší, zda byla odvolána nebo použita a jaký účet ji použil. Někdo s administrátorským přístupem může k pozvánce přidat i krátkou poznámku, například pro koho je; vidí ji jen lidé s administrátorským přístupem a maže se spolu se záznamem. Záznamy o nepoužitých pozvánkách se mažou 30 dní po vypršení nebo odvolání. Pozvánka bez data konce zůstává, dokud není odvolána nebo použita. Záznamy o použitých pozvánkách se mažou spolu s účtem. Chcete-li je odstranit dříve, napište na hello@nidhi.today: týká se to záznamu v tabulce i záznamu v plánovači.',
       },
       bounced: {
         lead: 'Nedoručitelné nebo neplatné e-maily:',
