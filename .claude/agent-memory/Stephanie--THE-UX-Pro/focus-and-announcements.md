@@ -18,6 +18,7 @@ metadata:
 
 - **Focus to a block below the question scrolls the question away.** Level check (Dec 6, 2026): focusing the explanation with `scrollIntoView({block:'start'})` put the legend ~300 px and the chosen answer ~200 px above the viewport at 375 and 1280. Scroll the fieldset/card start into view, focus the target with `preventScroll`. Same pattern hides a progress line ("Question 2 of 4") sitting above a focused legend under the sticky header: measure `getBoundingClientRect().top` of what sits just above every focus target.
 - **A focusable generic div** (`tabindex="-1"`, no role) gets its whole text as its name in Chrome's AX tree, so focus on an explanation block reads it all. Real AT unverified.
+- **Notes in the loan announcement say only their first sentence** (#1004, Dec 9, 2026): `saidNote` cuts at the first `.`/`।`/`!`/`?` followed by a space or end; the why stays on the card as plain `<p>`. So a note's first sentence must state the fact on its own, in every language (the test checks each note ends in a stop and is 30+ chars). Not telling the listener "more on the card" was accepted: it would bloat every announcement again. Marathi notes end sentences with `.`, Hindi with `।`.
 - **A status line refilled with the same text** at every step (finder count) is noise beside a focus move: announce only when the text changes.
 
 **How to apply:** for any control that changes state on activation, ask where focus goes; for any new spoken sentence, read the live region text in every language. Related: [[numbers-and-amounts]].

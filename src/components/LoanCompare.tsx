@@ -2746,12 +2746,17 @@ interface NotedOffer {
  * offer the notes are its own; with several, each offer's notes follow its
  * name, as in the printed report. Nothing for offers with no notes.
  *
- * Only each note's first sentence is said: it states the fact, and the rest,
- * the why, stays on the card to be read there. Several long notes said whole
- * came to over a hundred words after the figures, again each time a figure
- * changed (Stephanie, #1004).
+ * Of a long note only the first sentence is said: it states the fact, and the
+ * rest, the why, stays on the card to be read there. Several long notes said
+ * whole came to over a hundred words after the figures, again each time a
+ * figure changed (Stephanie, #1004). A short note is said whole, whatever its
+ * sentences: the precision check's second sentence asks the reader to report
+ * it, which is no "why" to leave behind (council, #998).
  */
+const NOTE_SAID_WHOLE_UP_TO = 160;
+
 function saidNote(note: string): string {
+  if (note.length <= NOTE_SAID_WHOLE_UP_TO) return note;
   // Up to the first full stop (or danda, in Hindi) that ends a sentence. A stop inside a number has no space after it.
   return /^.*?[.।!?](?=\s|$)/.exec(note)?.[0] ?? note;
 }
