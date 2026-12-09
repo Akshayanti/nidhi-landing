@@ -498,7 +498,7 @@ export const cs: Dict = {
     lead: "Stavím plánovač pro skutečné životy: co vlastníte, dlužíte, vyděláváte a očekáváte, že utratíte, na jednom místě, v jedné měně i ve více měnách, promítnuté do budoucnosti s viditelnými předpoklady. Beta je zdarma a otevřít se má v lednu 2027. Přístup se může otevírat i dřív, postupně.",
     inHeading: "Co plánovač umí",
     in: {
-      netWorth: "Vaše čisté jmění dnes, v každé měně, kterou držíte, a kolik z něj je v které. Pak výhled na roky dopředu, s předpoklady na očích.",
+      netWorth: "Vaše čisté jmění dnes, v měnách, které si zvolíte, a kolik z něj je v každé měně, kterou držíte. Pak výhled na roky dopředu, s předpoklady na očích.",
       stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při předpokladech, které zadáte.",
       whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
       not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
@@ -509,7 +509,7 @@ export const cs: Dict = {
       during: "Placené funkce jsou během bety zdarma.",
       freeYear: "Po spuštění zůstanou placené funkce zdarma ještě 12 měsíců.",
       founding: "Po tomto roce si je můžete ponechat za zakladatelskou cenu s ročním účtováním, pevnou po celou dobu, kdy budete mít předplatné.",
-      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se automaticky neúčtuje.",
+      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se neúčtuje, dokud si sami nezvolíte předplatné.",
     },
     whoHeading: "Kdo patří do bety",
     who: "Každý, kdo si založí účet, dokud je beta otevřená. Během bety lze účet založit jen na pozvánku a pozvánky se rozesílají postupně, takže si ho nemůže hned založit každý.",

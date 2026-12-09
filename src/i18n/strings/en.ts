@@ -635,7 +635,7 @@ export const en = {
     inHeading: "What's in the planner",
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
-      netWorth: "Your net worth today, in every currency you hold, and how much of it sits in each. Then projected years ahead, with the assumptions on screen.",
+      netWorth: "Your net worth today, in the currencies you choose, and how much of it sits in each currency you hold. Then projected years ahead, with the assumptions on screen.",
       stop: "The year your savings could cover your spending, under the assumptions you enter.",
       whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
       not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
@@ -647,7 +647,7 @@ export const en = {
       during: "The paid features are free during the beta.",
       freeYear: "After launch, the paid features stay free for 12 months.",
       founding: "After that year, you can keep them at a founding price, billed yearly, locked for as long as you stay subscribed.",
-      noCard: "No card is asked for during the beta or the free year. Nothing is charged automatically.",
+      noCard: "No card is asked for during the beta or the free year. Nothing is charged unless you choose to subscribe.",
     },
     whoHeading: "Who counts as a beta tester",
     who: "Anyone who creates an account while the beta is open. During the beta, accounts are by invite only, and invites go out in stages, so not everyone can create one straight away.",

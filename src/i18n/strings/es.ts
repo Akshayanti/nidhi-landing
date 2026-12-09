@@ -523,7 +523,7 @@ export const es: Dict = {
     lead: "Estoy creando un planificador para vidas reales: lo que tienes, debes, ganas y prevés gastar en un solo lugar, en una moneda o en varias, proyectado hacia el futuro con los supuestos a la vista. La beta es gratuita y está previsto que se abra en enero de 2027. El acceso puede abrirse antes, por etapas.",
     inHeading: "Qué incluye el planificador",
     in: {
-      netWorth: "Tu patrimonio neto de hoy, en cada moneda que tienes y cuánto hay en cada una. Después, proyectado años hacia delante, con los supuestos a la vista.",
+      netWorth: "Tu patrimonio neto de hoy, en las monedas que elijas, y cuánto hay en cada moneda que tienes. Después, proyectado años hacia delante, con los supuestos a la vista.",
       stop: "El año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
       whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
       not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
@@ -534,7 +534,7 @@ export const es: Dict = {
       during: "Las funciones de pago son gratuitas durante la beta.",
       freeYear: "Tras el lanzamiento, las funciones de pago siguen siendo gratuitas durante 12 meses.",
       founding: "Después de ese año, puedes conservarlas a un precio de fundador, con facturación anual, fijo mientras mantengas la suscripción.",
-      noCard: "No se pide tarjeta durante la beta ni durante el año gratuito. No se cobra nada automáticamente.",
+      noCard: "No se pide tarjeta durante la beta ni durante el año gratuito. No se cobra nada a menos que decidas suscribirte.",
     },
     whoHeading: "Quién forma parte de la beta",
     who: "Cualquier persona que cree una cuenta mientras la beta está abierta. Durante la beta, las cuentas son solo por invitación y las invitaciones se envían por etapas, así que no todo el mundo podrá crear una enseguida.",
