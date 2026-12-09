@@ -41,9 +41,11 @@ import {
   MAX_PRINCIPAL_MINOR,
   OPTIONAL_UNREADABLE,
   LUMP_MONTH,
+  TERM_WHOLE,
   monthlyInterestMinor,
   shownMonths,
   type LoanInputs,
+  lastPaymentNote,
 } from './math.ts';
 
 // ---------------------------------------------------------------------------
@@ -1567,10 +1569,13 @@ describe('a loan with a term ends on its term (issue 337)', () => {
     // The exceptions are all small loans (12,345 or less) over 20 years or
     // more at 6.5% or more, where the payment is so small that half a minor
     // unit of rounding, compounded, grows past a whole payment: rounded up,
-    // the loan ends early; rounded down, it runs a payment or more over; and
+    // the loan ends early; rounded down, the term's last payment clears a
+    // payment or more on top of its own, and a note says so when it is more
+    // than twice the others (#1000: these used to run past the term); and
     // one cannot be paid at all (its rounded payment equals the interest).
-    // Before this fix 313 of the 640 ran over.
+    // Before the first fix 313 of the 640 ran over.
     const off: string[] = [];
+    const large: string[] = [];
     let checked = 0;
     for (const principal of [1_000, 5_000, 12_345, 20_000, 75_000, 150_000, 250_000, 1_000_000]) {
       for (const rate of [0, 0.0099, 0.025, 0.04, 0.065, 0.079, 0.12, 0.24]) {
@@ -1580,22 +1585,26 @@ describe('a loan with a term ends on its term (issue 337)', () => {
           if (r.schedule.length !== months) { off.push(`${principal} at ${rate} over ${months}: ${r.schedule.length}`); continue; }
           const last = r.schedule[months - 1];
           assert.equal(last.balance, 0);
-          assert.ok(Math.abs(last.payment - r.monthlyPaymentMinor) < r.monthlyPaymentMinor, `${principal} at ${rate} over ${months}: last payment ${last.payment} against ${r.monthlyPaymentMinor}`);
+          const said = r.warnings.includes(lastPaymentNote(months));
+          assert.equal(said, last.payment > 2 * r.monthlyPaymentMinor, `${principal} at ${rate} over ${months}`);
+          if (Math.abs(last.payment - r.monthlyPaymentMinor) >= r.monthlyPaymentMinor) large.push(`${principal} at ${rate} over ${months}: ${last.payment} against ${r.monthlyPaymentMinor}`);
           assert.equal(r.schedule.reduce((sum, row) => sum + row.principal, 0), toMinor(principal, 'EUR'));
         }
       }
     }
     assert.equal(checked, 640);
     assert.deepEqual(off, [
-      '1000 at 0.065 over 480: 482',
       '1000 at 0.12 over 360: 359',
-      '1000 at 0.12 over 480: 487',
-      '1000 at 0.24 over 240: 242',
       '1000 at 0.24 over 360: 350',
       '1000 at 0.24 over 480: 0',
-      '5000 at 0.12 over 480: 482',
       '5000 at 0.24 over 480: 470',
       '12345 at 0.24 over 480: 477',
+    ]);
+    assert.deepEqual(large, [
+      '1000 at 0.065 over 480: 1647 against 585',
+      '1000 at 0.12 over 480: 6962 against 1008',
+      '1000 at 0.24 over 240: 4308 against 2017',
+      '5000 at 0.12 over 480: 11009 against 5042',
     ]);
   });
 
@@ -2021,7 +2030,10 @@ describe('the engine refuses what it cannot use (issue 352)', () => {
   it('half a month is no term', () => {
     assert.match(computeLoan(base, { kind: 'term', months: 0.5 }).error ?? '', /term of at least one month/);
     assert.match(computeLoan(base, { kind: 'term', months: 0.99 }).error ?? '', /term of at least one month/);
-    assert.equal(computeLoan(base, { kind: 'term', months: 1.5 }).months, 1);
+    // Past a whole month, part of one is said on its own, never worked out as fewer months (#930).
+    assert.equal(computeLoan(base, { kind: 'term', months: 1.5 }).error, TERM_WHOLE);
+    assert.equal(computeLoan(base, { kind: 'term', months: 360.4 }).error, TERM_WHOLE);
+    assert.equal(computeLoan(base, { kind: 'term', months: 2 }).months, 2);
   });
 
   it('a loan whose payment rounds to nothing says the loan is too small, not that a payment is missing', () => {

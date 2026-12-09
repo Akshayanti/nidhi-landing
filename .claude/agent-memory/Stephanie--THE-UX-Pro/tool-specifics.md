@@ -12,6 +12,7 @@ metadata:
 - The balance chart has a slider and step buttons; the read-out card goes under the controls for slider and button picks and is scrolled into view only as far as needed (`readoutNeedsScroll` in `src/utils/shared/chartReveal.ts`, counting scroll-padding and the cookie notice).
 - On phones the chart only scrubs on tap (`useChartPointer(..., scrub)` in `ChartReadout.tsx`: loan passes false, Monte Carlo passes a narrow-screen flag). The sticky y-axis copy (`.lc-yPin`) takes about half the width at 400%/320: owner's design.
 - At large text the header is not sticky, so `element.focus()` after an artificial scroll can leave a control under the cookie notice (focus scroll ignores scroll-padding-bottom): not the tool's doing.
+- The `lastPayment` note (#1000, Dec 9, 2026) fires when the rounded-down payment leaves owed more than a payment by the term's end: driven by a SMALL payment over a long term (1000 at 6.5% over 480 months: last 16.47 vs 5.85), not only by a high rate. Copy blaming "a high rate" misleads; kept-payment hybrids are exempt by design.
 - Spreadsheet lump sums over 32,767 characters continue in rows with an empty label: accepted.
 
 **Inflation** (`InflationCalculator.tsx`, `inflation.ts`)
@@ -24,7 +25,9 @@ metadata:
 - Cards are sorted by absolute converted amount, so a debt can sit second. Card amounts are signed with U+2212 since 4 Dec 2026 (owner).
 - `.mcnw-csvNote` and similar secondary notes are `--text-small` (14px): site-wide choice for secondary text.
 
-**Invest or pay off**: one `money` formatter feeds answer, live region, paths, chart labels and report; silence on open covers links whose country history loads late.
+**Invest or pay off**: one `money` formatter feeds answer, live region, paths, chart labels and report; silence on open covers links whose country history loads late. Level result (#998, Dec 2026): `resultLines` picks `shareEvenFirstPayment`/`shareEvenFirstMonth` by `onePath`, else `shareEven` ("no extra money"), so a level result with no `onePath` would say something false; check new level cases land on a reason.
+
+**Loan last-payment note** (#998): the cause is the payment rounded (nearest, so down when the note shows) over a long term, at any rate, including 0%: never "a high rate", and never "interest is charged on it".
 
 **Monte Carlo**: the stocks-share slider (step 5) is wrong only from a crafted link (fraction, or out of range); since Dec 7, 2026 that state has aria-invalid, an `ifc-error` (`mixError`) and a danger outline, which sits after `:focus-visible` in tools.css and so replaces the teal focus ring while it shows. Spreadsheet cells do not wrap: column widths must fit the longest edition's label (Assumptions column A is 100). The returns tip at 400%/320 mr is ~1150 px tall and sits above the options, far from the focused one.
 

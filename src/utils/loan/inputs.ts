@@ -162,6 +162,19 @@ export function lumpMonthFault(v: VendorInput): boolean {
 }
 
 /**
+ * The message for a last month of the prepayment penalty that is part of a
+ * month: "11.5" used to be read as month 12, so the penalty was charged a
+ * month longer than typed, without a word (#930).
+ */
+export const PENALTY_MONTH = 'The last month of the penalty must be a whole month. Correct it, or clear the box.';
+
+/** Whether the penalty's last month is part of a month. Zero or an empty box is no penalty; a negative or unreadable one is `unreadableOptionalFields`'s. */
+export function penaltyMonthFault(v: VendorInput): boolean {
+  const month = parseNumber(v.prepayPenaltyUntilMonth);
+  return month > 0 && !Number.isInteger(month);
+}
+
+/**
  * Translates URL-shape inputs into typed engine fields. Omits properties at their defaults
  * so the engine's fallback logic runs unchanged when a feature is not in use.
  */
@@ -199,7 +212,8 @@ export function buildAdvancedFields(
   }
 
   const penaltyPct = parseNumber(v.prepayPenaltyPct);
-  const penaltyUntil = Math.round(parseNumber(v.prepayPenaltyUntilMonth));
+  // As typed: part of a month is refused before this (`penaltyMonthFault`), never rounded here.
+  const penaltyUntil = parseNumber(v.prepayPenaltyUntilMonth);
   if (
     Number.isFinite(penaltyPct) &&
     penaltyPct > 0 &&
@@ -230,6 +244,7 @@ export function computeFromInput(v: VendorInput, currency: string): LoanResult {
   // cannot be read is marked first, so it is said first.
   const unreadable = unreadableOptionalFields(v);
   if (unreadable.length > 0) return emptyResult(0, unreadable.length === 1 && lumpMonthFault(v) ? LUMP_MONTH : OPTIONAL_UNREADABLE);
+  if (penaltyMonthFault(v)) return emptyResult(0, PENALTY_MONTH);
   if (isUnreadable(v.principal)) return emptyResult(0, AMOUNT_UNREADABLE);
   if (v.modeKind === 'payment' && isUnreadable(v.monthlyPayment)) return emptyResult(0, PAYMENT_UNREADABLE);
   if (missingRateChangeFields(v).length > 0) return emptyResult(0, RATE_CHANGE_INCOMPLETE);
@@ -265,7 +280,8 @@ export function loanFromInput(v: VendorInput, currency: string): { inputs: LoanI
   };
   const mode: LoanMode =
     v.modeKind === 'term'
-      ? { kind: 'term', months: Math.round(parseNumber(v.termMonths)) }
+      // As typed: part of a month is the engine's to refuse (`TERM_WHOLE`), never rounded here (#930).
+      ? { kind: 'term', months: parseNumber(v.termMonths) }
       : { kind: 'payment', monthlyMinor: toMinor(parseNumber(v.monthlyPayment), currency) };
   return { inputs, mode };
 }

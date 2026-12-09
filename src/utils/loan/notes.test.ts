@@ -15,7 +15,7 @@ import {
   loanComparisonHi,
   loanComparisonMr,
 } from '../../i18n/strings/tools/loanComparison.ts';
-import { RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
+import { APR_AFTER_CHANGE, APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lastPaymentNote, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
 import { engineNote, resultNotes } from './notes.ts';
 
 const en = loanComparisonEn.island.engine.warnings;
@@ -38,6 +38,41 @@ describe('a note the engine writes is shown in the reader\'s language', () => {
       assert.equal(engineNote(RATE_NEVER_CHANGES, notes), notes.rateNeverChanges, lang);
       if (lang !== 'en') assert.notEqual(notes.rateNeverChanges, RATE_NEVER_CHANGES, lang);
     }
+  });
+
+  it('no APR, because the required payments alone never repay the loan, or not within the limit (#999)', () => {
+    for (const [lang, notes] of Object.entries(ALL)) {
+      assert.equal(engineNote(APR_NEVER, notes), notes.aprNever, lang);
+      assert.equal(engineNote(APR_LIMIT, notes), notes.aprLimit, lang);
+      assert.equal(engineNote(APR_AFTER_CHANGE, notes), notes.aprAfterChange, lang);
+      assert.equal(new Set([notes.aprNever, notes.aprAfterChange, notes.aprLimit]).size, 3, lang);
+    }
+    // A reader with extra payments on top of a payment that only covers the interest: 1,000.00 at 12%
+    // is 10.00 of interest in month 1, which a payment of 10.00 never repays, and 10.00 more does.
+    const never = computeLoan({ principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 1_000 }, { kind: 'payment', monthlyMinor: 1_000 });
+    assert.deepEqual(resultNotes(never, ALL.hi), [ALL.hi.aprNever]);
+  });
+
+  it('a last payment more than twice the usual one, with its month put back and no amount (#1000)', () => {
+    const raw = lastPaymentNote(480);
+    assert.ok(engineNote(raw, en).startsWith('The last payment, in month 480, is more than twice the monthly payment.'));
+    for (const [lang, notes] of Object.entries(ALL)) {
+      const shown = engineNote(raw, notes);
+      assert.equal(shown, notes.lastPayment.replace('{month}', '480'), lang);
+      assert.ok(!shown.includes('{'), `${lang}: ${shown}`);
+      assert.deepEqual(shown.match(/\d+/g), ['480'], `${lang}: the month is the one number in it`);
+      assert.notEqual(shown, raw, lang);
+    }
+    // The cause named is the rounding of the payment and of each month's interest, never "rounded down":
+    // 9,631.98 at 30.759% over 408 months has a payment rounded up (246.90 for 246.8998), and the half
+    // unit each month's interest is rounded by still leaves a last payment of 607.41 (Jan's probe, #998).
+    const up = computeLoan({ principalMinor: 963_198, annualRate: 0.30759 }, { kind: 'term', months: 408 });
+    assert.deepEqual([up.monthlyPaymentMinor, up.schedule[407].payment, up.warnings], [24_690, 60_741, [lastPaymentNote(408)]]);
+    for (const notes of Object.values(ALL)) assert.ok(!/rounded down|redondea a la baja|dolů/.test(notes.lastPayment));
+    assert.match(en.lastPayment, /monthly payment and each month’s interest are rounded/);
+    // As the engine writes it: 1,000.00 at 6.5% over 480 months ends on 16.47 against 5.85 a month.
+    const r = computeLoan({ principalMinor: 100_000, annualRate: 0.065 }, { kind: 'term', months: 480 });
+    assert.deepEqual(resultNotes(r, ALL.cs), [ALL.cs.lastPayment.replace('{month}', '480')]);
   });
 
   it('one lump sum after the payoff, with its month and the payoff month put back (issue 915)', () => {

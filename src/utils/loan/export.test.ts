@@ -268,11 +268,11 @@ describe('loan spreadsheet: the Inputs sheet', () => {
     assert.deepEqual(inputRow(rows, c.penaltyPct), [typed(1.375), pct(0)]);
   });
 
-  it('writes months as whole numbers', () => {
+  it('writes months as whole numbers, and part of a month as typed, never rounded to one nobody typed (#930)', () => {
     const { rows } = inputs(['Bank A', offer({ termMonths: '36.6', prepayPenaltyUntilMonth: '11.5' })], ['Bank B', offer({ rateKind: 'hybrid', initialFixedMonths: '12.4', subsequentRatePct: '24' })]);
-    assert.deepEqual(inputRow(rows, c.term), [whole(37), whole(3)]);
-    assert.deepEqual(inputRow(rows, c.penaltyUntil), [whole(12), whole(0)]);
-    assert.deepEqual(inputRow(rows, c.initialFixed), [null, whole(12)]);
+    assert.deepEqual(inputRow(rows, c.term), [typed(36.6), whole(3)]);
+    assert.deepEqual(inputRow(rows, c.penaltyUntil), [typed(11.5), whole(0)]);
+    assert.deepEqual(inputRow(rows, c.initialFixed), [null, typed(12.4)]);
   });
 
   it('leaves a box that does not read as a number empty, never as a wrong figure', () => {
@@ -577,14 +577,20 @@ describe('loan spreadsheet: an offer’s schedule sheet', () => {
     ]);
   });
 
-  it('shows the balance growing, month by month to the calculation limit, when the loan is never paid off', () => {
+  it('shows the balance growing, month by month, while it can be counted to the cent, when the loan is never paid off', () => {
     const { rows } = loanSheets(exportOf([['Bank A', NEVER]]))[3];
     assert.deepEqual(rows.slice(1, 4), [
       [whole(1), amount(50), amount(0), amount(50), amount(1150)],
       [whole(2), amount(50), amount(57.5), amount(-7.5), amount(1157.5)],
       [whole(3), amount(50), amount(57.88), amount(-7.88), amount(1165.38)],
     ]);
-    assert.equal(rows.length, 1201);
+    // At 5% a month the balance passes the largest whole number of cents a double holds exactly long
+    // before month 1,200; the schedule stops at the last month it still does (#930), and every row
+    // then adds up to the cent.
+    const last = rows[rows.length - 1];
+    const cents = Math.round((last[4] as { n: number }).n * 100);
+    assert.ok(rows.length - 1 < 1200 && cents <= Number.MAX_SAFE_INTEGER, String(rows.length));
+    assert.ok(cents + Math.round(cents * 0.05) - 5000 > Number.MAX_SAFE_INTEGER, String(cents));
   });
 });
 

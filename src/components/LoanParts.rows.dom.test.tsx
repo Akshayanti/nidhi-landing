@@ -16,10 +16,10 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { clock } from '../../test/windowClock.ts';
 import { window } from '../../test/dom.ts';
 import { dear, neverLess, plain } from '../../test/loanParts.comparedOffers.ts';
-import { loanComparisonEn } from '../i18n/strings/tools/loanComparison.ts';
+import { loanComparisonCs, loanComparisonEn, loanComparisonEs, loanComparisonHi, loanComparisonMr } from '../i18n/strings/tools/loanComparison.ts';
 import type { LoanResult } from '../utils/loan/math.ts';
 import { amountLength } from '../utils/shared/amountUnits.ts';
-import { FieldGroup, LoanAnnouncement, PaymentSteps, RequiredLabel, ResultRow, announcedNotes } from './LoanCompare.tsx';
+import { FieldGroup, LoanAnnouncement, PaymentSteps, RequiredLabel, ResultRow, announcedNotes, saidNote } from './LoanCompare.tsx';
 import { WITHHELD_SAID_AFTER, type Notice } from './toolShared.tsx';
 import { AmountLocaleContext } from './useMoney.ts';
 
@@ -401,6 +401,30 @@ describe('the announcement of the loan results', () => {
     assert.equal(announcedNotes([{ name: 'North Bank', notes: ['A note.'] }]), 'A note.');
     assert.equal(announcedNotes([{ name: 'North Bank', notes: [] }]), '');
     assert.equal(announcedNotes([]), '');
+  });
+
+  it('says only the first sentence of a long note: the fact, with the why left on the card (#1004)', () => {
+    const why = 'The why is long, and it goes on for a good while about roundings and terms and lenders. '.repeat(2).trim();
+    assert.equal(announcedNotes([{ name: 'North Bank', notes: [`The fact, in month 480, is so. ${why}`, 'One sentence only.'] }]), 'The fact, in month 480, is so. One sentence only.');
+    assert.equal(saidNote('No stop at all, '.repeat(11)), 'No stop at all, '.repeat(11));
+    assert.equal(saidNote(`Within 1.200 months it is not repaid. ${why}`), 'Within 1.200 months it is not repaid.');
+    assert.equal(saidNote(`आखिरी किस्त ज़्यादा है। ${why}`), 'आखिरी किस्त ज़्यादा है।');
+    // A short note is said whole, both sentences: up to 160 characters, and not one more.
+    assert.equal(saidNote('Something is wrong. Please report this.'), 'Something is wrong. Please report this.');
+    const at = (n: number) => `Short. ${'x'.repeat(n - 8)}.`;
+    assert.deepEqual([saidNote(at(160)), saidNote(at(161))], [at(160), 'Short.']);
+    // Every note of the engine, in every language: what is said is a whole sentence, the note's opening,
+    // and for the long notes far shorter than the note.
+    for (const [locale, tool] of Object.entries({ en: loanComparisonEn, hi: loanComparisonHi, es: loanComparisonEs, cs: loanComparisonCs, mr: loanComparisonMr })) {
+      for (const [key, note] of Object.entries(tool.island.engine.warnings)) {
+        const said = saidNote(note);
+        assert.ok(note.startsWith(said) && /[.।]$/.test(said) && said.length >= 30, `${locale} ${key}: ${said}`);
+        if (key === 'lastPayment' || key.startsWith('apr')) assert.ok(said.length < note.length * 0.62, `${locale} ${key}`);
+        // The rest are said whole: the precision check with its request to report it, even with long sums in it.
+        else assert.equal(saidNote(note.replace('{sum}', '1234567890123456').replace('{expected}', '1234567890123457')), note.replace('{sum}', '1234567890123456').replace('{expected}', '1234567890123457'), `${locale} ${key}`);
+      }
+    }
+    assert.equal(saidNote(loanComparisonEn.island.engine.warnings.lastPayment), 'The last payment, in month {month}, is more than twice the monthly payment.');
   });
 
   it('says the notes alone for an offer that has no figures to say', () => {

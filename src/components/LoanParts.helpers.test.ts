@@ -294,6 +294,8 @@ const ENGINE_MESSAGES: [raw: string, key: keyof typeof s.engine.errors][] = [
   ['The points cost is more than the fee above. The fee includes the points, so it cannot be smaller. Enter a larger fee or a smaller points cost.', 'pointsAboveFee'],
   ['A changing offer needs both of its boxes: the months before the change and the percentage after it. Fill in both, or choose the fixed kind.', 'rateChangeIncomplete'],
   ['A lump sum needs a whole month from 1 to 1200, written as month:amount. Correct it, or clear the box.', 'lumpMonth'],
+  ['The term must be a whole number of months.', 'termWhole'],
+  ['The last month of the penalty must be a whole month. Correct it, or clear the box.', 'penaltyMonth'],
 ];
 
 describe('the engine\'s messages, in the reader\'s language', () => {

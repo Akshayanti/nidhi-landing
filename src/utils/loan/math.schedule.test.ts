@@ -432,11 +432,47 @@ describe('buildScheduleAdvanced: a loan with a term ends on it', () => {
     }
   });
 
-  it('does not double the last payment when a whole payment is still owed after the term', () => {
-    // 300 at 100 a month over a term of 2: after the second payment 100 is
-    // left, a full payment, so it is a third payment and not part of the second.
-    const { schedule } = buildScheduleAdvanced({ principalMinor: 300, rateSpec: noInterest, totalMonths: 2, basePaymentMinor: 100, endsAtTerm: true });
-    assert.deepEqual(schedule, [row(1, 100, 0, 100, 200), row(2, 100, 0, 100, 100), row(3, 100, 0, 100, 0)]);
+  it('clears whatever is left in the term\'s last month, and marks a last payment more than twice the usual (#1000)', () => {
+    // 300 at 100 a month over a term of 2: the second payment clears the 200 left. It used to be left
+    // to a third payment, past the term. Twice the usual payment is not yet "more than twice".
+    const twice = buildScheduleAdvanced({ principalMinor: 300, rateSpec: noInterest, totalMonths: 2, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual(twice.schedule, [row(1, 100, 0, 100, 200), row(2, 200, 0, 200, 0)]);
+    assert.equal(twice.largeLastMonth, undefined);
+    const more = buildScheduleAdvanced({ principalMinor: 301, rateSpec: noInterest, totalMonths: 2, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual(more.schedule, [row(1, 100, 0, 100, 201), row(2, 201, 0, 201, 0)]);
+    assert.equal(more.largeLastMonth, 2);
+    // The usual payment is the one with the extra in it.
+    const extra = buildScheduleAdvanced({ principalMinor: 301, rateSpec: noInterest, totalMonths: 2, basePaymentMinor: 60, extraMonthlyMinor: 40, endsAtTerm: true });
+    assert.deepEqual(extra.schedule, more.schedule);
+    assert.equal(extra.largeLastMonth, 2);
+    // A loan entered by its payment has no term to end on, and a loan that ends sooner has no such month.
+    const byPayment = buildScheduleAdvanced({ principalMinor: 301, rateSpec: noInterest, totalMonths: 2, basePaymentMinor: 100 });
+    assert.deepEqual([byPayment.schedule.length, byPayment.largeLastMonth], [4, undefined]);
+  });
+
+  it('measures the last payment against what the months before it paid, also when it is worked out again in the last month', () => {
+    // 361.79 at 1.00 a month over 360 months, worked out again after month 359: the last payment is
+    // the 2.79 left, more than twice the 1.00 of every other month (council, #998).
+    const lastMonth: RateSpec = { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 359, subsequentAnnualRate: 0 };
+    const r = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: lastMonth, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual([r.schedule.length, r.schedule[359].payment, r.largeLastMonth], [360, 279, 360]);
+    // A rate that jumps in the last month makes the last payment larger by that month's interest, which is
+    // no rounding: 100.00 over 2 months at 0%, then 2,400% a year, pays 50.00 and then 50.00 with 100.00 of
+    // interest. Nothing is said: what is cleared, 50.00, is no more than twice the payment before it (Codex).
+    const jump = buildScheduleAdvanced({ principalMinor: 10_000, rateSpec: { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 1, subsequentAnnualRate: 24 }, totalMonths: 2, basePaymentMinor: 5_000, endsAtTerm: true });
+    assert.deepEqual([jump.schedule[1].payment, jump.schedule[1].interest, jump.largeLastMonth], [15_000, 10_000, undefined]);
+    // Worked out again a month sooner, 1.90 is paid twice: that is the usual payment, and the last is no more.
+    const sooner = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: { ...lastMonth, initialMonths: 358 }, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
+    assert.deepEqual([sooner.schedule[358].payment, sooner.schedule[359].payment, sooner.largeLastMonth], [190, 189, undefined]);
+  });
+
+  it('with the payment kept at a change of rate, the term\'s last month closes the loan only when less than a payment is left', () => {
+    // 1,000 at 100 a month, no interest, the "rate" changing to 1% a month after month 2, over a term of 4.
+    const kept: RateSpec = { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 2, subsequentAnnualRate: 0.12, keeps: 'payment' };
+    const r = buildScheduleAdvanced({ principalMinor: 1000, rateSpec: kept, totalMonths: 4, basePaymentMinor: 100, endsAtTerm: true });
+    assert.ok(r.schedule.length > 4, String(r.schedule.length));
+    assert.equal(r.schedule[3].payment, 100);
+    assert.equal(r.largeLastMonth, undefined);
   });
 });
 

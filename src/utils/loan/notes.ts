@@ -18,6 +18,9 @@ import type { LoanResult } from './math.ts';
 
 type Notes = Dict['tools']['loanComparison']['island']['engine']['warnings'];
 
+/** The month of a last payment more than twice the usual one. */
+const LAST_PAYMENT = /last payment, in month (\d+), is more than twice the usual payment/;
+
 /** The month of a lump sum that was more than was owed. */
 const LUMP_PART = /lump sum(s)? in month (\d+) (?:is|are) more than is owed/;
 
@@ -32,6 +35,13 @@ export function engineNote(raw: string, notes: Notes): string {
   }
   if (/recast payment barely covers/i.test(raw)) return notes.subsequentRate;
   if (/rate does not change within this term/i.test(raw)) return notes.rateNeverChanges;
+  // No APR although the reader's own payments repay the loan (#999).
+  if (/required payment alone never repays/i.test(raw)) return notes.aprNever;
+  if (/after the rate changes, the required payment covers no more than the interest/i.test(raw)) return notes.aprAfterChange;
+  if (/required payments alone do not repay this loan within/i.test(raw)) return notes.aprLimit;
+  // A last payment more than twice the usual one (#1000).
+  const last = LAST_PAYMENT.exec(raw);
+  if (last) return notes.lastPayment.replace('{month}', last[1]);
   const part = LUMP_PART.exec(raw);
   if (part) return (part[1] ? notes.lumpsPartUsed : notes.lumpPartUsed).replace('{month}', part[2]);
   const lump = LUMP_MONTHS.exec(raw);

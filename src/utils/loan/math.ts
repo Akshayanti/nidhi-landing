@@ -237,6 +237,15 @@ export interface LoanResult {
    */
   aprNominal: number;
   /**
+   * Why there is no APR although the reader's own payments repay the loan:
+   * the payments the contract requires never repay it (`never`: the payment
+   * is no more than the first month's interest; `afterChange`: the payment
+   * kept when the rate changes covers no more than the interest from then
+   * on) or do not within the calculation limit (`limit`). A note in
+   * `warnings` says the same (#999).
+   */
+  aprWithheld?: 'never' | 'afterChange' | 'limit';
+  /**
    * Prepayment penalty (in minor units) charged because of early payoff
    * under the supplied `prepaymentPenalty` clause. Already included in
    * `totalPaidMinor`. Zero when no penalty applies, either because no
@@ -266,7 +275,9 @@ export interface LoanResult {
    *     payoff exists but was not computed.
    * When the outcome is not `'paid'`, `months`, the totals and the APR are
    * not figures of a finished loan: `totalPaidMinor`, `totalInterestMinor`
-   * and `aprNominal` are `NaN`, and `schedule` runs to the limit.
+   * and `aprNominal` are `NaN`, and `schedule` runs to the limit, or to the
+   * last month whose growing balance is still a whole number a double holds
+   * exactly.
    */
   keptPayment?: {
     outcome: 'paid' | 'never' | 'limit';
@@ -321,6 +332,34 @@ export const LUMP_MONTH = 'A lump sum needs a whole month from 1 to 1200, writte
  */
 export const INITIAL_FIXED_MONTHS = 'Initial fixed period must be a whole number of months, from 1 up.';
 
+/** The note for an offer whose required payment never repays the loan, while the reader's own payments do (#999). */
+export const APR_NEVER = 'No APR: the required payment alone never repays this loan, as it covers no more than the first month\'s interest.';
+/** The same, for a payment kept when the rate changes that then covers no more than the interest (#999). */
+export const APR_AFTER_CHANGE = 'No APR: after the rate changes, the required payment covers no more than the interest, so it alone never repays this loan.';
+/** The same, for required payments that do not repay it within the calculation limit (#999). */
+export const APR_LIMIT = `No APR: the required payments alone do not repay this loan within ${MAX_TERM_MONTHS} months.`;
+
+/**
+ * The note for a loan whose last payment, in the term's last month, is more
+ * than twice the usual one (#1000): the payment and each month's interest
+ * are rounded to the minor unit, and over a long term, above all with a
+ * small payment, what the rounding leaves owed each month adds up, with its
+ * interest, to more than a payment
+ * (1,000.00 at 6.5% over 480 months ends on 16.47 against 5.85). The term's
+ * last payment clears it.
+ * No amount is named: the schedule shows it.
+ */
+export function lastPaymentNote(month: number): string {
+  return `The last payment, in month ${month}, is more than twice the usual payment: it clears what the rounding of the payment and of each month's interest left owed.`;
+}
+
+/**
+ * A term with part of a month in it. 36.6 used to be worked out as 37 months
+ * without a word (#930), as a fixed period of 60.4 was as 60 (#914). The page
+ * says it in the reader's language (`ENGINE_PHRASES`, key `termWhole`).
+ */
+export const TERM_WHOLE = 'The term must be a whole number of months.';
+
 /**
  * A note, not an error: the fixed period is as long as the term or longer, so
  * every payment is made at the first rate and the later rate the reader typed
@@ -363,8 +402,11 @@ export function computeScheduledPaymentMinor(
     return roundMinor(principalMinor / months);
   }
   const r = annualRate / 12;
-  const factor = Math.pow(1 + r, -months);
-  const payment = (principalMinor * r) / (1 - factor);
+  // 1 - (1 + r)^-n, written so that a small r loses no digits: `1 - Math.pow(...)`
+  // subtracted two numbers close to 1, and a loan in the billions at a low
+  // rate came out up to 129 minor units off the exact payment (#930).
+  const discounted = -Math.expm1(-months * Math.log1p(r));
+  const payment = (principalMinor * r) / discounted;
   return roundMinor(payment);
 }
 
@@ -477,7 +519,8 @@ export function buildScheduleAdvanced(spec: {
    * last payment can be a few cents too much); a lender puts that difference
    * into the final payment, and so does this. Without it a 360-month loan
    * runs to a 361st payment of a few cents in about half of all cases.
-   * It applies while the difference is smaller than one scheduled payment.
+   * Whatever is left is cleared, however much (#1000); with a payment kept
+   * at a change of rate, only while it is smaller than one scheduled payment.
    * Not set for a loan entered by its payment, which has no term to end on.
    */
   endsAtTerm?: boolean;
@@ -494,6 +537,8 @@ export function buildScheduleAdvanced(spec: {
   partLumpMonth?: number;
   /** Whether that month holds more than one lump sum. Present with `partLumpMonth`. */
   partLumpSeveral?: boolean;
+  /** Only when the term's last payment cleared the loan and was more than twice the usual payment: that month, the term's last (#1000). */
+  largeLastMonth?: number;
 } {
   const warnings: string[] = [];
   const principalMinor = spec.principalMinor;
@@ -549,6 +594,15 @@ export function buildScheduleAdvanced(spec: {
   const schedule: AmortizationRow[] = [];
   let balance = principalMinor;
   let currentPayment = spec.basePaymentMinor;
+  // What the months before the last one pay, for the note on a far larger
+  // last payment: the scheduled payment, or the one worked out again at the
+  // change of rate when more than the last month is left to pay it in.
+  let usualPayment = spec.basePaymentMinor;
+  // The rate changes in the term's last month: that month's interest is at
+  // a rate no earlier payment was worked out for, so it is left out of what
+  // the note measures. A last payment larger only because the rate rose is
+  // not what the note explains (Jan, council, #998).
+  let lastMonthAtNewRate = false;
   let recastApplied = false;
   let recastPaymentMinor: number | undefined;
   const keepsPayment = spec.rateSpec.kind === 'hybrid' && spec.rateSpec.keeps === 'payment';
@@ -557,6 +611,8 @@ export function buildScheduleAdvanced(spec: {
   // payment did not exceed its interest. Rate and payment are constant from
   // there on, so the balance can never fall again.
   let stalled: { covers: 'equal' | 'less'; fromMonth: number } | undefined;
+  // The month of a last payment more than twice the usual one, if there is one.
+  let largeLastMonth: number | undefined;
 
   for (let month = 1; month <= MAX_TERM_MONTHS && balance > 0; month++) {
     // Recast the scheduled payment at the start of the post-fix leg of
@@ -582,6 +638,8 @@ export function buildScheduleAdvanced(spec: {
       // Stryker disable next-line BooleanLiteral: equivalent. The recast runs only in the month after the fixed period, which comes once, so whether it was marked as applied is never asked again.
       recastApplied = true;
       recastPaymentMinor = currentPayment;
+      if (remainingMonths > 1) usualPayment = currentPayment;
+      else lastMonthAtNewRate = true;
       if (spec.rateSpec.subsequentAnnualRate > 0) {
         const monthsInterest = monthlyInterestMinor(balance, spec.rateSpec.subsequentAnnualRate);
         if (currentPayment + extraMonthlyMinor <= monthsInterest) {
@@ -612,20 +670,29 @@ export function buildScheduleAdvanced(spec: {
       stalled = { covers: principal === 0 ? 'equal' : 'less', fromMonth: month };
     }
 
-    // What would be left after this month's scheduled payment is less than
-    // one more such payment: it belongs in this, the last contractual one.
-    // (At a very high rate over a very long term the half-unit of rounding
-    // compounds into more than a payment; that is left to run on instead of
-    // doubling the last payment.)
-    const endsHere = spec.endsAtTerm === true && month === totalMonths && balance - principal < currentPayment;
+    // A term is the date the loan ends: what is still owed in its last month
+    // is due then, whatever it comes to (#1000; Jan). Usually that is within
+    // a unit or two of the scheduled payment. Over a very long term, with a
+    // small payment or at a very high rate, the part of a unit the payment was
+    // rounded down by adds up to several payments, which used to be left to run on past the term
+    // (#925): a note then says the last payment is far larger. A kept payment
+    // is the exception: there the term moves by design, and its last month
+    // closes the loan only when less than one more payment would be left.
+    const endsHere = spec.endsAtTerm === true && month === totalMonths && (!keepsPayment || balance - principal < currentPayment);
     if (principal >= balance || endsHere) {
       // Last regular row: the payment is whatever clears the balance
       // exactly. Usually that is a little less than the scheduled payment;
-      // on the last month of a loan with a term it can be a little more.
+      // on the last month of a loan with a term it can be more.
       principal = balance;
       payment = principal + interest;
       balance = 0;
+      if ((lastMonthAtNewRate ? principal : payment) > 2 * (usualPayment + extraMonthlyMinor)) largeLastMonth = month;
     } else {
+      // A kept payment that no longer covers the interest lets the balance
+      // grow. Past the largest whole number a double holds exactly, its rows
+      // would no longer add up to the minor unit (#930): the schedule stops
+      // at the last month that does, and the loan is not paid off, as before.
+      if (balance - principal > Number.MAX_SAFE_INTEGER) break;
       balance -= principal;
     }
 
@@ -683,7 +750,7 @@ export function buildScheduleAdvanced(spec: {
   const unusedCount = [...lumpCount.values()].reduce((sum, n) => sum + n, 0);
   const unusedLumps = unusedCount > 0 ? { fromMonth: Math.min(...lumpCount.keys()), count: unusedCount } : undefined;
 
-  return { schedule, warnings, recastPaymentMinor, ...(unusedLumps ? { unusedLumps } : {}), ...(partLumpMonth === undefined ? {} : { partLumpMonth, partLumpSeveral }) };
+  return { schedule, warnings, recastPaymentMinor, ...(unusedLumps ? { unusedLumps } : {}), ...(partLumpMonth === undefined ? {} : { partLumpMonth, partLumpSeveral }), ...(largeLastMonth === undefined ? {} : { largeLastMonth }) };
 }
 
 /** Every code path that needs rate information gets a single shape, regardless of how the user entered it. */
@@ -764,10 +831,11 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   let totalMonths: number;
   let scheduledPayment: number;
   if (mode.kind === 'term') {
-    // Whole months, counted before the check: half a month is no term.
+    // Under a whole month is no term at all; past one, part of a month is said on its own.
     if (!Number.isFinite(mode.months) || Math.floor(mode.months) < 1) {
       return emptyResult(feeMinor, 'Enter a term of at least one month.');
     }
+    if (!Number.isInteger(mode.months)) return emptyResult(feeMinor, TERM_WHOLE);
     if (mode.months > MAX_TERM_MONTHS) {
       return emptyResult(feeMinor, `Term cannot exceed ${MAX_TERM_MONTHS} months.`);
     }
@@ -813,7 +881,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // Effective schedule: applies any voluntary extra principal AND lump
   // sums. Drives the user-facing "months", "total paid", and the
   // balance chart.
-  const { schedule, warnings, error, recastPaymentMinor, unpaid, unusedLumps, partLumpMonth, partLumpSeveral } = buildScheduleAdvanced({
+  const { schedule, warnings, error, recastPaymentMinor, unpaid, unusedLumps, partLumpMonth, partLumpSeveral, largeLastMonth } = buildScheduleAdvanced({
     principalMinor,
     rateSpec: scheduleSpec,
     totalMonths,
@@ -862,10 +930,11 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
         lumpSums: [],
         endsAtTerm: mode.kind === 'term',
       })
-    : { schedule, unpaid };
+    : { schedule, unpaid, error };
   // With the payment kept, the scheduled payments alone may never pay the
   // loan off although the reader's extras do. There is then no contractual
-  // payment stream to solve an APR on, so the reader's own schedule is used.
+  // payment stream, so the reader's own schedule stands in for it; no APR
+  // is worked out on it (below).
   const contractSchedule = contract.unpaid ? schedule : contract.schedule;
 
   // Whether a payment is made at the later rate at all: an extra payment or
@@ -880,9 +949,12 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // loan off strictly earlier than the contract would, AND the early
   // payoff falls on or before `untilMonth`. We charge on the balance at
   // the moment of the early payoff (the row right before the loan
-  // clears).
+  // clears). A contract that is never paid off has no end, so any payoff is
+  // earlier than it: its rows, cut at the limit or at the first month's
+  // interest, used to be counted as its length (#930).
   let prepaymentPenaltyMinor = 0;
-  if (penalty && schedule.length < contract.schedule.length) {
+  const contractMonths = contract.unpaid || contract.error ? Infinity : contract.schedule.length;
+  if (penalty && !unpaid && schedule.length < contractMonths) {
     const lastRow = schedule[schedule.length - 1];
     if (lastRow && lastRow.month <= penalty.untilMonth) {
       // The balance at the moment of payoff is the balance the row
@@ -903,7 +975,26 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   const totalInterest = schedule.reduce((s, row) => s + row.interest, 0);
   const totalPaid = totalPayments + feeMinor + prepaymentPenaltyMinor;
 
-  const aprNominal = unpaid ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
+  // A loan whose required payments alone fall short has no APR: there is no
+  // payment stream that repays what was lent. When they ran to the limit with
+  // the loan still owed, the APR used to be worked out on those payments, as
+  // if what was owed then were never repaid, and could be far from right (#930).
+  // The same holds with the payment kept at a change of rate (`contract.unpaid`):
+  // an APR used to be worked out there on the reader's own payments, extras
+  // included, so it moved with what the reader chose to pay and was no figure
+  // of the offer (Jan, Dec 9, 2026).
+  const aprNominal = unpaid || contract.error || contract.unpaid ? NaN : computeApr(principalMinor, feeMinor, contractSchedule);
+  // Said, not only left out (#999): the reader's own payments repay the loan,
+  // so a missing APR would otherwise look like a fault. Each reason is its
+  // own: a payment no more than the first month's interest; a payment kept
+  // at the change of rate that covers no more than the interest from then
+  // on; or payments that still repay, too slowly for the limit. (A payment
+  // worked out again at the change of rate always ends on the term.)
+  const aprWithheld: LoanResult['aprWithheld'] = unpaid ? undefined
+    : contract.unpaid ? (contract.unpaid.outcome === 'never' ? 'afterChange' : 'limit')
+    : !contract.error ? undefined
+    : /does not even cover the first month/.test(contract.error) ? 'never'
+    : 'limit';
 
   // The payment after the rate change, read from the schedule the reader's own
   // plan produces. When the only payment at the new rate is the closing one,
@@ -927,6 +1018,9 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
   // In the order they happen: the lump sum that ended the loan, then the ones after it.
   if (partLumpMonth !== undefined) warnings.push(lumpPartUsedNote(partLumpMonth, partLumpSeveral));
   if (unusedLumps) warnings.push(lumpsUnusedNote(unusedLumps, schedule.length));
+  if (largeLastMonth !== undefined) warnings.push(lastPaymentNote(largeLastMonth));
+  // About the offer as a whole, so after the notes on its months.
+  if (aprWithheld) warnings.push(aprWithheld === 'never' ? APR_NEVER : aprWithheld === 'afterChange' ? APR_AFTER_CHANGE : APR_LIMIT);
 
   return {
     monthlyPaymentMinor: scheduledPayment,
@@ -940,6 +1034,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
     schedule,
     contractSchedule,
     aprNominal,
+    ...(aprWithheld ? { aprWithheld } : {}),
     prepaymentPenaltyMinor,
     ...(rateChange ? { rateChange } : {}),
     ...(keptPayment ? { keptPayment } : {}),

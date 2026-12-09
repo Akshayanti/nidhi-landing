@@ -59,6 +59,7 @@ import {
   parseNumber,
   pointsCostAboveFee,
   fixedPeriodFault,
+  penaltyMonthFault,
   missingRateChangeFields,
   unreadableOptionalFields,
   type OptionalField,
@@ -205,6 +206,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['enter a non-negative interest rate', 'rate'],
   ['initial fixed period must be a whole number', 'initialFixed'],
   ['enter a term of at least one month', 'termMin'],
+  ['term must be a whole number of months', 'termWhole'],
   ['term cannot exceed', 'termMax'],
   ['enter a monthly payment greater than zero', 'paymentEnter'],
   ['loans need a fixed term', 'hybridMode'],
@@ -224,6 +226,8 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['changing offer needs both of its boxes', 'rateChangeIncomplete'],
   // `computeLoan` and `computeFromInput`.
   ['lump sum needs a whole month', 'lumpMonth'],
+  // `computeFromInput`.
+  ['last month of the penalty must be a whole month', 'penaltyMonth'],
 ];
 
 /** The two messages that carry a count of months, which goes back in as `{months}`. */
@@ -274,6 +278,7 @@ export const VALIDATION_REASONS = {
   rate: 'missing_rate',
   term: 'missing_term',
   termMin: 'missing_term',
+  termWhole: 'missing_term',
   termMax: 'term_out_of_range',
   payment: 'missing_payment',
   paymentEnter: 'missing_payment',
@@ -289,6 +294,7 @@ export const VALIDATION_REASONS = {
   paymentUnreadable: 'missing_payment',
   pointsAboveFee: 'optional_field',
   lumpMonth: 'optional_field',
+  penaltyMonth: 'optional_field',
   refiMonth: 'other',
   refiMonthEnd: 'other',
   refiRate: 'other',
@@ -1918,18 +1924,25 @@ function VendorCard({
   // An amount or payment that cannot be read is named by itself, and only
   // its box is marked: not an optional box, nor the rate or term (#898, council).
   const errorKey = result.error ? engineErrorKey(result.error) : undefined;
-  const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : null;
-  // The optional boxes that cannot be read: each is marked and pointed at
-  // the card's message, as the required boxes are.
-  const badOptional = unreadableRequired ? new Set<OptionalField>() : new Set<OptionalField>([
-    ...unreadableOptionalFields(vendor),
-    // A points cost above the fee it is part of is marked the same way.
-    ...(pointsCostAboveFee(vendor) ? (['pointsCostMajor'] as const) : []),
-    // So is a box of a changing rate that is left out: both are needed.
-    ...missingRateChangeFields(vendor),
-    // And a month of the change that is part of a month (#914).
-    ...(fixedPeriodFault(vendor) ? (['initialFixedMonths'] as const) : []),
-  ]);
+  // A term with part of a month is the term box's alone (#930).
+  const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : errorKey === 'termWhole' ? 'termMonths' : null;
+  // The optional boxes the card's message is about: each is marked and
+  // pointed at it, as the required boxes are. Only the fault the message
+  // names is marked: a second box marked as well would point a screen reader
+  // at a message about another box (#930 review). Its own message comes
+  // once the first is put right.
+  const badOptional = new Set<OptionalField>(
+    errorKey === 'optionalUnreadable' || errorKey === 'lumpMonth' ? unreadableOptionalFields(vendor)
+      // A last month of the penalty that is part of a month (#930).
+      : errorKey === 'penaltyMonth' ? (penaltyMonthFault(vendor) ? ['prepayPenaltyUntilMonth'] : [])
+      // A box of a changing rate that is left out: both are needed.
+      : errorKey === 'rateChangeIncomplete' ? missingRateChangeFields(vendor)
+      // A month of the change that is part of a month (#914).
+      : errorKey === 'initialFixed' ? (fixedPeriodFault(vendor) ? ['initialFixedMonths'] : [])
+      // A points cost above the fee it is part of.
+      : errorKey === 'pointsAboveFee' ? (pointsCostAboveFee(vendor) ? ['pointsCostMajor'] : [])
+      : [],
+  );
   // When that is what is wrong, the required boxes are not marked as well.
   // Nor for a changing rate on a loan set by its payment: the message says
   // where to go, and the amount, rate and payment are not what is wrong.
@@ -2242,8 +2255,9 @@ function VendorCard({
               <ResultRow
                 label={strings.results.apr}
                 value={notPaid ? strings.results.notAvailable : aprText(result.aprNominal, currency, strings, amountLocale)}
-                hint={notPaid ? undefined : result.feeMinor > 0 ? strings.results.aprFees : strings.results.aprNoFees}
-                note={notPaid ? undefined : strings.results.aprBasis}
+                // With no APR because the required payments do not repay the loan, the hint says so; the note under the result says why (#999).
+                hint={notPaid ? undefined : result.aprWithheld ? strings.results.aprWithheld : result.feeMinor > 0 ? strings.results.aprFees : strings.results.aprNoFees}
+                note={notPaid || result.aprWithheld ? undefined : strings.results.aprBasis}
               />
               <ResultRow
                 label={strings.results.totalPaid}
@@ -2731,12 +2745,27 @@ interface NotedOffer {
  * each offer's notes in the card's order, the offers in theirs. With one
  * offer the notes are its own; with several, each offer's notes follow its
  * name, as in the printed report. Nothing for offers with no notes.
+ *
+ * Of a long note only the first sentence is said: it states the fact, and the
+ * rest, the why, stays on the card to be read there. Several long notes said
+ * whole came to over a hundred words after the figures, again each time a
+ * figure changed (Stephanie, #1004). A short note is said whole, whatever its
+ * sentences: the precision check's second sentence asks the reader to report
+ * it, which is no "why" to leave behind (council, #998).
  */
+const NOTE_SAID_WHOLE_UP_TO = 160;
+
+function saidNote(note: string): string {
+  if (note.length <= NOTE_SAID_WHOLE_UP_TO) return note;
+  // Up to the first full stop (or danda, in Hindi) that ends a sentence. A stop inside a number has no space after it.
+  return /^.*?[.।!?](?=\s|$)/.exec(note)?.[0] ?? note;
+}
+
 function announcedNotes(noted: NotedOffer[]): string {
   const several = noted.length > 1;
   return noted
     .filter((offer) => offer.notes.length > 0)
-    .map((offer) => `${several ? `${offer.name}: ` : ''}${offer.notes.join(' ')}`)
+    .map((offer) => `${several ? `${offer.name}: ` : ''}${offer.notes.map(saidNote).join(' ')}`)
     .join(' ');
 }
 
@@ -3953,6 +3982,6 @@ function RefinanceSection({
 export {
   AnalysisTabs, BalanceChart, ChartsPanel, DeltaRow, DeltaSummary, FieldGroup, HorizonSection, HowItWorksPanel,
   LoanAnnouncement, PaymentSteps, PrintedReport, RefinanceSection, RequiredLabel, ResultRow, SplitChart, VendorCard,
-  analysisTabs, announcedNotes, announcedRefinance, announcedResult, aprText, engineWarning, formatYearLabel, isTypedName, months, oneAYear,
+  analysisTabs, announcedNotes, announcedRefinance, saidNote, announcedResult, aprText, engineWarning, formatYearLabel, isTypedName, months, oneAYear,
   noTotalText, payoffText, sampleSchedule, shownName, spokenMonths, usePhone,
 };

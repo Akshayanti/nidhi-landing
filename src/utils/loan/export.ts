@@ -112,9 +112,12 @@ export function loanSheets({ island, common, currency, vendors, results, names, 
     if (entries.length === 0 || lumpSumFault(encoded) !== null) return [encoded];
     return packCells(entries.map((l) => `${island.balance.month.replace('{m}', String(l.month)).replace(/ /g, '\u00a0')}: ${amountText.format(counted(l.amountMajor))}`), '; ', MAX_CELL_TEXT);
   };
+  // A count of months, as typed: part of a month is an error the page says,
+  // and the sheet records it rather than a rounded month nobody typed (#930).
   const whole = (raw: string): Cell => {
     const n = parseNumber(raw);
-    return Number.isFinite(n) ? { n: Math.round(n), fmt: 'integer' } : null;
+    if (!Number.isFinite(n)) return null;
+    return Number.isInteger(n) ? { n, fmt: 'integer' } : { n, fmt: 'general' };
   };
   const ok = (r: LoanResult) => !r.error && r.schedule.length > 0;
   // A figure a loan that is not paid off does not have: empty, or in words.

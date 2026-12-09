@@ -201,6 +201,10 @@ describe('the result in sentences', () => {
   it('says the paths ended level only when the gap is nothing at both ends', () => {
     const even = { p10: 0, p50: 0, p90: 0 };
     assert.equal(resultLines(result({ diff: even, bAhead: 0 }), en, 'en', money)[1], en.results.shareEven);
+    // The sentence names the reason that applies: no extra money, or a debt the first payment clears.
+    assert.equal(resultLines(result({ diff: even, bAhead: 0, onePath: 'no-extra' }), en, 'en', money)[1], 'The two paths ended level in every scenario: there is no extra money to compare.');
+    assert.equal(resultLines(result({ diff: even, bAhead: 0, onePath: 'first-month' }), en, 'en', money)[1], 'The two paths ended level in every scenario: with the extra money the debt is paid off in the first month, and by that date nothing has had time to grow.');
+    assert.equal(resultLines(result({ diff: even, bAhead: 0, onePath: 'cleared-at-once' }), en, 'en', money)[1], 'The two paths ended level in every scenario: the first monthly payment already clears the debt, so the extra money has nothing left to pay off.');
     assert.equal(resultLines(result({ diff: { p10: 0, p50: 0, p90: 5 }, bAhead: 0.1 }), en, 'en', money)[1], 'Investing the extra money ended with higher modelled net wealth in 10 of 100 scenarios; paying off the debt did in 90.');
     assert.equal(resultLines(result({ diff: { p10: -5, p50: 0, p90: 0 }, bAhead: 0 }), en, 'en', money)[1], 'Investing the extra money ended with higher modelled net wealth in 0 of 100 scenarios; paying off the debt did in 100.');
   });

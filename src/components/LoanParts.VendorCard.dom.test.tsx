@@ -513,6 +513,14 @@ describe('the offer card: the result rows', () => {
     assert.deepEqual(shown[5], { label: r.fees, value: '€60.00', hints: [] });
   });
 
+  it('gives no APR, and says why, when the required payment never repays the loan but the extra does (#999)', () => {
+    // 1,000 at 12%: 10 of interest in month 1, which the 10 required never repays; 10 extra does.
+    const { card } = show(loan({ principal: '1000', annualRatePct: '12', modeKind: 'payment', monthlyPayment: '10', extraMonthly: '10' }));
+    const apr = rows(card).find((row) => row.label === r.apr);
+    assert.deepEqual(apr, { label: r.apr, value: r.aprNa, hints: [r.aprWithheld] });
+    assert.deepEqual([...card.querySelectorAll('.lc-warning')].map((w) => w.textContent), [s.engine.warnings.aprNever]);
+  });
+
   it('says how much of the payment is extra: 100 due and 100 extra clears 1,200 in six months', () => {
     const { card } = show(loan({ extraMonthly: '100' }));
     assert.deepEqual(rows(card), [

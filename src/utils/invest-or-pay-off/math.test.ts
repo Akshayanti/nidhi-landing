@@ -621,3 +621,43 @@ describe('the edges of each rule (#790)', () => {
     assert.notDeepEqual(range.cautious, compare({ ...BASE, returns: 'historical' }, { paths: 200 }));
   });
 });
+
+describe('a debt its first payment clears', () => {
+  it('is level in every scenario, whatever the return: the extra money had nothing to do (#998 review)', () => {
+    // Found on another seed of the generated tests: 100.00 at 0.84%, a payment of 100.09 and 195.18 extra.
+    // Both choices pay 100.07 and invest 195.20, but the sums were added in two orders and differed in the
+    // last digit, so investing was counted ahead in every scenario.
+    const debt: Inputs = { balance: 100, debtRate: 0.84, payment: 100.09, extra: 195.18, relief: 0, inflation: 0, returns: 'own', ownReturn: 0.24, feePct: 0, gainsTax: 0, horizon: 'payoff' };
+    for (const horizon of ['payoff', 'plus5', 'plus10'] as const) {
+      for (const ownReturn of [0.24, 7, -3]) {
+        const r = compare({ ...debt, horizon, ownReturn }, { paths: 50 });
+        assert.equal(r.payoffMonthB, 1);
+        assert.deepEqual([r.diff.p10, r.diff.p50, r.diff.p90, r.bAhead], [0, 0, 0, 0], `${horizon} at ${ownReturn}`);
+        assert.deepEqual(r.b, r.a);
+        assert.equal(r.onePath, 'cleared-at-once');
+      }
+    }
+    // With no extra money that is the reason given, also when the first payment clears the debt; otherwise none is.
+    assert.equal(compare({ ...debt, extra: 0 }, { paths: 5 }).onePath, 'no-extra');
+    assert.equal(compare({ ...debt, balance: 5000 }, { paths: 5 }).onePath, undefined);
+    // The extra money clears the debt in the first month, compared on that day: level too, for its own
+    // reason, at any return. Five years on the returns have had time to act, and the paths differ.
+    const half: Inputs = { ...debt, debtRate: 6, payment: 50.01, extra: 60 };
+    for (const ownReturn of [0, 9, -5]) {
+      const r = compare({ ...half, ownReturn }, { paths: 50 });
+      assert.deepEqual([r.payoffMonthA, r.payoffMonthB > 1, r.onePath], [1, true, 'first-month']);
+      assert.deepEqual([r.diff.p10, r.diff.p90, r.bAhead], [0, 0, 0], String(ownReturn));
+    }
+    assert.equal(compare({ ...half, horizon: 'plus5' }, { paths: 5 }).onePath, undefined);
+    // A payment and extra money that add up to the debt to the cent, though not in binary: still level.
+    const toTheCent = compare({ ...debt, balance: 1568.64, debtRate: 0, payment: 777.02, extra: 791.62, ownReturn: 5 }, { paths: 5 });
+    assert.deepEqual([toTheCent.onePath, toTheCent.diff.p50, toTheCent.bAhead], ['first-month', 0, 0]);
+    const aloneToTheCent = compare({ ...debt, balance: 0.3, debtRate: 0, payment: 0.1 + 0.2, extra: 5 }, { paths: 5 });
+    assert.equal(aloneToTheCent.onePath, 'cleared-at-once');
+    // A first payment that leaves under a hundredth of a cent, which the schedule then calls paid, is not
+    // such a debt: the extra money pays that remainder, so the two paths are worked out apart (council).
+    const dust = compare({ ...debt, balance: 0.01, debtRate: 0.06, payment: 0.01, extra: 0.01 }, { paths: 5 });
+    assert.deepEqual([dust.payoffMonthB, dust.onePath], [1, undefined]);
+    assert.ok(dust.b.p50 > dust.a.p50);
+  });
+});

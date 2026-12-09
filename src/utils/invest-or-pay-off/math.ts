@@ -154,6 +154,14 @@ export interface Result {
   /** Months until the debt is paid in each path, counted from today. */
   payoffMonthA: number;
   payoffMonthB: number;
+  /**
+   * Why both choices come out level whatever the return, when they must:
+   * there is no extra money; the first required payment clears the debt and
+   * leaves the extra money nothing to pay off; or the extra money clears the
+   * debt in the first month and the comparison is on that date, before
+   * anything has grown. The page says which.
+   */
+  onePath?: 'no-extra' | 'cleared-at-once' | 'first-month';
   /** The comparison date, in months from today. */
   months: number;
   /** Net wealth on the comparison date, today's money. */
@@ -362,7 +370,32 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   const payoffMonthB = schedule(i, 0).payoffMonth;
   const months = payoffMonthA + HORIZON_EXTRA_MONTHS[i.horizon];
   const A = schedule(i, i.extra, months);
-  const B = schedule(i, 0, months, i.extra);
+  // Whether the first required payment pays the whole debt with its first
+  // month's interest, worked out as `schedule` does. A debt that month leaves
+  // under a hundredth of a cent of, which `schedule` then calls paid, is not
+  // one: there the extra money still pays that remainder (council, #998).
+  const firstCharge = i.balance * (i.debtRate / 100 / 12);
+  // Amounts typed in hundredths that add up to the debt exactly can fall
+  // short of it by a last digit in binary (777.02 + 791.62 against 1,568.64):
+  // that is no remainder, so a few of the smallest steps a double can tell
+  // apart at that size are allowed (Jan, #998).
+  const owedFirstMonth = i.balance + firstCharge;
+  const covers = (money: number) => money >= owedFirstMonth - 8 * Number.EPSILON * owedFirstMonth;
+  const clearedAtOnce = payoffMonthB === 1 && covers(i.payment);
+  // A debt its first required payment clears leaves the extra money nothing
+  // to do: both choices are one path, so they share one schedule. Worked out
+  // apart, the same sums added in another order differed in the last digit,
+  // and that dust counted every scenario as "investing ahead" (#998 review).
+  const B = clearedAtOnce ? A : schedule(i, 0, months, i.extra);
+  // Compared after one month, with the extra money having cleared the debt in
+  // it: one path paid what was owed and put the rest aside, the other put the
+  // extra money aside and still owes the difference, so each holds the
+  // payment and the extra money less the debt with its first month's
+  // interest, and nothing has had time to grow or be taxed. Level, exactly,
+  // whatever the return: the two sums are not left to differ in a last digit.
+  // As above, a first month that leaves under a hundredth of a cent, called
+  // paid, is not that: there the paths do differ, by that remainder.
+  const levelAfterOneMonth = months === 1 && i.extra > 0 && payoffMonthB > 1 && covers(i.payment + i.extra);
 
   const sum = (a: Float64Array) => a.reduce((s, v) => s + v, 0);
   const keepRelief = 1 - i.relief / 100;
@@ -429,7 +462,7 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
     const afterTaxA = balA - tax * Math.max(0, balA - putInA);
     const afterTaxB = balB - tax * Math.max(0, balB - putInB);
     netA[p] = afterTaxA / deflate;
-    netB[p] = (afterTaxB - remainingB) / deflate;
+    netB[p] = levelAfterOneMonth ? netA[p] : (afterTaxB - remainingB) / deflate;
     diff[p] = netB[p] - netA[p];
     if (diff[p] > 0) bAhead++;
   }
@@ -437,6 +470,7 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   return {
     payoffMonthA,
     payoffMonthB,
+    ...(i.extra === 0 ? { onePath: 'no-extra' as const } : clearedAtOnce ? { onePath: 'cleared-at-once' as const } : levelAfterOneMonth ? { onePath: 'first-month' as const } : {}),
     months,
     a: percentilesOf(netA),
     b: percentilesOf(netB),
