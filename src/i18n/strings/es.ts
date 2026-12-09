@@ -677,7 +677,7 @@ export const es: Dict = {
     },
     title: 'Privacidad, con franqueza',
     intro:
-      'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras.',
+      'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras. El planificador aún no está en marcha. Lo que este aviso dice sobre cómo trata los datos se aplicará cuando esté en marcha.',
     // The trailing space is the one before the date.
     updatedLabel: 'Última actualización: ',
     updatedLink: 'ver qué cambió',

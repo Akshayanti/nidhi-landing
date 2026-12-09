@@ -509,7 +509,7 @@ export const cs: Dict = {
       during: "Placené funkce jsou během bety zdarma.",
       freeYear: "Po spuštění zůstanou placené funkce zdarma ještě 12 měsíců.",
       founding: "Po tomto roce si je můžete ponechat za zakladatelskou cenu s ročním účtováním, pevnou po celou dobu, kdy budete mít předplatné.",
-      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se neúčtuje, dokud si sami nezvolíte předplatné.",
+      noCard: "Během bety ani v roce zdarma se karta nevyžaduje. Nic se neúčtuje, dokud si nezvolíte předplatné.",
     },
     whoHeading: "Kdo patří do bety",
     who: "Každý, kdo si založí účet, dokud je beta otevřená. Během bety lze účet založit jen na pozvánku a pozvánky se rozesílají postupně, takže si ho nemůže hned založit každý.",
@@ -645,7 +645,7 @@ export const cs: Dict = {
     },
     title: 'Soukromí, upřímně',
     intro:
-      'Krátce: sbíráme co nejméně, nic neprodáváme a to, co o vás máme, si můžete nechat kdykoli smazat.',
+      'Krátce: sbíráme co nejméně, nic neprodáváme a to, co o vás máme, si můžete nechat kdykoli smazat. Plánovač ještě neběží. To, co tyto zásady říkají o tom, jak nakládá s údaji, bude platit, až poběží.',
     updatedLabel: 'Naposledy upraveno: ',
     updatedLink: 'podívejte se, co se změnilo',
     englishIsAuthoritative:

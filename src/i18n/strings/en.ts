@@ -827,7 +827,7 @@ export const en = {
     },
     title: 'Privacy, honestly',
     intro:
-      'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want.',
+      'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want. The planner is not running yet. What this notice says about how the planner handles data applies once it is running.',
     /** The label before the date. The trailing space is the one before `<time>`. */
     updatedLabel: 'Last updated: ',
     updatedLink: 'see what changed',
