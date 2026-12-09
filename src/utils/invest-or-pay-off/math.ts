@@ -375,7 +375,13 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   // under a hundredth of a cent of, which `schedule` then calls paid, is not
   // one: there the extra money still pays that remainder (council, #998).
   const firstCharge = i.balance * (i.debtRate / 100 / 12);
-  const clearedAtOnce = payoffMonthB === 1 && i.payment >= i.balance + firstCharge;
+  // Amounts typed in hundredths that add up to the debt exactly can fall
+  // short of it by a last digit in binary (777.02 + 791.62 against 1,568.64):
+  // that is no remainder, so a few of the smallest steps a double can tell
+  // apart at that size are allowed (Jan, #998).
+  const owedFirstMonth = i.balance + firstCharge;
+  const covers = (money: number) => money >= owedFirstMonth - 8 * Number.EPSILON * owedFirstMonth;
+  const clearedAtOnce = payoffMonthB === 1 && covers(i.payment);
   // A debt its first required payment clears leaves the extra money nothing
   // to do: both choices are one path, so they share one schedule. Worked out
   // apart, the same sums added in another order differed in the last digit,
@@ -389,7 +395,7 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   // whatever the return: the two sums are not left to differ in a last digit.
   // As above, a first month that leaves under a hundredth of a cent, called
   // paid, is not that: there the paths do differ, by that remainder.
-  const levelAfterOneMonth = months === 1 && i.extra > 0 && payoffMonthB > 1 && i.payment + i.extra >= i.balance + firstCharge;
+  const levelAfterOneMonth = months === 1 && i.extra > 0 && payoffMonthB > 1 && covers(i.payment + i.extra);
 
   const sum = (a: Float64Array) => a.reduce((s, v) => s + v, 0);
   const keepRelief = 1 - i.relief / 100;

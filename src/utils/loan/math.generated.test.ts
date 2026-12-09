@@ -135,6 +135,7 @@ function reference(l: Loan): Reference {
     let balance = l.principal;
     let pay = base;
     let usual = base;
+    let newRateLast = false;
     let recast: number | undefined;
     let stalled: { covers: 'equal' | 'less'; fromMonth: number } | undefined;
     let part: { month: number; several: boolean } | undefined;
@@ -146,6 +147,8 @@ function reference(l: Loan): Reference {
         recast = pay;
         // What the other months pay: a payment worked out for the last month alone is not it.
         if (term - later.months > 1) usual = pay;
+        // The last month alone is at the new rate: its interest is no part of what is measured.
+        else newRateLast = true;
         if (later.rate > 0 && pay + extra <= interest(balance, later.rate)) {
           notes.push('After the initial fixed period, the subsequent rate is so high that the recast payment barely covers interest.');
         }
@@ -165,7 +168,7 @@ function reference(l: Loan): Reference {
         payment = balance + owed;
         balance = 0;
         // Said when it is more than twice what is paid in the other months.
-        if (payment > 2 * (usual + extra)) large = month;
+        if ((newRateLast ? paidOff : payment) > 2 * (usual + extra)) large = month;
       } else {
         // A balance growing past what a double holds exactly ends the schedule: the loan is not paid off.
         if (balance - paidOff > Number.MAX_SAFE_INTEGER) break;
@@ -352,7 +355,10 @@ describe('every schedule the engine gives', () => {
     // The usual payment is what the months before the last one paid: a payment worked out again in the
     // term's last month is that last payment itself, and says nothing of the others (council; 361.79 at
     // 0% over 360 months, worked out again after month 359, ends on 2.79 against 1.00 before it).
-    if (closesTerm && lumpedLast === 0) assert.equal(said, lastRow.payment > 2 * usual, about(l));
+    // When the rate changes in the term's last month, that month's interest is left out: a last payment larger
+    // only because the rate rose is not what the note explains.
+    const measured = r.rateChange !== undefined && r.rateChange.month === r.months ? lastRow.principal : lastRow.payment;
+    if (closesTerm && lumpedLast === 0) assert.equal(said, measured > 2 * usual, about(l));
     if (!closesTerm) assert.ok(!r.warnings.some((w) => /last payment/.test(w)), about(l));
   });
 

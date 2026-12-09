@@ -341,15 +341,16 @@ export const APR_LIMIT = `No APR: the required payments alone do not repay this 
 
 /**
  * The note for a loan whose last payment, in the term's last month, is more
- * than twice the usual one (#1000): the payment is rounded to the minor unit,
- * and over a long term, above all with a small payment, what the rounding
- * leaves owed each month adds up, with its interest, to more than a payment
+ * than twice the usual one (#1000): the payment and each month's interest
+ * are rounded to the minor unit, and over a long term, above all with a
+ * small payment, what the rounding leaves owed each month adds up, with its
+ * interest, to more than a payment
  * (1,000.00 at 6.5% over 480 months ends on 16.47 against 5.85). The term's
  * last payment clears it.
  * No amount is named: the schedule shows it.
  */
 export function lastPaymentNote(month: number): string {
-  return `The last payment, in month ${month}, is more than twice the usual payment: it clears what the rounding of the payment left owed.`;
+  return `The last payment, in month ${month}, is more than twice the usual payment: it clears what the rounding of the payment and of each month's interest left owed.`;
 }
 
 /**
@@ -597,6 +598,11 @@ export function buildScheduleAdvanced(spec: {
   // last payment: the scheduled payment, or the one worked out again at the
   // change of rate when more than the last month is left to pay it in.
   let usualPayment = spec.basePaymentMinor;
+  // The rate changes in the term's last month: that month's interest is at
+  // a rate no earlier payment was worked out for, so it is left out of what
+  // the note measures. A last payment larger only because the rate rose is
+  // not what the note explains (Jan, council, #998).
+  let lastMonthAtNewRate = false;
   let recastApplied = false;
   let recastPaymentMinor: number | undefined;
   const keepsPayment = spec.rateSpec.kind === 'hybrid' && spec.rateSpec.keeps === 'payment';
@@ -633,6 +639,7 @@ export function buildScheduleAdvanced(spec: {
       recastApplied = true;
       recastPaymentMinor = currentPayment;
       if (remainingMonths > 1) usualPayment = currentPayment;
+      else lastMonthAtNewRate = true;
       if (spec.rateSpec.subsequentAnnualRate > 0) {
         const monthsInterest = monthlyInterestMinor(balance, spec.rateSpec.subsequentAnnualRate);
         if (currentPayment + extraMonthlyMinor <= monthsInterest) {
@@ -679,7 +686,7 @@ export function buildScheduleAdvanced(spec: {
       principal = balance;
       payment = principal + interest;
       balance = 0;
-      if (payment > 2 * (usualPayment + extraMonthlyMinor)) largeLastMonth = month;
+      if ((lastMonthAtNewRate ? principal : payment) > 2 * (usualPayment + extraMonthlyMinor)) largeLastMonth = month;
     } else {
       // A kept payment that no longer covers the interest lets the balance
       // grow. Past the largest whole number a double holds exactly, its rows

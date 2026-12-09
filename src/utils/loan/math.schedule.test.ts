@@ -456,6 +456,11 @@ describe('buildScheduleAdvanced: a loan with a term ends on it', () => {
     const lastMonth: RateSpec = { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 359, subsequentAnnualRate: 0 };
     const r = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: lastMonth, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
     assert.deepEqual([r.schedule.length, r.schedule[359].payment, r.largeLastMonth], [360, 279, 360]);
+    // A rate that jumps in the last month makes the last payment larger by that month's interest, which is
+    // no rounding: 100.00 over 2 months at 0%, then 2,400% a year, pays 50.00 and then 50.00 with 100.00 of
+    // interest. Nothing is said: what is cleared, 50.00, is no more than twice the payment before it (Codex).
+    const jump = buildScheduleAdvanced({ principalMinor: 10_000, rateSpec: { kind: 'hybrid', initialAnnualRate: 0, initialMonths: 1, subsequentAnnualRate: 24 }, totalMonths: 2, basePaymentMinor: 5_000, endsAtTerm: true });
+    assert.deepEqual([jump.schedule[1].payment, jump.schedule[1].interest, jump.largeLastMonth], [15_000, 10_000, undefined]);
     // Worked out again a month sooner, 1.90 is paid twice: that is the usual payment, and the last is no more.
     const sooner = buildScheduleAdvanced({ principalMinor: 36_179, rateSpec: { ...lastMonth, initialMonths: 358 }, totalMonths: 360, basePaymentMinor: 100, endsAtTerm: true });
     assert.deepEqual([sooner.schedule[358].payment, sooner.schedule[359].payment, sooner.largeLastMonth], [190, 189, undefined]);
