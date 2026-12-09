@@ -862,7 +862,7 @@ export const cs: Dict = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Frankfurt, Německo; region FRA1, v EU): hostuje databázi plánovače, která obsahuje jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Údaje o účtu pokrývají vlastní zásady ochrany soukromí plánovače.',
+            ' (Frankfurt, Německo; region FRA1, v EU): má hostovat databázi plánovače, až plánovač poběží. Do té doby se tam nic neukládá. Databáze bude obsahovat jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Údaje o účtu budou pokrývat vlastní zásady ochrany soukromí plánovače.',
         },
         github: {
           name: 'GitHub Pages',
@@ -911,7 +911,7 @@ export const cs: Dict = {
       invites: {
         lead: 'Pozvánky do bety plánovače:',
         rest:
-          ' pokud vás někdo s administrátorským přístupem pozve z kterékoli ze dvou listin, plánovač uloží vaši e-mailovou adresu, kdy pozvánka vznikla, kdy vyprší, zda byla odvolána nebo použita a jaký účet ji použil. Záznamy o nepoužitých pozvánkách se mažou 30 dní po vypršení nebo odvolání. Pozvánka bez data konce zůstává, dokud není odvolána nebo použita. Záznamy o použitých pozvánkách se mažou spolu s účtem. Chcete-li je odstranit dříve, napište na hello@nidhi.today: týká se to záznamu v tabulce i záznamu v plánovači.',
+          ' pokud vás někdo s administrátorským přístupem pozve z kterékoli ze dvou listin, plánovač uloží vaši e-mailovou adresu, kdy pozvánka vznikla, kdy vyprší, zda byla odvolána nebo použita a jaký účet ji použil. Někdo s administrátorským přístupem může k pozvánce přidat i krátkou poznámku, například pro koho je; vidí ji jen lidé s administrátorským přístupem a maže se spolu se záznamem. Záznamy o nepoužitých pozvánkách se mažou 30 dní po vypršení nebo odvolání. Pozvánka bez data konce zůstává, dokud není odvolána nebo použita. Záznamy o použitých pozvánkách se mažou spolu s účtem. Chcete-li je odstranit dříve, napište na hello@nidhi.today: týká se to záznamu v tabulce i záznamu v plánovači.',
       },
       bounced: {
         lead: 'Nedoručitelné nebo neplatné e-maily:',

@@ -896,7 +896,7 @@ export const es: Dict = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Fráncfort, Alemania; región FRA1, en la UE): aloja la base de datos del planificador, que guarda solo las direcciones de correo que invita alguien con acceso de administración y los registros de invitación descritos en «Cuánto tiempo lo conservamos». Los datos de cuenta los cubre el aviso de privacidad del propio planificador.',
+            ' (Fráncfort, Alemania; región FRA1, en la UE): está previsto que aloje la base de datos del planificador cuando el planificador esté en marcha. Hasta entonces no se guarda nada allí. Esa base de datos guardará solo las direcciones de correo que invita alguien con acceso de administración y los registros de invitación descritos en «Cuánto tiempo lo conservamos». Los datos de cuenta los cubrirá el aviso de privacidad del propio planificador.',
         },
         github: {
           name: 'GitHub Pages',
@@ -945,7 +945,7 @@ export const es: Dict = {
       invites: {
         lead: 'Invitaciones a la beta del planificador:',
         rest:
-          ' si alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guarda tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
+          ' si alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guarda tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Quien tiene acceso de administración puede añadir además una nota breve a la invitación, por ejemplo para quién es; solo la ven quienes administran nidhi, y se elimina con el registro. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
       },
       bounced: {
         lead: 'Correos rebotados o no válidos:',
