@@ -181,8 +181,8 @@ describe('where the two choices come out level', () => {
     // So does a debt the extra money clears in the first month, compared on that date: each path then
     // holds the payment and the extra money less the debt, and no return has had a month to act
     // (found on another seed: 100.00 at 0%, a payment of 50.01 and 50.01 extra).
-    if (r.months === 1) {
-      assert.ok(i.horizon === 'payoff' && i.payment + i.extra >= i.balance, about(i));
+    if (r.months === 1 && i.payment + i.extra >= i.balance * (1 + i.debtRate / 1200)) {
+      assert.equal(i.horizon, 'payoff', about(i));
       assert.deepEqual([r.diff.p50, r.bAhead, r.onePath], [0, 0, 'first-month'], about(i));
       return;
     }

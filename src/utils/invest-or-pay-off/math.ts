@@ -387,7 +387,9 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   // payment and the extra money less the debt with its first month's
   // interest, and nothing has had time to grow or be taxed. Level, exactly,
   // whatever the return: the two sums are not left to differ in a last digit.
-  const levelAfterOneMonth = months === 1 && i.extra > 0 && payoffMonthB > 1;
+  // As above, a first month that leaves under a hundredth of a cent, called
+  // paid, is not that: there the paths do differ, by that remainder.
+  const levelAfterOneMonth = months === 1 && i.extra > 0 && payoffMonthB > 1 && i.payment + i.extra >= i.balance + firstCharge;
 
   const sum = (a: Float64Array) => a.reduce((s, v) => s + v, 0);
   const keepRelief = 1 - i.relief / 100;
