@@ -2745,12 +2745,22 @@ interface NotedOffer {
  * each offer's notes in the card's order, the offers in theirs. With one
  * offer the notes are its own; with several, each offer's notes follow its
  * name, as in the printed report. Nothing for offers with no notes.
+ *
+ * Only each note's first sentence is said: it states the fact, and the rest,
+ * the why, stays on the card to be read there. Several long notes said whole
+ * came to over a hundred words after the figures, again each time a figure
+ * changed (Stephanie, #1004).
  */
+function saidNote(note: string): string {
+  // Up to the first full stop (or danda, in Hindi) that ends a sentence. A stop inside a number has no space after it.
+  return /^.*?[.।!?](?=\s|$)/.exec(note)?.[0] ?? note;
+}
+
 function announcedNotes(noted: NotedOffer[]): string {
   const several = noted.length > 1;
   return noted
     .filter((offer) => offer.notes.length > 0)
-    .map((offer) => `${several ? `${offer.name}: ` : ''}${offer.notes.join(' ')}`)
+    .map((offer) => `${several ? `${offer.name}: ` : ''}${offer.notes.map(saidNote).join(' ')}`)
     .join(' ');
 }
 
@@ -3967,6 +3977,6 @@ function RefinanceSection({
 export {
   AnalysisTabs, BalanceChart, ChartsPanel, DeltaRow, DeltaSummary, FieldGroup, HorizonSection, HowItWorksPanel,
   LoanAnnouncement, PaymentSteps, PrintedReport, RefinanceSection, RequiredLabel, ResultRow, SplitChart, VendorCard,
-  analysisTabs, announcedNotes, announcedRefinance, announcedResult, aprText, engineWarning, formatYearLabel, isTypedName, months, oneAYear,
+  analysisTabs, announcedNotes, announcedRefinance, saidNote, announcedResult, aprText, engineWarning, formatYearLabel, isTypedName, months, oneAYear,
   noTotalText, payoffText, sampleSchedule, shownName, spokenMonths, usePhone,
 };

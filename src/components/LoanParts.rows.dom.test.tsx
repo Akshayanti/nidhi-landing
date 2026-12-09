@@ -16,10 +16,10 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { clock } from '../../test/windowClock.ts';
 import { window } from '../../test/dom.ts';
 import { dear, neverLess, plain } from '../../test/loanParts.comparedOffers.ts';
-import { loanComparisonEn } from '../i18n/strings/tools/loanComparison.ts';
+import { loanComparisonCs, loanComparisonEn, loanComparisonEs, loanComparisonHi, loanComparisonMr } from '../i18n/strings/tools/loanComparison.ts';
 import type { LoanResult } from '../utils/loan/math.ts';
 import { amountLength } from '../utils/shared/amountUnits.ts';
-import { FieldGroup, LoanAnnouncement, PaymentSteps, RequiredLabel, ResultRow, announcedNotes } from './LoanCompare.tsx';
+import { FieldGroup, LoanAnnouncement, PaymentSteps, RequiredLabel, ResultRow, announcedNotes, saidNote } from './LoanCompare.tsx';
 import { WITHHELD_SAID_AFTER, type Notice } from './toolShared.tsx';
 import { AmountLocaleContext } from './useMoney.ts';
 
@@ -401,6 +401,23 @@ describe('the announcement of the loan results', () => {
     assert.equal(announcedNotes([{ name: 'North Bank', notes: ['A note.'] }]), 'A note.');
     assert.equal(announcedNotes([{ name: 'North Bank', notes: [] }]), '');
     assert.equal(announcedNotes([]), '');
+  });
+
+  it('says only the first sentence of a note: the fact, with the why left on the card (#1004)', () => {
+    assert.equal(announcedNotes([{ name: 'North Bank', notes: ['The fact, in month 480, is so. The why is long. And longer.', 'One sentence only.'] }]), 'The fact, in month 480, is so. One sentence only.');
+    assert.equal(saidNote('No stop at all'), 'No stop at all');
+    assert.equal(saidNote('Within 1.200 months it is not repaid. More.'), 'Within 1.200 months it is not repaid.');
+    assert.equal(saidNote('आखिरी किस्त ज़्यादा है। कारण यह है।'), 'आखिरी किस्त ज़्यादा है।');
+    // Every note of the engine, in every language: what is said is a whole sentence, the note's opening,
+    // and for the long notes far shorter than the note.
+    for (const [locale, tool] of Object.entries({ en: loanComparisonEn, hi: loanComparisonHi, es: loanComparisonEs, cs: loanComparisonCs, mr: loanComparisonMr })) {
+      for (const [key, note] of Object.entries(tool.island.engine.warnings)) {
+        const said = saidNote(note);
+        assert.ok(note.startsWith(said) && /[.।]$/.test(said) && said.length >= 30, `${locale} ${key}: ${said}`);
+        if (key === 'lastPayment' || key.startsWith('apr')) assert.ok(said.length < note.length * 0.62, `${locale} ${key}`);
+      }
+    }
+    assert.equal(saidNote(loanComparisonEn.island.engine.warnings.lastPayment), 'The last payment, in month {month}, is more than twice the monthly payment.');
   });
 
   it('says the notes alone for an offer that has no figures to say', () => {
