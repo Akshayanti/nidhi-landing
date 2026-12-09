@@ -115,6 +115,15 @@ describe('every comparison the page can run', () => {
     if (i.inflation <= 0) assert.ok(r.interestAvoidedToday <= r.interestAvoidedTodayAtEnd + slack, about(i));
   });
 
+  property('when the two paths end level in every scenario with extra money in play, gives the reason the page then says', 9364, [comparison], (i) => {
+    const r = compare(i, { paths: PATHS });
+    // The page's sentence for a level result names a reason (no extra money, or one of two first-month
+    // cases). A level result with extra money and no reason would be told "there is no extra money" (Stephanie, #998).
+    if (r.diff.p10 === 0 && r.diff.p90 === 0 && i.extra > 0) assert.ok(r.onePath === 'cleared-at-once' || r.onePath === 'first-month', about(i));
+    if (r.onePath !== undefined) assert.deepEqual([r.diff.p10, r.diff.p50, r.diff.p90, r.bAhead], [0, 0, 0, 0], about(i));
+    assert.equal(r.onePath === 'no-extra', sanitizeInputs(i).extra === 0, about(i));
+  });
+
   property('gives the same answer twice', 9345, [comparison], (i) => {
     assert.deepEqual(compare(i, { paths: PATHS }), compare(i, { paths: PATHS }), about(i));
     assert.deepEqual(compare(i, { paths: 8, seed: 7 }), compare({ ...i }, { paths: 8, seed: 7 }), about(i));
