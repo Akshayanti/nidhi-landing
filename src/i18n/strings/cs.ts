@@ -862,7 +862,7 @@ export const cs: Dict = {
         planner: {
           name: 'DigitalOcean',
           rest:
-            ' (Frankfurt, Německo; region FRA1, v EU): má hostovat databázi plánovače, až plánovač poběží. Do té doby se tam nic neukládá. Databáze bude obsahovat jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Údaje o účtu budou pokrývat vlastní zásady ochrany soukromí plánovače.',
+            ' (Frankfurt, Německo; region FRA1, v EU): má hostovat databázi plánovače, až plánovač poběží. Do té doby se tam nic neukládá. Databáze bude obsahovat jen e-mailové adresy, které pozve někdo s administrátorským přístupem, a záznamy o pozvánkách popsané v části „Jak dlouho to uchováváme“. Na údaje o účtu se budou vztahovat vlastní zásady ochrany soukromí plánovače.',
         },
         github: {
           name: 'GitHub Pages',
