@@ -362,7 +362,11 @@ export function compare(raw: Inputs, options: { paths?: number; seed?: number; f
   const payoffMonthB = schedule(i, 0).payoffMonth;
   const months = payoffMonthA + HORIZON_EXTRA_MONTHS[i.horizon];
   const A = schedule(i, i.extra, months);
-  const B = schedule(i, 0, months, i.extra);
+  // A debt its first required payment clears leaves the extra money nothing
+  // to do: both choices are one path, so they share one schedule. Worked out
+  // apart, the same sums added in another order differed in the last digit,
+  // and that dust counted every scenario as "investing ahead" (#998 review).
+  const B = payoffMonthB === 1 ? A : schedule(i, 0, months, i.extra);
 
   const sum = (a: Float64Array) => a.reduce((s, v) => s + v, 0);
   const keepRelief = 1 - i.relief / 100;

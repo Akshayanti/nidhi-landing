@@ -40,6 +40,41 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-09',
+    items: [
+      {
+        id: 'loan-part-month-and-large-loans',
+        text: {
+          en: "The loan comparison now says so when a term, or the last month of a prepayment penalty, has part of a month in it, instead of quietly rounding it to a whole month. The monthly payment on a very large loan is now exact to the smallest unit of its currency; an offer whose required payments alone do not repay the loan now says so beside its APR, instead of showing one worked out on those payments, which could be far from right; and two offers whose names differ only after the 31st character get sheets of their own in the spreadsheet.",
+          hi: "लोन तुलना अब बता देती है जब अवधि में, या समय से पहले भुगतान पर जुर्माने के अंतिम महीने में, महीने का कोई हिस्सा हो, बजाय उसे चुपचाप पूरे महीने में बदलने के। बहुत बड़े लोन की मासिक किस्त अब उसकी मुद्रा की सबसे छोटी इकाई तक सटीक है; जिस ऑफ़र की ज़रूरी किस्तें अकेले लोन नहीं चुकातीं, वह अब APR के पास यही बताता है, बजाय उन किस्तों पर निकाला गया APR दिखाने के, जो सही से काफ़ी दूर हो सकता था; और जिन दो ऑफ़र के नाम 31वें अक्षर के बाद ही अलग होते हैं, उन्हें स्प्रेडशीट में अपनी-अपनी शीट मिलती है।",
+          es: "La comparación de préstamos avisa ahora cuando un plazo, o el último mes de una penalización por pago anticipado, incluye parte de un mes, en lugar de redondearlo en silencio a un mes entero. La cuota mensual de un préstamo muy grande es ahora exacta hasta la unidad más pequeña de su moneda; una oferta cuyas cuotas obligatorias por sí solas no devuelven el préstamo lo dice ahora junto a su APR, en lugar de mostrar uno calculado sobre esas cuotas, que podía estar muy lejos del real; y dos ofertas cuyos nombres solo se distinguen después del carácter 31 tienen cada una su propia hoja en la hoja de cálculo.",
+          cs: "Porovnání úvěrů teď upozorní, když doba splatnosti nebo poslední měsíc poplatku za předčasné splacení obsahuje část měsíce, místo aby ji potichu zaokrouhlilo na celý měsíc. Měsíční splátka velmi vysokého úvěru je teď přesná na nejmenší jednotku své měny; nabídka, jejíž povinné splátky samy úvěr nesplatí, to teď u\u00a0APR řekne, místo aby ukázala APR spočítané z\u00a0těchto splátek, které mohlo být daleko od skutečnosti; a dvě nabídky, jejichž názvy se liší až za 31. znakem, mají v tabulce každá svůj list.",
+          mr: "कर्ज तुलना आता सांगते जेव्हा मुदतीत, किंवा मुदतपूर्व परतफेडीच्या दंडाच्या शेवटच्या महिन्यात, महिन्याचा काही भाग असतो, तो शांतपणे पूर्ण महिन्यात बदलण्याऐवजी. खूप मोठ्या कर्जाचा मासिक हप्ता आता त्याच्या चलनाच्या सर्वांत लहान एककापर्यंत अचूक आहे; ज्या ऑफरचे आवश्यक हप्ते एकटे कर्ज फेडत नाहीत, ती आता APR\u00a0च्या शेजारी तसे सांगते, त्या हप्त्यांवर काढलेला APR दाखवण्याऐवजी, जो खऱ्यापासून बराच दूर असू शकत होता; आणि ज्या दोन ऑफरची नावे 31व्या अक्षरानंतरच वेगळी होतात, त्यांना स्प्रेडशीटमध्ये प्रत्येकी आपली शीट मिळते.",
+        },
+      },
+      {
+        id: 'loan-term-last-payment',
+        text: {
+          en: "In the loan comparison, a loan with a term now always ends in the term’s last month: that month’s payment clears whatever is left. A loan at a very high rate over many years used to run on for months past its term. When the last payment is more than twice the usual one, a note says so and why. And an offer whose payment you keep when the rate changes, and which that payment alone would never repay, no longer shows an APR worked out on your own extra payments.",
+          hi: "लोन तुलना में, अवधि वाला लोन अब हमेशा अवधि के आखिरी महीने में ख़त्म होता है: उस महीने की किस्त जो भी बचा हो, चुका देती है। बहुत ऊँची दर और कई सालों वाला लोन पहले अपनी अवधि के बाद भी महीनों चलता रहता था। जब आखिरी किस्त सामान्य किस्त के दोगुने से ज़्यादा हो, तो एक टिप्पणी यह बताती है, और कारण भी। और जिस ऑफ़र में दर बदलने पर आप किस्त वही रखते हैं, और अकेली वह किस्त लोन कभी नहीं चुकाती, वह अब आपकी अपनी अतिरिक्त किस्तों पर निकाला गया APR नहीं दिखाता।",
+          es: "En la comparación de préstamos, un préstamo con plazo termina ahora siempre en el último mes del plazo: la cuota de ese mes liquida lo que quede. Un préstamo con una tasa muy alta a muchos años seguía antes varios meses después de su plazo. Cuando la última cuota es más del doble de la habitual, una nota lo dice y explica por qué. Y una oferta en la que mantienes la cuota cuando cambia la tasa, y que esa cuota por sí sola nunca devolvería, ya no muestra un APR calculado sobre tus propios pagos extra.",
+          cs: "V\u00a0porovnání úvěrů teď úvěr s\u00a0dobou splatnosti vždy končí v\u00a0jejím posledním měsíci: splátka toho měsíce doplatí, co zbývá. Úvěr s\u00a0velmi vysokou sazbou na mnoho let dřív běžel ještě měsíce po své době splatnosti. Když je poslední splátka víc než dvojnásobek obvyklé, poznámka to řekne a\u00a0vysvětlí proč. A\u00a0nabídka, u\u00a0které si při změně sazby necháváte splátku a\u00a0kterou by tato splátka sama nikdy nesplatila, už neukazuje APR spočítané z\u00a0vašich vlastních splátek navíc.",
+          mr: "कर्ज तुलनेत, मुदत असलेले कर्ज आता नेहमी मुदतीच्या शेवटच्या महिन्यात संपते: त्या महिन्याचा हप्ता जे काही उरले असेल ते फेडतो. खूप जास्त दराचे आणि अनेक वर्षांचे कर्ज पूर्वी मुदतीनंतरही काही महिने चालू राहायचे. शेवटचा हप्ता नेहमीच्या हप्त्याच्या दुपटीपेक्षा जास्त असतो तेव्हा एक टीप तसे सांगते, आणि कारणही. आणि ज्या ऑफरमध्ये दर बदलल्यावर तुम्ही हप्ता तोच ठेवता, आणि फक्त तो हप्ता कर्ज कधीच फेडत नाही, ती आता तुमच्या स्वतःच्या जादा हप्त्यांवर काढलेला APR दाखवत नाही.",
+        },
+      },
+      {
+        id: 'invest-or-pay-off-first-payment-level',
+        text: {
+          en: "In Invest or pay off, a debt that the first monthly payment already clears now shows the two paths as level, since the extra money has nothing left to pay off. It used to count investing as ahead in every scenario, by a rounding difference far smaller than a cent.",
+          hi: "निवेश या कर्ज़ चुकाना कैलकुलेटर में, जो कर्ज़ पहली मासिक किस्त से ही चुक जाता है, उसमें अब दोनों रास्ते बराबर दिखते हैं, क्योंकि अतिरिक्त पैसे के लिए चुकाने को कुछ बचता ही नहीं। पहले हर परिदृश्य में निवेश को आगे गिना जाता था, गोलाई के ऐसे अंतर से जो एक पैसे से भी बहुत छोटा था।",
+          es: "En Invertir o pagar deuda, una deuda que la primera cuota mensual ya salda muestra ahora los dos caminos igualados, porque al dinero extra no le queda nada que pagar. Antes contaba la inversión como mejor en todos los escenarios, por una diferencia de redondeo mucho menor que un céntimo.",
+          cs: "V\u00a0kalkulačce „Investovat, nebo splatit dluh“ teď dluh, který splatí už první měsíční splátka, ukazuje obě cesty jako vyrovnané, protože penězům navíc nezbývá co splácet. Dřív se investování počítalo jako lepší ve všech scénářích, kvůli zaokrouhlovacímu rozdílu mnohem menšímu než haléř.",
+          mr: "गुंतवणूक की कर्जफेड कॅल्क्युलेटरमध्ये, जे कर्ज पहिल्या मासिक हप्त्यानेच फिटते, त्यात आता दोन्ही मार्ग बरोबरीत दिसतात, कारण जादा पैशांना फेडायला काही उरतच नाही. पूर्वी प्रत्येक परिदृश्यात गुंतवणूक पुढे मोजली जायची, एका पैशापेक्षाही खूप लहान पूर्णांकनाच्या फरकामुळे.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-07',
     items: [
       {
@@ -80,16 +115,6 @@ export const CHANGE_DAYS: ChangeDay[] = [
           es: "La hoja de cálculo del simulador de Monte Carlo da ahora las rentabilidades medias anuales con las que crece la línea única, junto al crecimiento anual que describe el ajuste elegido. La media es la mayor de las dos, y por eso la línea queda por encima de la mayoría de las trayectorias.",
           cs: "Tabulka simulátoru Monte Carlo teď uvádí průměrné roční výnosy, se kterými roste jedna čára, vedle ročního růstu, který popisuje zvolené nastavení. Průměr je z\u00a0obou vyšší, a\u00a0proto čára leží nad většinou trajektorií.",
           mr: "मॉन्टे कार्लो सिम्युलेटरच्या स्प्रेडशीटमध्ये आता एकच रेषा ज्या सरासरी वार्षिक परताव्याने वाढते तो परतावाही दिला आहे, निवडलेल्या सेटिंगमध्ये सांगितलेल्या वार्षिक वाढीच्या बाजूला. सरासरी या दोघांमध्ये जास्त असते, म्हणूनच रेषा बहुतेक मार्गांच्या वर राहते.",
-        },
-      },
-      {
-        id: 'loan-part-month-and-large-loans',
-        text: {
-          en: "The loan comparison now says so when a term, or the last month of a prepayment penalty, has part of a month in it, instead of quietly rounding it to a whole month. The monthly payment on a very large loan is now exact to the smallest unit of its currency; an offer whose required payments alone do not repay the loan now says so beside its APR, instead of showing one worked out on those payments, which could be far from right; and two offers whose names differ only after the 31st character get sheets of their own in the spreadsheet.",
-          hi: "लोन तुलना अब बता देती है जब अवधि में, या समय से पहले भुगतान पर जुर्माने के अंतिम महीने में, महीने का कोई हिस्सा हो, बजाय उसे चुपचाप पूरे महीने में बदलने के। बहुत बड़े लोन की मासिक किस्त अब उसकी मुद्रा की सबसे छोटी इकाई तक सटीक है; जिस ऑफ़र की ज़रूरी किस्तें अकेले लोन नहीं चुकातीं, वह अब APR के पास यही बताता है, बजाय उन किस्तों पर निकाला गया APR दिखाने के, जो सही से काफ़ी दूर हो सकता था; और जिन दो ऑफ़र के नाम 31वें अक्षर के बाद ही अलग होते हैं, उन्हें स्प्रेडशीट में अपनी-अपनी शीट मिलती है।",
-          es: "La comparación de préstamos avisa ahora cuando un plazo, o el último mes de una penalización por pago anticipado, incluye parte de un mes, en lugar de redondearlo en silencio a un mes entero. La cuota mensual de un préstamo muy grande es ahora exacta hasta la unidad más pequeña de su moneda; una oferta cuyas cuotas obligatorias por sí solas no devuelven el préstamo lo dice ahora junto a su APR, en lugar de mostrar uno calculado sobre esas cuotas, que podía estar muy lejos del real; y dos ofertas cuyos nombres solo se distinguen después del carácter 31 tienen cada una su propia hoja en la hoja de cálculo.",
-          cs: "Porovnání úvěrů teď upozorní, když doba splatnosti nebo poslední měsíc poplatku za předčasné splacení obsahuje část měsíce, místo aby ji potichu zaokrouhlilo na celý měsíc. Měsíční splátka velmi vysokého úvěru je teď přesná na nejmenší jednotku své měny; nabídka, jejíž povinné splátky samy úvěr nesplatí, to teď u\u00a0APR řekne, místo aby ukázala APR spočítané z\u00a0těchto splátek, které mohlo být daleko od skutečnosti; a dvě nabídky, jejichž názvy se liší až za 31. znakem, mají v tabulce každá svůj list.",
-          mr: "कर्ज तुलना आता सांगते जेव्हा मुदतीत, किंवा मुदतपूर्व परतफेडीच्या दंडाच्या शेवटच्या महिन्यात, महिन्याचा काही भाग असतो, तो शांतपणे पूर्ण महिन्यात बदलण्याऐवजी. खूप मोठ्या कर्जाचा मासिक हप्ता आता त्याच्या चलनाच्या सर्वांत लहान एककापर्यंत अचूक आहे; ज्या ऑफरचे आवश्यक हप्ते एकटे कर्ज फेडत नाहीत, ती आता APR\u00a0च्या शेजारी तसे सांगते, त्या हप्त्यांवर काढलेला APR दाखवण्याऐवजी, जो खऱ्यापासून बराच दूर असू शकत होता; आणि ज्या दोन ऑफरची नावे 31व्या अक्षरानंतरच वेगळी होतात, त्यांना स्प्रेडशीटमध्ये प्रत्येकी आपली शीट मिळते.",
         },
       },
     ],

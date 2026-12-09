@@ -15,7 +15,7 @@ import {
   loanComparisonHi,
   loanComparisonMr,
 } from '../../i18n/strings/tools/loanComparison.ts';
-import { APR_AFTER_CHANGE, APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
+import { APR_AFTER_CHANGE, APR_LIMIT, APR_NEVER, RATE_NEVER_CHANGES, computeLoan, lastPaymentNote, lumpPartUsedNote, lumpsUnusedNote, type LoanInputs } from './math.ts';
 import { engineNote, resultNotes } from './notes.ts';
 
 const en = loanComparisonEn.island.engine.warnings;
@@ -51,6 +51,21 @@ describe('a note the engine writes is shown in the reader\'s language', () => {
     // is 10.00 of interest in month 1, which a payment of 10.00 never repays, and 10.00 more does.
     const never = computeLoan({ principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 1_000 }, { kind: 'payment', monthlyMinor: 1_000 });
     assert.deepEqual(resultNotes(never, ALL.hi), [ALL.hi.aprNever]);
+  });
+
+  it('a last payment more than twice the usual one, with its month put back and no amount (#1000)', () => {
+    const raw = lastPaymentNote(480);
+    assert.ok(engineNote(raw, en).startsWith('The last payment, in month 480, is more than twice the usual payment.'));
+    for (const [lang, notes] of Object.entries(ALL)) {
+      const shown = engineNote(raw, notes);
+      assert.equal(shown, notes.lastPayment.replace('{month}', '480'), lang);
+      assert.ok(!shown.includes('{'), `${lang}: ${shown}`);
+      assert.deepEqual(shown.match(/\d+/g), ['480'], `${lang}: the month is the one number in it`);
+      assert.notEqual(shown, raw, lang);
+    }
+    // As the engine writes it: 1,000.00 at 6.5% over 480 months ends on 16.47 against 5.85 a month.
+    const r = computeLoan({ principalMinor: 100_000, annualRate: 0.065 }, { kind: 'term', months: 480 });
+    assert.deepEqual(resultNotes(r, ALL.cs), [ALL.cs.lastPayment.replace('{month}', '480')]);
   });
 
   it('one lump sum after the payoff, with its month and the payoff month put back (issue 915)', () => {

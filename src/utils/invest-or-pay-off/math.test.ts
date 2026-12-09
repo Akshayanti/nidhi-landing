@@ -621,3 +621,20 @@ describe('the edges of each rule (#790)', () => {
     assert.notDeepEqual(range.cautious, compare({ ...BASE, returns: 'historical' }, { paths: 200 }));
   });
 });
+
+describe('a debt its first payment clears', () => {
+  it('is level in every scenario, whatever the return: the extra money had nothing to do (#998 review)', () => {
+    // Found on another seed of the generated tests: 100.00 at 0.84%, a payment of 100.09 and 195.18 extra.
+    // Both choices pay 100.07 and invest 195.20, but the sums were added in two orders and differed in the
+    // last digit, so investing was counted ahead in every scenario.
+    const debt: Inputs = { balance: 100, debtRate: 0.84, payment: 100.09, extra: 195.18, relief: 0, inflation: 0, returns: 'own', ownReturn: 0.24, feePct: 0, gainsTax: 0, horizon: 'payoff' };
+    for (const horizon of ['payoff', 'plus5', 'plus10'] as const) {
+      for (const ownReturn of [0.24, 7, -3]) {
+        const r = compare({ ...debt, horizon, ownReturn }, { paths: 50 });
+        assert.equal(r.payoffMonthB, 1);
+        assert.deepEqual([r.diff.p10, r.diff.p50, r.diff.p90, r.bAhead], [0, 0, 0, 0], `${horizon} at ${ownReturn}`);
+        assert.deepEqual(r.b, r.a);
+      }
+    }
+  });
+});

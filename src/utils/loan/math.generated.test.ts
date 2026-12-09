@@ -5,8 +5,9 @@
  * twelfth of the yearly rate on the balance, rounded half up; the payment that
  * pays the loan off over its term, rounded to the minor unit; a changing rate
  * that works out a new payment for the months left, or keeps the old one; the
- * last payment of a term clearing what is left when that is less than another
- * payment; lump sums after the month's payment; and the early-repayment charge
+ * last payment of a term clearing what is left, whatever it comes to (with a
+ * kept payment, only when that is less than another payment); lump sums after
+ * the month's payment; and the early-repayment charge
  * on the balance cleared. Then the identities every schedule keeps, what extra
  * payments and lump sums do to the interest, the APR as the rate that values
  * the payments at the amount handed over, a snapshot at any month, discount
@@ -24,7 +25,7 @@ import {
   MAX_TERM_MONTHS, RATE_NEVER_CHANGES,
   APR_NEVER,
   APR_AFTER_CHANGE,
-  APR_LIMIT, computeLoan, computeScheduledPaymentMinor, equityAtMonth, lumpPartUsedNote, lumpsUnusedNote,
+  APR_LIMIT, computeLoan, computeScheduledPaymentMinor, equityAtMonth, lastPaymentNote, lumpPartUsedNote, lumpsUnusedNote,
   pointsBreakEven, refinanceComparison, type AmortizationRow, type LoanResult,
 } from './math.ts';
 
@@ -89,6 +90,8 @@ interface Run {
   notes: string[];
   lumpNotes: string[];
   recast?: number;
+  /** The month of a last payment more than twice the usual one. */
+  large?: number;
 }
 
 interface Reference {
@@ -134,6 +137,7 @@ function reference(l: Loan): Reference {
     let recast: number | undefined;
     let stalled: { covers: 'equal' | 'less'; fromMonth: number } | undefined;
     let part: { month: number; several: boolean } | undefined;
+    let large: number | undefined;
     for (let month = 1; month <= MAX_TERM_MONTHS && balance > 0; month++) {
       if (changes && !keeps && month === later.months + 1) {
         // A new payment that pays what is owed off over the months the term has left.
@@ -149,12 +153,16 @@ function reference(l: Loan): Reference {
       if (keeps && !stalled && month > later.months && month > lastLump && paidOff <= 0) {
         stalled = { covers: paidOff === 0 ? 'equal' : 'less', fromMonth: month };
       }
-      // The last month of a term takes what is left when that is less than another payment.
-      const closing = l.mode.kind === 'term' && month === term && balance - paidOff < pay;
+      // The last month of a term takes what is left, whatever it comes to: a term is when the loan ends (#1000).
+      // With the payment kept the term moves by design, and its last month closes the loan only when less
+      // than another payment would be left.
+      const closing = l.mode.kind === 'term' && month === term && (!keeps || balance - paidOff < pay);
       if (paidOff >= balance || closing) {
         paidOff = balance;
         payment = balance + owed;
         balance = 0;
+        // Said when it is more than twice what is paid in the other months.
+        if (payment > 2 * (pay + extra)) large = month;
       } else {
         // A balance growing past what a double holds exactly ends the schedule: the loan is not paid off.
         if (balance - paidOff > Number.MAX_SAFE_INTEGER) break;
@@ -177,6 +185,7 @@ function reference(l: Loan): Reference {
     if (part) lumpNotes.push(lumpPartUsedNote(part.month, part.several));
     const unused = [...count.values()].reduce((s, n) => s + n, 0);
     if (unused > 0) lumpNotes.push(lumpsUnusedNote({ fromMonth: Math.min(...count.keys()), count: unused }, rows.length));
+    if (large !== undefined) lumpNotes.push(lastPaymentNote(large));
     return { rows, notes, lumpNotes, recast };
   };
 
@@ -209,11 +218,11 @@ function reference(l: Loan): Reference {
     ? { outcome: own.unpaid ? own.unpaid.outcome : 'paid', termMonths: term, ...(own.unpaid?.covers ? { covers: own.unpaid.covers, fromMonth: own.unpaid.fromMonth } : {}) }
     : undefined;
   // Paid off by the reader, while what is due alone never pays it off, or not within the limit: no APR, and
-  // a note that says which (#999): a required payment no bigger than the first month's interest; one that,
-  // worked out again at the change of rate, no longer repaid anything where it stopped; or one too slow.
-  const stopped = contract.rows[contract.rows.length - 1];
-  const aprWithheld: LoanResult['aprWithheld'] = !own.unpaid && contract.failed
-    ? (l.rate > 0 && base <= interest(l.principal, l.rate) ? 'never' : stopped !== undefined && stopped.principal <= 0 ? 'afterChange' : 'limit')
+  // a note that says which (#999): a required payment no bigger than the first month's interest; a payment
+  // kept at the change of rate that covers no more than the interest from then on; or one too slow.
+  const aprWithheld: LoanResult['aprWithheld'] = own.unpaid ? undefined
+    : contract.unpaid ? (contract.unpaid.outcome === 'never' ? 'afterChange' : 'limit')
+    : contract.failed ? (l.rate > 0 && base <= interest(l.principal, l.rate) ? 'never' : 'limit')
     : undefined;
   return {
     schedule: rows,
@@ -328,32 +337,43 @@ describe('every schedule the engine gives', () => {
     assert.equal(r.schedule[r.schedule.length - 1].balance, 0);
     assert.equal(sum(r.schedule, 'principal'), l.principal);
     assert.equal(r.totalPaidMinor, l.principal + r.totalInterestMinor + r.feeMinor + r.prepaymentPenaltyMinor);
-    // A loan with a term ends within it, unless its payment was kept at a change of rate, or the
-    // rounding of a long loan at a high rate leaves at least a whole payment after the term's last
-    // one: what the last month left, before any lump sum in it, was not less than the payment due.
-    if (l.mode.kind === 'term' && !r.keptPayment && r.months > l.mode.months) {
-      const last = l.mode.months;
-      const due = (r.rateChange && r.rateChange.month <= last ? r.rateChange.paymentMinor as number - l.extra : r.monthlyPaymentMinor);
-      const lumped = l.lumps.filter((x) => x.month === last).reduce((s, x) => s + x.amount, 0);
-      assert.ok(r.schedule[last - 1].balance + lumped >= due, about(l));
-    }
+    // A loan with a term ends within it, unless its payment was kept at a change of rate (#1000).
+    if (l.mode.kind === 'term' && !r.keptPayment) assert.ok(r.months <= l.mode.months, `${about(l)}: ${r.months} months`);
+    // And a last payment more than twice what the other months pay is said, in its month, and only then.
+    const lastRow = r.schedule[r.schedule.length - 1];
+    const closesTerm = l.mode.kind === 'term' && !r.keptPayment && r.months === l.mode.months;
+    const lumpedLast = l.lumps.filter((x) => x.month === lastRow.month).reduce((s, x) => s + x.amount, 0);
+    const usual = (r.rateChange && r.rateChange.month < r.months ? r.rateChange.paymentMinor as number : r.effectiveMonthlyMinor);
+    const said = r.warnings.includes(lastPaymentNote(r.months));
+    // A lump sum in the last month is paid after that month's payment has cleared the loan, so it is no part of it.
+    if (closesTerm && lumpedLast === 0) assert.equal(said, lastRow.payment > 2 * usual, about(l));
+    if (!closesTerm) assert.ok(!r.warnings.some((w) => /last payment/.test(w)), about(l));
   });
 
-  property('never charges more interest for a lump sum or an extra payment, nor runs longer', 9704, [loan], (l) => {
+  property('never charges more interest for a lump sum or an extra payment than rounding can explain, nor runs longer', 9704, [loan], (l) => {
     const without = computed({ ...l, lumps: [], extra: 0 });
     if (without.error || unpaid(without)) return;
+    // A payment worked out again at the change of rate (also when the "change" is to the same rate) is
+    // worked out on what is then owed, and rounded to the unit. A lump sum or an extra payment before
+    // the change lowers what is owed, so the new payment is lower, and it is rounded afresh: the part
+    // of a unit the two payments are rounded apart by, and the half unit each month's interest is
+    // rounded by, grow with interest over the months left. So a small lump sum can leave the total
+    // interest a little higher (9,110.39 at 12.352%, then 14.191% from month 11, over 442 months: 4.18
+    // paid in month 1 adds 55.35 of interest), and no rounding rule prevents it (#1000; Jan, Dec 9,
+    // 2026). What holds is the bound: no more than two units a month, grown at the later rate.
+    const term = l.mode.kind === 'term' ? l.mode.months : 0;
+    const recast = l.later !== undefined && l.later.months < term && !(l.later.keeps === 'payment' && l.later.rate !== l.rate);
+    let slack = 0;
+    if (recast && l.later) {
+      const left = term - l.later.months;
+      const i = Math.max(l.later.rate, l.rate) / 1_200_000;
+      slack = 2 * left + 2 * (i > 0 ? (Math.pow(1 + i, left + 1) - 1) / i : left * (left + 1));
+    }
     for (const [what, r] of [['lump sums', computed({ ...l, extra: 0 })], ['an extra payment', computed({ ...l, lumps: [] })], ['both', computed(l)]] as const) {
       if (r.error) continue;
       assert.ok(!unpaid(r), `${what}: ${about(l)}`);
-      // Past its term, a loan runs on by rounding: at a very high rate over a very long term the half unit a
-      // payment is rounded by compounds into more than a payment, which the engine leaves to run on rather than
-      // double the last one (math.ts, `endsAtTerm`; #925). A lump sum shifts that rounding, so there it can
-      // cost more (found at 20,000 cases: 46.583% over 360 months, recast in month 29). Within the term it never does.
-      // Only a payment worked out again at the change of rate overruns this way: a kept payment runs past its
-      // term for a reason of its own, and there a lump sum only ever lowers what is owed (Jan, #999).
-      const pastTerm = (x: LoanResult) => l.mode.kind === 'term' && x.months > l.mode.months && x.rateChange !== undefined && !x.keptPayment;
-      if (pastTerm(without) || pastTerm(r)) continue;
-      assert.ok(r.totalInterestMinor <= without.totalInterestMinor, `${what}: ${about(l)}: ${r.totalInterestMinor} against ${without.totalInterestMinor}`);
+      // Without a payment worked out again, never: every month owes no more than it would have.
+      assert.ok(r.totalInterestMinor <= without.totalInterestMinor + slack, `${what}: ${about(l)}: ${r.totalInterestMinor} against ${without.totalInterestMinor}`);
       // Nor runs longer. A loan with a term may still end on it where the plain loan's rounding ended a month
       // sooner (found at 20,000 cases: 359 months against 360, with far less interest).
       const end = l.mode.kind === 'term' ? Math.max(without.months, l.mode.months) : without.months;
@@ -366,6 +386,8 @@ describe('the APR', () => {
   property('is the rate at which the payments due are worth the amount handed over, the loan less its fee', 9705, [loan], (l) => {
     const r = computed(l);
     if (r.error || unpaid(r)) { assert.ok(Number.isNaN(r.aprNominal)); return; }
+    // Payments due that alone never repay the loan, or not within the limit: no APR, whatever the reader adds.
+    if (r.aprWithheld) { assert.ok(Number.isNaN(r.aprNominal), about(l)); return; }
     const net = l.principal - l.fee;
     const payments = r.contractSchedule.map((row) => row.payment);
     if (net <= 0) { assert.ok(Number.isNaN(r.aprNominal), about(l)); return; }

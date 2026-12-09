@@ -33,6 +33,7 @@ import {
   INITIAL_FIXED_MONTHS,
   OPTIONAL_UNREADABLE,
   RATE_NEVER_CHANGES,
+  lastPaymentNote,
   lumpPartUsedNote,
   lumpsUnusedNote,
   computeApr,
@@ -331,12 +332,15 @@ describe('a lump sum dated after the loan is paid off is said, not dropped in si
     assert.deepEqual(r.warnings, [RATE_NEVER_CHANGES, 'The lump sum in month 9 comes after this loan is paid off in month 3, so it is not used.']);
   });
 
-  it('charges no month the later rate when the fixed period covers the term, even a month past the term (issue 925)', () => {
-    // 1,000,000.00 at 50% a year over 360 months: the rounding of the payment
-    // leaves more than one payment owed at the term, so the loan runs to month 368.
+  it('charges no month the later rate when the fixed period covers the term, whose last payment clears what is left (issues 925, 1000)', () => {
+    // 1,000,000.00 at 50% a year over 360 months: the rounding of the payment leaves more than seven
+    // payments owed in the term's last month. It used to run on to month 368; the last payment now
+    // clears it, and a note says that it is far larger than the others (#1000).
     const loan = { principalMinor: 100_000_000, annualRate: 0.5, feeMinor: 0 };
     const fixed = computeLoan(loan, { kind: 'term', months: 360 });
-    assert.equal(fixed.months, 368);
+    assert.equal(fixed.months, 360);
+    assert.deepEqual([fixed.monthlyPaymentMinor, fixed.schedule[359].payment], [4_166_668, 30_132_315]);
+    assert.deepEqual(fixed.warnings, [lastPaymentNote(360)]);
     for (const extra of [{}, { extraMonthlyMinor: 100 }]) {
       const plain = computeLoan({ ...loan, ...extra }, { kind: 'term', months: 360 });
       const whole = computeLoan(
@@ -346,7 +350,7 @@ describe('a lump sum dated after the loan is paid off is said, not dropped in si
       assert.deepEqual(whole.schedule, plain.schedule);
       assert.equal(whole.totalPaidMinor, plain.totalPaidMinor);
       assert.equal(whole.aprNominal, plain.aprNominal);
-      assert.deepEqual(whole.warnings, [RATE_NEVER_CHANGES]);
+      assert.deepEqual(whole.warnings, [RATE_NEVER_CHANGES, ...plain.warnings]);
     }
   });
 
@@ -408,17 +412,29 @@ describe('a loan that cannot be paid off says why, and shows no figures', () => 
     assert.deepEqual(r.warnings, [APR_LIMIT]);
   });
 
-  it('at a very high rate, a lump sum can raise the interest of a recast loan that runs past its term (#925; owner decision in #1000)', () => {
-    // Pinned as the engine works today, found at 20,000 generated cases: 86,175.31 at 46.583% over 360 months,
-    // the rate "changing" to the same rate in month 29. The recast payment is rounded half up; the part of a
-    // unit it falls short by compounds into more than a payment, so the loan runs on past its term. With a
-    // lump sum of 67.69 in month 1 the rounding falls differently and it runs on longer. When #1000 is decided
-    // (round the recast payment up, or end on the term), this case changes with it.
-    const rateSpec: RateSpec = { kind: 'hybrid', initialAnnualRate: 0.46583, initialMonths: 28, subsequentAnnualRate: 0.46583 };
-    const plain = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec }, { kind: 'term', months: 360 });
-    const lumped = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec, lumpSums: [{ month: 1, amountMinor: 6_769 }] }, { kind: 'term', months: 360 });
-    assert.deepEqual([plain.months, lumped.months], [367, 374]);
-    assert.deepEqual([plain.totalInterestMinor, lumped.totalInterestMinor], [113_941_182, 116_016_382]);
+  it('a small lump sum before a payment is worked out again can leave the interest higher: the new payment is rounded afresh (#1000)', () => {
+    // Pinned as the engine works, and as a contract with these terms would: a lump sum before the change of
+    // rate lowers what is owed then, so the payment worked out again is lower, and it is rounded to the unit
+    // afresh. Over the months left, the part of a unit the two payments are rounded apart by grows with
+    // interest, and can outweigh a small lump sum. No rounding rule prevents it, so nothing is said (Jan,
+    // Dec 9, 2026). At an everyday rate: 9,110.39 at 12.352%, then 14.191% from month 11, over 442 months.
+    const everyday: RateSpec = { kind: 'hybrid', initialAnnualRate: 0.12352, initialMonths: 10, subsequentAnnualRate: 0.14191 };
+    const plain = computeLoan({ principalMinor: 911_039, annualRate: 0.12352, rateSpec: everyday }, { kind: 'term', months: 442 });
+    const lumped = computeLoan({ principalMinor: 911_039, annualRate: 0.12352, rateSpec: everyday, lumpSums: [{ month: 1, amountMinor: 418 }] }, { kind: 'term', months: 442 });
+    assert.deepEqual([plain.months, lumped.months], [442, 442]);
+    assert.deepEqual([plain.rateChange?.paymentMinor, lumped.rateChange?.paymentMinor], [10_829, 10_823]);
+    assert.deepEqual([plain.totalInterestMinor, lumped.totalInterestMinor], [3_855_803, 3_861_338]);
+    assert.deepEqual([plain.warnings, lumped.warnings], [[], []]);
+    // At a very high rate (found at 20,000 generated cases): 86,175.31 at 46.583% over 360 months, the rate
+    // "changing" to the same rate in month 29. These used to run to months 367 and 374 (#925); both now end
+    // on the term, each with a last payment several times the others, which a note says.
+    const high: RateSpec = { kind: 'hybrid', initialAnnualRate: 0.46583, initialMonths: 28, subsequentAnnualRate: 0.46583 };
+    const plainHigh = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec: high }, { kind: 'term', months: 360 });
+    const lumpedHigh = computeLoan({ principalMinor: 8_617_531, annualRate: 0.46583, rateSpec: high, lumpSums: [{ month: 1, amountMinor: 6_769 }] }, { kind: 'term', months: 360 });
+    assert.deepEqual([plainHigh.months, lumpedHigh.months], [360, 360]);
+    assert.deepEqual([plainHigh.totalInterestMinor, lumpedHigh.totalInterestMinor], [113_665_744, 114_992_265]);
+    assert.deepEqual([plainHigh.schedule[359].payment, lumpedHigh.schedule[359].payment], [2_188_772, 3_751_809]);
+    assert.deepEqual([plainHigh.warnings, lumpedHigh.warnings], [[lastPaymentNote(360)], [lastPaymentNote(360)]]);
   });
 
   it('a required payment that never repays the loan, while extra payments do, gives no APR and says so (#999)', () => {
@@ -429,17 +445,40 @@ describe('a loan that cannot be paid off says why, and shows no figures', () => 
     assert.ok(Number.isNaN(r.aprNominal));
     assert.equal(r.aprWithheld, 'never');
     assert.deepEqual(r.warnings, [APR_NEVER]);
-    // A payment worked out again when the rate changes that rounds to the interest: 1,000.00 at 12% for a
-    // month, then 60% over the 359 months left, where the payment covers 5% a month and no more. The first
-    // payment did cover the first month's interest, so the reason given is the change of rate.
+    // A payment kept when the rate changes that no longer covers the interest: 200,000.00 at 3% for 12 months,
+    // then 12%, over 360 months. The kept 843.21 alone never repays it; 1,500.00 more a month does, in 155
+    // months. An APR used to be worked out there on the reader's own payments, extras included (10.31%).
+    const kept = computeLoan(
+      { principalMinor: 20_000_000, annualRate: 0.03, extraMonthlyMinor: 150_000, rateSpec: { kind: 'hybrid', initialAnnualRate: 0.03, initialMonths: 12, subsequentAnnualRate: 0.12, keeps: 'payment' } },
+      { kind: 'term', months: 360 },
+    );
+    assert.equal(kept.error, undefined);
+    assert.deepEqual([kept.monthlyPaymentMinor, kept.months, kept.keptPayment?.outcome], [84_321, 155, 'paid']);
+    assert.ok(Number.isFinite(kept.totalPaidMinor));
+    assert.ok(Number.isNaN(kept.aprNominal));
+    assert.equal(kept.aprWithheld, 'afterChange');
+    assert.deepEqual(kept.warnings, [APR_AFTER_CHANGE]);
+    // The same loan going to 5.135%: the kept payment still repays it, but not within 1,200 months, and
+    // 500.00 more a month does, in 230. That reason is the limit's.
+    const slow = computeLoan(
+      { principalMinor: 20_000_000, annualRate: 0.03, extraMonthlyMinor: 50_000, rateSpec: { kind: 'hybrid', initialAnnualRate: 0.03, initialMonths: 12, subsequentAnnualRate: 0.05135, keeps: 'payment' } },
+      { kind: 'term', months: 360 },
+    );
+    assert.deepEqual([slow.months, slow.keptPayment?.outcome, slow.aprWithheld], [230, 'paid', 'limit']);
+    assert.ok(Number.isNaN(slow.aprNominal));
+    assert.deepEqual(slow.warnings, [APR_LIMIT]);
+    // A payment worked out again when the rate changes that rounds to the interest still ends on the term,
+    // so it has an APR: 1,000.00 at 12% for a month, then 60% over the 359 months left, where 49.99 a month
+    // covers the interest and no more, and the last payment clears the loan (#1000).
     const changed = computeLoan(
-      { principalMinor: 100_000, annualRate: 0.12, extraMonthlyMinor: 100, rateSpec: { kind: 'hybrid', initialAnnualRate: 0.12, initialMonths: 1, subsequentAnnualRate: 0.6 } },
+      { principalMinor: 100_000, annualRate: 0.12, rateSpec: { kind: 'hybrid', initialAnnualRate: 0.12, initialMonths: 1, subsequentAnnualRate: 0.6 } },
       { kind: 'term', months: 360 },
     );
     assert.equal(changed.error, undefined);
-    assert.ok(Number.isNaN(changed.aprNominal));
-    assert.equal(changed.aprWithheld, 'afterChange');
-    assert.deepEqual(changed.warnings, [APR_AFTER_CHANGE]);
+    assert.deepEqual([changed.months, changed.rateChange?.paymentMinor, changed.schedule[359].payment], [360, 4_999, 104_970]);
+    assert.ok(Number.isFinite(changed.aprNominal));
+    assert.equal(changed.aprWithheld, undefined);
+    assert.deepEqual(changed.warnings.slice(1), [lastPaymentNote(360)]);
     // Paid by the required payment alone, there is an APR and nothing withheld.
     const plain = computeLoan({ principalMinor: 100_000, annualRate: 0.12 }, byPayment(2_000));
     assert.equal(plain.aprWithheld, undefined);
@@ -520,20 +559,20 @@ describe('the payment after a rate change, by hand', () => {
   });
 
   it('a change that falls at the end of the term is no change: keeping the payment means nothing then', () => {
-    // 1,000.00 at 10% a month over 84 months: the payment, rounded to the cent, falls behind, and the
-    // loan runs past its term. A rate change after month 84 never comes: the months past the term are
-    // charged the one rate the loan has, exactly as the fixed loan is (issue 925), whatever was chosen
-    // for the payment.
+    // 1,000.00 at 10% a month over 84 months: the payment, rounded to the cent, falls behind, and more
+    // than two payments are owed in the term's last month, which clears them (#1000). A rate change
+    // after month 84 never comes: every month is charged the one rate the loan has, exactly as the
+    // fixed loan is (issue 925), whatever was chosen for the payment.
     const fixed = computeLoan({ principalMinor: 100000, annualRate: 1.2 }, term(84));
     const r = computeLoan(
       { principalMinor: 100000, annualRate: 1.2, rateSpec: { kind: 'hybrid', initialAnnualRate: 1.2, initialMonths: 84, subsequentAnnualRate: 0, keeps: 'payment' } },
       term(84),
     );
     assert.equal(r.monthlyPaymentMinor, 10003);
-    const owedAtTerm = r.schedule[83].balance;
-    assert.ok(owedAtTerm > 10003, `the loan must run past its term for this test: ${owedAtTerm}`);
-    assert.equal(r.months, 86);
-    assert.ok(r.schedule[84].interest > 0, 'the month after the term is charged the loan\'s own rate, not 0%');
+    assert.equal(r.months, 84);
+    assert.equal(r.schedule[83].payment, 22443);
+    assert.ok(r.schedule[83].interest > 0, 'the last month is charged the loan\'s own rate, not 0%');
+    assert.deepEqual(r.warnings, [RATE_NEVER_CHANGES, lastPaymentNote(84)]);
     assert.deepEqual(r.schedule, fixed.schedule);
     assert.equal(r.keptPayment, undefined);
     assert.equal(r.rateChange, undefined);
