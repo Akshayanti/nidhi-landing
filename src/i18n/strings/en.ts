@@ -1119,7 +1119,7 @@ export const en = {
       invites: {
         lead: 'Planner beta invitations:',
         rest:
-          ' if an admin invites you from either list, the planner stores your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. An admin may also add a short note to an invitation, such as who it is for; only nidhi admins see it, and it is deleted with the record. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
+          ' if an admin invites you from either list, the planner will store your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. An admin may also add a short note to an invitation, such as who it is for; only nidhi admins see it, and it is deleted with the record. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
       },
       bounced: {
         lead: 'Bounced or invalid emails:',

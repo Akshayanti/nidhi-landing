@@ -32,7 +32,7 @@ export const writtenChangelog: ChangelogEntry[] = [
     summary: 'Two corrections to what this notice says about the planner: an invitation record can also hold a short note written by an admin, and the planner’s database host is described as planned, since the planner is not running yet.',
     details: [
       'Planner beta invitations: the notice now says that an admin may add a short note to an invitation, such as who it is for. Only nidhi admins see the note; it is not sent in the invitation email or shown to the person invited, and it is deleted with the rest of the invitation record, on the same schedule as before.',
-      'Hosting of the planner’s database (DigitalOcean, Frankfurt, region FRA1, in the EU): the notice said this in the present tense. The planner is not running yet, so nothing is stored there today. The notice now says the database is planned to be hosted there once the planner is running, and that it will hold only the invited email addresses and invitation records already described.',
+      'Hosting of the planner’s database (DigitalOcean, Frankfurt, region FRA1, in the EU): the notice said this in the present tense. The planner is not running yet, so nothing is stored there today. The notice now says the database is planned to be hosted there once the planner is running, and that it will hold only the invited email addresses and invitation records already described. For the same reason the paragraph on invitations now says what the planner will store, not what it stores.',
       'Nothing changed in what this site stores, sends or reveals, and no analytics event, storage key or outside request changed.',
     ],
   },
