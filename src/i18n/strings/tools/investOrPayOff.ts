@@ -233,6 +233,7 @@ export const investOrPayOffEn = {
       share: 'Investing the extra money ended with higher modelled net wealth in {invest} of 100 scenarios; paying off the debt did in {payoff}.',
       shareEven: 'The two paths ended level in every scenario: there is no extra money to compare.',
       shareEvenFirstPayment: 'The two paths ended level in every scenario: the first monthly payment already clears the debt, so the extra money has nothing left to pay off.',
+      shareEvenFirstMonth: 'The two paths ended level in every scenario: with the extra money the debt is paid off in the first month, and by that date nothing has had time to grow.',
       /** The gap said once: the middle scenario, then the 10th and 90th as 1 in 10, each worded by its sign (gapSentence). */
       gap: {
         middleInvest: "In the middle scenario, investing ends {amount} ahead, in today's money.",
@@ -522,6 +523,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
       share: 'अतिरिक्त पैसा निवेश करने पर 100 में से {invest} परिदृश्यों में मॉडल के हिसाब से शुद्ध संपत्ति ज़्यादा रही; कर्ज़ चुकाने पर {payoff} में।',
       shareEven: 'हर परिदृश्य में दोनों रास्ते बराबर रहे: तुलना के लिए कोई अतिरिक्त पैसा नहीं है।',
       shareEvenFirstPayment: 'हर परिदृश्य में दोनों रास्ते बराबर रहे: पहली मासिक किस्त से ही कर्ज़ चुक जाता है, इसलिए अतिरिक्त पैसे के लिए चुकाने को कुछ नहीं बचता।',
+      shareEvenFirstMonth: 'हर परिदृश्य में दोनों रास्ते बराबर रहे: अतिरिक्त पैसे के साथ कर्ज़ पहले ही महीने में चुक जाता है, और उस तारीख़ तक किसी रकम को बढ़ने का समय नहीं मिला।',
       gap: {
         middleInvest: "बीच वाले परिदृश्य में निवेश {amount} आगे रहता है, आज के पैसे में।",
         middlePayoff: "बीच वाले परिदृश्य में कर्ज़ चुकाना {amount} आगे रहता है, आज के पैसे में।",
@@ -805,6 +807,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
       share: 'जादा पैसे गुंतवल्यावर 100 पैकी {invest} परिदृश्यांत मॉडेलमधील निव्वळ संपत्ती जास्त राहिली; कर्ज फेडल्यावर {payoff} मध्ये.',
       shareEven: 'प्रत्येक परिदृश्यात दोन्ही मार्ग बरोबरीत राहिले: तुलनेसाठी जादा पैसे नाहीत.',
       shareEvenFirstPayment: 'प्रत्येक परिदृश्यात दोन्ही मार्ग बरोबरीत राहिले: पहिल्या मासिक हप्त्यानेच कर्ज फिटते, त्यामुळे जादा पैशांना फेडायला काही उरत नाही.',
+      shareEvenFirstMonth: 'प्रत्येक परिदृश्यात दोन्ही मार्ग बरोबरीत राहिले: जादा पैशांसह कर्ज पहिल्याच महिन्यात फिटते, आणि त्या तारखेपर्यंत कोणत्याही रकमेला वाढायला वेळ मिळालेला नाही.',
       gap: {
         middleInvest: "मधल्या परिदृश्यात गुंतवणूक {amount} पुढे राहते, आजच्या पैशात.",
         middlePayoff: "मधल्या परिदृश्यात कर्ज फेडणे {amount} पुढे राहते, आजच्या पैशात.",
@@ -1088,6 +1091,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
       share: 'Invertir el dinero extra terminó con más patrimonio neto modelado en {invest} de 100 escenarios; pagar la deuda, en {payoff}.',
       shareEven: 'Los dos caminos terminaron igual en todos los escenarios: no hay dinero extra que comparar.',
       shareEvenFirstPayment: 'Los dos caminos terminaron igual en todos los escenarios: la primera cuota mensual ya salda la deuda, así que al dinero extra no le queda nada que pagar.',
+      shareEvenFirstMonth: 'Los dos caminos terminaron igual en todos los escenarios: con el dinero extra la deuda se salda en el primer mes, y hasta esa fecha nada ha tenido tiempo de crecer.',
       gap: {
         middleInvest: "En el escenario del medio, invertir termina {amount} por delante, en dinero de hoy.",
         middlePayoff: "En el escenario del medio, pagar la deuda termina {amount} por delante, en dinero de hoy.",
@@ -1371,6 +1375,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
       share: 'Investování peněz navíc skončilo s vyšším modelovým čistým jměním v {invest} ze 100 scénářů; splacení dluhu v {payoff}.',
       shareEven: 'Obě cesty skončily ve všech scénářích stejně: nejsou žádné peníze navíc k porovnání.',
       shareEvenFirstPayment: 'Obě cesty skončily ve všech scénářích stejně: dluh splatí už první měsíční splátka, takže penězům navíc nezbývá co splácet.',
+      shareEvenFirstMonth: 'Obě cesty skončily ve všech scénářích stejně: s penězi navíc je dluh splacen už v prvním měsíci a do toho data nic nestihlo vyrůst.',
       gap: {
         middleInvest: "V prostředním scénáři skončí investování o {amount} napřed, v dnešních penězích.",
         middlePayoff: "V prostředním scénáři skončí splácení dluhu o {amount} napřed, v dnešních penězích.",

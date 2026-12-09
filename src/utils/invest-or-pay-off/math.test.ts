@@ -640,6 +640,15 @@ describe('a debt its first payment clears', () => {
     // With no extra money that is the reason given, also when the first payment clears the debt; otherwise none is.
     assert.equal(compare({ ...debt, extra: 0 }, { paths: 5 }).onePath, 'no-extra');
     assert.equal(compare({ ...debt, balance: 5000 }, { paths: 5 }).onePath, undefined);
+    // The extra money clears the debt in the first month, compared on that day: level too, for its own
+    // reason, at any return. Five years on the returns have had time to act, and the paths differ.
+    const half: Inputs = { ...debt, debtRate: 6, payment: 50.01, extra: 60 };
+    for (const ownReturn of [0, 9, -5]) {
+      const r = compare({ ...half, ownReturn }, { paths: 50 });
+      assert.deepEqual([r.payoffMonthA, r.payoffMonthB > 1, r.onePath], [1, true, 'first-month']);
+      assert.deepEqual([r.diff.p10, r.diff.p90, r.bAhead], [0, 0, 0], String(ownReturn));
+    }
+    assert.equal(compare({ ...half, horizon: 'plus5' }, { paths: 5 }).onePath, undefined);
     // A first payment that leaves under a hundredth of a cent, which the schedule then calls paid, is not
     // such a debt: the extra money pays that remainder, so the two paths are worked out apart (council).
     const dust = compare({ ...debt, balance: 0.01, debtRate: 0.06, payment: 0.01, extra: 0.01 }, { paths: 5 });
