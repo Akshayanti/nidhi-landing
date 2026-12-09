@@ -12,7 +12,7 @@ nidhi (nidhi.today) helps ordinary people understand their money, learn as they 
 
 You can start knowing almost nothing. The learning path begins with what net worth is and why an emergency fund matters, and each idea connects to a free tool that applies it to your own situation. From there it goes on to investing, taxes, financial independence and the psychology of money decisions, and the planner (opening in stages) brings your whole picture together. nidhi keeps working as life gets more complex: loans and a home, a household, investments, retirement, and money in more than one country. Most consumer finance tools quietly assume one country and one currency; nidhi handles several from day one, for the people whose lives need it, without making anyone else feel it is not for them.
 
-The planner is built around what you own, what you owe, what you earn, and what you expect to spend. From that picture it shows your real net worth, projects your path forward, models your retirement timing, and lets you compare major decisions before you make them. The questions it is designed to answer are the ones people actually ask: what is my net worth across currencies, when can I realistically retire, what happens to my plan if markets drop or my income changes, can I afford the apartment in two years, what is the impact of a future expense like tuition or a wedding, what does a career break do to my timeline. The assumptions behind each projection are surfaced, not hidden inside the engine.
+The planner, in development, is being built around what you own, what you owe, what you earn, and what you expect to spend. From that picture it is being built to show your real net worth, project your path forward, model your retirement timing, and let you compare major decisions before you make them. The questions it is designed to answer are the ones people actually ask: what is my net worth across currencies, when could I retire under my own assumptions, what happens to my plan if returns are lower or my income changes, what does buying an apartment in two years do to everything else, what is the impact of a future expense like tuition or a wedding, what does a career break do to my timeline. The assumptions behind each projection are shown, not hidden inside the engine.
 
 Two free tools are already live on the site, with more on the way. The Net Worth Calculator, which works in one currency or several, accepts assets and liabilities in any of 38 currencies, converts everything to your chosen home currency using the latest official exchange rates from central banks, and shows how much of your net worth sits in currencies you do not actually spend in. The Loan Comparison Calculator compares borrowing offers side by side: APR, total cost of borrowing, refinancing scenarios, and per-vendor amortisation, without a spreadsheet. Both run entirely in the browser; the numbers never leave the page, and there is no signup.
 
@@ -24,7 +24,7 @@ Privacy is treated as a first-class commitment, not a footer link. Free-tool cal
 
 The product is written and built by one person, under one name, working in public. Posts on the blog are practitioner-led: the writer builds the tools the posts describe, which means the writing is grounded in actually working through the numbers rather than in repeating talking points. Every article that makes a non-trivial claim points to its source under a "referential reading" section.
 
-The full planner is opening in stages through an early-access list. In the meantime, the free tools and the blog are live, useful on their own, and free to use without an account. Made in the heart of Europe (in Prague), powered by word of mouth.
+The full planner is in development: a free, invite-only beta is planned to open in January 2027, through the waitlist. In the meantime, the free tools and the blog are live, useful on their own, and free to use without an account. Made in the heart of Europe (in Prague), powered by word of mouth.
 ---
 
 ## 10,000 character version
@@ -49,15 +49,15 @@ The product is not aimed at one demographic. It serves people building wealth fo
 
 ### How it works
 
-nidhi is built around four pieces of your life: what you own, what you owe, what you earn, and what you expect to spend, each in whichever currency it actually lives in. From that picture, the planner does four things.
+nidhi is built around four pieces of your life: what you own, what you owe, what you earn, and what you expect to spend, each in whichever currency it actually lives in. From that picture, the planner is being built to do four things. None of it is open yet: a free, invite-only beta is planned to open in January 2027.
 
-It shows your real net worth. Assets and debts denominated in different currencies are converted into the currency you actually spend in, and the underlying currency exposure is surfaced so you can see how much of your net worth depends on FX rates moving the right way.
+It shows your real net worth. Assets and debts denominated in different currencies are converted into the currency you actually spend in, and it shows how much of your net worth sits in each currency you hold.
 
 It projects your path forward. Net worth, cash flow, and retirement timing are modelled over the long range, with the assumptions behind each projection visible rather than hidden. You can see how the path changes when savings, costs, returns, or inflation change.
 
-It lets you compare decisions before you make them. Buying property, saving more, taking a lower-paying job, retiring earlier, relocating, a future expense like tuition or a wedding, an inheritance, a market drop, a currency move. Each scenario shows the impact on your net worth, your retirement timing, and your cash flow, side by side with your baseline.
+It lets you compare decisions before you make them. Buying property, saving more, taking a lower-paying job, retiring earlier, a career break, a future expense like tuition or a wedding, an inheritance, lower returns, higher inflation. Each scenario shows the impact on your net worth, your retirement timing, and your cash flow, side by side with your baseline.
 
-It treats the user as the strategist. nidhi shows you the math and surfaces public-guideline reference points where they exist (the 28/36 percent debt-to-income bands, the three-to-six-month emergency-fund range, common safe-withdrawal-rate conventions). It does not tell you which fund to buy, which security is "high risk," or what your personal target allocation "should" be. You bring the strategy; nidhi is the calculator.
+It treats the user as the strategist. nidhi shows you the math and surfaces public-guideline reference points where they exist (the 28/36 percent debt-to-income bands, common safe-withdrawal-rate conventions). It does not tell you which fund to buy, which security is "high risk," or what your personal target allocation "should" be. You bring the strategy; nidhi is the calculator.
 
 ### What is live today
 
@@ -67,7 +67,7 @@ The Net Worth Calculator, which works in one currency or several, accepts assets
 
 The Loan Comparison Calculator compares borrowing offers side by side: APR, total cost of borrowing including fees, refinancing scenarios, and per-vendor amortisation schedules. The use case is the moment you are staring at two or three offers and want to know which one is genuinely cheaper once the structure is normalised.
 
-Both tools run entirely client-side. There is no signup, no upload, no account, and the numbers you enter never leave the browser tab. URLs encode state compactly, so you can save or share a scenario without anything being persisted on a server. The full planner is opening in stages through an early-access list; the free tools are usable today.
+Both tools run entirely client-side. There is no signup, no upload, no account, and the numbers you enter never leave the browser tab. URLs encode state compactly, so you can save or share a scenario without anything being persisted on a server. The full planner is in development, with a free, invite-only beta planned for January 2027; the free tools are usable today.
 
 ### The blog
 
@@ -107,8 +107,8 @@ The blog and the planner are built by one person, working in public, under one n
 
 ### How to get started
 
-The free tools are available now at nidhi.today/free, and the blog is at nidhi.today/blog. The full planner is opening in stages through an early-access list, linked from the homepage. There is an Instagram presence at @nidhi.today for short-form explainers, and an opt-in newsletter for people who want updates without checking back. nidhi does not run paid acquisition, affiliate schemes, or retargeting; the way most people find it is by someone else telling them it was useful.
+The free tools are available now at nidhi.today/free, and the blog is at nidhi.today/blog. The full planner is in development: a free, invite-only beta is planned to open in January 2027, through the waitlist on the homepage. There is an Instagram presence at @nidhi.today for short-form explainers, and an opt-in newsletter for people who want updates without checking back. nidhi does not run paid acquisition, affiliate schemes, or retargeting; the way most people find it is by someone else telling them it was useful.
 
 ### One-line summary
 
-nidhi helps ordinary people understand their money: a free, structured personal finance learning path and private in-browser tools live today, and a planner opening through early access, starting from the basics and continuing to work as finances get more complex, including when money spans currencies and countries.
+nidhi helps ordinary people understand their money: a free, structured personal finance learning path and private in-browser tools live today, and a planner in development, with a beta planned for January 2027, starting from the basics and continuing to work as finances get more complex, including when money spans currencies and countries.
