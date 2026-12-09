@@ -43,6 +43,16 @@ export const CHANGE_DAYS: ChangeDay[] = [
     date: '2026-12-09',
     items: [
       {
+        id: 'beta-page-year-line',
+        text: {
+          en: "The home page and the beta page now describe one of the planner’s results more simply: the year your savings could cover your spending, under the assumptions you enter. The part about how much more each month would bring that year closer is removed, so the site promises only what the beta will have.",
+          hi: "होम पेज और बीटा पेज अब प्लानर के एक नतीजे को ज़्यादा सीधे शब्दों में बताते हैं: वह साल जब आपकी बचत आपका खर्च उठा सकती है, आपकी डाली मान्यताओं के साथ। हर महीने कितना ज़्यादा बचाने से वह साल पास आता है, यह हिस्सा हटा दिया गया है, ताकि साइट उतना ही वादा करे जितना बीटा में होगा।",
+          es: "La página de inicio y la página de la beta describen ahora de forma más sencilla uno de los resultados del planificador: el año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques. La parte sobre cuánto más al mes acercaría ese año ya no está, para que el sitio prometa solo lo que tendrá la beta.",
+          cs: "Úvodní stránka a\u00a0stránka o\u00a0betě teď popisují jeden z\u00a0výsledků plánovače jednodušeji: rok, kdy by úspory mohly pokrýt vaše výdaje při předpokladech, které zadáte. Část o\u00a0tom, o\u00a0kolik víc měsíčně by ten rok přiblížilo, už tam není, aby web sliboval jen to, co beta bude mít.",
+          mr: "मुख्य पान आणि बीटा पान आता प्लॅनरचा एक निकाल अधिक सोप्या शब्दांत सांगतात: ज्या वर्षी तुमची बचत तुमचा खर्च भागवू शकेल ते वर्ष, तुम्ही दिलेल्या गृहीतकांवर. दर महिन्याला किती जास्त बचत ते वर्ष जवळ आणेल, हा भाग काढला आहे, जेणेकरून साइट तेवढेच आश्वासन देईल जेवढे बीटामध्ये असेल.",
+        },
+      },
+      {
         id: 'loan-part-month-and-large-loans',
         text: {
           en: "The loan comparison now says so when a term, or the last month of a prepayment penalty, has part of a month in it, instead of quietly rounding it to a whole month. The monthly payment on a very large loan is now exact to the smallest unit of its currency; an offer whose required payments alone do not repay the loan now says so beside its APR, instead of showing one worked out on those payments, which could be far from right; and two offers whose names differ only after the 31st character get sheets of their own in the spreadsheet.",

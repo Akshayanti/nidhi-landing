@@ -524,7 +524,7 @@ export const es: Dict = {
     inHeading: "Qué incluye el planificador",
     in: {
       netWorth: "Tu patrimonio neto de hoy, en cada moneda que tienes y cuánto hay en cada una. Después, proyectado años hacia delante, con los supuestos a la vista.",
-      stop: "El año en que tus ahorros podrían cubrir tus gastos con tu tasa de ahorro actual, con los supuestos que indiques, y cuánto más al mes lo acercaría.",
+      stop: "El año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
       whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
       not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
     },

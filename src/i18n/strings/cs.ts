@@ -499,7 +499,7 @@ export const cs: Dict = {
     inHeading: "Co plánovač umí",
     in: {
       netWorth: "Vaše čisté jmění dnes, v každé měně, kterou držíte, a kolik z něj je v které. Pak výhled na roky dopředu, s předpoklady na očích.",
-      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při dnešní míře úspor a předpokladech, které zadáte, a o kolik víc měsíčně by ho přiblížilo.",
+      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při předpokladech, které zadáte.",
       whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
       not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
     },

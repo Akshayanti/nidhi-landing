@@ -636,7 +636,7 @@ export const en = {
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
       netWorth: "Your net worth today, in every currency you hold, and how much of it sits in each. Then projected years ahead, with the assumptions on screen.",
-      stop: "The year your savings could cover your spending at your current savings rate, under the assumptions you enter, and how much more each month would bring it closer.",
+      stop: "The year your savings could cover your spending, under the assumptions you enter.",
       whatIf: "What-ifs: saving more, a pay cut, higher inflation, lower returns. And the big plans: what a home in five years, tuition or a wedding does to everything else.",
       not: "What it isn't: a budgeting app or an adviser. You enter your own numbers; it doesn't connect to your bank, track your spending or pick investments.",
     },
