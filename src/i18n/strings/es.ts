@@ -1215,7 +1215,7 @@ export const es: Dict = {
       privacyLink: 'Qué hacen las herramientas con tus cifras',
     },
     planner: {
-      badge: 'Beta en el primer trimestre de 2027',
+      badge: 'Beta en el primer trimestre de\u00a02027',
       heading: 'Míralo todo junto, en el planificador',
       body: "Cada herramienta responde a una pregunta. El planificador mantiene la situación completa en un solo lugar: lo que tienes, lo que debes, lo que ganas y lo que gastas, con los supuestos a la vista.",
       questions: {

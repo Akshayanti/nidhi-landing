@@ -227,7 +227,7 @@ export const exportCs: typeof exportEn = {
     assumptions: 'Předpoklady a omezení',
     sampled: 'Zobrazen je každý pátý rok a poslední rok. Tabulka obsahuje všechny roky.',
     footer: 'Vytvořeno na nidhi.today dne {date}. Vzdělávací odhad, ne finanční poradenství. Tato zpráva obsahuje zadaná čísla. Vznikla ve vašem zařízení a nic se nenahrálo.',
-    beta: "Plánovač nidhi se připravuje. Jeho beta zdarma se má otevřít v prvním čtvrtletí 2027: nidhi.today/cs/beta/",
+    beta: "Plánovač nidhi se připravuje. Jeho beta zdarma se má otevřít v\u00a0prvním čtvrtletí 2027: nidhi.today/cs/beta/",
   },
   sheets: {
     about: 'O souboru',
@@ -248,7 +248,7 @@ export const exportCs: typeof exportEn = {
     noteText:
       'Vzdělávací odhad z nástroje zdarma, ne finanční poradenství. Stránka vysvětluje, jak se počítá a co do výpočtu nezahrnuje.',
     beta: "Beta plánovače",
-    betaText: "Plánovač nidhi se připravuje. Jeho beta zdarma se má otevřít v prvním čtvrtletí 2027: nidhi.today/cs/beta/",
+    betaText: "Plánovač nidhi se připravuje. Jeho beta zdarma se má otevřít v\u00a0prvním čtvrtletí 2027: nidhi.today/cs/beta/",
   },
   /**
    * A Czech page counts every currency in tisíce, miliony and miliardy, so the
@@ -286,7 +286,7 @@ export const exportMr: typeof exportEn = {
     assumptions: 'गृहीतके आणि मर्यादा',
     sampled: 'दर पाचवे वर्ष आणि शेवटचे वर्ष दाखवले आहे. स्प्रेडशीटमध्ये प्रत्येक वर्षाचा समावेश आहे.',
     footer: 'nidhi.today वर {date} रोजी तयार केला. हा शैक्षणिक अंदाज आहे, आर्थिक सल्ला नाही. या अहवालात तुम्ही भरलेले आकडे आहेत. तो तुमच्या डिव्हाइसवर तयार झाला, आणि काहीही अपलोड झाले नाही.',
-    beta: "nidhi चा प्लॅनर तयार होत आहे. त्याचा मोफत बीटा 2027 च्या पहिल्या तिमाहीत सुरू करण्याची योजना आहे: nidhi.today/mr/beta/",
+    beta: "nidhi\u00a0चा प्लॅनर तयार होत आहे. त्याचा मोफत बीटा 2027\u00a0च्या पहिल्या तिमाहीत सुरू करण्याची योजना आहे: nidhi.today/mr/beta/",
   },
   sheets: {
     about: 'माहिती',
@@ -307,7 +307,7 @@ export const exportMr: typeof exportEn = {
     noteText:
       'हा एका मोफत साधनाचा शैक्षणिक अंदाज आहे, आर्थिक सल्ला नाही. पानावर याची गणना कशी होते आणि यात कोणत्या गोष्टी धरलेल्या नाहीत हे सांगितले आहे.',
     beta: "प्लॅनर बीटा",
-    betaText: "nidhi चा प्लॅनर तयार होत आहे. त्याचा मोफत बीटा 2027 च्या पहिल्या तिमाहीत सुरू करण्याची योजना आहे: nidhi.today/mr/beta/",
+    betaText: "nidhi\u00a0चा प्लॅनर तयार होत आहे. त्याचा मोफत बीटा 2027\u00a0च्या पहिल्या तिमाहीत सुरू करण्याची योजना आहे: nidhi.today/mr/beta/",
   },
   /** As in Hindi: every currency in हजार, लाख and कोटी (#678). */
   chart: {
