@@ -631,7 +631,7 @@ export const en = {
       description: "The nidhi planner beta is free and invite-only, through the waitlist. Paid features stay free for 12 months after launch.",
     },
     title: "The planner beta",
-    lead: "I'm building a planner for real lives: what you own, owe, earn and expect to spend in one place, in one currency or several, projected forward with the assumptions shown. The beta is free and is planned to open in Q1 2027. Access may open earlier, in stages.",
+    lead: "I'm building a planner for real lives: what you own, owe, earn and expect to spend in one place, in one currency or several, projected forward with the assumptions shown. The beta is free and is planned to open in the first quarter of 2027. Access may open earlier, in stages.",
     inHeading: "What's in the planner",
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
@@ -1457,7 +1457,7 @@ export const en = {
     },
     /** The planner section, beside the waitlist. */
     planner: {
-      badge: 'Beta Q1 2027',
+      badge: 'Beta: first quarter of 2027',
       /** A link to /beta/; the page adds the arrow. */
       heading: 'See it all together, in the planner',
       body: "Each tool answers one question. The planner keeps the whole picture together: what you own, owe, earn and spend, with the assumptions shown.",

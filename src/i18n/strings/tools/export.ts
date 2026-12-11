@@ -43,7 +43,7 @@ export const exportEn = {
     assumptions: 'Assumptions and limits',
     sampled: 'Every fifth year is shown, and the last. The spreadsheet has every year.',
     footer: 'Made with nidhi.today on {date}. An educational estimate, not financial advice. This report holds the values you typed. It was made on your device, and nothing was uploaded.',
-    beta: "The nidhi planner is in development. Its free beta is planned to open in Q1 2027: nidhi.today/beta/",
+    beta: "The nidhi planner is in development. Its free beta is planned to open in the first quarter of 2027: nidhi.today/beta/",
   },
   sheets: {
     about: 'About',
@@ -64,7 +64,7 @@ export const exportEn = {
     noteText:
       'An educational estimate from a free tool, not financial advice. The page explains how it is worked out and what it leaves out.',
     beta: "Planner beta",
-    betaText: "The nidhi planner is in development. Its free beta is planned to open in Q1 2027: nidhi.today/beta/",
+    betaText: "The nidhi planner is in development. Its free beta is planned to open in the first quarter of 2027: nidhi.today/beta/",
   },
   /**
    * How a chart writes amounts (`chartAmounts.ts`). The heading above a chart
