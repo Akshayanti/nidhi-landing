@@ -520,7 +520,7 @@ export const es: Dict = {
       description: "Beta gratuita del planificador de nidhi, solo por invitación desde la lista de espera. Las funciones de pago siguen gratis 12 meses tras el lanzamiento.",
     },
     title: "La beta del planificador",
-    lead: "Estoy creando un planificador para vidas reales: lo que tienes, debes, ganas y prevés gastar en un solo lugar, en una moneda o en varias, proyectado hacia el futuro con los supuestos a la vista. La beta es gratuita y está previsto que se abra en enero de 2027. El acceso puede abrirse antes, por etapas.",
+    lead: "Estoy creando un planificador para vidas reales: lo que tienes, debes, ganas y prevés gastar en un solo lugar, en una moneda o en varias, proyectado hacia el futuro con los supuestos a la vista. La beta es gratuita y está previsto que se abra en el primer trimestre de 2027. El acceso puede abrirse antes, por etapas.",
     inHeading: "Qué incluye el planificador",
     in: {
       netWorth: "Tu patrimonio neto de hoy, en las monedas que elijas, y cuánto hay en cada moneda que tienes. Después, proyectado años hacia delante, con los supuestos a la vista.",
@@ -1215,7 +1215,7 @@ export const es: Dict = {
       privacyLink: 'Qué hacen las herramientas con tus cifras',
     },
     planner: {
-      badge: 'Beta en enero de 2027',
+      badge: 'Beta en el primer trimestre de\u00a02027',
       heading: 'Míralo todo junto, en el planificador',
       body: "Cada herramienta responde a una pregunta. El planificador mantiene la situación completa en un solo lugar: lo que tienes, lo que debes, lo que ganas y lo que gastas, con los supuestos a la vista.",
       questions: {

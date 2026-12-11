@@ -40,6 +40,21 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-11',
+    items: [
+      {
+        id: 'beta-opening-q1-2027',
+        text: {
+          en: "The planner beta is now planned to open in the first quarter of 2027, not in January. The home page, the beta page and the files you download from the tools say so.",
+          hi: "प्लानर बीटा को अब 2027 की पहली तिमाही में खोलने की योजना है, जनवरी में नहीं। होम पेज, बीटा वाला पेज और टूल्स से डाउनलोड की गई फ़ाइलें यही बताती हैं।",
+          es: "Ahora está previsto que la beta del planificador se abra en el primer trimestre de 2027, no en enero. La página de inicio, la página de la beta y los archivos que descargas de las herramientas lo dicen así.",
+          cs: "Beta plánovače se teď má otevřít v\u00a0prvním čtvrtletí 2027, ne v\u00a0lednu. Úvodní stránka, stránka bety i\u00a0soubory, které si z\u00a0nástrojů stáhnete, uvádějí totéž.",
+          mr: "प्लॅनर बीटा आता 2027\u00a0च्या पहिल्या तिमाहीत सुरू करण्याचे नियोजन आहे, जानेवारीत नाही. मुख्यपृष्ठ, बीटाचे पान आणि टूल्समधून डाउनलोड केलेल्या फाइल्स हेच सांगतात.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-09',
     items: [
       {
