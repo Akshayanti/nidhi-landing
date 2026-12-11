@@ -65,7 +65,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
 
   out.push(
     '# nidhi.today',
-    '> nidhi is a personal finance learning site. It has free lessons in reading order, from the basics (net worth, emergency funds, budgeting) to investing, taxes, financial independence and the psychology of money; free calculators that run in the reader\'s browser; and a planner that is in development, with a free beta planned to open in January 2027, by invite through a waitlist. Built in Prague. No ads, no data selling.',
+    '> nidhi is a personal finance learning site. It has free lessons in reading order, from the basics (net worth, emergency funds, budgeting) to investing, taxes, financial independence and the psychology of money; free calculators that run in the reader\'s browser; and a planner that is in development, with a free beta planned to open in Q1 2027, by invite through a waitlist. Built in Prague. No ads, no data selling.',
     '',
     '## Who it is for',
     'People at the start of their financial life, and people whose finances have grown more complex, including money held in more than one currency or country. Multi-currency planning is one of the things the site covers, not a requirement for using it.',

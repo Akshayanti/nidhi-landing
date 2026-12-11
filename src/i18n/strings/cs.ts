@@ -495,7 +495,7 @@ export const cs: Dict = {
       description: "Beta plánovače nidhi je zdarma a jen na pozvánku z čekací listiny. Placené funkce zůstanou zdarma 12 měsíců po spuštění.",
     },
     title: "Beta plánovače",
-    lead: "Stavím plánovač pro skutečné životy: co vlastníte, dlužíte, vyděláváte a očekáváte, že utratíte, na jednom místě, v jedné měně i ve více měnách, promítnuté do budoucnosti s viditelnými předpoklady. Beta je zdarma a otevřít se má v lednu 2027. Přístup se může otevírat i dřív, postupně.",
+    lead: "Stavím plánovač pro skutečné životy: co vlastníte, dlužíte, vyděláváte a očekáváte, že utratíte, na jednom místě, v jedné měně i ve více měnách, promítnuté do budoucnosti s viditelnými předpoklady. Beta je zdarma a otevřít se má v prvním čtvrtletí 2027. Přístup se může otevírat i dřív, postupně.",
     inHeading: "Co plánovač umí",
     in: {
       netWorth: "Vaše čisté jmění dnes, v měnách, které si zvolíte, a kolik z něj je v každé měně, kterou držíte. Pak výhled na roky dopředu, s předpoklady na očích.",
@@ -1172,7 +1172,7 @@ export const cs: Dict = {
       privacyLink: 'Jak nástroje zacházejí s vašimi čísly',
     },
     planner: {
-      badge: 'Beta v lednu 2027',
+      badge: 'Beta v prvním čtvrtletí 2027',
       heading: 'Všechno pohromadě, v plánovači',
       body: "Každý nástroj odpovídá na jednu otázku. Plánovač drží celý obraz pohromadě: co vlastníte, dlužíte, vyděláváte a utrácíte, s předpoklady na očích.",
       questions: {

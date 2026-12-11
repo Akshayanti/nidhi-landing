@@ -24,7 +24,7 @@ Privacy is treated as a first-class commitment, not a footer link. Free-tool cal
 
 The product is written and built by one person, under one name, working in public. Posts on the blog are practitioner-led: the writer builds the tools the posts describe, which means the writing is grounded in actually working through the numbers rather than in repeating talking points. Every article that makes a non-trivial claim points to its source under a "referential reading" section.
 
-The full planner is in development: a free, invite-only beta is planned to open in January 2027, through the waitlist. In the meantime, the free tools and the blog are live, useful on their own, and free to use without an account. Made in the heart of Europe (in Prague), powered by word of mouth.
+The full planner is in development: a free, invite-only beta is planned to open in Q1 2027, through the waitlist. In the meantime, the free tools and the blog are live, useful on their own, and free to use without an account. Made in the heart of Europe (in Prague), powered by word of mouth.
 ---
 
 ## 10,000 character version
@@ -49,7 +49,7 @@ The product is not aimed at one demographic. It serves people building wealth fo
 
 ### How it works
 
-nidhi is built around four pieces of your life: what you own, what you owe, what you earn, and what you expect to spend, each in whichever currency it actually lives in. From that picture, the planner is being built to do four things. None of it is open yet: a free, invite-only beta is planned to open in January 2027.
+nidhi is built around four pieces of your life: what you own, what you owe, what you earn, and what you expect to spend, each in whichever currency it actually lives in. From that picture, the planner is being built to do four things. None of it is open yet: a free, invite-only beta is planned to open in Q1 2027.
 
 It shows your real net worth. Assets and debts denominated in different currencies are converted into the currency you actually spend in, and it shows how much of your net worth sits in each currency you hold.
 
@@ -67,7 +67,7 @@ The Net Worth Calculator, which works in one currency or several, accepts assets
 
 The Loan Comparison Calculator compares borrowing offers side by side: APR, total cost of borrowing including fees, refinancing scenarios, and per-vendor amortisation schedules. The use case is the moment you are staring at two or three offers and want to know which one is genuinely cheaper once the structure is normalised.
 
-Both tools run entirely client-side. There is no signup, no upload, no account, and the numbers you enter never leave the browser tab. URLs encode state compactly, so you can save or share a scenario without anything being persisted on a server. The full planner is in development, with a free, invite-only beta planned for January 2027; the free tools are usable today.
+Both tools run entirely client-side. There is no signup, no upload, no account, and the numbers you enter never leave the browser tab. URLs encode state compactly, so you can save or share a scenario without anything being persisted on a server. The full planner is in development, with a free, invite-only beta planned for Q1 2027; the free tools are usable today.
 
 ### The blog
 
@@ -107,8 +107,8 @@ The blog and the planner are built by one person, working in public, under one n
 
 ### How to get started
 
-The free tools are available now at nidhi.today/free, and the blog is at nidhi.today/blog. The full planner is in development: a free, invite-only beta is planned to open in January 2027, through the waitlist on the homepage. There is an Instagram presence at @nidhi.today for short-form explainers, and an opt-in newsletter for people who want updates without checking back. nidhi does not run paid acquisition, affiliate schemes, or retargeting; the way most people find it is by someone else telling them it was useful.
+The free tools are available now at nidhi.today/free, and the blog is at nidhi.today/blog. The full planner is in development: a free, invite-only beta is planned to open in Q1 2027, through the waitlist on the homepage. There is an Instagram presence at @nidhi.today for short-form explainers, and an opt-in newsletter for people who want updates without checking back. nidhi does not run paid acquisition, affiliate schemes, or retargeting; the way most people find it is by someone else telling them it was useful.
 
 ### One-line summary
 
-nidhi helps ordinary people understand their money: a free, structured personal finance learning path and private in-browser tools live today, and a planner in development, with a beta planned for January 2027, starting from the basics and continuing to work as finances get more complex, including when money spans currencies and countries.
+nidhi helps ordinary people understand their money: a free, structured personal finance learning path and private in-browser tools live today, and a planner in development, with a beta planned for Q1 2027, starting from the basics and continuing to work as finances get more complex, including when money spans currencies and countries.
