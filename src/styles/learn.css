@@ -42,7 +42,7 @@
   background: transparent;
   color: var(--color-deep-blue);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
 }
 
 .lp-levelAction:hover {
@@ -105,7 +105,7 @@
   border-radius: 50%;
   border: 2px solid;
   background: var(--color-bg-white);
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
 }
 
 .lp-nodeConnector {
@@ -124,7 +124,7 @@
   padding: var(--space-4) var(--space-5);
   border-left: 3px solid var(--color-border-light);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
   position: relative;
 }
 
@@ -260,7 +260,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: all var(--motion-standard) var(--motion-ease);
   font-family: var(--font-body);
   line-height: 1.4;
   text-decoration: none;
@@ -283,7 +283,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: all var(--motion-standard) var(--motion-ease);
   padding: 0;
   line-height: 1;
 }
@@ -311,6 +311,8 @@
   width: 14px;
   height: 14px;
 }
+/* Only a tick the reader has just set fades in, never one the page opens with. */
+.lp-checkIcon--new { animation: motion-fadeIn var(--motion-quick) var(--motion-ease); }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-nodeCardStartHere { animation: none; }
@@ -1007,7 +1009,7 @@
   border: 1px solid var(--color-link-edge);
   border-radius: 12px;
   background: var(--color-bg-white);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease);
 }
 
 .learn-fold:hover { border-color: var(--lc); }

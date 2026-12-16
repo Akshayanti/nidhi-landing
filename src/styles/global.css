@@ -103,6 +103,13 @@ html:is([lang="hi"], [lang="mr"]) {
  *                Soft tints used as alert backgrounds.
  * ============================================================================ */
 :root {
+  /* Motion: two speeds and one easing for every transition (#1018). Quick is
+     for a small mark that appears, standard for a change of colour, edge or
+     place. Reduced motion is one rule, further down. */
+  --motion-quick: 120ms;
+  --motion-standard: 150ms;
+  --motion-ease: ease-out;
+
   /* --- Palette (brand identities) ----------------------------------------- */
   --palette-red:              #991100;
   --palette-deep-orange:      #8B2E00;
@@ -562,9 +569,32 @@ textarea {
   font-style: inherit;
 }
 
+/* A reader who asks for less motion gets every change at once, on every page:
+   each transition and animation ends as it starts, with its end state shown.
+   Not 0s, so a script waiting for the end of one still hears it. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body { transition: none; }
+  *, *::before, *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes motion-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* While the theme changes (themeToggle.js), nothing fades: the text and the
+   surface under it take their new colours together, so no mixed pair of the
+   two themes is ever on screen, and a running fade ends at once. */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
 }
 
 body {
@@ -578,7 +608,6 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -684,7 +713,7 @@ html:is([lang="hi"], [lang="mr"]) .prose figcaption {
 a {
   color: var(--color-teal-dark);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color var(--motion-standard) var(--motion-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -750,7 +779,7 @@ strong {
   font-size: var(--text-small);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   text-decoration: none;
-  transition: top 0.15s ease;
+  transition: top var(--motion-standard) var(--motion-ease);
 }
 
 /* ============================================================================
@@ -913,6 +942,12 @@ strong {
   box-shadow: inset 0 0 0 var(--btn-hover-line) var(--btn-ink);
 }
 
+/* Pressed: a thicker line inside the edge, there while the press lasts. The
+   label, the fill and the button's size stay as they are (#1018). */
+.btn:active {
+  box-shadow: inset 0 0 0 3.5px var(--btn-ink);
+}
+
 .btn:focus-visible {
   outline: 2px solid var(--btn-focus);
   outline-offset: 3px;
@@ -937,7 +972,9 @@ strong {
   border-color: var(--btn-ink);
 }
 .btn:disabled:hover,
-.btn[aria-disabled='true']:hover {
+.btn:disabled:active,
+.btn[aria-disabled='true']:hover,
+.btn[aria-disabled='true']:active {
   text-decoration: none;
   box-shadow: none;
 }
@@ -972,7 +1009,7 @@ strong {
   font-weight: 600;
   line-height: 1;
   color: var(--color-deep-blue);
-  transition: transform 0.15s ease;
+  transition: transform var(--motion-standard) var(--motion-ease);
 }
 
 details[open] > .disclosure::after,

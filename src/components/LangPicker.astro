@@ -254,7 +254,7 @@ const rows = [...alternates].sort((a, b) => LOCALE_META[a].tag.localeCompare(LOC
   .lang-picker__caret {
     font-size: var(--text-caption);
     color: var(--color-teal);
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-standard) var(--motion-ease);
   }
 
   /* `[open]` is the disclosure's own state, so no script has to mirror it. */

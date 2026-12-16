@@ -355,7 +355,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 
   .nav-dropdownCaret {
     font-size: var(--text-caption);
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-standard) var(--motion-ease);
   }
 
   .nav-dropdown--open .nav-dropdownCaret {
@@ -386,7 +386,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     font-size: var(--text-small);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: background 0.1s ease, color 0.1s ease;
+    transition: background var(--motion-quick) var(--motion-ease), color var(--motion-quick) var(--motion-ease);
     white-space: nowrap;
   }
 
@@ -420,7 +420,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     letter-spacing: 0.08em;
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--motion-standard) var(--motion-ease);
     white-space: nowrap;
   }
 
@@ -604,12 +604,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       display: grid;
       gap: 10px;
       padding: 4px 0 8px;
-      animation: nav-contactIn 0.22s ease-out;
-    }
-
-    @keyframes nav-contactIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: none; }
+      animation: motion-fadeIn var(--motion-standard) var(--motion-ease);
     }
 
     .nav-sheetGroup a.nav-contactTile {
@@ -621,10 +616,11 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       border: 1px solid var(--color-border);
       border-radius: 14px;
       background: var(--color-bg);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color var(--motion-standard) var(--motion-ease);
     }
 
-    .nav-sheetGroup a.nav-contactTile:active { transform: scale(0.98); }
+    /* Pressed: the tile keeps its place and size, so it never moves under a finger. */
+    .nav-sheetGroup a.nav-contactTile:active { background: var(--color-bg-subtle); }
 
     .nav-contactTile--mail:hover,
     .nav-contactTile--mail:focus-visible { border-color: var(--color-teal); }
@@ -700,7 +696,6 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     @media (prefers-reduced-motion: reduce) {
       .nav-contactTiles { animation: none; }
       .nav-sheetGroup a.nav-contactTile { transition: none; }
-      .nav-sheetGroup a.nav-contactTile:active { transform: none; }
     }
 
     .nav-sheetGroup a:focus-visible {

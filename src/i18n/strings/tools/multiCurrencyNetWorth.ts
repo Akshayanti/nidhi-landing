@@ -386,6 +386,9 @@ export const multiCurrencyNetWorthEn = {
       liability: 'Liability',
       removeTitle: 'Remove',
       removeAria: 'Remove row {index}',
+      /** Said once an entry is gone, beside the button that brings it back. The place only, never what was typed. */
+      removed: 'Row {index} removed.',
+      undo: 'Undo',
     },
     results: {
       empty: 'Add at least one asset to see your net worth.',
@@ -845,6 +848,8 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       liability: 'देनदारी',
       removeTitle: 'हटाएँ',
       removeAria: 'पंक्ति {index} हटाएँ',
+      removed: 'पंक्ति {index} हटा दी गई।',
+      undo: 'वापस लाएँ',
     },
     results: {
       empty: 'अपनी शुद्ध संपत्ति देखने के लिए कम से कम एक संपत्ति जोड़ें।',
@@ -1286,6 +1291,8 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       liability: 'Pasivo',
       removeTitle: 'Eliminar',
       removeAria: 'Eliminar la fila {index}',
+      removed: 'Fila {index} eliminada.',
+      undo: 'Deshacer',
     },
     results: {
       empty: 'Añade al menos un activo para ver tu patrimonio neto.',
@@ -1733,6 +1740,8 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       liability: 'Závazek',
       removeTitle: 'Odebrat',
       removeAria: 'Odebrat řádek {index}',
+      removed: 'Řádek {index} odebrán.',
+      undo: 'Vrátit zpět',
     },
     results: {
       empty: 'Přidejte alespoň jedno aktivum a uvidíte své čisté jmění.',
@@ -2139,6 +2148,8 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       liability: 'देणे',
       removeTitle: 'काढा',
       removeAria: 'ओळ {index} काढा',
+      removed: 'ओळ {index} काढली.',
+      undo: 'पूर्ववत करा',
     },
     results: {
       empty: 'तुमची निव्वळ संपत्ती पाहण्यासाठी किमान एक मालमत्ता जोडा.',

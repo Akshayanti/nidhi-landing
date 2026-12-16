@@ -965,7 +965,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     text-decoration: none;
     cursor: pointer;
     border: 1px solid var(--color-control-edge);
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
   }
 
   .post-tag:hover {
@@ -1217,7 +1217,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     gap: 2px;
     text-decoration: none;
     max-width: 45%;
-    transition: color 0.15s ease;
+    transition: color var(--motion-standard) var(--motion-ease);
   }
 
   .post-nav-next {
@@ -1288,7 +1288,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     border-radius: var(--radius-md);
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
     min-height: 100%;
   }
 
@@ -1356,7 +1356,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: opacity var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease);
   }
 
   .lesson-index-button:focus-visible {

@@ -77,7 +77,7 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { loanSheets } from '../utils/loan/export.ts';
 import { engineNote } from '../utils/loan/notes.ts';
 import { loanReport } from '../utils/loan/report.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, LinkField, ResultAnnouncement, type Notice, UnreadableContext, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, LinkField, RemovalUndo, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 /**
  * The tool's words, for one locale.
@@ -1280,6 +1280,10 @@ export default function LoanCompare({
   const [splitVendorIdx, setSplitVendorIdx] = useState<number | null>(null);
   // Phones: the vendor whose card is showing. View state only (see above).
   const [activeVendor, setActiveVendor] = useState(0);
+  // The offer removed last, which Undo brings back. Held in memory only: never
+  // in a link, the address, storage or an event.
+  const [removed, setRemoved] = useState<Removed<VendorInput> | null>(null);
+  const afterDraw = useAfterDraw();
   const currencySelectId = useId();
 
   // Convenience accessor: the currency lives on globalState but most
@@ -1374,6 +1378,11 @@ export default function LoanCompare({
     });
   }, []);
 
+  const focusOffer = (index: number) => {
+    const card = document.getElementById(`lc-vendor-card-${index}`);
+    focusEntry(card?.querySelector<HTMLElement>('h3'), card?.querySelector<HTMLElement>('input'));
+  };
+
   // track() is intentionally outside the setState updater. React 18
   // StrictMode double-invokes updaters in dev, which would double-fire
   // any analytics call inside them. Computing the post-add length from
@@ -1384,12 +1393,15 @@ export default function LoanCompare({
     setVendors((prev) => [...prev, makeAddedVendor(prev.length)]);
     // On phones, show the card just added.
     setActiveVendor(vendors.length);
+    setRemoved(null);
+    afterDraw(() => focusOffer(vendors.length));
     track('free_loan_comparison_vendor_added', { count: vendors.length + 1 });
-  }, [vendors.length]);
+  }, [vendors.length, afterDraw]);
 
   const removeVendor = useCallback((index: number) => {
     if (vendors.length <= MIN_VENDORS) return;
     const removedLabel = VENDOR_LABELS[index];
+    setRemoved((last) => ({ entry: vendors[index], index, n: (last?.n ?? 0) + 1 }));
     setVendors((prev) => prev.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
@@ -1401,7 +1413,15 @@ export default function LoanCompare({
       vendor: removedLabel,
       count: vendors.length - 1,
     });
-  }, [vendors.length]);
+  }, [vendors]);
+
+  // Puts the offer back where it was; what was changed in the others since stays.
+  const undoRemove = ({ entry, index }: Removed<VendorInput>) => {
+    setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
+    setActiveVendor(index);
+    setRemoved(null);
+    afterDraw(() => focusOffer(index));
+  };
 
   const results = useMemo(
     () => vendors.map((v) => computeFromInput(v, currency)),
@@ -1661,7 +1681,15 @@ export default function LoanCompare({
       {/* The note goes at the first key; its row keeps the note's height while
           the reader is in the box that key was typed in (#827). */}
       <div className="lc-exampleRow" ref={exampleRow}>
-        {isPristineState(vendors, globalState, defaultCurrency) && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>}
+        {removed ? (
+          <RemovalUndo
+            key={removed.n}
+            said={format(strings.card.removed, { label: VENDOR_LABELS[removed.index] })}
+            label={strings.card.undo}
+            dataAttr="lc-vendor-undo"
+            onUndo={() => undoRemove(removed)}
+          />
+        ) : isPristineState(vendors, globalState, defaultCurrency) && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>}
         {/* Beside the example line, where starting again means something
             (owner, Nov 29 2026), rather than in the currency panel. */}
         <button
@@ -1671,6 +1699,7 @@ export default function LoanCompare({
             setVendors(DEFAULT_VENDORS);
             setGlobalState(defaultGlobalState(defaultCurrency));
             setActiveVendor(0);
+            setRemoved(null);
             track('free_loan_comparison_reset');
           }}
           title={strings.toolbar.resetTitle}
@@ -2023,7 +2052,7 @@ function VendorCard({
           noisy nav. h3 keeps the card semantically labelled while letting
           the surrounding section heading own the h2 slot.
         */}
-        <h3 id={headingId} className="lc-cardBadge">
+        <h3 id={headingId} className="lc-cardBadge" tabIndex={-1}>
           <SeriesMarker index={index} color={color} />
           {/* A typed name is the heading, after the letter the phone tabs and
               the phone table use. An untouched or empty name reads "Vendor A",

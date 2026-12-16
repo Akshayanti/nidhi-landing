@@ -13,7 +13,7 @@
  * 2. The lead-in of a field error ("Error: …"), so an error is told apart
  *    from help text by more than its colour, in every language.
  */
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type Ref } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type Ref } from 'react';
 import { resultGate } from '../utils/shared/settle.ts';
 import { steadyAbove, type Steady } from '../utils/shared/steadyAbove.ts';
 
@@ -28,6 +28,55 @@ export function useToolReady(): boolean {
 /** Props for a tool's root element: nothing in it can be used until the island runs. */
 export function heldUntilReady(ready: boolean): { inert?: boolean; 'aria-busy'?: true } {
   return ready ? {} : { inert: true, 'aria-busy': true };
+}
+
+/** The site's phone breakpoint, asked at the moment it matters. */
+function onPhone(): boolean {
+  return window.matchMedia('(width < 640px)').matches;
+}
+
+/**
+ * Where the keyboard goes once an entry (an offer, a row) has been added or
+ * brought back: its first box, or on a phone its heading, so the on-screen
+ * keyboard does not open unasked (#1017).
+ */
+export function focusEntry(heading: HTMLElement | null | undefined, firstBox: HTMLElement | null | undefined): void {
+  (onPhone() ? heading : firstBox)?.focus();
+}
+
+/** Runs what it is given once, after the next draw: for focus on something that draw puts on the page. */
+export function useAfterDraw(): (run: () => void) => void {
+  const next = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    const run = next.current;
+    next.current = null;
+    run?.();
+  });
+  return useCallback((run: () => void) => { next.current = run; }, []);
+}
+
+/** The entry removed last: what it held, where it stood, and which removal it was. */
+export interface Removed<T> { entry: T; index: number; n: number }
+
+/**
+ * "Offer B removed. Undo", where the entry was (#1018). It takes the focus the
+ * remove button had, so nobody loses their place, and a screen reader hears
+ * the button with the sentence as its description. No timer: the tool takes it
+ * away at the next removal, an addition or a fresh start. Give it the
+ * removal's `n` as its key, so a second removal takes the focus again.
+ *
+ * The sentence names a place (a letter, a row number), never what was typed.
+ */
+export function RemovalUndo({ said, label, dataAttr, onUndo }: { said: string; label: string; dataAttr: string; onUndo: () => void }) {
+  const button = useRef<HTMLButtonElement>(null);
+  const saidId = useId();
+  useLayoutEffect(() => button.current?.focus(), []);
+  return (
+    <div className="tool-undo">
+      <span id={saidId}>{said}</span>
+      <button ref={button} type="button" className="btn btn--outline" onClick={onUndo} aria-describedby={saidId} data-attr={dataAttr}>{label}</button>
+    </div>
+  );
 }
 
 /** The translated pattern `Error: {message}`, handed down by each island. */

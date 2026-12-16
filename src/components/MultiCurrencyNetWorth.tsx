@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CURRENCIES } from '../utils/shared/money.ts';
 import {
   aggregate,
@@ -51,7 +51,7 @@ import { Amount, Amounts } from './Amounts.tsx';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, LinkField, NoticeRegion, ResultAnnouncement, type Notice, UnreadableContext, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, LinkField, NoticeRegion, RemovalUndo, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -358,12 +358,24 @@ export default function MultiCurrencyNetWorth({
   // The row count as of the last Add, ahead of the redraw: two Adds handled
   // before the page draws again would both see the old `rows` (#826).
   const rowCount = useRef(rows.length);
+  // The row removed last, which Undo brings back. Held in memory only: never
+  // in a link, the address, storage or an event.
+  const [removed, setRemoved] = useState<Removed<AssetRow> | null>(null);
+  const afterDraw = useAfterDraw();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const focusRow = (index: number) => {
+    const row = rootRef.current?.querySelectorAll<HTMLElement>('.mcnw-assetRow')[index];
+    focusEntry(row, row?.querySelector('input'));
+  };
   useLayoutEffect(() => { rowCount.current = rows.length; }, [rows.length]);
   const addRow = useCallback(() => {
     if (rowCount.current >= MAX_ROWS) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'add')) leaveSharedView();
     rowCount.current += 1;
+    const added = rowCount.current - 1;
+    setRemoved(null);
+    afterDraw(() => focusRow(added));
     setRows((prev) => [
       ...prev,
       { name: '', value: '', currency: defaultCurrency, type: 'asset' as const },
@@ -371,15 +383,23 @@ export default function MultiCurrencyNetWorth({
     // The count is the ref's, not the updater's: StrictMode runs an updater
     // twice, never this callback.
     track('free_multi_currency_net_worth_asset_added', { count: rowCount.current });
-  }, [defaultCurrency, sharedRedacted, leaveSharedView]);
+  }, [defaultCurrency, sharedRedacted, leaveSharedView, afterDraw]);
 
   const removeRow = useCallback((index: number) => {
     if (rows.length <= 1) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
+    setRemoved((last) => ({ entry: rows[index], index, n: (last?.n ?? 0) + 1 }));
     setRows((prev) => prev.filter((_, i) => i !== index));
     track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
-  }, [rows.length, sharedRedacted, leaveSharedView]);
+  }, [rows, sharedRedacted, leaveSharedView]);
+
+  // Puts the row back where it was; what was changed in the others since stays.
+  const undoRemove = ({ entry, index }: Removed<AssetRow>) => {
+    setRows((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
+    setRemoved(null);
+    afterDraw(() => focusRow(index));
+  };
 
   // ---- CSV upload ----
 
@@ -440,6 +460,7 @@ export default function MultiCurrencyNetWorth({
       : newRows;
     leaveSharedView();
     setRows(padded);
+    setRemoved(null);
     setCsvConfirmPending(null);
     // The lines that could not be read stay listed beside the rows that
     // were loaded: a file that was only partly read must not look whole.
@@ -515,6 +536,7 @@ export default function MultiCurrencyNetWorth({
 
   const reset = useCallback(() => {
     setRows(makeDefaultRows(defaultCurrency));
+    setRemoved(null);
     setFunctionalCurrency(defaultCurrency);
     leaveSharedView();
     // Nothing is being typed: the space a left banner kept can go.
@@ -566,7 +588,6 @@ export default function MultiCurrencyNetWorth({
   const exampleLeft = rows.filter((r) => exampleRows.some((e) => sameRow(e, r))).length;
   // Both example buttons remove themselves when pressed, which would drop
   // focus to the top of the page: it goes to the first row's name instead.
-  const rootRef = useRef<HTMLDivElement>(null);
   const focusFirstRow = () => {
     requestAnimationFrame(() => rootRef.current?.querySelector<HTMLInputElement>('.mcnw-cellName input')?.focus());
   };
@@ -584,11 +605,13 @@ export default function MultiCurrencyNetWorth({
     leaveSharedView();
     setExampleRows(filled);
     setRows(filled);
+    setRemoved(null);
     focusFirstRow();
   };
   const clearExample = () => {
     const kept = rows.filter((r) => !exampleRows.some((e) => sameRow(e, r)));
     setRows(kept.length > 0 ? kept : makeDefaultRows(defaultCurrency));
+    setRemoved(null);
     // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     focusFirstRow();
@@ -603,6 +626,20 @@ export default function MultiCurrencyNetWorth({
     // After the dialog has handed focus back to what opened it.
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
   };
+  // The removed row's own place in the table, so the rows under it stay put on a wide screen.
+  const undoRow = (last: Removed<AssetRow>) => (
+    <div className="mcnw-tableRow mcnw-undoRow" role="row">
+      <div className="mcnw-tableCell" role="cell" aria-colspan={5}>
+        <RemovalUndo
+          key={last.n}
+          said={format(strings.row.removed, { index: last.index + 1 })}
+          label={strings.row.undo}
+          dataAttr="mcnw-asset-undo"
+          onUndo={() => undoRemove(last)}
+        />
+      </div>
+    </div>
+  );
   const addLimitId = useId();
   // The save button is described by the line that says what its file is for (#964).
   const csvNoteId = useId();
@@ -699,16 +736,19 @@ export default function MultiCurrencyNetWorth({
           </div>
           <div className="mcnw-tableBody" role="rowgroup">
             {rows.map((row, i) => (
-              <AssetRowInput
-                key={i}
-                row={row}
-                index={i}
-                total={rows.length}
-                strings={strings}
-                onChange={(patch) => updateRow(i, patch)}
-                onRemove={rows.length > 1 ? () => removeRow(i) : undefined}
-              />
+              <Fragment key={i}>
+                {removed?.index === i && undoRow(removed)}
+                <AssetRowInput
+                  row={row}
+                  index={i}
+                  total={rows.length}
+                  strings={strings}
+                  onChange={(patch) => updateRow(i, patch)}
+                  onRemove={rows.length > 1 ? () => removeRow(i) : undefined}
+                />
+              </Fragment>
             ))}
+            {removed?.index === rows.length && undoRow(removed)}
           </div>
         </div>
 
@@ -997,10 +1037,10 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
   const at = format(strings.row.nameAria, { index: index + 1, total });
 
   return (
-    <div className="mcnw-tableRow" role="row">
+    <div className="mcnw-tableRow mcnw-assetRow" role="row" tabIndex={-1} aria-labelledby={`${nameId}-at`}>
       <div className="mcnw-tableCell mcnw-cellName" role="cell">
         <span className="mcnw-cellLabel" aria-hidden="true">{strings.table.colName}</span>
-        <label htmlFor={nameId} className="mcnw-srOnly">
+        <label id={`${nameId}-at`} htmlFor={nameId} className="mcnw-srOnly">
           {at}
         </label>
         <input

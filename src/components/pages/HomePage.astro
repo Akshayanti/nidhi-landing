@@ -875,7 +875,7 @@ const faqSchema = {
   .route--soon:hover { background: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .route { transition: background 0.15s ease; }
+    .route { transition: background var(--motion-standard) var(--motion-ease); }
   }
 
   /* ----------------------------------------------------------------
@@ -905,7 +905,7 @@ const faqSchema = {
     background: var(--color-bg-white);
     color: var(--color-text-primary);
     text-decoration: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--motion-standard) var(--motion-ease);
   }
 
   .tool-card:hover,
