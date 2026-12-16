@@ -367,7 +367,7 @@ const EXPECTED_MENTIONS = [
   'layouts/BaseLayout.astro: setAttribute x2',
   'layouts/BlogIndex.astro: location x2',
   'layouts/BlogPost.astro: cookie x1',
-  'layouts/BlogPost.astro: createElement x1',
+  'layouts/BlogPost.astro: createElement x2',
   'layouts/BlogPost.astro: location x3',
   'layouts/BlogPost.astro: setAttribute x20',
   'pages/404.astro: cookie x1',
