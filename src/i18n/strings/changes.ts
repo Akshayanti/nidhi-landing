@@ -40,6 +40,21 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-16',
+    items: [
+      {
+        id: 'beta-page-plainer',
+        text: {
+          en: "The planner beta page is easier to follow. It starts with what beta testers get, as three steps: during the beta, the 12 months after the planner launches, and after that. The two choices when the free year ends now stand side by side. The terms are the same as before.",
+          hi: "प्लानर बीटा वाला पेज अब समझने में आसान है। यह बीटा टेस्टर्स को मिलने वाली चीज़ों से शुरू होता है, तीन चरणों में: बीटा के दौरान, प्लानर के लॉन्च के बाद के 12 महीने, और उसके बाद। मुफ़्त साल ख़त्म होने पर मिलने वाले दोनों विकल्प अब साथ-साथ दिखते हैं। शर्तें पहले जैसी ही हैं।",
+          es: "La página de la beta del planificador es más fácil de seguir. Empieza por lo que reciben quienes la prueban, en tres pasos: durante la beta, los 12 meses tras el lanzamiento del planificador y después. Las dos opciones al terminar el año gratuito aparecen ahora juntas. Las condiciones son las mismas que antes.",
+          cs: "Stránka o\u00a0betě plánovače je teď přehlednější. Začíná tím, co v\u00a0betě získáte, ve třech krocích: během bety, 12 měsíců po spuštění plánovače a\u00a0potom. Obě možnosti po skončení roku zdarma jsou teď vedle sebe. Podmínky zůstávají stejné.",
+          mr: "प्लॅनर बीटाचे पान आता समजायला सोपे आहे. सुरुवात बीटा टेस्टर्सना काय मिळेल यापासून होते, तीन टप्प्यांत: बीटा चालू असताना, प्लॅनर लाँच झाल्यानंतरचे 12 महिने, आणि त्यानंतर. मोफत वर्ष संपल्यावरचे दोन्ही पर्याय आता एकत्र दिसतात. अटी पूर्वीसारख्याच आहेत.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-11',
     items: [
       {
