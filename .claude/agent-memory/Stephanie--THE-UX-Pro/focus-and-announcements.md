@@ -22,3 +22,8 @@ metadata:
 - **A status line refilled with the same text** at every step (finder count) is noise beside a focus move: announce only when the text changes.
 
 **How to apply:** for any control that changes state on activation, ask where focus goes; for any new spoken sentence, read the live region text in every language. Related: [[numbers-and-amounts]].
+
+- **Moving focus on a press needs a held-key guard** (removal Undo, Dec 16, 2026): Enter repeats while held, so focus put on Undo by the first press is pressed by the repeat and the removal is undone at once. Test with two `keyboard.down('Enter')` and no `up`; fix by `preventDefault` on `keydown` with `e.repeat`. Also test a real double click: in the loan cards the next card slides under the pointer and goes too.
+- **A line that names a place ("Offer B removed") goes stale at once where entries are relettered**: the next entry is now B. Say "Offer removed." and let the position speak.
+- **Where a removed entry's line stands**: in the entry's own slot. A row above the cards scrolled the page about 975 px at 1280/100% for an offer in the grid's second row (the grid is 3 columns, 2 under 960 px).
+- **Undo after Reset, my recommendation** (Dec 16, 2026, owner had suggested press and hold; check issue #1018 for the outcome): Undo, no hold, no dialog. A press with nothing changed must not overwrite the kept figures.

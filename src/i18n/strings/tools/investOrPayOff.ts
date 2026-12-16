@@ -282,6 +282,8 @@ export const investOrPayOffEn = {
     },
     actions: {
       reset: 'Reset',
+      /** After Reset, beside the button that undoes it: what the form holds now. */
+      resetSaid: 'Reset to the example scenario.',
       copy: 'Copy a link to these results',
       copied: 'Link copied',
       copyPrompt: 'Copy this link:',
@@ -571,6 +573,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
     },
     actions: {
       reset: 'रीसेट करें',
+      resetSaid: 'अब उदाहरण के आँकड़े दिख रहे हैं।',
       copy: 'इन नतीजों का लिंक कॉपी करें',
       copied: 'लिंक कॉपी हो गया',
       copyPrompt: 'यह लिंक कॉपी करें:',
@@ -855,6 +858,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
     },
     actions: {
       reset: 'रीसेट करा',
+      resetSaid: 'आता उदाहरणाचे आकडे दिसत आहेत.',
       copy: 'या निकालांची लिंक कॉपी करा',
       copied: 'लिंक कॉपी झाली',
       copyPrompt: 'ही लिंक कॉपी करा:',
@@ -1139,6 +1143,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
     },
     actions: {
       reset: 'Restablecer',
+      resetSaid: 'Has vuelto al escenario de ejemplo.',
       copy: 'Copiar un enlace a estos resultados',
       copied: 'Enlace copiado',
       copyPrompt: 'Copia este enlace:',
@@ -1423,6 +1428,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
     },
     actions: {
       reset: 'Obnovit výchozí',
+      resetSaid: 'Obnoven ukázkový scénář.',
       copy: 'Zkopírovat odkaz na tyto výsledky',
       copied: 'Odkaz zkopírován',
       copyPrompt: 'Zkopírujte tento odkaz:',

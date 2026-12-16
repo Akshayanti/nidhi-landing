@@ -33,7 +33,7 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { monteCarloSheets } from '../utils/monte-carlo/export.ts';
 import { monteCarloReport } from '../utils/monte-carlo/report.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, heldUntilReady, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -413,18 +413,28 @@ export default function MonteCarloSimulator({
   }
 
 
+
+  // The starting figures are an example until one of them is changed.
+  const pristine = !hasErrors && isPristineState(toState(form), defaultCurrency);
+  const resetUndo = useResetUndo<{ form: typeof form; settled: ToolState; settledForm: typeof form; settingsOpen: boolean }>(
+    [form],
+    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    (was) => { setForm(was.form); setSettled(was.settled); setSettledForm(was.settledForm); setSettingsOpen(was.settingsOpen); },
+    'free-monte-carlo-reset-undo',
+  );
+
   function reset() {
+    track('free_monte_carlo_reset');
+    // Nothing to clear: the figures an earlier Reset kept stay.
+    if (pristine) return;
     const start = defaultState(defaultCurrency);
     const blank = toForm(start);
+    resetUndo.keep({ form, settled, settledForm, settingsOpen }, [blank]);
     setForm(blank);
     setSettled(start);
     setSettledForm(blank);
     setSettingsOpen(false);
-    track('free_monte_carlo_reset');
   }
-
-  // The starting figures are an example until one of them is changed.
-  const pristine = !hasErrors && isPristineState(toState(form), defaultCurrency);
 
   const toolReady = useToolReady();
   // The example note goes at the first key: the box being typed in stays put (#827).
@@ -439,10 +449,11 @@ export default function MonteCarloSimulator({
       <form className="mcs-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         {/* The example line and Reset share the first row, as in the other tools. */}
         <div className="ifc-formHead" ref={exampleRow}>
-          <p className="ifc-example">{pristine ? strings.example : ''}</p>
-          <button type="button" className="btn btn--quiet ifc-reset" onClick={reset} data-attr="free-monte-carlo-reset">
+          {resetUndo.line ?? <p className="ifc-example">{pristine ? strings.example : ''}</p>}
+          <button type="button" className="btn btn--quiet ifc-reset" onClick={reset} {...resetUndo.button} data-attr="free-monte-carlo-reset">
             {strings.actions.reset}
           </button>
+          {resetUndo.said}
         </div>
         <div className="mcs-grid">
           <div className="mcs-field">

@@ -117,6 +117,16 @@
 .lc-exampleRow:not(:empty) {
   padding-top: var(--space-6);
 }
+/* "Offer removed. Undo", in the removed card's own place in the grid. */
+.lc-undoCard {
+  align-self: start;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
 /* What was just removed, and the button that brings it back (#1018). The words
    and the button are there at once; only the line beside them fades in. */
 .tool-undo {
@@ -131,6 +141,10 @@
   line-height: 1.45;
   color: var(--color-text-secondary);
 }
+/* After a Reset it stands where the example note does, Reset at its right. */
+.ifc-formHead > .tool-undo,
+.iop-formHead > .tool-undo { flex: 1 1 14rem; }
+.lc-resetBtn { margin-left: auto; }
 .tool-undo::before {
   content: '';
   position: absolute;
@@ -2315,8 +2329,15 @@ legend.lc-fieldLabel--required {
   padding-bottom: var(--space-2);
 }
 
-/* "Row 2 removed. Undo", in the removed row's own place. */
-.mcnw-undoRow { grid-template-columns: minmax(0, 1fr); }
+/* "Row removed. Undo", in the removed row's own place. Both classes, so the
+   phone layout's two columns further down do not win. */
+.mcnw-tableRow.mcnw-undoRow { grid-template-columns: minmax(0, 1fr); }
+/* A row or an offer's heading that takes the focus shows the site's ring. */
+.mcnw-assetRow:focus-visible,
+.lc-cardBadge:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
 
 /* Table footer */
 .mcnw-tableFooter {

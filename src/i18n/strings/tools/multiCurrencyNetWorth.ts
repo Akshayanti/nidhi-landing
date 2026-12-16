@@ -293,7 +293,8 @@ export const multiCurrencyNetWorthEn = {
       share: 'Share',
       shareTitle: 'Share your net worth',
       reset: 'Reset',
-      resetTitle: 'Clear all data and start fresh',
+      /** After Reset, beside the button that undoes it: what the form holds now. */
+      resetSaid: 'The list is now empty.',
       copiedLabel: 'Link copied to clipboard',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Copy this link:',
@@ -375,6 +376,8 @@ export const multiCurrencyNetWorthEn = {
     row: {
       /** `{index}` and `{total}` are positions in the table, both counting from one. */
       nameAria: 'Asset name (row {index} of {total})',
+      /** The row itself, which takes the focus on a phone when it is added or brought back. */
+      rowAria: 'Row {index} of {total}',
       valueAria: 'Value (row {index})',
       currencyAria: 'Currency (row {index})',
       typeAria: 'Type (row {index})',
@@ -386,9 +389,8 @@ export const multiCurrencyNetWorthEn = {
       liability: 'Liability',
       removeTitle: 'Remove',
       removeAria: 'Remove row {index}',
-      /** Said once an entry is gone, beside the button that brings it back. The place only, never what was typed. */
-      removed: 'Row {index} removed.',
-      undo: 'Undo',
+      /** Said once an entry is gone, beside the button that brings it back. No letter or number: the entries after it have taken them. */
+      removed: 'Row removed.',
     },
     results: {
       empty: 'Add at least one asset to see your net worth.',
@@ -767,7 +769,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       share: 'शेयर करें',
       shareTitle: 'अपनी शुद्ध संपत्ति शेयर करें',
       reset: 'रीसेट करें',
-      resetTitle: 'सारे आँकड़े हटाकर नए सिरे से शुरू करें',
+      resetSaid: 'सूची अब खाली है।',
       copiedLabel: 'लिंक क्लिपबोर्ड पर कॉपी हो गया',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'यह लिंक कॉपी करें:',
@@ -838,6 +840,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'संपत्ति का नाम (कुल {total} में से पंक्ति {index})',
+      rowAria: 'पंक्ति {index}, कुल {total}',
       valueAria: 'रकम (पंक्ति {index})',
       currencyAria: 'मुद्रा (पंक्ति {index})',
       typeAria: 'क़िस्म (पंक्ति {index})',
@@ -848,8 +851,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       liability: 'देनदारी',
       removeTitle: 'हटाएँ',
       removeAria: 'पंक्ति {index} हटाएँ',
-      removed: 'पंक्ति {index} हटा दी गई।',
-      undo: 'वापस लाएँ',
+      removed: 'पंक्ति हटा दी गई।',
     },
     results: {
       empty: 'अपनी शुद्ध संपत्ति देखने के लिए कम से कम एक संपत्ति जोड़ें।',
@@ -1209,7 +1211,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       share: 'Compartir',
       shareTitle: 'Comparte tu patrimonio neto',
       reset: 'Restablecer',
-      resetTitle: 'Borra todos los datos y empieza de cero',
+      resetSaid: 'La lista está vacía.',
       copiedLabel: 'Enlace copiado en el portapapeles',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Copia este enlace:',
@@ -1281,6 +1283,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'Nombre del activo (fila {index} de {total})',
+      rowAria: 'Fila {index} de {total}',
       valueAria: 'Valor (fila {index})',
       currencyAria: 'Moneda (fila {index})',
       typeAria: 'Tipo (fila {index})',
@@ -1291,8 +1294,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       liability: 'Pasivo',
       removeTitle: 'Eliminar',
       removeAria: 'Eliminar la fila {index}',
-      removed: 'Fila {index} eliminada.',
-      undo: 'Deshacer',
+      removed: 'Fila eliminada.',
     },
     results: {
       empty: 'Añade al menos un activo para ver tu patrimonio neto.',
@@ -1659,7 +1661,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       share: 'Sdílet',
       shareTitle: 'Sdílet čisté jmění',
       reset: 'Obnovit výchozí',
-      resetTitle: 'Smazat všechna data a začít znovu',
+      resetSaid: 'Seznam je teď prázdný.',
       copiedLabel: 'Odkaz zkopírován do schránky',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Zkopírujte tento odkaz:',
@@ -1730,6 +1732,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'Název aktiva (řádek {index} z {total})',
+      rowAria: 'Řádek {index} z\u00a0{total}',
       valueAria: 'Hodnota (řádek {index})',
       currencyAria: 'Měna (řádek {index})',
       typeAria: 'Typ (řádek {index})',
@@ -1740,8 +1743,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       liability: 'Závazek',
       removeTitle: 'Odebrat',
       removeAria: 'Odebrat řádek {index}',
-      removed: 'Řádek {index} odebrán.',
-      undo: 'Vrátit zpět',
+      removed: 'Řádek odebrán.',
     },
     results: {
       empty: 'Přidejte alespoň jedno aktivum a uvidíte své čisté jmění.',
@@ -2069,7 +2071,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       share: 'शेअर करा',
       shareTitle: 'तुमची निव्वळ संपत्ती शेअर करा',
       reset: 'रीसेट करा',
-      resetTitle: 'सगळा डेटा पुसून नव्याने सुरुवात करा',
+      resetSaid: 'यादी आता रिकामी आहे.',
       copiedLabel: 'लिंक क्लिपबोर्डवर कॉपी झाली',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'ही लिंक कॉपी करा:',
@@ -2138,6 +2140,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'मालमत्तेचे नाव (ओळ {index}, एकूण {total} पैकी)',
+      rowAria: 'ओळ {index}, एकूण {total}',
       valueAria: 'मूल्य (ओळ {index})',
       currencyAria: 'चलन (ओळ {index})',
       typeAria: 'प्रकार (ओळ {index})',
@@ -2148,8 +2151,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       liability: 'देणे',
       removeTitle: 'काढा',
       removeAria: 'ओळ {index} काढा',
-      removed: 'ओळ {index} काढली.',
-      undo: 'पूर्ववत करा',
+      removed: 'ओळ काढली.',
     },
     results: {
       empty: 'तुमची निव्वळ संपत्ती पाहण्यासाठी किमान एक मालमत्ता जोडा.',

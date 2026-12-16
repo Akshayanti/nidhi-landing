@@ -51,7 +51,7 @@ import { Amount, Amounts } from './Amounts.tsx';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, LinkField, NoticeRegion, RemovalUndo, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, NoticeRegion, UndoLine, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -108,6 +108,21 @@ const RISK_COLORS: Record<string, string> = PALETTE_RISK_COLORS;
 // ---------------------------------------------------------------------------
 // Main component
 // ---------------------------------------------------------------------------
+
+/** What Reset clears and its Undo brings back. Held in memory only. */
+interface Cleared {
+  rows: AssetRow[];
+  functionalCurrency: string;
+  exampleRows: AssetRow[];
+  isReadOnlyView: boolean;
+  sharedPositions: SharedPositionData[] | null;
+  sharedRedacted: boolean;
+  sharedUnreadable: number;
+  sharedInDoubt: boolean;
+  arrivedShared: boolean;
+  /** What the language switch was carrying: a received view keeps the link's own state. */
+  carried: string;
+}
 
 /**
  * `defaultCurrency` is the page's starting currency (TOOL_DEFAULT_CURRENCY in
@@ -534,10 +549,39 @@ export default function MultiCurrencyNetWorth({
     }
   }, [rows, result, functionalCurrency, shareMode, strings.toolbar.copiedLabel, strings.toolbar.copyPrompt]);
 
-  const reset = useCallback(() => {
-    setRows(makeDefaultRows(defaultCurrency));
-    setRemoved(null);
-    setFunctionalCurrency(defaultCurrency);
+  const resetUndo = useResetUndo<Cleared>(
+    [rows, functionalCurrency],
+    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    (was) => {
+      setRows(was.rows);
+      setFunctionalCurrency(was.functionalCurrency);
+      setExampleRows(was.exampleRows);
+      // A shared view comes back as it was received, banner and hidden amounts
+      // included, and so does what the language switch carries for it.
+      setIsReadOnlyView(was.isReadOnlyView);
+      setSharedPositions(was.sharedPositions);
+      setSharedRedacted(was.sharedRedacted);
+      setSharedUnreadable(was.sharedUnreadable);
+      setSharedInDoubt(was.sharedInDoubt);
+      setArrivedShared(was.arrivedShared);
+      if (was.isReadOnlyView) publishToolState(SHARED_STATE_GLOBAL, was.carried);
+    },
+    'mcnw-reset-undo',
+  );
+  const reset = () => {
+    track('free_multi_currency_net_worth_reset');
+    // With nothing entered only the messages go: an Undo on the page stays.
+    if (isReadOnlyView || !isPristineFullData(rows, functionalCurrency, defaultCurrency)) {
+      const blank = makeDefaultRows(defaultCurrency);
+      const carried = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
+      resetUndo.keep({
+        rows, functionalCurrency, exampleRows, isReadOnlyView, sharedPositions, sharedRedacted, sharedUnreadable, sharedInDoubt, arrivedShared,
+        carried: typeof carried === 'string' ? carried : '',
+      }, [blank, defaultCurrency]);
+      setRows(blank);
+      setRemoved(null);
+      setFunctionalCurrency(defaultCurrency);
+    }
     leaveSharedView();
     // Nothing is being typed: the space a left banner kept can go.
     setArrivedShared(false);
@@ -548,8 +592,7 @@ export default function MultiCurrencyNetWorth({
     // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     setCsvOpen(false);
-    track('free_multi_currency_net_worth_reset');
-  }, [defaultCurrency, leaveSharedView]);
+  };
 
   // A row whose amount cannot be read is not counted as an item.
   const filledCount = rows.filter((r) => r.value.trim() !== '' && !isUnreadableAmount(r.value)).length;
@@ -630,16 +673,18 @@ export default function MultiCurrencyNetWorth({
   const undoRow = (last: Removed<AssetRow>) => (
     <div className="mcnw-tableRow mcnw-undoRow" role="row">
       <div className="mcnw-tableCell" role="cell" aria-colspan={5}>
-        <RemovalUndo
+        <UndoLine
           key={last.n}
-          said={format(strings.row.removed, { index: last.index + 1 })}
-          label={strings.row.undo}
+          said={strings.row.removed}
+          label={exportStrings.undo}
           dataAttr="mcnw-asset-undo"
           onUndo={() => undoRemove(last)}
         />
       </div>
     </div>
   );
+  // The line after a Reset goes at the first key: the box being typed in stays put.
+  const toolbar = useSteadyAbove<HTMLDivElement>();
   const addLimitId = useId();
   // The save button is described by the line that says what its file is for (#964).
   const csvNoteId = useId();
@@ -667,7 +712,7 @@ export default function MultiCurrencyNetWorth({
       {/* ---- Asset table ---- */}
       <div className="mcnw-tableSection">
         {/* ---- Toolbar ---- */}
-        <div className="mcnw-toolbar" role="toolbar" aria-label={strings.toolbar.aria}>
+        <div className="mcnw-toolbar" ref={toolbar} role="toolbar" aria-label={strings.toolbar.aria}>
           <div className="mcnw-funcCurrencyField">
             <label className="mcnw-fieldLabel" htmlFor={functionalCurrencySelectId}>
               {strings.toolbar.currencyLabel}
@@ -696,15 +741,17 @@ export default function MultiCurrencyNetWorth({
           </div>
 
           <div className="mcnw-toolbarActions">
+            {resetUndo.line}
             <button
               type="button"
               className="btn btn--quiet mcnw-resetBtn"
+              {...resetUndo.button}
               onClick={reset}
-              title={strings.toolbar.resetTitle}
               data-attr="mcnw-reset"
             >
               {strings.toolbar.reset}
             </button>
+            {resetUndo.said}
           </div>
         </div>
 
@@ -1037,10 +1084,11 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
   const at = format(strings.row.nameAria, { index: index + 1, total });
 
   return (
-    <div className="mcnw-tableRow mcnw-assetRow" role="row" tabIndex={-1} aria-labelledby={`${nameId}-at`}>
+    <div className="mcnw-tableRow mcnw-assetRow" role="row" tabIndex={-1} aria-labelledby={`${rowId}-at`}>
+      <span id={`${rowId}-at`} hidden>{format(strings.row.rowAria, { index: index + 1, total })}</span>
       <div className="mcnw-tableCell mcnw-cellName" role="cell">
         <span className="mcnw-cellLabel" aria-hidden="true">{strings.table.colName}</span>
-        <label id={`${nameId}-at`} htmlFor={nameId} className="mcnw-srOnly">
+        <label htmlFor={nameId} className="mcnw-srOnly">
           {at}
         </label>
         <input
@@ -1114,6 +1162,7 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
             type="button"
             className="mcnw-removeBtn"
             onClick={onRemove}
+            onKeyDown={ignoreRepeat}
             aria-label={format(strings.row.removeAria, { index: index + 1 })}
             title={strings.row.removeTitle}
             data-attr="mcnw-asset-remove"

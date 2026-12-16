@@ -26,7 +26,11 @@ let scrolls: unknown[][];
 let timers: { run: () => void; after: number | undefined }[];
 let steady: Steady;
 
+/** How far the page is scrolled. */
+let scrollY: number;
+
 const win = {
+  get scrollY() { return scrollY; },
   scrollBy: (...args: unknown[]) => { scrolls.push(args); },
   setTimeout: (run: () => void, after?: number) => { timers.push({ run, after }); return 0; },
 } as unknown as SteadyWindow;
@@ -44,6 +48,7 @@ beforeEach(() => {
   natural = 100;
   tops = new Map<Element, number>([[box, 200], [other, 300]]);
   scrolls = [];
+  scrollY = 0;
   timers = [];
   region.getBoundingClientRect = () => ({ height: Math.max(natural, Number.parseFloat(region.style.minHeight) || 0) }) as DOMRect;
   for (const el of [box, other]) el.getBoundingClientRect = () => ({ top: tops.get(el) }) as DOMRect;
@@ -61,6 +66,21 @@ describe('a region that gets shorter while the reader types below it', () => {
     draw(40);
     assert.equal(held(), '100px');
     assert.deepEqual(scrolls, []);
+  });
+
+  it('takes back a scroll the browser made by itself, and only that', () => {
+    scrollY = 444;
+    box.focus();
+    // Chrome scrolls up by what the region lost; the height is then kept, so the box would sit that much lower.
+    scrollY = 398;
+    draw(54);
+    assert.equal(held(), '100px');
+    assert.deepEqual(scrolls, [[{ top: 46, behavior: 'instant' }]]);
+    // The reader's own scroll is not undone.
+    scrollY = 500;
+    send('scroll');
+    draw(54);
+    assert.equal(scrolls.length, 1);
   });
 
   it('goes on keeping it at every later change that leaves it shorter, and never adds to it', () => {

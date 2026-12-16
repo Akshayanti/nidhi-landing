@@ -31,7 +31,7 @@ export function heldUntilReady(ready: boolean): { inert?: boolean; 'aria-busy'?:
 }
 
 /** The site's phone breakpoint, asked at the moment it matters. */
-function onPhone(): boolean {
+export function onPhone(): boolean {
   return window.matchMedia('(width < 640px)').matches;
 }
 
@@ -55,28 +55,73 @@ export function useAfterDraw(): (run: () => void) => void {
   return useCallback((run: () => void) => { next.current = run; }, []);
 }
 
+/**
+ * A key held down repeats its press. On a button that removes, resets or
+ * undoes, the repeat would land on whatever takes the focus next: a held Enter
+ * removed a row and at once brought it back. Only the first press counts.
+ */
+export function ignoreRepeat(e: { repeat: boolean; preventDefault: () => void }): void {
+  if (e.repeat) e.preventDefault();
+}
+
 /** The entry removed last: what it held, where it stood, and which removal it was. */
 export interface Removed<T> { entry: T; index: number; n: number }
 
 /**
- * "Offer B removed. Undo", where the entry was (#1018). It takes the focus the
+ * "Offer removed. Undo", where the entry was (#1018). It takes the focus the
  * remove button had, so nobody loses their place, and a screen reader hears
  * the button with the sentence as its description. No timer: the tool takes it
  * away at the next removal, an addition or a fresh start. Give it the
  * removal's `n` as its key, so a second removal takes the focus again.
  *
- * The sentence names a place (a letter, a row number), never what was typed.
+ * The sentence names no letter or number: the entries after it have already
+ * moved up and taken them. It never repeats what was typed.
  */
-export function RemovalUndo({ said, label, dataAttr, onUndo }: { said: string; label: string; dataAttr: string; onUndo: () => void }) {
+export function UndoLine({ said, label, dataAttr, onUndo }: { said: string; label: string; dataAttr?: string; onUndo: () => void }) {
   const button = useRef<HTMLButtonElement>(null);
   const saidId = useId();
   useLayoutEffect(() => button.current?.focus(), []);
   return (
     <div className="tool-undo">
       <span id={saidId}>{said}</span>
-      <button ref={button} type="button" className="btn btn--outline" onClick={onUndo} aria-describedby={saidId} data-attr={dataAttr}>{label}</button>
+      <button ref={button} type="button" className="btn btn--outline" onClick={onUndo} onKeyDown={ignoreRepeat} aria-describedby={saidId} data-attr={dataAttr}>{label}</button>
     </div>
   );
+}
+
+/** What a tool's Undo after Reset says: the line, its button, and the word that it worked. */
+export interface ResetWords { said: string; undo: string; undone: string }
+
+/**
+ * Undo after Reset (#1018). Reset works at once; the line with Undo stands
+ * where the example note does, until the first change to any figure or choice.
+ * Bringing back the whole form after that would wipe what was typed since, so
+ * the kept figures are let go then. They are held in memory only.
+ *
+ * `now` is what the form holds, by identity: the line shows while that is
+ * still what Reset put there. Call `keep` from Reset with what it is about to
+ * clear and what it puts in its place. A Reset that clears nothing must not
+ * call it, so a double press never loses the kept figures.
+ */
+export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, restore: (was: T) => void, dataAttr?: string) {
+  const [kept, setKept] = useState<{ was: T; at: readonly unknown[]; n: number } | null>(null);
+  const [notice, setNotice] = useState<Notice>({ text: '', n: 0 });
+  const button = useRef<HTMLButtonElement>(null);
+  const afterDraw = useAfterDraw();
+  const current = kept !== null && kept.at.every((part, i) => Object.is(part, now[i]));
+  useEffect(() => { if (kept && !current) setKept(null); }, [kept, current]);
+  const undo = (was: T) => {
+    restore(was);
+    setKept(null);
+    setNotice((last) => ({ text: words.undone, n: last.n + 1 }));
+    afterDraw(() => button.current?.focus());
+  };
+  return {
+    keep: (was: T, at: readonly unknown[]) => setKept((last) => ({ was, at, n: (last?.n ?? 0) + 1 })),
+    line: kept && current ? <UndoLine key={kept.n} said={words.said} label={words.undo} dataAttr={dataAttr} onUndo={() => undo(kept.was)} /> : null,
+    said: <NoticeRegion notice={notice} />,
+    button: { ref: button, onKeyDown: ignoreRepeat },
+  };
 }
 
 /** The translated pattern `Error: {message}`, handed down by each island. */

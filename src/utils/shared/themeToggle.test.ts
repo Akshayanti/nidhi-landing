@@ -28,7 +28,14 @@ function page(opts: { saved?: string; storage?: Storage; systemDark?: boolean; t
     setItem(key: string, value: string) { if (storage !== 'works') throw new Error('SecurityError'); store.set(key, value); },
   };
   const attrs: Record<string, string> = {};
-  const root = { setAttribute: (n: string, v: string) => { attrs[n] = v; } };
+  /** What happened to the root, in order: the marks put on and taken off, and the style read between. */
+  const steps: string[] = [];
+  const root = {
+    setAttribute: (n: string, v: string) => { attrs[n] = v; steps.push(v ? `${n}=${v}` : n); },
+    removeAttribute: (n: string) => { delete attrs[n]; steps.push(`-${n}`); },
+  };
+  const timers = new Map<number, () => void>();
+  let lastTimer = 0;
   const buttons = ['light', 'system', 'dark'].map((mode) => {
     const a: Record<string, string> = { 'data-mode': mode };
     const handlers: Array<() => void> = [];
@@ -49,15 +56,24 @@ function page(opts: { saved?: string; storage?: Storage; systemDark?: boolean; t
       return { get matches() { return media.matches; }, addEventListener: (type: string, fn: () => void) => { assert.equal(type, 'change'); media.listeners.push(fn); } };
     },
     addEventListener: (type: string, fn: (e: any) => void) => { (windowListeners[type] ??= []).push(fn); },
+    getComputedStyle: (el: unknown) => { assert.ok(el === root); return { get color() { steps.push('style read'); return ''; } }; },
   };
   const document = {
     documentElement: root,
     getElementById: (id: string) => { assert.equal(id, 'theme-toggle'); return opts.toggle === false ? null : toggle; },
   };
-  runClassicScript(SOURCE, { window, document, localStorage });
+  runClassicScript(SOURCE, {
+    window, document, localStorage,
+    setTimeout: (fn: () => void) => { timers.set(++lastTimer, fn); return lastTimer; },
+    clearTimeout: (id?: number) => { if (id) timers.delete(id); },
+  });
   return {
     store,
     theme: () => attrs['data-theme'],
+    steps,
+    switching: () => 'data-theme-switching' in attrs,
+    waiting: () => timers.size,
+    timePasses: () => { const due = [...timers.values()]; timers.clear(); due.forEach((fn) => fn()); },
     pressed: () => buttons.filter((b) => b.attrs['aria-pressed'] === 'true').map((b) => b.attrs['data-mode']),
     /** Every button's state as the page marks it: [mode, data-active, aria-pressed]. */
     marks: () => buttons.map((b) => [b.attrs['data-mode'], b.attrs['data-active'], b.attrs['aria-pressed']]),
@@ -135,5 +151,28 @@ describe('themeToggle.js', () => {
     const p = page({ toggle: false, saved: 'dark' });
     p.pageshow(true);
     assert.equal(p.theme(), 'dark');
+  });
+
+  it('stops every fade while the colours change, then allows them again', () => {
+    const p = page({ saved: 'light' });
+    assert.equal(p.switching(), false);
+    p.click('dark');
+    // Marked first, the colours read while marked, and the mark off only later.
+    assert.deepEqual(p.steps, ['data-theme-switching', 'data-theme=dark', 'style read']);
+    assert.equal(p.switching(), true);
+    p.timePasses();
+    assert.equal(p.switching(), false);
+  });
+
+  it('keeps fades off through a second change that follows at once', () => {
+    const p = page({ systemDark: false });
+    p.click('dark');
+    p.click('system');
+    assert.equal(p.waiting(), 1);
+    p.systemChanges(true);
+    assert.equal(p.waiting(), 1);
+    assert.equal(p.switching(), true);
+    p.timePasses();
+    assert.deepEqual([p.switching(), p.theme()], [false, 'dark']);
   });
 });

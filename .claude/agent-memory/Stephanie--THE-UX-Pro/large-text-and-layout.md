@@ -28,3 +28,5 @@ Causes found repeatedly in the tools, guides and chrome (Nov to Dec 2026). Look 
 **First-screen load.** Measure first input's page Y against viewport height (390x844 and 1280x800), not by eye. Blocks between lead and tool (use-case lists, open caveats, method and source walls, repeated ranges) pushed first fields below the fold; folding use cases brought them back (Nov 29). A pattern worth copying: the Monte Carlo "What this can't see" block (four short lines, reasons in a fold). Errors not in a live region that render far above the field (the loan card's error above its folds, thousands of px at 400%) are a recurring cost.
 
 Amount sizing at the far end of the range is settled in CLAUDE.md (rule 4); do not report it. Related: [[review-method]], [[probe-recipes]].
+
+- **Net worth row variants on phones**: `.mcnw-tableRow` is redefined to two columns inside `@media (max-width: 700px)`, later in tools.css than any one-class variant, so `.mcnw-undoRow { one column }` lost and its button broke mid-word (es, 320 px, 100%). A variant needs two classes or its own rule in that block.
