@@ -343,12 +343,12 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       {/*
         Wide tables scroll inside their own box on phones instead of making
         the whole page scroll sideways. Runs right after the content, before
-        first paint. The box is a labelled, focusable region so keyboard users
-        can scroll it too. Styles: .prose .table-scroll in global.css.
+        first paint. The box is a labelled region, and takes keyboard focus
+        while it scrolls, so the keys can scroll it too. Styles: .prose .table-scroll in global.css.
       */}
       <script is:inline>
         (function () {
-          // A column of figures stands at the right, its heading with it. A
+          // A column that is mostly figures stands at the right, its heading with it. A
           // table of four columns or more becomes one block per row on a phone,
           // each figure beside its column's name, so no amount is scrolled out
           // of view. The roles keep it a table for a screen reader, which
@@ -367,7 +367,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                 filled++;
                 if (/\d/.test(words) && /^[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?$/.test(words)) figures++;
               }
-              if (c > 0 && filled && figures === filled) {
+              if (c > 0 && figures > filled / 2) {
                 head.cells[c].classList.add('is-num');
                 for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-num');
               }
@@ -394,7 +394,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             var box = document.createElement('div');
             box.className = 'table-scroll';
             box.setAttribute('role', 'region');
-            box.tabIndex = 0;
             // Named by its caption, or else by the heading it sits under, so
             // several tables in a lesson are not all called "Table". With
             // neither it is a plain group, not one more landmark.
@@ -421,7 +420,13 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             var tid = svg && svg.getAttribute('aria-labelledby').split(/\s+/)[0];
             if (tid && !figures[g].hasAttribute('aria-labelledby')) figures[g].setAttribute('aria-labelledby', tid);
           }
+          // A table's box is a Tab stop only while it has something to scroll.
+          var boxes = document.querySelectorAll('#post-content .table-scroll');
           function markScrollers() {
+            for (var k = 0; k < boxes.length; k++) {
+              if (boxes[k].scrollWidth > boxes[k].clientWidth + 1) boxes[k].tabIndex = 0;
+              else boxes[k].removeAttribute('tabindex');
+            }
             for (var f = 0; f < figures.length; f++) {
               var fig = figures[f];
               // data-scrolls shows the "scroll sideways" hint (global.css).

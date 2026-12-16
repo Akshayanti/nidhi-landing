@@ -642,6 +642,7 @@ p, li { text-wrap: pretty; }
 /* The reading measure (#1017): running text stops at about 65 characters.
    Figures, tables and the tools' own panels keep the full width. */
 :where(.prose) > :where(p, ul, ol, blockquote, dl) { max-width: var(--measure); }
+:is(.about-container, .policy-container, .a11y-container, .privacy-container, .changes-container, .beta-container, .beliefs-container, .plog-container) :is(p, li) { max-width: 58ch; } /* same length of line as a lesson: these pages' own text is set smaller */
 
 /* Czech heading words can be wider than a narrow phone's line at a larger text
    size ("Porozumějte"): there, and only there, they hyphenate rather than
@@ -1647,6 +1648,9 @@ details[open] > .disclosure::after,
     text-align: left;
   }
   .prose .stacks td::before {
+    /* A name longer than the line breaks in it instead of running off (400% text). */
+    min-width: 0;
+    overflow-wrap: anywhere;
     content: attr(data-label) / '';
     color: var(--color-text-secondary);
   }
@@ -2403,4 +2407,20 @@ summary:focus-visible {
   [data-theme="dark"] ::placeholder {
     color: var(--neutral-800) !important;
   }
+}
+
+/* A link or button that stands by itself answers a finger over at least 44px
+   (docs/interface-rules.md). The room is padding, so the words, their
+   underline and their place in the line stay as they were; links inside a
+   sentence are left alone. `1lh` is the line's own height. */
+:root :is(
+  .crumbs a, .blog-index-subtitle a, .learn-topics, .subscribe-rss, .subscribe-dismiss-link,
+  .level-page-scope a, .lp-levelAction, .post-series, .post-byline a, .post-covers-list a, .post-tag,
+  .post-glossary-chip, .post-glossary-all, .changelog-section .changelog-permalink a, .changelog-section .changelog-archive a, .suggested-reading-list a, .chain-go, .plog-back a, .plog-yearLink,
+  .changes-feed, .changes-feed a, .lp-cardTag, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
+  .note-links a, .help-link, .jump, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
+) {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: max(0px, (44px - 1lh) / 2);
 }

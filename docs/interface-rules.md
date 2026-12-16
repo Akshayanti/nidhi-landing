@@ -19,8 +19,8 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Dark mode's main text is a soft white (`#E3EAF1`), for readers who see bright letters glow.
 - Chart grid lines are quieter than the edges of controls and cards.
 - Labels and buttons are in sentence case, with no extra letter spacing. No capitals by style; currency codes and acronyms keep theirs.
-- Bold is for headings, the main action and the one figure that matters. Labels are 600, text is 400.
-- Headings have a line height of 1.25, or 1.4 in Devanagari, and break into even lines.
+- Headings and main buttons are 700, labels and other buttons 600, text 400.
+- Headings have a line height of 1.25, or 1.4 in Devanagari, and break into even lines, except the home page's main title, which wraps as it comes.
 - Running text stops at about 65 characters a line. Tables, charts and panels do not.
 
 ## Space and shape
@@ -61,9 +61,21 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Small changes take 120 ms, ordinary ones 150 ms, large surfaces 200 ms to arrive and 150 ms to leave, all easing out.
 - With reduced motion nothing moves and nothing is lost.
 - Only opacity and position change. Motion starts from what was pressed, happens once, and never delays the next press.
-- Nothing moves while someone types. The more often something is used, the less it moves.
+- Nothing moves while someone types.
 - Done is a tick that stays beside the words. The tick may swell once, and only when the thing really is done. It never celebrates a decision about money.
 - Not used: blur, content wiped in from behind an edge, lists arriving row by row, anything that loops, a stretch at the end of a scroll beyond the phone's own.
+
+## On every screen
+
+- The layout holds from 320 to 1280 px wide and from 100 to 400% text: nothing scrolls sideways, is cut, overlaps or breaks inside a word that would have fitted.
+- Keyboard focus is always visible, and never lost when something is removed, added or closed.
+- A result is announced once, not on every key.
+- Colour alone never tells two things apart: chart lines have a marker or a line style, links an underline, errors words.
+
+## Guidance, for judgement rather than a check
+
+- Bold loses its force when much is bold: keep it for the one figure that matters.
+- The more often something is used, the less it moves.
 
 ## Where they differ on purpose
 

@@ -407,11 +407,11 @@ const rows = [...alternates].sort((a, b) => LOCALE_META[a].tag.localeCompare(LOC
       display: inline;
     }
 
-    /* The smallest phones (320 to 360px): the logo, this pill, the theme
+    /* The smaller phones (320 to 389px): the logo, this pill, the theme
        toggle and the menu button only fit if the pill keeps its globe and
        caret and lets the tag go; the open list still shows every tag, and
        the accent still sets it apart. */
-    @media (max-width: 360px) {
+    @media (max-width: 389px) {
       .lang-picker__toggle {
         gap: 0.2rem;
         padding: 6px 8px;

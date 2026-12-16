@@ -178,7 +178,7 @@
   font-size: var(--text-caption);
   font-weight: 700;
   color: var(--color-callout-fg);
-  background: var(--color-cta-bg);
+  background: var(--color-callout-bg);
   padding: 1px 8px;
   border-radius: var(--radius-sm);
 }
@@ -255,7 +255,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all var(--motion-standard) var(--motion-ease);
+  transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
   font-family: var(--font-body);
   line-height: 1.4;
   text-decoration: none;
@@ -278,9 +278,17 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all var(--motion-standard) var(--motion-ease);
+  transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
   padding: 0;
   line-height: 1;
+  position: relative;
+}
+
+/* 28px to see, 44px to tap. */
+.lp-readToggle::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .lp-readToggle:hover {
@@ -405,7 +413,7 @@
   .lp-levelPage .lp-readToggle::before {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: -8px;
   }
 
   .lp-levelPage .lp-cardDate,
@@ -1542,4 +1550,19 @@
   font-size: var(--text-small);
   font-weight: 600;
   color: var(--color-text-primary);
+}
+
+/* A phone at about twice the usual text size or more: the number and the tick
+   keep one row and the words get the whole width, or a title broke inside its
+   words ("Wh / at"). In em, so it follows the reader's text size (#1017). */
+@media (width < 640px) and (max-width: 15em) {
+  .lp-levelPage .lp-nodeCard {
+    grid-template-areas:
+      'badge badge badge'
+      'step . toggle'
+      'companion companion companion'
+      'title title title'
+      'time time time'
+      'covers covers covers';
+  }
 }

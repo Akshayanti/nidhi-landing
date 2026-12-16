@@ -1724,7 +1724,7 @@ function ShareModal({
         <div className="mcnw-modalBody">
           {/* ---- Left pane: options ---- */}
           <div className="mcnw-modalOptions">
-            <fieldset className="mcnw-modalFieldset">
+            <fieldset className="mcnw-modalFieldset" aria-describedby={asked && !shareMode ? chooseId : undefined}>
               <legend className="mcnw-modalLegend">{strings.shareModal.legend}</legend>
 
               <label className="mcnw-modalCheck">
