@@ -384,6 +384,14 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
               for (c = 0; c < cols; c++) {
                 rows[r].cells[c].setAttribute('role', 'cell');
                 rows[r].cells[c].setAttribute('data-label', head.cells[c].textContent.trim());
+                // One piece beside the column's name, whatever it holds: a link or
+                // a glossary term in it would stand apart from its sentence.
+                if (rows[r].cells[c].firstChild) {
+                  var val = document.createElement('span');
+                  val.className = 'stacks-value' + (head.cells[c].classList.contains('is-num') ? ' is-figure' : '');
+                  while (rows[r].cells[c].firstChild) val.appendChild(rows[r].cells[c].firstChild);
+                  rows[r].cells[c].appendChild(val);
+                }
               }
             }
           }

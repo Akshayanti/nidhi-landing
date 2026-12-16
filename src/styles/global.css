@@ -1658,6 +1658,17 @@ details[open] > .disclosure::after,
   .prose .stacks td:first-child { font-weight: 600; }
   .prose .stacks td:first-child::before { content: none; }
   .prose .stacks td:empty { display: none; }
+  .prose .stacks-value { min-width: 0; max-width: 100%; }
+}
+
+/* At about twice the usual text size on a phone the name stands above its
+   value, so both have the whole line. */
+@media (width < 640px) and (max-width: 15em) {
+  .prose .stacks td { display: block; }
+  .prose .stacks td::before,
+  .prose .stacks-value { display: block; }
+  .prose .stacks-value { hyphens: auto; overflow-wrap: anywhere; }
+  .prose .stacks-value.is-figure { overflow-wrap: normal; hyphens: manual; }
 }
 
 [data-theme="dark"] .prose th {

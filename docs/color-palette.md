@@ -2,9 +2,9 @@
 
 > How colours, type, space, buttons and motion are used, on the site and in the planner, is in `docs/interface-rules.md`.
 
-> 6 level-identity pairs + 10-pair extended palette. All pairs share the same hue identity across light/dark modes. Every color meets WCAG AAA (≥ 8:1) on its respective background, with one deliberate exception: the dark-mode teal used for text, accents, charts and the Discovery level (`#26A69A`, AA at 5.6:1). See "Dark mode: lightness, not just hue" below.
+> 6 level-identity pairs + 10-pair extended palette. All pairs share the same hue identity across light/dark modes. Every color meets WCAG AAA (≥ 8:1) on its respective background, with one deliberate exception: the dark-mode teal used for accents, charts and the Discovery level (`#26A69A`, AA at 5.6:1), never for words. See "Dark mode: lightness, not just hue" below.
 
-**Last updated:** 2026-11-06
+**Last updated:** 2026-12-18
 
 **One copy for both repos.** This file is nidhi's brand and colour guide for the site (this repo) and for the planner (`NetWorthAndExpenses`). The planner's `docs/brand/color-palette.md` points here; change the guide here, never there. The shared rules come first; then how each codebase implements them, and where the two differ today.
 
@@ -55,11 +55,11 @@ One system, on the site and in the planner. Decided by the council and the owner
 |------|-------|-------|------|----------|
 | Primary | `.btn--primary` | fill `#0A3D8F`, white label | fill `#90CAF9`, dark surface label | The one filled main action of a page or section |
 | Outline | `.btn--outline` | `#0A3D8F` label and edge | `#90CAF9` label and edge | Every other action. All of a tool's own actions (share, export, add a row, upload): a tool page has no filled button of its own |
-| Quiet | `.btn--quiet` | `#3D3D3D` label, no visible edge | `#E0E0E0` label, no visible edge | Reset, cancel, not now |
+| Quiet | `.btn--quiet` | `#2E3B4B` label, no visible edge | `#CBD5DF` label, no visible edge | Reset, cancel, not now |
 | Danger | `.btn--danger` | `#991100` label and edge | `#FF9E80` label and edge | Removing or deleting, with a verb that says what |
 | On the blue callout | `.btn--onCallout` | white fill and edge, `#0A3D8F` label | the same | The main action on the `#0D47A1` callout |
 
-- **Every role:** 1rem, line-height 1.5, radius 8px, a 1.5px border (transparent on quiet), at least 44px tall with automatic height, padding 0.625rem 1rem. Labels wrap and are never cut. A link styled as a button stays a link.
+- **Every role:** 1rem, line-height 1.5, radius 8px, a 1.5px border (transparent on quiet), at least 44px tall with automatic height, padding 0.625rem at the top and bottom and 1.25rem at the sides (1rem under 640px wide). Labels wrap and are never cut. A link styled as a button stays a link.
 - **Weight:** 700 on the main action, 600 on the others. No arrow.
 - **Hover:** colours stay. The label underlines and a line appears inside the edge (2px on primary, 1px on outline and danger).
 - **Pressed** (2026-12-16, #1018): colours stay. A line 3.5px wide stands inside the edge while the button is held down, with no movement and no fade. In forced colours the edge itself changes. Disabled buttons do not answer.
@@ -129,13 +129,16 @@ Discovery's dark text is the paler teal the section below keeps off text, becaus
 
 On dark surfaces the pastel teal-dark (`#80CBC4`, L* 77), cyan-dark (`#80DEEA`, L* 83) and blue-dark (`#90CAF9`, L* 79) differ almost only in hue. On a dim screen hue is the first thing to go, so teal accents merged into blue headings, the first two chart series merged, and Discovery's badge looked like Building's.
 
-Dark mode therefore uses `--palette-teal-mid-dark` (`#26A69A`, L* 62) for `--color-teal`, `--level-discovery` and `--chart-usd`: 17 L* below blue-dark, so the pair stays apart when dimmed and desaturated. It is 5.6:1 on `#1E1E1E` and 6.3:1 on `#121212`, so it passes AA for text but not AAA. Keeping AAA would mean making blue-dark paler, closer to the white body text, which costs links more than it gains. The logo accent dot keeps `#80CBC4` (brand mark, non-text).
+Dark mode therefore uses `--palette-teal-mid-dark` (`#26A69A`, L* 62) for `--color-teal`, `--level-discovery` and `--chart-usd`: 17 L* below blue-dark, so the pair stays apart when dimmed and desaturated. It is 5.6:1 on the card (`#191E26`), so it passes AA but not the 8:1 asked of words, and words have a teal of their own (below). The logo accent dot keeps `#80CBC4` (brand mark, non-text).
 
-**Text in teal on a dark page is `#26A69A`, through `--color-teal`** (#414). A rule does not reach for `--palette-teal-dark` to colour text. Three places keep the paler `#80CBC4` on purpose, each because its surface is not the page:
+**Words in teal take `--color-teal-text`; lines, icons, rings and chart series take `--color-teal`** (2026-12-18, #1017, replacing #414).
 
-- links on a raised callout (the Beliefs and Accessibility pages), where the paler teal holds AAA on the lifted surface;
-- the `prefers-contrast: more` block, which trades the lightness gap for the highest contrast;
-- the focus ring on the blue callout, where `#26A69A` would sit too close to the blue.
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--color-teal-text` | `#004D40` (8.7:1 on the second surface, 9.8:1 on a card) | `#90D8D0` (8.9:1 and 10.3:1) | Words |
+| `--color-teal` | `#005B4F` | `#26A69A` | Graphics |
+
+`--palette-teal-dark` (`#80CBC4`) stays for the logo's accent dot and the focus ring on the blue callout, where `#26A69A` would sit too close to the blue.
 
 Rule for new dark-mode colours that sit next to each other: at least about 12 L* apart, not hue alone.
 
@@ -198,16 +201,30 @@ Two non-CSS surfaces also keep literal copies because they cannot consume CSS va
 
 ### Control edges
 
-The edge of a text field, select or checkbox is a neutral of its own, `--color-control-edge`: `#858585` on light (3.7:1 on white) and `#7A7A7A` on dark (3.9:1 on `#1E1E1E`), so a field's outline passes the 3:1 non-text minimum, where the card border (`--color-border`) is decorative and does not. Only things a reader can type into or tick take it.
+The edge of a text field, select or checkbox is a neutral of its own, `--color-control-edge`: `#758291` on light (3.7:1 on the page, 3.9:1 on white) and `#8C99A6` on dark (5.8:1 on the card), so a field's outline passes the 3:1 non-text minimum, where the card border (`--color-border`) is decorative and does not. Only things a reader can type into or tick take it.
+
+### Surfaces, borders and shadows (#1017)
+
+The neutrals carry a little of the brand blue. A card lifts off the page; the second surface recedes from it.
+
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#F7F9FC` | `#0E1219` |
+| Card | `#FFFFFF` | `#191E26` |
+| Second surface | `#EDF1F6` | `#242A34` |
+| Border | `#D5DEE8` | `#36414D` |
+| Main text | `#182431` | `#E3EAF1` |
+
+The dark card is no brighter than the `#1E1E1E` that the palette tables in this file were measured on, so every ratio in them holds on it. Light shadows have two layers, a tight one and a soft one; on dark, where a shadow cannot be seen, a card is told apart by its surface and border. The rules that go with these values are in `interface-rules.md`.
 
 ### Grey text and warning text: 8:1 (#788, #828)
 
 Secondary and muted grey text, and the text on a warning panel, are held to the same 8:1 as the palette. They were AA only (the secondary grey `#616161` was 5.9:1 on the page; the warning text `#856404` was 5.0:1 on its tint).
 
-| Token | Light | On the page / its surface | Dark | On `#1E1E1E` |
+| Token | Light | On the page / its surface | Dark | On the card `#191E26` / the second surface |
 |---|---|---|---|---|
-| `--color-text-secondary` | `#4A4A4A` (`--neutral-700`) | 8.4:1 on `#F8F9FA`, 8.9:1 on white | `#BABABA` (`--neutral-text-dark-secondary`) | 8.6:1 |
-| `--color-text-muted` | `#474747` (`--neutral-600`) | 8.8:1 on `#F8F9FA` | `#B8B8B8` (`--neutral-text-dark-muted`) | 8.4:1 |
+| `--color-text-secondary` | `#2E3B4B` (`--neutral-700`) | 10.8:1 on the page, 10.0:1 on the second surface | `#CBD5DF` (`--neutral-text-dark-secondary`) | 11.3 / 9.7:1 |
+| `--color-text-muted` | `#374452` (`--neutral-600`) | 9.4:1 on the page, 8.8:1 on the second surface | `#BAC5D1` (`--neutral-text-dark-muted`) | 9.6 / 8.2:1 |
 | `--color-warning-text` | `#5A4100` (`--warning-light-text-strong`) | 8.7:1 on `#fff3cd` | `#ffc107` (unchanged) | 8.7:1 on `#332b00` |
 | `--warning-light-text` | `#5C4300` | 8.4:1 on `#fff3cd`, 9.3:1 on white | | |
 
@@ -579,7 +596,8 @@ Recorded so neither codebase is "corrected" to the other by accident. Bringing t
 
 | What | Site (`global.css`, `palette.ts`) | Planner (`colorPalette.ts`, `theme.ts`) |
 |------|-----------------------------------|------------------------------------------|
-| Dark-mode teal for text and accents | `#26A69A` palette teal-mid-dark (AA, see "Dark mode: lightness, not just hue") | `#80CBC4` palette teal-dark |
+| Dark-mode teal | `#90D8D0` for words, `#26A69A` for graphics (see "Dark mode: lightness, not just hue") | `#80CBC4` palette teal-dark for both |
+| Neutrals, teal words, shadows and button sides of 2026-12-18 | The values above | Not yet: the planner follows with its own change |
 | Dark-mode Discovery level | `#26A69A` | `#80DEEA` (the planner shows no level badges today) |
 | Dark-mode amber (slot 3; the planner's warning colour) | `#FFCC80` | `#FFCA28` |
 | Chart series | 11 slots with markers and line styles (`--chart-N`, see "Chart series, risk scale and figure inks") | 20-pair extended palette in tiered cycles |

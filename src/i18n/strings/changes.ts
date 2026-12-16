@@ -40,7 +40,7 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
-    date: '2026-12-16',
+    date: '2026-12-18',
     items: [
       {
         id: 'undo-remove-reset',
