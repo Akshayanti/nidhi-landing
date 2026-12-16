@@ -12,7 +12,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 ## Text and colour
 
 - All text is 8:1 or more against the surface it stands on, in light and dark, small print and placeholder text included. Lines and edges of controls are 3:1 or more.
-- Teal for words is darker in light mode (`#004D40`) and paler in dark (`#90D8D0`) than teal for lines, icons and charts. Errors take the palette's red (`#991100`, `#FF9E80`), with words, never colour alone. Text on a teal fill: the fill is the teal for words.
+- Teal for words is darker in light mode (`#004D40`) and paler in dark (`#90D8D0`) than teal for lines, icons and charts. Errors take the palette's red (`#991100`, `#FF9E80`), with words, never colour alone. Error text stands on the card or the page, where it is 8.2:1 or more, not on the second surface. Text on a teal fill: the fill is the teal for words.
 - Greys, edges and shadows carry a little blue. No pure grey surface, no pure white on pure black.
 - The palette's colours are promised 8:1 on the card. On the second surface, use the text colours only.
 - On a coloured background, text is a slightly tinted white or ink, not a faded one: never lower text with opacity.
@@ -39,7 +39,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - A button says what it does: "Remove", never a cross on its own; "Save changes", never "OK".
 - Pressed is a solid 3.5 px line inside the edge, while the press lasts. Chosen is a fill and, where there is room, a mark. Unavailable is a dashed edge. The three never look alike.
 - Letting go outside a button does nothing.
-- Removing stands apart from saving and adding. What can be undone offers Undo in the same place; what cannot asks first.
+- Removing stands apart from saving and adding. What can be undone without changing other figures offers Undo in the same place; anything else asks first.
 
 ## Forms and answers
 
@@ -48,11 +48,11 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - One way of marking fields in each form: the fewer ones are marked, in words ("optional") or with the form's explained asterisk, never both. A field's width hints at what goes in it.
 - Nothing is chosen for a person when the choice is about their privacy or money: sharing asks "full" or "amounts hidden" first.
 - An empty screen says what will be here and offers one next step.
-- A press is answered at once, and an answer or a true "working" line follows within 400 ms.
+- A press is answered at once. When a wait is shown differs, see the table below; a "working" line is always true.
 
 ## Figures
 
-- An amount is whole: never broken over two lines, shortened or scrolled out of view. On a phone a wide table becomes one block per row.
+- An amount in text, a result or a table is whole: never broken over two lines or shortened. Labels on a chart's axis may be shortened, when the unit is said.
 - Columns of figures stand at the right, with their heading, in digits of equal width.
 - A figure never counts up, wobbles or moves while someone reads it.
 
@@ -70,4 +70,6 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 | What | Site | Planner |
 |---|---|---|
 | Colours of chart series | 11 slots | 20 pairs in cycles |
+| When a wait is shown | an answer or a "working" line within 400 ms | no sign of waiting under one second |
+| A wide table on a phone | one block per row | stays a table, scrolling in its own box with the row headings in place |
 | Heading space | reading pages, and the compact set in the tools | the compact set |
