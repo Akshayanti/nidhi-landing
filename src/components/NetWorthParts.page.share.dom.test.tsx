@@ -444,6 +444,41 @@ describe('the net worth calculator on its page: links, files, sharing and export
     assert.deepEqual(eventNames(), ['free_multi_currency_net_worth_reset', 'free_multi_currency_net_worth_reset']);
   });
 
+  it('Undo after the reset: the rows and the currency come back as typed, and a received view comes back as it was received', () => {
+    const undo = () => document.querySelector('.mcnw-toolbarActions .tool-undo button') as HTMLButtonElement | null;
+    const first = mount();
+    // Nothing entered: nothing to bring back.
+    fireEvent.click(resetButton());
+    assert.ok(undo() === null);
+    chooseSpending('USD');
+    fillRow(1, { name: 'Boat Mu', value: '12' });
+    fireEvent.click(addButton());
+    fillRow(2, { value: '34', type: 'liability' });
+    const typed = formRows();
+    const carried = shared();
+    fireEvent.click(resetButton());
+    assert.deepEqual(formRows(), [['', '', 'EUR', 'asset']]);
+    assert.ok(document.activeElement === undo());
+    assert.equal(document.querySelector('.tool-undo span')?.textContent, island.toolbar.resetSaid);
+    fireEvent.click(undo()!);
+    assert.deepEqual(formRows(), typed);
+    assert.equal((one('.mcnw-toolbar select') as HTMLSelectElement).value, 'USD');
+    assert.equal(shared(), carried);
+    assert.ok(document.activeElement === resetButton());
+    first.unmount();
+    for (const kind of ['full', 'redacted'] as const) {
+      arriveWith(link(kind));
+      const view = mount();
+      const banner = () => all('.mcnw-banner').map((b) => b.textContent);
+      const before = { banners: banner(), shown: document.querySelector('.mcnw-results')?.textContent, carried: shared() };
+      fireEvent.click(resetButton());
+      assert.notDeepEqual(banner(), before.banners, kind);
+      fireEvent.click(undo()!);
+      assert.deepEqual({ banners: banner(), shown: document.querySelector('.mcnw-results')?.textContent, carried: shared() }, before, kind);
+      view.unmount();
+    }
+  });
+
   it('the reset: every row, the currency, the banners, the file\'s errors and the example go', async () => {
     arriveWith('m=f&f=USD&n=3&a1=Boat+Eta~5');
     const first = mount({ defaultCurrency: 'GBP' });

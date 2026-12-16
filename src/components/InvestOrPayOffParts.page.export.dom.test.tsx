@@ -117,10 +117,17 @@ describe('the invest or pay off calculator: copying, starting again and saving',
     // the example's comparison, with nothing waiting
     assert.equal(headline(), linesFor({ ...DEFAULTS, inflation: 2 } as Inputs, 'EUR')[1]);
     assert.equal(ariaDisabled(shareButton()), false);
-    assert.equal(one('.iop-example').textContent, island.example);
+    assert.equal(one('.iop-formHead .tool-undo span').textContent, island.actions.resetSaid);
     assert.equal(shared(), '');
     assert.equal(eventNames().at(-1), 'free_invest_or_pay_off_reset');
     assert.deepEqual(events.at(-1), ['free_invest_or_pay_off_reset', undefined]);
+    // Undo brings back what was there, the opened fold too.
+    const sent = events.length;
+    fireEvent.click(one('.iop-formHead .tool-undo button'));
+    assert.equal(boxes.extra().value, '99');
+    assert.equal(more().open, true);
+    assert.ok(document.activeElement === resetButton());
+    assert.equal(events.length, sent);
     nothingTypedSent('99');
   });
 

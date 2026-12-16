@@ -90,7 +90,7 @@ export function UndoLine({ said, label, dataAttr, onUndo }: { said: string; labe
 }
 
 /** What a tool's Undo after Reset says: the line, its button, and the word that it worked. */
-export interface ResetWords { said: string; undo: string; undone: string }
+export interface ResetWords { said: string; undo: string; undone: string; /** The button's click label, where the tool's Reset has one. */ dataAttr?: string }
 
 /**
  * Undo after Reset (#1018). Reset works at once; the line with Undo stands
@@ -103,7 +103,7 @@ export interface ResetWords { said: string; undo: string; undone: string }
  * clear and what it puts in its place. A Reset that clears nothing must not
  * call it, so a double press never loses the kept figures.
  */
-export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, restore: (was: T) => void, dataAttr?: string) {
+export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, restore: (was: T) => void) {
   const [kept, setKept] = useState<{ was: T; at: readonly unknown[]; n: number } | null>(null);
   const [notice, setNotice] = useState<Notice>({ text: '', n: 0 });
   const button = useRef<HTMLButtonElement>(null);
@@ -118,7 +118,7 @@ export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, rest
   };
   return {
     keep: (was: T, at: readonly unknown[]) => setKept((last) => ({ was, at, n: (last?.n ?? 0) + 1 })),
-    line: kept && current ? <UndoLine key={kept.n} said={words.said} label={words.undo} dataAttr={dataAttr} onUndo={() => undo(kept.was)} /> : null,
+    line: kept && current ? <UndoLine key={kept.n} said={words.said} label={words.undo} dataAttr={words.dataAttr} onUndo={() => undo(kept.was)} /> : null,
     said: <NoticeRegion notice={notice} />,
     button: { ref: button, onKeyDown: ignoreRepeat },
   };

@@ -498,9 +498,8 @@ export default function InflationCalculator({
   const pristine = !hasErrors && isPristineState(toState(form, settled, numberLocale), defaultCurrency, defaultCountry);
   const resetUndo = useResetUndo<{ form: typeof form; settled: ToolState; settledForm: typeof form; historyOpen: boolean }>(
     [form],
-    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'free-inflation-reset-undo' },
     (was) => { setForm(was.form); setSettled(was.settled); setSettledForm(was.settledForm); setHistoryOpen(was.historyOpen); },
-    'free-inflation-reset-undo',
   );
 
   function reset() {

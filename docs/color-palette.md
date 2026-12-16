@@ -60,6 +60,7 @@ One system, on the site and in the planner. Decided by the council and the owner
 - **Every role:** 1rem, line-height 1.5, radius 8px, a 1.5px border (transparent on quiet), at least 44px tall with automatic height, padding 0.625rem 1rem. Labels wrap and are never cut. A link styled as a button stays a link.
 - **Weight:** 700 on the main action, 600 on the others. No arrow.
 - **Hover:** colours stay. The label underlines and a line appears inside the edge (2px on primary, 1px on outline and danger).
+- **Pressed** (2026-12-16, #1018): colours stay. A line 3.5px wide stands inside the edge while the button is held down, with no movement and no fade. In forced colours the edge itself changes. Disabled buttons do not answer.
 - **Disabled:** the role's colours stay, the border is dashed, nothing answers a hover, nothing fades. Native `disabled`, or `aria-disabled` on a link without `href` and on a button that must stay in the tab order.
 - **Focus:** a 2px ring at 3px offset in teal, `#005B4F` in light and `#26A69A` in dark; `#80CBC4` on the blue callout.
 - **Teal is not a button fill.** The filled teal buttons of before 2026-11 become blue.

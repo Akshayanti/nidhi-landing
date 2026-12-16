@@ -329,6 +329,7 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 | `lc-reset` | Reset to defaults button |
 | `lc-vendor-add` | Add vendor button |
 | `lc-vendor-remove` | Remove vendor button |
+| `lc-vendor-undo`, `lc-reset-undo` | "Undo" after an offer is removed, and after a reset |
 | `lc-tab-{id}` | Analysis tab buttons |
 
 ### Multi-currency net worth tool (`src/components/MultiCurrencyNetWorth.tsx`)
@@ -343,6 +344,7 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 | `mcnw-csv-download` | "Save rows as CSV (to upload later)" button |
 | `mcnw-export-xlsx`, `mcnw-export-pdf` | "Download as a spreadsheet (Excel, Google Sheets)" and "Make a PDF report" |
 | `mcnw-asset-remove` | Remove asset button |
+| `mcnw-asset-undo`, `mcnw-reset-undo` | "Undo" after a row is removed, and after a reset |
 | `mcnw-share-cancel` | Share modal cancel button |
 | `mcnw-share-copy` | Share modal copy button |
 | `mcnw-csv-overwrite-confirm` | CSV overwrite confirm button |
@@ -355,6 +357,7 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 | `free-monte-carlo-share` | "Copy a link to this plan" button |
 | `free-monte-carlo-export-xlsx`, `free-monte-carlo-export-pdf` | "Download as a spreadsheet (Excel, Google Sheets)" and "Make a PDF report" |
 | `free-monte-carlo-reset` | Reset button |
+| `free-monte-carlo-reset-undo` | "Undo" after a reset |
 | `free-monte-carlo-net-worth-link` | Link to the multi-currency net worth calculator under the inputs |
 | `related-financial-projections`, `related-what-if-scenarios`, `related-income-replacement-ratio`, `related-understanding-risk`, `related-diversification` | Related reading cards |
 | `free-cta-monte-carlo-simulator` | Card on `/free/` |
@@ -364,4 +367,5 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 
 | `data-attr` value | Element |
 |---|---|
+| `free-inflation-reset-undo` | "Undo" after a reset |
 | `free-inflation-export-xlsx`, `free-inflation-export-pdf` | "Download as a spreadsheet (Excel, Google Sheets)" and "Make a PDF report" |

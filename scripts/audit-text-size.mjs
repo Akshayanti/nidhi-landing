@@ -484,6 +484,24 @@ const STATES = [
   ['longest amounts, every choice', typeAmounts, LONGEST],
 ];
 
+/** The line with Undo, after an entry is removed and after a Reset (#1018). Last: they clear the form. */
+const UNDO_STATES = [
+  ['undo after removal', async () => {
+    const add = document.querySelector('[data-attr="lc-vendor-add"], [data-attr="mcnw-asset-add"]');
+    if (!add) return;
+    add.click();
+    await new Promise((r) => setTimeout(r, 300));
+    [...document.querySelectorAll('[data-attr="lc-vendor-remove"], [data-attr="mcnw-asset-remove"]')].at(-1)?.click();
+    await new Promise((r) => setTimeout(r, 300));
+    if (!document.querySelector('.tool-undo')) throw new Error('Removing an entry showed no Undo, so it was not measured');
+  }],
+  ['undo after reset', async () => {
+    document.querySelector('.lc-resetBtn, .mcnw-resetBtn, .ifc-reset, .iop-reset').click();
+    await new Promise((r) => setTimeout(r, 300));
+    if (!document.querySelector('.tool-undo')) throw new Error('Reset showed no Undo, so it was not measured');
+  }],
+];
+
 const results = [];
 const run = async (size) => {
   // A fresh profile whose default font size is the reader's text size.
@@ -520,7 +538,7 @@ const run = async (size) => {
           const states = [...(isTool ? STATES : STATES.slice(0, 2)), ...Array.from({ length: tabs }, (_, i) => [`tab ${i + 1}`, async (index) => {
             document.querySelectorAll('.toolp-page [role="tab"]')[index].click();
             await new Promise((r) => setTimeout(r, 500));
-          }, i])];
+          }, i]), ...(isTool ? UNDO_STATES : [])];
           for (const [state, change, arg] of states) {
             // --state measures the named states only, in order ("a;b").
             if (only && !only.includes(state)) continue;

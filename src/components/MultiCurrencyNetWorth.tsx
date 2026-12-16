@@ -551,7 +551,7 @@ export default function MultiCurrencyNetWorth({
 
   const resetUndo = useResetUndo<Cleared>(
     [rows, functionalCurrency],
-    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'mcnw-reset-undo' },
     (was) => {
       setRows(was.rows);
       setFunctionalCurrency(was.functionalCurrency);
@@ -566,7 +566,6 @@ export default function MultiCurrencyNetWorth({
       setArrivedShared(was.arrivedShared);
       if (was.isReadOnlyView) publishToolState(SHARED_STATE_GLOBAL, was.carried);
     },
-    'mcnw-reset-undo',
   );
   const reset = () => {
     track('free_multi_currency_net_worth_reset');

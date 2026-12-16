@@ -165,7 +165,13 @@ const TOOLS = {
 /** How many inputs on the page hold the second name. */
 const namedInputs = (page) => page.evaluate((name) => [...document.querySelectorAll('astro-island input')].filter((i) => i.value === name).length, N2);
 
-/** Adds a row, gives it the second name (and any other values), then removes it with the last remove button. */
+/** The button that brings back what was just removed or reset (#1018). */
+const UNDO = '.tool-undo button';
+
+/**
+ * Adds a row, gives it the second name (and any other values), removes it with
+ * the last remove button, brings it back with Undo and removes it again.
+ */
 async function addNameRemove(page, addSelector, removeSelector, others) {
   const before = (await visible(page, removeSelector)).length;
   if (!(await click(page, addSelector))) return ['the add button could not be clicked, so no named row was removed'];
@@ -176,6 +182,12 @@ async function addNameRemove(page, addSelector, removeSelector, others) {
   await sleep(300);
   if ((await namedInputs(page)) !== 0) return ['the named row is still there after its remove button was clicked'];
   if ((await visible(page, removeSelector)).length > before + 1) return ['a row was added but none was removed'];
+  if (!(await click(page, UNDO))) return ['the Undo button of the removed row could not be clicked'];
+  await sleep(300);
+  if ((await namedInputs(page)) !== 1) return ['Undo did not bring the named row back'];
+  if (!(await click(page, removeSelector, { last: true }))) return ['the row Undo brought back could not be removed again'];
+  await sleep(300);
+  if ((await namedInputs(page)) !== 0) return ['the row Undo brought back is still there after it was removed again'];
   return [];
 }
 
@@ -1019,6 +1031,9 @@ async function run(browser, base, { slug, locale, viewport, consent }) {
     if (!state) problems.push('the tool published no state for the language switch, so the share-link steps had nothing to carry');
     if ((await address()) !== path) problems.push(`the address changed while the tool was used: ${await address()}`);
     await pressResets(page, resets, note, () => sent().has('reset'));
+    // Undo puts every typed value back on the page, so it is pressed too.
+    if (!(await click(page, UNDO))) problems.push('the Undo button after the reset could not be clicked, so what it sends was not seen');
+    else await sleep(300);
     await leave();
 
     // The link the tool itself copied is the one opened next, exactly. The

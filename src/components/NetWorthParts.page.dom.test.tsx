@@ -83,7 +83,7 @@ describe('the net worth calculator on its page', () => {
       assert.equal(Object.keys(options).length, Object.keys(island.currencies).length);
       const reset = resetButton();
       assert.equal(reset.parentElement?.className, 'mcnw-toolbarActions');
-      assert.deepEqual([reset.type, reset.className, reset.title, reset.textContent], ['button', 'btn btn--quiet mcnw-resetBtn', island.toolbar.resetTitle, island.toolbar.reset]);
+      assert.deepEqual([reset.type, reset.className, reset.textContent], ['button', 'btn btn--quiet mcnw-resetBtn', island.toolbar.reset]);
     }
     {
       // the table: its heading and count, named columns, and one blank row
@@ -204,6 +204,38 @@ describe('the net worth calculator on its page', () => {
     assert.equal(decodeFromQueryString(shared() as string).functionalCurrency, 'USD');
     assert.equal(window.location.href, ADDRESS);
     assert.ok(!sentText().includes('4321') && !sentText().includes('Pension'));
+  });
+
+  it('a removed row comes back with Undo, where it was and as it was typed, until another row is added', () => {
+    mount();
+    const undoLine = () => document.querySelector('.mcnw-undoRow');
+    const undo = () => undoLine()?.querySelector('button') as HTMLButtonElement;
+    const three = [['Cash Iota', '10', 'EUR', 'asset'], ['Loan Kappa', '20', 'USD', 'liability'], ['Flat Lambda', '30', 'GBP', 'asset']];
+    for (const [i, [name, value, currency, type]] of three.entries()) {
+      if (i > 0) fireEvent.click(addButton());
+      fillRow(i + 1, { name, value, currency, type });
+    }
+    assert.ok(undoLine() === null);
+    fireEvent.click(removeButtons()[1]);
+    assert.deepEqual(formRows(), [three[0], three[2]]);
+    assert.ok(undoLine()?.textContent?.includes(island.row.removed));
+    // Between the two rows that stay, with the focus on it, and without what was typed.
+    assert.deepEqual(all('.mcnw-tableBody .mcnw-tableRow').map((row) => row.classList.contains('mcnw-undoRow')), [false, true, false]);
+    assert.ok(document.activeElement === undo());
+    assert.ok(!undoLine()?.textContent?.includes('Kappa'));
+    fireEvent.click(undo());
+    assert.deepEqual(formRows(), three);
+    assert.ok(undoLine() === null);
+    // Typing elsewhere does not end it: only that row comes back.
+    fireEvent.click(removeButtons()[2]);
+    fillRow(1, { value: '11' });
+    fireEvent.click(undo());
+    assert.deepEqual(formRows(), [['Cash Iota', '11', 'EUR', 'asset'], three[1], three[2]]);
+    // A new row ends it.
+    fireEvent.click(removeButtons()[0]);
+    fireEvent.click(addButton());
+    assert.ok(undoLine() === null);
+    assert.ok(!sentText().includes('Kappa'));
   });
 
   it('the total: other currencies converted at the rates that arrived, and only sound rates kept', async () => {

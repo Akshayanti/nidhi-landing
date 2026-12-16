@@ -1567,9 +1567,8 @@ export default function LoanCompare({
   const pristine = isPristineState(vendors, globalState, defaultCurrency);
   const resetUndo = useResetUndo<{ vendors: VendorInput[]; globalState: GlobalState; activeVendor: number }>(
     [vendors, globalState],
-    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'lc-reset-undo' },
     (was) => { setVendors(was.vendors); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
-    'lc-reset-undo',
   );
   const reset = () => {
     track('free_loan_comparison_reset');

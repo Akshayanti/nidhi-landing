@@ -113,6 +113,58 @@ describe('the loan comparison: adding and removing offers', () => {
   });
 });
 
+describe('the loan comparison: Undo after an offer is removed (#1018)', () => {
+  const undo = () => document.querySelector('.lc-undoCard button') as HTMLButtonElement | null;
+  const onAPhone = (run: () => void) => {
+    const real = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ ...real(query), matches: query === '(width < 640px)' })) as typeof window.matchMedia;
+    try { run(); } finally { window.matchMedia = real; }
+  };
+  const three = () => {
+    arriveWith(link(['Ann', 'Bea', 'Cal'].map((name, i) => offer(i, { name }))));
+    mount();
+  };
+  /** Where Undo stands among the cards. */
+  const place = () => [...one('.lc-grid').children].findIndex((el) => el.classList.contains('lc-undoCard'));
+
+  it('stands in the removed offer\'s place and brings the offer back there', () => {
+    three();
+    const was = names();
+    for (const i of [0, 1, 2]) {
+      remove(i);
+      assert.equal(cards().length, 2);
+      assert.equal(place(), i);
+      assert.ok(document.activeElement === undo());
+      assert.equal(one('.lc-undoCard span').textContent, island.card.removed);
+      fireEvent.click(undo()!);
+      assert.deepEqual(names(), was);
+      assert.equal(shownOffer(), i);
+      assert.ok(undo() === null);
+      assert.ok(document.activeElement === one('input', cards()[i]));
+    }
+  });
+
+  it('on a phone stands above the offer then on show, the last one too', () => {
+    three();
+    onAPhone(() => {
+      show(2);
+      remove(2);
+      assert.equal(place(), 1);
+      fireEvent.click(undo()!);
+      assert.equal(shownOffer(), 2);
+      assert.ok(cards()[2].contains(document.activeElement));
+      assert.ok(document.activeElement?.tagName !== 'INPUT');
+    });
+  });
+
+  it('goes when an offer is added', () => {
+    three();
+    remove(0);
+    fireEvent.click(addCard()!);
+    assert.ok(undo() === null);
+  });
+});
+
 describe('the loan comparison: the currency, the reset and the tabs', () => {
   it('names each currency in the page\'s language', () => {
     const hi = TOOL_STRINGS.hi.loanComparison.island;
@@ -169,15 +221,30 @@ describe('the loan comparison: the currency, the reset and the tabs', () => {
     assert.deepEqual(names(), ['Offer A', 'Offer B']);
     assert.equal(shownOffer(), 0);
     assert.equal(tab(island.tabs.charts.label).getAttribute('aria-selected'), 'true');
-    assert.equal(one('.lc-example').textContent, island.example);
+    // Undo stands where the example note does, and brings all of it back, the offer on show too.
+    assert.equal(has('.lc-example'), false);
+    assert.equal(one('.lc-exampleRow .tool-undo span').textContent, island.toolbar.resetSaid);
     assert.deepEqual(events.map(([name, props]) => [name, props]), [
       ['free_loan_comparison_currency_changed', { currency: 'INR' }],
       ['free_loan_comparison_vendor_added', { count: 3 }],
       ['free_loan_comparison_tab_changed', { tab: 'how', via: 'click' }],
       ['free_loan_comparison_reset', undefined],
     ]);
+    fireEvent.click(one('.lc-exampleRow .tool-undo button'));
+    assert.equal(currencySelect().value, 'INR');
+    assert.deepEqual(names(), ['Zephyr Bank', 'Offer B', 'Offer C']);
+    assert.equal(shownOffer(), 1);
+    assert.ok(document.activeElement === button('lc-reset'));
+    assert.equal(events.length, 4);
     assert.ok(!sentText().includes('Zephyr'));
     assert.ok(addressUntouched());
+  });
+
+  it('with the example untouched, the reset clears nothing and offers no Undo', () => {
+    mount();
+    fireEvent.click(button('lc-reset'));
+    assert.equal(has('.tool-undo'), false);
+    assert.equal(one('.lc-example').textContent, island.example);
   });
 });
 

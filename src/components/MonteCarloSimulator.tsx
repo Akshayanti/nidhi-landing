@@ -418,9 +418,8 @@ export default function MonteCarloSimulator({
   const pristine = !hasErrors && isPristineState(toState(form), defaultCurrency);
   const resetUndo = useResetUndo<{ form: typeof form; settled: ToolState; settledForm: typeof form; settingsOpen: boolean }>(
     [form],
-    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'free-monte-carlo-reset-undo' },
     (was) => { setForm(was.form); setSettled(was.settled); setSettledForm(was.settledForm); setSettingsOpen(was.settingsOpen); },
-    'free-monte-carlo-reset-undo',
   );
 
   function reset() {
