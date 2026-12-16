@@ -217,8 +217,8 @@ The introduction-to-financial-independence lesson is the model: it presents the 
 
 Every decision is approved by all three members of the council before it is accepted:
 
-- **Claude** (Opus).
-- **DeepSeek** via Ollama: `ollama run deepseek-v4.1-flash:cloud --hidethinking < brief.md > out.md` (strip ANSI codes from the output).
+- **Claude** (Fable).
+- **DeepSeek** via Ollama: `ollama run deepseek-v4.1-flash:1214-cloud --hidethinking < brief.md > out.md` (strip ANSI codes from the output).
 - **Codex**, with the model most relevant to the decision: `codex exec --sandbox read-only --skip-git-repo-check -o out.md "<prompt>" </dev/null` (without `</dev/null` it hangs waiting on stdin).
 
 **Rules:**
@@ -232,3 +232,4 @@ Every decision is approved by all three members of the council before it is acce
    1. **Each member presents 2 to 3 designs on its own**, genuinely different in concept, without seeing anyone else's. Claude writes its designs before reading the others'.
    2. **Every member sees all the designs**, picks the best items from each, and proposes 2 to 3 overall designs that combine them.
    3. **The overall designs are finalised into one** by votes on each item, then a sign-off round on the whole. Only the final design goes to the owner, with any choices that are the owner's to make.
+8. **Newer models are looked for on the planner's side** (owner, Dec 16, 2026). The planner session checks regularly whether a better model exists for a council seat or an expert; this project does not run a check of its own. The main session asks it for the result (see "Two Projects" above), and a change the owner approves is made here by pull request: the lines above, and the `model` line of each file in `.claude/agents/`.
