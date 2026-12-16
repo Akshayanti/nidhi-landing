@@ -628,10 +628,12 @@ export const en = {
   beta: {
     meta: {
       title: "Free personal finance planner beta | nidhi",
-      description: "The nidhi planner beta is free and invite-only, through the waitlist. Paid features stay free for 12 months after launch.",
+      description: "The nidhi planner beta is free and invite-only, through the waitlist. Beta testers get the paid features free for 12 months after the planner launches.",
     },
     title: "The planner beta",
-    lead: "I'm building a planner for real lives: what you own, owe, earn and expect to spend in one place, in one currency or several, projected forward with the assumptions shown. The beta is free and is planned to open in the first quarter of 2027. Access may open earlier, in stages.",
+    lead: "I'm building a planner for real lives. It shows what you own, owe, earn and expect to spend in one place, projected forward with the assumptions shown.",
+    opens: "The beta is free. It's planned to open in the first quarter of 2027. Access may open earlier, in stages. The planner's launch date isn't set yet.",
+    /** The next two are the home page's; this page says the same, in `does`, one thing at a time. */
     inHeading: "What's in the planner",
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
     in: {
@@ -643,35 +645,48 @@ export const en = {
     /** Under the list above, in every language (owner, Dec 2, 2026, #943). */
     language: "The beta opens in English first. Other languages are added one at a time.",
     getHeading: "What beta testers get",
+    /** In order of time: the beta, the free year, and after it. */
     get: {
-      during: "The paid features are free during the beta.",
-      freeYear: "After launch, the paid features stay free for 12 months.",
-      founding: "After that year, you can keep them at a founding price, billed yearly, locked for as long as you stay subscribed.",
-      noCard: "No card is asked for during the beta or the free year. Nothing is charged unless you choose to subscribe.",
+      during: { heading: "During the beta", text: "The paid features are free." },
+      freeYear: { heading: "For 12 months after the planner launches", text: "The paid features stay free. This is your free year." },
+      after: { heading: "After your free year", text: "You choose: keep the paid features at a founding price, or move to the free plan." },
+      noCard: "No card is asked for during the beta or your free year. Nothing is charged unless you choose to subscribe.",
     },
-    whoHeading: "Who counts as a beta tester",
-    who: "Anyone who creates an account while the beta is open. During the beta, accounts are by invite only, and invites go out in stages, so not everyone can create one straight away.",
-    afterHeading: "After the free year",
-    after: {
-      take: "You can take the founding price up to 30 days after your free year ends.",
-      free: "Or move to the free plan. Your data stays, and you can export it any time.",
-      remind: "Once you have an account, I'll remind you in the planner and by email 30 days, 14 days and 1 day before your free year ends.",
+    doesHeading: "What the planner does",
+    currencies: "You can use one currency or several.",
+    does: {
+      today: { lead: "Your net worth today.", text: "This is what you own minus what you owe, in the currencies you choose. You also see how much of it sits in each currency you hold." },
+      years: { lead: "The years ahead.", text: "Your net worth projected forward, with the assumptions on screen." },
+      stop: { lead: "When your savings could cover your spending.", text: "The year this could happen, under the assumptions you enter." },
+      whatIf: { lead: "What-ifs.", text: "Saving more, a pay cut, higher inflation, lower returns." },
+      plans: { lead: "Big plans.", text: "What a home in five years, tuition or a wedding does to everything else." },
+    },
+    notHeading: "What it doesn't do",
+    not: "It isn't a budgeting app or an adviser. You enter your own numbers. It doesn't connect to your bank, track your spending or pick investments.",
+    endHeading: "When your free year ends",
+    end: {
+      remind: "Once you have an account, I'll remind you 30 days, 14 days and 1 day before your free year ends, in the planner and by email. Then you have two choices.",
+      keepHeading: "Keep the paid features",
+      keep: "As a beta tester, you can subscribe at the founding price. It's billed yearly. You can take it up to 30 days after your free year ends. It stays the same for as long as you stay subscribed.",
       cancel: "If you cancel later, the founding price ends. Coming back is at the normal price.",
+      freeHeading: "Move to the free plan",
+      free: "Your data stays, and you can export it any time.",
     },
     undecidedHeading: "Not decided yet",
-    undecided: "Prices and the launch date aren't set. I'll announce them before launch.",
+    undecided: "The prices and the launch date aren't set. I'll announce them before the planner launches.",
     whyHeading: "Why join",
     why: {
-      early: "See the planner before it opens to everyone. During the beta it's invite only, and the invites go to the waitlist.",
+      early: "You see the planner before it opens to everyone.",
       shape: "What you tell me shapes what it becomes.",
       whole: "The free tools answer one question at a time. The planner is being built to keep the whole picture together, so you can compare decisions before you make them.",
     },
-    howHeading: "How it works",
+    howHeading: "How to become a beta tester",
+    invite: "The beta is by invite only. Invites go out in stages, so not everyone can create an account straight away.",
     how: {
       join: "Join the waitlist below.",
       email: "While you're on the waitlist, you get one email when your access opens. That email is your invite.",
-      account: "Create your account. From then on, you're a beta tester.",
-      use: "Use it, and tell me what's missing.",
+      account: "Create your account while the beta is open. Anyone who does is a beta tester.",
+      use: "Use the planner, and tell me what's missing.",
     },
   },
   changes: {
