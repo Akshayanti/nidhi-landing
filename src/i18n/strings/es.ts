@@ -517,7 +517,7 @@ export const es: Dict = {
   beta: {
     meta: {
       title: "Beta gratuita del planificador financiero personal | nidhi",
-      description: "Beta gratuita del planificador de nidhi, solo por invitación desde la lista de espera. Al probarla, tienes gratis las funciones de pago 12 meses tras el lanzamiento.",
+      description: "Beta gratuita de nidhi, solo por invitación desde la lista de espera. Quienes participan tienen gratis las funciones de pago 12 meses tras lanzarse el planificador.",
     },
     title: "La beta del planificador",
     lead: "Estoy creando un planificador para vidas reales. Muestra en un solo lugar lo que tienes, debes, ganas y prevés gastar, proyectado hacia el futuro con los supuestos a la vista.",
@@ -543,8 +543,8 @@ export const es: Dict = {
       today: { lead: "Tu patrimonio neto de hoy.", text: "Es lo que tienes menos lo que debes, en las monedas que elijas. También ves cuánto hay en cada moneda que tienes." },
       years: { lead: "Los próximos años.", text: "Tu patrimonio neto proyectado hacia delante, con los supuestos a la vista." },
       stop: { lead: "Cuándo tus ahorros podrían cubrir tus gastos.", text: "El año en que podría ocurrir, con los supuestos que indiques." },
-      whatIf: { lead: "Qué pasaría si...", text: "Ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja." },
-      plans: { lead: "Los grandes planes.", text: "Qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda." },
+      whatIf: { lead: "¿Qué pasaría si...", text: "ahorraras más, te bajaran el sueldo, subiera la inflación o bajara la rentabilidad?" },
+      plans: { lead: "Los grandes planes.", text: "Qué supone para todo lo demás una casa dentro de cinco años, la matrícula de unos estudios o una boda." },
     },
     notHeading: "Qué no hace",
     not: "No es una app de presupuestos ni un asesor. Tú introduces tus cifras. No se conecta a tu banco, no registra tus gastos y no elige inversiones.",
@@ -552,7 +552,7 @@ export const es: Dict = {
     end: {
       remind: "Una vez que tengas cuenta, te lo recordaré 30 días, 14 días y 1 día antes de que termine tu año gratuito, en el planificador y por correo. Entonces tendrás dos opciones.",
       keepHeading: "Conservar las funciones de pago",
-      keep: "Por haber probado la beta, puedes suscribirte al precio de fundador. La facturación es anual. Puedes elegirlo hasta 30 días después de que termine tu año gratuito. El precio no cambia mientras mantengas la suscripción.",
+      keep: "Por formar parte de la beta, puedes suscribirte al precio de fundador. La facturación es anual. Puedes elegirlo hasta 30 días después de que termine tu año gratuito. El precio no cambia mientras mantengas la suscripción.",
       cancel: "Si cancelas más adelante, el precio de fundador termina. Si vuelves, pagas el precio normal.",
       freeHeading: "Pasar al plan gratuito",
       free: "Tus datos se conservan y puedes exportarlos cuando quieras.",
