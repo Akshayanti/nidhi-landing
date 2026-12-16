@@ -73,6 +73,16 @@ export const CHANGE_DAYS: ChangeDay[] = [
         },
       },
       {
+        id: 'lessons-start-sooner',
+        text: {
+          en: "Lessons start sooner. The buttons to share or save a lesson are now only at its end, and the short list at the top is called “Summary” instead of “TL;DR”.",
+          hi: "पाठ अब जल्दी शुरू होते हैं। पाठ शेयर या सेव करने के बटन अब सिर्फ़ अंत में हैं, और ऊपर की छोटी सूची का नाम “TL;DR” की जगह “Summary” (सार) है।",
+          es: "Las lecciones empiezan antes. Los botones para compartir o guardar una lección están ahora solo al final, y la lista breve del principio se llama «Summary» (resumen) en vez de «TL;DR».",
+          cs: "Lekce začínají dřív. Tlačítka pro sdílení a\u00a0uložení lekce jsou teď jen na konci a\u00a0krátký seznam nahoře se jmenuje „Summary“ (shrnutí) místo „TL;DR“.",
+          mr: "धडे आता लवकर सुरू होतात. धडा शेअर किंवा सेव्ह करण्याची बटणे आता फक्त शेवटी आहेत, आणि वरच्या छोट्या यादीचे नाव “TL;DR” ऐवजी “Summary” (सारांश) आहे.",
+        },
+      },
+      {
         id: 'lessons-on-a-phone',
         text: {
           en: "On a phone, the list of lessons in a level shows its titles properly again, and wide tables in lessons turn into one block per row, so no figure is out of sight.",

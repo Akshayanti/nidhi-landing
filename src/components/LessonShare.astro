@@ -1,6 +1,7 @@
 ---
 /**
- * Share or save a lesson: one bar closing the header and one after the lesson.
+ * Share or save a lesson: one bar, after the lesson (owner, Dec 2026). At the
+ * top it stood between a phone reader and the first paragraph.
  *
  * Without JavaScript only the two plain links show. The script in BlogPost.astro
  * then shows Copy link and Save as PDF, and swaps the links for Share where the
@@ -12,15 +13,13 @@ import { emailHref, lessonShareUrl, whatsAppHref } from '../utils/lessonShare';
 interface Props {
   slug: string;
   title: string;
-  /** The end bar names itself; the top bar stays quiet under the header. */
-  labelled?: boolean;
 }
 
-const { slug, title, labelled = false } = Astro.props;
+const { slug, title } = Astro.props;
 ---
 
 <div
-  class:list={['lesson-share', { 'lesson-share--labelled': labelled }]}
+  class="lesson-share"
   role="group"
   aria-label="Share or save this lesson"
   data-lesson-share
@@ -28,7 +27,7 @@ const { slug, title, labelled = false } = Astro.props;
   data-native-url={lessonShareUrl(slug, 'native')}
   data-copy-url={lessonShareUrl(slug, 'copy')}
 >
-  {labelled && <p class="lesson-share-label" aria-hidden="true">Share or save this lesson</p>}
+  <p class="lesson-share-label" aria-hidden="true">Share or save this lesson</p>
   <div class="lesson-share-row">
     <button type="button" class="btn btn--outline tool-exportBtn" data-attr="lesson-share-native" data-share-native hidden>Share</button>
     <a class="btn btn--outline tool-exportBtn lesson-share-link" href={whatsAppHref(slug, title)} target="_blank" rel="noopener noreferrer" data-attr="lesson-share-whatsapp" data-share-fallback>Send on WhatsApp<span class="lesson-share-sr"> (opens in a new tab)</span></a>
@@ -53,10 +52,6 @@ const { slug, title, labelled = false } = Astro.props;
   }
 
   .lesson-share {
-    margin-top: var(--space-5);
-  }
-
-  .lesson-share--labelled {
     margin-top: var(--space-8);
   }
 

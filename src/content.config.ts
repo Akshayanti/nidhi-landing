@@ -31,7 +31,7 @@ const blog = defineCollection({
     tldr: z.array(z.string()),
     /**
      * Two to five short topic phrases ("Why ...", "How to ..."), listed under
-     * the TL;DR as "In this lesson". Each one names something the lesson
+     * the summary as "In this lesson". Each one names something the lesson
      * itself explains; no new claims. A phrase can carry `href`, a `#` link to
      * the heading, glossary card (`#glossary`) or term (`#term-...`) that
      * delivers it, so the list doubles as the lesson's index on every screen.

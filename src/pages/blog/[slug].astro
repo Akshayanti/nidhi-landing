@@ -23,7 +23,7 @@ export async function getStaticPaths() {
   // Build a fast lookup so we can resolve relatedSlugs entries without a
   // linear scan per post.
   const bySlug = new Map(posts.map((p) => [p.data.slug, p]));
-  // How-to guides whose main lesson this is: one line under the TL;DR, one at the end.
+  // How-to guides whose main lesson this is: one line under the summary, one at the end.
   const guidesFor = await guidesByMainLesson();
 
   /**

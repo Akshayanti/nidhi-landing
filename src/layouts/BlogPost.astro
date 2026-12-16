@@ -54,7 +54,7 @@ interface Props {
   relatedPosts?: Array<{ slug: string; title: string; description: string }>;
   /** Paired free tool from the post's `relatedTool` frontmatter. */
   relatedTool?: { url: string; label: string; cta: string; idea?: string };
-  /** Topic phrases from the post's `takeaways`, listed under the TL;DR;
+  /** Topic phrases from the post's `takeaways`, listed under the summary;
    *  one with `href` links to the part of the lesson that delivers it. */
   takeaways?: (string | { text: string; href: string })[];
   /** Terms from the post's `glossary`, shown collapsed under "In this lesson". */
@@ -251,7 +251,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         ))}
         <h1 class="post-title">{title}</h1>
         <div class="post-tldr">
-          <span class="tldr-label">TL;DR</span>
+          <span class="tldr-label">Summary</span>
           <ul class="post-tldr-list">{tldr.map((bullet) => <li>{bullet}</li>)}</ul>
         </div>
         {/* One plain line, not a box, so the lesson body moves down by a line at most. */}
@@ -321,7 +321,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             ))}
           </div>
         )}
-        <LessonShare slug={slug} title={title} />
       </header>
 
       {regulatoryNote === 'caution' && (
@@ -524,7 +523,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           <strong>A quick note:</strong> This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.
         </div>
 
-        <LessonShare slug={slug} title={title} labelled />
+        <LessonShare slug={slug} title={title} />
 
         {/* Only on paper, so a saved copy says where it came from and that it can go out of date. */}
         <p class="lesson-print-foot">
@@ -767,7 +766,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     margin-top: var(--space-1);
   }
 
-  /* "In this lesson": a preview, not a card. The label matches the TL;DR
+  /* "In this lesson": a preview, not a card. The label matches the summary
      label; the topics are plain body-size lines with a small teal dot. */
   .post-covers {
     margin: 0 0 var(--space-5);

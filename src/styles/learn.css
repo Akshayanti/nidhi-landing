@@ -501,7 +501,6 @@
 .lp-levelPageBar > div {
   height: 100%;
   border-radius: 3px;
-  transition: width 0.4s ease;
 }
 @media (min-width: 1024px) {
   .lp-levelPage .lp-levelPosts {
