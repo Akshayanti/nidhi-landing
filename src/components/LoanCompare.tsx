@@ -2087,14 +2087,13 @@ function VendorCard({
         {onRemove && (
           <button
             type="button"
-            className="lc-cardRemove"
+            className="btn btn--quiet lc-cardRemove"
             onClick={onRemove}
             onKeyDown={ignoreRepeat}
             aria-label={format(strings.card.removeAria, { label })}
-            title={strings.card.removeTitle}
             data-attr="lc-vendor-remove"
           >
-            <span aria-hidden="true">×</span>
+            {strings.card.removeTitle}
           </button>
         )}
       </header>

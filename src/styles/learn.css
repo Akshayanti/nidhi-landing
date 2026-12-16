@@ -141,7 +141,6 @@
 .lp-nodeCardStartHere {
   border-left-color: var(--color-deep-blue) !important;
   box-shadow: 0 0 0 2px var(--color-deep-blue), var(--shadow-sm);
-  animation: lp-startHerePulse 2s ease-in-out 1;
 }
 
 .lp-nodeCardStartHere:hover {
@@ -168,8 +167,6 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-callout-fg);
   background: var(--color-callout-bg);
   padding: 1px 8px;
@@ -180,8 +177,6 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-callout-fg);
   background: var(--color-cta-bg);
   padding: 1px 8px;
@@ -351,7 +346,8 @@
       'badge badge badge'
       'step companion toggle'
       'step title toggle'
-      'step time toggle';
+      'step time toggle'
+      'covers covers covers';
     align-items: center;
     column-gap: 12px;
     row-gap: 2px;
@@ -367,6 +363,10 @@
     flex-wrap: wrap;
     margin-bottom: var(--space-1);
   }
+
+  /* A row of its own: without a place in the grid it fell into the first
+     column and left the titles no width at all (#1017). */
+  .lp-levelPage .lp-covers { grid-area: covers; }
 
   .lp-levelPage .lp-nodeCard:not(.lp-nodeCardStartHere) { box-shadow: none; }
 
@@ -899,8 +899,6 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -1135,6 +1133,7 @@
 }
 
 [data-theme="dark"] .learn-num:not(.learn-numRoute) {
+  background: var(--lct, var(--lc));
   color: var(--color-bg);
 }
 
@@ -1304,7 +1303,7 @@
 
 .learn-toolError {
   margin: 0;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   font-weight: 600;
 }
 
@@ -1535,4 +1534,13 @@
 
 .finder-more > .finder-list {
   margin-top: var(--space-3);
+}
+
+/* The search box's name, in view (#1017). */
+.learn-searchLabel {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }

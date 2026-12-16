@@ -345,7 +345,7 @@ export const loanComparisonEn = {
     card: {
       badge: 'Offer {label}',
       removeAria: 'Remove offer {label} from comparison',
-      removeTitle: 'Remove from comparison',
+      removeTitle: 'Remove',
       /** Said once an entry is gone, beside the button that brings it back. No letter or number: the entries after it have taken them. */
       removed: 'Offer removed.',
       name: 'Lender name',
@@ -1109,7 +1109,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     card: {
       badge: 'लोन ऑफ़र {label}',
       removeAria: 'लोन ऑफ़र {label} को तुलना से हटाएँ',
-      removeTitle: 'तुलना से हटाएँ',
+      removeTitle: 'हटाएँ',
       removed: 'लोन ऑफ़र हटा दिया गया।',
       name: 'लोन देने वाले का नाम',
       principal: 'लोन राशि',
@@ -1791,7 +1791,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     card: {
       badge: 'Oferta {label}',
       removeAria: 'Quitar la oferta {label} de la comparación',
-      removeTitle: 'Quitar de la comparación',
+      removeTitle: 'Quitar',
       removed: 'Oferta quitada.',
       name: 'Nombre de la entidad',
       principal: 'Cantidad del préstamo',
@@ -2472,7 +2472,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     card: {
       badge: 'Nabídka {label}',
       removeAria: 'Odebrat nabídku {label} ze srovnání',
-      removeTitle: 'Odebrat ze srovnání',
+      removeTitle: 'Odebrat',
       removed: 'Nabídka odebrána.',
       name: 'Název poskytovatele',
       principal: 'Výše úvěru',
@@ -3135,7 +3135,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
     card: {
       badge: 'ऑफर {label}',
       removeAria: 'ऑफर {label} तुलनेतून काढा',
-      removeTitle: 'तुलनेतून काढा',
+      removeTitle: 'काढा',
       removed: 'ऑफर काढली.',
       name: 'कर्जदात्याचे नाव',
       principal: 'कर्जाची रक्कम',

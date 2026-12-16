@@ -140,7 +140,7 @@ const TOOLS = {
     // refused, never read: the banner says the link is too old.
     firstLink: { query: () => `mode=full&func=EUR&a0_name=${encodeURIComponent(N2)}&amt_EUR=${A1}&c_EUR=1`, refused: '.mcnw-bannerWarn' },
     // Its link shows only in the share window, once Copy is pressed there.
-    showLink: ['[data-attr="mcnw-share-open"]', '[data-attr="mcnw-share-copy"]'],
+    showLink: ['[data-attr="mcnw-share-open"]', 'input[name="shareMode"][value="full"]', '[data-attr="mcnw-share-copy"]'],
   },
   'monte-carlo-simulator': {
     global: '__nidhiMonteCarloShared',

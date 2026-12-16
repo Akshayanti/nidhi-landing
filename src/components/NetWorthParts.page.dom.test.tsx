@@ -399,8 +399,14 @@ describe('the net worth calculator on its page', () => {
       fireEvent.click(open);
       assert.equal(has('.mcnw-modalDialog'), true);
       assert.ok(bar() === null);
-      // A full link is what the dialog offers first.
-      assert.equal((screen.getByRole('radio', { name: new RegExp(island.shareModal.fullName) }) as HTMLInputElement).checked, true);
+      // Nothing is chosen for the sender, so nothing can be copied yet.
+      const full = screen.getByRole('radio', { name: new RegExp(island.shareModal.fullName) }) as HTMLInputElement;
+      assert.equal(full.checked, false);
+      fireEvent.click(copyButton());
+      await turn();
+      assert.equal(copied.length, 0);
+      fireEvent.click(full);
+      clock.pass(60);
       assert.equal(notice(), '');
       fireEvent.click(copyButton());
       await turn();
@@ -448,8 +454,10 @@ describe('the net worth calculator on its page', () => {
       assert.equal(copyLabel(), island.shareModal.copy);
     }
     {
-      // a browser that will not copy: the address is shown to copy by hand
+      // a browser that will not copy: the address is shown to copy by hand. The choice is asked for again.
       clipboard(false);
+      assert.equal(document.querySelectorAll('input[name="shareMode"]:checked').length, 0);
+      fireEvent.click(one('input[name="shareMode"][value="redacted"]'));
       fireEvent.click(copyButton());
       await turn();
       assert.equal(bar()?.querySelector('.mcnw-shareUrlLabel')?.textContent, island.toolbar.copyPrompt);
@@ -480,6 +488,7 @@ describe('the net worth calculator on its page', () => {
     fillRow(2, { value: '7x' });
     fireEvent.click(shareButton());
     // A full link carries the row as it is: it can be copied.
+    fireEvent.click(one('input[name="shareMode"][value="full"]'));
     fireEvent.click(button('mcnw-share-copy'));
     await turn();
     assert.equal(copied.length, 1);

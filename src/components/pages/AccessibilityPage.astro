@@ -160,19 +160,19 @@ const breadcrumbSchema = {
   }
 
   .a11y-body a {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .a11y-body a:hover {
-    color: var(--color-teal-dark);
+    color: var(--color-teal-text);
   }
 
   /* Dark theme: the paler teal of the pair, as on the belief callouts. */
   :global([data-theme="dark"]) .a11y-body a,
   :global([data-theme="dark"]) .a11y-body a:hover {
-    color: var(--palette-teal-dark);
+    color: var(--color-teal-text);
   }
 
   @media (max-width: 480px) {

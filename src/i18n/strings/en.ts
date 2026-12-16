@@ -1285,7 +1285,6 @@ export const en = {
     readers: '{n}+ readers get new lessons by email.',
     emailLabel: 'Email address',
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
-    emailPlaceholder: 'Email',
     button: 'Subscribe',
     /** Split around the link, so a translation can move it inside the sentence. */
     privacyBefore: 'Double opt-in. Unsubscribe anytime. ',
@@ -1341,7 +1340,6 @@ export const en = {
     inEnglish: 'The planner beta and its invite email are in English first. Other languages are added one at a time.',
     emailLabel: 'Email address',
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
-    emailPlaceholder: 'Email',
     cta: 'Join the waitlist',
     /** Split around the link, so a translation can move it inside the sentence. */
     privacyBefore: 'One email, with your invite, when access opens. ',

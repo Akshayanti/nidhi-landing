@@ -1,5 +1,7 @@
 # Color Palette
 
+> How colours, type, space, buttons and motion are used, on the site and in the planner, is in `docs/interface-rules.md`.
+
 > 6 level-identity pairs + 10-pair extended palette. All pairs share the same hue identity across light/dark modes. Every color meets WCAG AAA (≥ 8:1) on its respective background, with one deliberate exception: the dark-mode teal used for text, accents, charts and the Discovery level (`#26A69A`, AA at 5.6:1). See "Dark mode: lightness, not just hue" below.
 
 **Last updated:** 2026-11-06

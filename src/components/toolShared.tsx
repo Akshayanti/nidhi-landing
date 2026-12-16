@@ -41,7 +41,10 @@ export function onPhone(): boolean {
  * keyboard does not open unasked (#1017).
  */
 export function focusEntry(heading: HTMLElement | null | undefined, firstBox: HTMLElement | null | undefined): void {
-  (onPhone() ? heading : firstBox)?.focus();
+  const at = onPhone() ? heading : firstBox;
+  at?.focus();
+  // An entry taller than the screen starts at its top, not in its middle.
+  if (at && at.getBoundingClientRect().height > window.innerHeight) at.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 /** Runs what it is given once, after the next draw: for focus on something that draw puts on the page. */

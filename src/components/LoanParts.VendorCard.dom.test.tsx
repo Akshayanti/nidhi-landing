@@ -252,7 +252,8 @@ describe('the offer card: its heading, name and remove button', () => {
     assert.equal(buttons.length, 1);
     const remove = buttons[0];
     assert.equal(remove.getAttribute('aria-label'), 'Remove offer B from comparison');
-    assert.equal(remove.getAttribute('title'), c.removeTitle);
+    assert.equal(remove.textContent, c.removeTitle);
+    assert.equal(remove.getAttribute('title'), null);
     assert.equal(remove.getAttribute('data-attr'), 'lc-vendor-remove');
     assert.equal(remove.getAttribute('type'), 'button');
     fireEvent.click(remove);

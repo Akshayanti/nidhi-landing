@@ -579,13 +579,13 @@ const archiveRange = earliest && first
   }
 
   .privacy-container a {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .privacy-container a:hover {
-    color: var(--color-teal-dark);
+    color: var(--color-teal-text);
   }
 
   .privacy-container code {
@@ -724,15 +724,13 @@ const archiveRange = earliest && first
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     padding: 2px 7px;
     border-radius: var(--radius-sm);
   }
 
-  /* Page-background text on teal: 7.4:1 in light mode, 6.3:1 in dark (white on the dark-mode teal would be about 3:1). */
+  /* Page-coloured text on the teal kept for words: 9.3:1 in light, 11.5:1 in dark. */
   .changelog-tag--material {
-    background: var(--color-teal);
+    background: var(--color-teal-text);
     color: var(--color-bg);
   }
 

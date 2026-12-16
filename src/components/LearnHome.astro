@@ -127,7 +127,7 @@ const foldCount = (id: string, n: number) => (id === GUIDES
 const foldPill = (id: string) => (id === GUIDES ? howTo.label : id === INCLUSIVE ? s.inclusivePill : learn.levels[id] ?? id);
 const foldColour = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(--color-teal))' : `var(--level-${id})`);
 /** A level's colour as text: 8:1 or more on every surface (#761). */
-const foldText = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(--color-teal))' : `var(--level-${id}-text)`);
+const foldText = (id: string) => (id === GUIDES ? 'var(--color-teal-text)' : `var(--level-${id}-text)`);
 
 // What the controllers need beyond the markup: words with a value to fill in.
 // Lesson titles and addresses are read from the rows.
@@ -263,7 +263,7 @@ const pageData = {
     {/* Shown by the search script once it runs: without it there is no box
         that does nothing, and the folds above list every lesson. */}
     <div data-search hidden>
-      <label class="lp-srOnly" for="learn-search">{s.searchLabel}</label>
+      <label class="learn-searchLabel" for="learn-search">{s.searchLabel}</label>
       <input
         id="learn-search"
         class="learn-search"

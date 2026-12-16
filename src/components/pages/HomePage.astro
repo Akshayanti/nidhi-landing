@@ -177,7 +177,7 @@ const faqSchema = {
             after it. Both come before the lead, so a long translated lead
             never pushes them down the first screen. */}
         <p class="hero-actions">
-          <a class="btn btn--primary hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" {...lessonLang}>{blogIndex.island.readLesson1}</a>
+          <a class="btn btn--primary btn--hero hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" {...lessonLang}>{blogIndex.island.readLesson1}</a>
           <a class="btn btn--outline hero-planner" href="#signup" data-attr="home-hero-planner">{home.hero.plannerLink}&nbsp;<span aria-hidden="true">&darr;</span></a>
         </p>
         <p class="hero-lead">{home.hero.lead}</p>
@@ -572,7 +572,7 @@ const faqSchema = {
   .hlink { color: inherit; text-decoration: none; }
   .hlink:hover,
   .hlink:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-  .hlink > span { color: var(--color-teal); }
+  .hlink > span { color: var(--color-teal-text); }
 
   .section-head { max-width: 720px; margin-bottom: 28px; }
 
@@ -624,12 +624,13 @@ const faqSchema = {
   .hero-copy h1 {
     font-family: var(--font-heading);
     font-size: var(--title-hero);
-    line-height: 1.05;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--color-deep-blue);
     margin: 0 0 16px;
     font-weight: 700;
-    text-wrap: balance;
+    /* Not balanced: on a phone that split "your money, one / step". */
+    text-wrap: pretty;
   }
 
   .hero-lead {
@@ -735,7 +736,7 @@ const faqSchema = {
     padding: 10px 0;
     box-sizing: border-box;
     color: var(--color-deep-blue);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
   }
 
@@ -955,8 +956,6 @@ const faqSchema = {
     font-family: var(--font-heading);
     font-size: var(--text-caption);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   /* Devanagari's vowel signs shrink first at small sizes, and its marks above
@@ -1009,7 +1008,7 @@ const faqSchema = {
 
   /* A person speaking, so it is set apart from the product sections. */
   .note {
-    --warm: var(--palette-amber);
+    --warm: var(--palette-amber-deep);
     margin: 0;
     padding: 4px 0 4px 20px;
     border-left: 3px solid var(--warm);

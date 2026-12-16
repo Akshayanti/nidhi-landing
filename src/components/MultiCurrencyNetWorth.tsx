@@ -163,7 +163,7 @@ export default function MultiCurrencyNetWorth({
   // Which kind of shared link this view came from: a redacted one carries no amounts.
   const [sharedRedacted, setSharedRedacted] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
-  const [shareMode, setShareMode] = useState<ShareMode>('full');
+  const [shareMode, setShareMode] = useState<ShareMode | null>(null);
   // Stryker disable next-line BooleanLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) sets it false in the same update that shows it.
   const [copied, setCopied] = useState(false);
   // The browser would not copy (an in-app browser, a refused permission): the address is shown to copy by hand.
@@ -515,6 +515,8 @@ export default function MultiCurrencyNetWorth({
     // a partial share encodes what's known and the recipient sees the
     // same gap the sender saw.
     if (!canShare) return;
+    // Asked each time the dialog opens: full or hidden is never assumed.
+    setShareMode(null);
     setShareUrl('');
     setCopied(false);
     // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only while a copied address is shown, and there is none after this; every copy that shows one sets this again.
@@ -529,7 +531,7 @@ export default function MultiCurrencyNetWorth({
     // Stryker disable next-line StringLiteral: equivalent. A click runs only in a browser, where `window` is always there, so the guard never returns whatever it is compared with.
     if (typeof window === 'undefined') return;
     // Stryker disable next-line StringLiteral: equivalent. The guard never returns: where it would, the dialog works out the same refusal from the same rows, result and kind of link, and gives its copy button no handler (ShareModal).
-    if (shareMode === 'redacted' && redactedRefusal(rows, result)) return;
+    if (!shareMode || (shareMode === 'redacted' && redactedRefusal(rows, result))) return;
     const qs = encodeShared(rows, result.positions, functionalCurrency, shareMode);
     const url = `${window.location.origin}${window.location.pathname}?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=multi_currency_net_worth#${qs}`;
     try {
@@ -1159,14 +1161,13 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
         {onRemove && (
           <button
             type="button"
-            className="mcnw-removeBtn"
+            className="btn btn--quiet mcnw-removeBtn"
             onClick={onRemove}
             onKeyDown={ignoreRepeat}
             aria-label={format(strings.row.removeAria, { index: index + 1 })}
-            title={strings.row.removeTitle}
             data-attr="mcnw-asset-remove"
           >
-            <span aria-hidden="true">&times;</span>
+            {strings.row.removeTitle}
           </button>
         )}
       </div>
@@ -1567,7 +1568,8 @@ interface ShareModalProps {
   onGoToRow?: (index: number) => void;
   result: ReturnType<typeof aggregate>;
   functionalCurrency: string;
-  shareMode: ShareMode;
+  /** Null until the sender picks: nothing is chosen for them. */
+  shareMode: ShareMode | null;
   onChangeMode: (mode: ShareMode) => void;
   /** Said by the dialog's one status region. */
   notice: Notice;
@@ -1688,8 +1690,15 @@ function ShareModal({
 
   const nonEmpty = rows.filter((r) => r.value.trim() !== '');
   // Redacted stays a choice and says why it cannot be copied; it never becomes Full (#795).
-  const refusal = isFull ? null : redactedRefusal(rows, result);
+  const refusal = shareMode === 'redacted' ? redactedRefusal(rows, result) : null;
   const refusalId = useId();
+  const chooseId = useId();
+  // "Copy link" before a choice says what is missing and goes to the question.
+  const [asked, setAsked] = useState(false);
+  const askFirst = () => {
+    setAsked(true);
+    dialogRef.current?.querySelector<HTMLInputElement>('input[name="shareMode"]')?.focus();
+  };
   const words = strings.shareModal;
   // Stryker disable next-line StringLiteral: equivalent. Without a refusal the text is read nowhere: both places that use it ask for the refusal first.
   const refusalText = !refusal ? ''
@@ -1737,7 +1746,7 @@ function ShareModal({
                   type="radio"
                   name="shareMode"
                   value="redacted"
-                  checked={!isFull}
+                  checked={shareMode === 'redacted'}
                   onChange={() => onChangeMode('redacted')}
                 />
                 <span>
@@ -1746,6 +1755,8 @@ function ShareModal({
                 </span>
               </label>
             </fieldset>
+
+            {!shareMode && <p id={chooseId} className={asked ? 'mcnw-modalChoose is-asked' : 'mcnw-modalChoose'}>{asked ? words.chooseFirst : words.choose}</p>}
 
             {refusal && (
               <div className="mcnw-modalRefusal">
@@ -1763,9 +1774,9 @@ function ShareModal({
               <button
                 type="button"
                 className="btn btn--primary mcnw-modalCopyBtn"
-                onClick={refusal ? undefined : onCopy}
+                onClick={refusal ? undefined : shareMode ? onCopy : askFirst}
                 aria-disabled={refusal ? true : undefined}
-                aria-describedby={refusal ? refusalId : undefined}
+                aria-describedby={refusal ? refusalId : shareMode ? undefined : chooseId}
                 data-attr="mcnw-share-copy"
               >
                 <SwapLabel label={strings.shareModal.copy} alternate={strings.shareModal.copied} swapped={copied} steady />
@@ -1775,7 +1786,7 @@ function ShareModal({
                 dialog opens, empty until a copy, and only its text changes.
                 The bar under it is not a live region, and it stays until the
                 kind of link changes or the dialog closes (#603). */}
-            <NoticeRegion notice={refusalNotice ?? notice} />
+            <NoticeRegion notice={refusalNotice ?? (asked && !shareMode ? { text: words.chooseFirst, n: -3 } : notice)} />
             {shareUrl && (
               <div className="mcnw-shareUrlBar">
                 <span className="mcnw-shareUrlLabel">{copyFailed ? strings.toolbar.copyPrompt : strings.toolbar.copiedLabel}</span>
@@ -1801,6 +1812,7 @@ function ShareModal({
               )}
             </h3>
             <div className="mcnw-modalPreviewBody">
+              {shareMode ? (
               <ResultsPanel
                 withheld={withheld}
                 result={previewResult}
@@ -1810,13 +1822,14 @@ function ShareModal({
                 hideAmounts={!isFull}
                 strings={strings}
               />
+              ) : <p className="mcnw-modalChoose">{words.previewEmpty}</p>}
               {isFull && nonEmpty.length > 0 && (
                 <div className="mcnw-modalAssetList">
                   <table className="mcnw-modalAssetTable">
                     <thead>
                       <tr>
                         <th>{strings.table.colName}</th>
-                        <th>{strings.table.colValue}</th>
+                        <th className="is-num">{strings.table.colValue}</th>
                         <th>{strings.table.colCurrency}</th>
                         <th>{strings.table.colType}</th>
                       </tr>
@@ -1825,7 +1838,7 @@ function ShareModal({
                       {nonEmpty.map((row, i) => (
                         <tr key={i}>
                           <td>{row.name || <em>-</em>}</td>
-                          <td>{row.value}</td>
+                          <td className="is-num">{row.value}</td>
                           <td>{row.currency}</td>
                           <td>{row.type === 'liability' ? strings.row.liability : strings.row.asset}</td>
                         </tr>

@@ -43,6 +43,46 @@ export const CHANGE_DAYS: ChangeDay[] = [
     date: '2026-12-16',
     items: [
       {
+        id: 'undo-remove-reset',
+        text: {
+          en: "You can now undo in the free tools. Remove an offer or a row, or press Reset, and an Undo button stands in its place. And removing is now a word, “Remove”, instead of a cross.",
+          hi: "फ़्री टूल्स में अब किया हुआ वापस लिया जा सकता है। कोई ऑफ़र या पंक्ति हटाने पर, या रीसेट दबाने पर, उसी जगह वापस लाने का बटन आता है। हटाने के लिए अब क्रॉस की जगह “हटाएँ” लिखा है।",
+          es: "Ahora puedes deshacer en las herramientas gratuitas. Al quitar una oferta o una fila, o al restablecer, aparece en su lugar un botón para deshacer. Y para quitar algo hay ahora una palabra en vez de una cruz.",
+          cs: "V\u00a0bezplatných nástrojích teď jde vrátit poslední krok. Když odeberete nabídku nebo řádek, nebo obnovíte výchozí hodnoty, objeví se na stejném místě tlačítko pro návrat. A\u00a0místo křížku je tam teď slovo „Odebrat“.",
+          mr: "मोफत साधनांमध्ये आता केलेली कृती मागे घेता येते. ऑफर किंवा ओळ काढल्यावर, किंवा रीसेट दाबल्यावर, त्याच जागी ती परत आणण्याचे बटण दिसते. काढण्यासाठी आता फुलीऐवजी “काढा” असे लिहिले आहे.",
+        },
+      },
+      {
+        id: 'share-choice-asked',
+        text: {
+          en: "When you share your net worth, the calculator now asks first whether to show everything or hide the amounts and names. Nothing is chosen for you.",
+          hi: "शुद्ध संपत्ति शेयर करते समय कैलकुलेटर अब पहले पूछता है: सब कुछ दिखाना है, या रकम और नाम छिपाने हैं। पहले से कुछ भी चुना हुआ नहीं होता।",
+          es: "Al compartir tu patrimonio neto, la calculadora pregunta primero si quieres mostrarlo todo u ocultar cantidades y nombres. No hay nada elegido de antemano.",
+          cs: "Když sdílíte své čisté jmění, kalkulačka se teď nejdřív zeptá, jestli ukázat všechno, nebo skrýt částky a\u00a0názvy. Předem není vybráno nic.",
+          mr: "निव्वळ संपत्ती शेअर करताना कॅल्क्युलेटर आता आधी विचारतो: सगळे दाखवायचे, की रकमा आणि नावे लपवायची. आधीपासून काहीही निवडलेले नसते.",
+        },
+      },
+      {
+        id: 'easier-to-read-and-press',
+        text: {
+          en: "The whole site is easier to read and to press. Small print and links are darker or brighter, the dark theme is a softer blue-grey, and the buttons and menus are bigger. Labels are no longer in capitals, and lines of text are shorter.",
+          hi: "पूरी साइट अब पढ़ने और इस्तेमाल करने में आसान है। छोटे अक्षर और लिंक ज़्यादा साफ़ दिखते हैं, डार्क थीम अब हल्के नीले-स्लेटी रंग की है, और बटन व मेन्यू बड़े हैं। टेक्स्ट की लाइनें भी छोटी हैं।",
+          es: "Todo el sitio se lee y se pulsa mejor. La letra pequeña y los enlaces se distinguen más, el tema oscuro es de un gris azulado más suave y los botones y menús son más grandes. Las etiquetas ya no van en mayúsculas y las líneas de texto son más cortas.",
+          cs: "Celý web se teď lépe čte i\u00a0ovládá. Drobný text a\u00a0odkazy jsou výraznější, tmavý režim má jemnější modrošedý odstín a\u00a0tlačítka i\u00a0nabídky jsou větší. Popisky už nejsou velkými písmeny a\u00a0řádky textu jsou kratší.",
+          mr: "संपूर्ण साइट आता वाचायला आणि वापरायला सोपी आहे. लहान अक्षरे आणि लिंक अधिक स्पष्ट दिसतात, डार्क थीम आता सौम्य निळसर-राखाडी आहे, आणि बटणे व मेनू मोठे आहेत. मजकुराच्या ओळीही लहान आहेत.",
+        },
+      },
+      {
+        id: 'lessons-on-a-phone',
+        text: {
+          en: "On a phone, the list of lessons in a level shows its titles properly again, and wide tables in lessons turn into one block per row, so no figure is out of sight.",
+          hi: "फ़ोन पर हर स्तर के पाठों की सूची में शीर्षक अब फिर ठीक से दिखते हैं। पाठों की चौड़ी तालिकाएँ हर पंक्ति के लिए एक अलग हिस्सा बन जाती हैं, ताकि कोई आँकड़ा नज़र से न छूटे।",
+          es: "En el teléfono, la lista de lecciones de cada nivel vuelve a mostrar bien los títulos, y las tablas anchas de las lecciones pasan a un bloque por fila, para que ninguna cifra quede fuera de la vista.",
+          cs: "Na telefonu se v\u00a0seznamu lekcí každé úrovně zase správně zobrazují názvy. Široké tabulky v\u00a0lekcích se mění na jeden blok pro každý řádek, takže žádné číslo nezůstane mimo obrazovku.",
+          mr: "फोनवर प्रत्येक स्तरातील धड्यांच्या यादीत शीर्षके आता पुन्हा नीट दिसतात. धड्यांमधील रुंद तक्त्यांची प्रत्येक ओळ एक वेगळा भाग होते, त्यामुळे कोणताही आकडा नजरेआड राहत नाही.",
+        },
+      },
+      {
         id: 'beta-page-plainer',
         text: {
           en: "The planner beta page is easier to follow. It starts with what beta testers get, as three steps: during the beta, the 12 months after the planner launches, and after that. The two choices when the free year ends now each have a heading of their own. The terms are the same as before.",

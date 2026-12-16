@@ -108,6 +108,9 @@ html:is([lang="hi"], [lang="mr"]) {
      place. Reduced motion is one rule, further down. */
   --motion-quick: 120ms;
   --motion-standard: 150ms;
+  /* A large surface (a menu, a dialog) arrives a little slower than it leaves. */
+  --motion-surface-in: 200ms;
+  --motion-surface-out: 150ms;
   --motion-ease: ease-out;
 
   /* --- Palette (brand identities) ----------------------------------------- */
@@ -119,6 +122,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --palette-green:            #004D1A;
   --palette-teal:             #005B4F;
   --palette-teal-deep:        #004D40;  /* Discovery's badge text (#761) */
+  --palette-teal-text-dark:   #90D8D0;  /* dark-mode teal for text: 10.3:1 on the card, 8.8:1 on the second surface */
   --palette-cyan:             #005566;
   --palette-blue:             #0A3D8F;
   --palette-indigo:           #1A237E;
@@ -143,26 +147,28 @@ html:is([lang="hi"], [lang="mr"]) {
 
   /* --- Neutrals (grayscale + surfaces) ------------------------------------ */
   --neutral-white:            #FFFFFF;
-  --neutral-off-white:        #F8F9FA;  /* light page bg */
-  --neutral-25:               #F5F5F5;  /* subtle hover bg in light mode */
-  --neutral-50:               #F0F0F0;  /* subtle borders, code bg */
-  --neutral-100:              #E8E8E8;  /* light bg-dark surface */
-  --neutral-200:              #E0E0E0;  /* default light border */
+  --neutral-off-white:        #F7F9FC;  /* light page bg */
+  --neutral-25:               #F2F5F9;  /* subtle hover bg in light mode */
+  --neutral-50:               #EDF1F6;  /* second surface: subtle borders, code bg */
+  --neutral-100:              #E4E9F0;  /* light bg-dark surface */
+  --neutral-200:              #D5DEE8;  /* default light border */
   --neutral-500:              #9A9A9A;  /* dark-mode borders, the QR studio's muted text */
-  --neutral-600:              #474747;  /* light-mode muted text: 8.8:1 on the page (#788) */
-  --neutral-700:              #4A4A4A;  /* light-mode secondary text: 8.4:1 on the page, 8.9:1 on white (#788) */
+  --neutral-600:              #374452;  /* light-mode muted text: 9.4:1 on the page, 8.7:1 on the second surface */
+  --neutral-700:              #2E3B4B;  /* light-mode secondary text: 10.8:1 on the page */
   --neutral-800:              #B0B0B0;  /* dark-mode borders and lines (text: --neutral-text-dark-secondary) */
-  --neutral-text-dark-secondary: #BABABA; /* dark-mode secondary text: 8.6:1 on #1E1E1E (#788) */
-  --neutral-text-dark-muted:  #B8B8B8;  /* dark-mode muted text: 8.4:1 on #1E1E1E (#788) */
-  --neutral-850:              #3D3D3D;  /* light-mode quiet button text */
-  --neutral-900:              #212121;  /* light-mode primary text */
-  --neutral-near-black:       #0D0D0D;  /* dark mode bg-dark */
-  --neutral-page-bg-dark:     #121212;  /* dark mode page bg + dark-text on light buttons */
-  --neutral-surface-dark:     #1E1E1E;  /* dark mode card / bg-white */
-  --neutral-surface-2-dark:   #2A2A2A;  /* dark mode code bg + light borders */
-  --neutral-border-dark:      #333333;  /* dark mode default border */
-  --neutral-control-edge:     #858585;  /* light: a control's edge, 3.5:1 or more on white and off-white */
-  --neutral-control-edge-dark: #7A7A7A; /* dark: a control's edge, 3.3:1 or more on every dark surface */
+  --neutral-text-dark-secondary: #CBD5DF;  /* dark-mode secondary text: 11.3:1 on the card */
+  --neutral-text-dark-muted:  #BAC5D1;  /* dark-mode muted text: 9.6:1 on the card, 8.2:1 on the second surface */
+  --neutral-on-callout:       #F8FBFF;  /* text on the blue callout: 8.3:1 */
+  --neutral-text-dark-primary: #E3EAF1; /* dark-mode primary text: 13.8:1 on the card, short of glare */
+  --neutral-850:              #2E3B4B;  /* light-mode quiet button text */
+  --neutral-900:              #182431;  /* light-mode primary text */
+  --neutral-near-black:       #0A0D12;  /* dark mode bg-dark */
+  --neutral-page-bg-dark:     #0E1219;  /* dark mode page bg + dark text on light buttons */
+  --neutral-surface-dark:     #191E26;  /* dark mode card: no brighter than the #1E1E1E the palette was measured on */
+  --neutral-surface-2-dark:   #242A34;  /* dark mode second surface, code bg + light borders */
+  --neutral-border-dark:      #36414D;  /* dark mode default border */
+  --neutral-control-edge:     #758291;  /* light: a control's edge, 3.4:1 or more on every light surface */
+  --neutral-control-edge-dark: #8C99A6;  /* dark: a control's edge, 4.9:1 or more on every dark surface */
 
   /* Code-block neutrals (used in <pre> blocks; not page surfaces). */
   --neutral-pre-bg-light:     #1e293b;  /* slate-800 */
@@ -248,6 +254,9 @@ html:is([lang="hi"], [lang="mr"]) {
   --color-teal:             var(--palette-teal);
   --color-teal-light:       var(--palette-teal-dark);
   --color-teal-dark:        var(--palette-teal);
+  /* Teal as words, 8:1 on every surface. --color-teal is for lines, icons,
+     fills and focus rings. */
+  --color-teal-text:        var(--palette-teal-deep);
 
   /* Logo mark colors. Both flip in dark mode so the mark stays AA-crisp.
      Light: deep-blue bg + white strokes (10.1:1) + teal-light accent dot
@@ -292,6 +301,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --color-bg-subtle:        var(--neutral-25); /* subtle hover surface */
   --color-card-bg:          var(--neutral-white);
   --color-border:           var(--neutral-200);
+  --chart-grid:             var(--neutral-100); /* quieter than an edge */
   --color-border-light:     var(--neutral-50);
   /* What you can tap has an edge or fill of 3:1 or more against its surface;
      what is static has a faint edge (--color-border) or none. Controls (tool
@@ -357,9 +367,12 @@ html:is([lang="hi"], [lang="mr"]) {
   --radius-pill: 999px;
 
   /* Shadows / Elevation */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  /* Two soft layers, tinted like the text. sm: a card you can press. md: the
+     same card under the pointer. lg: what lies over the page. Dark mode shows
+     height by a lighter surface and an edge instead. */
+  --shadow-sm: 0 1px 2px rgba(24, 36, 49, 0.04), 0 3px 8px rgba(24, 36, 49, 0.03);
+  --shadow-md: 0 1px 2px rgba(24, 36, 49, 0.06), 0 4px 12px rgba(24, 36, 49, 0.07);
+  --shadow-lg: 0 2px 4px rgba(24, 36, 49, 0.08), 0 8px 24px rgba(24, 36, 49, 0.12);
 
   /* Layout (#415, three-model council, Nov 21 2026). Three widths, each
      including the side gutter, and one gutter at every screen width:
@@ -374,6 +387,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --layout-wide: 1080px;
   --layout-index: 832px;
   --layout-reading: 720px;
+  --measure: 65ch;
   --layout-gutter: 16px;
 
   /* Stacking order (#415). Every layer above the page is one of these, in
@@ -427,7 +441,7 @@ html:is([lang="hi"], [lang="mr"]) {
      foreground. Decoupled from --color-deep-blue (which acts as a link
      accent in dark mode and would fail contrast as a button bg). */
   --color-callout-bg:       var(--semantic-callout-bg);
-  --color-callout-fg:       var(--neutral-white);
+  --color-callout-fg:       var(--neutral-on-callout);
 }
 
 /* The parts of a page the browser draws itself (the unchecked ring of a radio
@@ -463,6 +477,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --color-teal:             var(--palette-teal-mid-dark);
   --color-teal-light:       var(--palette-teal-mid-dark);
   --color-teal-dark:        var(--palette-teal-mid-dark);
+  --color-teal-text:        var(--palette-teal-text-dark);
 
   /* Logo mark flipped for dark mode (see :root note for rationale). */
   --color-logo-stroke:      var(--palette-blue);
@@ -483,7 +498,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --btn-focus:              var(--palette-teal-mid-dark);
   --color-info:             var(--semantic-info-dark);
 
-  --color-text-primary:     var(--neutral-white);
+  --color-text-primary:     var(--neutral-text-dark-primary);
   --color-text-secondary:   var(--neutral-text-dark-secondary);
   --color-text-muted:       var(--neutral-text-dark-muted);
   --color-bg:               var(--neutral-page-bg-dark);
@@ -492,13 +507,15 @@ html:is([lang="hi"], [lang="mr"]) {
   --color-bg-subtle:        var(--neutral-surface-2-dark);
   --color-card-bg:          var(--neutral-surface-dark);
   --color-border:           var(--neutral-border-dark);
+  --chart-grid:             var(--neutral-surface-2-dark);
   --color-border-light:     var(--neutral-surface-2-dark);
   --color-control-edge:     var(--neutral-control-edge-dark);
   --color-link-edge:        color-mix(in srgb, var(--color-deep-blue) 60%, var(--color-border));
 
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  /* Not `none`: these sit in lists of shadows, where `none` breaks the rule. */
+  --shadow-sm: 0 0 0 0 transparent;
+  --shadow-md: 0 0 0 0 transparent;
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
 
   --notice-caution-bg:      var(--notice-caution-bg-dark);
   --notice-danger-bg:       var(--notice-danger-bg-dark);
@@ -518,7 +535,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --level-inclusive-finances: var(--palette-green-dark);
   /* Badge text, dark (#761): Discovery's ring stays #26A69A, apart from
      Building's blue in lightness; its number and name are the paler teal. */
-  --level-discovery-text:   var(--palette-teal-dark);
+  --level-discovery-text:   var(--palette-teal-text-dark);
   --level-psychology-text:  var(--level-psychology);
 
   /* CTA bg stays a saturated dark teal so white text keeps WCAG AA. */
@@ -528,7 +545,7 @@ html:is([lang="hi"], [lang="mr"]) {
 
   /* Callout bg stays a deep navy so white text keeps WCAG AA. */
   --color-callout-bg:       var(--semantic-callout-bg);
-  --color-callout-fg:       var(--neutral-white);
+  --color-callout-fg:       var(--neutral-on-callout);
 }
 
 /* Reset */
@@ -618,6 +635,13 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: anywhere;
   color: var(--color-text-primary);
 }
+/* A heading that wraps breaks into even lines, not one word alone on the last. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* The reading measure (#1017): running text stops at about 65 characters.
+   Figures, tables and the tools' own panels keep the full width. */
+:where(.prose) > :where(p, ul, ol, blockquote, dl) { max-width: var(--measure); }
 
 /* Czech heading words can be wider than a narrow phone's line at a larger text
    size ("Porozumějte"): there, and only there, they hyphenate rather than
@@ -711,7 +735,7 @@ html:is([lang="hi"], [lang="mr"]) .prose figcaption {
 }
 
 a {
-  color: var(--color-teal-dark);
+  color: var(--color-teal-text);
   text-decoration: none;
   transition: color var(--motion-standard) var(--motion-ease);
 }
@@ -726,7 +750,7 @@ a {
 html.menu-open { overflow: hidden; scrollbar-gutter: stable; }
 
 a:hover {
-  color: var(--color-teal);
+  color: var(--color-teal-text);
   text-decoration: underline;
 }
 
@@ -852,20 +876,17 @@ strong {
 .crumbs a:hover { text-decoration-thickness: 2px; }
 
 /* Eyebrows (#417): the small label above a heading. One look everywhere:
-   Inter, caption size, bold, spaced capitals, teal. `--muted` is for a
-   label that only places the page (a level's number, a topic); `--level`
-   takes the colour a page sets in `--eyebrow-level`. Devanagari has no
-   capitals and is not spaced (the `:lang()` rule near the top). */
+   Inter, caption size, semibold, sentence case (#1017), teal. `--muted` is for
+   a label that only places the page (a level's number, a topic); `--level`
+   takes the colour a page sets in `--eyebrow-level`. */
 .eyebrow {
   font-family: var(--font-heading);
   font-size: var(--text-caption);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-teal);
+  font-weight: 600;
+  color: var(--color-teal-text);
 }
 .eyebrow--muted { color: var(--color-text-muted); }
-.eyebrow--level { color: var(--eyebrow-level, var(--color-teal)); }
+.eyebrow--level { color: var(--eyebrow-level, var(--color-teal-text)); }
 
 .btn {
   --btn-ink: var(--color-deep-blue);
@@ -882,7 +903,7 @@ strong {
   /* The side padding stops at 16px. Growing with the text, it left a button
      on a phone at 400% about two letters of room, and "Reset" broke letter
      by letter. */
-  padding: 0.625rem min(1rem, 16px);
+  padding: 0.625rem min(1.25rem, 20px);
   font-family: var(--font-heading);
   font-size: var(--text-base);
   font-weight: 600;
@@ -896,6 +917,22 @@ strong {
   border: 1.5px solid var(--btn-edge);
   border-radius: 8px;
   cursor: pointer;
+}
+
+/* On a narrow screen the sides give their room to the words. */
+@media (width < 640px) {
+  .btn { padding-inline: min(1rem, 16px); }
+}
+
+/* The one main action of a landing page's first screen (#1017). Nothing else
+   on the site grows: a bigger button everywhere would lead nowhere. */
+.btn--hero {
+  min-height: 52px;
+  padding: 0.75rem min(1.5rem, 24px);
+  font-size: var(--text-lead);
+}
+@media (width < 640px) {
+  .btn--hero { padding-inline: min(1rem, 16px); }
 }
 
 .btn--primary {
@@ -1362,8 +1399,6 @@ details[open] > .disclosure::after,
   flex-basis: 100%;
   font-size: var(--text-caption);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
@@ -1560,8 +1595,6 @@ details[open] > .disclosure::after,
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--color-text-secondary);
   padding: var(--space-2) var(--space-3);
   border-bottom: 2px solid var(--color-deep-blue);
@@ -1579,6 +1612,48 @@ details[open] > .disclosure::after,
 
 .prose tr:hover td {
   background: var(--color-border-light);
+}
+
+/* Figures at the right, their column's name with them (#1017). */
+.prose :is(th, td).is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone a table of four columns or more is one block per row, each cell
+   beside its column's name (BlogPost.astro writes `data-label`). */
+@media (width < 640px) {
+  .prose table.stacks,
+  .prose .stacks :is(tbody, tr) { display: block; }
+  .prose .stacks thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prose .stacks tr {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .prose .stacks tr:last-child { border-bottom: 0; }
+  .prose .stacks td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    padding: 2px 0;
+    border: 0;
+    text-align: left;
+  }
+  .prose .stacks td::before {
+    content: attr(data-label) / '';
+    color: var(--color-text-secondary);
+  }
+  /* The first cell names the row. */
+  .prose .stacks td:first-child { font-weight: 600; }
+  .prose .stacks td:first-child::before { content: none; }
+  .prose .stacks td:empty { display: none; }
 }
 
 [data-theme="dark"] .prose th {
@@ -1653,7 +1728,7 @@ details[open] > .disclosure::after,
 .prose figure svg .fig-num-blue { font: 700 28px var(--font-heading); fill: var(--color-deep-blue); }
 .prose figure svg .fig-quote-large { font: 600 20px var(--font-heading); fill: var(--color-text-primary); }
 .prose figure svg .fig-quote-small { font: 400 14px var(--font-heading); fill: var(--color-text-muted); font-style: italic; }
-.prose figure svg .fig-eyebrow { font: 700 13px var(--font-heading); fill: var(--color-text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.prose figure svg .fig-eyebrow { font: 700 13px var(--font-heading); fill: var(--color-text-muted); }
 
 .prose figure svg .fig-fill-blue { fill: var(--color-deep-blue); }
 .prose figure svg .fig-fill-blue-soft { fill: var(--color-deep-blue); fill-opacity: 0.12; }
@@ -1786,11 +1861,6 @@ details[open] > .disclosure::after,
   .prose { font-size: var(--text-base); }
 }
 
-@keyframes lp-startHerePulse {
-  0% { box-shadow: 0 0 0 0 rgba(13, 71, 161, 0.3), var(--shadow-sm); }
-  50% { box-shadow: 0 0 0 6px rgba(13, 71, 161, 0), var(--shadow-sm); }
-  100% { box-shadow: 0 0 0 2px var(--color-deep-blue), var(--shadow-sm); }
-}
 /* ============================================================================
  * Transactional landing pages
  * /confirm, /unsubscribe, /subscription-confirmed, /unsubscribed,
@@ -1833,7 +1903,7 @@ details[open] > .disclosure::after,
 
 .transactional-icon--success {
   background: rgba(0, 150, 136, 0.12);
-  color: var(--color-teal);
+  color: var(--color-teal-text);
 }
 
 .transactional-icon--muted {
@@ -1843,7 +1913,7 @@ details[open] > .disclosure::after,
 
 .transactional-icon--warning {
   background: color-mix(in srgb, var(--color-danger) 10%, transparent);
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
 }
 
 .transactional-title {
@@ -1885,8 +1955,8 @@ details[open] > .disclosure::after,
   color: var(--color-text-muted);
 }
 
-.transactional-status--error { color: var(--color-danger); }
-.transactional-status--success { color: var(--color-teal); }
+.transactional-status--error { color: var(--color-danger-ink); }
+.transactional-status--success { color: var(--color-teal-text); }
 
 .transactional-secondary {
   margin: var(--space-6) 0 0;
@@ -2302,6 +2372,7 @@ summary:focus-visible {
     --color-control-edge: var(--neutral-900);
   }
   html[data-theme="dark"][lang] {
+    --color-text-primary: var(--neutral-white);
     --color-text-secondary: var(--neutral-white);
     --color-text-muted: var(--neutral-white);
     --color-border: var(--neutral-control-edge-dark);

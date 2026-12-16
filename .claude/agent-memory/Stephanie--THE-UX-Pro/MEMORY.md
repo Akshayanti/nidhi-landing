@@ -1,7 +1,7 @@
 - [Review method](review-method.md): check claims not briefs, sibling paths, computed styles, moving trees; what the audit and source-only reviews miss
 - [Probe recipes](probe-recipes.md): puppeteer, servers and state on this machine; headless traps (smooth scroll, dark default, hover, worktree hydration)
 - [Contrast and colour](contrast-and-colour.md): dark-mode deep-blue flip, tints lowering teal and danger, white-text box children, measuring traps
-- [Large text and layout](large-text-and-layout.md): em padding, px breakpoints, nowrap cells, static header vs z-index, cookie sheet room, first-screen load
+- [Large text and layout](large-text-and-layout.md): em padding, px breakpoints, nowrap cells, static header vs z-index, cookie sheet room, grid-area traps, first-screen load
 - [Focus and announcements](focus-and-announcements.md): self-disabling buttons drop focus, held Enter hits the next focus, late async vs quiet on load, spoken abbreviations, lang wrappers, fold headings
 - [Numbers and amounts](numbers-and-amounts.md): NVDA hyphen vs U+2212, sign and rounding fixes miss siblings, compact path, locale digits
 - [Guides and site copy](guides-and-site-copy.md): worked-example counting, × 100, jargon order, print widths, Accessibility page and catalog traps

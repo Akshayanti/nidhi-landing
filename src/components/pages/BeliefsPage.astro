@@ -228,7 +228,6 @@ const breadcrumbSchema = {
   .hero-icon img {
     width: 80px;
     height: auto;
-    animation: float 3s ease-in-out infinite;
   }
 
   /* Theme-aware brand mark: show the variant matching the active theme. */
@@ -242,15 +241,6 @@ const breadcrumbSchema = {
 
   :global([data-theme="dark"]) .hero-icon .brand-mark--dark {
     display: inline-block;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-icon img { animation: none; }
   }
 
   .beliefs-title {
@@ -340,13 +330,13 @@ const breadcrumbSchema = {
   }
 
   .belief a {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .belief a:hover {
-    color: var(--color-teal-dark);
+    color: var(--color-teal-text);
   }
 
   /* Dark theme: the usual dark teal is 4.8:1 on the callout's raised surface.
@@ -354,7 +344,7 @@ const breadcrumbSchema = {
      the colour, is what marks the link. */
   :global([data-theme="dark"]) .belief a,
   :global([data-theme="dark"]) .belief a:hover {
-    color: var(--palette-teal-dark);
+    color: var(--color-teal-text);
   }
 
   .cta-block {

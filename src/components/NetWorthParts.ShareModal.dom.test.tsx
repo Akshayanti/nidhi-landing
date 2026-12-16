@@ -37,7 +37,7 @@ const TYPED = ['Flat deposit', 'Brokerage', 'Car loan', '1500', '1,500', '400', 
 interface Props {
   rows: AssetRow[];
   rates: Record<string, number> | null;
-  shareMode: ShareMode;
+  shareMode: ShareMode | null;
   notice: Notice;
   copied: boolean;
   copyFailed: boolean;
@@ -123,7 +123,30 @@ describe('the share dialog', () => {
     assert.equal(radio('full').checked, true);
     assert.equal(radio('redacted').checked, false);
     assert.equal(radio('full').closest('label')?.textContent, 'Full versionAll asset details, values, and net worth');
-    assert.equal(radio('redacted').closest('label')?.textContent, 'Redacted versionOnly currency split % and share bands. No amounts or names.');
+    assert.equal(radio('redacted').closest('label')?.textContent, 'Amounts and names hiddenShows only each currency, its share in % and how large that share is.');
+  });
+
+  it('chooses nothing for the sender: no preview, and "Copy link" asks for the choice, shows where, and copies nothing', () => {
+    const { calls, update } = open({ shareMode: null });
+    assert.equal(radio('full').checked, false);
+    assert.equal(radio('redacted').checked, false);
+    assert.equal(all('.mcnw-modalPreviewBody .mcnw-results').length, 0);
+    assert.equal(one('.mcnw-modalPreviewBody').textContent, 'The preview appears here once you choose.');
+    assert.equal(one('.mcnw-modalPreviewTitle').textContent, 'Recipient preview');
+    const copy = one('[data-attr="mcnw-share-copy"]');
+    const said = () => document.getElementById(copy.getAttribute('aria-describedby') ?? '')?.textContent;
+    assert.equal(said(), 'Choose one to see the preview and copy the link.');
+    assert.equal(copy.getAttribute('aria-disabled'), null);
+    fireEvent.click(copy);
+    assert.equal(calls.copies, 0);
+    assert.equal(said(), 'Choose what to share first.');
+    assert.equal(one('.mcnw-modalChoose').className, 'mcnw-modalChoose is-asked');
+    assert.ok(document.activeElement === radio('full'));
+    update({ shareMode: 'full' });
+    assert.equal(document.querySelectorAll('.mcnw-modalChoose').length, 0);
+    assert.equal(copy.getAttribute('aria-describedby'), null);
+    fireEvent.click(copy);
+    assert.equal(calls.copies, 1);
   });
 
   it('passes each choice of link to the page', () => {
@@ -317,7 +340,7 @@ describe('the share dialog', () => {
   it('refuses a redacted link while an amount cannot be read, says why, and goes to the row', () => {
     const rows = [own('1500', 'EUR', 'Flat deposit'), own('12k', 'USD', 'Brokerage'), owe('5O0', 'JPY', 'Car loan')];
     const { calls } = open({ rows, shareMode: 'redacted' });
-    const why = 'Cannot create a redacted link: 2 rows have amounts that could not be read.';
+    const why = 'Cannot create a link with amounts hidden: 2 rows have amounts that could not be read.';
     assert.equal(one('.mcnw-modalRefusal p').textContent, why);
     const refusalId = one('.mcnw-modalRefusal p').id;
     assert.equal(copyButton().getAttribute('aria-disabled'), 'true');
@@ -334,7 +357,7 @@ describe('the share dialog', () => {
 
   it('one unreadable row is said in the singular', () => {
     open({ rows: [own('1500'), own('abc', 'USD')], shareMode: 'redacted' });
-    assert.equal(one('.mcnw-modalRefusal p').textContent, 'Cannot create a redacted link: 1 row has an amount that could not be read.');
+    assert.equal(one('.mcnw-modalRefusal p').textContent, 'Cannot create a link with amounts hidden: 1 row has an amount that could not be read.');
   });
 
   it('a refusal is said in each of a language’s plural forms (Czech: one, few, many)', () => {
@@ -350,7 +373,7 @@ describe('the share dialog', () => {
   it('refuses a redacted link while an exchange rate is missing, and goes to the first row in that currency', () => {
     const rows = [own('1500', 'EUR'), own('', 'JPY'), own('3000', 'JPY'), own('400', 'USD')];
     const { calls } = open({ rows, rates: { EUR: 1, USD: 2 }, shareMode: 'redacted' });
-    const why = 'Cannot create a redacted link: a current exchange rate is missing for at least one currency.';
+    const why = 'Cannot create a link with amounts hidden: a current exchange rate is missing for at least one currency.';
     assert.equal(one('.mcnw-modalRefusal p').textContent, why);
     fireEvent.click(screen.getByRole('button', { name: 'Go to the row' }));
     assert.deepEqual(calls.rows, [2]);
@@ -361,10 +384,10 @@ describe('the share dialog', () => {
   it('says a change in the reason for a refusal, and nothing once the full link is chosen', () => {
     const { update } = open({ rows: [own('1500'), own('x', 'USD')], shareMode: 'redacted' });
     clock.pass(60);
-    assert.equal(status(), 'Cannot create a redacted link: 1 row has an amount that could not be read.');
+    assert.equal(status(), 'Cannot create a link with amounts hidden: 1 row has an amount that could not be read.');
     update({ rows: [own('1500'), own('400', 'USD')], rates: { EUR: 1 } });
     clock.pass(60);
-    assert.equal(status(), 'Cannot create a redacted link: a current exchange rate is missing for at least one currency.');
+    assert.equal(status(), 'Cannot create a link with amounts hidden: a current exchange rate is missing for at least one currency.');
     update({ shareMode: 'full' });
     clock.pass(60);
     assert.equal(status(), '');
@@ -378,7 +401,7 @@ describe('the share dialog', () => {
     assert.equal(status(), 'Link copied to clipboard');
     rates.update({ shareMode: 'redacted' });
     clock.pass(60);
-    assert.equal(status(), 'Cannot create a redacted link: a current exchange rate is missing for at least one currency.');
+    assert.equal(status(), 'Cannot create a link with amounts hidden: a current exchange rate is missing for at least one currency.');
   });
 
   it('says a refusal for an unreadable amount after a second copy too', () => {
@@ -387,7 +410,7 @@ describe('the share dialog', () => {
     assert.equal(status(), 'Link copied to clipboard');
     update({ shareMode: 'redacted' });
     clock.pass(60);
-    assert.equal(status(), 'Cannot create a redacted link: 1 row has an amount that could not be read.');
+    assert.equal(status(), 'Cannot create a link with amounts hidden: 1 row has an amount that could not be read.');
   });
 
   it('never refuses the full link, and offers no way to a row when the page gives none', () => {

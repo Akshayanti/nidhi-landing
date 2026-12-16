@@ -65,7 +65,7 @@ describe('a row of the table', () => {
     assert.equal(currencyBox().value, 'USD');
     assert.equal(typeBox().value, 'asset');
     assert.equal(screen.getByRole('button').getAttribute('aria-label'), 'Remove row 2');
-    assert.equal(screen.getByRole('button').getAttribute('title'), island.row.removeTitle);
+    assert.equal(screen.getByRole('button').textContent, island.row.removeTitle);
     // Every label points at its own box.
     const ids = [nameBox(), valueBox(), currencyBox(), typeBox()].map((box) => box.id);
     assert.equal(new Set(ids).size, 4);

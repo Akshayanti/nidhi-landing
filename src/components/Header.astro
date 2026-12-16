@@ -301,7 +301,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   .logo-tagline {
     font-size: var(--text-ui);
     line-height: 1.15;
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   .tagline-strip { display: none; }
@@ -321,7 +321,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       text-align: center;
       font-size: var(--text-small);
       line-height: 1.3;
-      color: var(--color-teal);
+      color: var(--color-teal-text);
       background: var(--color-bg-white);
       border-bottom: 1px solid var(--color-border-light);
     }
@@ -349,8 +349,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     display: flex;
     align-items: center;
     gap: 4px;
-    /* 24px tall at least: WCAG 2.2 minimum target size. */
-    min-height: 24px;
+    min-height: 44px;
   }
 
   .nav-dropdownCaret {
@@ -371,7 +370,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     background: var(--color-bg-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     list-style: none;
     padding: var(--space-1) 0;
     min-width: 220px;
@@ -379,7 +378,9 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   }
 
   .nav-dropdownMenu a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 10px 16px;
     font-family: var(--font-heading);
     font-weight: 600;
@@ -416,13 +417,12 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--text-small);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
     text-decoration: none;
     transition: color var(--motion-standard) var(--motion-ease);
     white-space: nowrap;
   }
+  a.nav-link { display: inline-flex; align-items: center; min-height: 44px; }
 
   .nav-link:hover,
   .nav-link.active {
@@ -524,7 +524,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       overscroll-behavior: contain;
       background: var(--color-bg-white);
       border-bottom: 1px solid var(--color-border);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
     }
 
     .nav-sheetInner {
@@ -539,8 +539,6 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       font-family: var(--font-heading);
       font-size: var(--text-caption);
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--color-text-muted);
     }
 
@@ -587,7 +585,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     .nav-sheetSub > summary::after {
       content: '+' / '';
       font-size: var(--text-lg);
-      color: var(--color-teal);
+      color: var(--color-teal-text);
     }
 
     .nav-sheetSub[open] > summary::after { content: '\2212' / ''; }
@@ -648,7 +646,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 
     .nav-contactTile--mail .nav-contactIcon {
       background: color-mix(in srgb, var(--color-teal) 16%, var(--color-bg-white));
-      color: var(--color-teal);
+      color: var(--color-teal-text);
     }
 
     /* Instagram's own gradient, so the tile reads as Instagram at a glance. */
