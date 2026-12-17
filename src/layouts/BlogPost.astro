@@ -86,6 +86,8 @@ const indexItems = takeaways.length > 0 && takeaways.every((t) => typeof t !== '
   : [];
 
 const dateStr = formatEnglishDate(pubDate);
+// Each day a correction was made, once, oldest first.
+const correctedOn = [...new Set(corrections.map((c) => c.date.getTime()))].sort((a, b) => a - b).map((t) => new Date(t));
 // Surface "Updated <date>" only when the updated date is meaningfully later
 // than the publish date (more than seven days). This avoids noisy "updated"
 // labels for fixes made within the publication window, while letting genuine
