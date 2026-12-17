@@ -26,8 +26,8 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
-    date: 'Dec 18, 2026',
-    iso: '2026-12-18',
+    date: 'Dec 17, 2026',
+    iso: '2026-12-17',
     material: true,
     summary: 'The free tools can bring back what you just removed or reset. What was cleared is kept only in the open page\'s memory for that, and is never stored or sent. Six click labels are new.',
     details: [

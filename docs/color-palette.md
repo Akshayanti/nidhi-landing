@@ -4,7 +4,7 @@
 
 > 6 level-identity pairs + 10-pair extended palette. All pairs share the same hue identity across light/dark modes. Every color meets WCAG AAA (≥ 8:1) on its respective background, with one deliberate exception: the dark-mode teal used for accents, charts and the Discovery level (`#26A69A`, AA at 5.6:1), never for words. See "Dark mode: lightness, not just hue" below.
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-17
 
 **One copy for both repos.** This file is nidhi's brand and colour guide for the site (this repo) and for the planner (`NetWorthAndExpenses`). The planner's `docs/brand/color-palette.md` points here; change the guide here, never there. The shared rules come first; then how each codebase implements them, and where the two differ today.
 
@@ -131,7 +131,7 @@ On dark surfaces the pastel teal-dark (`#80CBC4`, L* 77), cyan-dark (`#80DEEA`, 
 
 Dark mode therefore uses `--palette-teal-mid-dark` (`#26A69A`, L* 62) for `--color-teal`, `--level-discovery` and `--chart-usd`: 17 L* below blue-dark, so the pair stays apart when dimmed and desaturated. It is 5.6:1 on the card (`#191E26`), so it passes AA but not the 8:1 asked of words, and words have a teal of their own (below). The logo accent dot keeps `#80CBC4` (brand mark, non-text).
 
-**Words in teal take `--color-teal-text`; lines, icons, rings and chart series take `--color-teal`** (2026-12-18, #1017, replacing #414).
+**Words in teal take `--color-teal-text`; lines, icons, rings and chart series take `--color-teal`** (2026-12-17, #1017, replacing #414).
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
@@ -597,7 +597,7 @@ Recorded so neither codebase is "corrected" to the other by accident. Bringing t
 | What | Site (`global.css`, `palette.ts`) | Planner (`colorPalette.ts`, `theme.ts`) |
 |------|-----------------------------------|------------------------------------------|
 | Dark-mode teal | `#90D8D0` for words, `#26A69A` for graphics (see "Dark mode: lightness, not just hue") | `#80CBC4` palette teal-dark for both |
-| Neutrals, teal words, shadows and button sides of 2026-12-18 | The values above | Not yet: the planner follows with its own change |
+| Neutrals, teal words, shadows and button sides of 2026-12-17 | The values above | Not yet: the planner follows with its own change |
 | Dark-mode Discovery level | `#26A69A` | `#80DEEA` (the planner shows no level badges today) |
 | Dark-mode amber (slot 3; the planner's warning colour) | `#FFCC80` | `#FFCA28` |
 | Chart series | 11 slots with markers and line styles (`--chart-N`, see "Chart series, risk scale and figure inks") | 20-pair extended palette in tiered cycles |
