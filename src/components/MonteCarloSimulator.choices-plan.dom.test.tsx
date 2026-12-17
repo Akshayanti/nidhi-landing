@@ -66,7 +66,13 @@ describe('the choices: withdrawals, a currency and reset', () => {
     assert.equal((screen.getByLabelText(island.fields.start) as HTMLInputElement).value, '50000');
     assert.equal((screen.getByLabelText(island.fields.currency) as HTMLSelectElement).value, 'GBP');
     assert.equal(screen.getByRole('button', { name: island.settings.toggle }).getAttribute('aria-expanded'), 'false');
-    assert.equal(one('.ifc-example').textContent, island.example);
+    assert.equal(one('.ifc-formHead .tool-undo span').textContent, island.actions.resetSaid);
     assert.ok(text('.mcs-cardValue')[1].startsWith('£'));
+    // Undo brings the plan back, its currency too.
+    await user.click(one('.ifc-formHead .tool-undo button'));
+    await settle();
+    assert.equal((screen.getByLabelText(island.fields.start) as HTMLInputElement).value, '20000');
+    assert.equal((screen.getByLabelText(island.fields.currency) as HTMLSelectElement).value, 'USD');
+    assert.deepEqual(events.at(-1), ['free_monte_carlo_reset', undefined]);
   });
 });

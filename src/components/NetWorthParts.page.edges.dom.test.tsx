@@ -128,6 +128,7 @@ describe('the net worth calculator on its page: the edges', () => {
     fillRow(1, { value: '2000' });
     await answer(EUR_RATES);
     fireEvent.click(shareButton());
+    fireEvent.click(one('input[name="shareMode"][value="full"]'));
     for (const kind of ['full', 'redacted']) {
       if (kind === 'redacted') {
         fireEvent.click(redacted());
@@ -160,6 +161,7 @@ describe('the net worth calculator on its page: the edges', () => {
       fillRow(3, { value: '300', currency: 'CHF' });
       await answer(EUR_RATES);
       fireEvent.click(shareButton());
+      fireEvent.click(one('input[name="shareMode"][value="full"]'));
       fireEvent.click(copyButton());
       await turn();
       clock.pass(60);

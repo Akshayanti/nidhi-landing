@@ -117,6 +117,43 @@
 .lc-exampleRow:not(:empty) {
   padding-top: var(--space-6);
 }
+/* "Offer removed. Undo", in the removed card's own place in the grid. */
+.lc-undoCard {
+  align-self: start;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+/* What was just removed, and the button that brings it back (#1018). The words
+   and the button are there at once; only the line beside them fades in. */
+.tool-undo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+  padding-left: var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+/* After a Reset it stands where the example note does, Reset at its right. */
+.ifc-formHead > .tool-undo,
+.iop-formHead > .tool-undo { flex: 1 1 14rem; }
+.lc-resetBtn { margin-left: auto; }
+.tool-undo::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--color-teal);
+  animation: motion-fadeIn var(--motion-quick) var(--motion-ease);
+}
+
 /* A link that did not arrive whole: one sentence and one button, in place of
    the tool (#820). The button is as wide as its words, and wraps. */
 .lc-linkDamaged {
@@ -153,7 +190,7 @@
   cursor: pointer;
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
 }
 
 .lc-select:hover {
@@ -352,37 +389,17 @@
 /* Remove-vendor button (small × in card header).
    Pushed to the far right with margin-left:auto so it sits opposite the
    "Vendor A" badge. */
+/* The word, not a cross (#1017): it says what it does and needs no hover. */
 .lc-cardRemove {
   margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* WCAG 2.5.8: 44x44 minimum target. */
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  --btn-ink: var(--color-text-secondary);
+  font-size: var(--text-small);
+  flex: none;
+  white-space: nowrap;
 }
-
-.lc-cardRemove:hover,
-.lc-cardRemove:focus-visible {
-  background: var(--color-bg);
-  color: var(--color-danger);
-  border-color: var(--color-danger);
-  outline: none;
-}
-
-.lc-cardRemove:focus-visible {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
-}
+/* Under about 8em of room the title keeps the line and the button takes the next. */
+.lc-cardHeader > .lc-cardBadge { flex: 1 1 8em; }
+.lc-cardRemove:hover { --btn-ink: var(--color-danger-ink); }
 
 /* Add-vendor slot: a dashed-border card-shaped button rendered as the
    last grid cell. We mirror the basic card geometry (radius, padding,
@@ -408,7 +425,7 @@
   cursor: pointer;
   color: var(--color-text-secondary);
   font-family: var(--font-heading);
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease);
 }
 
 .lc-cardAdd:hover,
@@ -479,7 +496,7 @@
   border-radius: var(--radius-md);
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
 }
 
 .lc-input:hover {
@@ -526,7 +543,7 @@
   font-size: var(--text-small);
   color: var(--color-text-secondary);
   background: var(--color-bg-white);
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
   text-align: center;
 }
 
@@ -597,7 +614,7 @@
    required input. Hidden from screen readers via aria-hidden in JSX;
    the input itself carries aria-required="true". */
 .lc-required {
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   font-weight: 700;
   margin-left: 2px;
 }
@@ -792,7 +809,7 @@ legend.lc-fieldLabel--required {
   font-weight: 500;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
 }
 
 .lc-tab:hover {
@@ -911,7 +928,6 @@ legend.lc-fieldLabel--required {
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
   line-height: 1.55;
-  max-width: none;
   text-align: left;
 }
 
@@ -952,8 +968,6 @@ legend.lc-fieldLabel--required {
 .lc-resultListPrimary .lc-resultLabel {
   font-size: var(--text-caption);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .lc-resultListPrimary .lc-resultValue {
@@ -1136,7 +1150,7 @@ legend.lc-fieldLabel--required {
 
 .lc-error {
   font-size: var(--text-small);
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   background: color-mix(in srgb, var(--color-danger) 10%, transparent);
   border-left: 3px solid var(--color-danger);
   padding: var(--space-2) var(--space-3);
@@ -1270,7 +1284,7 @@ legend.lc-fieldLabel--required {
 }
 
 .lc-deltaCost {
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   font-weight: 600;
 }
 
@@ -1291,7 +1305,7 @@ legend.lc-fieldLabel--required {
 }
 
 .lc-chartGrid {
-  stroke: var(--color-border-light);
+  stroke: var(--chart-grid);
   stroke-width: 1;
 }
 
@@ -1357,8 +1371,6 @@ legend.lc-fieldLabel--required {
   font-family: var(--font-heading);
   font-size: var(--chart-fs, 14px);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .lc-splitEyebrowInterest {
@@ -1427,7 +1439,6 @@ legend.lc-fieldLabel--required {
   .lc-select,
   .lc-input,
   .lc-modeOption,
-  .lc-cardRemove,
   .lc-tab {
     transition: none;
   }
@@ -1443,7 +1454,6 @@ legend.lc-fieldLabel--required {
   .mcnw-addBtn,
   .mcnw-csvBtn,
   .mcnw-downloadBtn,
-  .mcnw-removeBtn,
   .mcnw-retryBtn,
   .mcnw-modalCheck,
   .mcnw-modalCancelBtn,
@@ -1775,7 +1785,7 @@ legend.lc-fieldLabel--required {
   cursor: pointer;
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
 }
 
 .mcnw-selectSm {
@@ -1932,7 +1942,7 @@ legend.lc-fieldLabel--required {
   border-radius: var(--radius-md);
   margin-bottom: 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease);
 }
 
 .mcnw-modalCheck:hover {
@@ -2039,8 +2049,6 @@ legend.lc-fieldLabel--required {
   font-weight: 600;
   color: var(--color-text-secondary);
   font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .mcnw-modalAssetTable td {
@@ -2180,7 +2188,7 @@ legend.lc-fieldLabel--required {
   border-radius: var(--radius-md);
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
 }
 
 .mcnw-input:hover {
@@ -2232,7 +2240,7 @@ legend.lc-fieldLabel--required {
   margin-top: 4px;
   font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
 }
 
 /* With the sentence under it the amount cell is taller than its row: the
@@ -2246,7 +2254,7 @@ legend.lc-fieldLabel--required {
   margin: 0;
   font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
 }
 
 /* Never display: none: a live region out of the tree is not heard when it fills. */
@@ -2275,7 +2283,7 @@ legend.lc-fieldLabel--required {
 
 .mcnw-tableRow {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1fr 1fr 40px;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 5.5rem;
   gap: var(--space-2);
   align-items: center;
   padding: var(--space-2) 0;
@@ -2286,10 +2294,18 @@ legend.lc-fieldLabel--required {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--text-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-text-muted);
   padding-bottom: var(--space-2);
+}
+
+/* "Row removed. Undo", in the removed row's own place. Both classes, so the
+   phone layout's two columns further down do not win. */
+.mcnw-tableRow.mcnw-undoRow { grid-template-columns: minmax(0, 1fr); }
+/* A row or an offer's heading that takes the focus shows the site's ring. */
+.mcnw-assetRow:focus-visible,
+.lc-cardBadge:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 /* Table footer */
@@ -2303,29 +2319,12 @@ legend.lc-fieldLabel--required {
 
 
 .mcnw-removeBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-control-edge);
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  --btn-ink: var(--color-text-secondary);
+  font-size: var(--text-small);
+  padding-inline: var(--space-2);
+  white-space: nowrap;
 }
-
-.mcnw-removeBtn:hover,
-.mcnw-removeBtn:focus-visible {
-  background: var(--color-bg);
-  color: var(--color-danger);
-  border-color: var(--color-danger);
-  outline: 2px solid var(--color-danger);
-}
+.mcnw-removeBtn:hover { --btn-ink: var(--color-danger-ink); }
 
 /* CSV confirm */
 .mcnw-csvConfirm {
@@ -2469,8 +2468,6 @@ legend.lc-fieldLabel--required {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--text-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-text-muted);
   margin-bottom: var(--space-1);
 }
@@ -2642,7 +2639,7 @@ legend.lc-fieldLabel--required {
 /* The marker drawn on a slice, in the ink that reads on that slice. */
 .mcnw-sliceMark {
   pointer-events: none;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease);
 }
 
 .mcnw-legendCode {
@@ -2700,8 +2697,6 @@ legend.lc-fieldLabel--required {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--text-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   /* Every risk fill is 7:1 or more against this ink, in both themes. */
   color: var(--risk-on);
   padding: 3px 8px;
@@ -2737,7 +2732,8 @@ legend.lc-fieldLabel--required {
   text-wrap: pretty;
 }
 
-@media (max-width: 700px) {
+/* 700px at the usual text size; in em, so a larger one gets the cards sooner. */
+@media (max-width: 43.75em) {
   /* Each row is a small card with its boxes named. */
   .mcnw-tableRow {
     grid-template-columns: 1fr 1fr;
@@ -3282,7 +3278,7 @@ legend.lc-fieldLabel--required {
     border-left: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-sm);
     background: var(--color-bg);
-    transition: opacity 0.2s ease;
+    transition: opacity var(--motion-standard) var(--motion-ease);
   }
   .mcs-quick--busy {
     opacity: 0.55;
@@ -3338,8 +3334,6 @@ legend.lc-fieldLabel--required {
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--text-caption);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
   .mcs-cardValue {
     font-size: var(--text-base);
@@ -3473,7 +3467,7 @@ legend.lc-fieldLabel--required {
   box-shadow: var(--shadow-lg);
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity var(--motion-quick) var(--motion-ease);
   z-index: var(--z-sticky);
   pointer-events: none;
 }
@@ -3523,7 +3517,7 @@ legend.lc-fieldLabel--required {
 .mcs-results--busy .mcs-figure,
 .mcs-results--busy .mcs-lasted {
   opacity: 0.55;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--motion-standard) var(--motion-ease);
 }
 @media (max-width: 800px) {
   .mcs-grid--assumptions {
@@ -3582,11 +3576,11 @@ legend.lc-fieldLabel--required {
   font-weight: 600;
 }
 .mcs-chart .mcs-grid {
-  stroke: var(--color-border);
+  stroke: var(--chart-grid);
   stroke-width: 1;
 }
 .mcs-chart .mcs-gridMinor {
-  stroke: var(--color-border);
+  stroke: var(--chart-grid);
   stroke-width: 1;
   stroke-dasharray: 2 5;
   opacity: 0.7;
@@ -3693,7 +3687,7 @@ legend.lc-fieldLabel--required {
 .chart-readoutTag {
   font-weight: 600;
   font-size: var(--text-caption);
-  color: var(--color-teal);
+  color: var(--color-teal-text);
 }
 .chart-readout dl {
   margin: 0;
@@ -3926,11 +3920,11 @@ legend.lc-fieldLabel--required {
   fill: color-mix(in srgb, var(--color-deep-blue) 3%, transparent);
 }
 .lc-chart .lc-chartGrid {
-  stroke: var(--color-border);
+  stroke: var(--chart-grid);
   stroke-width: 1;
 }
 .lc-gridMinor {
-  stroke: var(--color-border);
+  stroke: var(--chart-grid);
   stroke-width: 1;
   stroke-dasharray: 2 5;
   opacity: 0.7;
@@ -4004,7 +3998,7 @@ legend.lc-fieldLabel--required {
   stroke: var(--color-bg-white);
   stroke-width: 2;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease);
 }
 .mcnw-slice--dim {
   opacity: 0.35;
@@ -4311,7 +4305,7 @@ button.mcnw-legendItem:focus-visible {
 .ifc-error {
   font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
 }
 .ifc-inputWrap {
   position: relative;
@@ -4444,7 +4438,7 @@ button.mcnw-legendItem:focus-visible {
   color: var(--color-text-secondary);
 }
 .ifc-note--warn {
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
 }
 .ifc-linkBtn {
   align-self: flex-start;
@@ -4489,7 +4483,7 @@ button.mcnw-legendItem:focus-visible {
   font-weight: 600;
 }
 .ifc-gridLine {
-  stroke: var(--color-border);
+  stroke: var(--chart-grid);
   stroke-width: 1;
   stroke-dasharray: 3 4;
 }
@@ -4932,7 +4926,6 @@ button.mcnw-legendItem:focus-visible {
   .tool-reportKicker {
     margin: 0;
     font-size: 9pt;
-    text-transform: uppercase;
   }
   /* Spacing letters apart breaks Devanagari's joined forms. */
   .tool-reportKicker:not(:lang(hi), :lang(mr)) {
@@ -5170,7 +5163,10 @@ button.mcnw-legendItem:focus-visible {
   gap: var(--space-2);
   min-width: 0;
 }
-.iop-section + .iop-section {
+/* A group starts with the same line and space whether a group or the fold of
+   taxes and fees stands before it. */
+.iop-section + .iop-section,
+.iop-formHead + .iop-section {
   border-top: 1px solid var(--color-border-light);
   padding-top: var(--space-4);
 }
@@ -5674,7 +5670,7 @@ body .toolp-faqQ[class] {
 .mcnw-rowError {
   font-size: var(--text-base);
   line-height: 1.6;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   background: none;
   border: 0;
   border-radius: 0;
@@ -5804,3 +5800,39 @@ button.mcnw-legendItem > .mcnw-legendAmount {
     outline: 1px solid CanvasText;
   }
 }
+
+/* The reading measure in the tools (#1017): notes, answers and methods ran to
+   94 to 112 characters a line on a laptop. */
+:is(.toolp-faqA, .toolp-faqA p, .mcs-hint, .mcs-note, .ifc-hint, .ifc-note, .ifc-method p, .ifc-method li, .iop-note, .mcnw-disclaimer, .lc-disclaimer, .lc-method p, .lc-method li) {
+  max-width: 58ch; /* as the reading pages whose text is set smaller */
+}
+.mcnw-modalAssetTable .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Done: a tick beside the word, and it stays as long as the word does. It
+   swells once, for a sixth of a second, and never again. Not with reduced
+   motion: the tick and the word say it all. Drawn here, so nothing reads it
+   out, and its room is kept beforehand (#1017). */
+.tool-swapLabel.is-swapped > :first-child::before,
+.tool-swapLabel:not(.is-swapped) > .tool-swapLabel__ghost::before {
+  content: '\2713';
+  content: '\2713' / '';
+  display: inline-block;
+  margin-right: 0.35em;
+}
+.tool-swapLabel.is-swapped > :first-child::before { animation: tool-tickPulse 160ms var(--motion-ease) 1; }
+@keyframes tool-tickPulse {
+  50% { transform: scale(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-swapLabel.is-swapped > :first-child::before { animation: none; }
+}
+.mcnw-modalChoose.is-asked { color: var(--color-danger-ink); font-weight: 600; }
+.mcnw-modalChoose {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* At a large text size "Undo" breaks with a hyphen, not bare. */
+.tool-undo .btn { hyphens: auto; }

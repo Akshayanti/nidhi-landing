@@ -104,9 +104,9 @@ function CompassIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-function CheckIcon() {
+function CheckIcon({ fresh }: { fresh: boolean }) {
   return (
-    <svg className="lp-checkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={`lp-checkIcon${fresh ? ' lp-checkIcon--new' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="20 6 9 17 4 12" />
     </svg>
   );
@@ -121,15 +121,17 @@ interface ReadToggleProps {
 }
 
 function ReadToggle({ isRead, onToggle, label }: ReadToggleProps) {
+  // Pressed on this page: only then does the tick fade in.
+  const [pressed, setPressed] = useState(false);
   return (
     <button
       className={`lp-readToggle ${isRead ? 'lp-readToggleActive' : ''}`}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggle(); }}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPressed(true); onToggle(); }}
       aria-pressed={isRead}
       aria-label={label}
       title={label}
     >
-      {isRead && <CheckIcon />}
+      {isRead && <CheckIcon fresh={pressed} />}
     </button>
   );
 }

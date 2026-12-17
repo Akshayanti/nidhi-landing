@@ -44,7 +44,7 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { investOrPayOffSheets, type ShownComparison } from '../utils/invest-or-pay-off/export.ts';
 import { investOrPayOffReport } from '../utils/invest-or-pay-off/report.ts';
 import type { CountryOption } from './InflationCalculator.tsx';
-import { ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ===========================================================================
 // Copy
@@ -347,14 +347,6 @@ export default function InvestOrPayOff({
     track('free_invest_or_pay_off_share_copied');
   }
 
-  function reset() {
-    const blank = toForm(start, numberLocale);
-    setForm(blank);
-    setSettled(start);
-    setSettledForm(blank);
-    setMoreOpen(false);
-    track('free_invest_or_pay_off_reset');
-  }
 
   // A true minus sign. On the page each amount is drawn as one unit that never
   // breaks (Amounts.tsx): the sign alone does not hold "−" to "€1,520".
@@ -436,6 +428,23 @@ export default function InvestOrPayOff({
   const moreStatus = inUse.length === 0 ? strings.more.none : t(strings.more.inUse, { list: inUse.map((k) => strings.more[k]).join(', ') });
   // The starting figures are an example until one of them is changed.
   const pristine = !hasErrors && isPristineState(toState(form, settled, numberLocale), defaultCurrency, defaultCountry);
+  const resetUndo = useResetUndo<{ form: typeof form; settled: ToolState; settledForm: typeof form; moreOpen: boolean }>(
+    [form],
+    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone },
+    (was) => { setForm(was.form); setSettled(was.settled); setSettledForm(was.settledForm); setMoreOpen(was.moreOpen); },
+  );
+
+  function reset() {
+    track('free_invest_or_pay_off_reset');
+    setMoreOpen(false);
+    // Nothing to clear: the figures an earlier Reset kept stay.
+    if (pristine) return;
+    const blank = toForm(start, numberLocale);
+    resetUndo.keep({ form, settled, settledForm, moreOpen }, [blank]);
+    setForm(blank);
+    setSettled(start);
+    setSettledForm(blank);
+  }
 
   const toolReady = useToolReady();
   // The example note goes at the first key, and the fold's status line hides
@@ -446,13 +455,14 @@ export default function InvestOrPayOff({
     <AmountLocaleContext.Provider value={amountLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="ifc-root iop-root" {...heldUntilReady(toolReady)}>
+    <div className="ifc-root iop-root" data-tool-root {...heldUntilReady(toolReady)}>
       <form className="ifc-form ph-no-capture" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         <div className="iop-formHead" ref={exampleRow}>
-          <p className="iop-example">{pristine ? strings.example : ''}</p>
-          <button type="button" className="btn btn--quiet iop-reset" onClick={reset}>
+          {resetUndo.line ?? <p className="iop-example">{pristine ? strings.example : ''}</p>}
+          <button type="button" className="btn btn--quiet iop-reset" onClick={reset} {...resetUndo.button}>
             {strings.actions.reset}
           </button>
+          {resetUndo.said}
         </div>
         <fieldset className="iop-section">
           <legend className="iop-legend">{strings.sections.debt}</legend>

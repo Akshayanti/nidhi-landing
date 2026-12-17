@@ -17,3 +17,4 @@ Decisions that affect what I call a finding. Verify the date-stamped ones still 
 - **Stephanie signs off every frontend PR** before merge (CLAUDE.md). Blocking findings are fixed in the same PR; the verdict line is SIGN OFF or OBJECT.
 
 Related: [[review-method]], [[tool-specifics]].
+- **Dec 16, 2026 (owner)**: the tick after copying keeps its one short pulse; sharing stands only at the end of a lesson; the lesson's opening list is called "Summary". What is agreed for the site and the planner is in `docs/interface-rules.md`: read it first in every review, on either side.

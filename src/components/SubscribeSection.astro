@@ -78,7 +78,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
               type="email"
               enterkeyhint="send"
               name="email"
-              placeholder={t.emailPlaceholder}
               required
               autocomplete="email"
               class="subscribe-input"
@@ -156,7 +155,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
               type="email"
               enterkeyhint="send"
               name="email"
-              placeholder={t.emailPlaceholder}
               required
               autocomplete="email"
               class="subscribe-input"
@@ -655,7 +653,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     .subscribe-input { flex: 1 1 8rem; }
     .subscribe-input-group > .subscribe-button { max-width: 100%; }
   }
-  .subscribe-input::placeholder { color: var(--color-text-muted); font-size: min(1em, 17.5vw); } /* whole at 400% text on a 320px phone (#641) */
   .subscribe-input:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 0; }
   /* The field is white in the light theme: the ring stands off it by 2px. */
   .subscribe--full .subscribe-input:focus-visible { outline-offset: 2px; }
@@ -686,6 +683,8 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe-confirm-change {
     background: none;
     border: none;
+    min-width: 44px;
+    min-height: 44px;
     padding: var(--space-2) 0;
     font: inherit;
     font-size: var(--text-small);
@@ -700,7 +699,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     margin: var(--space-2) 0 0;
     min-height: 1.2em;
   }
-  .subscribe-status--success { color: var(--color-teal); }
+  .subscribe-status--success { color: var(--color-teal-text); }
   /* The message in the text colour, at full contrast on the panel's tint
      (red text there was 5:1); the red stays as the edge beside it. */
   .subscribe-status--error {
@@ -845,7 +844,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     justify-content: center;
     border-radius: 50%;
     background: rgba(0, 150, 136, 0.15);
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   .subscribe-success-title {
@@ -881,7 +880,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     font: inherit;
     cursor: pointer;
   }
-  .subscribe-success-retry:hover { color: var(--color-teal); }
+  .subscribe-success-retry:hover { color: var(--color-teal-text); }
   .subscribe-success-retry:focus-visible {
     outline: 2px solid var(--color-teal);
     outline-offset: 2px;
@@ -985,7 +984,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     cursor: pointer;
   }
   .subscribe-dismissed-undo:hover {
-    color: var(--color-teal-dark);
+    color: var(--color-teal-text);
   }
   .subscribe-dismissed-undo:focus-visible {
     outline: 2px solid var(--color-teal);

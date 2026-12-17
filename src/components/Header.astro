@@ -301,7 +301,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   .logo-tagline {
     font-size: var(--text-ui);
     line-height: 1.15;
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   .tagline-strip { display: none; }
@@ -321,7 +321,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       text-align: center;
       font-size: var(--text-small);
       line-height: 1.3;
-      color: var(--color-teal);
+      color: var(--color-teal-text);
       background: var(--color-bg-white);
       border-bottom: 1px solid var(--color-border-light);
     }
@@ -349,13 +349,12 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     display: flex;
     align-items: center;
     gap: 4px;
-    /* 24px tall at least: WCAG 2.2 minimum target size. */
-    min-height: 24px;
+    min-height: 44px;
   }
 
   .nav-dropdownCaret {
     font-size: var(--text-caption);
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-standard) var(--motion-ease);
   }
 
   .nav-dropdown--open .nav-dropdownCaret {
@@ -371,7 +370,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     background: var(--color-bg-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     list-style: none;
     padding: var(--space-1) 0;
     min-width: 220px;
@@ -379,14 +378,16 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   }
 
   .nav-dropdownMenu a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 10px 16px;
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--text-small);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: background 0.1s ease, color 0.1s ease;
+    transition: background var(--motion-quick) var(--motion-ease), color var(--motion-quick) var(--motion-ease);
     white-space: nowrap;
   }
 
@@ -416,13 +417,12 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--text-small);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--motion-standard) var(--motion-ease);
     white-space: nowrap;
   }
+  a.nav-link { display: inline-flex; align-items: center; min-height: 44px; }
 
   .nav-link:hover,
   .nav-link.active {
@@ -460,8 +460,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     .nav-right { gap: 6px; }
   }
 
-  /* 361 to 380px is the tightest band: the pill shows its tag again. */
-  @media (max-width: 340px), (min-width: 361px) and (max-width: 380px) {
+  @media (max-width: 340px) {
     .nav-right { gap: 4px; }
   }
 
@@ -524,7 +523,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       overscroll-behavior: contain;
       background: var(--color-bg-white);
       border-bottom: 1px solid var(--color-border);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
     }
 
     .nav-sheetInner {
@@ -539,8 +538,6 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       font-family: var(--font-heading);
       font-size: var(--text-caption);
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--color-text-muted);
     }
 
@@ -587,7 +584,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     .nav-sheetSub > summary::after {
       content: '+' / '';
       font-size: var(--text-lg);
-      color: var(--color-teal);
+      color: var(--color-teal-text);
     }
 
     .nav-sheetSub[open] > summary::after { content: '\2212' / ''; }
@@ -604,12 +601,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       display: grid;
       gap: 10px;
       padding: 4px 0 8px;
-      animation: nav-contactIn 0.22s ease-out;
-    }
-
-    @keyframes nav-contactIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: none; }
+      animation: motion-fadeIn var(--motion-standard) var(--motion-ease);
     }
 
     .nav-sheetGroup a.nav-contactTile {
@@ -621,10 +613,11 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       border: 1px solid var(--color-border);
       border-radius: 14px;
       background: var(--color-bg);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color var(--motion-standard) var(--motion-ease);
     }
 
-    .nav-sheetGroup a.nav-contactTile:active { transform: scale(0.98); }
+    /* Pressed: the tile keeps its place and size, so it never moves under a finger. */
+    .nav-sheetGroup a.nav-contactTile:active { background: var(--color-bg-subtle); }
 
     .nav-contactTile--mail:hover,
     .nav-contactTile--mail:focus-visible { border-color: var(--color-teal); }
@@ -652,7 +645,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 
     .nav-contactTile--mail .nav-contactIcon {
       background: color-mix(in srgb, var(--color-teal) 16%, var(--color-bg-white));
-      color: var(--color-teal);
+      color: var(--color-teal-text);
     }
 
     /* Instagram's own gradient, so the tile reads as Instagram at a glance. */
@@ -700,7 +693,6 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     @media (prefers-reduced-motion: reduce) {
       .nav-contactTiles { animation: none; }
       .nav-sheetGroup a.nav-contactTile { transition: none; }
-      .nav-sheetGroup a.nav-contactTile:active { transform: none; }
     }
 
     .nav-sheetGroup a:focus-visible {

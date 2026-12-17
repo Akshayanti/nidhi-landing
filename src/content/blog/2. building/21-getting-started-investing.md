@@ -116,9 +116,8 @@ A simplified example:
 | March | €120 | €300 | 2.50 |
 | April | €90 | €300 | 3.33 |
 | **Total** | | **€1,200** | **12.58** |
-| **Average price paid** | | | **€95.36** |
 
-The simple average of the four prices was €97.50. Because a fixed amount buys more shares when the price is low, the average price paid, €95.36, sits below it. That is arithmetic, not an advantage over every alternative: whether it beat investing all €1,200 in January depends on how prices moved, and with a lump sum in hand, investing at once has more often come out ahead (see below).
+The simple average of the four prices was €97.50. Because a fixed amount buys more shares when the price is low, the average price paid, €95.36 a share, sits below it. That is arithmetic, not an advantage over every alternative: whether it beat investing all €1,200 in January depends on how prices moved, and with a lump sum in hand, investing at once has more often come out ahead (see below).
 
 DCA isn't mathematically optimal in every scenario. If markets only ever went up, investing a lump sum immediately would always win. But it solves a bigger problem. It removes timing decisions from your hands, which removes the temptation to wait, hesitate, or panic. Over a long career, "I actually invested" tends to matter far more than "I timed it perfectly."
 

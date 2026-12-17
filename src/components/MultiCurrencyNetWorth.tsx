@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CURRENCIES } from '../utils/shared/money.ts';
 import {
   aggregate,
@@ -44,6 +44,7 @@ import { netWorthSheets } from '../utils/multi-currency-net-worth/export.ts';
 import { netWorthReport } from '../utils/multi-currency-net-worth/report.ts';
 import { RatesError, httpErrorReason, ratesErrorReason, ratesRequestUrl } from '../utils/multi-currency-net-worth/rates.ts';
 import { SwapLabel, ToolExport, ToolReport } from './ToolExport.tsx';
+import { typedIn } from './typedText.ts';
 import { LocaleNumberInput, NumberLocaleContext } from './LocaleNumberInput.tsx';
 import { AmountLocaleContext, useMoney } from './useMoney.ts';
 import { longestAmount } from '../utils/shared/amountUnits.ts';
@@ -51,7 +52,7 @@ import { Amount, Amounts } from './Amounts.tsx';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, LinkField, NoticeRegion, ResultAnnouncement, type Notice, UnreadableContext, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, useLetGoOnLeave, useRetype, NoticeRegion, UndoLine, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -109,6 +110,21 @@ const RISK_COLORS: Record<string, string> = PALETTE_RISK_COLORS;
 // Main component
 // ---------------------------------------------------------------------------
 
+/** What Reset clears and its Undo brings back. Held in memory only. */
+interface Cleared {
+  rows: AssetRow[];
+  functionalCurrency: string;
+  exampleRows: AssetRow[];
+  isReadOnlyView: boolean;
+  sharedPositions: SharedPositionData[] | null;
+  sharedRedacted: boolean;
+  sharedUnreadable: number;
+  sharedInDoubt: boolean;
+  arrivedShared: boolean;
+  /** What the language switch was carrying: a received view keeps the link's own state. */
+  carried: string;
+}
+
 /**
  * `defaultCurrency` is the page's starting currency (TOOL_DEFAULT_CURRENCY in
  * src/utils/shared/toolState.ts, chosen by the page component for its
@@ -148,7 +164,7 @@ export default function MultiCurrencyNetWorth({
   // Which kind of shared link this view came from: a redacted one carries no amounts.
   const [sharedRedacted, setSharedRedacted] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
-  const [shareMode, setShareMode] = useState<ShareMode>('full');
+  const [shareMode, setShareMode] = useState<ShareMode | null>(null);
   // Stryker disable next-line BooleanLiteral: equivalent. Only the share dialog reads this, and opening the dialog (openShareModal) sets it false in the same update that shows it.
   const [copied, setCopied] = useState(false);
   // The browser would not copy (an in-app browser, a refused permission): the address is shown to copy by hand.
@@ -358,12 +374,25 @@ export default function MultiCurrencyNetWorth({
   // The row count as of the last Add, ahead of the redraw: two Adds handled
   // before the page draws again would both see the old `rows` (#826).
   const rowCount = useRef(rows.length);
+  // The row removed last, which Undo brings back. Held in memory only: never
+  // in a link, the address, storage or an event.
+  const [removed, setRemoved] = useState<Removed<AssetRow> | null>(null);
+  const afterDraw = useAfterDraw();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const rowAt = useCallback((index: number) => rootRef.current?.querySelectorAll<HTMLElement>('.mcnw-assetRow')[index], []);
+  const focusRow = (index: number) => {
+    const row = rowAt(index);
+    focusEntry(row, row?.querySelector('input'));
+  };
   useLayoutEffect(() => { rowCount.current = rows.length; }, [rows.length]);
   const addRow = useCallback(() => {
     if (rowCount.current >= MAX_ROWS) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'add')) leaveSharedView();
     rowCount.current += 1;
+    const added = rowCount.current - 1;
+    setRemoved(null);
+    afterDraw(() => focusRow(added));
     setRows((prev) => [
       ...prev,
       { name: '', value: '', currency: defaultCurrency, type: 'asset' as const },
@@ -371,15 +400,30 @@ export default function MultiCurrencyNetWorth({
     // The count is the ref's, not the updater's: StrictMode runs an updater
     // twice, never this callback.
     track('free_multi_currency_net_worth_asset_added', { count: rowCount.current });
-  }, [defaultCurrency, sharedRedacted, leaveSharedView]);
+  }, [defaultCurrency, sharedRedacted, leaveSharedView, afterDraw]);
+
+  const putBack = useRetype();
+  useLetGoOnLeave(() => setRemoved(null));
 
   const removeRow = useCallback((index: number) => {
     if (rows.length <= 1) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
+    const typed = rows.map((_, i) => typedIn(rowAt(i)));
+    putBack(rowAt, typed.filter((_, i) => i !== index));
+    setRemoved((last) => ({ entry: rows[index], typed: typed[index], index, n: (last?.n ?? 0) + 1 }));
     setRows((prev) => prev.filter((_, i) => i !== index));
     track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
-  }, [rows.length, sharedRedacted, leaveSharedView]);
+  }, [rows, sharedRedacted, leaveSharedView, putBack, rowAt]);
+
+  // Puts the row back where it was; what was changed in the others since stays.
+  const undoRemove = ({ entry, typed, index }: Removed<AssetRow>) => {
+    setRows((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
+    setRemoved(null);
+    const others = rows.map((_, i) => typedIn(rowAt(i)));
+    putBack(rowAt, [...others.slice(0, index), typed, ...others.slice(index)]);
+    afterDraw(() => focusRow(index));
+  };
 
   // ---- CSV upload ----
 
@@ -440,6 +484,7 @@ export default function MultiCurrencyNetWorth({
       : newRows;
     leaveSharedView();
     setRows(padded);
+    setRemoved(null);
     setCsvConfirmPending(null);
     // The lines that could not be read stay listed beside the rows that
     // were loaded: a file that was only partly read must not look whole.
@@ -474,11 +519,16 @@ export default function MultiCurrencyNetWorth({
     ? format(plural(numberLocale, unreadableRows, strings.table.withheldOne, strings.table.withheldFew, strings.table.withheldMany), { count: unreadableRows })
     : isReadOnlyView && sharedInDoubt ? strings.results.olderLink : null;
   const canShare = hasData && (withheld !== null || (result.hasRates !== 'none' && result.positions.length > 0));
+  // Which copy is the latest; a change of choice, opening and closing count too.
+  const copyTurn = useRef(0);
   const openShareModal = useCallback(() => {
     // Allow share when rates are 'full' or 'partial' but not 'none':
     // a partial share encodes what's known and the recipient sees the
     // same gap the sender saw.
     if (!canShare) return;
+    copyTurn.current += 1;
+    // Asked each time the dialog opens: full or hidden is never assumed.
+    setShareMode(null);
     setShareUrl('');
     setCopied(false);
     // Stryker disable next-line BooleanLiteral,CallExpression: equivalent, set true or left as it was. Read only while a copied address is shown, and there is none after this; every copy that shows one sets this again.
@@ -493,11 +543,16 @@ export default function MultiCurrencyNetWorth({
     // Stryker disable next-line StringLiteral: equivalent. A click runs only in a browser, where `window` is always there, so the guard never returns whatever it is compared with.
     if (typeof window === 'undefined') return;
     // Stryker disable next-line StringLiteral: equivalent. The guard never returns: where it would, the dialog works out the same refusal from the same rows, result and kind of link, and gives its copy button no handler (ShareModal).
-    if (shareMode === 'redacted' && redactedRefusal(rows, result)) return;
+    if (!shareMode || (shareMode === 'redacted' && redactedRefusal(rows, result))) return;
     const qs = encodeShared(rows, result.positions, functionalCurrency, shareMode);
     const url = `${window.location.origin}${window.location.pathname}?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=multi_currency_net_worth#${qs}`;
+    // A late answer says nothing once the other kind is chosen or the dialog is
+    // closed: it would put this link under the other choice.
+    copyTurn.current += 1;
+    const turn = copyTurn.current;
     try {
       await navigator.clipboard.writeText(url);
+      if (turn !== copyTurn.current) return;
       setShareUrl(url);
       setCopyFailed(false);
       setCopied(true);
@@ -506,6 +561,7 @@ export default function MultiCurrencyNetWorth({
       copiedTimer.current = window.setTimeout(() => setCopied(false), 2500);
       track('free_multi_currency_net_worth_share_copied', { mode: shareMode });
     } catch {
+      if (turn !== copyTurn.current) return;
       setShareUrl(url);
       setCopyFailed(true);
       setCopied(false);
@@ -513,9 +569,39 @@ export default function MultiCurrencyNetWorth({
     }
   }, [rows, result, functionalCurrency, shareMode, strings.toolbar.copiedLabel, strings.toolbar.copyPrompt]);
 
-  const reset = useCallback(() => {
-    setRows(makeDefaultRows(defaultCurrency));
-    setFunctionalCurrency(defaultCurrency);
+  const resetUndo = useResetUndo<Cleared>(
+    [rows, functionalCurrency],
+    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'mcnw-reset-undo' },
+    (was) => {
+      setRows(was.rows);
+      setFunctionalCurrency(was.functionalCurrency);
+      setExampleRows(was.exampleRows);
+      // A shared view comes back as it was received, banner and hidden amounts
+      // included, and so does what the language switch carries for it.
+      setIsReadOnlyView(was.isReadOnlyView);
+      setSharedPositions(was.sharedPositions);
+      setSharedRedacted(was.sharedRedacted);
+      setSharedUnreadable(was.sharedUnreadable);
+      setSharedInDoubt(was.sharedInDoubt);
+      setArrivedShared(was.arrivedShared);
+      if (was.isReadOnlyView) publishToolState(SHARED_STATE_GLOBAL, was.carried);
+    },
+  );
+  const reset = () => {
+    track('free_multi_currency_net_worth_reset');
+    // A removed row goes with everything else, also when the rest is empty.
+    setRemoved(null);
+    // With nothing entered only the messages go: Undo after an earlier Reset stays.
+    if (isReadOnlyView || !isPristineFullData(rows, functionalCurrency, defaultCurrency)) {
+      const blank = makeDefaultRows(defaultCurrency);
+      const carried = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
+      resetUndo.keep({
+        rows, functionalCurrency, exampleRows, isReadOnlyView, sharedPositions, sharedRedacted, sharedUnreadable, sharedInDoubt, arrivedShared,
+        carried: typeof carried === 'string' ? carried : '',
+      }, [blank, defaultCurrency]);
+      setRows(blank);
+      setFunctionalCurrency(defaultCurrency);
+    }
     leaveSharedView();
     // Nothing is being typed: the space a left banner kept can go.
     setArrivedShared(false);
@@ -526,8 +612,7 @@ export default function MultiCurrencyNetWorth({
     // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     setCsvOpen(false);
-    track('free_multi_currency_net_worth_reset');
-  }, [defaultCurrency, leaveSharedView]);
+  };
 
   // A row whose amount cannot be read is not counted as an item.
   const filledCount = rows.filter((r) => r.value.trim() !== '' && !isUnreadableAmount(r.value)).length;
@@ -566,7 +651,6 @@ export default function MultiCurrencyNetWorth({
   const exampleLeft = rows.filter((r) => exampleRows.some((e) => sameRow(e, r))).length;
   // Both example buttons remove themselves when pressed, which would drop
   // focus to the top of the page: it goes to the first row's name instead.
-  const rootRef = useRef<HTMLDivElement>(null);
   const focusFirstRow = () => {
     requestAnimationFrame(() => rootRef.current?.querySelector<HTMLInputElement>('.mcnw-cellName input')?.focus());
   };
@@ -584,11 +668,13 @@ export default function MultiCurrencyNetWorth({
     leaveSharedView();
     setExampleRows(filled);
     setRows(filled);
+    setRemoved(null);
     focusFirstRow();
   };
   const clearExample = () => {
     const kept = rows.filter((r) => !exampleRows.some((e) => sameRow(e, r)));
     setRows(kept.length > 0 ? kept : makeDefaultRows(defaultCurrency));
+    setRemoved(null);
     // Stryker disable next-line ArrayDeclaration: equivalent. The mutant's string matches no row (sameRow compares a row's fields, and a string has none), as an empty list matches none.
     setExampleRows([]);
     focusFirstRow();
@@ -603,6 +689,22 @@ export default function MultiCurrencyNetWorth({
     // After the dialog has handed focus back to what opened it.
     requestAnimationFrame(() => rootRef.current?.querySelectorAll<HTMLInputElement>('.mcnw-cellValue input')[index]?.focus());
   };
+  // The removed row's own place in the table, so the rows under it stay put on a wide screen.
+  const undoRow = (last: Removed<AssetRow>) => (
+    <div className="mcnw-tableRow mcnw-undoRow" role="row">
+      <div className="mcnw-tableCell" role="cell" aria-colspan={5}>
+        <UndoLine
+          key={last.n}
+          said={strings.row.removed}
+          label={exportStrings.undo}
+          dataAttr="mcnw-asset-undo"
+          onUndo={() => undoRemove(last)}
+        />
+      </div>
+    </div>
+  );
+  // The line after a Reset goes at the first key: the box being typed in stays put.
+  const toolbar = useSteadyAbove<HTMLDivElement>();
   const addLimitId = useId();
   // The save button is described by the line that says what its file is for (#964).
   const csvNoteId = useId();
@@ -613,7 +715,7 @@ export default function MultiCurrencyNetWorth({
     <AmountLocaleContext.Provider value={amountLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="mcnw-root" ref={rootRef} {...heldUntilReady(toolReady)}>
+    <div className="mcnw-root" data-tool-root ref={rootRef} {...heldUntilReady(toolReady)}>
       {arrivedRefused && (
         <div className={`mcnw-banner mcnw-bannerWarn${refused && untouched ? '' : ' mcnw-banner--left'}`} role="alert">
           <span>{arrivedRefused === 'old' ? strings.table.refusedOld : format(arrivedRefused === 'link' ? strings.table.refusedLink : strings.table.refusedTransfer, { max: MAX_ROWS })}</span>
@@ -630,7 +732,7 @@ export default function MultiCurrencyNetWorth({
       {/* ---- Asset table ---- */}
       <div className="mcnw-tableSection">
         {/* ---- Toolbar ---- */}
-        <div className="mcnw-toolbar" role="toolbar" aria-label={strings.toolbar.aria}>
+        <div className="mcnw-toolbar" ref={toolbar} role="toolbar" aria-label={strings.toolbar.aria}>
           <div className="mcnw-funcCurrencyField">
             <label className="mcnw-fieldLabel" htmlFor={functionalCurrencySelectId}>
               {strings.toolbar.currencyLabel}
@@ -659,15 +761,17 @@ export default function MultiCurrencyNetWorth({
           </div>
 
           <div className="mcnw-toolbarActions">
+            {resetUndo.line}
             <button
               type="button"
               className="btn btn--quiet mcnw-resetBtn"
+              {...resetUndo.button}
               onClick={reset}
-              title={strings.toolbar.resetTitle}
               data-attr="mcnw-reset"
             >
               {strings.toolbar.reset}
             </button>
+            {resetUndo.said}
           </div>
         </div>
 
@@ -699,16 +803,19 @@ export default function MultiCurrencyNetWorth({
           </div>
           <div className="mcnw-tableBody" role="rowgroup">
             {rows.map((row, i) => (
-              <AssetRowInput
-                key={i}
-                row={row}
-                index={i}
-                total={rows.length}
-                strings={strings}
-                onChange={(patch) => updateRow(i, patch)}
-                onRemove={rows.length > 1 ? () => removeRow(i) : undefined}
-              />
+              <Fragment key={i}>
+                {removed?.index === i && undoRow(removed)}
+                <AssetRowInput
+                  row={row}
+                  index={i}
+                  total={rows.length}
+                  strings={strings}
+                  onChange={(patch) => updateRow(i, patch)}
+                  onRemove={rows.length > 1 ? () => removeRow(i) : undefined}
+                />
+              </Fragment>
             ))}
+            {removed?.index === rows.length && undoRow(removed)}
           </div>
         </div>
 
@@ -931,13 +1038,13 @@ export default function MultiCurrencyNetWorth({
           functionalCurrency={functionalCurrency}
           shareMode={shareMode}
           // Another kind of link is another address: the copied one goes.
-          onChangeMode={(mode) => { setShareMode(mode); setShareUrl(''); setCopyFailed(false); setCopied(false); setShareNotice({ text: '', n: 0 }); }}
+          onChangeMode={(mode) => { copyTurn.current += 1; setShareMode(mode); setShareUrl(''); setCopyFailed(false); setCopied(false); setShareNotice({ text: '', n: 0 }); }}
           notice={shareNotice}
           copied={copied}
           copyFailed={copyFailed}
           shareUrl={shareUrl}
           onCopy={copyShareLinkFromModal}
-          onClose={() => { setShareModalOpen(false); setShareUrl(''); setCopied(false); }}
+          onClose={() => { copyTurn.current += 1; setShareModalOpen(false); setShareUrl(''); setCopied(false); }}
           strings={strings}
         />
       )}
@@ -997,7 +1104,8 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
   const at = format(strings.row.nameAria, { index: index + 1, total });
 
   return (
-    <div className="mcnw-tableRow" role="row">
+    <div className="mcnw-tableRow mcnw-assetRow" role="row" tabIndex={-1} aria-labelledby={`${rowId}-at`}>
+      <span id={`${rowId}-at`} hidden>{format(strings.row.rowAria, { index: index + 1, total })}</span>
       <div className="mcnw-tableCell mcnw-cellName" role="cell">
         <span className="mcnw-cellLabel" aria-hidden="true">{strings.table.colName}</span>
         <label htmlFor={nameId} className="mcnw-srOnly">
@@ -1072,13 +1180,13 @@ function AssetRowInput({ row, index, total, strings, onChange, onRemove }: Asset
         {onRemove && (
           <button
             type="button"
-            className="mcnw-removeBtn"
+            className="btn btn--quiet mcnw-removeBtn"
             onClick={onRemove}
+            onKeyDown={ignoreRepeat}
             aria-label={format(strings.row.removeAria, { index: index + 1 })}
-            title={strings.row.removeTitle}
             data-attr="mcnw-asset-remove"
           >
-            <span aria-hidden="true">&times;</span>
+            {strings.row.removeTitle}
           </button>
         )}
       </div>
@@ -1479,7 +1587,8 @@ interface ShareModalProps {
   onGoToRow?: (index: number) => void;
   result: ReturnType<typeof aggregate>;
   functionalCurrency: string;
-  shareMode: ShareMode;
+  /** Null until the sender picks: nothing is chosen for them. */
+  shareMode: ShareMode | null;
   onChangeMode: (mode: ShareMode) => void;
   /** Said by the dialog's one status region. */
   notice: Notice;
@@ -1600,8 +1709,15 @@ function ShareModal({
 
   const nonEmpty = rows.filter((r) => r.value.trim() !== '');
   // Redacted stays a choice and says why it cannot be copied; it never becomes Full (#795).
-  const refusal = isFull ? null : redactedRefusal(rows, result);
+  const refusal = shareMode === 'redacted' ? redactedRefusal(rows, result) : null;
   const refusalId = useId();
+  const chooseId = useId();
+  // "Copy link" before a choice says what is missing and goes to the question.
+  const [asked, setAsked] = useState(false);
+  const askFirst = () => {
+    setAsked(true);
+    dialogRef.current?.querySelector<HTMLInputElement>('input[name="shareMode"]')?.focus();
+  };
   const words = strings.shareModal;
   // Stryker disable next-line StringLiteral: equivalent. Without a refusal the text is read nowhere: both places that use it ask for the refusal first.
   const refusalText = !refusal ? ''
@@ -1627,7 +1743,7 @@ function ShareModal({
         <div className="mcnw-modalBody">
           {/* ---- Left pane: options ---- */}
           <div className="mcnw-modalOptions">
-            <fieldset className="mcnw-modalFieldset">
+            <fieldset className="mcnw-modalFieldset" aria-describedby={asked && !shareMode ? chooseId : undefined}>
               <legend className="mcnw-modalLegend">{strings.shareModal.legend}</legend>
 
               <label className="mcnw-modalCheck">
@@ -1649,7 +1765,7 @@ function ShareModal({
                   type="radio"
                   name="shareMode"
                   value="redacted"
-                  checked={!isFull}
+                  checked={shareMode === 'redacted'}
                   onChange={() => onChangeMode('redacted')}
                 />
                 <span>
@@ -1658,6 +1774,8 @@ function ShareModal({
                 </span>
               </label>
             </fieldset>
+
+            {!shareMode && <p id={chooseId} className={asked ? 'mcnw-modalChoose is-asked' : 'mcnw-modalChoose'}>{asked ? words.chooseFirst : words.choose}</p>}
 
             {refusal && (
               <div className="mcnw-modalRefusal">
@@ -1675,9 +1793,9 @@ function ShareModal({
               <button
                 type="button"
                 className="btn btn--primary mcnw-modalCopyBtn"
-                onClick={refusal ? undefined : onCopy}
+                onClick={refusal ? undefined : shareMode ? onCopy : askFirst}
                 aria-disabled={refusal ? true : undefined}
-                aria-describedby={refusal ? refusalId : undefined}
+                aria-describedby={refusal ? refusalId : shareMode ? undefined : chooseId}
                 data-attr="mcnw-share-copy"
               >
                 <SwapLabel label={strings.shareModal.copy} alternate={strings.shareModal.copied} swapped={copied} steady />
@@ -1687,7 +1805,7 @@ function ShareModal({
                 dialog opens, empty until a copy, and only its text changes.
                 The bar under it is not a live region, and it stays until the
                 kind of link changes or the dialog closes (#603). */}
-            <NoticeRegion notice={refusalNotice ?? notice} />
+            <NoticeRegion notice={refusalNotice ?? (asked && !shareMode ? { text: words.chooseFirst, n: -3 } : notice)} />
             {shareUrl && (
               <div className="mcnw-shareUrlBar">
                 <span className="mcnw-shareUrlLabel">{copyFailed ? strings.toolbar.copyPrompt : strings.toolbar.copiedLabel}</span>
@@ -1713,6 +1831,7 @@ function ShareModal({
               )}
             </h3>
             <div className="mcnw-modalPreviewBody">
+              {shareMode ? (
               <ResultsPanel
                 withheld={withheld}
                 result={previewResult}
@@ -1722,13 +1841,14 @@ function ShareModal({
                 hideAmounts={!isFull}
                 strings={strings}
               />
+              ) : <p className="mcnw-modalChoose">{words.previewEmpty}</p>}
               {isFull && nonEmpty.length > 0 && (
                 <div className="mcnw-modalAssetList">
                   <table className="mcnw-modalAssetTable">
                     <thead>
                       <tr>
                         <th>{strings.table.colName}</th>
-                        <th>{strings.table.colValue}</th>
+                        <th className="is-num">{strings.table.colValue}</th>
                         <th>{strings.table.colCurrency}</th>
                         <th>{strings.table.colType}</th>
                       </tr>
@@ -1737,7 +1857,7 @@ function ShareModal({
                       {nonEmpty.map((row, i) => (
                         <tr key={i}>
                           <td>{row.name || <em>-</em>}</td>
-                          <td>{row.value}</td>
+                          <td className="is-num">{row.value}</td>
                           <td>{row.currency}</td>
                           <td>{row.type === 'liability' ? strings.row.liability : strings.row.asset}</td>
                         </tr>

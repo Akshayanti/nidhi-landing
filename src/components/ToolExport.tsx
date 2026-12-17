@@ -36,7 +36,7 @@ type Strings = Dict['tools']['export'];
 export function SwapLabel({ label, alternate, swapped, steady = false }: { label: string; alternate: string; swapped: boolean; steady?: boolean }) {
   const kept = steady && swapped;
   return (
-    <span className="tool-swapLabel">
+    <span className={swapped ? 'tool-swapLabel is-swapped' : 'tool-swapLabel'}>
       <span aria-hidden={kept || undefined}>{swapped ? alternate : label}</span>
       <span className="tool-swapLabel__ghost" aria-hidden="true">{swapped ? label : alternate}</span>
       {kept && <span className="chart-srOnly">{label}</span>}

@@ -51,7 +51,7 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { currencyChangesBetween, mixedYearChange, type CurrencyChange } from '../utils/inflation/currencyChanges.ts';
 import { inflationReport } from '../utils/inflation/report.ts';
 import { inflationSheets, type InflationAnswer } from '../utils/inflation/export.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ===========================================================================
 // Copy
@@ -486,14 +486,6 @@ export default function InflationCalculator({
   }
 
 
-  function reset() {
-    const blank = toForm(start, numberLocale);
-    setForm(blank);
-    setSettled(start);
-    setSettledForm(blank);
-    setHistoryOpen(false);
-    track('free_inflation_reset');
-  }
 
   const num = (n: number) => n.toLocaleString(numberLocale);
   const country = form.country ? countryByCode.get(form.country) ?? null : null;
@@ -504,6 +496,23 @@ export default function InflationCalculator({
 
   // The starting figures are an example until one of them is changed.
   const pristine = !hasErrors && isPristineState(toState(form, settled, numberLocale), defaultCurrency, defaultCountry);
+  const resetUndo = useResetUndo<{ form: typeof form; settled: ToolState; settledForm: typeof form; historyOpen: boolean }>(
+    [form],
+    { said: strings.actions.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'free-inflation-reset-undo' },
+    (was) => { setForm(was.form); setSettled(was.settled); setSettledForm(was.settledForm); setHistoryOpen(was.historyOpen); },
+  );
+
+  function reset() {
+    track('free_inflation_reset');
+    setHistoryOpen(false);
+    // Nothing to clear: the figures an earlier Reset kept stay.
+    if (pristine) return;
+    const blank = toForm(start, numberLocale);
+    resetUndo.keep({ form, settled, settledForm, historyOpen }, [blank]);
+    setForm(blank);
+    setSettled(start);
+    setSettledForm(blank);
+  }
 
   const toolReady = useToolReady();
   // The example note goes at the first key: the box being typed in stays put (#827).
@@ -514,13 +523,14 @@ export default function InflationCalculator({
     <ChartWordsContext.Provider value={exportStrings.chart}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="ifc-root" {...heldUntilReady(toolReady)}>
+    <div className="ifc-root" data-tool-root {...heldUntilReady(toolReady)}>
       <form className="ifc-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         <div className="ifc-formHead" ref={exampleRow}>
-          <p className="ifc-example">{pristine ? strings.example : ''}</p>
-          <button type="button" className="btn btn--quiet ifc-reset" onClick={reset} data-attr="free-inflation-reset">
+          {resetUndo.line ?? <p className="ifc-example">{pristine ? strings.example : ''}</p>}
+          <button type="button" className="btn btn--quiet ifc-reset" onClick={reset} {...resetUndo.button} data-attr="free-inflation-reset">
             {strings.actions.reset}
           </button>
+          {resetUndo.said}
         </div>
         <div className="ifc-tabs" role="tablist" aria-label={strings.tabsLabel} onKeyDown={onTabKey}>
           {MODES.map((m) => (

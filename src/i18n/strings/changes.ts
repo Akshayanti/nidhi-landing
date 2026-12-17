@@ -40,6 +40,71 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-17',
+    items: [
+      {
+        id: 'undo-remove-reset',
+        text: {
+          en: "You can now undo in the free tools. Remove an offer or a row and an Undo button stands in its place; press Reset and Undo appears beside it. And removing is now a word, “Remove”, instead of a cross.",
+          hi: "फ़्री टूल्स में अब किया हुआ वापस लिया जा सकता है। कोई ऑफ़र या पंक्ति हटाने पर उसी जगह वापस लाने का बटन आता है, और रीसेट दबाने पर उसके पास। हटाने के लिए अब क्रॉस की जगह “हटाएँ” लिखा है।",
+          es: "Ahora puedes deshacer en las herramientas gratuitas. Al quitar una oferta o una fila aparece en su lugar un botón para deshacer, y al restablecer aparece al lado. Y para quitar algo hay ahora una palabra en vez de una cruz.",
+          cs: "V\u00a0bezplatných nástrojích teď jde vrátit poslední krok. Když odeberete nabídku nebo řádek, objeví se na stejném místě tlačítko pro návrat, a\u00a0po obnovení výchozích hodnot se objeví vedle. A\u00a0místo křížku je tam teď slovo „Odebrat“.",
+          mr: "मोफत साधनांमध्ये आता केलेली कृती मागे घेता येते. ऑफर किंवा ओळ काढल्यावर त्याच जागी ती परत आणण्याचे बटण दिसते, आणि रीसेट दाबल्यावर त्याच्या शेजारी. काढण्यासाठी आता फुलीऐवजी “काढा” असे लिहिले आहे.",
+        },
+      },
+      {
+        id: 'share-choice-asked',
+        text: {
+          en: "When you share your net worth, the calculator now asks first whether to show everything or hide the amounts and names. Nothing is chosen for you.",
+          hi: "शुद्ध संपत्ति शेयर करते समय कैलकुलेटर अब पहले पूछता है: सब कुछ दिखाना है, या रकम और नाम छिपाने हैं। पहले से कुछ भी चुना हुआ नहीं होता।",
+          es: "Al compartir tu patrimonio neto, la calculadora pregunta primero si quieres mostrarlo todo u ocultar cantidades y nombres. No hay nada elegido de antemano.",
+          cs: "Když sdílíte své čisté jmění, kalkulačka se teď nejdřív zeptá, jestli ukázat všechno, nebo skrýt částky a\u00a0názvy. Předem není vybráno nic.",
+          mr: "निव्वळ संपत्ती शेअर करताना कॅल्क्युलेटर आता आधी विचारतो: सगळे दाखवायचे, की रकमा आणि नावे लपवायची. आधीपासून काहीही निवडलेले नसते.",
+        },
+      },
+      {
+        id: 'easier-to-read-and-press',
+        text: {
+          en: "The whole site is easier to read and to press. Small print and links are darker or brighter, the dark theme is a softer blue-grey, and the buttons and menus are bigger. Labels are no longer in capitals, and lines of text are shorter.",
+          hi: "पूरी साइट अब पढ़ने और इस्तेमाल करने में आसान है। छोटे अक्षर और लिंक ज़्यादा साफ़ दिखते हैं, डार्क थीम अब हल्के नीले-स्लेटी रंग की है, और बटन व मेन्यू बड़े हैं। टेक्स्ट की लाइनें भी छोटी हैं।",
+          es: "Todo el sitio se lee y se pulsa mejor. La letra pequeña y los enlaces se distinguen más, el tema oscuro es de un gris azulado más suave y los botones y menús son más grandes. Las etiquetas ya no van en mayúsculas y las líneas de texto son más cortas.",
+          cs: "Celý web se teď lépe čte i\u00a0ovládá. Drobný text a\u00a0odkazy jsou výraznější, tmavý režim má jemnější modrošedý odstín a\u00a0tlačítka i\u00a0nabídky jsou větší. Popisky už nejsou velkými písmeny a\u00a0řádky textu jsou kratší.",
+          mr: "संपूर्ण साइट आता वाचायला आणि वापरायला सोपी आहे. लहान अक्षरे आणि लिंक अधिक स्पष्ट दिसतात, डार्क थीम आता सौम्य निळसर-राखाडी आहे, आणि बटणे व मेनू मोठे आहेत. मजकुराच्या ओळीही लहान आहेत.",
+        },
+      },
+      {
+        id: 'lessons-start-sooner',
+        text: {
+          en: "Lessons start sooner. The buttons to share or save a lesson are now only at its end, and the short list at the top is called “Summary” instead of “TL;DR”.",
+          hi: "पाठ अब जल्दी शुरू होते हैं। पाठ शेयर या सेव करने के बटन अब सिर्फ़ अंत में हैं, और ऊपर की छोटी सूची का नाम “TL;DR” की जगह “Summary” (सार) है।",
+          es: "Las lecciones empiezan antes. Los botones para compartir o guardar una lección están ahora solo al final, y la lista breve del principio se llama «Summary» (resumen) en vez de «TL;DR».",
+          cs: "Lekce začínají dřív. Tlačítka pro sdílení a\u00a0uložení lekce jsou teď jen na konci a\u00a0krátký seznam nahoře se jmenuje „Summary“ (shrnutí) místo „TL;DR“.",
+          mr: "धडे आता लवकर सुरू होतात. धडा शेअर किंवा सेव्ह करण्याची बटणे आता फक्त शेवटी आहेत, आणि वरच्या छोट्या यादीचे नाव “TL;DR” ऐवजी “Summary” (सारांश) आहे.",
+        },
+      },
+      {
+        id: 'lessons-on-a-phone',
+        text: {
+          en: "On a phone, the list of lessons in a level shows its titles properly again, and wide tables in lessons turn into one block per row, so no figure is out of sight.",
+          hi: "फ़ोन पर हर स्तर के पाठों की सूची में शीर्षक अब फिर ठीक से दिखते हैं। पाठों की चौड़ी तालिकाएँ हर पंक्ति के लिए एक अलग हिस्सा बन जाती हैं, ताकि कोई आँकड़ा नज़र से न छूटे।",
+          es: "En el teléfono, la lista de lecciones de cada nivel vuelve a mostrar bien los títulos, y las tablas anchas de las lecciones pasan a un bloque por fila, para que ninguna cifra quede fuera de la vista.",
+          cs: "Na telefonu se v\u00a0seznamu lekcí každé úrovně zase správně zobrazují názvy. Široké tabulky v\u00a0lekcích se mění na jeden blok pro každý řádek, takže žádné číslo nezůstane mimo obrazovku.",
+          mr: "फोनवर प्रत्येक स्तरातील धड्यांच्या यादीत शीर्षके आता पुन्हा नीट दिसतात. धड्यांमधील रुंद तक्त्यांची प्रत्येक ओळ एक वेगळा भाग होते, त्यामुळे कोणताही आकडा नजरेआड राहत नाही.",
+        },
+      },
+      {
+        id: 'beta-page-plainer',
+        text: {
+          en: "The planner beta page is easier to follow. It starts with what beta testers get, as three steps: during the beta, the 12 months after the planner launches, and after that. The two choices when the free year ends now each have a heading of their own. The terms are the same as before.",
+          hi: "प्लानर बीटा वाला पेज अब समझने में आसान है। यह बीटा टेस्टर्स को मिलने वाली चीज़ों से शुरू होता है, तीन चरणों में: बीटा के दौरान, प्लानर के लॉन्च के बाद के 12 महीने, और उसके बाद। मुफ़्त साल ख़त्म होने पर मिलने वाले दोनों विकल्पों का अब अपना-अपना शीर्षक है। शर्तें पहले जैसी ही हैं।",
+          es: "La página de la beta del planificador es más fácil de seguir. Empieza por lo que reciben quienes la prueban, en tres pasos: durante la beta, los 12 meses tras el lanzamiento del planificador y después. Cada una de las dos opciones al terminar el año gratuito tiene ahora su propio título. Las condiciones son las mismas que antes.",
+          cs: "Stránka o\u00a0betě plánovače je teď přehlednější. Začíná tím, co vám přinese účast v\u00a0betě, ve třech krocích: během bety, prvních 12 měsíců po spuštění plánovače a\u00a0potom. Obě možnosti po skončení roku zdarma teď mají vlastní nadpis. Podmínky zůstávají stejné.",
+          mr: "प्लॅनर बीटाचे पान आता समजायला सोपे आहे. सुरुवात बीटा टेस्टर्सना काय मिळेल यापासून होते, तीन टप्प्यांत: बीटा चालू असताना, प्लॅनर लाँच झाल्यानंतरचे 12 महिने, आणि त्यानंतर. मोफत वर्ष संपल्यावरच्या दोन्ही पर्यायांना आता स्वतःचे शीर्षक आहे. अटी पूर्वीसारख्याच आहेत.",
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-11',
     items: [
       {

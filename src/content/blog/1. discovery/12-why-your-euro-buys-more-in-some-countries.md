@@ -94,11 +94,11 @@ Same drink. Same basic ingredients. Very different prices. The reason isn't that
     <rect x="480" y="222" width="90" height="98" class="fig-fill-teal-soft fig-stroke-teal" stroke-width="1.5"/>
     <text x="525" y="345" text-anchor="middle" class="fig-label">Lisbon</text>
     <text x="525" y="363" text-anchor="middle" class="fig-tick">€1.60 each</text>
-    <text x="525" y="212" text-anchor="middle" class="fig-label" style="fill: var(--color-teal);">2.8</text>
+    <text x="525" y="212" text-anchor="middle" class="fig-label" style="fill: var(--color-teal-text);">2.8</text>
     <rect x="640" y="189" width="90" height="131" class="fig-fill-teal"/>
     <text x="685" y="345" text-anchor="middle" class="fig-label">Bangkok</text>
     <text x="685" y="363" text-anchor="middle" class="fig-tick">€1.20 each</text>
-    <text x="685" y="179" text-anchor="middle" class="fig-label" style="fill: var(--color-teal);">3.7</text>
+    <text x="685" y="179" text-anchor="middle" class="fig-label" style="fill: var(--color-teal-text);">3.7</text>
     <text x="440" y="390" text-anchor="middle" class="fig-tick" style="font-style: italic;">Illustrative single item. Real purchasing power depends on a full basket: housing, food, transport, services.</text>
   </svg>
   <figcaption>The coins in your pocket never changed. Cross a border and the same €4.50 stretches to nearly four cups instead of one. That is why a move can change your real income even when your salary stays the same.</figcaption>

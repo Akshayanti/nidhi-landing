@@ -94,7 +94,7 @@ const itemListSchema = {
   jsonLd={core.length > 0 ? [breadcrumbSchema, itemListSchema] : [breadcrumbSchema]}
   robots={core.length === 0 ? 'noindex,follow' : undefined}
 >
-  <section class="level-page" style={`--lc: var(--level-${level})`}>
+  <section class="level-page" style={`--lc: var(--level-${level}); --lct: var(--level-${level}-text)`}>
     <div class="container level-page-container">
       <nav class="crumbs level-page-crumb" aria-label={strings.a11y.breadcrumb}>
         <a href={localizedPath(locale, '/blog/')} data-attr="level-page-crumb">{learn.crumb.learn}</a>
@@ -175,7 +175,7 @@ const itemListSchema = {
     margin: var(--space-1) 0 var(--space-2);
     font-size: var(--title-hub);
     line-height: var(--leading-tight);
-    color: var(--lc);
+    color: var(--lct);
   }
 
   .level-page-desc {

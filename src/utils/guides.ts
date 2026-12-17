@@ -180,7 +180,7 @@ export function situationPath(slug: string): string {
   return `${GUIDE_HUB}situation/${slug}/`;
 }
 
-/** Lesson slug → the guides that name it as their main lesson, for the line under a lesson's TL;DR. */
+/** Lesson slug → the guides that name it as their main lesson, for the line under a lesson's summary. */
 export async function guidesByMainLesson(): Promise<Map<string, { slug: string; title: string; minutes: number }[]>> {
   const map = new Map<string, { slug: string; title: string; minutes: number }[]>();
   for (const g of await getGuides()) {

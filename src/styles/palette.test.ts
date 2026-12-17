@@ -3,8 +3,9 @@
  * palette.ts says what global.css says (#364).
  *
  *   - PALETTE: every identity is 8:1 or more (AAA) on its background, white in
- *     light and #1E1E1E in dark; the one exception the guide records is the
- *     dark-mode teal for text and charts, #26A69A, at AA (5.6:1 on #1E1E1E).
+ *     light and the card #191E26 in dark; the one exception the guide records is the
+ *     dark-mode teal for lines and charts, #26A69A, at AA (5.6:1 on the card);
+ *     words take #90D8D0.
  *   - SEMANTIC: each pair the site draws text with is 4.5:1 or more (AA):
  *     white on the CTA, destructive and callout fills, status text on its
  *     surface, warning text on its notice. The light warning and info
@@ -85,10 +86,10 @@ describe('palette contrast, as docs/color-palette.md sets it', () => {
     }
   });
 
-  it('every dark identity is AAA (8:1) on #1E1E1E, except the dark-mode teal at AA', () => {
+  it('every dark identity is AAA (8:1) on the dark card, except the dark-mode teal at AA', () => {
     for (const [key, value] of Object.entries(PALETTE)) {
       if (!key.endsWith('Dark') || key === 'tealMidDark') continue;
-      assert.ok(contrast(value, SURFACE_DARK) >= 8, `${key} ${value} is ${contrast(value, SURFACE_DARK).toFixed(2)}:1 on #1E1E1E`);
+      assert.ok(contrast(value, SURFACE_DARK) >= 8, `${key} ${value} is ${contrast(value, SURFACE_DARK).toFixed(2)}:1 on the dark card`);
     }
     // The guide's one exception: 5.6:1 on #1E1E1E and 6.3:1 on #121212.
     assert.ok(contrast(PALETTE.tealMidDark, SURFACE_DARK) >= 5.5, 'tealMidDark keeps the 5.6:1 the guide gives');
@@ -107,8 +108,15 @@ describe('palette contrast, as docs/color-palette.md sets it', () => {
       ['n700 (secondary)', NEUTRAL.n700, 'page', NEUTRAL.offWhite],
       ['n700 (secondary)', NEUTRAL.n700, 'hover surface', NEUTRAL.n25],
       ['n600 (muted)', NEUTRAL.n600, 'page', NEUTRAL.offWhite],
-      ['textDarkSecondary', NEUTRAL.textDarkSecondary, '#1E1E1E', SURFACE_DARK],
-      ['textDarkMuted', NEUTRAL.textDarkMuted, '#1E1E1E', SURFACE_DARK],
+      ['n700 (secondary)', NEUTRAL.n700, 'second surface', NEUTRAL.n50],
+      ['n600 (muted)', NEUTRAL.n600, 'second surface', NEUTRAL.n50],
+      ['n600 (muted)', NEUTRAL.n600, 'darker light surface', NEUTRAL.n100],
+      ['tealDeep (teal words)', PALETTE.tealDeep, 'second surface', NEUTRAL.n50],
+      ['onCallout', NEUTRAL.onCallout, 'calloutBg', SEMANTIC.calloutBg],
+      ...(['textDarkPrimary', 'textDarkSecondary', 'textDarkMuted'] as const).flatMap((key) =>
+        ([['page', PAGE_DARK], ['card', SURFACE_DARK], ['second surface', NEUTRAL.surface2Dark]] as const)
+          .map(([where, surface]): [string, string, string, string] => [key, NEUTRAL[key], where, surface])),
+      ['tealTextDark (teal words)', PALETTE.tealTextDark, 'second surface', NEUTRAL.surface2Dark],
       ['warningLightText', SEMANTIC.warningLightText, 'warningLightBg', SEMANTIC.warningLightBg],
       ['warningLightTextStrong', SEMANTIC.warningLightTextStrong, 'warningLightBg', SEMANTIC.warningLightBg],
     ];
@@ -123,11 +131,11 @@ describe('palette contrast, as docs/color-palette.md sets it', () => {
       ['dangerLight', SEMANTIC.dangerLight, 'white', WHITE],
       ['statusErrorLight', SEMANTIC.statusErrorLight, 'white', WHITE],
       ['destructiveTextLight', SEMANTIC.destructiveTextLight, 'white', WHITE],
-      ['successDark', SEMANTIC.successDark, '#1E1E1E', SURFACE_DARK],
-      ['warningDark', SEMANTIC.warningDark, '#1E1E1E', SURFACE_DARK],
-      ['dangerDark', SEMANTIC.dangerDark, '#1E1E1E', SURFACE_DARK],
-      ['infoDark', SEMANTIC.infoDark, '#1E1E1E', SURFACE_DARK],
-      ['destructiveTextDark', SEMANTIC.destructiveTextDark, '#1E1E1E', SURFACE_DARK],
+      ['successDark', SEMANTIC.successDark, 'the dark card', SURFACE_DARK],
+      ['warningDark', SEMANTIC.warningDark, 'the dark card', SURFACE_DARK],
+      ['dangerDark', SEMANTIC.dangerDark, 'the dark card', SURFACE_DARK],
+      ['infoDark', SEMANTIC.infoDark, 'the dark card', SURFACE_DARK],
+      ['destructiveTextDark', SEMANTIC.destructiveTextDark, 'the dark card', SURFACE_DARK],
       ['statusSuccessOnDark', SEMANTIC.statusSuccessOnDark, 'calloutBg', SEMANTIC.calloutBg],
       ['statusErrorOnDark', SEMANTIC.statusErrorOnDark, 'calloutBg', SEMANTIC.calloutBg],
       ['warningLightText', SEMANTIC.warningLightText, 'warningLightBg', SEMANTIC.warningLightBg],

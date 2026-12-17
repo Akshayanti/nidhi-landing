@@ -299,7 +299,8 @@ export const typeOf = (row: number) => screen.getByLabelText(fill(r.typeAria, { 
 export const spending = () => screen.getByLabelText(island.toolbar.currencyLabel) as HTMLSelectElement;
 
 /** The rows as the form holds them: name, value, currency, type. */
-export const formRows = () => all('.mcnw-tableBody .mcnw-tableRow').map((row) => {
+/** The rows of the form, without the line that offers a removed one back. */
+export const formRows = () => all('.mcnw-tableBody .mcnw-tableRow:not(.mcnw-undoRow)').map((row) => {
   const [name, value] = [...row.querySelectorAll('input')].map((i) => i.value);
   const [currency, type] = [...row.querySelectorAll('select')].map((s) => s.value);
   return [name, value, currency, type];

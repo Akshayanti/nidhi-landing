@@ -484,6 +484,53 @@ const STATES = [
   ['longest amounts, every choice', typeAmounts, LONGEST],
 ];
 
+/** The line with Undo, after an entry is removed and after a Reset (#1018). Last: they clear the form. */
+const UNDO_STATES = [
+  ['undo after removal', async () => {
+    const add = document.querySelector('[data-attr="lc-vendor-add"], [data-attr="mcnw-asset-add"]');
+    if (!add) return;
+    add.click();
+    await new Promise((r) => setTimeout(r, 300));
+    [...document.querySelectorAll('[data-attr="lc-vendor-remove"], [data-attr="mcnw-asset-remove"]')].at(-1)?.click();
+    await new Promise((r) => setTimeout(r, 300));
+    if (!document.querySelector('.tool-undo')) throw new Error('Removing an entry showed no Undo, so it was not measured');
+  }],
+  ['undo after reset', async () => {
+    document.querySelector('.lc-resetBtn, .mcnw-resetBtn, .ifc-reset, .iop-reset').click();
+    await new Promise((r) => setTimeout(r, 300));
+    if (!document.querySelector('.tool-undo')) throw new Error('Reset showed no Undo, so it was not measured');
+  }],
+];
+
+/**
+ * Focus moves to Undo, and the page scrolls there smoothly. Undo must end up
+ * in view, with the fixed header off it. Then the page is measured from the
+ * top, as in every other state: text passing under the header would count as
+ * text on top of text.
+ */
+async function settleOnUndo(page, where) {
+  await page.waitForFunction(() => {
+    const r = document.querySelector('.tool-undo button').getBoundingClientRect();
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.tool-undo');
+  }, { timeout: 5000 }).catch(() => { throw new Error(`Undo is off the screen or covered after it takes focus: ${where}`); });
+  // In view is not yet at rest: wait until the page has stood still for 300 ms,
+  // go to the top, and see that it stays there.
+  const top = await page.evaluate(async () => {
+    const still = async () => {
+      for (let last = -1, calm = 0, i = 0; calm < 6 && i < 100; i++) {
+        await new Promise((r) => setTimeout(r, 50));
+        calm = window.scrollY === last ? calm + 1 : 0;
+        last = window.scrollY;
+      }
+    };
+    await still();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await still();
+    return window.scrollY;
+  });
+  if (top !== 0) throw new Error(`The page did not stay at the top, so it was not measured: ${where}`);
+}
+
 const results = [];
 const run = async (size) => {
   // A fresh profile whose default font size is the reader's text size.
@@ -520,11 +567,12 @@ const run = async (size) => {
           const states = [...(isTool ? STATES : STATES.slice(0, 2)), ...Array.from({ length: tabs }, (_, i) => [`tab ${i + 1}`, async (index) => {
             document.querySelectorAll('.toolp-page [role="tab"]')[index].click();
             await new Promise((r) => setTimeout(r, 500));
-          }, i])];
+          }, i]), ...(isTool ? UNDO_STATES : [])];
           for (const [state, change, arg] of states) {
             // --state measures the named states only, in order ("a;b").
             if (only && !only.includes(state)) continue;
             if (change) await page.evaluate(change, arg);
+            if (state.startsWith('undo') && await page.$('.tool-undo')) await settleOnUndo(page, `${path} ${width}px ${size}% [${state}]`);
             const m = await page.evaluate(measure, !noFonts);
             taken.push({ tool, locale, width, size, state, ...m });
             const bad = m.scroll || m.spill.length || m.cut.length || m.overlap.length || m.split.length || m.amount.length || m.chart.length;

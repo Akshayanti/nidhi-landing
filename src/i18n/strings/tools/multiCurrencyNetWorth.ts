@@ -161,7 +161,7 @@ export const multiCurrencyNetWorthEn = {
         {
           q: 'Does this send my financial data anywhere?',
           a:
-            'No. Everything runs in your browser. Your asset names, values, and currencies are never sent to any server. The only external request is to the Frankfurter API to fetch exchange rates, and that request only includes your spending currency code, not your asset data. Nothing goes into the page address while you use the tool. When you copy a share link, your values go into the link after the # sign, a part of the address browsers never send to a server, and the page removes them from the address bar before analytics start. You control whether to share.',
+            'No. Everything runs in your browser. Your asset names, values, and currencies are never sent to any server. The only external request is to the Frankfurter API to fetch exchange rates, and that request only includes your spending currency code, not your asset data. Nothing goes into the page address while you use the tool. When you copy a share link, what it shows goes into the link after the # sign: everything you entered in the full version, or your results in percentages and levels when amounts and names are hidden. Browsers never send that part of the address to a server, and the page removes it from the address bar before analytics start. You control whether to share.',
         },
         {
           q: 'Which currencies are supported?',
@@ -169,9 +169,9 @@ export const multiCurrencyNetWorthEn = {
             'Thirty-eight currencies are supported, including the Euro (EUR), US Dollar (USD), British Pound (GBP), Swiss Franc (CHF), Japanese Yen (JPY), Indian Rupee (INR), Chinese Yuan (CNY), Canadian Dollar (CAD), Australian Dollar (AUD), Singapore Dollar (SGD), Bangladeshi Taka (BDT), Kenyan Shilling (KES), the West and Central African CFA francs (XOF, XAF), and the main Nordic, Central European, Latin American, South Asian, South-East Asian and African currencies. Exchange rates come from central banks and other official sources via Frankfurter, and are reference rates and may differ from the rates available to retail customers at their bank.',
         },
         {
-          q: 'What\'s the difference between the “Full” and “Redacted” share modes?',
+          q: 'What\'s the difference between the “Full version” and “Amounts and names hidden”?',
           a:
-            'Full mode includes all your asset names, values, currencies, and types in the URL: anyone with the link can see your full breakdown and verify the maths. Redacted mode includes only the per-currency concentration percentages and the band labels: no amounts, no asset names. Both are copied to your clipboard as a single link, and you choose which to send.',
+            'The full version includes all your asset names, values, currencies, and types in the URL: anyone with the link can see your full breakdown and verify the maths. With amounts and names hidden, it shows your results without them: each currency’s share of your net worth and its concentration, both in %, its level, the currencies in which you owe more than you hold, your spending currency, and whether your net worth is zero or less. You choose one of the two, and only that link is copied to your clipboard.',
         },
         {
           q: 'How are exchange rates sourced?',
@@ -293,7 +293,8 @@ export const multiCurrencyNetWorthEn = {
       share: 'Share',
       shareTitle: 'Share your net worth',
       reset: 'Reset',
-      resetTitle: 'Clear all data and start fresh',
+      /** After Reset, beside the button that undoes it: what the form holds now. */
+      resetSaid: 'The list is now empty.',
       copiedLabel: 'Link copied to clipboard',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Copy this link:',
@@ -375,6 +376,8 @@ export const multiCurrencyNetWorthEn = {
     row: {
       /** `{index}` and `{total}` are positions in the table, both counting from one. */
       nameAria: 'Asset name (row {index} of {total})',
+      /** The row itself, which takes the focus on a phone when it is added or brought back. */
+      rowAria: 'Row {index} of {total}',
       valueAria: 'Value (row {index})',
       currencyAria: 'Currency (row {index})',
       typeAria: 'Type (row {index})',
@@ -386,6 +389,8 @@ export const multiCurrencyNetWorthEn = {
       liability: 'Liability',
       removeTitle: 'Remove',
       removeAria: 'Remove row {index}',
+      /** Said once an entry is gone, beside the button that brings it back. No letter or number: the entries after it have taken them. */
+      removed: 'Row removed.',
     },
     results: {
       empty: 'Add at least one asset to see your net worth.',
@@ -526,14 +531,17 @@ export const multiCurrencyNetWorthEn = {
       legend: 'Choose what to share:',
       fullName: 'Full version',
       fullDesc: 'All asset details, values, and net worth',
-      redactedName: 'Redacted version',
-      redactedDesc: 'Only currency split % and share bands. No amounts or names.',
+      redactedName: 'Amounts and names hidden',
+      redactedDesc: 'No amounts, no names. Still shows each currency’s percentages and level, where you owe more than you hold, your spending currency, and whether net worth is zero or less.',
       cancel: 'Cancel',
       copy: 'Copy link',
-      refusedRowsOne: 'Cannot create a redacted link: {count} row has an amount that could not be read.',
-      refusedRowsMany: 'Cannot create a redacted link: {count} rows have amounts that could not be read.',
-      refusedRowsFew: 'Cannot create a redacted link: {count} rows have amounts that could not be read.',
-      refusedRates: 'Cannot create a redacted link: a current exchange rate is missing for at least one currency.',
+      refusedRowsOne: 'Cannot create a link with amounts hidden: {count} row has an amount that could not be read.',
+      refusedRowsMany: 'Cannot create a link with amounts hidden: {count} rows have amounts that could not be read.',
+      refusedRowsFew: 'Cannot create a link with amounts hidden: {count} rows have amounts that could not be read.',
+      refusedRates: 'Cannot create a link with amounts hidden: a current exchange rate is missing for at least one currency.',
+      choose: 'Choose one to see the preview and copy the link.',
+      chooseFirst: 'Choose what to share first.',
+      previewEmpty: 'The preview appears here once you choose.',
       goToRow: 'Go to the row',
       copied: 'Copied!',
       previewHeading: 'Recipient preview',
@@ -643,7 +651,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           q: 'क्या यह मेरे वित्तीय आँकड़े कहीं भेजता है?',
           a:
-            'नहीं। सारी गणना आपके ब्राउज़र में होती है। आपकी संपत्तियों के नाम, रकमें और मुद्राएँ किसी सर्वर पर नहीं भेजी जातीं। एकमात्र बाहरी अनुरोध Frankfurter API से विनिमय दरें लाने का है, और उसमें सिर्फ़ आपकी खर्च की मुद्रा का कोड जाता है, आपके आँकड़े नहीं। टूल इस्तेमाल करते समय पेज के पते में कुछ नहीं जाता। जब आप शेयर लिंक कॉपी करते हैं, तो आपकी रकमें लिंक में # के बाद रखी जाती हैं, और लिंक का वह हिस्सा ब्राउज़र कभी सर्वर को नहीं भेजता; पेज उन्हें एनालिटिक्स शुरू होने से पहले पते से हटा देता है। शेयर करना है या नहीं, यह आप तय करते हैं।',
+            'नहीं। सारी गणना आपके ब्राउज़र में होती है। आपकी संपत्तियों के नाम, रकमें और मुद्राएँ किसी सर्वर पर नहीं भेजी जातीं। एकमात्र बाहरी अनुरोध Frankfurter API से विनिमय दरें लाने का है, और उसमें सिर्फ़ आपकी खर्च की मुद्रा का कोड जाता है, आपके आँकड़े नहीं। टूल इस्तेमाल करते समय पेज के पते में कुछ नहीं जाता। जब आप शेयर लिंक कॉपी करते हैं, तो उसमें जो दिखना है वह लिंक में # के बाद रखा जाता है: पूरे हिसाब में आपका भरा हुआ सब कुछ, और रकम व नाम छिपाने पर आपके नतीजे प्रतिशत और स्तरों में। लिंक का वह हिस्सा ब्राउज़र कभी सर्वर को नहीं भेजता, और पेज उसे एनालिटिक्स शुरू होने से पहले पते से हटा देता है। शेयर करना है या नहीं, यह आप तय करते हैं।',
         },
         {
           q: 'कौन सी मुद्राएँ समर्थित हैं?',
@@ -653,7 +661,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           q: 'शेयर करने के “पूरा हिसाब” और “रकम और नाम छिपाकर” वाले तरीक़ों में क्या फ़र्क़ है?',
           a:
-            '“पूरा हिसाब” वाले तरीक़े में आपकी संपत्तियों के नाम, रकमें, मुद्राएँ और क़िस्में सब लिंक में आती हैं: लिंक वाला कोई भी आपका पूरा ब्यौरा देख सकता है और हिसाब जाँच सकता है। “रकम और नाम छिपाकर” वाले तरीक़े में सिर्फ़ हर मुद्रा का जमाव प्रतिशत और हिस्से के स्तर आते हैं: न रकम, न संपत्तियों के नाम। जो भी तरीक़ा चुनें, वह एक लिंक के रूप में आपके क्लिपबोर्ड पर कॉपी होता है, और कौन सा भेजना है यह आप चुनते हैं।',
+            '“पूरा हिसाब” वाले तरीक़े में आपकी संपत्तियों के नाम, रकमें, मुद्राएँ और क़िस्में सब लिंक में आती हैं: लिंक वाला कोई भी आपका पूरा ब्यौरा देख सकता है और हिसाब जाँच सकता है। “रकम और नाम छिपाकर” वाले तरीक़े में आपके नतीजे रकम और नाम के बिना आते हैं: हर मुद्रा का शुद्ध संपत्ति में हिस्सा और उसका जमाव, दोनों % में, उसका स्तर, किन मुद्राओं में आप पर बकाया आपकी संपत्ति से ज़्यादा है, आपकी खर्च की मुद्रा, और यह कि शुद्ध संपत्ति शून्य या उससे कम है या नहीं। दोनों में से एक आप चुनते हैं, और सिर्फ़ वही लिंक आपके क्लिपबोर्ड पर कॉपी होता है।',
         },
         {
           q: 'विनिमय दरें कहाँ से आती हैं?',
@@ -764,7 +772,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       share: 'शेयर करें',
       shareTitle: 'अपनी शुद्ध संपत्ति शेयर करें',
       reset: 'रीसेट करें',
-      resetTitle: 'सारे आँकड़े हटाकर नए सिरे से शुरू करें',
+      resetSaid: 'सूची अब खाली है।',
       copiedLabel: 'लिंक क्लिपबोर्ड पर कॉपी हो गया',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'यह लिंक कॉपी करें:',
@@ -835,6 +843,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'संपत्ति का नाम (कुल {total} में से पंक्ति {index})',
+      rowAria: 'पंक्ति {index}, कुल {total}',
       valueAria: 'रकम (पंक्ति {index})',
       currencyAria: 'मुद्रा (पंक्ति {index})',
       typeAria: 'क़िस्म (पंक्ति {index})',
@@ -845,6 +854,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       liability: 'देनदारी',
       removeTitle: 'हटाएँ',
       removeAria: 'पंक्ति {index} हटाएँ',
+      removed: 'पंक्ति हटा दी गई।',
     },
     results: {
       empty: 'अपनी शुद्ध संपत्ति देखने के लिए कम से कम एक संपत्ति जोड़ें।',
@@ -960,13 +970,16 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       fullName: 'पूरा हिसाब',
       fullDesc: 'संपत्तियों का पूरा ब्यौरा, रकमें और शुद्ध संपत्ति',
       redactedName: 'रकम और नाम छिपाकर',
-      redactedDesc: 'सिर्फ़ हर मुद्रा का हिस्सा % और हिस्से के स्तर। न रकम, न नाम।',
+      redactedDesc: 'न रकम, न नाम। फिर भी दिखता है: हर मुद्रा के प्रतिशत और स्तर, किन मुद्राओं में आप पर बकाया आपकी संपत्ति से ज़्यादा है, आपकी खर्च की मुद्रा, और यह कि शुद्ध संपत्ति शून्य या उससे कम है या नहीं।',
       cancel: 'रद्द करें',
       copy: 'लिंक कॉपी करें',
       refusedRowsOne: 'रकम और नाम छिपाकर लिंक नहीं बनाया जा सकता: {count} पंक्ति की रकम पढ़ी नहीं जा सकी।',
       refusedRowsMany: 'रकम और नाम छिपाकर लिंक नहीं बनाया जा सकता: {count} पंक्तियों की रकमें पढ़ी नहीं जा सकीं।',
       refusedRowsFew: 'रकम और नाम छिपाकर लिंक नहीं बनाया जा सकता: {count} पंक्तियों की रकमें पढ़ी नहीं जा सकीं।',
       refusedRates: 'रकम और नाम छिपाकर लिंक नहीं बनाया जा सकता: कम से कम एक मुद्रा की ताज़ा विनिमय दर नहीं मिली।',
+      choose: 'झलक देखने और लिंक कॉपी करने के लिए इनमें से एक चुनें।',
+      chooseFirst: 'पहले चुनें कि क्या शेयर करना है।',
+      previewEmpty: 'चुनने के बाद झलक यहाँ दिखेगी।',
       goToRow: 'उस पंक्ति पर जाएँ',
       copied: 'कॉपी हो गया!',
       previewHeading: 'पाने वाले को क्या दिखेगा',
@@ -1082,7 +1095,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           q: '¿Envía esto mis datos financieros a algún sitio?',
           a:
-            'No. Todo funciona en tu navegador. Los nombres, valores y monedas de tus activos nunca se envían a ningún servidor. La única petición externa es a la API de Frankfurter para obtener los tipos de cambio, y solo incluye el código de la moneda en la que gastas, no los datos de tus activos. Mientras usas la herramienta, no se escribe nada en la dirección de la página. Cuando copias un enlace para compartir, tus valores van en el enlace después del signo #, una parte de la dirección que los navegadores nunca envían a un servidor, y la página los quita de la barra de direcciones antes de que empiece la analítica. Tú decides si compartes.',
+            'No. Todo funciona en tu navegador. Los nombres, valores y monedas de tus activos nunca se envían a ningún servidor. La única petición externa es a la API de Frankfurter para obtener los tipos de cambio, y solo incluye el código de la moneda en la que gastas, no los datos de tus activos. Mientras usas la herramienta, no se escribe nada en la dirección de la página. Cuando copias un enlace para compartir, lo que muestra va en el enlace después del signo #: todo lo que has escrito en la versión completa, o tus resultados en porcentajes y niveles en la versión con datos ocultos. Los navegadores nunca envían esa parte de la dirección a un servidor, y la página la quita de la barra de direcciones antes de que empiece la analítica. Tú decides si compartes.',
         },
         {
           q: '¿Qué monedas están disponibles?',
@@ -1092,7 +1105,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           q: '¿Qué diferencia hay entre las formas de compartir «Versión completa» y «Versión con datos ocultos»?',
           a:
-            'El modo completo incluye en la URL todos los nombres, valores, monedas y tipos de tus activos: quien tenga el enlace puede ver todo el desglose y comprobar las cuentas. El modo con datos ocultos incluye solo los porcentajes de concentración por moneda y las etiquetas de las bandas: ni cantidades ni nombres de activos. Ambos se copian en tu portapapeles como un único enlace, y tú eliges cuál enviar.',
+            'El modo completo incluye en la URL todos los nombres, valores, monedas y tipos de tus activos: quien tenga el enlace puede ver todo el desglose y comprobar las cuentas. El modo con datos ocultos muestra tus resultados sin cantidades ni nombres: la parte de cada moneda en tu patrimonio neto y su concentración, ambas en %, su nivel, en qué monedas debes más de lo que tienes, la moneda en la que gastas y si tu patrimonio neto es cero o menos. Tú eliges uno de los dos, y solo ese enlace se copia en tu portapapeles.',
         },
         {
           q: '¿De dónde salen los tipos de cambio?',
@@ -1204,7 +1217,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       share: 'Compartir',
       shareTitle: 'Comparte tu patrimonio neto',
       reset: 'Restablecer',
-      resetTitle: 'Borra todos los datos y empieza de cero',
+      resetSaid: 'La lista está vacía.',
       copiedLabel: 'Enlace copiado en el portapapeles',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Copia este enlace:',
@@ -1276,6 +1289,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'Nombre del activo (fila {index} de {total})',
+      rowAria: 'Fila {index} de {total}',
       valueAria: 'Valor (fila {index})',
       currencyAria: 'Moneda (fila {index})',
       typeAria: 'Tipo (fila {index})',
@@ -1286,6 +1300,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       liability: 'Pasivo',
       removeTitle: 'Eliminar',
       removeAria: 'Eliminar la fila {index}',
+      removed: 'Fila eliminada.',
     },
     results: {
       empty: 'Añade al menos un activo para ver tu patrimonio neto.',
@@ -1402,13 +1417,16 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       fullName: 'Versión completa',
       fullDesc: 'Todos los detalles de los activos, sus valores y el patrimonio neto',
       redactedName: 'Versión con datos ocultos',
-      redactedDesc: 'Solo el reparto por moneda en % y los niveles. Sin cantidades ni nombres.',
+      redactedDesc: 'Sin cantidades ni nombres. Aun así muestra los porcentajes y el nivel de cada moneda, en qué monedas debes más de lo que tienes, la moneda en la que gastas y si el patrimonio neto es cero o menos.',
       cancel: 'Cancelar',
       copy: 'Copiar enlace',
       refusedRowsOne: 'No se puede crear un enlace con datos ocultos: no se pudo leer la cantidad de {count} fila.',
       refusedRowsMany: 'No se puede crear un enlace con datos ocultos: no se pudieron leer las cantidades de {count} filas.',
       refusedRowsFew: 'No se puede crear un enlace con datos ocultos: no se pudieron leer las cantidades de {count} filas.',
       refusedRates: 'No se puede crear un enlace con datos ocultos: falta el tipo de cambio actual de al menos una moneda.',
+      choose: 'Elige una opción para ver la vista previa y copiar el enlace.',
+      chooseFirst: 'Elige primero qué quieres compartir.',
+      previewEmpty: 'La vista previa aparece aquí cuando elijas una opción.',
       goToRow: 'Ir a la fila',
       copied: '¡Copiado!',
       previewHeading: 'Lo que verá quien lo reciba',
@@ -1531,7 +1549,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           q: 'Posílá tato kalkulačka moje finanční data někam?',
           a:
-            'Ne. Vše běží ve vašem prohlížeči. Názvy aktiv, hodnoty a měny se nikdy neposílají na žádný server. Jediný vnější požadavek míří na API Frankfurter kvůli kurzům a obsahuje jen kód měny vašich výdajů, ne údaje o majetku. Při používání nástroje se do adresy stránky nic nezapisuje. Když zkopírujete odkaz ke sdílení, vaše hodnoty se vloží do odkazu za znak #, do části adresy, kterou prohlížeče nikdy neposílají na server, a stránka je odstraní z adresního řádku dřív, než se spustí analytika. Zda sdílet, rozhodujete vy.',
+            'Ne. Vše běží ve vašem prohlížeči. Názvy aktiv, hodnoty a měny se nikdy neposílají na žádný server. Jediný vnější požadavek míří na API Frankfurter kvůli kurzům a obsahuje jen kód měny vašich výdajů, ne údaje o majetku. Při používání nástroje se do adresy stránky nic nezapisuje. Když zkopírujete odkaz ke sdílení, to, co ukazuje, se vloží do odkazu za znak #: v úplné verzi všechno z vaší tabulky, ve verzi se skrytými údaji vaše výsledky v\u00a0procentech a\u00a0pásmech. Tuto část adresy prohlížeče nikdy neposílají na server a stránka ji odstraní z adresního řádku dřív, než se spustí analytika. Zda sdílet, rozhodujete vy.',
         },
         {
           q: 'Které měny jsou podporované?',
@@ -1541,7 +1559,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           q: 'Jaký je rozdíl mezi režimy sdílení „Úplná verze“ a „Verze se skrytými údaji“?',
           a:
-            'Úplná verze vloží do adresy všechny názvy aktiv, hodnoty, měny a typy: kdokoli s odkazem uvidí celý rozpis a může si výpočet ověřit. Verze se skrytými údaji obsahuje jen procenta koncentrace podle měn a označení pásem: žádné částky, žádné názvy aktiv. V obou případech se do schránky zkopíruje jediný odkaz a vy si vyberete, který odešlete.',
+            'Úplná verze vloží do adresy všechny názvy aktiv, hodnoty, měny a typy: kdokoli s odkazem uvidí celý rozpis a může si výpočet ověřit. Verze se skrytými údaji ukazuje vaše výsledky bez částek a\u00a0názvů: podíl každé měny na čistém jmění a\u00a0její koncentraci, obojí v\u00a0%, její pásmo, měny, ve\u00a0kterých dlužíte víc, než máte, měnu vašich výdajů a\u00a0to, jestli je vaše čisté jmění nulové nebo záporné. Vyberete si jednu z nich a do schránky se zkopíruje jen tento odkaz.',
         },
         {
           q: 'Odkud pocházejí směnné kurzy?',
@@ -1652,7 +1670,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       share: 'Sdílet',
       shareTitle: 'Sdílet čisté jmění',
       reset: 'Obnovit výchozí',
-      resetTitle: 'Smazat všechna data a začít znovu',
+      resetSaid: 'Seznam je teď prázdný.',
       copiedLabel: 'Odkaz zkopírován do schránky',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'Zkopírujte tento odkaz:',
@@ -1723,6 +1741,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'Název aktiva (řádek {index} z {total})',
+      rowAria: 'Řádek {index} z\u00a0{total}',
       valueAria: 'Hodnota (řádek {index})',
       currencyAria: 'Měna (řádek {index})',
       typeAria: 'Typ (řádek {index})',
@@ -1733,6 +1752,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       liability: 'Závazek',
       removeTitle: 'Odebrat',
       removeAria: 'Odebrat řádek {index}',
+      removed: 'Řádek odebrán.',
     },
     results: {
       empty: 'Přidejte alespoň jedno aktivum a uvidíte své čisté jmění.',
@@ -1849,13 +1869,16 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       fullName: 'Úplná verze',
       fullDesc: 'Všechny podrobnosti o aktivech, hodnoty a čisté jmění',
       redactedName: 'Verze se skrytými údaji',
-      redactedDesc: 'Jen rozdělení podle měn v % a pásma podílu. Žádné částky ani názvy.',
+      redactedDesc: 'Žádné částky ani názvy. Přesto ukazuje: procenta a\u00a0pásmo každé měny, měny, ve\u00a0kterých dlužíte víc, než máte, měnu vašich výdajů a\u00a0to, jestli je čisté jmění nulové nebo záporné.',
       cancel: 'Zrušit',
       copy: 'Kopírovat odkaz',
       refusedRowsOne: 'Nelze vytvořit odkaz se skrytými údaji: {count} řádek obsahuje částku, kterou nelze přečíst.',
       refusedRowsMany: 'Nelze vytvořit odkaz se skrytými údaji: {count} řádků obsahuje částky, které nelze přečíst.',
       refusedRowsFew: 'Nelze vytvořit odkaz se skrytými údaji: {count} řádky obsahují částky, které nelze přečíst.',
       refusedRates: 'Nelze vytvořit odkaz se skrytými údaji: alespoň u\u00a0jedné měny chybí aktuální kurz.',
+      choose: 'Vyberte jednu možnost. Pak uvidíte náhled a\u00a0můžete odkaz zkopírovat.',
+      chooseFirst: 'Nejdřív vyberte, co chcete sdílet.',
+      previewEmpty: 'Náhled se tu objeví, jakmile si vyberete.',
       goToRow: 'Přejít na řádek',
       copied: 'Zkopírováno!',
       previewHeading: 'Náhled pro příjemce',
@@ -1955,7 +1978,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           q: 'हे साधन माझा आर्थिक डेटा कुठे पाठवते का?',
-          a: 'नाही. सगळे तुमच्या ब्राउझरमध्ये चालते. तुमच्या मालमत्तेची नावे, मूल्ये आणि चलने कधीच कोणत्याही सर्व्हरकडे पाठवली जात नाहीत. बाहेरची एकमेव विनंती विनिमय दर आणण्यासाठी Frankfurter API कडे जाते, आणि त्या विनंतीत फक्त तुमच्या खर्चाच्या चलनाचा कोड असतो, तुमच्या मालमत्तेचा डेटा नाही. साधन वापरताना पानाच्या पत्त्यात काहीही जात नाही. तुम्ही शेअर लिंक कॉपी करता तेव्हा तुमची मूल्ये लिंकमध्ये # चिन्हानंतर जातात, पत्त्याचा हा भाग ब्राउझर कधीच सर्व्हरकडे पाठवत नाहीत, आणि वापराचे विश्लेषण (analytics) सुरू होण्यापूर्वी पान ती पत्त्याच्या पट्टीतून काढून टाकते. शेअर करायचे की नाही हे तुम्ही ठरवता.',
+          a: 'नाही. सगळे तुमच्या ब्राउझरमध्ये चालते. तुमच्या मालमत्तेची नावे, मूल्ये आणि चलने कधीच कोणत्याही सर्व्हरकडे पाठवली जात नाहीत. बाहेरची एकमेव विनंती विनिमय दर आणण्यासाठी Frankfurter API कडे जाते, आणि त्या विनंतीत फक्त तुमच्या खर्चाच्या चलनाचा कोड असतो, तुमच्या मालमत्तेचा डेटा नाही. साधन वापरताना पानाच्या पत्त्यात काहीही जात नाही. तुम्ही शेअर लिंक कॉपी करता तेव्हा ती जे दाखवते ते लिंकमध्ये # चिन्हानंतर जाते: पूर्ण प्रकारात तुम्ही भरलेले सगळे, आणि रकमा व नावे लपवल्यास तुमचे निकाल टक्केवारी आणि पट्ट्यांमध्ये. पत्त्याचा हा भाग ब्राउझर कधीच सर्व्हरकडे पाठवत नाहीत, आणि वापराचे विश्लेषण (analytics) सुरू होण्यापूर्वी पान तो पत्त्याच्या पट्टीतून काढून टाकते. शेअर करायचे की नाही हे तुम्ही ठरवता.',
         },
         {
           q: 'कोणती चलने उपलब्ध आहेत?',
@@ -1963,7 +1986,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           q: '“पूर्ण” आणि “रकमा लपवलेल्या” या शेअर प्रकारांमध्ये काय फरक आहे?',
-          a: 'पूर्ण प्रकारात तुमच्या मालमत्तेची सर्व नावे, मूल्ये, चलने आणि प्रकार URL मध्ये असतात: लिंक असलेल्या कोणालाही तुमचा संपूर्ण तपशील दिसतो आणि गणित तपासता येते. रकमा लपवलेल्या प्रकारात फक्त प्रत्येक चलनाच्या हिश्श्याची टक्केवारी आणि पट्ट्यांची लेबले असतात: रकमा नाहीत, मालमत्तेची नावे नाहीत. दोन्ही एका लिंकच्या रूपात तुमच्या क्लिपबोर्डवर कॉपी होतात, आणि कोणती पाठवायची हे तुम्ही निवडता.',
+          a: 'पूर्ण प्रकारात तुमच्या मालमत्तेची सर्व नावे, मूल्ये, चलने आणि प्रकार URL मध्ये असतात: लिंक असलेल्या कोणालाही तुमचा संपूर्ण तपशील दिसतो आणि गणित तपासता येते. रकमा लपवलेल्या प्रकारात रकमा आणि नावांशिवाय तुमचे निकाल असतात: प्रत्येक चलनाचा निव्वळ संपत्तीतील हिस्सा आणि त्यात किती एकवटले आहे ते, दोन्ही %\u00a0मध्ये, त्याचा पट्टा, कोणत्या चलनांत तुमची देणी मालमत्तेपेक्षा जास्त आहेत, तुमचे खर्चाचे चलन, आणि निव्वळ संपत्ती शून्य किंवा त्याहून कमी आहे का. दोन्हींपैकी एक तुम्ही निवडता, आणि फक्त तीच लिंक तुमच्या क्लिपबोर्डवर कॉपी होते.',
         },
         {
           q: 'विनिमय दर कुठून येतात?',
@@ -2060,7 +2083,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       share: 'शेअर करा',
       shareTitle: 'तुमची निव्वळ संपत्ती शेअर करा',
       reset: 'रीसेट करा',
-      resetTitle: 'सगळा डेटा पुसून नव्याने सुरुवात करा',
+      resetSaid: 'यादी आता रिकामी आहे.',
       copiedLabel: 'लिंक क्लिपबोर्डवर कॉपी झाली',
       /** Above the address when the browser would not copy it: the reader copies it by hand. */
       copyPrompt: 'ही लिंक कॉपी करा:',
@@ -2129,6 +2152,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
     },
     row: {
       nameAria: 'मालमत्तेचे नाव (ओळ {index}, एकूण {total} पैकी)',
+      rowAria: 'ओळ {index}, एकूण {total}',
       valueAria: 'मूल्य (ओळ {index})',
       currencyAria: 'चलन (ओळ {index})',
       typeAria: 'प्रकार (ओळ {index})',
@@ -2139,6 +2163,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       liability: 'देणे',
       removeTitle: 'काढा',
       removeAria: 'ओळ {index} काढा',
+      removed: 'ओळ काढली.',
     },
     results: {
       empty: 'तुमची निव्वळ संपत्ती पाहण्यासाठी किमान एक मालमत्ता जोडा.',
@@ -2235,13 +2260,16 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       fullName: 'पूर्ण आवृत्ती',
       fullDesc: 'मालमत्तेचा सर्व तपशील, मूल्ये आणि निव्वळ संपत्ती',
       redactedName: 'रकमा लपवलेली आवृत्ती',
-      redactedDesc: 'फक्त चलननिहाय टक्केवारी आणि हिश्श्यांचे पट्टे. रकमा किंवा नावे नाहीत.',
+      redactedDesc: 'रकमा नाहीत, नावे नाहीत. तरीही दिसते: प्रत्येक चलनाची टक्केवारी आणि पट्टा, कोणत्या चलनांत तुमची देणी मालमत्तेपेक्षा जास्त आहेत, तुमचे खर्चाचे चलन, आणि निव्वळ संपत्ती शून्य किंवा त्याहून कमी आहे का.',
       cancel: 'रद्द करा',
       copy: 'लिंक कॉपी करा',
       refusedRowsOne: 'रकमा लपवलेल्या आवृत्तीची लिंक तयार करता येत नाही: {count} ओळीतील रक्कम वाचता आली नाही.',
       refusedRowsMany: 'रकमा लपवलेल्या आवृत्तीची लिंक तयार करता येत नाही: {count} ओळींतील रकमा वाचता आल्या नाहीत.',
       refusedRowsFew: 'रकमा लपवलेल्या आवृत्तीची लिंक तयार करता येत नाही: {count} ओळींतील रकमा वाचता आल्या नाहीत.',
       refusedRates: 'रकमा लपवलेल्या आवृत्तीची लिंक तयार करता येत नाही: किमान एका चलनाचा चालू विनिमय दर उपलब्ध नाही.',
+      choose: 'झलक पाहण्यासाठी आणि लिंक कॉपी करण्यासाठी एक पर्याय निवडा.',
+      chooseFirst: 'आधी काय शेअर करायचे ते निवडा.',
+      previewEmpty: 'पर्याय निवडल्यावर झलक इथे दिसेल.',
       goToRow: 'त्या ओळीवर जा',
       copied: 'कॉपी झाली!',
       previewHeading: 'पाहणाऱ्याला असे दिसेल',

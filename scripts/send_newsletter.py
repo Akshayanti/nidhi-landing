@@ -77,7 +77,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EMAIL_TEMPLATE_DIR = REPO_ROOT / "emails"
 
 # Teaser fallback: when the full-body HTML email exceeds this threshold we
-# switch to the teaser template (title + TL;DR + first paragraph + CTA).
+# switch to the teaser template (title + summary + first paragraph + CTA).
 # 50KB was chosen to stay well under Gmail's ~102KB clip point once MIME
 # overhead + inline-styled content + JSON wrapping round-trip through the
 # Apps Script payload; 50KB of HTML typically maps to ~75KB of total
@@ -742,7 +742,7 @@ def _replace_figures_with_images(node, relative: str, site_url: str) -> None:
 # with no label, Apple Mail collapses it behind a control readers may miss.
 # So every expander is opened up before sending: a <div> that keeps the
 # class, with the summary as a bold lead line and the contents below it.
-# Same email-safe shapes as the TL;DR box in post.html.j2: a tinted card
+# Same email-safe shapes as the summary box in post.html.j2: a tinted card
 # for a quick check, a quiet left rule for the deep layer. Bottom padding
 # is 0 because the last paragraph inside already carries a 14px margin.
 _FLATTENED_DETAILS_STYLES: dict[str, str] = {
@@ -1024,7 +1024,7 @@ def render_email(env: Environment, *, item: RssItem, post: dict, site_url: str) 
 
     Size-based teaser fallback: we render the full version first. If the
     HTML body is at or above TEASER_SIZE_THRESHOLD_BYTES, we re-render
-    using post_teaser.html.j2 / post_teaser.txt.j2, title, TL;DR, first
+    using post_teaser.html.j2 / post_teaser.txt.j2, title, summary, first
     paragraph, and a CTA to read on the site. Avoids Gmail's ~102KB clip
     point and keeps the inbox light for long explainers.
     """

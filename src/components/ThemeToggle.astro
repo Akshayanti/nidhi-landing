@@ -40,22 +40,22 @@ const strings = dict(locale);
     gap: 1px;
     border: 1px solid var(--color-control-edge);
     border-radius: 8px;
-    padding: 3px;
+    padding: 1px;
   }
 
   .theme-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
     border: none;
     border-radius: 6px;
     background: transparent;
     color: var(--color-text-secondary);
     cursor: pointer;
     padding: 0;
-    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    transition: background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
   }
 
   .theme-btn:hover {
@@ -88,14 +88,13 @@ const strings = dict(locale);
   /* Phones: each button is a 44px tap target. The group's own padding and
      gap shrink so the header row keeps its width. */
   @media (width < 640px) {
-    .theme-toggle { padding: 1px; gap: 0; }
-    .theme-btn { width: 44px; height: 44px; }
+    .theme-toggle { gap: 0; }
     .theme-icon { width: 18px; height: 18px; }
   }
 
-  /* Phones up to 420px: the row is full (the language pill shows its tag
-     from 361px), so the buttons give up width, never height. */
-  @media (max-width: 420px) {
+  /* Under 360px the row is full, so the buttons give up width, never height:
+     the one exception to 44 by 44 (docs/interface-rules.md). */
+  @media (width < 360px) {
     .theme-btn { width: 36px; }
   }
 </style>

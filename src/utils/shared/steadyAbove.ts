@@ -35,7 +35,7 @@ export interface Steady {
 }
 
 /** What `steadyAbove` needs of the window: tests hand in their own. */
-export type SteadyWindow = Pick<Window, 'scrollBy' | 'setTimeout'>;
+export type SteadyWindow = Pick<Window, 'scrollBy' | 'scrollY' | 'setTimeout'>;
 
 const FOCUS_EVENTS = ['focusin', 'focusout'] as const;
 const RELEASE_EVENTS = ['pointerup', 'pointercancel'] as const;
@@ -48,6 +48,8 @@ export function steadyAbove(region: HTMLElement, win: SteadyWindow = window): St
   let shown = 0;
   /** Where that box's top was on the screen when the page last settled or scrolled. */
   let at = 0;
+  /** How far the page was scrolled then. */
+  let scrolled = 0;
   let pressed = false;
 
   const height = () => region.getBoundingClientRect().height;
@@ -62,6 +64,7 @@ export function steadyAbove(region: HTMLElement, win: SteadyWindow = window): St
   /** Note where the box is, for the next change to be measured against. */
   const place = () => {
     if (box !== null) at = box.getBoundingClientRect().top;
+    scrolled = win.scrollY;
   };
 
   /** Follow the focus: on a move, let go and start again from what is there. */
@@ -95,6 +98,12 @@ export function steadyAbove(region: HTMLElement, win: SteadyWindow = window): St
       const natural = height();
       if (natural < shown) {
         region.style.minHeight = `${shown}px`;
+        // The height is as it was, so the box is too, unless the browser
+        // scrolled by itself for the moment the region was measured without
+        // it (Chrome does, where a second region is measured after this one):
+        // that scroll alone is taken back.
+        const slipped = scrolled - win.scrollY;
+        if (slipped !== 0) win.scrollBy({ top: slipped, behavior: 'instant' });
         return;
       }
       if (natural > shown) {

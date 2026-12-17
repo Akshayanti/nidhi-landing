@@ -95,7 +95,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
             type="email"
             enterkeyhint="send"
             name="email"
-            placeholder={waitlist.emailPlaceholder}
             required
             autocomplete="email"
             class="waitlist-input"
@@ -392,13 +391,13 @@ const confirmTextId = `${idPrefix}-confirm-text`;
 
   .waitlist-title {
     font-size: var(--text-xl);
-    color: white;
+    color: var(--color-callout-fg);
     margin-bottom: var(--space-4);
     font-weight: 600;
   }
 
   .waitlist-text {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-callout-fg);
     font-size: var(--text-small);
     margin-bottom: var(--space-5);
     line-height: 1.5;
@@ -426,7 +425,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     flex: 1 0 100%;
     margin: 0;
     /* White on the blue box, as its headings are (8.6:1). */
-    color: white;
+    color: var(--color-callout-fg);
     text-align: start;
     font-size: var(--text-small);
     font-weight: 600;
@@ -468,7 +467,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
   }
 
-  .waitlist-input::placeholder { color: var(--color-text-muted); font-size: min(1em, 17.5vw); } /* whole at 400% text on a 320px phone (#641) */
   .waitlist-input:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 0; }
   /* On the blue card the teal ring cannot be seen, so every control there
      shows focus in white. */
@@ -493,21 +491,23 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   .waitlist-confirm-text {
     margin: 0 0 var(--space-3);
     font-size: var(--text-ui);
-    color: white;
+    color: var(--color-callout-fg);
     overflow-wrap: anywhere;
   }
   .waitlist-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
   .waitlist-confirm-change {
     background: none;
     border: none;
+    min-width: 44px;
+    min-height: 44px;
     padding: var(--space-2) 0;
     font: inherit;
     font-size: var(--text-small);
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-callout-fg);
     text-decoration: underline;
     cursor: pointer;
   }
-  .waitlist-confirm-change:hover:not([aria-disabled="true"]) { color: white; }
+  .waitlist-confirm-change:hover:not([aria-disabled="true"]) { color: var(--color-callout-fg); }
   .waitlist-confirm-change:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .waitlist .waitlist-confirm-actions { justify-content: center; }
 
@@ -515,31 +515,32 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     font-size: var(--text-small);
     margin: var(--space-2) 0 0;
     min-height: 1.2em;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-callout-fg);
   }
 
   .waitlist-status--success { color: var(--status-success-on-dark); }
-  .waitlist-status--error { color: var(--status-error-on-dark); }
-  .waitlist-status--idle { color: rgba(255, 255, 255, 0.7); }
+  /* The words say it is an error; the light red was 5:1 on this blue. */
+  .waitlist-status--error { color: var(--color-callout-fg); font-weight: 600; }
+  .waitlist-status--idle { color: var(--color-callout-fg); }
 
   .waitlist-privacy {
     font-size: var(--text-caption);
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--color-callout-fg);
     margin: var(--space-3) 0 0;
   }
 
   .waitlist-privacy a {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-callout-fg);
     text-decoration: underline;
   }
 
-  .waitlist-privacy a:hover { color: white; }
+  .waitlist-privacy a:hover { color: var(--color-callout-fg); }
 
   /* The beta line: white on the blue box, as the privacy link, never the site's teal link colour. */
-  .waitlist-beta { color: white; }
+  .waitlist-beta { color: var(--color-callout-fg); }
 
   .waitlist-beta a {
-    color: white;
+    color: var(--color-callout-fg);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -578,14 +579,14 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     font-size: var(--text-lg);
     font-weight: 700;
     margin: 0 0 var(--space-2);
-    color: white;
+    color: var(--color-callout-fg);
   }
 
   .waitlist-success-body {
     font-size: var(--text-ui);
     line-height: 1.55;
     margin: 0;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-callout-fg);
   }
 
   /* Dev warning */

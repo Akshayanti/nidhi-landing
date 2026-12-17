@@ -350,7 +350,7 @@ const collectionPageSchema = {
     border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
   }
 
   .ft-toolCard:hover,
@@ -396,7 +396,7 @@ const collectionPageSchema = {
     font-size: var(--text-small);
     font-weight: 600;
     color: var(--color-deep-blue);
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-standard) var(--motion-ease);
   }
 
   .ft-toolCard:hover .ft-cta {

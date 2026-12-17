@@ -66,11 +66,13 @@
 
     copy.addEventListener('click', function() {
       copyLink(function() {
-        copy.textContent = '\u2713 Copied';
+        copy.textContent = 'Copied';
+        copy.classList.add('is-copied');
         status.textContent = 'Link copied';
         clearTimeout(timer);
         timer = setTimeout(function() {
           copy.textContent = 'Copy link';
+          copy.classList.remove('is-copied');
           status.textContent = '';
         }, 4000);
       }, 'Could not copy. Press and hold the link to copy it.');

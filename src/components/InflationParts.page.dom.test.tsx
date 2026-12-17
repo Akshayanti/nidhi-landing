@@ -394,7 +394,7 @@ describe('the inflation calculator on its page', () => {
     assert.deepEqual(selectedTab(), [island.tabs.buy]);
     assert.equal(choice(f.currency).value, 'EUR');
     assert.deepEqual(all('.ifc-grid input').map((i) => (i as HTMLInputElement).value), ['10000', '3', '10']);
-    assert.equal(example(), island.example);
+    assert.equal(one('.ifc-formHead .tool-undo span').textContent, island.actions.resetSaid);
     assert.equal(fold()?.open, false);
     // The answer is the example's, with no wait, and can be copied at once.
     assert.equal(headline(), 'about €7,440');
@@ -716,9 +716,14 @@ describe('the inflation calculator on its page', () => {
       fireEvent.click(one('[data-attr="free-inflation-reset"]'));
       assert.equal(choice(f.currency).value, 'INR');
       assert.equal(choice(island.history.label).value, 'TST');
-      assert.equal(example(), island.example);
       assert.equal(headline(), 'about ₹7,440');
       assert.equal(shared(), '');
+      // Undo brings the euros back, and the next reset clears them again.
+      fireEvent.click(one('.ifc-formHead .tool-undo button'));
+      assert.equal(choice(f.currency).value, 'EUR');
+      assert.equal(shared(), 'c=EUR');
+      fireEvent.click(one('[data-attr="free-inflation-reset"]'));
+      assert.equal(choice(f.currency).value, 'INR');
     }
     {
       // a page given other countries knows them from then on

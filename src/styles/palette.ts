@@ -45,6 +45,8 @@ export const PALETTE = {
   // Dark-mode teal for text, accents and charts: a step darker than
   // tealDark so it stays apart from blueDark on a dim screen. AA (5.6:1).
   tealMidDark:    '#26A69A',
+  // Dark-mode teal for text: 8.8:1 or more on every dark surface.
+  tealTextDark:   '#90D8D0',
   cyanDark:       '#80DEEA',
   blueDark:       '#90CAF9',
   indigoDark:     '#D1C4E9',
@@ -57,26 +59,28 @@ export const PALETTE = {
 
 export const NEUTRAL = {
   white:         '#FFFFFF',
-  offWhite:      '#F8F9FA',  // light page bg
-  n25:           '#F5F5F5',  // subtle hover bg in light mode
-  n50:           '#F0F0F0',  // subtle borders, code bg
-  n100:          '#E8E8E8',  // light bg-dark surface
-  n200:          '#E0E0E0',  // default light border
+  offWhite:      '#F7F9FC',  // light page bg
+  n25:           '#F2F5F9',  // subtle hover bg in light mode
+  n50:           '#EDF1F6',  // second surface: subtle borders, code bg
+  n100:          '#E4E9F0',  // light bg-dark surface
+  n200:          '#D5DEE8',  // default light border
   n500:          '#9A9A9A',  // dark-mode borders and the QR studio's muted text
-  n600:          '#474747',  // light-mode muted text
-  n700:          '#4A4A4A',  // light-mode secondary text
+  n600:          '#374452',  // light-mode muted text: 9.4:1 on the page, 8.7:1 on the second surface
+  n700:          '#2E3B4B',  // light-mode secondary text: 10.8:1 on the page
   n800:          '#B0B0B0',  // dark-mode borders and lines
-  textDarkSecondary: '#BABABA', // dark-mode secondary text
-  textDarkMuted: '#B8B8B8',  // dark-mode muted text
-  n850:          '#3D3D3D',  // light-mode quiet button text
-  n900:          '#212121',  // light-mode primary text
-  nearBlack:     '#0D0D0D',
-  pageBgDark:    '#121212',
-  surfaceDark:   '#1E1E1E',
-  surface2Dark:  '#2A2A2A',
-  borderDark:    '#333333',
-  controlEdge:     '#858585',  // light: a control's edge, 3.5:1 or more on white and off-white
-  controlEdgeDark: '#7A7A7A',  // dark: a control's edge, 3.3:1 or more on every dark surface
+  onCallout: '#F8FBFF', // text on the blue callout: 8.3:1
+  textDarkPrimary: '#E3EAF1', // dark-mode primary text
+  textDarkSecondary: '#CBD5DF',  // dark-mode secondary text: 11.3:1 on the card
+  textDarkMuted: '#BAC5D1',  // dark-mode muted text: 9.6:1 on the card, 8.2:1 on the second surface
+  n850:          '#2E3B4B',  // light-mode quiet button text
+  n900:          '#182431',  // light-mode primary text
+  nearBlack:     '#0A0D12',  // dark mode bg-dark
+  pageBgDark:    '#0E1219',  // dark mode page bg + dark text on light buttons
+  surfaceDark:   '#191E26',  // dark mode card: no brighter than the #1E1E1E the palette was measured on
+  surface2Dark:  '#242A34',  // dark mode second surface, code bg + light borders
+  borderDark:    '#36414D',  // dark mode default border
+  controlEdge:     '#758291',  // light: a control's edge, 3.4:1 or more on every light surface
+  controlEdgeDark: '#8C99A6',  // dark: a control's edge, 4.9:1 or more on every dark surface
 
   preBgLight:    '#1e293b',
   preFgLight:    '#e2e8f0',

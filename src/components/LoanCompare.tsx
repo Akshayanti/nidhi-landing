@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   CURRENCIES,
   DEFAULT_CURRENCY,
@@ -77,7 +77,8 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { loanSheets } from '../utils/loan/export.ts';
 import { engineNote } from '../utils/loan/notes.ts';
 import { loanReport } from '../utils/loan/report.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, LinkField, ResultAnnouncement, type Notice, UnreadableContext, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { typedIn } from './typedText.ts';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, onPhone, UndoLine, type Removed, useLetGoOnLeave, useRetype, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 /**
  * The tool's words, for one locale.
@@ -1230,6 +1231,9 @@ function usePhone(): boolean {
 
 // ---- Main component --------------------------------------------------------
 
+/** An offer's card, for the focus and for the words in its boxes. */
+const offerCard = (index: number) => document.getElementById(`lc-vendor-card-${index}`);
+
 /**
  * `defaultCurrency` is the page's starting currency (TOOL_DEFAULT_CURRENCY in
  * src/utils/shared/toolState.ts, chosen by the page component for its
@@ -1280,6 +1284,12 @@ export default function LoanCompare({
   const [splitVendorIdx, setSplitVendorIdx] = useState<number | null>(null);
   // Phones: the vendor whose card is showing. View state only (see above).
   const [activeVendor, setActiveVendor] = useState(0);
+  // The offer removed last, which Undo brings back. Held in memory only: never
+  // in a link, the address, storage or an event.
+  // `slot` is the place its Undo takes among the cards: its own, or on a phone,
+  // where one card shows at a time, just above the one that then shows.
+  const [removed, setRemoved] = useState<(Removed<VendorInput> & { slot: number }) | null>(null);
+  const afterDraw = useAfterDraw();
   const currencySelectId = useId();
 
   // Convenience accessor: the currency lives on globalState but most
@@ -1374,6 +1384,11 @@ export default function LoanCompare({
     });
   }, []);
 
+  const focusOffer = (index: number) => {
+    const card = offerCard(index);
+    focusEntry(card?.querySelector<HTMLElement>('h3'), card?.querySelector<HTMLElement>('input'));
+  };
+
   // track() is intentionally outside the setState updater. React 18
   // StrictMode double-invokes updaters in dev, which would double-fire
   // any analytics call inside them. Computing the post-add length from
@@ -1384,12 +1399,21 @@ export default function LoanCompare({
     setVendors((prev) => [...prev, makeAddedVendor(prev.length)]);
     // On phones, show the card just added.
     setActiveVendor(vendors.length);
+    setRemoved(null);
+    afterDraw(() => focusOffer(vendors.length));
     track('free_loan_comparison_vendor_added', { count: vendors.length + 1 });
-  }, [vendors.length]);
+  }, [vendors.length, afterDraw]);
+
+  const putBack = useRetype();
+  useLetGoOnLeave(() => setRemoved(null));
 
   const removeVendor = useCallback((index: number) => {
     if (vendors.length <= MIN_VENDORS) return;
     const removedLabel = VENDOR_LABELS[index];
+    const slot = onPhone() ? Math.min(index, vendors.length - 2) : index;
+    const typed = vendors.map((_, i) => typedIn(offerCard(i)));
+    putBack(offerCard, typed.filter((_, i) => i !== index));
+    setRemoved((last) => ({ entry: vendors[index], typed: typed[index], index, slot, n: (last?.n ?? 0) + 1 }));
     setVendors((prev) => prev.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
@@ -1401,7 +1425,17 @@ export default function LoanCompare({
       vendor: removedLabel,
       count: vendors.length - 1,
     });
-  }, [vendors.length]);
+  }, [vendors, putBack]);
+
+  // Puts the offer back where it was; what was changed in the others since stays.
+  const undoRemove = ({ entry, typed, index }: Removed<VendorInput>) => {
+    setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
+    setActiveVendor(index);
+    setRemoved(null);
+    const others = vendors.map((_, i) => typedIn(offerCard(i)));
+    putBack(offerCard, [...others.slice(0, index), typed, ...others.slice(index)]);
+    afterDraw(() => focusOffer(index));
+  };
 
   const results = useMemo(
     () => vendors.map((v) => computeFromInput(v, currency)),
@@ -1541,13 +1575,38 @@ export default function LoanCompare({
   // one is typed in: a name grows its tab, the note goes at the first key (#827).
   const tabsRow = useSteadyAbove<HTMLDivElement>();
   const exampleRow = useSteadyAbove<HTMLDivElement>();
+  const pristine = isPristineState(vendors, globalState, defaultCurrency);
+  const resetUndo = useResetUndo<{ vendors: VendorInput[]; globalState: GlobalState; activeVendor: number }>(
+    [vendors, globalState],
+    { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'lc-reset-undo' },
+    (was) => { setVendors(was.vendors); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
+  );
+  const reset = () => {
+    track('free_loan_comparison_reset');
+    // A removed offer goes with everything else, also when the rest is the example.
+    setRemoved(null);
+    setActiveVendor(0);
+    // Nothing to clear: Undo after an earlier Reset stays.
+    if (pristine) return;
+    const blank = defaultGlobalState(defaultCurrency);
+    resetUndo.keep({ vendors, globalState, activeVendor }, [DEFAULT_VENDORS, blank]);
+    setVendors(DEFAULT_VENDORS);
+    setGlobalState(blank);
+  };
+  // In the removed card's own place, so the cards after it stay where they are
+  // and the page does not move under the reader.
+  const undoCard = (last: Removed<VendorInput>) => (
+    <div className="lc-undoCard">
+      <UndoLine key={last.n} said={strings.card.removed} label={exportStrings.undo} dataAttr="lc-vendor-undo" onUndo={() => undoRemove(last)} />
+    </div>
+  );
   return (
     <NumberLocaleContext.Provider value={numberLocale}>
     <AmountLocaleContext.Provider value={amountLocale}>
     <ChartWordsContext.Provider value={exportStrings.chart}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="lc-root" {...heldUntilReady(toolReady)}>
+    <div className="lc-root" data-tool-root {...heldUntilReady(toolReady)}>
       {damagedLink !== null ? (
         // The whole tool gives way to this (#820). An alert: it takes the place
         // of what the link was opened for, and is said once, as it appears.
@@ -1661,30 +1720,27 @@ export default function LoanCompare({
       {/* The note goes at the first key; its row keeps the note's height while
           the reader is in the box that key was typed in (#827). */}
       <div className="lc-exampleRow" ref={exampleRow}>
-        {isPristineState(vendors, globalState, defaultCurrency) && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>}
+        {resetUndo.line ?? (pristine && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>)}
         {/* Beside the example line, where starting again means something
             (owner, Nov 29 2026), rather than in the currency panel. */}
         <button
           type="button"
           className="btn btn--quiet lc-resetBtn"
-          onClick={() => {
-            setVendors(DEFAULT_VENDORS);
-            setGlobalState(defaultGlobalState(defaultCurrency));
-            setActiveVendor(0);
-            track('free_loan_comparison_reset');
-          }}
-          title={strings.toolbar.resetTitle}
+          {...resetUndo.button}
+          onClick={reset}
           data-attr="lc-reset"
         >
           {strings.toolbar.reset}
         </button>
+        {resetUndo.said}
       </div>
 
       <h2 className="lc-srOnly" id={`${aprDocsId}-h`}>{strings.cardsHeading}</h2>
       <div className="lc-grid" role="group" aria-labelledby={`${aprDocsId}-h`} aria-describedby={aprDocsId}>
         {vendors.map((v, i) => (
+          <Fragment key={i}>
+          {removed?.slot === i && undoCard(removed)}
           <VendorCard
-            key={i}
             domId={`lc-vendor-card-${i}`}
             active={i === activeVendor}
             label={VENDOR_LABELS[i]}
@@ -1702,7 +1758,9 @@ export default function LoanCompare({
             // (instead of inside the card) keeps the card stateless.
             onRemove={vendors.length > MIN_VENDORS ? () => removeVendor(i) : undefined}
           />
+          </Fragment>
         ))}
+        {removed?.slot === vendors.length && undoCard(removed)}
         {vendors.length < MAX_VENDORS && (
           <button
             type="button"
@@ -2023,7 +2081,7 @@ function VendorCard({
           noisy nav. h3 keeps the card semantically labelled while letting
           the surrounding section heading own the h2 slot.
         */}
-        <h3 id={headingId} className="lc-cardBadge">
+        <h3 id={headingId} className="lc-cardBadge" tabIndex={-1}>
           <SeriesMarker index={index} color={color} />
           {/* A typed name is the heading, after the letter the phone tabs and
               the phone table use. An untouched or empty name reads "Vendor A",
@@ -2041,13 +2099,13 @@ function VendorCard({
         {onRemove && (
           <button
             type="button"
-            className="lc-cardRemove"
+            className="btn btn--quiet lc-cardRemove"
             onClick={onRemove}
+            onKeyDown={ignoreRepeat}
             aria-label={format(strings.card.removeAria, { label })}
-            title={strings.card.removeTitle}
             data-attr="lc-vendor-remove"
           >
-            <span aria-hidden="true">×</span>
+            {strings.card.removeTitle}
           </button>
         )}
       </header>

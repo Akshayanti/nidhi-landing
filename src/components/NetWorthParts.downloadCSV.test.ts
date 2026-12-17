@@ -94,6 +94,12 @@ describe('the downloaded rows file', () => {
     assert.deepEqual(parseCSV(f.text).errors.map((e) => [e.line, e.reason]), [[2, 'invalidValue'], [3, 'invalidValue']]);
   });
 
+  it('an amount with quote marks or line breaks in it stays one column on one line', async () => {
+    downloadCSV([row('A', '5"6', 'EUR', 'asset'), row('B', 'x7\r\n\n8', 'EUR', 'asset'), row('C', '9', 'EUR', 'asset')], 'full');
+    const f = await file();
+    assert.deepEqual(f.text.split('\n').slice(1), ['A,"5""6",EUR,Asset', 'B,"x7 8",EUR,Asset', 'C,9,EUR,Asset']);
+  });
+
   it('anonymous, holds no amount at all, only the names, currencies and types', async () => {
     downloadCSV(ROWS, 'anon');
     const f = await file();

@@ -42,7 +42,7 @@
   background: transparent;
   color: var(--color-deep-blue);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
 }
 
 .lp-levelAction:hover {
@@ -105,7 +105,7 @@
   border-radius: 50%;
   border: 2px solid;
   background: var(--color-bg-white);
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
 }
 
 .lp-nodeConnector {
@@ -124,7 +124,7 @@
   padding: var(--space-4) var(--space-5);
   border-left: 3px solid var(--color-border-light);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
   position: relative;
 }
 
@@ -141,7 +141,6 @@
 .lp-nodeCardStartHere {
   border-left-color: var(--color-deep-blue) !important;
   box-shadow: 0 0 0 2px var(--color-deep-blue), var(--shadow-sm);
-  animation: lp-startHerePulse 2s ease-in-out 1;
 }
 
 .lp-nodeCardStartHere:hover {
@@ -168,8 +167,6 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-callout-fg);
   background: var(--color-callout-bg);
   padding: 1px 8px;
@@ -180,10 +177,8 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-callout-fg);
-  background: var(--color-cta-bg);
+  background: var(--color-callout-bg);
   padding: 1px 8px;
   border-radius: var(--radius-sm);
 }
@@ -260,7 +255,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
   font-family: var(--font-body);
   line-height: 1.4;
   text-decoration: none;
@@ -283,9 +278,17 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
   padding: 0;
   line-height: 1;
+  position: relative;
+}
+
+/* 28px to see, 44px to tap. */
+.lp-readToggle::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .lp-readToggle:hover {
@@ -311,6 +314,8 @@
   width: 14px;
   height: 14px;
 }
+/* Only a tick the reader has just set fades in, never one the page opens with. */
+.lp-checkIcon--new { animation: motion-fadeIn var(--motion-quick) var(--motion-ease); }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-nodeCardStartHere { animation: none; }
@@ -349,7 +354,8 @@
       'badge badge badge'
       'step companion toggle'
       'step title toggle'
-      'step time toggle';
+      'step time toggle'
+      'covers covers covers';
     align-items: center;
     column-gap: 12px;
     row-gap: 2px;
@@ -365,6 +371,10 @@
     flex-wrap: wrap;
     margin-bottom: var(--space-1);
   }
+
+  /* A row of its own: without a place in the grid it fell into the first
+     column and left the titles no width at all (#1017). */
+  .lp-levelPage .lp-covers { grid-area: covers; }
 
   .lp-levelPage .lp-nodeCard:not(.lp-nodeCardStartHere) { box-shadow: none; }
 
@@ -403,7 +413,7 @@
   .lp-levelPage .lp-readToggle::before {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: -8px;
   }
 
   .lp-levelPage .lp-cardDate,
@@ -499,7 +509,6 @@
 .lp-levelPageBar > div {
   height: 100%;
   border-radius: 3px;
-  transition: width 0.4s ease;
 }
 @media (min-width: 1024px) {
   .lp-levelPage .lp-levelPosts {
@@ -897,8 +906,6 @@
   font-family: var(--font-heading);
   font-size: var(--text-caption);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -1007,7 +1014,7 @@
   border: 1px solid var(--color-link-edge);
   border-radius: 12px;
   background: var(--color-bg-white);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--motion-standard) var(--motion-ease);
 }
 
 .learn-fold:hover { border-color: var(--lc); }
@@ -1133,6 +1140,7 @@
 }
 
 [data-theme="dark"] .learn-num:not(.learn-numRoute) {
+  background: var(--lct, var(--lc));
   color: var(--color-bg);
 }
 
@@ -1302,7 +1310,7 @@
 
 .learn-toolError {
   margin: 0;
-  color: var(--color-danger);
+  color: var(--color-danger-ink);
   font-weight: 600;
 }
 
@@ -1533,4 +1541,28 @@
 
 .finder-more > .finder-list {
   margin-top: var(--space-3);
+}
+
+/* The search box's name, in view (#1017). */
+.learn-searchLabel {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* A phone at about twice the usual text size or more: the number and the tick
+   keep one row and the words get the whole width, or a title broke inside its
+   words ("Wh / at"). In em, so it follows the reader's text size (#1017). */
+@media (width < 640px) and (max-width: 15em) {
+  .lp-levelPage .lp-nodeCard {
+    grid-template-areas:
+      'badge badge badge'
+      'step . toggle'
+      'companion companion companion'
+      'title title title'
+      'time time time'
+      'covers covers covers';
+  }
 }

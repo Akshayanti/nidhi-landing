@@ -441,6 +441,8 @@ export const inflationEn = {
       shareUrlAria: 'Link to this calculation',
       shareStatus: 'Link copied to the clipboard.',
       reset: 'Reset',
+      /** After Reset, beside the button that undoes it: what the form holds now. */
+      resetSaid: 'Reset to the example figures.',
     },
   },
 };
@@ -795,6 +797,7 @@ export const inflationHi: typeof inflationEn = {
       shareUrlAria: 'इस हिसाब का लिंक',
       shareStatus: 'लिंक क्लिपबोर्ड पर कॉपी हो गया।',
       reset: 'रीसेट करें',
+      resetSaid: 'अब उदाहरण के आँकड़े दिख रहे हैं।',
     },
   },
 };
@@ -1147,6 +1150,7 @@ export const inflationEs: typeof inflationEn = {
       shareUrlAria: 'Enlace a este cálculo',
       shareStatus: 'Enlace copiado al portapapeles.',
       reset: 'Restablecer',
+      resetSaid: 'Has vuelto a las cifras de ejemplo.',
     },
   },
 };
@@ -1502,6 +1506,7 @@ export const inflationCs: typeof inflationEn = {
       shareUrlAria: 'Odkaz na tento výpočet',
       shareStatus: 'Odkaz zkopírován do schránky.',
       reset: 'Obnovit výchozí',
+      resetSaid: 'Obnovena ukázková čísla.',
     },
   },
 };
@@ -1849,6 +1854,7 @@ export const inflationMr: typeof inflationEn = {
       shareUrlAria: 'या हिशेबाची लिंक',
       shareStatus: 'लिंक क्लिपबोर्डवर कॉपी झाली.',
       reset: 'रीसेट करा',
+      resetSaid: 'आता उदाहरणाचे आकडे दिसत आहेत.',
     },
   },
 };

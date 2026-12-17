@@ -19,14 +19,14 @@ describe('a button label that changes for a moment', () => {
   it('shows the other label once swapped, as the button name', () => {
     assert.equal(
       renderToStaticMarkup(<SwapLabel label="Copy link" alternate="Copied" swapped />),
-      '<span class="tool-swapLabel"><span>Copied</span><span class="tool-swapLabel__ghost" aria-hidden="true">Copy link</span></span>',
+      '<span class="tool-swapLabel is-swapped"><span>Copied</span><span class="tool-swapLabel__ghost" aria-hidden="true">Copy link</span></span>',
     );
   });
 
   it('keeps the button name for a screen reader when the tool announces the change itself', () => {
     assert.equal(
       renderToStaticMarkup(<SwapLabel label="Copy link" alternate="Copied" swapped steady />),
-      '<span class="tool-swapLabel"><span aria-hidden="true">Copied</span><span class="tool-swapLabel__ghost" aria-hidden="true">Copy link</span><span class="chart-srOnly">Copy link</span></span>',
+      '<span class="tool-swapLabel is-swapped"><span aria-hidden="true">Copied</span><span class="tool-swapLabel__ghost" aria-hidden="true">Copy link</span><span class="chart-srOnly">Copy link</span></span>',
     );
     assert.equal(
       renderToStaticMarkup(<SwapLabel label="Copy link" alternate="Copied" swapped={false} steady />),

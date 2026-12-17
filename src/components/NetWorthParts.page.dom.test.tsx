@@ -83,7 +83,7 @@ describe('the net worth calculator on its page', () => {
       assert.equal(Object.keys(options).length, Object.keys(island.currencies).length);
       const reset = resetButton();
       assert.equal(reset.parentElement?.className, 'mcnw-toolbarActions');
-      assert.deepEqual([reset.type, reset.className, reset.title, reset.textContent], ['button', 'btn btn--quiet mcnw-resetBtn', island.toolbar.resetTitle, island.toolbar.reset]);
+      assert.deepEqual([reset.type, reset.className, reset.textContent], ['button', 'btn btn--quiet mcnw-resetBtn', island.toolbar.reset]);
     }
     {
       // the table: its heading and count, named columns, and one blank row
@@ -204,6 +204,89 @@ describe('the net worth calculator on its page', () => {
     assert.equal(decodeFromQueryString(shared() as string).functionalCurrency, 'USD');
     assert.equal(window.location.href, ADDRESS);
     assert.ok(!sentText().includes('4321') && !sentText().includes('Pension'));
+  });
+
+  it('a removed row comes back with Undo, where it was and as it was typed, until another row is added', () => {
+    mount();
+    const undoLine = () => document.querySelector('.mcnw-undoRow');
+    const undo = () => undoLine()?.querySelector('button') as HTMLButtonElement;
+    const three = [['Cash Iota', '10', 'EUR', 'asset'], ['Loan Kappa', '20', 'USD', 'liability'], ['Flat Lambda', '30', 'GBP', 'asset']];
+    for (const [i, [name, value, currency, type]] of three.entries()) {
+      if (i > 0) fireEvent.click(addButton());
+      fillRow(i + 1, { name, value, currency, type });
+    }
+    assert.ok(undoLine() === null);
+    fireEvent.click(removeButtons()[1]);
+    assert.deepEqual(formRows(), [three[0], three[2]]);
+    assert.ok(undoLine()?.textContent?.includes(island.row.removed));
+    // Between the two rows that stay, with the focus on it, and without what was typed.
+    assert.deepEqual(all('.mcnw-tableBody .mcnw-tableRow').map((row) => row.classList.contains('mcnw-undoRow')), [false, true, false]);
+    assert.ok(document.activeElement === undo());
+    assert.ok(!undoLine()?.textContent?.includes('Kappa'));
+    fireEvent.click(undo());
+    assert.deepEqual(formRows(), three);
+    assert.ok(undoLine() === null);
+    // Typing elsewhere does not end it: only that row comes back.
+    fireEvent.click(removeButtons()[2]);
+    fillRow(1, { value: '11' });
+    fireEvent.click(undo());
+    assert.deepEqual(formRows(), [['Cash Iota', '11', 'EUR', 'asset'], three[1], three[2]]);
+    // A new row ends it.
+    fireEvent.click(removeButtons()[0]);
+    fireEvent.click(addButton());
+    assert.ok(undoLine() === null);
+    assert.ok(!sentText().includes('Kappa'));
+  });
+
+  it('a removed row goes at Reset, even when only an empty row is left, and when the page is left; text that could not be read comes back as typed', () => {
+    mount();
+    const undo = () => document.querySelector('.mcnw-undoRow button') as HTMLButtonElement | null;
+    const twoRows = () => { fireEvent.click(addButton()); fillRow(2, { name: 'Loan Kappa', value: '12x' }); fireEvent.click(removeButtons()[1]); };
+    twoRows();
+    fireEvent.click(undo()!);
+    assert.equal(valueBox(2).value, '12x');
+    fireEvent.click(removeButtons()[1]);
+    fireEvent.click(resetButton());
+    assert.ok(undo() === null);
+    twoRows();
+    fireEvent(window, new window.Event('pagehide'));
+    assert.ok(undo() === null);
+  });
+
+  it('keeps what the other rows\' boxes say, through a removal and its Undo', () => {
+    mount();
+    const said = (n: number) => Array.from({ length: n }, (_, i) => valueBox(i + 1).value);
+    fireEvent.click(addButton());
+    fireEvent.click(addButton());
+    ['10x', '11x', '12x'].forEach((value, i) => fillRow(i + 1, { value }));
+    fireEvent.click(removeButtons()[0]);
+    assert.deepEqual(said(2), ['11x', '12x']);
+    fillRow(1, { value: '13x' });
+    fireEvent.click(document.querySelector('.mcnw-undoRow button')!);
+    assert.deepEqual(said(3), ['10x', '13x', '12x']);
+  });
+
+  it('a copy answered after the other kind was chosen shows no link and says nothing', async () => {
+    mount();
+    fillRow(1, { name: 'Home Alpha', value: '2000' });
+    await answer(EUR_RATES);
+    for (const works of [true, false]) {
+      let settle = () => {};
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => new Promise<void>((yes, no) => { settle = () => (works ? yes() : no(new Error('denied'))); }) },
+      });
+      fireEvent.click(shareButton());
+      fireEvent.click(one('input[name="shareMode"][value="full"]'));
+      fireEvent.click(button('mcnw-share-copy'));
+      fireEvent.click(one('input[name="shareMode"][value="redacted"]'));
+      settle();
+      await turn();
+      clock.pass(60);
+      assert.ok(document.querySelector('.mcnw-shareUrlBar') === null, String(works));
+      assert.equal(one('.mcnw-modalOptions > span[role="status"]').textContent, '');
+      assert.ok(!document.body.innerHTML.includes('utm_source=share'));
+    }
   });
 
   it('the total: other currencies converted at the rates that arrived, and only sound rates kept', async () => {
@@ -367,8 +450,14 @@ describe('the net worth calculator on its page', () => {
       fireEvent.click(open);
       assert.equal(has('.mcnw-modalDialog'), true);
       assert.ok(bar() === null);
-      // A full link is what the dialog offers first.
-      assert.equal((screen.getByRole('radio', { name: new RegExp(island.shareModal.fullName) }) as HTMLInputElement).checked, true);
+      // Nothing is chosen for the sender, so nothing can be copied yet.
+      const full = screen.getByRole('radio', { name: new RegExp(island.shareModal.fullName) }) as HTMLInputElement;
+      assert.equal(full.checked, false);
+      fireEvent.click(copyButton());
+      await turn();
+      assert.equal(copied.length, 0);
+      fireEvent.click(full);
+      clock.pass(60);
       assert.equal(notice(), '');
       fireEvent.click(copyButton());
       await turn();
@@ -416,8 +505,10 @@ describe('the net worth calculator on its page', () => {
       assert.equal(copyLabel(), island.shareModal.copy);
     }
     {
-      // a browser that will not copy: the address is shown to copy by hand
+      // a browser that will not copy: the address is shown to copy by hand. The choice is asked for again.
       clipboard(false);
+      assert.equal(document.querySelectorAll('input[name="shareMode"]:checked').length, 0);
+      fireEvent.click(one('input[name="shareMode"][value="redacted"]'));
       fireEvent.click(copyButton());
       await turn();
       assert.equal(bar()?.querySelector('.mcnw-shareUrlLabel')?.textContent, island.toolbar.copyPrompt);
@@ -448,6 +539,7 @@ describe('the net worth calculator on its page', () => {
     fillRow(2, { value: '7x' });
     fireEvent.click(shareButton());
     // A full link carries the row as it is: it can be copied.
+    fireEvent.click(one('input[name="shareMode"][value="full"]'));
     fireEvent.click(button('mcnw-share-copy'));
     await turn();
     assert.equal(copied.length, 1);

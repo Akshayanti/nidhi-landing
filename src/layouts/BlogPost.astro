@@ -54,7 +54,7 @@ interface Props {
   relatedPosts?: Array<{ slug: string; title: string; description: string }>;
   /** Paired free tool from the post's `relatedTool` frontmatter. */
   relatedTool?: { url: string; label: string; cta: string; idea?: string };
-  /** Topic phrases from the post's `takeaways`, listed under the TL;DR;
+  /** Topic phrases from the post's `takeaways`, listed under the summary;
    *  one with `href` links to the part of the lesson that delivers it. */
   takeaways?: (string | { text: string; href: string })[];
   /** Terms from the post's `glossary`, shown collapsed under "In this lesson". */
@@ -251,7 +251,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         ))}
         <h1 class="post-title">{title}</h1>
         <div class="post-tldr">
-          <span class="tldr-label">TL;DR</span>
+          <span class="tldr-label">Summary</span>
           <ul class="post-tldr-list">{tldr.map((bullet) => <li>{bullet}</li>)}</ul>
         </div>
         {/* One plain line, not a box, so the lesson body moves down by a line at most. */}
@@ -321,7 +321,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             ))}
           </div>
         )}
-        <LessonShare slug={slug} title={title} />
       </header>
 
       {regulatoryNote === 'caution' && (
@@ -344,11 +343,61 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       {/*
         Wide tables scroll inside their own box on phones instead of making
         the whole page scroll sideways. Runs right after the content, before
-        first paint. The box is a labelled, focusable region so keyboard users
-        can scroll it too. Styles: .prose .table-scroll in global.css.
+        first paint. The box is a labelled region, and takes keyboard focus
+        while it scrolls, so the keys can scroll it too. Styles: .prose .table-scroll in global.css.
       */}
       <script is:inline>
         (function () {
+          // A column that is mostly figures stands at the right, its heading with it. A
+          // table of four columns or more becomes one block per row on a phone,
+          // each figure beside its column's name, so no amount is scrolled out
+          // of view. The roles keep it a table for a screen reader, which
+          // stacked rows would otherwise lose.
+          function shape(table) {
+            var head = table.tHead && table.tHead.rows.length === 1 ? table.tHead.rows[0] : null;
+            var rows = table.tBodies.length === 1 ? table.tBodies[0].rows : [];
+            if (!head || !rows.length || table.querySelector('[colspan], [rowspan]')) return;
+            var cols = head.cells.length;
+            for (var r = 0; r < rows.length; r++) if (rows[r].cells.length !== cols) return;
+            for (var c = 0; c < cols; c++) {
+              var figures = 0, filled = 0;
+              for (r = 0; r < rows.length; r++) {
+                var words = rows[r].cells[c].textContent.trim();
+                if (!words) continue;
+                filled++;
+                if (/\d/.test(words) && /^[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?$/.test(words)) figures++;
+              }
+              // Rows named by a figure ("10" years) keep their column's name on a phone.
+              if (c === 0 && figures > filled / 2) table.classList.add('stacks--figures');
+              if (c > 0 && !filled) for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-blank');
+              if (c > 0 && figures > filled / 2) {
+                head.cells[c].classList.add('is-num');
+                for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-num');
+              }
+            }
+            if (cols < 4) return;
+            table.classList.add('stacks');
+            table.setAttribute('role', 'table');
+            table.tHead.setAttribute('role', 'rowgroup');
+            table.tBodies[0].setAttribute('role', 'rowgroup');
+            head.setAttribute('role', 'row');
+            for (c = 0; c < cols; c++) head.cells[c].setAttribute('role', 'columnheader');
+            for (r = 0; r < rows.length; r++) {
+              rows[r].setAttribute('role', 'row');
+              for (c = 0; c < cols; c++) {
+                rows[r].cells[c].setAttribute('role', 'cell');
+                rows[r].cells[c].setAttribute('data-label', head.cells[c].textContent.trim());
+                // One piece beside the column's name, whatever it holds: a link or
+                // a glossary term in it would stand apart from its sentence.
+                if (rows[r].cells[c].firstChild) {
+                  var val = document.createElement('span');
+                  val.className = 'stacks-value' + (head.cells[c].classList.contains('is-num') ? ' is-figure' : '');
+                  while (rows[r].cells[c].firstChild) val.appendChild(rows[r].cells[c].firstChild);
+                  rows[r].cells[c].appendChild(val);
+                }
+              }
+            }
+          }
           var tables = document.querySelectorAll('#post-content table');
           for (var i = 0; i < tables.length; i++) {
             var t = tables[i];
@@ -356,7 +405,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             var box = document.createElement('div');
             box.className = 'table-scroll';
             box.setAttribute('role', 'region');
-            box.tabIndex = 0;
             // Named by its caption, or else by the heading it sits under, so
             // several tables in a lesson are not all called "Table". With
             // neither it is a plain group, not one more landmark.
@@ -369,6 +417,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             else { box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Table'); }
             t.parentNode.insertBefore(box, t);
             box.appendChild(t);
+            shape(t);
           }
           // A chart wider than its column scrolls sideways inside its figure
           // (global.css). While it does, the figure takes keyboard focus so the
@@ -382,7 +431,13 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             var tid = svg && svg.getAttribute('aria-labelledby').split(/\s+/)[0];
             if (tid && !figures[g].hasAttribute('aria-labelledby')) figures[g].setAttribute('aria-labelledby', tid);
           }
+          // A table's box is a Tab stop only while it has something to scroll.
+          var boxes = document.querySelectorAll('#post-content .table-scroll');
           function markScrollers() {
+            for (var k = 0; k < boxes.length; k++) {
+              if (boxes[k].scrollWidth > boxes[k].clientWidth + 1) boxes[k].tabIndex = 0;
+              else boxes[k].removeAttribute('tabindex');
+            }
             for (var f = 0; f < figures.length; f++) {
               var fig = figures[f];
               // data-scrolls shows the "scroll sideways" hint (global.css).
@@ -484,7 +539,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           <strong>A quick note:</strong> This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.
         </div>
 
-        <LessonShare slug={slug} title={title} labelled />
+        <LessonShare slug={slug} title={title} />
 
         {/* Only on paper, so a saved copy says where it came from and that it can go out of date. */}
         <p class="lesson-print-foot">
@@ -609,7 +664,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     text-underline-offset: 3px;
   }
 
-  .post-series:hover { color: var(--color-teal); }
+  .post-series:hover { color: var(--color-teal-text); }
 
   /* The way to the Hindi learning path, in the same row as the lesson's other
      meta. Sized and coloured like the series link beside it. */
@@ -643,7 +698,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   .post-byline a:hover {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   .post-date {
@@ -699,8 +754,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-deep-blue);
   }
 
@@ -729,7 +782,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     margin-top: var(--space-1);
   }
 
-  /* "In this lesson": a preview, not a card. The label matches the TL;DR
+  /* "In this lesson": a preview, not a card. The label matches the summary
      label; the topics are plain body-size lines with a small teal dot. */
   .post-covers {
     margin: 0 0 var(--space-5);
@@ -740,8 +793,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-2);
   }
@@ -965,7 +1016,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     text-decoration: none;
     cursor: pointer;
     border: 1px solid var(--color-control-edge);
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
   }
 
   .post-tag:hover {
@@ -1045,8 +1096,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-family: var(--font-heading);
     font-size: var(--text-caption);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
     padding-top: 0.2em;
   }
@@ -1081,7 +1130,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-tool-link:hover,
   .post-tool-link:focus-visible {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   /* FAQ: same section rhythm as suggested reading below it. */
@@ -1193,8 +1242,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   .ref-type {
     font-family: var(--font-heading);
     font-size: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     background: var(--color-border-light);
     padding: 1px 6px;
     border-radius: var(--radius-sm);
@@ -1217,7 +1264,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     gap: 2px;
     text-decoration: none;
     max-width: 45%;
-    transition: color 0.15s ease;
+    transition: color var(--motion-standard) var(--motion-ease);
   }
 
   .post-nav-next {
@@ -1228,8 +1275,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   .post-nav-direction {
     font-family: var(--font-heading);
     font-size: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-text-muted);
   }
 
@@ -1241,7 +1286,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   .post-nav-link:hover .post-nav-title {
-    color: var(--color-teal);
+    color: var(--color-teal-text);
   }
 
   @media (max-width: 480px) {
@@ -1288,7 +1333,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     border-radius: var(--radius-md);
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
     min-height: 100%;
   }
 
@@ -1341,7 +1386,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     border-radius: var(--radius-pill);
     background: var(--color-deep-blue);
     color: var(--color-bg-white);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+    box-shadow: var(--shadow-lg);
     font: inherit;
     font-size: var(--text-ui);
     font-weight: 600;
@@ -1349,14 +1394,14 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     visibility: hidden;
     opacity: 0;
     transform: translateY(0.5rem);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+    transition: opacity var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), visibility 0s linear var(--motion-standard);
   }
 
   .lesson-index-button[data-shown] {
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: opacity var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease);
   }
 
   .lesson-index-button:focus-visible {
@@ -1399,7 +1444,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     background: var(--color-bg-white);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+    box-shadow: var(--shadow-lg);
     transform-origin: top left;
     pointer-events: none;
   }
@@ -1456,7 +1501,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       padding-bottom: var(--space-4);
       border-bottom: 1px solid var(--color-control-edge);
       border-radius: var(--radius-md);
-      box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+      box-shadow: var(--shadow-lg);
     }
 
     .lesson-index::backdrop {
@@ -1476,8 +1521,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-family: var(--font-heading);
     font-size: var(--text-caption);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-deep-blue);
   }
 

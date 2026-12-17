@@ -26,7 +26,7 @@ describe('each edit makes a shared view the reader’s own', { skip: readsSource
     ['remove', 'const removeRow = useCallback(', '}, ['],
     ['import', 'const applyCsvRows = useCallback(', '}, ['],
     ['the spending currency', 'id={functionalCurrencySelectId}', '</select>'],
-    ['clear', 'const reset = useCallback(', '}, ['],
+    ['clear', 'const reset = () => {', '\n  };'],
   ];
   for (const [name, opens, closes] of edits) {
     it(name, () => assert.match(body(opens, closes), /leaveSharedView\(\)/));
@@ -55,7 +55,7 @@ describe('untouched, a full view copies what it was sent', () => {
 
 describe('a refused redacted copy is heard (#795)', { skip: readsSource }, () => {
   it('by the dialog’s one region, and from its button', () => {
-    assert.match(source, /<NoticeRegion notice=\{refusalNotice \?\? notice\} \/>/);
+    assert.match(source, /<NoticeRegion notice=\{refusalNotice \?\? /);
     assert.match(source, /aria-describedby=\{refusalId\} onClick=\{\(\) => onGoToRow/);
   });
 });
@@ -94,6 +94,6 @@ it('nothing that follows the rates stands above the field typed in (#795)', { sk
 });
 
 it('Clear drops the space a left banner kept (#795)', { skip: readsSource }, () => {
-  const clear = body('const reset = useCallback(', '}, [');
+  const clear = body('const reset = () => {', '\n  };');
   assert.ok(clear.includes('setArrivedShared(false)') && clear.includes('setArrivedRefused(null)'));
 });

@@ -86,8 +86,8 @@ Think of it as a scale:
       </linearGradient>
     </defs>
     <rect x="120" y="150" width="640" height="14" rx="7" fill="url(#liqGrad)"/>
-    <text x="120" y="195" text-anchor="start" class="fig-eyebrow">FAST ACCESS</text>
-    <text x="760" y="195" text-anchor="end" class="fig-eyebrow">SLOW ACCESS</text>
+    <text x="120" y="195" text-anchor="start" class="fig-eyebrow">Fast access</text>
+    <text x="760" y="195" text-anchor="end" class="fig-eyebrow">Slow access</text>
     <circle cx="150" cy="157" r="7" class="fig-fill-teal"/>
     <text x="150" y="120" text-anchor="middle" class="fig-label">Cash</text>
     <text x="150" y="138" text-anchor="middle" class="fig-tick">instant</text>

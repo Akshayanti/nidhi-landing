@@ -21,6 +21,8 @@ class Node {
   textContent = '';
   open = false;
   selected = false;
+  classes = new Set<string>();
+  classList = { add: (c: string) => { this.classes.add(c); }, remove: (c: string) => { this.classes.delete(c); } };
   handlers: Record<string, Array<() => void>> = {};
   addEventListener(type: string, fn: () => void) { (this.handlers[type] ??= []).push(fn); }
   fire(type: string) { (this.handlers[type] ?? []).forEach((fn) => fn()); }
@@ -145,7 +147,8 @@ describe('the share bar', () => {
     await p.settle();
     assert.deepEqual(p.copied, ['https://nidhi.today/blog/x/?utm_source=share&utm_medium=copy']);
     assert.equal(p.parts.status.textContent, 'Link copied');
-    assert.equal(p.parts.copy.textContent, '\u2713 Copied');
+    assert.equal(p.parts.copy.textContent, 'Copied');
+    assert.ok(p.parts.copy.classes.has('is-copied'));
   });
 
   it('puts the copy button back after four seconds, counted from the last press', async () => {
@@ -153,7 +156,7 @@ describe('the share bar', () => {
     p.parts.copy.fire('click');
     await p.settle();
     p.wait(3999);
-    assert.equal(p.parts.copy.textContent, '\u2713 Copied');
+    assert.equal(p.parts.copy.textContent, 'Copied');
     p.parts.copy.fire('click');
     await p.settle();
     assert.equal(p.pending(), 1, 'the first press no longer has a timer of its own');

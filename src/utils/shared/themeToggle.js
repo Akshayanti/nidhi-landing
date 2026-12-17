@@ -13,6 +13,8 @@
   // pressed is also kept here, for this page only, so the three buttons
   // still work when nothing can be saved.
   var unsaved = null;
+  // The wait before fades are allowed again after a change of theme.
+  var switching;
 
   /**
    * The reader's choice. A choice that could not be saved comes first: where
@@ -28,12 +30,18 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
+  /**
+   * Shows a theme. `data-theme-switching` stops every fade while the colours
+   * change (global.css), so text and surface change together. Reading a style
+   * makes the browser take the new colours before the mark comes off.
+   */
   function applyTheme(mode) {
-    if (mode === 'system') {
-      document.documentElement.setAttribute('data-theme', getSystemPreference());
-    } else {
-      document.documentElement.setAttribute('data-theme', mode);
-    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme-switching', '');
+    root.setAttribute('data-theme', mode === 'system' ? getSystemPreference() : mode);
+    void window.getComputedStyle(root).color;
+    clearTimeout(switching);
+    switching = setTimeout(function() { root.removeAttribute('data-theme-switching'); }, 50);
   }
 
   function updateButtons(mode) {

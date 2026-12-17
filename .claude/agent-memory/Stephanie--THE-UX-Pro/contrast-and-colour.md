@@ -23,3 +23,4 @@ metadata:
 - `prefers-contrast: more` comes from the global token block in `global.css`, not component rules: check it there.
 
 **How to apply:** compute ratios from resolved colours in both themes, and report anything under 8:1 on its intended background as a departure from the project aim. A palette change also changes the planner (CLAUDE.md). Related: [[probe-recipes]].
+- **Teal words escape a token sweep** where they take a level variable (`--lc` on the level page's h1) or stand on `--color-cta-bg` (the "New" label): scan rendered pages, do not search for the token. SVG labels inside filled shapes read as 1:1 in a scan that skips the shape: a false alarm.

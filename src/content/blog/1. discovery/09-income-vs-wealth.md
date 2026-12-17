@@ -102,7 +102,7 @@ You can grow wealth by increasing income. You can grow it by reducing spending. 
     <rect x="560" y="216" width="60" height="144" class="fig-fill-muted"/>
     <rect x="630" y="192" width="60" height="168" class="fig-fill-teal"/>
     <text x="590" y="206" text-anchor="middle" class="fig-tick">€72,000</text>
-    <text x="660" y="182" text-anchor="middle" class="fig-tick" style="fill: var(--color-teal);">€83,669</text>
+    <text x="660" y="182" text-anchor="middle" class="fig-tick" style="fill: var(--color-teal-text);">€83,669</text>
     <rect x="408" y="120" width="13" height="13" class="fig-fill-muted"/>
     <text x="428" y="131" text-anchor="start" class="fig-tick">just saved (no growth)</text>
     <rect x="408" y="142" width="13" height="13" class="fig-fill-teal"/>

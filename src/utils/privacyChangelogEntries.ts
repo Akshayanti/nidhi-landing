@@ -26,6 +26,19 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 17, 2026',
+    iso: '2026-12-17',
+    material: true,
+    summary: 'The free tools can bring back what you just removed or reset. What was cleared is kept only in the open page\'s memory for that, and is never stored or sent. Six click labels are new.',
+    details: [
+      'Undo after a removal, in the loan comparison and the net worth calculator: when you remove an offer or a row, the page keeps it in memory, so that Undo can bring it back. It is let go when you use Undo, remove another one, add one, replace the rows with a file or the example, reset the tool, or leave the page, so going back to it with the browser\'s Back button does not bring it back.',
+      'Undo after a reset, in all five free tools: Reset still clears the tool at once, and the page keeps what it cleared in memory until you change a figure or a choice, or leave the page. On a shared computer this means that someone else using the same open page could press Undo and see your figures until then. Closing the page, or changing any figure after the reset, removes them.',
+      'What is kept is not written to your browser\'s storage, not put in the address, and not sent anywhere. While it is kept, a link you share holds only what the tool shows.',
+      'New data-attr labels on the Undo buttons, recorded only if you accept the cookie banner, as before: lc-vendor-undo, mcnw-asset-undo, lc-reset-undo, mcnw-reset-undo, free-monte-carlo-reset-undo and free-inflation-reset-undo. They say that Undo was pressed and in which tool, never what came back. Invest or pay off has no label on its Undo, as it has none on its Reset.',
+      'No analytics event, storage key or outside request is new or changed.',
+    ],
+  },
+  {
     date: 'Dec 9, 2026',
     iso: '2026-12-09',
     material: false,
