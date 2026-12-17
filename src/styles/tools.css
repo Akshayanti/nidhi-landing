@@ -928,7 +928,6 @@ legend.lc-fieldLabel--required {
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
   line-height: 1.55;
-  max-width: none;
   text-align: left;
 }
 

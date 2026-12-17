@@ -123,7 +123,7 @@ describe('the share dialog', () => {
     assert.equal(radio('full').checked, true);
     assert.equal(radio('redacted').checked, false);
     assert.equal(radio('full').closest('label')?.textContent, 'Full versionAll asset details, values, and net worth');
-    assert.equal(radio('redacted').closest('label')?.textContent, 'Amounts and names hiddenShows each currency, its share in % and how large that share is, the currencies in which you owe more than you hold, your spending currency, and whether net worth is zero or less. No amounts, no names.');
+    assert.equal(radio('redacted').closest('label')?.textContent, 'Amounts and names hiddenNo amounts, no names. Still shows each currency’s percentages and level, where you owe more than you hold, your spending currency, and whether net worth is zero or less.');
   });
 
   it('chooses nothing for the sender: no preview, and "Copy link" asks for the choice, shows where, and copies nothing', () => {
