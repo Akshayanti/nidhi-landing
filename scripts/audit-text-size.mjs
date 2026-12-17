@@ -502,6 +502,35 @@ const UNDO_STATES = [
   }],
 ];
 
+/**
+ * Focus moves to Undo, and the page scrolls there smoothly. Undo must end up
+ * in view, with the fixed header off it. Then the page is measured from the
+ * top, as in every other state: text passing under the header would count as
+ * text on top of text.
+ */
+async function settleOnUndo(page, where) {
+  await page.waitForFunction(() => {
+    const r = document.querySelector('.tool-undo button').getBoundingClientRect();
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.tool-undo');
+  }, { timeout: 5000 }).catch(() => { throw new Error(`Undo is off the screen or covered after it takes focus: ${where}`); });
+  // In view is not yet at rest: wait until the page has stood still for 300 ms,
+  // go to the top, and see that it stays there.
+  const top = await page.evaluate(async () => {
+    const still = async () => {
+      for (let last = -1, calm = 0, i = 0; calm < 6 && i < 100; i++) {
+        await new Promise((r) => setTimeout(r, 50));
+        calm = window.scrollY === last ? calm + 1 : 0;
+        last = window.scrollY;
+      }
+    };
+    await still();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await still();
+    return window.scrollY;
+  });
+  if (top !== 0) throw new Error(`The page did not stay at the top, so it was not measured: ${where}`);
+}
+
 const results = [];
 const run = async (size) => {
   // A fresh profile whose default font size is the reader's text size.
@@ -543,6 +572,7 @@ const run = async (size) => {
             // --state measures the named states only, in order ("a;b").
             if (only && !only.includes(state)) continue;
             if (change) await page.evaluate(change, arg);
+            if (state.startsWith('undo') && await page.$('.tool-undo')) await settleOnUndo(page, `${path} ${width}px ${size}% [${state}]`);
             const m = await page.evaluate(measure, !noFonts);
             taken.push({ tool, locale, width, size, state, ...m });
             const bad = m.scroll || m.spill.length || m.cut.length || m.overlap.length || m.split.length || m.amount.length || m.chart.length;
