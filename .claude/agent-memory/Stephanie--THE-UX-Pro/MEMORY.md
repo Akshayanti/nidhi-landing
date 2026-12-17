@@ -7,3 +7,6 @@
 - [Guides and site copy](guides-and-site-copy.md): worked-example counting, × 100, jargon order, print widths, Accessibility page and catalog traps
 - [Tool specifics](tool-specifics.md): loan defaults and error placement, chart read-out, inflation join note, net worth zero state
 - [Standing decisions](standing-decisions.md): owner and council calls not to report again (amount size, non-modal sheet, signed cards, 14px notes)
+- [Design audit, Dec 17 2026](design-audit-dec-2026.md): owner's two lists judged page by page; open findings and what not to re-report
+- [Content check, Dec 17 2026](content-matrix-dec-2026.md): faults inside figures, on paper and in unusual states, and the traps that hid them
+- [Tools check, Dec 17 2026](tools-matrix-dec-2026.md): faults in tools and forms, what passed, probe traps for forms, focus and share links
