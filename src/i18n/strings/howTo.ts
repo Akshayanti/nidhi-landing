@@ -118,7 +118,7 @@ export const howToHi: typeof howToEn = {
     resultsHeading: 'मिलती-जुलती गाइडें',
     noGuides: 'अभी कोई गाइड इससे मेल नहीं खाती।',
     /** Said to a screen reader after a search. */
-    countOne: '1 गाइड मिली।',
+    countOne: '{n} गाइड मिली।',
     countOther: '{n} गाइडें मिलीं।',
     lessonsFallback: 'ये पाठ मदद कर सकते हैं',
     commonHeading: 'आम सवाल',

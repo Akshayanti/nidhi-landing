@@ -90,6 +90,7 @@ const IDENTICAL_OK = new Set<string>([
   // about page's link adds only the account handle, which is a name too.
   'nav.items.instagram',
   'about.cta.instagram',
+  'beliefs.cta.instagram',
 ]);
 
 /**
@@ -562,7 +563,7 @@ describe('translations carry what their English source carries', () => {
 /** A language's catalog and its "What's changed" lines, for the glossary checks. */
 function allWords(list: Leaf[], locale: (typeof LOCALES)[number]): Leaf[] {
   const items = CHANGE_DAYS.flatMap((day) => day.items);
-  return [...list, ...items.map((item) => ({ path: `changes.${item.id}`, value: item.text[locale] }))];
+  return [...list, ...items.map((item) => ({ path: `changes.${item.id}`, value: `${item.lead ? `${item.lead[locale]}: ` : ''}${item.text[locale]}` }))];
 }
 
 describe('each language spells a word one way', () => {

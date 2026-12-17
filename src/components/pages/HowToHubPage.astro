@@ -240,7 +240,7 @@ const english = locale !== DEFAULT_LOCALE;
     const say = (count: number | null) => {
       window.clearTimeout(saying);
       const { none: nothing = '', one = '', other = '' } = said.dataset;
-      const words = count === null ? '' : count === 0 ? nothing : count === 1 ? one : other.replace('{n}', String(count));
+      const words = count === null ? '' : count === 0 ? nothing : (count === 1 ? one : other).replace('{n}', String(count));
       saying = window.setTimeout(() => { said.textContent = words; }, 600);
     };
 

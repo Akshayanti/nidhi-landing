@@ -258,10 +258,6 @@ const faqSchema = {
         </p>
       </div>
 
-      {/* Every line below opens an English lesson: the routes are named in
-          the page's language, the lessons they open are not. */}
-      <LessonsInEnglish locale={locale} />
-
       {/* One line per route. Each opens the first lesson this browser has not
           read yet. Inclusive Finances, a collection beside the levels, is the
           next line once a guide in it is live, and the How-to guides, the
@@ -392,11 +388,8 @@ const faqSchema = {
           <p class="note-links">
             <span>{home.note.trustLine}</span>{' '}
             <a href={href('/about/')} data-attr="home-cta-about">{footer.links.about}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/beliefs/')} data-attr="home-cta-beliefs">{footer.links.beliefs}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/editorial-policy/')} data-attr="home-editorial-policy">{footer.links.editorialPolicy}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/privacy/')} data-attr="home-privacy">{footer.links.privacy}</a>
           </p>
         </figure>
@@ -595,6 +588,13 @@ const faqSchema = {
 
   .inline-link,
   .section-foot a,
+  .note-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+  .note-links > span { flex-basis: 100%; }
+
   .note-links a,
   .help-link,
   .jump {

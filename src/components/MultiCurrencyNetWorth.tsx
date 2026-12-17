@@ -1391,9 +1391,9 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
                 </span>
               )}
             </div>
-            {/* With no rate, the paragraph below says so once (#618); the head
-                already reads "Rate unavailable". */}
-            {!gap && !pos.rateUnavailable && <p className="mcnw-riskLabel">{riskLabel(strings, pos.riskLevel)}</p>}
+            {/* The badge names the level; a card with no band says why here. With no
+                rate, the paragraph below says so once (#618). */}
+            {!gap && !pos.rateUnavailable && pos.riskLevel === 'unbanded' && <p className="mcnw-riskLabel">{riskLabel(strings, pos.riskLevel)}</p>}
             {((!gap && !(unknown && !pos.rateUnavailable)) || (partial && pos.rateUnavailable)) && <Recommendation pos={pos} functionalCurrency={functionalCurrency} hidePct={hidePct} noShares={noShares} strings={strings} />}
           </div>
         ))}

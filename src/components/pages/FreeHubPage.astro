@@ -32,7 +32,7 @@ const { freeHub: hub } = dict(locale);
 
 const siteUrl = 'https://nidhi.today';
 
-type Preview = 'donut' | 'bars' | 'browse' | 'fan' | 'rise';
+type Preview = 'donut' | 'bars' | 'browse' | 'fan' | 'rise' | 'paths';
 type ToolKey = keyof typeof hub.tools;
 
 interface ToolSpec {
@@ -70,7 +70,7 @@ const specs: ToolSpec[] = [
   {
     key: 'investOrPayOff',
     url: localizedPath(locale, INVEST_OR_PAY_OFF_URL),
-    preview: 'bars',
+    preview: 'paths',
     dataAttr: 'free-cta-invest-or-pay-off',
   },
 ];
@@ -194,6 +194,17 @@ const collectionPageSchema = {
                   <rect x="42" y="33" width="9" height="15" rx="1.5" fill="var(--chart-usd)" opacity="0.55" />
                   <rect x="57" y="37" width="9" height="11" rx="1.5" fill="var(--chart-usd)" opacity="0.4" />
                   <path d="M 12 40 Q 40 34 68 12" stroke="var(--chart-eur)" stroke-width="2.5" fill="none" />
+                </svg>
+              )}
+              {tool.preview === 'paths' && (
+                <svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
+                  {/* Two ways from one starting point that end apart: pay off
+                      the debt, or invest. */}
+                  <path d="M 10 46 C 30 44 48 30 68 14" stroke="var(--chart-eur)" stroke-width="2.5" fill="none" />
+                  <path d="M 10 46 C 30 45 48 40 68 32" stroke="var(--chart-usd)" stroke-width="2.5" fill="none" />
+                  <circle cx="10" cy="46" r="4" fill="var(--chart-eur)" />
+                  <circle cx="68" cy="14" r="4" fill="var(--chart-eur)" />
+                  <circle cx="68" cy="32" r="4" fill="var(--chart-usd)" />
                 </svg>
               )}
               {tool.preview === 'browse' && (
@@ -393,6 +404,11 @@ const collectionPageSchema = {
     font-weight: 600;
     color: var(--color-deep-blue);
     transition: transform var(--motion-standard) var(--motion-ease);
+  }
+
+  /* The words "Open the tool" say it: no second arrow beside them. */
+  .ft-toolCard.link-card::after {
+    content: none;
   }
 
   .ft-toolCard:hover .ft-cta {

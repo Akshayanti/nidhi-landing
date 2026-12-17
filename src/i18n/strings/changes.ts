@@ -61,7 +61,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
           hi: 'पाठ के अंत में अब सबसे पहले अगले पाठ का बटन है। किसी पाठ में सुधार हुआ हो, तो शीर्षक के नीचे एक लाइन उसकी तारीख़ बताती है, और खोलने पर क्या बदला यह भी। एक पाठ पढ़ लेने के बाद होम पेज का मुख्य बटन आपकी पढ़ाई आगे बढ़ाता है।',
           es: 'El final de una lección empieza ahora con un botón para pasar a la siguiente. Si una lección se ha corregido, una línea bajo el título dice cuándo y, al abrirla, qué cambió. Y cuando ya has leído una lección, el botón principal de la página de inicio continúa tu lectura.',
           cs: 'Konec lekce teď začíná tlačítkem k\u00a0té další. Pokud byla lekce opravena, jeden řádek pod nadpisem říká kdy a\u00a0po rozbalení i\u00a0co se změnilo. Jakmile máte nějakou lekci přečtenou, hlavní tlačítko na úvodní stránce pokračuje ve čtení.',
-          mr: 'धड्याच्या शेवटी आता सर्वात आधी पुढच्या धड्याचे बटण आहे. धड्यात दुरुस्ती झाली असेल, तर शीर्षकाखालची एक ओळ ती कधी झाली ते सांगते आणि उघडल्यावर काय बदलले तेही. एक धडा वाचून झाल्यावर मुख्य पानावरचे मुख्य बटण तुमचे वाचन पुढे नेते.',
+          mr: 'धड्याच्या शेवटी आता सर्वात आधी पुढच्या धड्याचे बटण आहे. धड्यात दुरुस्ती झाली असेल, तर शीर्षकाखालची एक ओळ ती कधी झाली ते सांगते आणि उघडल्यावर काय बदलले तेही. एक धडा वाचून झाल्यावर मुख्यपृष्ठावरचे मुख्य बटण तुमचे वाचन पुढे नेते.',
         },
       },
       {
@@ -93,7 +93,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
         text: {
           en: 'In the loan comparison, a mistake is now explained under the box it is in, and only that box turns red. On a phone, the table for selling early says which offer each amount belongs to. The simulator says when it is working instead of fading the old result.',
           hi: 'लोन की तुलना में ग़लती अब उसी ख़ाने के नीचे समझाई जाती है जिसमें वह है, और सिर्फ़ वही ख़ाना लाल होता है। फ़ोन पर, जल्दी बेचने वाली तालिका बताती है कि कौन सी रकम किस ऑफ़र की है। सिमुलेटर पुराने नतीजे को धुंधला करने की जगह बताता है कि गणना चल रही है।',
-          es: 'En la comparación de préstamos, un error se explica ahora bajo la casilla donde está, y solo esa se pone roja. En el móvil, la tabla para vender antes de tiempo dice a qué oferta corresponde cada cantidad. Y el simulador avisa de que está calculando en vez de atenuar el resultado anterior.',
+          es: 'En la comparación de préstamos, un error se explica ahora bajo la casilla donde está, y solo esa se pone roja. En el teléfono, la tabla para vender antes de tiempo dice a qué oferta corresponde cada cantidad. Y el simulador avisa de que está calculando en vez de atenuar el resultado anterior.',
           cs: 'V\u00a0porovnání úvěrů se chyba vysvětlí pod polem, ve kterém je, a\u00a0zčervená jen to. Na telefonu tabulka pro dřívější prodej říká, ke které nabídce která částka patří. Simulátor teď oznámí, že počítá, místo aby starý výsledek zešedl.',
           mr: 'कर्ज तुलनेत चूक आता ज्या रकान्यात आहे त्याच्याखालीच समजावली जाते, आणि फक्त तोच रकाना लाल होतो. फोनवर, लवकर विकण्याचा तक्ता कोणती रक्कम कोणत्या ऑफरची आहे ते सांगतो. सिम्युलेटर जुना निकाल फिका करण्याऐवजी गणना चालू असल्याचे सांगतो.',
         },
@@ -193,7 +193,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
         lead: {
           en: 'Lessons on a phone',
           hi: 'फ़ोन पर पाठ',
-          es: 'Lecciones en el móvil',
+          es: 'Lecciones en el teléfono',
           cs: 'Lekce na telefonu',
           mr: 'फोनवर धडे',
         },
