@@ -2505,6 +2505,12 @@ legend.lc-fieldLabel--required {
   container-type: inline-size;
 }
 
+/* What is owed, and a net worth below zero: red beside its minus sign, never
+   red alone (docs/interface-rules.md). On paper it keeps the paper's ink. */
+@media screen {
+  .mcnw-owed { color: var(--color-danger-ink); }
+}
+
 /* A sentence, not a label: capitals and tracking broke its words at large text. */
 .mcnw-totalLabel--partial {
   text-transform: none;

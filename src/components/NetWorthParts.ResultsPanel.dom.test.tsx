@@ -118,9 +118,15 @@ describe('everything in the spending currency', () => {
     assert.equal(cards().length, 0);
   });
 
+  it('what is owed and a total below zero are marked as owed, what is held is not', () => {
+    panel(result, { rows, actions: ACTIONS });
+    assert.deepEqual([...document.querySelectorAll('.mcnw-owed')].map((e) => e.textContent), [`${MINUS}€1,500.00`, `${MINUS}€2,500.00`]);
+  });
+
   it('nothing owed is a plain zero, not a minus zero', () => {
     const held = [own('1000'), own('500')];
     panel(worked(held), { rows: held });
+    assert.equal(document.querySelectorAll('.mcnw-owed').length, 0);
     assert.deepEqual([...document.querySelectorAll('.mcnw-split dd')].map((d) => d.textContent), ['€1,500.00', '€0.00']);
   });
 
