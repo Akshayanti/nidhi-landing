@@ -7,10 +7,12 @@
 import '../../test/dom.ts';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
-import { cleanup, createEvent, fireEvent, render, waitFor } from '@testing-library/react';
+import { act, cleanup, createEvent, fireEvent, render, waitFor } from '@testing-library/react';
 import { useState } from 'react';
+import { clock } from '../../test/windowClock.ts';
 import { LocaleNumberInput } from './LocaleNumberInput.tsx';
-import { focusEntry, ignoreRepeat, UndoLine, useResetUndo } from './toolShared.tsx';
+import { focusEntry, ignoreRepeat, UndoLine, useLetGoOnLeave, useResetUndo } from './toolShared.tsx';
+import { retype, typedIn, type Typed } from './typedText.ts';
 
 const BLANK = { amount: '100' };
 const WORDS = { said: 'Reset to the example.', undo: 'Undo', undone: 'Your figures are back.' };
@@ -100,6 +102,137 @@ describe('focusEntry', () => {
     } finally {
       window.matchMedia = real;
       document.body.innerHTML = '';
+    }
+  });
+});
+
+describe('focusEntry, on a small screen', () => {
+  it('starts an entry taller than the screen at its top, and leaves one that fits where it is', () => {
+    document.body.innerHTML = '<input>';
+    const asked: unknown[] = [];
+    const at = box();
+    at.scrollIntoView = ((how: unknown) => { asked.push(how); }) as typeof at.scrollIntoView;
+    const tall = (height: number) => { at.getBoundingClientRect = () => ({ height }) as DOMRect; };
+    try {
+      for (const height of [window.innerHeight - 1, window.innerHeight]) {
+        tall(height);
+        focusEntry(null, at);
+      }
+      assert.deepEqual(asked, []);
+      tall(window.innerHeight + 1);
+      focusEntry(null, at);
+      assert.deepEqual(asked, [{ block: 'start', behavior: 'instant' }]);
+    } finally {
+      document.body.innerHTML = '';
+    }
+  });
+});
+
+describe('useLetGoOnLeave', () => {
+  const shown = (persisted: boolean) => fireEvent(window, Object.assign(new window.Event('pageshow'), { persisted }));
+  const left = () => fireEvent(window, new window.Event('pagehide'));
+
+  it('lets go as the page is left, and as a page the browser kept is shown again, never at an ordinary load', () => {
+    let gone = 0;
+    function Page() { useLetGoOnLeave(() => { gone += 1; }); return null; }
+    const view = render(<Page />);
+    shown(false);
+    assert.equal(gone, 0);
+    shown(true);
+    assert.equal(gone, 1);
+    left();
+    assert.equal(gone, 2);
+    // The tool gone from the page, nothing of it is called any more.
+    view.unmount();
+    shown(true);
+    left();
+    assert.equal(gone, 2);
+  });
+
+  it('lets go of what is kept now, not of what was kept when the page opened', () => {
+    const gone: string[] = [];
+    function Page({ kept }: { kept: string }) { useLetGoOnLeave(() => { gone.push(kept); }); return null; }
+    const view = render(<Page kept="first" />);
+    view.rerender(<Page kept="second" />);
+    left();
+    assert.deepEqual(gone, ['second']);
+  });
+});
+
+describe('typed words put back', () => {
+  it('only into a box that again holds the number they stood for', () => {
+    const holding = (value: string) => <LocaleNumberInput value={value} onValueChange={() => {}} />;
+    const view = render(holding('100'));
+    const words: Typed[] = [{ text: '1e2', value: '100' }];
+    assert.deepEqual(typedIn(view.container), [{ text: '100', value: '100' }]);
+    act(() => retype(view.container, words));
+    assert.equal(box().value, '1e2');
+    view.rerender(holding('250'));
+    act(() => retype(view.container, words));
+    assert.equal(box().value, '250');
+  });
+});
+
+describe('useResetUndo, with a form of two parts', () => {
+  /** Holds plain values, so a choice put back by hand is the very one Reset left. */
+  function TwoParts() {
+    const [amount, setAmount] = useState('100');
+    const [currency, setCurrency] = useState('EUR');
+    const kept = useResetUndo<[string, string]>([amount, currency], WORDS, ([a, c]) => { setAmount(a); setCurrency(c); });
+    const reset = () => { kept.keep([amount, currency], ['100', 'EUR']); setAmount('100'); setCurrency('EUR'); };
+    return (
+      <div>
+        {kept.line}
+        <button type="button" id="reset" {...kept.button} onClick={reset}>Reset</button>
+        {kept.said}
+        <input aria-label="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <select aria-label="Currency" value={currency} onChange={(e) => setCurrency(e.target.value)}><option>EUR</option><option>USD</option></select>
+      </div>
+    );
+  }
+  const choose = (value: string) => fireEvent.change(document.querySelector('select')!, { target: { value } });
+
+  it('a change to either part ends the Undo for good, also when it is changed back', () => {
+    render(<TwoParts />);
+    for (const [change, back] of [[() => choose('USD'), () => choose('EUR')], [() => type('7'), () => type('100')]]) {
+      type('4321');
+      fireEvent.click(resetButton());
+      assert.ok(line() !== null);
+      change();
+      assert.ok(line() === null);
+      back();
+      assert.ok(line() === null);
+    }
+  });
+
+  it('a Reset pressed again while its Undo stands takes the focus to Undo again', () => {
+    render(<TwoParts />);
+    type('4321');
+    for (let press = 0; press < 3; press++) {
+      resetButton().focus();
+      fireEvent.click(resetButton());
+      focusedOn(undoButton());
+    }
+  });
+
+  it('says that the figures are back each time, the second as well as the first', () => {
+    clock.install();
+    try {
+      render(<TwoParts />);
+      const status = () => document.querySelector('[role="status"]')?.textContent;
+      clock.pass(60);
+      assert.equal(status(), '');
+      for (let time = 0; time < 2; time++) {
+        type('4321');
+        fireEvent.click(resetButton());
+        fireEvent.click(undoButton());
+        // Emptied first, so the same words are a change.
+        assert.equal(status(), '');
+        clock.pass(60);
+        assert.equal(status(), WORDS.undone);
+      }
+    } finally {
+      clock.restore();
     }
   });
 });

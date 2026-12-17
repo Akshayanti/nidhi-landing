@@ -14,8 +14,8 @@ const LINK = 'https://nidhi.today/free/x/?utm_source=share#a=1';
 
 type Share = ReturnType<typeof useShareLink>;
 let share: Share;
-function Tool({ form }: { form: string }) {
-  share = useShareLink(form, WORDS);
+function Tool({ form, words = WORDS }: { form: string; words?: typeof WORDS }) {
+  share = useShareLink(form, words);
   return <ShareUrlBar url={share.url} failed={share.failed} label="Copied:" failedLabel={WORDS.prompt} aria="Link" count={share.notice.n} />;
 }
 const field = () => document.querySelector<HTMLInputElement>('.lc-shareUrlInput');
@@ -41,6 +41,30 @@ describe('useShareLink', () => {
     (document.activeElement as HTMLElement).blur();
     act(() => share.start().refused(LINK));
     assert.ok(document.activeElement === field());
+  });
+
+  it('selects the whole link when its box takes focus, so it can be copied by hand, and counts each refusal', () => {
+    render(<Tool form="a" />);
+    for (const n of [1, 2]) {
+      act(() => share.start().refused(LINK));
+      assert.deepEqual(share.notice, { text: WORDS.prompt, n });
+    }
+    act(() => share.start().copied(LINK));
+    const at = field()!;
+    at.blur();
+    at.setSelectionRange(0, 0);
+    act(() => at.focus());
+    assert.deepEqual([at.selectionStart, at.selectionEnd], [0, LINK.length]);
+  });
+
+  it('says a copy in the words the tool has now', () => {
+    const view = render(<Tool form="a" />);
+    const words = { status: 'Copiado.', prompt: 'Copia este enlace:' };
+    view.rerender(<Tool form="a" words={words} />);
+    act(() => share.start().copied(LINK));
+    assert.equal(share.notice.text, words.status);
+    act(() => { share.start().refused(LINK); });
+    assert.equal(share.notice.text, words.prompt);
   });
 
   it('drops an answer that comes after the form has changed', () => {

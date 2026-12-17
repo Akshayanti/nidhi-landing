@@ -149,6 +149,25 @@ describe('the share dialog', () => {
     assert.equal(calls.copies, 1);
   });
 
+  it('"Copy link" before a choice is also said, and the question is then described by what is missing, until something is chosen', () => {
+    const { update } = open({ shareMode: null });
+    const group = one('fieldset');
+    const describedBy = () => document.getElementById(group.getAttribute('aria-describedby') ?? '')?.textContent ?? null;
+    // The line under the question, plain until it is asked (the preview's own placeholder looks the same).
+    assert.equal(one('.mcnw-modalOptions > p').className, 'mcnw-modalChoose');
+    assert.equal(group.hasAttribute('aria-describedby'), false);
+    clock.pass(60);
+    assert.equal(status(), '');
+    fireEvent.click(copyButton());
+    clock.pass(60);
+    assert.equal(status(), 'Choose what to share first.');
+    assert.equal(describedBy(), 'Choose what to share first.');
+    update({ shareMode: 'full' });
+    clock.pass(60);
+    assert.equal(status(), '');
+    assert.equal(group.hasAttribute('aria-describedby'), false);
+  });
+
   it('passes each choice of link to the page', () => {
     const { calls, update } = open();
     fireEvent.click(radio('redacted'));
