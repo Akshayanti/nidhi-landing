@@ -1513,15 +1513,16 @@ details[open] > .disclosure::after,
   text-decoration-thickness: 2px;
 }
 
+/* In a lesson this box holds a formula or a note beside the text, never a
+   quotation: so no stripe and no italics. */
 .prose blockquote {
-  border-left: 3px solid var(--color-teal);
   padding: var(--space-3) var(--space-5);
   margin: var(--space-6) 0;
-  background: rgba(0, 137, 123, 0.04);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-style: italic;
-  color: var(--color-text-secondary);
+  background: rgba(0, 137, 123, 0.06);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
 }
+.prose blockquote > :last-child { margin-bottom: 0; }
 
 [data-theme="dark"] .prose blockquote {
   background: rgba(0, 137, 123, 0.08);
@@ -2454,7 +2455,10 @@ summary:focus-visible {
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
   .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
 ) { display: inline-block; }
-:root .crumbs a { min-width: 44px; }
+/* For a finger only: on a laptop the spare width reads as a gap after "Home". */
+@media (pointer: coarse), (width < 640px) {
+  :root .crumbs a { min-width: 44px; text-align: start; justify-content: flex-start; }
+}
 
 /* The tick after copying a lesson's link, as in the free tools: one short pulse. */
 .lesson-share .is-copied::before {

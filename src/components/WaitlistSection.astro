@@ -393,7 +393,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     background: var(--color-callout-bg);
     border-radius: var(--radius-lg);
     padding: var(--space-5) var(--space-5);
-    text-align: center;
+    text-align: start;
   }
 
   @media (width >= 640px) {
@@ -520,7 +520,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   }
   .waitlist-confirm-change:hover:not([aria-disabled="true"]) { color: var(--color-callout-fg); }
   .waitlist-confirm-change:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .waitlist .waitlist-confirm-actions { justify-content: center; }
 
   .waitlist-status {
     font-size: var(--text-small);

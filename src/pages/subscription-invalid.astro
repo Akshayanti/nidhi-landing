@@ -35,8 +35,8 @@ import { DEFAULT_LOCALE } from '../i18n';
       </div>
 
       <p class="transactional-secondary">
-        If you meant to <strong>unsubscribe</strong> and nothing happened,
-        reply to any email from nidhi and I&rsquo;ll remove you by hand.
+        To stop getting emails from nidhi,
+        reply to any of them and I&rsquo;ll remove you by hand.
       </p>
     </div>
   </section>
@@ -50,7 +50,7 @@ import { DEFAULT_LOCALE } from '../i18n';
     if (reason === 'confirm') {
       copy.textContent = 'This confirmation link has expired or is no longer valid. If you meant to subscribe, enter your email in the form on the learning path again, and a new confirmation link will be sent.';
     } else if (reason === 'unsubscribe') {
-      copy.textContent = 'This unsubscribe link isn\u2019t valid anymore. If you want to stop getting emails from nidhi, reply to any of them and I\u2019ll remove you by hand.';
+      copy.textContent = 'This unsubscribe link isn\u2019t valid anymore.';
     }
   })();
 </script>

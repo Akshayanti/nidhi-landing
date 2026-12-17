@@ -80,7 +80,7 @@ This pattern has a name: lifestyle inflation. When your income rises, your spend
 
 Wealth isn't complicated. It comes down to one relationship:
 
-> Wealth = Income - Spending (over time)
+> Wealth = Income − Spending (over time)
 
 You can grow wealth by increasing income. You can grow it by reducing spending. A common approach is to do both. If you had to pick one to start with, reducing spending often gives faster results, because every euro saved is a euro earned, tax-free. If your budget is already lean, growing your income may be the bigger lever.
 
