@@ -204,7 +204,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['loan amount is too large', 'amountMax'],
   ['loan is too small for this term', 'tooSmall'],
   ['monthly payment only covers the interest', 'interestOnly'],
-  ['enter a non-negative interest rate', 'rate'],
+  ['enter an interest rate of 0 or more', 'rate'],
   ['initial fixed period must be a whole number', 'initialFixed'],
   ['enter a term of at least one month', 'termMin'],
   ['term must be a whole number of months', 'termWhole'],
@@ -214,7 +214,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   // `refinanceComparison`.
   ['refinance month must be at least', 'refiMonth'],
   ['refinance month must be before', 'refiMonthEnd'],
-  ['new rate must be non-negative', 'refiRate'],
+  ['the new rate must be 0 or more', 'refiRate'],
   ['new term must be at least', 'refiTerm'],
   ['no remaining balance at the refinance', 'refiBalance'],
   ['new loan is not valid', 'newLoan'],

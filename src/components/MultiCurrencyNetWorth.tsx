@@ -932,6 +932,7 @@ export default function MultiCurrencyNetWorth({
         <div className="mcnw-banner mcnw-bannerWarn" role="alert">
           <span>
             {strings.rates.errorBefore}{' '}
+            {hasData && !canShare && <>{strings.rates.shareOff}{' '}</>}
             <button
               type="button"
               className="btn btn--outline mcnw-retryBtn"

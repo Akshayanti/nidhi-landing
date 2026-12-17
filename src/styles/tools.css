@@ -967,9 +967,12 @@ legend.lc-fieldLabel--required {
   color: var(--color-text-muted);
 }
 
+/* Each figure stands under its own label, at the same edge. */
 .lc-resultListPrimary .lc-resultValue {
   font-family: var(--font-heading);
   font-weight: 600;
+  margin-left: 0;
+  text-align: start;
   font-size: var(--text-base);
   color: var(--color-deep-blue);
 }
@@ -1412,7 +1415,6 @@ legend.lc-fieldLabel--required {
 .lc-splitFootnote {
   font-family: var(--font-body);
   font-size: var(--chart-fs, 14px);
-  font-style: italic;
   fill: var(--color-text-muted);
 }
 
@@ -2482,7 +2484,6 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-riskHidden {
-  font-style: italic;
   font-size: var(--text-caption);
   color: var(--color-text-muted);
 }

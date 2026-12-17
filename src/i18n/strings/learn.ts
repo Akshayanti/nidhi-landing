@@ -1681,7 +1681,7 @@ export const learnCs: typeof learnEn = {
     levelFallback: 'Inkluzivní finance',
 
     lessonsInEnglish: 'Lekce jsou v angličtině. Prohlížeč je umí přeložit přímo při čtení.',
-    guidesInEnglish: 'Návody jsou v angličtině. Prohlížeč je umí přeložit přímo při čtení.',
+    guidesInEnglish: 'Návody jsou v\u00a0angličtině. Prohlížeč je umí přeložit přímo při čtení.',
 
     island: {
       minRead: 'min čtení',

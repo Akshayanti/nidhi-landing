@@ -355,8 +355,8 @@ describe('the how-it-works panel', () => {
       `Prepayment penalties${island.how.penalties.rest}`,
     ]);
     assert.ok(island.how.apr.rest.startsWith(' folds the origination/closing fee into the rate'));
-    assert.ok(island.how.lumps.rest.includes('applied as principal AFTER the regular monthly payment'));
-    assert.equal(one(panel, '.lc-howNote').textContent, 'Everything runs in your browser, and nothing you type is sent anywhere. Use the “Copy shareable link” button to encode every input into a URL you can hand to someone else.');
+    assert.ok(island.how.lumps.rest.includes('applied as principal after the regular monthly payment'));
+    assert.equal(one(panel, '.lc-howNote').textContent, 'Everything runs in your browser, and nothing you type is sent anywhere. Use the “Copy a link to this comparison” button to put every number you entered into an address you can give to someone else.');
   });
 
   it('reads in the language of the page', () => {

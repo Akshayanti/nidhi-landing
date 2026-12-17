@@ -1012,7 +1012,7 @@ describe('a rate that changes needs the month of the change and the later rate (
       const r = computeFromInput(vendor({ ...byPayment, subsequentRatePct: '', monthlyPayment: '' }), 'EUR');
       assert.equal(r.error, 'Enter a monthly payment greater than zero.');
       assert.equal(computeFromInput(vendor({ ...byPayment, principal: '' }), 'EUR').error, 'Enter a loan amount greater than zero.');
-      assert.equal(computeFromInput(vendor({ ...byPayment, annualRatePct: 'six' }), 'EUR').error, 'Enter a non-negative interest rate.');
+      assert.equal(computeFromInput(vendor({ ...byPayment, annualRatePct: 'six' }), 'EUR').error, 'Enter an interest rate of 0 or more.');
     });
 
     it('says it whatever the two boxes, which are not on the page, still hold (issue 914)', () => {
