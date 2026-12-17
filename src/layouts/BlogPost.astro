@@ -71,6 +71,8 @@ const { title, seoTitle, description, tldr, pubDate, updatedDate, corrections = 
 // Ladder levels only: an Inclusive Finances guide is not a step in a series.
 const levelLabel = (LADDER_LEVELS as readonly string[]).includes(level) ? dict(DEFAULT_LOCALE).learn.levels[level] : undefined;
 const relatedToolId = relatedTool?.url.split('/').filter(Boolean).pop();
+// The level is named above the title, so it is not listed again as a topic.
+const topicTags = tags.filter((t) => t !== level);
 const faqIndexLabel = faq && faq.length > 0
   ? (faq.length === 1 ? 'Answer to 1 common question' : `Answers to ${faq.length} common questions`)
   : null;
@@ -537,7 +539,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
         {referentialReading && referentialReading.length > 0 && (
           <section class="suggested-reading">
-            <h2 class="suggested-reading-title">Suggested Reading</h2>
+            <h2 class="suggested-reading-title">Suggested reading</h2>
             <ul class="suggested-reading-list">
               {referentialReading.map((ref) => (
                 <li>
@@ -580,10 +582,10 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           </aside>
         )}
 
-        {tags.length > 0 && (
+        {topicTags.length > 0 && (
           <p class="post-tags">
             Topics:
-            {tags.map((tag) => (
+            {topicTags.map((tag) => (
               <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
             ))}
           </p>

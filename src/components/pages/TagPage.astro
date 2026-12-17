@@ -135,7 +135,6 @@ const tagItemListSchema = {
         <span aria-current="page">{formatted}</span>
       </nav>
       <header class="topic-page-header">
-        <p class="eyebrow eyebrow--muted topic-page-eyebrow">{topicStrings.eyebrow}</p>
         <h1>{formatted}</h1>
         <p class="topic-page-desc">{meta?.card ?? description}</p>
         {summary && <p class="topic-page-count">{summary}{strings.fullStop}</p>}
@@ -176,10 +175,6 @@ const tagItemListSchema = {
   .topic-page-header {
     max-width: 680px;
     margin-bottom: var(--space-8);
-  }
-
-  .topic-page-eyebrow {
-    margin: 0;
   }
 
   .topic-page-header h1 {

@@ -103,7 +103,7 @@ One signal is a reason for scepticism. Several in the same conversation is almos
 </figure>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: which warning signs were in Eva's call?</summary>
+<summary class="disclosure">Quick check: which warning signs were in Eva’s call?</summary>
 
 Three: unsolicited contact (the bank called her), time pressure (before it is too late) and an unusual payment request (moving savings to a "safe account"). The genuine-looking number proves nothing, because caller ID is easy to fake.
 

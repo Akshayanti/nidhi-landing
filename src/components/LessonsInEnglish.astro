@@ -17,9 +17,11 @@ import { DEFAULT_LOCALE, dict, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
+  /** What the page lists: lessons, or how-to guides. */
+  what?: 'lessons' | 'guides';
 }
 
-const { locale } = Astro.props;
+const { locale, what = 'lessons' } = Astro.props;
 const { learn } = dict(locale);
 ---
 
@@ -29,7 +31,7 @@ const { learn } = dict(locale);
       <span class="lessons-note__mark" aria-hidden="true">
         i
       </span>
-      {learn.lessonsInEnglish}
+      {what === 'guides' ? learn.guidesInEnglish : learn.lessonsInEnglish}
     </p>
   )
 }
@@ -45,7 +47,7 @@ const { learn } = dict(locale);
     line-height: 1.5;
     color: var(--color-text-secondary);
     background: var(--color-bg);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: var(--radius-sm);
   }
 
   .lessons-note__mark {

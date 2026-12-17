@@ -77,7 +77,7 @@ Most of the time these folders are harmless. The damage shows up in a few specif
   <title id="fig-ma-title">The same euro behaves differently depending on its folder</title>
   <desc id="fig-ma-desc">A diagram showing two mental folders. The left folder is labelled emergency fund, holding 5,000 euros earning about 2%. The right folder is labelled credit card debt, costing about 18% on 5,000 euros. An arrow below shows that collapsing the two folders into one view reveals a net cost of about 800 euros per year paid for keeping them separate.</desc>
   <text class="fig-title" x="360" y="44" text-anchor="middle">Two folders the brain never compares</text>
-  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">Held apart, they feel fine. Side by side, they don't.</text>
+  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">Held apart, they feel fine. Side by side, they don’t.</text>
   <rect x="70" y="100" width="260" height="120" rx="12" class="fig-fill-teal-soft fig-stroke-teal" />
   <text class="fig-eyebrow" x="200" y="132" text-anchor="middle">Folder: savings</text>
   <text class="fig-label" x="200" y="164" text-anchor="middle">€5,000 emergency fund</text>

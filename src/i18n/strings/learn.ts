@@ -233,6 +233,7 @@ export const learnEn = {
      * the titles, and should say what the browser can do about it.
      */
     lessonsInEnglish: 'The lessons are in English. Your browser can translate them as you read.',
+    guidesInEnglish: 'The guides are in English. Your browser can translate them as you read.',
 
     /**
      * What `LearningPath.tsx` renders: the cards, the read toggles and the
@@ -366,7 +367,6 @@ export const learnEn = {
     schema: {
       itemListName: '{tag} lessons',
     },
-    eyebrow: 'Topic',
     /** The one-line count under the intro, joined from its two parts. */
     summary: {
       lessonsOne: '{count} lesson in {levels}',
@@ -410,7 +410,7 @@ export const learnEn = {
     eyebrow: 'No prerequisite, relevant at any stage',
     h1: 'When the default plan does not fit you',
     lede1: 'Most financial advice quietly assumes one kind of household: a legally married couple or a single adult, a steady employer, a family the law recognizes, a life lived in one country. Survivor benefits, joint tax filing, inheritance rules, and workplace pensions are all built around that shape.',
-    lede2: 'These guides are for everyone else. Each one takes a single default, shows what breaks when it does not hold for you, and walks through the deliberate choices that replace it. You do not need to have read anything else on this site first.',
+    lede2: 'These guides are for everyone else. Each one takes a single default, shows what breaks when it does not hold for you, and walks through the deliberate choices that replace it.',
     scope: 'These guides teach what to check and what to ask. The legal details differ by country, so they never tell you what the law where you live says. For that, speak to a local professional.',
     situations: {
       heading: 'Explore by situation',
@@ -736,6 +736,7 @@ export const learnHi: typeof learnEn = {
      * और उनका अनुवाद नहीं है, इसलिए वह बात पन्ने को ही कहनी चाहिए।
      */
     lessonsInEnglish: 'पाठ अंग्रेज़ी में हैं। आपका ब्राउज़र पढ़ते समय इनका अनुवाद कर सकता है।',
+    guidesInEnglish: 'गाइडें अंग्रेज़ी में हैं। आपका ब्राउज़र पढ़ते समय इनका अनुवाद कर सकता है।',
     island: {
       minRead: 'मिनट में पढ़ें',
       startHere: 'यहाँ से शुरू करें',
@@ -847,7 +848,6 @@ export const learnHi: typeof learnEn = {
     schema: {
       itemListName: '{tag} के पाठ',
     },
-    eyebrow: 'विषय',
     summary: {
       lessonsOne: '{levels} में {count} पाठ',
       lessonsMany: '{levels} में {count} पाठ',
@@ -886,7 +886,7 @@ export const learnHi: typeof learnEn = {
     eyebrow: 'पहले कुछ पढ़ना ज़रूरी नहीं, किसी भी चरण में उपयुक्त',
     h1: 'जब आम योजना आप पर फ़िट नहीं बैठती',
     lede1: 'ज़्यादातर वित्तीय सलाह चुपचाप एक तरह के घर को मान लेती है: कानूनी रूप से विवाहित जोड़ा या अकेला वयस्क, स्थिर नौकरी, कानून की मान्यता वाला परिवार, एक ही देश में बीता जीवन। जीवनसाथी की मृत्यु के बाद मिलने वाले लाभ, संयुक्त कर फ़ाइलिंग, विरासत के नियम और कार्यस्थल पेंशन, सब उसी ढाँचे पर बने हैं।',
-    lede2: 'ये मार्गदर्शिकाएँ बाक़ी सबके लिए हैं। हर मार्गदर्शिका एक आम धारणा लेती है, दिखाती है कि वह आप पर लागू न हो तो क्या टूटता है, और उसकी जगह सोच-समझकर किए जा सकने वाले चुनावों को समझाती है। इस साइट पर पहले कुछ और पढ़ना ज़रूरी नहीं।',
+    lede2: 'ये मार्गदर्शिकाएँ बाक़ी सबके लिए हैं। हर मार्गदर्शिका एक आम धारणा लेती है, दिखाती है कि वह आप पर लागू न हो तो क्या टूटता है, और उसकी जगह सोच-समझकर किए जा सकने वाले चुनावों को समझाती है।',
     scope: 'ये मार्गदर्शिकाएँ सिखाती हैं कि क्या जाँचें और क्या पूछें। कानूनी ब्योरे देश-दर-देश अलग होते हैं, इसलिए ये कभी नहीं बतातीं कि आपके यहाँ कानून क्या कहता है। उसके लिए स्थानीय पेशेवर से बात करें।',
     situations: {
       heading: 'स्थिति से देखें',
@@ -1202,6 +1202,7 @@ export const learnEs: typeof learnEn = {
     },
     levelFallback: 'Finanzas inclusivas',
     lessonsInEnglish: 'Las lecciones están en inglés. Tu navegador puede traducirlas mientras lees.',
+    guidesInEnglish: 'Las guías están en inglés. Tu navegador puede traducirlas mientras lees.',
     island: {
       minRead: 'min de lectura',
       startHere: 'Empieza aquí',
@@ -1315,7 +1316,6 @@ export const learnEs: typeof learnEn = {
     schema: {
       itemListName: 'Lecciones sobre {tag}',
     },
-    eyebrow: 'Tema',
     summary: {
       lessonsOne: '{count} lección en {levels}',
       lessonsMany: '{count} lecciones en {levels}',
@@ -1354,7 +1354,7 @@ export const learnEs: typeof learnEn = {
     eyebrow: 'No hace falta leer nada antes; útil en cualquier etapa',
     h1: 'Cuando el plan estándar no encaja contigo',
     lede1: 'La mayoría de los consejos financieros dan por hecho, sin decirlo, un solo tipo de hogar: una pareja casada legalmente o una persona adulta sola, un empleo estable, una familia que la ley reconoce, una vida en un solo país. Las prestaciones por fallecimiento de la pareja, la declaración conjunta de impuestos, las normas de herencia y las pensiones ligadas al empleo se construyen en torno a esa forma.',
-    lede2: 'Estas guías son para todas las demás personas. Cada una toma un solo supuesto de partida, muestra qué falla cuando no se cumple en tu caso y repasa las decisiones deliberadas que lo sustituyen. No hace falta haber leído nada más en este sitio.',
+    lede2: 'Estas guías son para todas las demás personas. Cada una toma un solo supuesto de partida, muestra qué falla cuando no se cumple en tu caso y repasa las decisiones deliberadas que lo sustituyen.',
     scope: 'Estas guías enseñan qué comprobar y qué preguntar. Los detalles legales cambian de un país a otro, así que nunca te dirán lo que establece la ley donde vives. Para eso, busca asesoramiento profesional local.',
     situations: {
       heading: 'Explorar por situación',
@@ -1681,6 +1681,7 @@ export const learnCs: typeof learnEn = {
     levelFallback: 'Inkluzivní finance',
 
     lessonsInEnglish: 'Lekce jsou v angličtině. Prohlížeč je umí přeložit přímo při čtení.',
+    guidesInEnglish: 'Návody jsou v angličtině. Prohlížeč je umí přeložit přímo při čtení.',
 
     island: {
       minRead: 'min čtení',
@@ -1793,7 +1794,6 @@ export const learnCs: typeof learnEn = {
     schema: {
       itemListName: 'Lekce na téma {tag}',
     },
-    eyebrow: 'Téma',
     summary: {
       lessonsOne: '{count} lekce (úroveň {levels})',
       lessonsMany: '{count} lekcí (úrovně {levels})',
@@ -1832,7 +1832,7 @@ export const learnCs: typeof learnEn = {
     eyebrow: 'Bez předchozích znalostí, užitečné v jakékoli fázi',
     h1: 'Když vám výchozí plán nesedí',
     lede1: 'Většina finančních rad mlčky předpokládá jeden typ domácnosti: manželský pár nebo jednoho dospělého, stálé zaměstnání, rodinu, kterou uznává zákon, a život v jedné zemi. Dávky pro pozůstalé, společné zdanění, dědické právo i zaměstnanecké penzijní programy jsou postavené kolem tohoto uspořádání.',
-    lede2: 'Tito průvodci jsou pro všechny ostatní. Každý vezme jeden výchozí předpoklad, ukáže, co se rozbije, když pro vás neplatí, a projde záměrné volby, které ho nahradí. Nic jiného na tomto webu není třeba číst předem.',
+    lede2: 'Tito průvodci jsou pro všechny ostatní. Každý vezme jeden výchozí předpoklad, ukáže, co se rozbije, když pro vás neplatí, a projde záměrné volby, které ho nahradí.',
     scope: 'Tito průvodci učí, co si ověřit a na co se ptát. Právní podrobnosti se liší podle země, takže nikdy neříkají, co stanoví zákon tam, kde žijete. K tomu se obraťte na místního odborníka.',
     situations: {
       heading: 'Procházet podle situace',
@@ -2149,6 +2149,7 @@ export const learnMr: typeof learnEn = {
     },
     levelFallback: 'सर्वसमावेशक वित्त',
     lessonsInEnglish: 'धडे इंग्रजीत आहेत. वाचताना तुमचा ब्राउझर त्यांचे भाषांतर करू शकतो.',
+    guidesInEnglish: 'मार्गदर्शिका इंग्रजीत आहेत. वाचताना तुमचा ब्राउझर त्यांचे भाषांतर करू शकतो.',
     island: {
       minRead: 'मिनिटांचे वाचन',
       startHere: 'इथून सुरुवात करा',
@@ -2257,7 +2258,6 @@ export const learnMr: typeof learnEn = {
     schema: {
       itemListName: '{tag} विषयीचे धडे',
     },
-    eyebrow: 'विषय',
     summary: {
       lessonsOne: '{levels} मध्ये {count} धडा',
       lessonsMany: '{levels} मध्ये {count} धडे',
@@ -2294,7 +2294,7 @@ export const learnMr: typeof learnEn = {
     eyebrow: 'पूर्वज्ञानाची गरज नाही, कोणत्याही टप्प्यावर उपयोगी',
     h1: 'पूर्वनिश्चित योजना तुम्हाला बसत नाही तेव्हा',
     lede1: 'बहुतेक आर्थिक सल्ला न सांगता एकाच प्रकारचे घर गृहीत धरतो: कायदेशीर विवाहित जोडपे किंवा एकटी प्रौढ व्यक्ती, स्थिर नोकरी देणारा नियोक्ता, कायद्याने मान्य केलेले कुटुंब, आणि एकाच देशात जगलेले आयुष्य. वारसांना मिळणारे लाभ, संयुक्त कर विवरण, वारसा नियम आणि कामाच्या ठिकाणची पेन्शन हे सगळे त्याच साच्याभोवती बांधलेले आहेत.',
-    lede2: 'या मार्गदर्शिका बाकी सगळ्यांसाठी आहेत. प्रत्येक मार्गदर्शिका एक पूर्वनिश्चित गृहीतक घेते, ते तुमच्या बाबतीत लागू पडत नाही तेव्हा काय बिघडते ते दाखवते, आणि त्याची जागा घेणारे विचारपूर्वक निवडलेले पर्याय समजावते. यासाठी या साइटवरचे इतर काहीही आधी वाचलेले असण्याची गरज नाही.',
+    lede2: 'या मार्गदर्शिका बाकी सगळ्यांसाठी आहेत. प्रत्येक मार्गदर्शिका एक पूर्वनिश्चित गृहीतक घेते, ते तुमच्या बाबतीत लागू पडत नाही तेव्हा काय बिघडते ते दाखवते, आणि त्याची जागा घेणारे विचारपूर्वक निवडलेले पर्याय समजावते.',
     scope: 'या मार्गदर्शिका काय तपासायचे आणि काय विचारायचे ते शिकवतात. कायदेशीर तपशील देशानुसार बदलतात, त्यामुळे तुम्ही राहता तिथला कायदा काय सांगतो हे त्या कधीच सांगत नाहीत. त्यासाठी स्थानिक तज्ज्ञाशी बोला.',
     situations: {
       heading: 'परिस्थितीनुसार पाहा',

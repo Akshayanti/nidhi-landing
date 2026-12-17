@@ -102,7 +102,7 @@ Total growth mixes two different things: what you added and what the investments
   <text class="fig-quote-small" x="542" y="138.4" text-anchor="start">Inflation: €8k</text>
   <text class="fig-quote-small" x="480" y="325" text-anchor="middle">Small real return, large contribution</text>
 </svg>
-<figcaption>Illustrative decomposition of a portfolio's annual growth. The nominal number is what you see on the statement. The honest breakdown shows how much came from you versus how much came from real investment return.</figcaption>
+<figcaption>Illustrative decomposition of a portfolio’s annual growth. The nominal number is what you see on the statement. The honest breakdown shows how much came from you versus how much came from real investment return.</figcaption>
 </figure>
 
 <details class="lesson-depth">

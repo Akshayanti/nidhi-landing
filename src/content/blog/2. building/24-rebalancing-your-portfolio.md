@@ -80,7 +80,7 @@ The mistake to avoid here is treating rebalancing as a profit opportunity. The p
   <text class="fig-tick" x="620" y="295" text-anchor="middle">Month 12</text>
   <text class="fig-quote-small" x="360" y="335" text-anchor="middle">Stocks +20% across the year, bonds flat. A bigger balance, and more risk.</text>
 </svg>
-<figcaption>Illustrative path of the % of stocks in a 70/30 portfolio over twelve months of strong equity returns. The line never jumps; it just won't stop creeping.</figcaption>
+<figcaption>Illustrative path of the % of stocks in a 70/30 portfolio over twelve months of strong equity returns. The line never jumps; it just won’t stop creeping.</figcaption>
 </figure>
 
 ## The three methods

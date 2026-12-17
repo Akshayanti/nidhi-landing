@@ -81,15 +81,15 @@ This is why a hot asset feels safest precisely when it has become most expensive
 <figure>
 <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-herd-title fig-herd-desc">
   <title id="fig-herd-title">The herd feels most confident at the top and most afraid at the bottom</title>
-  <desc id="fig-herd-desc">A curve rising to a peak and then falling, representing the price of a hot asset over time. Near the peak, a label reads everyone is buying, it feels safe, marking where the crowd piles in. Near the bottom after the fall, a label reads everyone is selling, it feels dangerous, marking where the crowd rushes out. The crowd's confidence is highest exactly where the risk is greatest.</desc>
-  <text class="fig-title" x="360" y="44" text-anchor="middle">The crowd's confidence runs backwards</text>
-  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">A hot asset's price, and how the herd feels along the way</text>
+  <desc id="fig-herd-desc">A curve rising to a peak and then falling, representing the price of a hot asset over time. Near the peak, a label reads everyone is buying, it feels safe, marking where the crowd piles in. Near the bottom after the fall, a label reads everyone is selling, it feels dangerous, marking where the crowd rushes out. The crowd’s confidence is highest exactly where the risk is greatest.</desc>
+  <text class="fig-title" x="360" y="44" text-anchor="middle">The crowd’s confidence runs backwards</text>
+  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">A hot asset’s price, and how the herd feels along the way</text>
   <line x1="80" y1="330" x2="660" y2="330" class="fig-stroke-rule" />
   <path d="M 90 300 C 240 280, 300 130, 380 120 C 460 110, 520 250, 650 300" class="fig-stroke-blue" stroke-width="3" />
   <circle cx="380" cy="120" r="6" class="fig-fill-warn" />
-  <text class="fig-sublabel" x="380" y="104" text-anchor="middle">"Everyone's buying. Feels safe."</text>
+  <text class="fig-sublabel" x="380" y="104" text-anchor="middle">“Everyone’s buying. Feels safe.”</text>
   <circle cx="620" cy="293" r="6" class="fig-fill-teal" />
-  <text class="fig-sublabel" x="612" y="278" text-anchor="end">"Everyone's selling. Feels dangerous."</text>
+  <text class="fig-sublabel" x="612" y="278" text-anchor="end">“Everyone’s selling. Feels dangerous.”</text>
   <text class="fig-quote-small" x="360" y="362" text-anchor="middle">Illustrative. Maximum comfort sits at maximum price; maximum fear sits at minimum price.</text>
 </svg>
 <figcaption>Following the crowd buys at the comfortable top and sells at the frightening bottom. The feeling of safety and the actual risk point in opposite directions.</figcaption>

@@ -394,7 +394,6 @@ const faqSchema = {
           </p>
         </figure>
       <div class="help-card">
-        <p class="eyebrow help-eyebrow">{home.helpCard.eyebrow}</p>
         <h2 class="help-heading" id="help-heading">{home.helpCard.heading}</h2>
         <p class="help-body">{home.helpCard.body}</p>
         <a class="help-link" href={href('/volunteers/')} data-attr="home-help-volunteer" aria-describedby="help-heading">{home.helpCard.link}&nbsp;<span aria-hidden="true">&rarr;</span></a>
@@ -1076,10 +1075,6 @@ const faqSchema = {
     border: 1px solid var(--color-border);
     border-radius: 10px;
     background: var(--color-bg-white);
-  }
-
-  .help-eyebrow {
-    margin: 0;
   }
 
   .help-heading {

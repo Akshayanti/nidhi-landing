@@ -224,7 +224,7 @@ Here is Eva's plan run 10,000 times. Each year's return is drawn at random from 
   <text class="fig-quote-small" x="345" y="368" text-anchor="middle">10,000 paths. Single years of real returns drawn independently from</text>
   <text class="fig-quote-small" x="345" y="386" text-anchor="middle">developed-market history, 1900 to 2020, set to a 6% simple average.</text>
 </svg>
-<figcaption>Monte Carlo of the same plan, using the spread of historical yearly returns. About three in five simulated paths finish below the single 6% line, because years of losses do more damage to compounding than equal years of gains repair. The single line hides both the spread and that drag. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6; reproduce with <code>scripts/simulate-projection-paths.mjs</code> (seed 43).</figcaption>
+<figcaption>Monte Carlo of the same plan, using the spread of historical yearly returns. About three in five simulated paths finish below the single 6% line, because years of losses do more damage to compounding than equal years of gains repair. The single line hides both the spread and that drag. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.</figcaption>
 </figure>
 
 **Reading the [percentiles](#term-percentile).** The 10th percentile is the bad-luck path: only one run in ten did worse. The 50th is the middle; the 90th the good-luck path. For Eva they land at about €510,000, €1.08 million and €2.2 million. So in 90% of runs her pot passed about €510,000.
@@ -236,7 +236,7 @@ Here is Eva's plan run 10,000 times. Each year's return is drawn at random from 
 <details class="lesson-depth">
 <summary class="disclosure">How the simulation was built and what it leaves out</summary>
 
-The yearly returns come from the Jordà-Schularick-Taylor Macrohistory Database (release 6): an equal-weighted mix of up to 16 developed markets, 1900 to 2020, after inflation. Those years had a simple average of 6.7%; each is lowered by the same 0.7 points so the simple average is 6%, keeping their spread. Lowered this way, they compound at about 4.9% a year. The calculation can be rerun with `scripts/simulate-projection-paths.mjs` (seed 43). Monte Carlo methods were developed in the 1940s for physics problems that could only be solved by random sampling, and have been standard in retirement software since the 1990s.
+The yearly returns come from the Jordà-Schularick-Taylor Macrohistory Database (release 6): an equal-weighted mix of up to 16 developed markets, 1900 to 2020, after inflation. Those years had a simple average of 6.7%; each is lowered by the same 0.7 points so the simple average is 6%, keeping their spread. Lowered this way, they compound at about 4.9% a year. The calculation is a script in nidhi's [public code](https://github.com/Akshayanti/nidhi-landing/blob/main/scripts/simulate-projection-paths.mjs). Monte Carlo methods were developed in the 1940s for physics problems that could only be solved by random sampling, and have been standard in retirement software since the 1990s.
 
 What it leaves out: drawing from history includes the crashes that happened, but not worse ones that have not happened yet. It draws each year independently, so it understates how bad years clustered, as in the 1930s or the 1970s. Real investors sell in panics and chase what just went up; the model does not. And personal shocks, a job loss, an illness, a divorce, are not market events at all; they belong to the emergency fund and insurance.
 
@@ -250,7 +250,7 @@ While you are saving, the order of returns still affects the final balance, beca
 </details>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: in 90% of runs Eva's pot passed €510,000. Does she have a 90% chance of reaching it?</summary>
+<summary class="disclosure">Quick check: in 90% of runs Eva’s pot passed €510,000. Does she have a 90% chance of reaching it?</summary>
 
 No. That is what the model produced from its assumptions, built on past returns. The future can differ, so "in 90% of runs" is the honest reading, not a promise.
 

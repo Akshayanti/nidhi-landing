@@ -146,7 +146,7 @@ Vicki Robin's *Your Money or Your Life* popularized a related idea that's worth 
   <text class="fig-tick" x="370" y="345" text-anchor="middle">→ time →</text>
   <text class="fig-tick" x="620" y="345" text-anchor="middle">later</text>
 </svg>
-<figcaption>Illustrative. Tracking the two lines monthly turns "financial independence" from an abstract distant target into a moving gap that closes month by month.</figcaption>
+<figcaption>Illustrative. Tracking the two lines monthly turns “financial independence” from an abstract distant target into a moving gap that closes month by month.</figcaption>
 </figure>
 
 Before the crossover, work income is needed to live. In Robin and Dominguez's version, as summaries of the book describe it, the crossover is financial independence itself, measured on a deliberately steady income: the capital multiplied by a long-term interest rate, which differs from a portfolio withdrawal rule. This lesson counts the portfolio times the withdrawal rate above instead, and on that measure the crossover comes when the portfolio reaches the FIRE number. If investment income is measured as one year's actual return instead, the lines can cross years earlier, in a good year, and cross back in a bad one. That early crossing is a milestone, not a sign that the portfolio can carry the spending.

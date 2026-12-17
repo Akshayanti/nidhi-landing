@@ -109,7 +109,7 @@ The alternative is a bottom-up estimate: take current monthly spending (the [cas
   <text class="fig-quote-small" x="542" y="352.8" text-anchor="start">Food, other, health (25%)</text>
   <line x1="80" y1="380" x2="700" y2="380" class="fig-stroke-rule" />
 </svg>
-<figcaption>Illustrative decomposition of a "typical" household's income replacement maths. Actual numbers vary widely; the shape of the drop is common.</figcaption>
+<figcaption>Illustrative decomposition of a “typical” household’s income replacement maths. Actual numbers vary widely; the shape of the drop is common.</figcaption>
 </figure>
 
 <details class="quick-check">

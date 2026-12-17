@@ -298,7 +298,7 @@ const breadcrumbSchema = {
   .guide-needs p { margin: 0; }
   .guide-time { margin-top: var(--space-2) !important; font-size: var(--text-small); color: var(--color-text-secondary); }
 
-  .guide-steps h2, .guide-stop h2, .guide-depends h2, .guide-deeper h2, .guide-template h2 { font-size: var(--text-lg); color: var(--color-deep-blue); margin: var(--space-8) 0 var(--space-3); }
+  .guide-steps h2, .guide-stop h2, .guide-depends h2, .guide-deeper h2, .guide-template h2 { font-size: var(--text-lg); color: var(--color-deep-blue); margin: var(--space-10) 0 var(--space-4); }
   .guide-step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
   .guide-step { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-3); overflow-wrap: anywhere; }
   .guide-step-n {
@@ -325,7 +325,7 @@ const breadcrumbSchema = {
   .guide-stop p { margin: 0; }
 
   .guide-template-note { font-size: var(--text-small); color: var(--color-text-secondary); }
-  .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-small); min-height: 44px; padding: 2px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
+  .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-ui); min-height: 44px; padding: 2px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
   .guide-template-wrap { overflow-x: auto; }
   .guide-template-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
   /* A header word stays whole at large text; the sheet's box scrolls instead (as .gv-table does). */
@@ -347,8 +347,9 @@ const breadcrumbSchema = {
   .guide-ref-pub { font-size: var(--text-small); color: var(--color-text-muted); }
   .guide-sources { margin-top: var(--space-3); font-size: var(--text-small); }
   .guide-note { margin-top: var(--space-8); font-size: var(--text-small); color: var(--color-text-muted); }
-  .guide-others { margin-top: var(--space-6); }
-  .guide-others ul { padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }
+  .guide-others { margin-top: var(--space-10); }
+  .guide-others ul { padding-inline-start: 1.2em; margin: var(--space-2) 0; }
+  .guide-others a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide-print-foot { display: none; }
   .guide-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

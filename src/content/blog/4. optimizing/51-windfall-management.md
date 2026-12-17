@@ -118,7 +118,7 @@ For money going into investments anyway, history has favoured investing it at on
 Spreading usually gives up some expected return because money waits in cash, while reducing how much depends on the market just after one investment date. That trade-off can matter behaviourally. People confident they would stay invested through a 30% drop often go lump-sum; people who might sell in a panic (the [loss aversion lesson](/blog/loss-aversion-and-the-disposition-effect/) covered why) often spread it over six to twelve months. Beyond about a year, spreading mostly delays investing rather than reducing risk.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: in Vanguard's study, why did investing at once win about two-thirds of the time?</summary>
+<summary class="disclosure">Quick check: in Vanguard’s study, why did investing at once win about two-thirds of the time?</summary>
 
 Because shares and bonds beat cash most of the time, so money waiting to be invested usually missed some growth. The other third were the times it went in just before a fall.
 
@@ -131,7 +131,7 @@ The costliest windfall mistake is often the [lifestyle inflation](#term-lifestyl
 A common check is comparing six months of spending before and after the windfall. If it rose and no planned commitment explains it, the ratchet is running; naming which categories grew lets the household decide what to keep. One way to see it beforehand is to treat any ongoing-cost purchase like a permanent pay cut.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: Petra's €400-a-month lease. Roughly how long until it has used the €50,000?</summary>
+<summary class="disclosure">Quick check: Petra’s €400-a-month lease. Roughly how long until it has used the €50,000?</summary>
 
 About ten and a half years: €400 × 12 is €4,800 a year, and €50,000 ÷ €4,800 is about 10.4 years.
 

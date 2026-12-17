@@ -87,9 +87,9 @@ The equal split takes 16% of Alma's income and 80% of Dana's, a five-to-one gap 
 <figure>
 <svg viewBox="0 0 600 345" role="img" aria-labelledby="fig-split-title fig-split-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="fig-split-title">How heavy the same shared bill feels under two splits</title>
-  <desc id="fig-split-desc">Two panels of four bars, one bar per housemate, showing the share of each person's income that goes on shared costs. Under an equal split the bars climb like a staircase, from 16% for the highest earner to 80% for the lowest. Under an income-based split all four bars are the same height, 29%.</desc>
+  <desc id="fig-split-desc">Two panels of four bars, one bar per housemate, showing the share of each person’s income that goes on shared costs. Under an equal split the bars climb like a staircase, from 16% for the highest earner to 80% for the lowest. Under an income-based split all four bars are the same height, 29%.</desc>
   <text class="fig-title" x="300" y="34" text-anchor="middle">Same bill, different weight</text>
-  <text class="fig-subtitle" x="300" y="58" text-anchor="middle">Share of each person's income spent on shared costs</text>
+  <text class="fig-subtitle" x="300" y="58" text-anchor="middle">Share of each person’s income spent on shared costs</text>
   <rect x="60" y="234" width="36" height="36" rx="3" class="fig-fill-blue" />
   <rect x="116" y="209.25" width="36" height="60.75" rx="3" class="fig-fill-blue" />
   <rect x="172" y="180" width="36" height="90" rx="3" class="fig-fill-blue" />
@@ -121,7 +121,7 @@ The equal split takes 16% of Alma's income and 80% of Dana's, a five-to-one gap 
 Other methods sit in between: rent weighted by room size or a private bathroom, with bills split equally; rent by room and everything else by income; or equal shares up to a ceiling, with higher earners covering the rest. There is no correct answer, and a household may reasonably choose any of them. What tends to go wrong is a method nobody chose, which surfaces later as resentment about who bought what.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: under the equal split, how much heavier do the shared costs weigh on Dana's income than on Alma's?</summary>
+<summary class="disclosure">Quick check: under the equal split, how much heavier do the shared costs weigh on Dana’s income than on Alma’s?</summary>
 
 Five times: €800 is 80% of Dana's €1,000 and 16% of Alma's €5,000.
 

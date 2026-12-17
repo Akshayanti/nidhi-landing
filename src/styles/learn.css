@@ -600,6 +600,7 @@
 .learn-sub {
   margin: 0;
   color: var(--color-text-secondary);
+  max-width: var(--measure);
 }
 
 .learn-muted {
@@ -1262,12 +1263,14 @@
 
 .learn-tool > h1 {
   margin: 0;
+  color: var(--color-deep-blue);
 }
 
 .learn-toolIntro {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-lead);
+  max-width: var(--measure);
 }
 
 .learn-toolBody {
@@ -1432,7 +1435,8 @@
   grid-template-columns: 1fr;
 }
 
-.finder-result {
+.finder-result,
+.finder-result [data-finder-then-wrap] {
   display: grid;
   gap: var(--space-3);
 }
@@ -1444,7 +1448,7 @@
 }
 
 .finder-result h3 {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-4) 0 0;
   font-size: var(--text-base);
   line-height: 1.3;
 }

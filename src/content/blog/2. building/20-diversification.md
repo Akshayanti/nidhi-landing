@@ -134,7 +134,7 @@ Imagine two companies. One makes sunscreen, one makes umbrellas. Both are decent
 <figure>
 <svg viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-divers-title fig-divers-desc">
   <title id="fig-divers-title">Year-by-year returns: Sunscreen, Umbrella, and a 50/50 portfolio</title>
-  <desc id="fig-divers-desc">Two stylized companies have wildly volatile returns that swing in opposite directions across four years. The 50/50 portfolio combining them returns a steady 5 percent each year: the average of the two companies' average returns, with almost none of the year-to-year volatility.</desc>
+  <desc id="fig-divers-desc">Two stylized companies have wildly volatile returns that swing in opposite directions across four years. The 50/50 portfolio combining them returns a steady 5 percent each year: the average of the two companies’ average returns, with almost none of the year-to-year volatility.</desc>
   <text class="fig-title" x="360" y="48" text-anchor="middle">Two volatile companies, one steady portfolio</text>
   <text class="fig-subtitle" x="360" y="76" text-anchor="middle">The same numbers from the table above, plotted year by year</text>
   <line x1="80" y1="273" x2="640" y2="273" class="fig-stroke-rule" stroke-dasharray="3 4" />

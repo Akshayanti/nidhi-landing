@@ -87,11 +87,11 @@ The purchase-price anchor is closely tied to the loss aversion from earlier in t
   <text class="fig-title" x="360" y="44" text-anchor="middle">One commitment, three frames</text>
   <text class="fig-subtitle" x="360" y="72" text-anchor="middle">The same saving plan, worded three ways</text>
   <rect x="90" y="120" width="120" height="40" rx="6" class="fig-fill-teal" />
-  <text class="fig-sublabel" x="220" y="146" text-anchor="start">"€200 a month" feels small</text>
+  <text class="fig-sublabel" x="220" y="146" text-anchor="start">“€200 a month” feels small</text>
   <rect x="90" y="185" width="240" height="40" rx="6" class="fig-fill-blue" />
-  <text class="fig-sublabel" x="340" y="211" text-anchor="start">"€2,400 a year" feels real</text>
+  <text class="fig-sublabel" x="340" y="211" text-anchor="start">“€2,400 a year” feels real</text>
   <rect x="90" y="250" width="360" height="40" rx="6" class="fig-fill-warn" />
-  <text class="fig-sublabel" x="460" y="276" text-anchor="start">"€72,000 over 30 years" feels huge</text>
+  <text class="fig-sublabel" x="460" y="276" text-anchor="start">“€72,000 over 30 years” feels huge</text>
   <text class="fig-quote-small" x="360" y="326" text-anchor="middle">Illustrative, before any investment growth. Identical money, three feelings.</text>
 </svg>
 <figcaption>Nothing about the plan changes across the three bars. Only the unit does. Reframing into the unit that matters to you is one of the cheapest financial skills there is.</figcaption>

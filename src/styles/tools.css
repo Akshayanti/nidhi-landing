@@ -5829,3 +5829,16 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 
 /* At a large text size "Undo" breaks with a hyphen, not bare. */
 .tool-undo .btn { hyphens: auto; }
+
+/* Running text in the tools keeps the site's line length: captions, notes,
+   sources and the folds under a tool. Results, tables and controls use the
+   width they need. :where() keeps every other rule stronger. */
+:where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root, .toolp-page, main) :where(
+  .lc-splitCaption, .lc-aprDocs, .mcnw-csvNote, .mcs-caveat, .mcsp-source, .toolp-source,
+  .iopp-intro, .iop-answer p
+) {
+  max-width: var(--measure);
+}
+:where(main) :where(details, .toolp-notes, .mcsp-steps, .mcnw-explainer, .mcnw-explainerList, .iopp-limits) :where(p, li):not(:where(table *)) {
+  max-width: var(--measure);
+}

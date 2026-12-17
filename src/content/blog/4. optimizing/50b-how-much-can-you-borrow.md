@@ -141,7 +141,7 @@ Commonly described stress checks include:
 If a loan passes on today's numbers but fails these checks, whether it stays affordable depends on rates, income and other costs staying favourable for 25 or 30 years.
 
 <details class="lesson-depth">
-<summary class="disclosure">Quick check: a loan's payment is 30% of gross pay today. The rate is fixed for five years and then resets. What does a stress test look at?</summary>
+<summary class="disclosure">Quick check: a loan’s payment is 30% of gross pay today. The rate is fixed for five years and then resets. What does a stress test look at?</summary>
 
 The payment at a plausible rate when the fix ends, not only today's. If that payment would pass 40% of gross pay, or the remaining budget no longer covers saving, the loan depends on rates being low again in five years.
 

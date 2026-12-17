@@ -104,10 +104,9 @@ const english = locale !== DEFAULT_LOCALE;
       <nav class="crumbs ht-crumbs" aria-label={strings.a11y.breadcrumb}>
         <a href={localizedPath(locale, '/')}>{howTo.crumbHome}</a> <span aria-hidden="true">/</span> <span>{howTo.name}</span>
       </nav>
-      <p class="ht-eyebrow">{howTo.eyebrow}</p>
       <h1 class="ht-h1">{howTo.h1}</h1>
       <p class="ht-lede">{howTo.lede}</p>
-      <LessonsInEnglish locale={locale} />
+      <LessonsInEnglish locale={locale} what="guides" />
 
       {groups.length === 0 ? (
         <p class="ht-empty">{howTo.empty} <a href={localizedPath(locale, '/blog/')}>{howTo.emptyLink}</a></p>
@@ -330,8 +329,7 @@ const english = locale !== DEFAULT_LOCALE;
     .ht-crumbs a { min-height: 44px; }
   }
   /* Brand colour by role (council, Nov 10 2026): blue for the page's headings and
-     links, green for the eyebrow; repeated cards stay neutral. */
-  .ht-eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-ui); color: var(--color-teal-text); margin: 0 0 var(--space-1); }
+     links; repeated cards stay neutral. */
   .ht-h1 { font-size: var(--title-hub); color: var(--color-deep-blue); letter-spacing: var(--tracking-hub); margin: 0 0 var(--space-3); line-height: var(--leading-tight); }
   .ht-lede { font-size: var(--text-prose); line-height: 1.6; margin: 0 0 var(--space-2); max-width: 40rem; }
   .ht-scope { color: var(--color-text-muted); font-size: var(--text-small); margin: var(--space-2) 0 0; max-width: var(--measure); }

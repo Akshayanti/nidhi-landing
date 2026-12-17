@@ -99,7 +99,7 @@ Early years are dominated by childcare, roughly €6,000 to €20,000 a year dep
 </details>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: in Petra's example, which line is bigger, the child's direct costs or the pay given up?</summary>
+<summary class="disclosure">Quick check: in Petra’s example, which line is bigger, the child’s direct costs or the pay given up?</summary>
 
 The pay given up: about €192,000 take-home against about €165,000 of direct costs, and about €224,000 once lost pension contributions are counted.
 

@@ -59,7 +59,7 @@ const itemListSchema = {
       </nav>
       <h1 class="htg-h1">{name}</h1>
       <p class="htg-lede">{howTo.groupIntros[group]}</p>
-      <LessonsInEnglish locale={locale} />
+      <LessonsInEnglish locale={locale} what="guides" />
       <ul class="htg-cards" role="list">
         {guides.map((g) => (
           <li>

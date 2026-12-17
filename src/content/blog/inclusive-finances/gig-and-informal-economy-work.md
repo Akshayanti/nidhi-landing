@@ -179,7 +179,7 @@ Income was €34,200 and €8,550 went to tax, leaving an average of about €2,
   <text class="fig-eyebrow" x="492.5" y="298" text-anchor="middle">What you pay yourself</text>
   <text class="fig-tick" x="300" y="322" text-anchor="middle" style="font-style: italic;">Illustrative · tax leaves before the salary is paid</text>
 </svg>
-<figcaption>Every payment lands in one account; the same salary leaves it on the same day each month. The account's balance does the swinging, so the household budget does not have to.</figcaption>
+<figcaption>Every payment lands in one account; the same salary leaves it on the same day each month. The account’s balance does the swinging, so the household budget does not have to.</figcaption>
 </figure>
 
 A common way to set the salary is below the after-tax average, not at it: around 90% of it with a year of history, or the weakest realistic month without one, raised later. Raising a salary is pleasant; cutting one after spending has grown is not.

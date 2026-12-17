@@ -100,7 +100,7 @@ Where inflation is higher, mortgages at 8 to 9% can be normal and the bands move
 <figure>
 <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-debt-invest-title fig-debt-invest-desc">
   <title id="fig-debt-invest-title">Debt payoff versus investment return: where the crossover sits</title>
-  <desc id="fig-debt-invest-desc">A horizontal number line from 0 to 25 percent, drawn to scale. A blue band from 0 to 4 percent labelled "investing usually wins". A pale band from 4 to 8 percent labelled "judgement call". An orange band from 8 percent onwards labelled "debt payoff usually wins". Example debts placed along the line: a mortgage at 3 percent in the blue band, a student loan at 5.5 percent and an auto loan at 6.5 percent in the judgement-call band, a personal loan at 12 percent and a credit card at 22 percent in the orange band. The bands assume a share return of about 7 percent a year before inflation.</desc>
+  <desc id="fig-debt-invest-desc">A horizontal number line from 0 to 25 percent, drawn to scale. A blue band from 0 to 4 percent labelled “investing usually wins”. A pale band from 4 to 8 percent labelled “judgement call”. An orange band from 8 percent onwards labelled “debt payoff usually wins”. Example debts placed along the line: a mortgage at 3 percent in the blue band, a student loan at 5.5 percent and an auto loan at 6.5 percent in the judgement-call band, a personal loan at 12 percent and a credit card at 22 percent in the orange band. The bands assume a share return of about 7 percent a year before inflation.</desc>
   <text class="fig-title" x="360" y="42" text-anchor="middle">Where the crossover sits</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle"><tspan x="360" y="68">Illustrative bands for a low-inflation economy, </tspan><tspan x="360" y="90">assuming a share return of about 7% a year before inflation.</tspan></text>
   <line x1="80" y1="200" x2="680" y2="200" class="fig-stroke-muted" stroke-width="2" />
@@ -128,7 +128,7 @@ Where inflation is higher, mortgages at 8 to 9% can be normal and the bands move
   <circle cx="608" cy="290" r="6" class="fig-fill-warn" />
   <text class="fig-quote-small" x="608" y="318" text-anchor="middle">Credit card 22%</text>
 </svg>
-<figcaption>Illustrative crossover bands for a low-inflation economy. The exact placement depends on your expected investment return, your risk tolerance, the debt's tax treatment and local inflation. Bands shift right when inflation and expected returns are higher, left when they are lower.</figcaption>
+<figcaption>Illustrative crossover bands for a low-inflation economy. The exact placement depends on your expected investment return, your risk tolerance, the debt’s tax treatment and local inflation. Bands shift right when inflation and expected returns are higher, left when they are lower.</figcaption>
 </figure>
 
 <details class="quick-check">
@@ -201,7 +201,7 @@ Sometimes the arithmetic says invest and a household prepays debt anyway, and th
 The [mental accounting lesson](/blog/mental-accounting/) covered how people sort money into mental boxes. Two mirror-image traps follow. **Paying the biggest debt first:** sending spare cash to a 3.4% mortgage because it feels heavier, while a 22% card keeps compounding. **Investing while a card revolves:** 22% a year is certain; 7% before inflation is a long-run average with large swings, so investing while carrying a 22% card is very likely to lose money against clearing it.
 
 <details class="lesson-depth">
-<summary class="disclosure">The debt-free-first school, and the "safe" mortgage overpayment</summary>
+<summary class="disclosure">The debt-free-first school, and the “safe” mortgage overpayment</summary>
 
 **Extra mortgage payments feel safe.** Reducing a large obligation does lower risk, but the return is limited to the mortgage rate. Where mortgage rates are low, tax-advantaged retirement investing has a higher expected return; where mortgage rates are high relative to expected returns, the comparison can flip. The useful question is how prepaying compares with the next-best use of the same money, including its certainty.
 

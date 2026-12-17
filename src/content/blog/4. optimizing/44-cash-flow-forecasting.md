@@ -127,7 +127,7 @@ The lumpy items add €6,900 to the year, so his real costs average €4,575 a m
 A common fix is the twelfth rule: add up the once-a-year costs, divide by 12, and set that amount aside every month. After twelve months of setting it aside, that covers the yearly total. If a bill is due sooner, the amount needed also depends on what is already set aside and on how many months are left before the due date. For Jiri, €6,900 ÷ 12 is €575 a month. Other fixes are moving a cost (paying insurance quarterly), keeping a bigger buffer in the current account, or timing a bonus or tax refund to land in the short month.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: Jiri's pay covers his average month. Why can January still come up short?</summary>
+<summary class="disclosure">Quick check: Jiri’s pay covers his average month. Why can January still come up short?</summary>
 
 Because the average spreads the €1,800 insurance across the year, but the bill lands in January alone. That month costs €5,800 against €5,000 of pay.
 

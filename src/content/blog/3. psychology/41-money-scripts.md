@@ -78,24 +78,24 @@ Klontz grouped the beliefs into four broad patterns. Almost nobody is a pure sin
   <text class="fig-subtitle" x="360" y="72" text-anchor="middle">Most people carry a blend, with one running loudest</text>
   <rect x="70" y="100" width="280" height="120" rx="12" class="fig-fill-warn-soft fig-stroke-warn" />
   <text class="fig-eyebrow" x="90" y="130" text-anchor="start">Money avoidance</text>
-  <text class="fig-sublabel" x="90" y="158" text-anchor="start">"Money is bad. Wanting it is wrong."</text>
+  <text class="fig-sublabel" x="90" y="158" text-anchor="start">“Money is bad. Wanting it is wrong.”</text>
   <text class="fig-sublabel" x="90" y="190" text-anchor="start">Upside: distance from greed</text>
   <text class="fig-sublabel" x="90" y="208" text-anchor="start">Cost: under-earning, avoidance</text>
   <rect x="370" y="100" width="280" height="120" rx="12" class="fig-fill-warn-soft fig-stroke-warn" />
   <text class="fig-eyebrow" x="390" y="130" text-anchor="start">Money worship</text>
-  <text class="fig-sublabel" x="390" y="158" text-anchor="start">"More money fixes everything."</text>
+  <text class="fig-sublabel" x="390" y="158" text-anchor="start">“More money fixes everything.”</text>
   <text class="fig-sublabel" x="390" y="190" text-anchor="start">Upside: drive, ambition</text>
   <text class="fig-sublabel" x="390" y="208" text-anchor="start">Cost: overwork, never enough</text>
   <rect x="70" y="240" width="280" height="120" rx="12" class="fig-fill-blue-soft fig-stroke-blue" />
   <text class="fig-eyebrow" x="90" y="270" text-anchor="start">Money status</text>
-  <text class="fig-sublabel" x="90" y="298" text-anchor="start">"Net worth equals self-worth."</text>
+  <text class="fig-sublabel" x="90" y="298" text-anchor="start">“Net worth equals self-worth.”</text>
   <text class="fig-sublabel" x="90" y="330" text-anchor="start">Upside: motivation</text>
   <text class="fig-sublabel" x="90" y="348" text-anchor="start">Cost: spending to impress, hidden debt</text>
   <rect x="370" y="240" width="280" height="120" rx="12" class="fig-fill-teal-soft fig-stroke-teal" />
   <text class="fig-eyebrow" x="390" y="270" text-anchor="start">Money vigilance</text>
-  <text class="fig-sublabel" x="390" y="298" text-anchor="start">"Watch it. Stay careful."</text>
+  <text class="fig-sublabel" x="390" y="298" text-anchor="start">“Watch it. Stay careful.”</text>
   <text class="fig-sublabel" x="390" y="330" text-anchor="start">Upside: saves well</text>
-  <text class="fig-sublabel" x="390" y="348" text-anchor="start">Cost: anxiety, can't enjoy it</text>
+  <text class="fig-sublabel" x="390" y="348" text-anchor="start">Cost: anxiety, can’t enjoy it</text>
 </svg>
 <figcaption>None of the four scripts is purely good or bad. Each was a reasonable response to the world someone grew up in. The cost comes when the script runs unexamined.</figcaption>
 </figure>

@@ -92,8 +92,8 @@ Once a spouse inherits, the money is theirs to leave as they choose, and if thei
     <marker id="fig-disinherit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-fill-blue" /></marker>
   </defs>
   <title id="fig-disinherit-title">The accidental disinheritance</title>
-  <desc id="fig-disinherit-desc">A flow of wealth between four boxes. Thomas's will passes everything to his wife Claire. Claire's will passes everything to her children, which means her daughter Sophie. A dashed path from Claire to Thomas's children, Nora and Max, is cut, because the phrase "my children" in her will does not include them. Sophie receives everything; Nora and Max receive nothing.</desc>
-  <text class="fig-title" x="300" y="34" text-anchor="middle">"Everything to my spouse", then what?</text>
+  <desc id="fig-disinherit-desc">A flow of wealth between four boxes. Thomas’s will passes everything to his wife Claire. Claire’s will passes everything to her children, which means her daughter Sophie. A dashed path from Claire to Thomas’s children, Nora and Max, is cut, because the phrase “my children” in her will does not include them. Sophie receives everything; Nora and Max receive nothing.</desc>
+  <text class="fig-title" x="300" y="34" text-anchor="middle">“Everything to my spouse”, then what?</text>
   <text class="fig-subtitle" x="300" y="58" text-anchor="middle">Two ordinary wills, applied one after the other</text>
   <text class="fig-eyebrow" x="190" y="78" text-anchor="middle">Thomas dies</text>
   <text class="fig-eyebrow" x="410" y="78" text-anchor="middle">Claire dies</text>
@@ -108,11 +108,11 @@ Once a spouse inherits, the money is theirs to leave as they choose, and if thei
   <rect x="460" y="100" width="120" height="58" rx="8" class="fig-fill-blue-soft" />
   <rect x="460" y="100" width="120" height="58" rx="8" class="fig-stroke-blue" stroke-width="2" />
   <text class="fig-label" x="520" y="125" text-anchor="middle">Sophie</text>
-  <text class="fig-sublabel" x="520" y="145" text-anchor="middle">Claire's daughter</text>
+  <text class="fig-sublabel" x="520" y="145" text-anchor="middle">Claire’s daughter</text>
   <line x1="142" y1="129" x2="236" y2="129" class="fig-stroke-blue" stroke-width="3" marker-end="url(#fig-disinherit-arrow)" />
-  <text class="fig-sublabel" x="190" y="94" text-anchor="middle">will says "all to Claire"</text>
+  <text class="fig-sublabel" x="190" y="94" text-anchor="middle">will says “all to Claire”</text>
   <line x1="362" y1="129" x2="456" y2="129" class="fig-stroke-blue" stroke-width="3" marker-end="url(#fig-disinherit-arrow)" />
-  <text class="fig-sublabel" x="410" y="94" text-anchor="middle">will says "my children"</text>
+  <text class="fig-sublabel" x="410" y="94" text-anchor="middle">will says “my children”</text>
   <text class="fig-label" x="520" y="182" text-anchor="middle">gets everything</text>
   <polyline points="300,160 300,245 456,245" class="fig-stroke-muted" stroke-width="2" stroke-dasharray="6 6" />
   <line x1="368" y1="233" x2="392" y2="257" class="fig-stroke-warn" stroke-width="3.5" stroke-linecap="round" />
@@ -122,14 +122,14 @@ Once a spouse inherits, the money is theirs to leave as they choose, and if thei
   <rect x="460" y="216" width="120" height="58" rx="8" class="fig-fill-warn-soft" />
   <rect x="460" y="216" width="120" height="58" rx="8" class="fig-stroke-warn" stroke-width="2" stroke-dasharray="6 5" />
   <text class="fig-label" x="520" y="241" text-anchor="middle">Nora and Max</text>
-  <text class="fig-sublabel" x="520" y="261" text-anchor="middle">Thomas's children</text>
+  <text class="fig-sublabel" x="520" y="261" text-anchor="middle">Thomas’s children</text>
   <text class="fig-label" x="520" y="298" text-anchor="middle">get nothing</text>
 </svg>
-<figcaption>In this scenario, nobody changed a will or meant harm. The wealth followed the legal meaning of "my children", not what Thomas and Claire assumed would happen.</figcaption>
+<figcaption>In this scenario, nobody changed a will or meant harm. The wealth followed the legal meaning of “my children”, not what Thomas and Claire assumed would happen.</figcaption>
 </figure>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: Thomas's will left everything to Claire. What single change by Claire would have changed the outcome?</summary>
+<summary class="disclosure">Quick check: Thomas’s will left everything to Claire. What single change by Claire would have changed the outcome?</summary>
 
 A new will naming Nora and Max. Nothing in Thomas's plan required her to write one, which is why many blended families use structures that do not depend on the survivor acting.
 
@@ -146,7 +146,7 @@ The aim is a spouse who is secure for life and children who inherit in the end. 
 Two local checks matter. Where [forced heirship](#term-forced-heirship) applies, children are entitled to a share by law, which protects Nora and Max automatically and can limit what goes to a spouse or stepchild. And in many systems a home owned with a right of survivorship passes to the surviving owner regardless of the will, though forced heirship or local property rules can limit that, which is why some couples in blended families own in separate shares.
 
 <details class="lesson-depth">
-<summary class="disclosure">Former spouses on old forms, young children, and children's accounts</summary>
+<summary class="disclosure">Former spouses on old forms, young children, and children’s accounts</summary>
 
 The [divorce lesson](/blog/divorce-and-separation-finances/) warned that a former partner can stay named on a pension or policy for decades. In a second family that is a live risk: a form from a first marriage, never updated, can send a pension to a former spouse over the current spouse and every child. Many people check every form after each marriage, separation, birth and adoption.
 
@@ -171,7 +171,7 @@ Any can work; what fails is leaving it unsaid, so that one partner quietly resen
 **Accounts in a child's name** have an adult in charge, the custodian, until the child comes of age, which creates traps when families blend (see below). **Some tax allowances, child benefits and care pension credits** can be claimed by only one person or household for a given period, while others can be divided or depend on residence and care, so separated parents often check and record who claims each ([dependent claim coordination](#term-dependent-claim-coordination)); the better claimant is not always obvious, since a credit can be worth more to the lower earner and a pension credit matters most to the parent with gaps (the [caregiving lesson](/blog/caregiving-and-the-career-break-wealth-gap/) covered why).
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: a step-parent has paid €100 a month for ten years into an account the child's other parent opened. The relationship ends. Who controls the money?</summary>
+<summary class="disclosure">Quick check: a step-parent has paid €100 a month for ten years into an account the child’s other parent opened. The relationship ends. Who controls the money?</summary>
 
 The custodian, usually the parent who opened the account. The step-parent's contributions give them no say, which is why some people open accounts in their own name where rules allow, or use a trust.
 
