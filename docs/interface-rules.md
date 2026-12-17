@@ -104,4 +104,4 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 | When a wait is shown | an answer or a "working" line within 400 ms | no sign of waiting under one second |
 | A wide table on a phone | one block per row | stays a table, scrolling in its own box with the row headings in place |
 | Heading space | reading pages, and the compact set in the tools | the compact set |
-| Centred introductions | on the free tools, up to four lines, until the owner decides (#1044) | none |
+| Centred introductions | on the free tools, up to four lines, until the owner decides (#1044) | the rule: from the left |
