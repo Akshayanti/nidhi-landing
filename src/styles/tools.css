@@ -612,7 +612,7 @@
    required input. Hidden from screen readers via aria-hidden in JSX;
    the input itself carries aria-required="true". */
 .lc-required {
-  color: var(--color-danger-ink);
+  color: var(--color-text-primary);
   font-weight: 700;
   margin-left: 2px;
 }
