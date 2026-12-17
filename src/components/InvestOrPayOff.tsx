@@ -455,7 +455,7 @@ export default function InvestOrPayOff({
     <AmountLocaleContext.Provider value={amountLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="ifc-root iop-root" {...heldUntilReady(toolReady)}>
+    <div className="ifc-root iop-root" data-tool-root {...heldUntilReady(toolReady)}>
       <form className="ifc-form ph-no-capture" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         <div className="iop-formHead" ref={exampleRow}>
           {resetUndo.line ?? <p className="iop-example">{pristine ? strings.example : ''}</p>}

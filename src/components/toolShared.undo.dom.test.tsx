@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import { cleanup, createEvent, fireEvent, render, waitFor } from '@testing-library/react';
 import { useState } from 'react';
+import { LocaleNumberInput } from './LocaleNumberInput.tsx';
 import { focusEntry, ignoreRepeat, UndoLine, useResetUndo } from './toolShared.tsx';
 
 const BLANK = { amount: '100' };
@@ -150,6 +151,37 @@ describe('useResetUndo', () => {
     focusedOn(undoButton());
     fireEvent.click(undoButton());
     assert.equal(box().value, '2');
+  });
+
+  it('lets the kept figures go when the page is left, so Back does not bring them back', () => {
+    render(<Tool />);
+    type('4321');
+    fireEvent.click(resetButton());
+    fireEvent(window, new window.Event('pagehide'));
+    assert.ok(line() === null);
+    assert.equal(box().value, '100');
+  });
+
+  it('brings back text no number could be read from, and a number still being typed, as they were typed', () => {
+    function Numbers() {
+      const [amount, setAmount] = useState('100');
+      const kept = useResetUndo<string>([amount], WORDS, setAmount);
+      return (
+        <div data-tool-root>
+          {kept.line}
+          <button type="button" id="reset" {...kept.button} onClick={() => { kept.keep(amount, ['100']); setAmount('100'); }}>Reset</button>
+          <LocaleNumberInput value={amount} onValueChange={setAmount} />
+        </div>
+      );
+    }
+    render(<Numbers />);
+    for (const typed of ['12x', '2.', '1,500']) {
+      type(typed);
+      fireEvent.click(resetButton());
+      assert.equal(box().value, '100', typed);
+      fireEvent.click(undoButton());
+      assert.equal(box().value, typed);
+    }
   });
 
   it('a held key on Reset resets once', () => {

@@ -495,7 +495,7 @@ export const cs: Dict = {
       description: "Beta plánovače nidhi je zdarma a\u00a0jen na pozvánku z\u00a0čekací listiny. Účastníci bety mají placené funkce zdarma 12 měsíců po spuštění plánovače.",
     },
     title: "Beta plánovače",
-    lead: "Stavím plánovač pro skutečné životy. Na jednom místě ukazuje, co vlastníte, dlužíte, vyděláváte a\u00a0očekáváte, že utratíte, a\u00a0promítá to do budoucnosti s\u00a0viditelnými předpoklady.",
+    lead: "Stavím plánovač pro každodenní život. Na jednom místě ukazuje, co vlastníte, dlužíte, vyděláváte a\u00a0očekáváte, že utratíte, a\u00a0promítá to do budoucnosti s\u00a0viditelnými předpoklady.",
     opens: "Beta je zdarma. Otevřít se má v\u00a0prvním čtvrtletí\u00a02027. Přístup se může otevírat i\u00a0dřív, postupně. Datum spuštění plánovače zatím není stanovené.",
     inHeading: "Co plánovač umí",
     in: {

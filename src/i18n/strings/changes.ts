@@ -45,11 +45,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'undo-remove-reset',
         text: {
-          en: "You can now undo in the free tools. Remove an offer or a row, or press Reset, and an Undo button stands in its place. And removing is now a word, “Remove”, instead of a cross.",
-          hi: "फ़्री टूल्स में अब किया हुआ वापस लिया जा सकता है। कोई ऑफ़र या पंक्ति हटाने पर, या रीसेट दबाने पर, उसी जगह वापस लाने का बटन आता है। हटाने के लिए अब क्रॉस की जगह “हटाएँ” लिखा है।",
-          es: "Ahora puedes deshacer en las herramientas gratuitas. Al quitar una oferta o una fila, o al restablecer, aparece en su lugar un botón para deshacer. Y para quitar algo hay ahora una palabra en vez de una cruz.",
-          cs: "V\u00a0bezplatných nástrojích teď jde vrátit poslední krok. Když odeberete nabídku nebo řádek, nebo obnovíte výchozí hodnoty, objeví se na stejném místě tlačítko pro návrat. A\u00a0místo křížku je tam teď slovo „Odebrat“.",
-          mr: "मोफत साधनांमध्ये आता केलेली कृती मागे घेता येते. ऑफर किंवा ओळ काढल्यावर, किंवा रीसेट दाबल्यावर, त्याच जागी ती परत आणण्याचे बटण दिसते. काढण्यासाठी आता फुलीऐवजी “काढा” असे लिहिले आहे.",
+          en: "You can now undo in the free tools. Remove an offer or a row and an Undo button stands in its place; press Reset and Undo appears beside it. And removing is now a word, “Remove”, instead of a cross.",
+          hi: "फ़्री टूल्स में अब किया हुआ वापस लिया जा सकता है। कोई ऑफ़र या पंक्ति हटाने पर उसी जगह वापस लाने का बटन आता है, और रीसेट दबाने पर उसके पास। हटाने के लिए अब क्रॉस की जगह “हटाएँ” लिखा है।",
+          es: "Ahora puedes deshacer en las herramientas gratuitas. Al quitar una oferta o una fila aparece en su lugar un botón para deshacer, y al restablecer aparece al lado. Y para quitar algo hay ahora una palabra en vez de una cruz.",
+          cs: "V\u00a0bezplatných nástrojích teď jde vrátit poslední krok. Když odeberete nabídku nebo řádek, objeví se na stejném místě tlačítko pro návrat, a\u00a0po obnovení výchozích hodnot se objeví vedle. A\u00a0místo křížku je tam teď slovo „Odebrat“.",
+          mr: "मोफत साधनांमध्ये आता केलेली कृती मागे घेता येते. ऑफर किंवा ओळ काढल्यावर त्याच जागी ती परत आणण्याचे बटण दिसते, आणि रीसेट दाबल्यावर त्याच्या शेजारी. काढण्यासाठी आता फुलीऐवजी “काढा” असे लिहिले आहे.",
         },
       },
       {

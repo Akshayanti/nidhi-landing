@@ -1656,8 +1656,11 @@ details[open] > .disclosure::after,
   }
   /* The first cell names the row. */
   .prose .stacks td:first-child { font-weight: 600; }
-  .prose .stacks td:first-child::before { content: none; }
-  .prose .stacks td:empty { display: none; }
+  .prose .stacks:not(.stacks--figures) td:first-child::before { content: none; }
+  /* An empty cell says nothing here, unless its whole column is for the reader to fill in. */
+  .prose .stacks td:empty:not(.is-blank) { display: none; }
+  .prose .stacks td.is-blank { align-items: end; min-height: 2em; }
+  .prose .stacks td.is-blank::after { content: ''; flex: 0 1 6em; border-bottom: 1px solid var(--color-control-edge); }
   .prose .stacks-value { min-width: 0; max-width: 100%; }
 }
 
@@ -2431,7 +2434,24 @@ summary:focus-visible {
   .changes-feed, .changes-feed a, .lp-cardTag, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
   .note-links a, .help-link, .jump, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
 ) {
-  display: inline-block;
   min-height: 44px;
   padding-block: max(0px, (44px - 1lh) / 2);
 }
+/* Only where nothing else sets how it is laid out: some are a grid, a flex row
+   or hidden. */
+:where(
+  .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
+  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .post-howto-line a
+) { display: inline-block; }
+:root .crumbs a { min-width: 44px; }
+
+/* The tick after copying a lesson's link, as in the free tools: one short pulse. */
+.lesson-share .is-copied::before {
+  content: '\2713';
+  content: '\2713' / '';
+  display: inline-block;
+  margin-right: 0.35em;
+  animation: lesson-tickPulse 160ms var(--motion-ease) 1;
+}
+@keyframes lesson-tickPulse { 50% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .lesson-share .is-copied::before { animation: none; } }

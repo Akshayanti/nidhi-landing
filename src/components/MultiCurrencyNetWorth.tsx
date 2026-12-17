@@ -44,6 +44,7 @@ import { netWorthSheets } from '../utils/multi-currency-net-worth/export.ts';
 import { netWorthReport } from '../utils/multi-currency-net-worth/report.ts';
 import { RatesError, httpErrorReason, ratesErrorReason, ratesRequestUrl } from '../utils/multi-currency-net-worth/rates.ts';
 import { SwapLabel, ToolExport, ToolReport } from './ToolExport.tsx';
+import { typedIn } from './typedText.ts';
 import { LocaleNumberInput, NumberLocaleContext } from './LocaleNumberInput.tsx';
 import { AmountLocaleContext, useMoney } from './useMoney.ts';
 import { longestAmount } from '../utils/shared/amountUnits.ts';
@@ -51,7 +52,7 @@ import { Amount, Amounts } from './Amounts.tsx';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, NoticeRegion, UndoLine, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, useLetGoOnLeave, useRetype, NoticeRegion, UndoLine, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -400,19 +401,24 @@ export default function MultiCurrencyNetWorth({
     track('free_multi_currency_net_worth_asset_added', { count: rowCount.current });
   }, [defaultCurrency, sharedRedacted, leaveSharedView, afterDraw]);
 
+  const putBack = useRetype();
+  useLetGoOnLeave(() => setRemoved(null));
+
   const removeRow = useCallback((index: number) => {
     if (rows.length <= 1) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
-    setRemoved((last) => ({ entry: rows[index], index, n: (last?.n ?? 0) + 1 }));
+    const typed = typedIn(rootRef.current?.querySelectorAll('.mcnw-assetRow')[index]);
+    setRemoved((last) => ({ entry: rows[index], typed, index, n: (last?.n ?? 0) + 1 }));
     setRows((prev) => prev.filter((_, i) => i !== index));
     track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
   }, [rows, sharedRedacted, leaveSharedView]);
 
   // Puts the row back where it was; what was changed in the others since stays.
-  const undoRemove = ({ entry, index }: Removed<AssetRow>) => {
+  const undoRemove = ({ entry, typed, index }: Removed<AssetRow>) => {
     setRows((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
     setRemoved(null);
+    putBack(() => rootRef.current?.querySelectorAll('.mcnw-assetRow')[index], typed);
     afterDraw(() => focusRow(index));
   };
 
@@ -510,11 +516,14 @@ export default function MultiCurrencyNetWorth({
     ? format(plural(numberLocale, unreadableRows, strings.table.withheldOne, strings.table.withheldFew, strings.table.withheldMany), { count: unreadableRows })
     : isReadOnlyView && sharedInDoubt ? strings.results.olderLink : null;
   const canShare = hasData && (withheld !== null || (result.hasRates !== 'none' && result.positions.length > 0));
+  // Which copy is the latest; a change of choice, opening and closing count too.
+  const copyTurn = useRef(0);
   const openShareModal = useCallback(() => {
     // Allow share when rates are 'full' or 'partial' but not 'none':
     // a partial share encodes what's known and the recipient sees the
     // same gap the sender saw.
     if (!canShare) return;
+    copyTurn.current += 1;
     // Asked each time the dialog opens: full or hidden is never assumed.
     setShareMode(null);
     setShareUrl('');
@@ -534,8 +543,13 @@ export default function MultiCurrencyNetWorth({
     if (!shareMode || (shareMode === 'redacted' && redactedRefusal(rows, result))) return;
     const qs = encodeShared(rows, result.positions, functionalCurrency, shareMode);
     const url = `${window.location.origin}${window.location.pathname}?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=multi_currency_net_worth#${qs}`;
+    // A late answer says nothing once the other kind is chosen or the dialog is
+    // closed: it would put this link under the other choice.
+    copyTurn.current += 1;
+    const turn = copyTurn.current;
     try {
       await navigator.clipboard.writeText(url);
+      if (turn !== copyTurn.current) return;
       setShareUrl(url);
       setCopyFailed(false);
       setCopied(true);
@@ -544,6 +558,7 @@ export default function MultiCurrencyNetWorth({
       copiedTimer.current = window.setTimeout(() => setCopied(false), 2500);
       track('free_multi_currency_net_worth_share_copied', { mode: shareMode });
     } catch {
+      if (turn !== copyTurn.current) return;
       setShareUrl(url);
       setCopyFailed(true);
       setCopied(false);
@@ -571,7 +586,9 @@ export default function MultiCurrencyNetWorth({
   );
   const reset = () => {
     track('free_multi_currency_net_worth_reset');
-    // With nothing entered only the messages go: an Undo on the page stays.
+    // A removed row goes with everything else, also when the rest is empty.
+    setRemoved(null);
+    // With nothing entered only the messages go: Undo after an earlier Reset stays.
     if (isReadOnlyView || !isPristineFullData(rows, functionalCurrency, defaultCurrency)) {
       const blank = makeDefaultRows(defaultCurrency);
       const carried = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
@@ -580,7 +597,6 @@ export default function MultiCurrencyNetWorth({
         carried: typeof carried === 'string' ? carried : '',
       }, [blank, defaultCurrency]);
       setRows(blank);
-      setRemoved(null);
       setFunctionalCurrency(defaultCurrency);
     }
     leaveSharedView();
@@ -696,7 +712,7 @@ export default function MultiCurrencyNetWorth({
     <AmountLocaleContext.Provider value={amountLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="mcnw-root" ref={rootRef} {...heldUntilReady(toolReady)}>
+    <div className="mcnw-root" data-tool-root ref={rootRef} {...heldUntilReady(toolReady)}>
       {arrivedRefused && (
         <div className={`mcnw-banner mcnw-bannerWarn${refused && untouched ? '' : ' mcnw-banner--left'}`} role="alert">
           <span>{arrivedRefused === 'old' ? strings.table.refusedOld : format(arrivedRefused === 'link' ? strings.table.refusedLink : strings.table.refusedTransfer, { max: MAX_ROWS })}</span>
@@ -1019,13 +1035,13 @@ export default function MultiCurrencyNetWorth({
           functionalCurrency={functionalCurrency}
           shareMode={shareMode}
           // Another kind of link is another address: the copied one goes.
-          onChangeMode={(mode) => { setShareMode(mode); setShareUrl(''); setCopyFailed(false); setCopied(false); setShareNotice({ text: '', n: 0 }); }}
+          onChangeMode={(mode) => { copyTurn.current += 1; setShareMode(mode); setShareUrl(''); setCopyFailed(false); setCopied(false); setShareNotice({ text: '', n: 0 }); }}
           notice={shareNotice}
           copied={copied}
           copyFailed={copyFailed}
           shareUrl={shareUrl}
           onCopy={copyShareLinkFromModal}
-          onClose={() => { setShareModalOpen(false); setShareUrl(''); setCopied(false); }}
+          onClose={() => { copyTurn.current += 1; setShareModalOpen(false); setShareUrl(''); setCopied(false); }}
           strings={strings}
         />
       )}

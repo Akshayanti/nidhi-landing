@@ -367,6 +367,9 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                 filled++;
                 if (/\d/.test(words) && /^[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?$/.test(words)) figures++;
               }
+              // Rows named by a figure ("10" years) keep their column's name on a phone.
+              if (c === 0 && figures > filled / 2) table.classList.add('stacks--figures');
+              if (c > 0 && !filled) for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-blank');
               if (c > 0 && figures > filled / 2) {
                 head.cells[c].classList.add('is-num');
                 for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-num');

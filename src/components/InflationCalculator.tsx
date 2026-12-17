@@ -523,7 +523,7 @@ export default function InflationCalculator({
     <ChartWordsContext.Provider value={exportStrings.chart}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="ifc-root" {...heldUntilReady(toolReady)}>
+    <div className="ifc-root" data-tool-root {...heldUntilReady(toolReady)}>
       <form className="ifc-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         <div className="ifc-formHead" ref={exampleRow}>
           {resetUndo.line ?? <p className="ifc-example">{pristine ? strings.example : ''}</p>}

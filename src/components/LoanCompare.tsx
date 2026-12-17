@@ -77,7 +77,8 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { loanSheets } from '../utils/loan/export.ts';
 import { engineNote } from '../utils/loan/notes.ts';
 import { loanReport } from '../utils/loan/report.ts';
-import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, onPhone, UndoLine, type Removed, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { typedIn } from './typedText.ts';
+import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, onPhone, UndoLine, type Removed, useLetGoOnLeave, useRetype, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 /**
  * The tool's words, for one locale.
@@ -1400,11 +1401,15 @@ export default function LoanCompare({
     track('free_loan_comparison_vendor_added', { count: vendors.length + 1 });
   }, [vendors.length, afterDraw]);
 
+  const putBack = useRetype();
+  useLetGoOnLeave(() => setRemoved(null));
+
   const removeVendor = useCallback((index: number) => {
     if (vendors.length <= MIN_VENDORS) return;
     const removedLabel = VENDOR_LABELS[index];
     const slot = onPhone() ? Math.min(index, vendors.length - 2) : index;
-    setRemoved((last) => ({ entry: vendors[index], index, slot, n: (last?.n ?? 0) + 1 }));
+    const typed = typedIn(document.getElementById(`lc-vendor-card-${index}`));
+    setRemoved((last) => ({ entry: vendors[index], typed, index, slot, n: (last?.n ?? 0) + 1 }));
     setVendors((prev) => prev.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
@@ -1419,10 +1424,11 @@ export default function LoanCompare({
   }, [vendors]);
 
   // Puts the offer back where it was; what was changed in the others since stays.
-  const undoRemove = ({ entry, index }: Removed<VendorInput>) => {
+  const undoRemove = ({ entry, typed, index }: Removed<VendorInput>) => {
     setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
     setActiveVendor(index);
     setRemoved(null);
+    putBack(() => document.getElementById(`lc-vendor-card-${index}`), typed);
     afterDraw(() => focusOffer(index));
   };
 
@@ -1572,14 +1578,15 @@ export default function LoanCompare({
   );
   const reset = () => {
     track('free_loan_comparison_reset');
-    // Nothing to clear: an Undo on the page, of either kind, stays.
+    // A removed offer goes with everything else, also when the rest is the example.
+    setRemoved(null);
+    // Nothing to clear: Undo after an earlier Reset stays.
     if (pristine) return;
     const blank = defaultGlobalState(defaultCurrency);
     resetUndo.keep({ vendors, globalState, activeVendor }, [DEFAULT_VENDORS, blank]);
     setVendors(DEFAULT_VENDORS);
     setGlobalState(blank);
     setActiveVendor(0);
-    setRemoved(null);
   };
   // In the removed card's own place, so the cards after it stay where they are
   // and the page does not move under the reader.
@@ -1594,7 +1601,7 @@ export default function LoanCompare({
     <ChartWordsContext.Provider value={exportStrings.chart}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="lc-root" {...heldUntilReady(toolReady)}>
+    <div className="lc-root" data-tool-root {...heldUntilReady(toolReady)}>
       {damagedLink !== null ? (
         // The whole tool gives way to this (#820). An alert: it takes the place
         // of what the link was opened for, and is said once, as it appears.

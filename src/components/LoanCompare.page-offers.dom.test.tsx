@@ -10,7 +10,7 @@
  */
 import {
   island, events, arriveWith, mount, offer, link, cards, phoneTabs, shownOffer, names, type, c, fill, one, all, has, byId,
-  currencySelect, chooseCurrency, button, sentText, addressUntouched, said, clock,
+  box, currencySelect, chooseCurrency, button, sentText, addressUntouched, said, clock,
 } from '../../test/loanCompare.page.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -155,6 +155,29 @@ describe('the loan comparison: Undo after an offer is removed (#1018)', () => {
       assert.ok(cards()[2].contains(document.activeElement));
       assert.ok(document.activeElement?.tagName !== 'INPUT');
     });
+  });
+
+  it('brings back an amount that could not be read as it was typed', () => {
+    three();
+    const amount = () => box(cards()[1], c.principal);
+    fireEvent.change(amount(), { target: { value: '12x' } });
+    remove(1);
+    fireEvent.click(undo()!);
+    assert.equal(amount().value, '12x');
+  });
+
+  it('goes when the page is left, and at Reset even when only the example is left', () => {
+    mount();
+    fireEvent.click(addCard()!);
+    type(2, c.name, 'Zephyr Bank');
+    remove(2);
+    assert.ok(undo() !== null);
+    fireEvent.click(button('lc-reset'));
+    assert.ok(undo() === null);
+    fireEvent.click(addCard()!);
+    remove(2);
+    fireEvent(window, new window.Event('pagehide'));
+    assert.ok(undo() === null);
   });
 
   it('goes when an offer is added', () => {

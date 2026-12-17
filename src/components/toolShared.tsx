@@ -14,6 +14,8 @@
  *    from help text by more than its colour, in every language.
  */
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type Ref } from 'react';
+import { flushSync } from 'react-dom';
+import { retype, typedIn, type Typed } from './typedText.ts';
 import { resultGate } from '../utils/shared/settle.ts';
 import { steadyAbove, type Steady } from '../utils/shared/steadyAbove.ts';
 
@@ -67,8 +69,39 @@ export function ignoreRepeat(e: { repeat: boolean; preventDefault: () => void })
   if (e.repeat) e.preventDefault();
 }
 
-/** The entry removed last: what it held, where it stood, and which removal it was. */
-export interface Removed<T> { entry: T; index: number; n: number }
+/** The entry removed last: what it held, the words in its boxes, where it stood, and which removal it was. */
+export interface Removed<T> { entry: T; typed: readonly Typed[]; index: number; n: number }
+
+/**
+ * Lets go of what an Undo keeps when the page is left. A browser may hold a
+ * left page in memory whole, to show it again at once on Back, and on a shared
+ * computer the next person could then bring the figures back. Drawn at once:
+ * the page is frozen right after.
+ */
+export function useLetGoOnLeave(letGo: () => void): void {
+  const latest = useRef(letGo);
+  useLayoutEffect(() => { latest.current = letGo; });
+  useEffect(() => {
+    const leave = () => flushSync(() => latest.current());
+    window.addEventListener('pagehide', leave);
+    return () => window.removeEventListener('pagehide', leave);
+  }, []);
+}
+
+/**
+ * Puts typed words back after the draw that brings their boxes back. After the
+ * boxes' own effects, which show the plain number: a parent's effect runs after
+ * its children's.
+ */
+export function useRetype(): (root: () => Element | null | undefined, typed: readonly Typed[]) => void {
+  const next = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const run = next.current;
+    next.current = null;
+    run?.();
+  });
+  return useCallback((root, typed) => { next.current = () => retype(root(), typed); }, []);
+}
 
 /**
  * "Offer removed. Undo", where the entry was (#1018). It takes the focus the
@@ -107,21 +140,28 @@ export interface ResetWords { said: string; undo: string; undone: string; /** Th
  * call it, so a double press never loses the kept figures.
  */
 export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, restore: (was: T) => void) {
-  const [kept, setKept] = useState<{ was: T; at: readonly unknown[]; n: number } | null>(null);
+  const [kept, setKept] = useState<{ was: T; typed: readonly Typed[]; at: readonly unknown[]; n: number } | null>(null);
   const [notice, setNotice] = useState<Notice>({ text: '', n: 0 });
   const button = useRef<HTMLButtonElement>(null);
   const afterDraw = useAfterDraw();
   const current = kept !== null && kept.at.every((part, i) => Object.is(part, now[i]));
   useEffect(() => { if (kept && !current) setKept(null); }, [kept, current]);
-  const undo = (was: T) => {
+  useLetGoOnLeave(() => setKept(null));
+  const putBack = useRetype();
+  const root = () => button.current?.closest('[data-tool-root]');
+  const undo = (was: T, typed: readonly Typed[]) => {
     restore(was);
+    putBack(root, typed);
     setKept(null);
     setNotice((last) => ({ text: words.undone, n: last.n + 1 }));
     afterDraw(() => button.current?.focus());
   };
   return {
-    keep: (was: T, at: readonly unknown[]) => setKept((last) => ({ was, at, n: (last?.n ?? 0) + 1 })),
-    line: kept && current ? <UndoLine key={kept.n} said={words.said} label={words.undo} dataAttr={words.dataAttr} onUndo={() => undo(kept.was)} /> : null,
+    keep: (was: T, at: readonly unknown[]) => {
+      const typed = typedIn(root());
+      setKept((last) => ({ was, typed, at, n: (last?.n ?? 0) + 1 }));
+    },
+    line: kept && current ? <UndoLine key={kept.n} said={words.said} label={words.undo} dataAttr={words.dataAttr} onUndo={() => undo(kept.was, kept.typed)} /> : null,
     said: <NoticeRegion notice={notice} />,
     button: { ref: button, onKeyDown: ignoreRepeat },
   };

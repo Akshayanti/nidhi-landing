@@ -75,7 +75,7 @@ Think of it as your financial shock absorber. It doesn't prevent the bump. It st
               points="120,300 250,300 450,300 780,300"/>
     <circle cx="120" cy="300" r="5" class="fig-fill-teal"/>
     <circle cx="780" cy="300" r="5" class="fig-fill-teal"/>
-    <text x="500" y="332" class="fig-label" style="fill: var(--color-teal);">€3,000 total</text>
+    <text x="500" y="332" class="fig-label" style="fill: var(--color-teal-text);">€3,000 total</text>
     <text x="500" y="350" class="fig-tick">with a fund: paid once, flat</text>
     <path d="M 120,300 Q 400,170 780,150 L 780,380 L 120,380 Z" class="fig-fill-warn-soft" stroke="none"/>
     <path d="M 120,300 Q 400,170 780,150" class="fig-stroke-warn" stroke-width="2.5" fill="none" stroke-linecap="round"/>

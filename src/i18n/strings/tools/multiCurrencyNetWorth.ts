@@ -161,7 +161,7 @@ export const multiCurrencyNetWorthEn = {
         {
           q: 'Does this send my financial data anywhere?',
           a:
-            'No. Everything runs in your browser. Your asset names, values, and currencies are never sent to any server. The only external request is to the Frankfurter API to fetch exchange rates, and that request only includes your spending currency code, not your asset data. Nothing goes into the page address while you use the tool. When you copy a share link, your values go into the link after the # sign, a part of the address browsers never send to a server, and the page removes them from the address bar before analytics start. You control whether to share.',
+            'No. Everything runs in your browser. Your asset names, values, and currencies are never sent to any server. The only external request is to the Frankfurter API to fetch exchange rates, and that request only includes your spending currency code, not your asset data. Nothing goes into the page address while you use the tool. When you copy a share link, what it shows goes into the link after the # sign: everything you entered in the full version, only each currency’s share and level when amounts and names are hidden. Browsers never send that part of the address to a server, and the page removes it from the address bar before analytics start. You control whether to share.',
         },
         {
           q: 'Which currencies are supported?',
@@ -171,7 +171,7 @@ export const multiCurrencyNetWorthEn = {
         {
           q: 'What\'s the difference between the “Full version” and “Amounts and names hidden”?',
           a:
-            'The full version includes all your asset names, values, currencies, and types in the URL: anyone with the link can see your full breakdown and verify the maths. With amounts and names hidden, it includes only the per-currency concentration percentages and the band labels: no amounts, no asset names. Both are copied to your clipboard as a single link, and you choose which to send.',
+            'The full version includes all your asset names, values, currencies, and types in the URL: anyone with the link can see your full breakdown and verify the maths. With amounts and names hidden, it includes only the per-currency concentration percentages and the band labels: no amounts, no asset names. You choose one of the two, and only that link is copied to your clipboard.',
         },
         {
           q: 'How are exchange rates sourced?',
@@ -651,7 +651,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           q: 'क्या यह मेरे वित्तीय आँकड़े कहीं भेजता है?',
           a:
-            'नहीं। सारी गणना आपके ब्राउज़र में होती है। आपकी संपत्तियों के नाम, रकमें और मुद्राएँ किसी सर्वर पर नहीं भेजी जातीं। एकमात्र बाहरी अनुरोध Frankfurter API से विनिमय दरें लाने का है, और उसमें सिर्फ़ आपकी खर्च की मुद्रा का कोड जाता है, आपके आँकड़े नहीं। टूल इस्तेमाल करते समय पेज के पते में कुछ नहीं जाता। जब आप शेयर लिंक कॉपी करते हैं, तो आपकी रकमें लिंक में # के बाद रखी जाती हैं, और लिंक का वह हिस्सा ब्राउज़र कभी सर्वर को नहीं भेजता; पेज उन्हें एनालिटिक्स शुरू होने से पहले पते से हटा देता है। शेयर करना है या नहीं, यह आप तय करते हैं।',
+            'नहीं। सारी गणना आपके ब्राउज़र में होती है। आपकी संपत्तियों के नाम, रकमें और मुद्राएँ किसी सर्वर पर नहीं भेजी जातीं। एकमात्र बाहरी अनुरोध Frankfurter API से विनिमय दरें लाने का है, और उसमें सिर्फ़ आपकी खर्च की मुद्रा का कोड जाता है, आपके आँकड़े नहीं। टूल इस्तेमाल करते समय पेज के पते में कुछ नहीं जाता। जब आप शेयर लिंक कॉपी करते हैं, तो उसमें जो दिखना है वह लिंक में # के बाद रखा जाता है: पूरे हिसाब में आपका भरा हुआ सब कुछ, और रकम व नाम छिपाने पर सिर्फ़ हर मुद्रा का हिस्सा और उसका स्तर। लिंक का वह हिस्सा ब्राउज़र कभी सर्वर को नहीं भेजता, और पेज उसे एनालिटिक्स शुरू होने से पहले पते से हटा देता है। शेयर करना है या नहीं, यह आप तय करते हैं।',
         },
         {
           q: 'कौन सी मुद्राएँ समर्थित हैं?',
@@ -661,7 +661,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           q: 'शेयर करने के “पूरा हिसाब” और “रकम और नाम छिपाकर” वाले तरीक़ों में क्या फ़र्क़ है?',
           a:
-            '“पूरा हिसाब” वाले तरीक़े में आपकी संपत्तियों के नाम, रकमें, मुद्राएँ और क़िस्में सब लिंक में आती हैं: लिंक वाला कोई भी आपका पूरा ब्यौरा देख सकता है और हिसाब जाँच सकता है। “रकम और नाम छिपाकर” वाले तरीक़े में सिर्फ़ हर मुद्रा का जमाव प्रतिशत और हिस्से के स्तर आते हैं: न रकम, न संपत्तियों के नाम। जो भी तरीक़ा चुनें, वह एक लिंक के रूप में आपके क्लिपबोर्ड पर कॉपी होता है, और कौन सा भेजना है यह आप चुनते हैं।',
+            '“पूरा हिसाब” वाले तरीक़े में आपकी संपत्तियों के नाम, रकमें, मुद्राएँ और क़िस्में सब लिंक में आती हैं: लिंक वाला कोई भी आपका पूरा ब्यौरा देख सकता है और हिसाब जाँच सकता है। “रकम और नाम छिपाकर” वाले तरीक़े में सिर्फ़ हर मुद्रा का जमाव प्रतिशत और हिस्से के स्तर आते हैं: न रकम, न संपत्तियों के नाम। दोनों में से एक आप चुनते हैं, और सिर्फ़ वही लिंक आपके क्लिपबोर्ड पर कॉपी होता है।',
         },
         {
           q: 'विनिमय दरें कहाँ से आती हैं?',
@@ -1095,7 +1095,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           q: '¿Envía esto mis datos financieros a algún sitio?',
           a:
-            'No. Todo funciona en tu navegador. Los nombres, valores y monedas de tus activos nunca se envían a ningún servidor. La única petición externa es a la API de Frankfurter para obtener los tipos de cambio, y solo incluye el código de la moneda en la que gastas, no los datos de tus activos. Mientras usas la herramienta, no se escribe nada en la dirección de la página. Cuando copias un enlace para compartir, tus valores van en el enlace después del signo #, una parte de la dirección que los navegadores nunca envían a un servidor, y la página los quita de la barra de direcciones antes de que empiece la analítica. Tú decides si compartes.',
+            'No. Todo funciona en tu navegador. Los nombres, valores y monedas de tus activos nunca se envían a ningún servidor. La única petición externa es a la API de Frankfurter para obtener los tipos de cambio, y solo incluye el código de la moneda en la que gastas, no los datos de tus activos. Mientras usas la herramienta, no se escribe nada en la dirección de la página. Cuando copias un enlace para compartir, lo que muestra va en el enlace después del signo #: todo lo que has escrito en la versión completa, y solo la proporción y el nivel de cada moneda en la versión con datos ocultos. Los navegadores nunca envían esa parte de la dirección a un servidor, y la página la quita de la barra de direcciones antes de que empiece la analítica. Tú decides si compartes.',
         },
         {
           q: '¿Qué monedas están disponibles?',
@@ -1105,7 +1105,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           q: '¿Qué diferencia hay entre las formas de compartir «Versión completa» y «Versión con datos ocultos»?',
           a:
-            'El modo completo incluye en la URL todos los nombres, valores, monedas y tipos de tus activos: quien tenga el enlace puede ver todo el desglose y comprobar las cuentas. El modo con datos ocultos incluye solo los porcentajes de concentración por moneda y las etiquetas de las bandas: ni cantidades ni nombres de activos. Ambos se copian en tu portapapeles como un único enlace, y tú eliges cuál enviar.',
+            'El modo completo incluye en la URL todos los nombres, valores, monedas y tipos de tus activos: quien tenga el enlace puede ver todo el desglose y comprobar las cuentas. El modo con datos ocultos incluye solo los porcentajes de concentración por moneda y las etiquetas de las bandas: ni cantidades ni nombres de activos. Tú eliges uno de los dos, y solo ese enlace se copia en tu portapapeles.',
         },
         {
           q: '¿De dónde salen los tipos de cambio?',
@@ -1549,7 +1549,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           q: 'Posílá tato kalkulačka moje finanční data někam?',
           a:
-            'Ne. Vše běží ve vašem prohlížeči. Názvy aktiv, hodnoty a měny se nikdy neposílají na žádný server. Jediný vnější požadavek míří na API Frankfurter kvůli kurzům a obsahuje jen kód měny vašich výdajů, ne údaje o majetku. Při používání nástroje se do adresy stránky nic nezapisuje. Když zkopírujete odkaz ke sdílení, vaše hodnoty se vloží do odkazu za znak #, do části adresy, kterou prohlížeče nikdy neposílají na server, a stránka je odstraní z adresního řádku dřív, než se spustí analytika. Zda sdílet, rozhodujete vy.',
+            'Ne. Vše běží ve vašem prohlížeči. Názvy aktiv, hodnoty a měny se nikdy neposílají na žádný server. Jediný vnější požadavek míří na API Frankfurter kvůli kurzům a obsahuje jen kód měny vašich výdajů, ne údaje o majetku. Při používání nástroje se do adresy stránky nic nezapisuje. Když zkopírujete odkaz ke sdílení, to, co ukazuje, se vloží do odkazu za znak #: v úplné verzi všechno z vaší tabulky, ve verzi se skrytými údaji jen podíl a úroveň každé měny. Tuto část adresy prohlížeče nikdy neposílají na server a stránka ji odstraní z adresního řádku dřív, než se spustí analytika. Zda sdílet, rozhodujete vy.',
         },
         {
           q: 'Které měny jsou podporované?',
@@ -1559,7 +1559,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           q: 'Jaký je rozdíl mezi režimy sdílení „Úplná verze“ a „Verze se skrytými údaji“?',
           a:
-            'Úplná verze vloží do adresy všechny názvy aktiv, hodnoty, měny a typy: kdokoli s odkazem uvidí celý rozpis a může si výpočet ověřit. Verze se skrytými údaji obsahuje jen procenta koncentrace podle měn a označení pásem: žádné částky, žádné názvy aktiv. V obou případech se do schránky zkopíruje jediný odkaz a vy si vyberete, který odešlete.',
+            'Úplná verze vloží do adresy všechny názvy aktiv, hodnoty, měny a typy: kdokoli s odkazem uvidí celý rozpis a může si výpočet ověřit. Verze se skrytými údaji obsahuje jen procenta koncentrace podle měn a označení pásem: žádné částky, žádné názvy aktiv. Vyberete si jednu z nich a do schránky se zkopíruje jen tento odkaz.',
         },
         {
           q: 'Odkud pocházejí směnné kurzy?',
@@ -1978,7 +1978,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           q: 'हे साधन माझा आर्थिक डेटा कुठे पाठवते का?',
-          a: 'नाही. सगळे तुमच्या ब्राउझरमध्ये चालते. तुमच्या मालमत्तेची नावे, मूल्ये आणि चलने कधीच कोणत्याही सर्व्हरकडे पाठवली जात नाहीत. बाहेरची एकमेव विनंती विनिमय दर आणण्यासाठी Frankfurter API कडे जाते, आणि त्या विनंतीत फक्त तुमच्या खर्चाच्या चलनाचा कोड असतो, तुमच्या मालमत्तेचा डेटा नाही. साधन वापरताना पानाच्या पत्त्यात काहीही जात नाही. तुम्ही शेअर लिंक कॉपी करता तेव्हा तुमची मूल्ये लिंकमध्ये # चिन्हानंतर जातात, पत्त्याचा हा भाग ब्राउझर कधीच सर्व्हरकडे पाठवत नाहीत, आणि वापराचे विश्लेषण (analytics) सुरू होण्यापूर्वी पान ती पत्त्याच्या पट्टीतून काढून टाकते. शेअर करायचे की नाही हे तुम्ही ठरवता.',
+          a: 'नाही. सगळे तुमच्या ब्राउझरमध्ये चालते. तुमच्या मालमत्तेची नावे, मूल्ये आणि चलने कधीच कोणत्याही सर्व्हरकडे पाठवली जात नाहीत. बाहेरची एकमेव विनंती विनिमय दर आणण्यासाठी Frankfurter API कडे जाते, आणि त्या विनंतीत फक्त तुमच्या खर्चाच्या चलनाचा कोड असतो, तुमच्या मालमत्तेचा डेटा नाही. साधन वापरताना पानाच्या पत्त्यात काहीही जात नाही. तुम्ही शेअर लिंक कॉपी करता तेव्हा ती जे दाखवते ते लिंकमध्ये # चिन्हानंतर जाते: पूर्ण प्रकारात तुम्ही भरलेले सगळे, आणि रकमा व नावे लपवल्यास फक्त प्रत्येक चलनाचा हिस्सा आणि त्याची पातळी. पत्त्याचा हा भाग ब्राउझर कधीच सर्व्हरकडे पाठवत नाहीत, आणि वापराचे विश्लेषण (analytics) सुरू होण्यापूर्वी पान तो पत्त्याच्या पट्टीतून काढून टाकते. शेअर करायचे की नाही हे तुम्ही ठरवता.',
         },
         {
           q: 'कोणती चलने उपलब्ध आहेत?',
@@ -1986,7 +1986,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           q: '“पूर्ण” आणि “रकमा लपवलेल्या” या शेअर प्रकारांमध्ये काय फरक आहे?',
-          a: 'पूर्ण प्रकारात तुमच्या मालमत्तेची सर्व नावे, मूल्ये, चलने आणि प्रकार URL मध्ये असतात: लिंक असलेल्या कोणालाही तुमचा संपूर्ण तपशील दिसतो आणि गणित तपासता येते. रकमा लपवलेल्या प्रकारात फक्त प्रत्येक चलनाच्या हिश्श्याची टक्केवारी आणि पट्ट्यांची लेबले असतात: रकमा नाहीत, मालमत्तेची नावे नाहीत. दोन्ही एका लिंकच्या रूपात तुमच्या क्लिपबोर्डवर कॉपी होतात, आणि कोणती पाठवायची हे तुम्ही निवडता.',
+          a: 'पूर्ण प्रकारात तुमच्या मालमत्तेची सर्व नावे, मूल्ये, चलने आणि प्रकार URL मध्ये असतात: लिंक असलेल्या कोणालाही तुमचा संपूर्ण तपशील दिसतो आणि गणित तपासता येते. रकमा लपवलेल्या प्रकारात फक्त प्रत्येक चलनाच्या हिश्श्याची टक्केवारी आणि पट्ट्यांची लेबले असतात: रकमा नाहीत, मालमत्तेची नावे नाहीत. दोन्हींपैकी एक तुम्ही निवडता, आणि फक्त तीच लिंक तुमच्या क्लिपबोर्डवर कॉपी होते.',
         },
         {
           q: 'विनिमय दर कुठून येतात?',

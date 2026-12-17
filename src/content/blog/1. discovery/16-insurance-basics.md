@@ -192,7 +192,7 @@ A useful rule of thumb: insure what you can't afford to lose. Self-insure what y
     <text x="86" y="225" text-anchor="middle" class="fig-sublabel" transform="rotate(-90 86 225)">Expected total cost</text>
     <path d="M 120,130 Q 300,360 450,300 Q 600,260 780,130" class="fig-stroke-blue" stroke-width="3" fill="none" stroke-linecap="round"/>
     <circle cx="450" cy="300" r="7" class="fig-fill-teal"/>
-    <text x="450" y="288" text-anchor="middle" class="fig-label" style="fill: var(--color-teal);">lowest total cost</text>
+    <text x="450" y="288" text-anchor="middle" class="fig-label" style="fill: var(--color-teal-text);">lowest total cost</text>
     <text x="180" y="150" text-anchor="start" class="fig-tick">one event could</text>
     <text x="180" y="166" text-anchor="start" class="fig-tick">derail your plan</text>
     <text x="700" y="150" text-anchor="end" class="fig-tick">premiums wasted on</text>

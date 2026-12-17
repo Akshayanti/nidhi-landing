@@ -444,7 +444,7 @@ export default function MonteCarloSimulator({
     <NumberLocaleContext.Provider value={numberLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
-    <div className="mcs-root" {...heldUntilReady(toolReady)}>
+    <div className="mcs-root" data-tool-root {...heldUntilReady(toolReady)}>
       <form className="mcs-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         {/* The example line and Reset share the first row, as in the other tools. */}
         <div className="ifc-formHead" ref={exampleRow}>

@@ -498,6 +498,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   .waitlist-confirm-change {
     background: none;
     border: none;
+    min-height: 44px;
     padding: var(--space-2) 0;
     font: inherit;
     font-size: var(--text-small);
@@ -517,7 +518,8 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   }
 
   .waitlist-status--success { color: var(--status-success-on-dark); }
-  .waitlist-status--error { color: var(--status-error-on-dark); }
+  /* The words say it is an error; the light red was 5:1 on this blue. */
+  .waitlist-status--error { color: var(--color-callout-fg); font-weight: 600; }
   .waitlist-status--idle { color: var(--color-callout-fg); }
 
   .waitlist-privacy {

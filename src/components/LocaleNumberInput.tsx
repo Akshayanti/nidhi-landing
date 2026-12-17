@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState, type InputHTMLAttributes } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type InputHTMLAttributes } from 'react';
 import { markerSelect } from './toolShared.tsx';
+import { registerBox } from './typedText.ts';
 import { canonicalNumber, displayNumber } from '../utils/shared/parseLocaleNumber.ts';
 
 /**
@@ -46,8 +47,14 @@ export function LocaleNumberInput({
     setDraft(toDisplay(value, locale));
   }, [value, locale, toDisplay]);
 
+  // For Undo, which puts back what was typed and not only its number.
+  const box = useCallback((input: HTMLInputElement | null) => {
+    if (input) registerBox(input, { value: () => sent.current, show: setDraft });
+  }, []);
+
   return (
     <input
+      ref={box}
       {...markerSelect}
       // A phone's return key says what it does: the box is done (#488).
       enterKeyHint="done"

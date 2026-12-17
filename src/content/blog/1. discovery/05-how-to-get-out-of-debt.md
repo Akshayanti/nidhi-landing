@@ -97,7 +97,7 @@ Once the credit card is gone, you roll the full €460 into the store card at 12
     <desc id="fig-debt-desc">Two horizontal Gantt-style charts. The top chart shows the snowball method: the store card is cleared after 4 months (a short bar), then the personal loan at month 12, the credit card at month 23 with 22% interest still compounding throughout, and the student loan at month 39. The bottom chart shows the avalanche method: the credit card is cleared first at month 17, then the store card at month 18, the personal loan at month 22, and the student loan at month 38. Same debts, different order of attack.</desc>
     <text x="400" y="36" text-anchor="middle" class="fig-title">Same debts, two paths to zero</text>
     <text x="400" y="58" text-anchor="middle" class="fig-subtitle">€25,700 across 4 debts · €300 extra per month</text>
-    <text x="80" y="92" class="fig-eyebrow">SNOWBALL · SMALLEST FIRST</text>
+    <text x="80" y="92" class="fig-eyebrow">Snowball · smallest first</text>
     <text x="80" y="118" class="fig-sublabel">Store card · €1,200 · 12%</text>
     <rect x="380" y="106" width="26.7" height="16" rx="3" class="fig-fill-warn"/>
     <text x="412.7" y="118" class="fig-tick">M4 · cleared</text>
@@ -111,7 +111,7 @@ Once the credit card is gone, you roll the full €460 into the store card at 12
     <rect x="380" y="184" width="260" height="16" rx="3" class="fig-fill-blue"/>
     <text x="646" y="196" class="fig-tick">M39</text>
     <line x1="80" y1="226" x2="720" y2="226" class="fig-stroke-rule" stroke-width="1" stroke-dasharray="2 4"/>
-    <text x="80" y="256" class="fig-eyebrow" style="fill: var(--color-deep-blue);">AVALANCHE · HIGHEST RATE FIRST</text>
+    <text x="80" y="256" class="fig-eyebrow" style="fill: var(--color-deep-blue);">Avalanche · highest rate first</text>
     <text x="80" y="282" class="fig-sublabel">Credit card · €6,500 · 22%</text>
     <rect x="380" y="270" width="113.3" height="16" rx="3" class="fig-fill-warn"/>
     <text x="499.3" y="282" class="fig-tick">M17 · cleared</text>

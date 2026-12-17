@@ -238,6 +238,44 @@ describe('the net worth calculator on its page', () => {
     assert.ok(!sentText().includes('Kappa'));
   });
 
+  it('a removed row goes at Reset, even when only an empty row is left, and when the page is left; text that could not be read comes back as typed', () => {
+    mount();
+    const undo = () => document.querySelector('.mcnw-undoRow button') as HTMLButtonElement | null;
+    const twoRows = () => { fireEvent.click(addButton()); fillRow(2, { name: 'Loan Kappa', value: '12x' }); fireEvent.click(removeButtons()[1]); };
+    twoRows();
+    fireEvent.click(undo()!);
+    assert.equal(valueBox(2).value, '12x');
+    fireEvent.click(removeButtons()[1]);
+    fireEvent.click(resetButton());
+    assert.ok(undo() === null);
+    twoRows();
+    fireEvent(window, new window.Event('pagehide'));
+    assert.ok(undo() === null);
+  });
+
+  it('a copy answered after the other kind was chosen shows no link and says nothing', async () => {
+    mount();
+    fillRow(1, { name: 'Home Alpha', value: '2000' });
+    await answer(EUR_RATES);
+    for (const works of [true, false]) {
+      let settle = () => {};
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => new Promise<void>((yes, no) => { settle = () => (works ? yes() : no(new Error('denied'))); }) },
+      });
+      fireEvent.click(shareButton());
+      fireEvent.click(one('input[name="shareMode"][value="full"]'));
+      fireEvent.click(button('mcnw-share-copy'));
+      fireEvent.click(one('input[name="shareMode"][value="redacted"]'));
+      settle();
+      await turn();
+      clock.pass(60);
+      assert.ok(document.querySelector('.mcnw-shareUrlBar') === null, String(works));
+      assert.equal(one('.mcnw-modalOptions > span[role="status"]').textContent, '');
+      assert.ok(!document.body.innerHTML.includes('utm_source=share'));
+    }
+  });
+
   it('the total: other currencies converted at the rates that arrived, and only sound rates kept', async () => {
     mount();
     fillRow(1, { name: 'Flat', value: '1000' });
