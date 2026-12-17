@@ -98,6 +98,7 @@ export function navGroups(): NavGroup[] {
         { key: 'about', href: '/about/', attr: 'about' },
         { key: 'beliefs', href: '/beliefs/', attr: 'beliefs' },
         { key: 'editorialPolicy', href: '/editorial-policy/', attr: 'editorial-policy' },
+        { key: 'changes', href: '/changes/', attr: 'changes' },
         {
           key: 'contact',
           attr: 'contact',

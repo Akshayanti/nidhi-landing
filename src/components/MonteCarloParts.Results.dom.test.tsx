@@ -17,7 +17,7 @@ const cellText = (c: Element) => { const x = c.cloneNode(true) as Element; x.que
 const cellLabel = (c: Element) => c.querySelector('.tool-recordLabel')?.textContent ?? null;
 
 type Plan = ReturnType<typeof worked>;
-const panel = (plan: Plan, change: Partial<{ busy: boolean; withheld: { title: string; reason: string } | null }> = {}, style: Style = {}) =>
+const panel = (plan: Plan, change: Partial<{ busy: boolean; working: string; withheld: { title: string; reason: string } | null }> = {}, style: Style = {}) =>
   draw(
     <Results
       result={plan.worded}
@@ -25,6 +25,7 @@ const panel = (plan: Plan, change: Partial<{ busy: boolean; withheld: { title: s
       state={plan.state}
       code={plan.state.currency}
       busy={change.busy ?? false}
+      working={change.working ?? null}
       withheld={change.withheld ?? null}
       strings={island}
       actions={<button type="button" className="kept">Keep</button>}
@@ -173,9 +174,10 @@ describe('the results of a plan of saving', () => {
     assert.equal(events.length, 1);
   });
 
-  it('is marked while a run is under way', () => {
-    panel(worked({ saveYears: 5 }), { busy: true });
-    assert.equal(one('section').className, 'mcs-results mcs-results--busy');
+  it('says at once that it is working while a run is under way, and keeps the last figures readable', () => {
+    panel(worked({ saveYears: 5 }), { busy: true, working: 'Running 10,000 paths…' });
+    assert.equal(one('.mcs-working').textContent, 'Running 10,000 paths…');
+    assert.ok(one('.mcs-cards') !== null);
     assert.equal(one('section').getAttribute('aria-busy'), 'true');
   });
 

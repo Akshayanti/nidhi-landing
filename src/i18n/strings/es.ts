@@ -56,6 +56,7 @@ export const es: Dict = {
       about: 'Sobre nidhi',
       beliefs: 'En qué creo',
       editorialPolicy: 'Política editorial',
+      changes: 'Qué ha cambiado',
       contact: 'Contacto',
       email: 'Correo electrónico',
       instagram: 'Instagram',
@@ -313,10 +314,10 @@ export const es: Dict = {
       },
     },
     cta: {
-      text: '¿Te he convencido? ¿O crees que solo digo tonterías?',
+      text: '¿Estás de acuerdo o lo ves de otra forma?',
       sub: 'Sea como sea, me encantará saber de ti',
-      email: 'Mándame una carta de amor',
-      instagram: 'Escríbeme por mensaje privado',
+      email: 'Escribe a hello@nidhi.today',
+      instagram: 'Instagram @nidhi.today',
     },
   },
 

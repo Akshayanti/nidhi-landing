@@ -541,7 +541,7 @@ export default function MonteCarloSimulator({
           <span className="mcs-hint" aria-hidden="true">{returnTip(strings, form.returns, amountLocale)}</span>
         </fieldset>
 
-        <QuickResult result={worded} state={shownState} busy={pending} withheld={withheld} strings={strings} />
+        <QuickResult result={worded} state={shownState} working={pending ? t(strings.actions.running, { paths: grouped(settled.paths, numberLocale) }) : null} withheld={withheld} strings={strings} />
         {/* Phones only. A button, not a link: nothing is written to the address. */}
         <p className="mcs-jump">
           <button
@@ -655,6 +655,7 @@ export default function MonteCarloSimulator({
         state={shownState}
         code={shownState.currency}
         busy={running}
+        working={running ? t(strings.actions.running, { paths: grouped(settled.paths, numberLocale) }) : null}
         withheld={withheld ? {
           title: exportStrings.report.answer,
           // After a correction nothing is left to fix: a long run says so, a short settle nothing.
@@ -742,7 +743,7 @@ function NumberField(props: {
  * answers as you type instead of sitting below the whole form. The full
  * results below say the same, so screen readers skip this copy.
  */
-function QuickResult({ result, state, busy, withheld, strings }: { result: SimulationResult; state: ToolState; busy: boolean; withheld: boolean; strings: Strings }) {
+function QuickResult({ result, state, working, withheld, strings }: { result: SimulationResult; state: ToolState; /** Said in place of the last result while a new one is worked out. */ working: string | null; withheld: boolean; strings: Strings }) {
   const { formatAmount, amountLocale } = useMoney();
   const code = state.currency;
   const r = result.atRetirement;
@@ -750,8 +751,9 @@ function QuickResult({ result, state, busy, withheld, strings }: { result: Simul
   const lasted = state.withdrawal > 0 ? result.lasted : null;
   if (!saving && lasted === null) return null;
   return (
-    <div className={`mcs-quick${busy ? ' mcs-quick--busy' : ''}${withheld ? ' tool-withheld' : ''}`} aria-hidden="true">
-      {saving && (
+    <div className={`mcs-quick${withheld ? ' tool-withheld' : ''}`} aria-hidden="true">
+      {working !== null && <span className="mcs-quickRange">{working}</span>}
+      {working === null && saving && (
         <>
           <span className="mcs-quickTitle">
             {state.saveYears === 1
@@ -764,7 +766,7 @@ function QuickResult({ result, state, busy, withheld, strings }: { result: Simul
           </span>
         </>
       )}
-      {lasted !== null && (
+      {working === null && lasted !== null && (
         <span className="mcs-quickRange">
           {lastedLine(lasted, state.withdrawYears, strings, amountLocale)}
         </span>
@@ -773,7 +775,7 @@ function QuickResult({ result, state, busy, withheld, strings }: { result: Simul
   );
 }
 
-function Results({ result, exact, state, code, busy, withheld, strings, actions }: { withheld: { title: string; reason: string } | null; result: SimulationResult; exact: SimulationResult; state: ToolState; code: string; busy: boolean; strings: Strings; actions: React.ReactNode }) {
+function Results({ result, exact, state, code, busy, working, withheld, strings, actions }: { withheld: { title: string; reason: string } | null; result: SimulationResult; exact: SimulationResult; state: ToolState; code: string; busy: boolean; working: string | null; strings: Strings; actions: React.ReactNode }) {
   const { formatAmount, amountLocale } = useMoney();
   const numberLocale = useContext(NumberLocaleContext);
   const r = result.atRetirement;
@@ -783,7 +785,7 @@ function Results({ result, exact, state, code, busy, withheld, strings, actions 
   const cardLength = longestAmount(formatAmount(r.p10, code), formatAmount(r.p50, code), formatAmount(r.p90, code));
 
   return (
-    <section className={`mcs-results${busy ? ' mcs-results--busy' : ''}`} aria-labelledby="mcs-results-h" aria-busy={busy}>
+    <section className="mcs-results" aria-labelledby="mcs-results-h" aria-busy={busy}>
       <h2 id="mcs-results-h" className="mcs-resultsTitle" tabIndex={-1}>
         {/* The heading names the years, so it is a result too. */}
         {withheld
@@ -794,6 +796,7 @@ function Results({ result, exact, state, code, busy, withheld, strings, actions 
               : t(strings.results.headingOther, { years: state.saveYears })
             : strings.results.headingToday}
       </h2>
+      {working && !withheld && <p className="mcs-working" aria-hidden="true">{working}</p>}
       <Withheld reason={withheld?.reason ?? null}>
 
       {saving && (

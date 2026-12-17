@@ -64,6 +64,7 @@ export const hi: Dict = {
       about: 'nidhi के बारे में',
       beliefs: 'मेरे सिद्धांत',
       editorialPolicy: 'संपादकीय नीति',
+      changes: 'क्या बदला',
       contact: 'संपर्क करें',
       email: 'ईमेल',
       instagram: 'Instagram',
@@ -335,10 +336,10 @@ export const hi: Dict = {
       },
     },
     cta: {
-      text: 'यक़ीन हो गया? या लगता है कि यह सब बकवास है?',
+      text: 'आप सहमत हैं, या आपकी राय अलग है?',
       sub: 'किसी भी हाल में, आपकी बात सुनकर मुझे अच्छा लगेगा',
-      email: 'मुझे एक प्यार भरा ईमेल भेजें',
-      instagram: 'मेरे DM में आएँ',
+      email: 'ईमेल hello@nidhi.today',
+      instagram: 'Instagram @nidhi.today',
     },
   },
 

@@ -16,8 +16,8 @@ describe('large runs, on the page', () => {
       await choosePaths('100000');
       assert.equal(one('.mcs-actions [role="status"]').textContent, 'Running 100,000 paths…');
       assert.equal(results().getAttribute('aria-busy'), 'true');
-      assert.ok(results().classList.contains('mcs-results--busy'));
-      assert.ok(one('.mcs-quick').classList.contains('mcs-quick--busy'));
+      assert.ok(results().querySelector('.mcs-working') !== null);
+      assert.equal(one('.mcs-quick').textContent, one('.mcs-working').textContent);
       assert.ok(screen.getByText(t.export.notReady), 'running is said');
       await runDone();
       assert.equal(one('.mcs-actions [role="status"]').textContent, '');

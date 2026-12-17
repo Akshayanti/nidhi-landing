@@ -1396,19 +1396,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   /* The hand-off: as "In this lesson" goes under the header, a copy of it
      shrinks into the button's corner, so the eye follows the list to where
      it now lives. Motion only; skipped for reduced motion. */
-  :global(.lesson-index-ghost) {
-    position: fixed;
-    z-index: calc(var(--z-header) - 11);
-    margin: 0;
-    padding: var(--space-3) var(--space-5);
-    overflow: hidden;
-    background: var(--color-bg-white);
-    border: 1px solid var(--color-control-edge);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    transform-origin: top left;
-    pointer-events: none;
-  }
 
 
   @media (min-width: 1200px) {
@@ -1649,28 +1636,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
     var shown = false;
     var current = null;
-    // The hand-off plays once a page view, and only if the reader saw the
-    // list before it went: not on a reload or a link that lands mid-lesson.
-    var sawList = false;
-    // Seeing counts only once the reader has acted: a page opened on a
-    // #section link is scrolled there by the browser, past the list, with
-    // the list never read.
-    var readerActed = false;
-    // Checked at the moment of acting too, so a big jump (End, a link in
-    // the list, a fast flick) that clears the list before the next frame
-    // still counts.
-    function onReaderActed() {
-      readerActed = true;
-      var box = covers.getBoundingClientRect();
-      if (box.bottom > (header ? header.getBoundingClientRect().bottom : 0) && box.top < window.innerHeight) sawList = true;
-    }
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(type) {
-      window.addEventListener(type, onReaderActed, { passive: true, once: true });
-    });
-    var handedOff = false;
-    var flying = false;
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     // The first arrival shows the words for six seconds, then the icon.
     var labelledOnce = false;
     function arrive() {
@@ -1681,54 +1646,13 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       setTimeout(function() { button.removeAttribute('data-labelled'); }, 6000);
     }
 
-    function handOff(headerBottom) {
-      var from = covers.getBoundingClientRect();
-      // Land on the labelled pill the button arrives as, not the icon.
-      if (!labelledOnce) button.setAttribute('data-labelled', '');
-      var to = button.getBoundingClientRect();
-      var ghost = covers.cloneNode(true);
-      ghost.removeAttribute('id');
-      ghost.removeAttribute('aria-labelledby');
-      Array.prototype.forEach.call(ghost.querySelectorAll('[id]'), function(el) { el.removeAttribute('id'); });
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.inert = true;
-      Array.prototype.forEach.call(ghost.querySelectorAll('a'), function(a) { a.setAttribute('tabindex', '-1'); });
-      ghost.classList.add('lesson-index-ghost');
-      var height = Math.min(from.height + 24, 160);
-      ghost.style.left = from.left + 'px';
-      ghost.style.top = headerBottom + 'px';
-      ghost.style.width = from.width + 'px';
-      ghost.style.height = height + 'px';
-      document.body.appendChild(ghost);
-      flying = true;
-      var dx = to.left - from.left;
-      var dy = to.top - headerBottom;
-      var anim = ghost.animate([
-        { transform: 'none', opacity: 1, borderRadius: '8px' },
-        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + (to.width / from.width) + ', ' + (to.height / height) + ')', opacity: 0.3, borderRadius: '999px' }
-      ], { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
-      anim.onfinish = anim.oncancel = function() {
-        ghost.remove();
-        flying = false;
-        if (shown) arrive();
-      };
-    }
-
     function update() {
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      var coversBottom = covers.getBoundingClientRect().bottom;
-      if (coversBottom > headerBottom && covers.getBoundingClientRect().top < window.innerHeight && readerActed) sawList = true;
-      var inRange = coversBottom <= headerBottom && end.getBoundingClientRect().bottom > window.innerHeight / 2;
+      var inRange = covers.getBoundingClientRect().bottom <= headerBottom && end.getBoundingClientRect().bottom > window.innerHeight / 2;
       if (inRange !== shown) {
         shown = inRange;
         if (shown) {
-          if (!handedOff && sawList && !calm.matches && typeof covers.animate === 'function') {
-            handedOff = true;
-            handOff(headerBottom);
-          } else if (!flying) {
-            handedOff = true;
-            arrive();
-          }
+          arrive();
         } else {
           button.removeAttribute('data-shown');
         }

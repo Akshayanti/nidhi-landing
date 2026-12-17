@@ -1148,6 +1148,15 @@ legend.lc-fieldLabel--required {
   margin-top: 2px;
 }
 
+/* In the results' place while a box above is wrong: the message itself is under that box. */
+.lc-resultsWait {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.lc-field .lc-error { margin-top: var(--space-2); }
+
 .lc-error {
   font-size: var(--text-small);
   color: var(--color-danger-ink);
@@ -3270,10 +3279,6 @@ legend.lc-fieldLabel--required {
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-sm);
     background: var(--color-bg);
-    transition: opacity var(--motion-standard) var(--motion-ease);
-  }
-  .mcs-quick--busy {
-    opacity: 0.55;
   }
   /* Phones: a way past the rest of the form to the full result. */
   .mcs-jump {
@@ -3501,15 +3506,16 @@ legend.lc-fieldLabel--required {
     opacity: 0 !important;
   }
 }
+/* While a new result is worked out: the old figures stay readable under it. */
+.mcs-working {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
 .mcs-switchOpt--on .mcs-tip {
   visibility: hidden !important;
   opacity: 0 !important;
-}
-.mcs-results--busy .mcs-cards,
-.mcs-results--busy .mcs-figure,
-.mcs-results--busy .mcs-lasted {
-  opacity: 0.55;
-  transition: opacity var(--motion-standard) var(--motion-ease);
 }
 @media (max-width: 800px) {
   .mcs-grid--assumptions {
@@ -3525,10 +3531,7 @@ legend.lc-fieldLabel--required {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mcs-tip,
-  .mcs-results--busy .mcs-cards,
-  .mcs-results--busy .mcs-figure,
-  .mcs-results--busy .mcs-lasted {
+  .mcs-tip {
     transition: none;
   }
 }

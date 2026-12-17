@@ -57,6 +57,7 @@ export const cs: Dict = {
       about: 'O nidhi',
       beliefs: 'Čemu věřím',
       editorialPolicy: 'Redakční zásady',
+      changes: 'Co se změnilo',
       contact: 'Kontakt',
       email: 'E-mail',
       instagram: 'Instagram',
@@ -297,10 +298,10 @@ export const cs: Dict = {
       },
     },
     cta: {
-      text: 'Přesvědčilo vás to? Nebo si myslíte, že plácám nesmysly?',
+      text: 'Souhlasíte, nebo to vidíte jinak?',
       sub: 'Tak či tak se mi ozvěte, potěší mě to',
-      email: 'Napište mi milostný dopis',
-      instagram: 'Napište mi do zpráv',
+      email: 'Napište na hello@nidhi.today',
+      instagram: 'Instagram @nidhi.today',
     },
   },
 

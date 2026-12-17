@@ -99,6 +99,7 @@ export const en = {
       about: 'About nidhi',
       beliefs: 'What I believe',
       editorialPolicy: 'Editorial policy',
+      changes: "What's changed",
       contact: 'Contact',
       email: 'Email',
       instagram: 'Instagram',
@@ -394,10 +395,10 @@ export const en = {
       },
     },
     cta: {
-      text: "Convinced? Or think I'm full of it?",
+      text: 'Do you agree, or see it differently?',
       sub: "Either way, I'd love to hear from you",
-      email: 'Drop me a love letter',
-      instagram: 'Slide into my DMs',
+      email: 'Email hello@nidhi.today',
+      instagram: 'Instagram @nidhi.today',
     },
   },
 

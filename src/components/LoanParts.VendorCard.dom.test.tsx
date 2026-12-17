@@ -332,14 +332,15 @@ describe('the offer card: the required boxes', () => {
     assert.deepEqual(rows(card)[3], { label: r.timeToPayoff, value: '1 yr', hints: ['12 payments'] });
   });
 
-  it('says what is wrong with a required box, marks the required boxes and points each at the message', () => {
+  it('says what is wrong with a required box under that box, and marks no other (#1024)', () => {
     const { card } = show(loan({ principal: '' }));
     const error = errorOf(card) as HTMLElement;
     assert.equal(error.textContent, `Error: ${s.engine.errors.amount}`);
     assert.equal(error.tagName, 'P');
-    for (const input of [box(card, LABELS.principal), box(card, LABELS.rate), box(card, LABELS.term)]) {
-      assert.deepEqual(wiring(card, input), MARKED);
-    }
+    assert.deepEqual(wiring(card, box(card, LABELS.principal)), MARKED);
+    assert.ok(error.closest('.lc-field') === box(card, LABELS.principal).closest('.lc-field'), 'the message is under its box');
+    assert.equal(card.querySelector('.lc-results')?.textContent, s.delta.fix);
+    for (const other of [LABELS.rate, LABELS.term]) assert.deepEqual(wiring(card, box(card, other)), UNMARKED, other);
     // No result is shown beside an error, and the optional boxes are not blamed.
     assert.deepEqual(rows(card), []);
     assert.ok(card.querySelector('.lc-resultDetails') === null);
@@ -420,6 +421,25 @@ describe('the offer card: the required boxes', () => {
     assert.equal(errorOf(card)?.textContent, `Error: ${t.export.fieldUnreadable}`);
     assert.deepEqual(wiring(card, box(card, LABELS.principal)), MARKED);
     assert.deepEqual(wiring(card, box(card, LABELS.rate)), UNMARKED);
+  });
+
+  it('marks each required box for its own faults, and all of a message\'s boxes when it is about how they go together (#1024)', () => {
+    const e = s.engine.errors;
+    const cases: [VendorInput, string, string[]][] = [
+      [loan({ annualRatePct: '' }), e.rate, [LABELS.rate]],
+      [loan({ termMonths: '' }), e.termMin, [LABELS.term]],
+      [loan({ termMonths: '12.5' }), e.termWhole, [LABELS.term]],
+      [loan({ annualRatePct: '12', modeKind: 'payment', monthlyPayment: '5' }), e.belowInterest, [LABELS.monthly]],
+    ];
+    for (const [vendor, message, wrong] of cases) {
+      const { card } = show(vendor);
+      assert.equal(errorOf(card)?.textContent, `Error: ${message}`);
+      const boxes = [LABELS.principal, LABELS.rate, vendor.modeKind === 'term' ? LABELS.term : LABELS.monthly];
+      for (const label of boxes) assert.deepEqual(wiring(card, box(card, label)), wrong.includes(label) ? MARKED : UNMARKED, `${message} ${label}`);
+      assert.equal(card.querySelectorAll('.lc-error').length, 1);
+      assert.ok(errorOf(card)?.closest('.lc-field') === box(card, wrong[0]).closest('.lc-field'));
+      cleanup();
+    }
   });
 
   it('names the fault at once for a wrong value that carries no mark of having arrived', () => {
@@ -1076,10 +1096,11 @@ describe('the offer card: a rate that changes', () => {
     // The message says where to go: the amount, rate and payment are not what is wrong, so none is marked.
     for (const label of [LABELS.principal, LABELS.rate, LABELS.monthly]) assert.deepEqual(wiring(empty.card, box(empty.card, label)), UNMARKED, label);
     cleanup();
-    // With the payment missing as well, that is said first and the required boxes are marked as ever.
+    // With the payment missing as well, that is said first, and it is the only box marked.
     const noPayment = show(loan({ rateKind: 'hybrid', modeKind: 'payment', monthlyPayment: '' }));
     assert.equal(errorOf(noPayment.card)?.textContent, `Error: ${s.engine.errors.paymentEnter}`);
-    for (const label of [LABELS.principal, LABELS.rate, LABELS.monthly]) assert.deepEqual(wiring(noPayment.card, box(noPayment.card, label)), MARKED, label);
+    assert.deepEqual(wiring(noPayment.card, box(noPayment.card, LABELS.monthly)), MARKED);
+    for (const label of [LABELS.principal, LABELS.rate]) assert.deepEqual(wiring(noPayment.card, box(noPayment.card, label)), UNMARKED, label);
 
     cleanup();
     // Whatever the two boxes, which are not on the page, still hold, and however small the payment: the message is the same (issue 914).
