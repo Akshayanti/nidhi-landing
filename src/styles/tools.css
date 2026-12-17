@@ -198,9 +198,8 @@
 }
 
 .lc-select:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 
@@ -393,7 +392,7 @@
 .lc-cardRemove {
   margin-left: auto;
   --btn-ink: var(--color-text-secondary);
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   flex: none;
   white-space: nowrap;
 }
@@ -482,7 +481,6 @@
   font-weight: 600;
   font-size: var(--text-caption);
   color: var(--color-text-secondary);
-  letter-spacing: 0.02em;
 }
 
 .lc-input {
@@ -504,9 +502,8 @@
 }
 
 .lc-input:focus-visible {
-  outline: none;
-  border-color: var(--lc-color, var(--color-deep-blue));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lc-color, var(--color-deep-blue)) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .lc-input[aria-invalid="true"] {
@@ -537,10 +534,10 @@
   gap: 6px;
   padding: 8px 10px;
   min-height: 44px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-edge);
   border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   color: var(--color-text-secondary);
   background: var(--color-bg-white);
   transition: border-color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
@@ -1517,6 +1514,7 @@ legend.lc-fieldLabel--required {
     min-height: 44px;
     border-radius: var(--radius-md);
     font: inherit;
+    font-weight: 600;
     cursor: pointer;
   }
 
@@ -1779,7 +1777,6 @@ legend.lc-fieldLabel--required {
   font-weight: 600;
   font-size: var(--text-caption);
   color: var(--color-text-secondary);
-  letter-spacing: 0.02em;
 }
 
 .mcnw-select {
@@ -1808,9 +1805,8 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-select:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .mcnw-fieldHelp {
@@ -2205,9 +2201,8 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-input:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 /* Asset table */
@@ -2329,7 +2324,7 @@ legend.lc-fieldLabel--required {
 
 .mcnw-removeBtn {
   --btn-ink: var(--color-text-secondary);
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   padding-inline: var(--space-2);
   white-space: nowrap;
 }
@@ -2417,7 +2412,7 @@ legend.lc-fieldLabel--required {
   color: var(--color-text-secondary);
 }
 .mcnw-linkBtn {
-  min-height: 32px;
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
   background: none;
@@ -2481,12 +2476,7 @@ legend.lc-fieldLabel--required {
   margin-bottom: var(--space-1);
 }
 
-.mcnw-total--hidden {
-  opacity: 0.55;
-}
-
 .mcnw-totalValue--hidden {
-  font-style: italic;
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
@@ -3426,6 +3416,11 @@ legend.lc-fieldLabel--required {
   cursor: pointer;
   text-align: center;
 }
+/* "Optimistický" is wider than a third of a phone: one choice per row there,
+   rather than a word broken before its last letter (#1024). */
+@container mcs-form (max-width: 24em) {
+  .mcs-switchRow:lang(cs) { grid-template-columns: minmax(0, 1fr); }
+}
 /* The radio is unseen; the whole label selects it. */
 .mcs-switchOpt input {
   position: absolute;
@@ -4354,6 +4349,7 @@ button.mcnw-legendItem:focus-visible {
 .ifc-history.ifc-history--fold {
   display: block;
   padding: 0;
+  border-color: var(--color-control-edge);
 }
 .ifc-historySummary {
   display: grid;
@@ -4768,6 +4764,7 @@ button.mcnw-legendItem:focus-visible {
   /* A currency's full name needs the whole row on a phone. */
   .ifc-grid > .ifc-field--currency {
     grid-column: 1 / -1;
+    margin-bottom: var(--space-3);
   }
   .ifc-history {
     padding: var(--space-3);
@@ -4983,6 +4980,9 @@ button.mcnw-legendItem:focus-visible {
   .tool-reportTable thead th {
     border-bottom: 1.25pt solid #111;
     font-weight: 700;
+    /* A heading of ours never breaks inside a word; only a reader's own name may (below). */
+    overflow-wrap: normal;
+    word-break: normal;
   }
   .tool-reportTable tbody th {
     font-weight: 400;

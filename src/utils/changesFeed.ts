@@ -6,14 +6,14 @@ import { feedTitle } from './feedTitle.ts';
 /**
  * One feed item per change, dated the day it shipped (UTC), linking to its
  * anchor. The whole line in this language is the item's description, which a
- * feed reader shows as the body; the title is its first sentence, short enough
+ * feed reader shows as the body; the title is its lead, or for an older item its first sentence, short enough
  * to be read as a headline (src/utils/feedTitle.ts). The link doubles as the
  * guid, so it rests on the permanent id alone and never on the wording.
  */
 export function feedItems(locale: Locale, items: Array<ChangeItem & { date: string }>) {
   const page = localizedPath(locale, '/changes/');
   return items.map((c) => ({
-    title: feedTitle(c.text[locale]),
+    title: c.lead?.[locale] ?? feedTitle(c.text[locale]),
     description: c.text[locale],
     pubDate: new Date(`${c.date}T00:00:00Z`),
     link: `${page}#${c.id}`,

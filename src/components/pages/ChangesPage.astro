@@ -3,7 +3,7 @@
  * "What's changed", in whichever language it was asked for.
  *
  * One plain item per change a reader could notice, grouped by day and month,
- * newest first. The two latest months are open; older months fold under their
+ * newest first. The latest month is open; older months fold under their
  * name and a count, so the page stays short as it grows. The items live in
  * src/i18n/strings/changes.ts with all five languages side by side, so a
  * change cannot ship in one edition only; the page's own words are in the
@@ -22,7 +22,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { changes } = dict(locale);
+const strings = dict(locale);
+const { changes } = strings;
 
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/changes/'), siteUrl).href;
@@ -48,8 +49,8 @@ for (const d of CHANGE_DAYS) {
   month.days.push({ date: d.date, label: dayLabel.format(asDate(d.date)), items: d.items });
   month.count += d.items.length;
 }
-// The two latest months stay open; older ones fold.
-const OPEN_MONTHS = 2;
+// The latest month stays open; older ones fold.
+const OPEN_MONTHS = 1;
 const countLabel = (n: number) =>
   format(plural(LOCALE_META[locale].htmlLang, n, changes.countOne, changes.countFew, changes.countOther), { count: n });
 
@@ -89,7 +90,7 @@ const webPageSchema = {
                 <li id={item.id}>
                   {/* A merged item's old ids stay anchors, so old links land here. */}
                   {item.aliases?.map((a) => <span id={a} class="changes-alias" aria-hidden="true"></span>)}
-                  {item.text[locale]}
+                  {item.lead && <><strong>{item.lead[locale]}{strings.fullStop}</strong>{' '}</>}{item.text[locale]}
                 </li>
               ))}
             </ul>

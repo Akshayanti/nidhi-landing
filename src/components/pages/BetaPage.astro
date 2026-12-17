@@ -25,7 +25,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { beta: b } = dict(locale);
+const { beta: b, waitlist } = dict(locale);
 
 const pageUrl = new URL(localizedPath(locale, '/beta/'), 'https://nidhi.today').href;
 const webPageSchema = {
@@ -45,6 +45,8 @@ const webPageSchema = {
         <h1 class="beta-title">{b.title}</h1>
         <p class="beta-lead">{b.lead}</p>
         <p class="beta-lead">{b.opens}</p>
+        {/* The form is at the end of a long page on a phone. */}
+        <p class="beta-jump"><a class="btn btn--primary" href="#waitlist">{waitlist.cta}&nbsp;<span aria-hidden="true">&darr;</span></a></p>
       </header>
 
       <h2>{b.getHeading}</h2>
@@ -130,6 +132,10 @@ const webPageSchema = {
     margin-bottom: var(--space-3);
   }
 
+  .beta-jump {
+    margin-top: var(--space-5);
+  }
+
   .beta-lead {
     font-size: var(--text-prose);
     line-height: 1.7;
@@ -138,7 +144,7 @@ const webPageSchema = {
 
   h2 {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-lead);
     color: var(--color-deep-blue);
     margin: var(--space-10) 0 var(--space-4);

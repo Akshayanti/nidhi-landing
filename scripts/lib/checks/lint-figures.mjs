@@ -119,9 +119,12 @@ export function lintFigures({ files, layout: layoutFile, css }) {
   //   3b. a label that sits on a solid role fill carries the ink class for that
   //       fill (fig-on-fill on blue, teal and green; fig-on-warn on orange), and
   //       a label that carries one sits on such a fill;
-  //       Tinted shapes (a -soft class, or an opacity on the shape) are not
-  //       covered: they carry ordinary text, and their contrast depends on
-  //       the tint. That is a known limit of this check.
+  //       A shape with words on it may instead carry fig-tint: a pale fill
+  //       with its colour as the outline, whose contrast with ordinary text
+  //       is settled once in global.css. A solid role fill at part strength
+  //       (an opacity on the shape) may hold no label: that is how labels
+  //       fell to 2.5:1 in dark mode (#1024). The -soft classes are paler
+  //       than fig-tint and carry ordinary text.
   //   3c. every allowed fill and ink pair reaches 4.5:1 in both themes, read
   //       from the values in src/styles/global.css, and a fill that is under
   //       3:1 against the page in a theme has an outline there.
@@ -209,11 +212,11 @@ export function lintFigures({ files, layout: layoutFile, css }) {
         const cls = (attr(m[0], "class") ?? "").split(/\s+/);
         const fill = cls.find((c) => c in INK_FOR_FILL);
         if (!fill) continue;
-        // A tinted shape (the fill at part strength) lets the page through and
-        // carries ordinary text; only solid fills are checked here.
-        if (/\b(?:fill-)?opacity\s*[:=]/.test(m[0])) continue;
+        // A tint carries ordinary text.
+        if (cls.includes("fig-tint")) continue;
+        const faded = /\b(?:fill-)?opacity\s*[:=]/.test(m[0]);
         const [x, y, w, h] = ["x", "y", "width", "height"].map((n) => Number(attr(m[0], n)));
-        if ([x, y, w, h].every(Number.isFinite)) rects.push({ fill, x, y, w, h, at: m.index });
+        if ([x, y, w, h].every(Number.isFinite)) rects.push({ fill, faded, x, y, w, h, at: m.index });
       }
       for (const m of block.matchAll(/<text\b[^>]*>/g)) {
         const cls = (attr(m[0], "class") ?? "").split(/\s+/);
@@ -224,7 +227,9 @@ export function lintFigures({ files, layout: layoutFile, css }) {
         const under = rects.filter((r) => r.at < m.index && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).pop();
         const onFill = cls.some((c) => ON_FILL_CLASSES.includes(c));
         const onWarn = cls.includes("fig-on-warn");
-        if (under) {
+        if (under?.faded) {
+          errors.push(`${where(m.index)}: this label sits on a .${under.fill} shape at part strength. Give the shape class="fig-tint" in place of its opacity, so that the label can be read in both themes.`);
+        } else if (under) {
           const need = INK_FOR_FILL[under.fill][0];
           const has = need === "fig-on-warn" ? onWarn : onFill;
           if (!has) errors.push(`${where(m.index)}: this label sits on a .${under.fill} shape and needs class="${need}", so that it can be read in both themes.`);

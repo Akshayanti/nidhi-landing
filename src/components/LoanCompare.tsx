@@ -3686,7 +3686,7 @@ function HorizonSection({
               <tr>
                 <th scope="col"><span className="lc-srOnly">{strings.delta.metricAria}</span></th>
                 {validRows.map((row) => (
-                  <th key={row.i}>
+                  <th key={row.i} scope="col">
                     {shownName(row.v.name, row.i, strings)}
                   </th>
                 ))}
@@ -3698,7 +3698,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.principalPaidMinor, currency)}</Amount>
                     </td>
                   );
@@ -3709,7 +3709,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.interestPaidMinor, currency)}</Amount>
                     </td>
                   );
@@ -3720,7 +3720,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.balanceMinor, currency)}</Amount>
                     </td>
                   );
@@ -3731,7 +3731,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.totalOutOfPocketMinor, currency)}</Amount>
                     </td>
                   );

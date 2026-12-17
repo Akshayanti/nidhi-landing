@@ -50,6 +50,16 @@ describe("what's changed", () => {
     assert.deepEqual(copied, []);
   });
 
+  it('names every change from December 2026 on in a few words, in every language and without a full stop', () => {
+    const due = CHANGES.filter((c) => c.date >= '2026-12-01');
+    const bad = due.flatMap((c) => LOCALES.filter((l) => {
+      const lead = c.lead?.[l] ?? '';
+      return lead.trim() === '' || lead.length > 50 || /[.।!]$/.test(lead) || /\u2014|--|"/.test(lead) || (l !== 'en' && lead === c.lead?.en);
+    }).map((l) => `${c.id}:${l}`));
+    assert.deepEqual(bad, []);
+    assert.deepEqual(due.filter((c) => /(^|[^\p{L}])[vkszouai] (?=\S)/iu.test(c.lead?.cs ?? '')).map((c) => c.id), []);
+  });
+
   it('uses no em dash and no double dash', () => {
     const dashed = CHANGES.flatMap((c, i) => LOCALES.filter((l) => /\u2014|&(?:mdash);|--/.test(c.text[l])).map((l) => `${i}:${l}`));
     assert.deepEqual(dashed, []);

@@ -157,7 +157,8 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
         <div class="nav-sheetGroup">
           <p class="nav-sheetHeading">{strings.nav.groups[group.key]}</p>
           <ul role="list">
-            {group.entries.map((entry) => (
+            {/* The policy is under About here; Learn's own link to it is for the dropdown. */}
+            {group.entries.filter((entry) => entry.key !== 'learnEditorial').map((entry) => (
               <li>
                 {'children' in entry ? (
                   <details class="nav-sheetSub">
@@ -403,7 +404,9 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   .nav-dropdownMenu a.active {
     background: var(--color-bg);
     color: var(--color-deep-blue);
-    outline: none;
+    /* Seen only where forced colours take the bar away. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
   }
 
   /* Where the keyboard is: the same bar the language picker uses. The
