@@ -20,7 +20,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { relative } from 'node:path';
-import { LOCALE_META, LOCALES, dict, lessonPath, localizedPath, type Locale } from '../../i18n';
+import { LOCALE_META, LOCALES, dict, format, lessonPath, localizedPath, type Locale } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { publishedCorrections } from '../../utils/corrections';
 import { formatLongDate } from '../../utils/longDate.ts';
