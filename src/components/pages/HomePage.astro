@@ -1030,7 +1030,6 @@ const faqSchema = {
     max-width: 34em;
     font-family: var(--font-personal);
     font-size: var(--text-lg);
-    font-style: italic;
     line-height: 1.5;
     color: var(--color-text-primary);
     /* The opening quote mark hangs in the margin, inside the paragraph's own
@@ -1043,7 +1042,7 @@ const faqSchema = {
   }
 
   /* No faked italics or Latin serif for Devanagari, once the note is translated. */
-  .note-say:is(:lang(hi), :lang(mr)) p { font-family: var(--font-body); font-style: normal; text-indent: 0; margin-inline-start: 0; padding-inline-start: 0; }
+  .note-say:is(:lang(hi), :lang(mr)) p { font-family: var(--font-body); text-indent: 0; margin-inline-start: 0; padding-inline-start: 0; }
 
   .note-by {
     font-family: var(--font-personal);

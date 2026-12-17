@@ -48,7 +48,6 @@ export const investOrPayOffEn = {
   },
   page: {
     breadcrumb: { home: 'Home', freeTools: 'Free tools', this: 'Invest or pay off' },
-    eyebrow: 'Free tools',
     title: 'Invest or pay off debt?',
     lead: {
       before: 'Compare paying a debt off early with investing the same money, on the same date and after inflation.',
@@ -341,7 +340,6 @@ export const investOrPayOffHi: InvestOrPayOff = {
   },
   page: {
     breadcrumb: { home: 'होम', freeTools: 'मुफ़्त टूल', this: 'निवेश या कर्ज़ चुकाना' },
-    eyebrow: 'मुफ़्त टूल',
     title: 'निवेश करें या कर्ज़ चुकाएँ?',
     lead: {
       before: 'कर्ज़ जल्दी चुकाने और उतनी ही रकम निवेश करने की तुलना, एक ही तारीख़ पर और महँगाई के बाद।',
@@ -626,7 +624,6 @@ export const investOrPayOffMr: InvestOrPayOff = {
   },
   page: {
     breadcrumb: { home: 'मुख्यपृष्ठ', freeTools: 'मोफत साधने', this: 'गुंतवणूक की कर्जफेड' },
-    eyebrow: 'मोफत साधने',
     title: 'गुंतवणूक करावी की कर्ज फेडावे?',
     lead: {
       before: 'कर्ज लवकर फेडणे आणि तेवढीच रक्कम गुंतवणे यांची तुलना, एकाच तारखेला आणि महागाईनंतर.',
@@ -911,7 +908,6 @@ export const investOrPayOffEs: InvestOrPayOff = {
   },
   page: {
     breadcrumb: { home: 'Inicio', freeTools: 'Herramientas gratuitas', this: 'Invertir o pagar deuda' },
-    eyebrow: 'Herramientas gratuitas',
     title: '¿Invertir o pagar la deuda?',
     lead: {
       before: 'Compara pagar antes una deuda con invertir el mismo dinero, en la misma fecha y descontada la inflación.',
@@ -1196,7 +1192,6 @@ export const investOrPayOffCs: InvestOrPayOff = {
   },
   page: {
     breadcrumb: { home: 'Domů', freeTools: 'Nástroje zdarma', this: 'Investovat, nebo splatit dluh' },
-    eyebrow: 'Nástroje zdarma',
     title: 'Investovat, nebo splatit dluh?',
     lead: {
       before: 'Porovnejte předčasné splacení dluhu s investováním stejných peněz, ke stejnému datu a očištěně o inflaci.',

@@ -75,10 +75,6 @@ const isOptional = (p: PostData) => p.level === INCLUSIVE;
 /** Props every card needs beyond the post itself. */
 interface CardContext {
   strings: Strings;
-  /** Tag slug to its locale-aware link, built by the page. */
-  tagHrefs: Record<string, string>;
-  /** Tag slug to the chip's text in the page's language, built by the page. */
-  tagLabels: Record<string, string>;
   /** The Inclusive Finances level name, for a companion with no host line. */
   inclusiveLabel: string;
   /** BCP-47 tag for the card's short date, so a month reads in the page's language. */
@@ -156,8 +152,8 @@ interface PostNodeProps extends CardContext {
   onPath?: boolean;
 }
 
-function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, tagHrefs, tagLabels, inclusiveLabel, dateLocale }: PostNodeProps) {
-  const ctx: CardContext = { strings, tagHrefs, tagLabels, inclusiveLabel, dateLocale };
+function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, inclusiveLabel, dateLocale }: PostNodeProps) {
+  const ctx: CardContext = { strings, inclusiveLabel, dateLocale };
   const d = new Date(post.pubDate);
   // One Intl call, so each language puts the day and month in its own order
   // ("Apr 19", "19 अप्रैल"). UTC, because a pubDate is a UTC midnight: a local
@@ -223,7 +219,8 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
         <a href={post.href} lang="en" hrefLang="en" className={`lp-cardTitle ${isRead ? 'lp-cardTitleRead' : ''}`} data-attr={`blog-card-${post.id}`}>
           {post.title}
         </a>
-        <p className="lp-cardDesc" lang="en">{post.description}</p>
+        {/* One of the two says what the lesson is about, never both. */}
+        {!post.covers?.length && <p className="lp-cardDesc" lang="en">{post.description}</p>}
         {/* What the lesson covers, so a reader can tell whether it is the one
             they want before opening it (council, Dec 6 2026): two phrases,
             the rest in a native fold. */}
@@ -237,15 +234,6 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
                 <ul lang="en">{post.covers.slice(2).map((c) => <li key={c}>{c}</li>)}</ul>
               </details>
             )}
-          </div>
-        )}
-        {post.tags.length > 0 && (
-          <div className="lp-cardTags">
-            {post.tags.slice(0, 3).map((tag) => (
-              <a key={tag} href={tagHrefs[tag]} className="lp-cardTag">
-                {tagLabels[tag] ?? tag}
-              </a>
-            ))}
           </div>
         )}
       </div>

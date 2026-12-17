@@ -91,7 +91,6 @@ export const multiCurrencyNetWorthEn = {
       freeTools: 'Free tools',
       this: 'Net worth calculator',
     },
-    eyebrow: 'Free tools',
     title: 'Net worth calculator, in one currency or several',
     /**
      * One string rather than a fragment per sentence: the lead is a paragraph of
@@ -588,7 +587,6 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'शुद्ध संपत्ति कैलकुलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'शुद्ध संपत्ति (Net\u00A0Worth) कैलकुलेटर, एक मुद्रा में या कई में',
     lead:
       "जो आपके पास है और जो आप पर बकाया है, उसे 38 में से किसी भी मुद्रा में दर्ज करें, और अपनी शुद्ध संपत्ति उस मुद्रा में देखें जिसमें आप खर्च करते हैं। आप जो लिखते हैं, वह आपके ब्राउज़र में ही रहता है।",
@@ -1031,7 +1029,6 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Calculadora de patrimonio neto',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Calculadora de patrimonio neto, en una moneda o en varias',
     lead:
       "Añade lo que tienes y lo que debes, en cualquiera de 38 monedas, y consulta tu patrimonio neto en la moneda en la que gastas. Lo que escribes se queda en tu navegador.",
@@ -1485,7 +1482,6 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Kalkulačka čistého jmění',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Kalkulačka čistého jmění, v jedné měně i ve více',
     lead:
       "Zadejte, co vlastníte a co dlužíte, v kterékoli z 38 měn, a uvidíte své čisté jmění v měně, ve které utrácíte. Co napíšete, zůstává ve vašem prohlížeči.",
@@ -1925,7 +1921,6 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       freeTools: 'मोफत साधने',
       this: 'निव्वळ संपत्ती कॅल्क्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'निव्वळ संपत्ती (Net Worth) कॅल्क्युलेटर, एका किंवा अनेक चलनांमध्ये',
     lead: "तुमच्याकडे काय आहे आणि तुमची देणी काय आहेत ते 38 पैकी कोणत्याही चलनात भरा, आणि तुम्ही ज्या चलनात खर्च करता त्यात तुमची निव्वळ संपत्ती पाहा. तुम्ही जे लिहिता ते तुमच्या ब्राउझरमध्येच राहते.",
     useCases: [

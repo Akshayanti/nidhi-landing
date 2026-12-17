@@ -122,7 +122,6 @@
   background: var(--color-bg-white);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
-  border-left: 3px solid var(--color-border-light);
   box-shadow: var(--shadow-sm);
   transition: box-shadow var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
   position: relative;
@@ -235,36 +234,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.lp-cardTags {
-  display: flex;
-  gap: var(--space-1);
-  flex-wrap: wrap;
-}
-
-.lp-cardTag {
-  /* `<a>` rendering of what used to be a `<button>`: same visual,
-     plus the anchor-specific resets (no underline, inherited
-     display) so crawlers see a real link without UI regressions. */
-  display: inline-block;
-  font-size: var(--text-caption);
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--color-border-light);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
-  font-family: var(--font-body);
-  line-height: 1.4;
-  text-decoration: none;
-}
-
-.lp-cardTag:hover {
-  background: var(--color-deep-blue-light);
-  color: white;
-  border-color: var(--color-deep-blue);
 }
 
 .lp-readToggle {
@@ -417,15 +386,13 @@
   }
 
   .lp-levelPage .lp-cardDate,
-  .lp-levelPage .lp-cardDesc,
-  .lp-levelPage .lp-cardTags { display: none; }
+  .lp-levelPage .lp-cardDesc { display: none; }
 }
 
 /* Reduced motion: learning path */
 @media (prefers-reduced-motion: reduce) {
   .lp-nodeCard,
   .lp-nodeDot,
-  .lp-cardTag,
   .lp-cardTitle,
   .lp-readToggle {
     transition: none;
@@ -436,7 +403,6 @@
 @media (width < 640px) {
   .lp-startHereLabel,
   .lp-cardReadingTime,
-  .lp-cardTag,
   .lp-newLabel {
     font-size: var(--text-caption) !important;
   }
@@ -450,7 +416,6 @@
     font-size: var(--text-ui) !important;
   }
 
-  .lp-cardTag,
   .lp-cardTitle {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
@@ -1364,7 +1329,6 @@
   min-width: 0;
   padding: var(--space-4);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--lc);
   border-radius: 12px;
   background: var(--color-bg-white);
 }

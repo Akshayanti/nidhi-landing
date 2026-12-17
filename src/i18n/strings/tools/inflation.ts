@@ -79,7 +79,6 @@ export const inflationEn = {
       freeTools: 'Free tools',
       this: 'Inflation calculator',
     },
-    eyebrow: 'Free tools',
     title: 'Inflation calculator: what money buys over time',
     /**
      * Three parts: phones show the first and the last (`toolp-wideOnly` hides
@@ -496,7 +495,6 @@ export const inflationHi: typeof inflationEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'महँगाई कैलकुलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'महँगाई कैलकुलेटर: समय के साथ पैसे से कितना ख़रीदा जा सकता है',
     lead: {
       before: 'देखें कि सालों में महँगाई किसी रकम पर क्या असर डालती है',
@@ -849,7 +847,6 @@ export const inflationEs: typeof inflationEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Calculadora de inflación',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Calculadora de inflación: qué compra el dinero con el tiempo',
     lead: {
       before: 'Mira qué le hace la inflación a una cantidad con los años',
@@ -1205,7 +1202,6 @@ export const inflationCs: typeof inflationEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Inflační kalkulačka',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Inflační kalkulačka: co si za peníze koupíte v průběhu času',
     lead: {
       before: 'Podívejte se, co inflace s částkou udělá v průběhu let',
@@ -1553,7 +1549,6 @@ export const inflationMr: typeof inflationEn = {
       freeTools: 'मोफत साधने',
       this: 'महागाई कॅल्क्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'महागाई कॅल्क्युलेटर (Inflation Calculator): काळानुसार पैशात काय मिळते',
     lead: {
       before: 'वर्षानुवर्षे महागाई एखाद्या रकमेचे काय करते ते पाहा',

@@ -47,12 +47,6 @@ const livePostTags = new Set(posts.flatMap((post) => post.tags));
 const situations = SITUATIONS.filter((tag) => livePostTags.has(tag));
 
 // Every tag a card on this page can show needs its own link.
-const tagHrefs: Record<string, string> = {};
-const tagLabels: Record<string, string> = {};
-for (const tag of islandPosts.flatMap((p) => p.tags)) {
-  tagHrefs[tag] = blogTagPath(locale, tag);
-  tagLabels[tag] = tagChipLabel(tag, learn.tags[tag]?.name, locale === DEFAULT_LOCALE);
-}
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -116,8 +110,6 @@ const breadcrumbSchema = {
           client:idle
           posts={islandPosts}
           strings={learn.island}
-          tagHrefs={tagHrefs}
-          tagLabels={tagLabels}
           inclusiveLabel={learn.levels['inclusive-finances'] ?? learn.levelFallback}
           dateLocale={DATE_LOCALE[locale]}
         />
@@ -169,7 +161,6 @@ const breadcrumbSchema = {
     color: var(--color-text-secondary);
     line-height: 1.5;
     padding: var(--space-3) var(--space-4);
-    border-left: 3px solid var(--level-inclusive-finances);
     background: color-mix(in srgb, var(--level-inclusive-finances) 6%, var(--color-bg-white));
     border-radius: var(--radius-sm);
     margin: var(--space-4) 0 0;

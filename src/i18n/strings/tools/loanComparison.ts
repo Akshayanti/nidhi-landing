@@ -89,7 +89,6 @@ export const loanComparisonEn = {
       freeTools: 'Free tools',
       this: 'Loan comparison',
     },
-    eyebrow: 'Free tools',
     /** Split around the `<span class="lc-wideOnly">`, which phones hide. */
     title: {
       lead: 'Loan comparison',
@@ -873,7 +872,6 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'लोन की तुलना',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: {
       lead: 'लोन की तुलना',
       wide: ': लोन के ऑफ़र साथ-साथ रखकर देखें',
@@ -1555,7 +1553,6 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Comparador de préstamos',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: {
       lead: 'Comparador de préstamos',
       wide: ': compara ofertas de préstamo lado a lado',
@@ -2236,7 +2233,6 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Srovnání úvěrů',
     },
-    eyebrow: 'Nástroje zdarma',
     title: {
       lead: 'Srovnání úvěrů',
       wide: ': porovnejte nabídky úvěrů vedle sebe',
@@ -2900,7 +2896,6 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       freeTools: 'मोफत साधने',
       this: 'कर्जांची तुलना',
     },
-    eyebrow: 'मोफत साधने',
     title: {
       lead: 'कर्जांची तुलना',
       wide: ': कर्जाच्या ऑफरची शेजारी शेजारी तुलना करा',

@@ -42,12 +42,13 @@ export async function getStaticPaths() {
    *    against the rest of the published corpus. Score = number of
    *    shared tags, tie-break by closest pubDate (most recent first
    *    among same-score matches that are still backward-only).
-   *  - Result is always ≤ 3, deduped by slug.
+   *  - Result is always ≤ 3, deduped by slug, without the lessons `beside`
+   *    this one, which its end already offers first.
    */
   type Pub = (typeof posts)[number];
-  function pickRelated(current: Pub): Pub[] {
+  function pickRelated(current: Pub, beside: ReadonlyArray<Pub | null>): Pub[] {
     const picked: Pub[] = [];
-    const seen = new Set<string>([current.data.slug]);
+    const seen = new Set<string>([current, ...beside].flatMap((p) => (p ? [p.data.slug] : [])));
     const cap = 3;
 
     const declared = current.data.relatedSlugs ?? [];
@@ -110,7 +111,8 @@ export async function getStaticPaths() {
       : null;
     const prevPost = index > 0 ? posts[index - 1] : null;
     const nextPost = index < posts.length - 1 ? posts[index + 1] : null;
-    const relatedPosts = pickRelated(post).map((p) => ({
+    // The lessons before and after are offered right after the text: not twice.
+    const relatedPosts = pickRelated(post, [prevPost, nextPost]).map((p) => ({
       slug: p.data.slug,
       title: p.data.title,
       description: p.data.description,

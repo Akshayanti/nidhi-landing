@@ -582,7 +582,6 @@ export const cs: Dict = {
       home: 'Domů',
       this: 'Nástroje zdarma',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Nástroje pro osobní finance zdarma, které běží ve vašem prohlížeči.',
     lead: 'Nepotřebujete registraci ani účet. Každá kalkulačka níže běží celá ve vašem prohlížeči, takže co napíšete, zůstává ve vašem zařízení. Kde je potřeba převod měn, používají nástroje nejnovější oficiální směnné kurzy.',
     planner: { text: "Každý nástroj odpovídá na jednu otázku. Plánovač vzniká proto, aby držel celý obraz pohromadě. Kdo se zapojí do bety, má jeho placené funkce 12 měsíců po spuštění zdarma.", link: "Jak funguje beta plánovače" },
@@ -1200,7 +1199,7 @@ export const cs: Dict = {
     },
     helpCard: {
       eyebrow: 'Hledám dobrovolnou pomoc',
-      heading: 'Pomozte s překladem nidhi.',
+      heading: 'Pomozte s překladem nidhi',
       body: 'Rozhraní je přeložené do pěti jazyků s pomocí AI. Zkontrolujte překlad nebo pomozte přeložit lekce, které jsou zatím jen v angličtině.',
       link: 'Zjistit více',
     },

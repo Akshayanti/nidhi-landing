@@ -84,7 +84,6 @@ export const monteCarloEn = {
       freeTools: 'Free tools',
       this: 'Monte Carlo simulator',
     },
-    eyebrow: 'Free tools',
     title: 'Monte Carlo simulator: the spread, not the single line',
     /**
      * Three parts, because phones show the first and the last and hide the
@@ -507,7 +506,6 @@ export const monteCarloHi: typeof monteCarloEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'मोंटे कार्लो सिम्युलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'मोंटे कार्लो सिम्युलेटर: एक सीधी लकीर नहीं, पूरा फैलाव',
     lead: {
       before: 'अपनी बचत को हज़ारों बार आगे चलाकर देखें',
@@ -855,7 +853,6 @@ export const monteCarloEs: typeof monteCarloEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Simulador Monte Carlo',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Simulador Monte Carlo: el abanico, no una sola línea',
     lead: {
       before: 'Proyecta tus ahorros hacia el futuro miles de veces',
@@ -1205,7 +1202,6 @@ export const monteCarloCs: typeof monteCarloEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Simulátor Monte Carlo',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Simulátor Monte Carlo: rozpětí, ne jedna čára',
     lead: {
       before: 'Nasimulujte budoucí vývoj svých úspor v tisících variant',
@@ -1547,7 +1543,6 @@ export const monteCarloMr: typeof monteCarloEn = {
       freeTools: 'मोफत साधने',
       this: 'मॉन्टे कार्लो सिम्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'मॉन्टे कार्लो सिम्युलेटर: एका रेषेऐवजी संपूर्ण पल्ला',
     lead: {
       before: 'तुमची बचत हजारो वेळा पुढे नेऊन पाहा',

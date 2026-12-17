@@ -5,7 +5,6 @@ import BaseLayout from './BaseLayout.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import type { CollectionEntry } from 'astro:content';
 import SubscribeSection from '../components/SubscribeSection.astro';
-import WaitlistSection from '../components/WaitlistSection.astro';
 import { LADDER_LEVELS } from '../utils/home/startingPoints';
 import LocalRules from '../components/LocalRules.astro';
 import type { LocalRuleArea } from '../utils/localRules';
@@ -314,13 +313,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             </details>
           </section>
         )}
-        {tags.length > 0 && (
-          <div class="post-tags">
-            {tags.map((tag) => (
-              <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
-            ))}
-          </div>
-        )}
       </header>
 
       {regulatoryNote === 'caution' && (
@@ -457,6 +449,28 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         <LocalRules areas={localRules} />
 
         {/*
+          One next step, straight after the lesson (owner, Dec 17 2026): the
+          next lesson is the main button, and everything else on the page
+          follows it. On a phone it used to sit four screens further down.
+        */}
+        {(prevSlug || nextSlug || seriesPosition) && (
+          <nav class="post-next" aria-label="Next and previous lesson">
+            {nextSlug && nextTitle && (
+              <a class="btn btn--primary post-next-main" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">Next lesson: {nextTitle}</a>
+            )}
+            {seriesPosition && levelLabel && (
+              <p class="post-next-place">
+                This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
+                <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
+              </p>
+            )}
+            {prevSlug && prevTitle && (
+              <p class="post-next-place">Previous lesson: <a href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">{prevTitle}</a></p>
+            )}
+          </nav>
+        )}
+
+        {/*
           Learn, Understand, Apply: placed straight after the article so a
           reader who just learned the idea can try it on their own numbers.
           The middle step appears when the lesson names its `idea`.
@@ -528,7 +542,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                   {/* The word joiner keeps the arrow on the title's last line. */}
                   <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}&#x2060;<span class="ref-external" aria-hidden="true">↗</span><span class="ref-new-tab"> (opens in a new tab)</span></a>
                   {ref.author && <span class="ref-author"> by {ref.author}</span>}
-                  <span class="ref-type">{ref.type}</span>
+                  <span class="ref-type">{/wikipedia\.org\//.test(ref.url) ? 'reference' : ref.type}</span>
                 </li>
               ))}
             </ul>
@@ -545,30 +559,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         <p class="lesson-print-foot">
           {title}. From nidhi.today/blog/{slug}/. Published {dateStr}.{changedSince && ` Updated ${formatEnglishDate(changedSince)}.`} <span data-print-saved></span> Lessons can change: the latest version and any corrections are at this address.
         </p>
-
-        {seriesPosition && levelLabel && (
-          <p class="post-series-foot">
-            You are on lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
-            <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
-          </p>
-        )}
-
-        {(prevSlug || nextSlug) && (
-          <nav class="post-nav" aria-label="Adjacent posts">
-            {prevSlug && prevTitle && (
-              <a class="post-nav-link post-nav-prev" href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">
-                <span class="post-nav-direction">Previous</span>
-                <span class="post-nav-title">{prevTitle}</span>
-              </a>
-            )}
-            {nextSlug && nextTitle && (
-              <a class="post-nav-link post-nav-next" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">
-                <span class="post-nav-direction">Next</span>
-                <span class="post-nav-title">{nextTitle}</span>
-              </a>
-            )}
-          </nav>
-        )}
 
         {relatedPosts.length > 0 && (
           <aside class="post-related" aria-labelledby="post-related-h">
@@ -588,10 +578,14 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           </aside>
         )}
 
-        {/* The planner waitlist, the same box as the home page and the tools. Lessons are English. */}
-        <div class="post-waitlist">
-          <WaitlistSection locale={DEFAULT_LOCALE} />
-        </div>
+        {tags.length > 0 && (
+          <p class="post-tags">
+            Topics:
+            {tags.map((tag) => (
+              <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
+            ))}
+          </p>
+        )}
 
         <SubscribeSection variant="full" />
       </div>
@@ -668,14 +662,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   /* The way to the Hindi learning path, in the same row as the lesson's other
      meta. Sized and coloured like the series link beside it. */
-  .post-series-foot {
-    margin-top: var(--space-10);
-    margin-bottom: 0;
-    font-size: var(--text-small);
-    color: var(--color-text-secondary);
-  }
-
-  .post-series-foot + .post-nav { margin-top: var(--space-4); }
 
   .post-reading-time {
     font-size: var(--text-caption);
@@ -740,7 +726,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-size: var(--title-page);
     color: var(--color-deep-blue);
     margin-bottom: var(--space-4);
-    letter-spacing: -0.02em;
   }
 
   .post-tldr {
@@ -854,7 +839,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-4) var(--space-4) var(--space-3);
     background: var(--color-bg-white);
     border: 1px solid var(--color-link-edge);
-    border-left: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-md);
     box-shadow: 0 1px 3px color-mix(in srgb, var(--color-deep-blue) 12%, transparent);
   }
@@ -1003,8 +987,12 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-tags {
     display: flex;
+    align-items: center;
     gap: var(--space-2);
     flex-wrap: wrap;
+    margin: var(--space-8) 0 0;
+    font-size: var(--text-small);
+    color: var(--color-text-secondary);
   }
 
   .post-tag {
@@ -1042,7 +1030,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-5) var(--space-6);
     background: var(--color-bg);
     border: 1px solid var(--color-border-light);
-    border-left: 4px solid var(--color-teal);
     border-radius: var(--radius-md);
   }
 
@@ -1248,55 +1235,29 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-muted);
   }
 
-  /* Post navigation */
-  .post-nav {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-top: var(--space-10);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border-light);
+  /* The next step, right after the lesson */
+  .post-next {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    margin: var(--space-8) 0;
   }
 
-  .post-nav-link {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-decoration: none;
-    max-width: 45%;
-    transition: color var(--motion-standard) var(--motion-ease);
+  .post-next-main {
+    max-width: 100%;
+    text-align: start;
+    text-wrap: balance;
   }
 
-  .post-nav-next {
-    text-align: right;
-    margin-left: auto;
-  }
-
-  .post-nav-direction {
-    font-family: var(--font-heading);
-    font-size: var(--text-caption);
-    color: var(--color-text-muted);
-  }
-
-  .post-nav-title {
-    font-weight: 500;
+  .post-next-place {
+    margin: 0;
     font-size: var(--text-small);
-    color: var(--color-deep-blue);
-    line-height: 1.35;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
   }
 
-  .post-nav-link:hover .post-nav-title {
-    color: var(--color-teal-text);
-  }
-
-  @media (max-width: 480px) {
-    .post-nav { flex-direction: column; gap: var(--space-3); }
-    .post-nav-link { max-width: 100%; }
-    .post-nav-next { text-align: left; }
-  }
-
-  /* "Keep reading" block. Sits between the prev/next pager and the
-     subscribe CTA. Card visuals mirror the related-reads pattern on the
+  /* "Keep reading" block. Sits between the share buttons and the
+     newsletter form. Card visuals mirror the related-reads pattern on the
      multi-currency tool and the new tag hub page so the affordance reads
      consistently across the site. */
   .post-related {
@@ -1614,8 +1575,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     .reading-progress,
     .post-tags,
     .post-tool,
-    .post-series-foot,
-    .post-nav,
+    .post-next,
     .post-related {
       display: none;
     }
@@ -1642,10 +1602,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     width: 0%;
     transition: width 0.1s linear;
   }
-  /* The planner box as wide as the newsletter panel under it, so the two
-     asks at the end of a lesson line up and differ only in look (owner, Nov
-     29 2026). */
-  .post-waitlist :global(.waitlist-box) { max-width: none; }
 </style>
 
 <script is:inline>

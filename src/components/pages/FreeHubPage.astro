@@ -142,7 +142,6 @@ const collectionPageSchema = {
     </nav>
 
     <header class="ft-pageHeader">
-      <p class="eyebrow ft-eyebrow">{hub.eyebrow}</p>
       <h1 class="ft-pageTitle">{hub.title}</h1>
       <p class="ft-pageLead">{hub.lead}</p>
     </header>
@@ -289,15 +288,12 @@ const collectionPageSchema = {
     text-align: center;
   }
 
-  .ft-eyebrow {
-    margin: 0 0 var(--space-2);
-  }
 
   .ft-pageTitle {
     font-family: var(--font-heading);
     font-size: var(--title-hub);
     line-height: var(--leading-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-hub);
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-3);
     font-weight: 700;
@@ -423,7 +419,6 @@ const collectionPageSchema = {
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-4);
     font-weight: 700;
-    letter-spacing: -0.01em;
   }
 
   .ft-howList {

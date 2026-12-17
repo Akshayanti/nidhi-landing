@@ -734,8 +734,7 @@ export const en = {
       home: 'Home',
       this: 'Free tools',
     },
-    eyebrow: 'Free tools',
-    title: 'Free personal finance tools that run in your browser.',
+    title: 'Free personal finance tools that run in your browser',
     lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
     /** Under the tool cards: the planner, with a link to /beta/. */
     planner: { text: "Each tool answers one question. The planner is being built to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
@@ -1405,7 +1404,7 @@ export const en = {
      */
     volunteers: { text: 'Fluent in another language?', link: 'Help translate nidhi' },
     hero: {
-      heading: 'Understand your money, one step at a time.',
+      heading: 'Understand your money, one step at a time',
       lead: 'Read a short lesson. Try it on your own numbers with a free tool. Soon, see the whole picture in the planner.',
       /** Jumps to the planner section; the page adds the arrow. */
       plannerLink: 'See the planner',
@@ -1490,7 +1489,7 @@ export const en = {
     /** The card beside the founder's note, while the call for translators runs. */
     helpCard: {
       eyebrow: 'Volunteers wanted',
-      heading: 'Help translate nidhi.',
+      heading: 'Help translate nidhi',
       /** Names the number of languages in words; the page fails the build if LOCALES no longer has five. */
       body: 'The interface is in five languages, translated with AI help. Check a translation, or help translate the English-only lessons.',
       link: 'Learn more',

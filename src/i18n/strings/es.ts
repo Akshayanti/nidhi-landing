@@ -612,8 +612,7 @@ export const es: Dict = {
       home: 'Inicio',
       this: 'Herramientas gratuitas',
     },
-    eyebrow: 'Herramientas gratuitas',
-    title: 'Herramientas gratuitas de finanzas personales que funcionan en tu navegador.',
+    title: 'Herramientas gratuitas de finanzas personales que funcionan en tu navegador',
     lead: 'No hace falta registro ni cuenta. Cada calculadora de esta página funciona por completo en tu navegador, así que lo que escribes se queda en tu dispositivo. Cuando hace falta convertir monedas, las herramientas usan tipos de cambio oficiales actualizados.',
     planner: { text: "Cada herramienta responde a una pregunta. El planificador se está construyendo para reunir la situación completa. Quienes prueben la beta reciben sus funciones de pago gratis durante 12 meses tras el lanzamiento.", link: "Cómo funciona la beta del planificador" },
     tools: {
@@ -1179,7 +1178,7 @@ export const es: Dict = {
      */
     volunteers: { text: '¿Hablas bien otro idioma?', link: 'Ayuda a traducir nidhi' },
     hero: {
-      heading: 'Entiende tu dinero, paso a paso.',
+      heading: 'Entiende tu dinero, paso a paso',
       lead: 'Lee una lección breve. Pruébala con tus propias cifras en una herramienta gratuita. Pronto podrás ver el panorama completo en el planificador.',
       /** Jumps to the planner section; the page adds the arrow. */
       plannerLink: 'Ver el planificador',
@@ -1243,7 +1242,7 @@ export const es: Dict = {
     },
     helpCard: {
       eyebrow: 'Se busca ayuda voluntaria',
-      heading: 'Ayuda a traducir nidhi.',
+      heading: 'Ayuda a traducir nidhi',
       body: 'La interfaz está en cinco idiomas, traducida con ayuda de IA. Revisa una traducción o ayuda a traducir las lecciones que solo están en inglés.',
       link: 'Más información',
     },
