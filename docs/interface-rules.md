@@ -27,7 +27,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Tighter letter spacing only on titles over 32 px, and never in Devanagari.
 - Text longer than two lines starts at the left, not centred.
 - Fixed-width type is for code and short machine strings such as verification codes, never for amounts.
-- Red is kept for errors. A cost, a loss or an increase is ordinary text, with a sign or words that say what it is.
+- Red is kept for errors and for buttons that delete for good. A cost, a loss or an increase is ordinary text, with a sign or words that say what it is. Chart series and lesson levels keep their palette colours.
 
 ## Space and shape
 
@@ -63,7 +63,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Every field has a label that stays in view. A placeholder never repeats the label.
 - An error stands beside its field, says what to do, and keeps what was typed.
 - An error marks only the field at fault. When several fields cause it together, the message names them; when none is at fault, it stands by the result or the action that failed.
-- A field for a person's own figure starts empty. Where a tool opens with a worked example instead, it says so in words.
+- A field for a person's own figure starts empty, or shows what they recorded before, never a figure chosen for them. Where a tool opens with a worked example instead, it says so in words.
 - One way of marking fields in each form: the fewer ones are marked, in words ("optional") or with the form's explained asterisk, never both. A field's width hints at what goes in it.
 - Nothing is chosen for a person when the choice is about their privacy or money: sharing asks "full" or "amounts hidden" first.
 - An empty screen says what will be here and offers one next step.
