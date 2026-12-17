@@ -608,7 +608,7 @@
    Card structure
    --------------------------------------------------------------------------- */
 
-/* Required-field marker. Tiny red asterisk beside the label of a
+/* Required-field marker. Tiny asterisk beside the label of a
    required input. Hidden from screen readers via aria-hidden in JSX;
    the input itself carries aria-required="true". */
 .lc-required {
