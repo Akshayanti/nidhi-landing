@@ -2441,7 +2441,7 @@ summary:focus-visible {
    or hidden. */
 :where(
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
-  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .post-howto-line a, .section-foot a, .if-situations a
+  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
 ) { display: inline-block; }
 :root .crumbs a { min-width: 44px; }
 
