@@ -253,6 +253,19 @@ describe('the net worth calculator on its page', () => {
     assert.ok(undo() === null);
   });
 
+  it('keeps what the other rows\' boxes say, through a removal and its Undo', () => {
+    mount();
+    const said = (n: number) => Array.from({ length: n }, (_, i) => valueBox(i + 1).value);
+    fireEvent.click(addButton());
+    fireEvent.click(addButton());
+    ['10x', '11x', '12x'].forEach((value, i) => fillRow(i + 1, { value }));
+    fireEvent.click(removeButtons()[0]);
+    assert.deepEqual(said(2), ['11x', '12x']);
+    fillRow(1, { value: '13x' });
+    fireEvent.click(document.querySelector('.mcnw-undoRow button')!);
+    assert.deepEqual(said(3), ['10x', '13x', '12x']);
+  });
+
   it('a copy answered after the other kind was chosen shows no link and says nothing', async () => {
     mount();
     fillRow(1, { name: 'Home Alpha', value: '2000' });

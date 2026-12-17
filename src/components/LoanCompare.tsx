@@ -1231,6 +1231,9 @@ function usePhone(): boolean {
 
 // ---- Main component --------------------------------------------------------
 
+/** An offer's card, for the focus and for the words in its boxes. */
+const offerCard = (index: number) => document.getElementById(`lc-vendor-card-${index}`);
+
 /**
  * `defaultCurrency` is the page's starting currency (TOOL_DEFAULT_CURRENCY in
  * src/utils/shared/toolState.ts, chosen by the page component for its
@@ -1382,7 +1385,7 @@ export default function LoanCompare({
   }, []);
 
   const focusOffer = (index: number) => {
-    const card = document.getElementById(`lc-vendor-card-${index}`);
+    const card = offerCard(index);
     focusEntry(card?.querySelector<HTMLElement>('h3'), card?.querySelector<HTMLElement>('input'));
   };
 
@@ -1408,8 +1411,9 @@ export default function LoanCompare({
     if (vendors.length <= MIN_VENDORS) return;
     const removedLabel = VENDOR_LABELS[index];
     const slot = onPhone() ? Math.min(index, vendors.length - 2) : index;
-    const typed = typedIn(document.getElementById(`lc-vendor-card-${index}`));
-    setRemoved((last) => ({ entry: vendors[index], typed, index, slot, n: (last?.n ?? 0) + 1 }));
+    const typed = vendors.map((_, i) => typedIn(offerCard(i)));
+    putBack(offerCard, typed.filter((_, i) => i !== index));
+    setRemoved((last) => ({ entry: vendors[index], typed: typed[index], index, slot, n: (last?.n ?? 0) + 1 }));
     setVendors((prev) => prev.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
@@ -1421,14 +1425,15 @@ export default function LoanCompare({
       vendor: removedLabel,
       count: vendors.length - 1,
     });
-  }, [vendors]);
+  }, [vendors, putBack]);
 
   // Puts the offer back where it was; what was changed in the others since stays.
   const undoRemove = ({ entry, typed, index }: Removed<VendorInput>) => {
     setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
     setActiveVendor(index);
     setRemoved(null);
-    putBack(() => document.getElementById(`lc-vendor-card-${index}`), typed);
+    const others = vendors.map((_, i) => typedIn(offerCard(i)));
+    putBack(offerCard, [...others.slice(0, index), typed, ...others.slice(index)]);
     afterDraw(() => focusOffer(index));
   };
 
@@ -1580,13 +1585,13 @@ export default function LoanCompare({
     track('free_loan_comparison_reset');
     // A removed offer goes with everything else, also when the rest is the example.
     setRemoved(null);
+    setActiveVendor(0);
     // Nothing to clear: Undo after an earlier Reset stays.
     if (pristine) return;
     const blank = defaultGlobalState(defaultCurrency);
     resetUndo.keep({ vendors, globalState, activeVendor }, [DEFAULT_VENDORS, blank]);
     setVendors(DEFAULT_VENDORS);
     setGlobalState(blank);
-    setActiveVendor(0);
   };
   // In the removed card's own place, so the cards after it stay where they are
   // and the page does not move under the reader.

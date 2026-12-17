@@ -379,8 +379,9 @@ export default function MultiCurrencyNetWorth({
   const [removed, setRemoved] = useState<Removed<AssetRow> | null>(null);
   const afterDraw = useAfterDraw();
   const rootRef = useRef<HTMLDivElement>(null);
+  const rowAt = useCallback((index: number) => rootRef.current?.querySelectorAll<HTMLElement>('.mcnw-assetRow')[index], []);
   const focusRow = (index: number) => {
-    const row = rootRef.current?.querySelectorAll<HTMLElement>('.mcnw-assetRow')[index];
+    const row = rowAt(index);
     focusEntry(row, row?.querySelector('input'));
   };
   useLayoutEffect(() => { rowCount.current = rows.length; }, [rows.length]);
@@ -408,17 +409,19 @@ export default function MultiCurrencyNetWorth({
     if (rows.length <= 1) return;
     // Stryker disable next-line StringLiteral: equivalent. endsSharedView (url.ts) treats every string alike: it asks only whether the edit is a string.
     if (endsSharedView(sharedRedacted, 'remove')) leaveSharedView();
-    const typed = typedIn(rootRef.current?.querySelectorAll('.mcnw-assetRow')[index]);
-    setRemoved((last) => ({ entry: rows[index], typed, index, n: (last?.n ?? 0) + 1 }));
+    const typed = rows.map((_, i) => typedIn(rowAt(i)));
+    putBack(rowAt, typed.filter((_, i) => i !== index));
+    setRemoved((last) => ({ entry: rows[index], typed: typed[index], index, n: (last?.n ?? 0) + 1 }));
     setRows((prev) => prev.filter((_, i) => i !== index));
     track('free_multi_currency_net_worth_asset_removed', { count: rows.length - 1 });
-  }, [rows, sharedRedacted, leaveSharedView]);
+  }, [rows, sharedRedacted, leaveSharedView, putBack, rowAt]);
 
   // Puts the row back where it was; what was changed in the others since stays.
   const undoRemove = ({ entry, typed, index }: Removed<AssetRow>) => {
     setRows((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
     setRemoved(null);
-    putBack(() => rootRef.current?.querySelectorAll('.mcnw-assetRow')[index], typed);
+    const others = rows.map((_, i) => typedIn(rowAt(i)));
+    putBack(rowAt, [...others.slice(0, index), typed, ...others.slice(index)]);
     afterDraw(() => focusRow(index));
   };
 

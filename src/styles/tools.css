@@ -5805,7 +5805,7 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 /* The reading measure in the tools (#1017): notes, answers and methods ran to
    94 to 112 characters a line on a laptop. */
 :is(.toolp-faqA, .toolp-faqA p, .mcs-hint, .mcs-note, .ifc-hint, .ifc-note, .ifc-method p, .ifc-method li, .iop-note, .mcnw-disclaimer, .lc-disclaimer, .lc-method p, .lc-method li) {
-  max-width: 38rem; /* about 75 characters of small text */
+  max-width: 58ch; /* as the reading pages whose text is set smaller */
 }
 .mcnw-modalAssetTable .is-num { text-align: right; font-variant-numeric: tabular-nums; }
 

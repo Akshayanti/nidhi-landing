@@ -83,24 +83,34 @@ export function useLetGoOnLeave(letGo: () => void): void {
   useLayoutEffect(() => { latest.current = letGo; });
   useEffect(() => {
     const leave = () => flushSync(() => latest.current());
+    // Shown again too, in case a browser kept the page as it was before.
+    const back = (e: PageTransitionEvent) => { if (e.persisted) leave(); };
     window.addEventListener('pagehide', leave);
-    return () => window.removeEventListener('pagehide', leave);
+    window.addEventListener('pageshow', back);
+    return () => {
+      window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', back);
+    };
   }, []);
 }
 
 /**
- * Puts typed words back after the draw that brings their boxes back. After the
- * boxes' own effects, which show the plain number: a parent's effect runs after
- * its children's.
+ * Puts typed words back after the draw that moves or brings back their boxes.
+ * After the boxes' own effects, which show the plain number: a parent's effect
+ * runs after its children's.
+ *
+ * Entries are drawn by their place, so a removal or its Undo hands every box
+ * after it to another entry: the words of all of them are given, in the order
+ * the entries will then stand.
  */
-export function useRetype(): (root: () => Element | null | undefined, typed: readonly Typed[]) => void {
+export function useRetype(): (entry: (index: number) => Element | null | undefined, typed: ReadonlyArray<readonly Typed[]>) => void {
   const next = useRef<(() => void) | null>(null);
   useEffect(() => {
     const run = next.current;
     next.current = null;
     run?.();
   });
-  return useCallback((root, typed) => { next.current = () => retype(root(), typed); }, []);
+  return useCallback((entry, typed) => { next.current = () => typed.forEach((words, i) => retype(entry(i), words)); }, []);
 }
 
 /**
@@ -151,7 +161,7 @@ export function useResetUndo<T>(now: readonly unknown[], words: ResetWords, rest
   const root = () => button.current?.closest('[data-tool-root]');
   const undo = (was: T, typed: readonly Typed[]) => {
     restore(was);
-    putBack(root, typed);
+    putBack(root, [typed]);
     setKept(null);
     setNotice((last) => ({ text: words.undone, n: last.n + 1 }));
     afterDraw(() => button.current?.focus());

@@ -12,7 +12,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 ## Text and colour
 
 - All text is 8:1 or more against the surface it stands on, in light and dark, small print and placeholder text included. Lines and edges of controls are 3:1 or more.
-- Teal for words is darker in light mode (`#004D40`) and paler in dark (`#90D8D0`) than teal for lines, icons and charts. Errors take the palette's red (`#991100`, `#FF9E80`), with words, never colour alone. Error text stands on the card or the page, where it is 8.2:1 or more, not on the second surface. Text on a teal fill: the fill is the teal for words.
+- Teal for words is darker in light mode (`#004D40`) and paler in dark (`#90D8D0`) than teal for lines, icons and charts. Errors take the palette's red (`#991100`, `#FF9E80`), with words, never colour alone. Error text stands on the card or the page, where it is 8.2:1 or more, not on the second surface. On the blue callout, where no red reaches 8:1, an error is white and semibold. Text on a teal fill: the fill is the teal for words.
 - Greys, edges and shadows carry a little blue. No pure grey surface, no pure white on pure black.
 - The palette's colours are promised 8:1 on the card. On the second surface, use the text colours only.
 - On a coloured background, text is a slightly tinted white or ink, not a faded one: never lower text with opacity.

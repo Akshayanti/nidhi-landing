@@ -166,6 +166,17 @@ describe('the loan comparison: Undo after an offer is removed (#1018)', () => {
     assert.equal(amount().value, '12x');
   });
 
+  it('keeps what the other offers\' boxes say, through the removal and its Undo', () => {
+    three();
+    const said = () => cards().map((card) => box(card, c.principal).value);
+    ['10x', '11x', '12x'].forEach((value, i) => type(i, c.principal, value));
+    remove(0);
+    assert.deepEqual(said(), ['11x', '12x']);
+    type(0, c.principal, '13x');
+    fireEvent.click(undo()!);
+    assert.deepEqual(said(), ['10x', '13x', '12x']);
+  });
+
   it('goes when the page is left, and at Reset even when only the example is left', () => {
     mount();
     fireEvent.click(addCard()!);

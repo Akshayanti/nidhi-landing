@@ -424,6 +424,7 @@ export default function MonteCarloSimulator({
 
   function reset() {
     track('free_monte_carlo_reset');
+    setSettingsOpen(false);
     // Nothing to clear: the figures an earlier Reset kept stay.
     if (pristine) return;
     const start = defaultState(defaultCurrency);
@@ -432,7 +433,6 @@ export default function MonteCarloSimulator({
     setForm(blank);
     setSettled(start);
     setSettledForm(blank);
-    setSettingsOpen(false);
   }
 
   const toolReady = useToolReady();

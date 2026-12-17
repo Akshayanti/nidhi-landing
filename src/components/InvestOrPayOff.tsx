@@ -436,6 +436,7 @@ export default function InvestOrPayOff({
 
   function reset() {
     track('free_invest_or_pay_off_reset');
+    setMoreOpen(false);
     // Nothing to clear: the figures an earlier Reset kept stay.
     if (pristine) return;
     const blank = toForm(start, numberLocale);
@@ -443,7 +444,6 @@ export default function InvestOrPayOff({
     setForm(blank);
     setSettled(start);
     setSettledForm(blank);
-    setMoreOpen(false);
   }
 
   const toolReady = useToolReady();

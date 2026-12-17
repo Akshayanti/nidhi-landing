@@ -504,6 +504,7 @@ export default function InflationCalculator({
 
   function reset() {
     track('free_inflation_reset');
+    setHistoryOpen(false);
     // Nothing to clear: the figures an earlier Reset kept stay.
     if (pristine) return;
     const blank = toForm(start, numberLocale);
@@ -511,7 +512,6 @@ export default function InflationCalculator({
     setForm(blank);
     setSettled(start);
     setSettledForm(blank);
-    setHistoryOpen(false);
   }
 
   const toolReady = useToolReady();
