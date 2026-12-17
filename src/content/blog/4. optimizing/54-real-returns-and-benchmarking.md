@@ -90,7 +90,7 @@ Total growth mixes two different things: what you added and what the investments
   <text class="fig-title" x="360" y="42" text-anchor="middle">What actually made your portfolio grow</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle">The account balance rose; contributions did most of it.</text>
   <text class="fig-tick" x="200" y="110" text-anchor="middle">Statement view</text>
-  <rect x="150" y="120" width="100" height="180" class="fig-fill-success" opacity="0.55" />
+  <rect x="150" y="120" width="100" height="180" class="fig-fill-success fig-tint" />
   <text class="fig-label" x="200" y="215" text-anchor="middle">+€50,000</text>
   <text class="fig-quote-small" x="200" y="325" text-anchor="middle">All growth looks the same</text>
   <text class="fig-tick" x="480" y="110" text-anchor="middle">Honest view</text>

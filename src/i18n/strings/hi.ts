@@ -1127,6 +1127,12 @@ export const hi: Dict = {
    * path prefix deciding which block is shown, so the same two sets of strings
    * are on the page at once.
    */
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'इस पेज पर',
+    olderCorrections: 'पहले के सुधार ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'पेज नहीं मिला (404) | nidhi',
@@ -1147,7 +1153,7 @@ export const hi: Dict = {
     readers: '{n}+ पाठक नए पाठ ईमेल से पाते हैं।',
     emailLabel: 'ईमेल पता',
     button: 'सदस्यता लें',
-    privacyBefore: 'डबल ऑप्ट-इन। जब चाहें सदस्यता छोड़ें। ',
+    privacyBefore: 'डबल ऑप्ट-इन। ',
     privacyLink: 'प्राइवेसी नोटिस',
     privacyAfter: ' देखें।',
     rssFollow: 'RSS से फ़ॉलो करें',

@@ -950,6 +950,12 @@ export const mr: Dict = {
       breadcrumb: 'बदलांची नोंद',
     },
   },
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'या पानावर',
+    olderCorrections: 'आधीच्या दुरुस्त्या ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'पान सापडले नाही (404) | nidhi',
@@ -967,7 +973,7 @@ export const mr: Dict = {
     readers: '{n}+ वाचक नवे धडे ईमेलवर मिळवतात.',
     emailLabel: 'ईमेल पत्ता',
     button: 'सदस्य व्हा',
-    privacyBefore: 'दुहेरी पुष्टी. सदस्यत्व कधीही रद्द करा. ',
+    privacyBefore: 'दुहेरी पुष्टी. ',
     privacyLink: 'गोपनीयता सूचना',
     privacyAfter: '.',
     rssFollow: 'RSS ने फॉलो करा',

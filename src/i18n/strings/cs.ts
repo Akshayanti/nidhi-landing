@@ -1027,6 +1027,12 @@ export const cs: Dict = {
     },
   },
 
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'Na této stránce',
+    olderCorrections: 'Starší opravy ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'Stránka nenalezena (404) | nidhi',
@@ -1046,7 +1052,7 @@ export const cs: Dict = {
     readers: 'Nové lekce už e-mailem dostává {n}+ lidí.',
     emailLabel: 'E-mailová adresa',
     button: 'Odebírat',
-    privacyBefore: 'Dvojí potvrzení. Odhlásit se jde kdykoli. ',
+    privacyBefore: 'Dvojí potvrzení. ',
     privacyLink: 'Zásady ochrany soukromí',
     privacyAfter: '.',
     rssFollow: 'Sledovat přes RSS',

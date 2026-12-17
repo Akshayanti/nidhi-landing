@@ -242,13 +242,15 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             </span>
           )}
         </div>
-        {/* Shown, not swapped in quietly: what was wrong and what the lesson says now. */}
-        {corrections.map((c) => (
-          <p class="post-correction">
-            <strong>Corrected on <time datetime={c.date.toISOString()}>{formatEnglishDate(c.date)}</time>:</strong> {c.note}
-          </p>
-        ))}
         <h1 class="post-title">{title}</h1>
+        {/* Shown, not swapped in quietly: one line under the title, and what was
+            wrong and what the lesson says now behind it. */}
+        {corrections.length > 0 && (
+          <details class="post-corrections">
+            <summary class="disclosure">Corrected on {correctedOn.map((d, i) => <Fragment>{i > 0 && (i === correctedOn.length - 1 ? ' and ' : ', ')}<time datetime={d.toISOString()}>{formatEnglishDate(d)}</time></Fragment>)}</summary>
+            {corrections.map((c) => <p>{corrections.length > 1 && <strong>{formatEnglishDate(c.date)}: </strong>}{c.note}</p>)}
+          </details>
+        )}
         <div class="post-tldr">
           <span class="tldr-label">Summary</span>
           <ul class="post-tldr-list">{tldr.map((bullet) => <li>{bullet}</li>)}</ul>
@@ -357,7 +359,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                 var words = rows[r].cells[c].textContent.trim();
                 if (!words) continue;
                 filled++;
-                if (/\d/.test(words) && /^[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?$/.test(words)) figures++;
+                if (/\d/.test(words) && /^(?:(?:about|around|roughly|over|under|up to) )?[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?(?:\s?(?:to|[-\u2013])\s?[-+\u2212~\u2248]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3})?$/.test(words)) figures++;
               }
               // Rows named by a figure ("10" years) keep their column's name on a phone.
               if (c === 0 && figures > filled / 2) table.classList.add('stacks--figures');
@@ -692,19 +694,30 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-muted);
   }
 
-  .post-correction {
-    margin: var(--space-3) 0 0;
-    padding: 0.6rem 0.85rem;
+  .post-corrections {
+    margin: 0 0 var(--space-4);
     font-size: var(--text-small);
     line-height: 1.5;
     color: var(--color-text-secondary);
-    background: var(--color-bg);
-    border-inline-start: 3px solid var(--color-teal);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
 
-  .post-correction strong {
+  .post-corrections summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
     color: var(--color-text-primary);
+  }
+
+  .post-corrections p {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-2);
+  }
+
+  /* On paper the notes are always written out. */
+  @media print {
+    .post-corrections::details-content { content-visibility: visible; block-size: auto; }
   }
 
   /* Updated label sits next to the publish date when the post has a
@@ -730,7 +743,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-tldr {
     background: var(--color-border-light);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: var(--space-3) var(--space-5);
     margin-bottom: var(--space-4);
   }
@@ -839,7 +852,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-4) var(--space-4) var(--space-3);
     background: var(--color-bg-white);
     border: 1px solid var(--color-link-edge);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     box-shadow: 0 1px 3px color-mix(in srgb, var(--color-deep-blue) 12%, transparent);
   }
 
@@ -1030,7 +1043,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-5) var(--space-6);
     background: var(--color-bg);
     border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
 
 
@@ -1291,7 +1304,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-4) 40px var(--space-4) var(--space-4);
     background: var(--color-bg);
     border: 1px solid var(--color-link-edge);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
     transition: border-color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);

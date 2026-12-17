@@ -79,15 +79,15 @@ To stay invested, people commonly switch to a similar but not identical fund: a 
   <desc id="fig-harvest-desc">Three boxes arranged left to right with arrows between them. Box one: Identify (a position at a loss in a taxable account). Box two: Sell (realize the loss for tax purposes). Box three: Replace (reinvest immediately in a similar but not substantially identical position, avoiding the wash-sale window).</desc>
   <text class="fig-title" x="360" y="42" text-anchor="middle">The three-step harvest</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle">Market exposure preserved; tax benefit captured.</text>
-  <rect x="90" y="140" width="160" height="120" class="fig-fill-blue" opacity="0.4" rx="8" />
+  <rect x="90" y="140" width="160" height="120" class="fig-fill-blue fig-tint" rx="8" />
   <text class="fig-tick" x="170" y="180" text-anchor="middle">1. Identify</text>
   <text class="fig-quote-small" x="170" y="210" text-anchor="middle">Position at a loss</text>
   <text class="fig-quote-small" x="170" y="228" text-anchor="middle">in taxable account</text>
-  <rect x="280" y="140" width="160" height="120" class="fig-fill-warn" opacity="0.4" rx="8" />
+  <rect x="280" y="140" width="160" height="120" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="360" y="180" text-anchor="middle">2. Sell</text>
   <text class="fig-quote-small" x="360" y="210" text-anchor="middle">Realize loss for</text>
   <text class="fig-quote-small" x="360" y="228" text-anchor="middle">tax purposes</text>
-  <rect x="470" y="140" width="160" height="120" class="fig-fill-success" opacity="0.5" rx="8" />
+  <rect x="470" y="140" width="160" height="120" class="fig-fill-success fig-tint" rx="8" />
   <text class="fig-tick" x="550" y="180" text-anchor="middle">3. Replace</text>
   <text class="fig-quote-small" x="550" y="210" text-anchor="middle">Similar but not</text>
   <text class="fig-quote-small" x="550" y="228" text-anchor="middle">substantially identical</text>

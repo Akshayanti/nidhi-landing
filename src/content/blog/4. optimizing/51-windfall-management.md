@@ -86,22 +86,22 @@ The pause has an uncertain cost. Petra's €50,000 parked for 90 days at an illu
   <desc id="fig-windfall-desc">Four boxes arranged left to right with arrows between them. Box one: Park (30 to 90 days in a high-yield savings account). Box two: Plan (apply the standard priority sequence). Box three: Deploy (compare investing at once with investing in stages). Box four: Monitor (check for lifestyle inflation and concentration in the following months).</desc>
   <text class="fig-title" x="360" y="42" text-anchor="middle">Four steps for any windfall</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle">The framework absorbs time pressure and prevents concentration.</text>
-  <rect x="30" y="140" width="150" height="90" class="fig-fill-blue" opacity="0.3" rx="8" />
+  <rect x="30" y="140" width="150" height="90" class="fig-fill-blue fig-tint" rx="8" />
   <text class="fig-label" x="105" y="178" text-anchor="middle">1. Park</text>
   <text class="fig-sublabel" x="105" y="202" text-anchor="middle">30 to 90 days</text>
   <text class="fig-sublabel" x="105" y="219" text-anchor="middle">High-yield savings</text>
   <line x1="180" y1="185" x2="200" y2="185" class="fig-stroke-muted" stroke-width="2" />
-  <rect x="200" y="140" width="150" height="90" class="fig-fill-blue" opacity="0.45" rx="8" />
+  <rect x="200" y="140" width="150" height="90" class="fig-fill-blue fig-tint" rx="8" />
   <text class="fig-label" x="275" y="178" text-anchor="middle">2. Plan</text>
   <text class="fig-sublabel" x="275" y="202" text-anchor="middle">Priority sequence</text>
   <text class="fig-sublabel" x="275" y="219" text-anchor="middle">Write it down</text>
   <line x1="350" y1="185" x2="370" y2="185" class="fig-stroke-muted" stroke-width="2" />
-  <rect x="370" y="140" width="150" height="90" class="fig-fill-success" opacity="0.35" rx="8" />
+  <rect x="370" y="140" width="150" height="90" class="fig-fill-success fig-tint" rx="8" />
   <text class="fig-label" x="445" y="178" text-anchor="middle">3. Deploy</text>
   <text class="fig-sublabel" x="445" y="202" text-anchor="middle">Lump sum or staged</text>
   <text class="fig-sublabel" x="445" y="219" text-anchor="middle">DCA if needed</text>
   <line x1="520" y1="185" x2="540" y2="185" class="fig-stroke-muted" stroke-width="2" />
-  <rect x="540" y="140" width="150" height="90" class="fig-fill-success" opacity="0.5" rx="8" />
+  <rect x="540" y="140" width="150" height="90" class="fig-fill-success fig-tint" rx="8" />
   <text class="fig-label" x="615" y="178" text-anchor="middle">4. Monitor</text>
   <text class="fig-sublabel" x="615" y="202" text-anchor="middle">Lifestyle inflation</text>
   <text class="fig-sublabel" x="615" y="219" text-anchor="middle">Concentration drift</text>

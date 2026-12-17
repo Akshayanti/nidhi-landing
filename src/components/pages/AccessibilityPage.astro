@@ -90,8 +90,8 @@ const breadcrumbSchema = {
         <p>
           {page.report.before}<a href="mailto:hello@nidhi.today">hello@nidhi.today</a>{page.report.between}<a href="https://www.instagram.com/nidhi.today" rel="noopener noreferrer">@nidhi.today</a>{page.report.afterInstagram}<a href={issueUrl} rel="noopener noreferrer">{page.report.githubLink}</a>{page.report.after}
         </p>
-        <p class="a11y-plain">{page.report.diagnosis}</p>
-        <p class="a11y-plain">{page.report.setting}</p>
+        <p>{page.report.diagnosis}</p>
+        <p>{page.report.setting}</p>
       </div>
     </div>
   </section>
@@ -129,7 +129,7 @@ const breadcrumbSchema = {
 
   .a11y-body h2 {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-lead);
     color: var(--color-deep-blue);
     margin: var(--space-10) 0 var(--space-4);
@@ -155,10 +155,6 @@ const breadcrumbSchema = {
 
   /* The two sentences a reader in doubt most needs: a little heavier, so they
      are not read as small print under the address. */
-  .a11y-body .a11y-plain {
-    font-weight: 500;
-  }
-
   .a11y-body a {
     color: var(--color-teal-text);
     text-decoration: underline;

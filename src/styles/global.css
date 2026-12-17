@@ -1712,13 +1712,12 @@ details[open] > .disclosure::after,
   box-sizing: border-box;
 }
 
-/* Figcaption (SVG diagrams): italic narrative context */
+/* Figcaption (SVG diagrams): upright, since some run to several lines (#1024). */
 .prose figcaption {
   font-size: var(--text-small);
   color: var(--color-text-muted);
   margin: var(--space-3) auto 0;
   line-height: 1.55;
-  font-style: italic;
   max-width: 92%;
 }
 
@@ -1745,7 +1744,7 @@ details[open] > .disclosure::after,
 .prose figure svg .fig-num-md { font: 700 22px var(--font-heading); fill: var(--fig-on-fill); }
 .prose figure svg .fig-num-blue { font: 700 28px var(--font-heading); fill: var(--color-deep-blue); }
 .prose figure svg .fig-quote-large { font: 600 20px var(--font-heading); fill: var(--color-text-primary); }
-.prose figure svg .fig-quote-small { font: 400 14px var(--font-heading); fill: var(--color-text-muted); font-style: italic; }
+.prose figure svg .fig-quote-small { font: 400 14px var(--font-heading); fill: var(--color-text-secondary); }
 .prose figure svg .fig-eyebrow { font: 700 13px var(--font-heading); fill: var(--color-text-muted); }
 
 .prose figure svg .fig-fill-blue { fill: var(--color-deep-blue); }
@@ -1758,6 +1757,12 @@ details[open] > .disclosure::after,
 .prose figure svg .fig-fill-text { fill: var(--color-text-primary); }
 .prose figure svg .fig-fill-muted { fill: var(--color-border-light); }
 .prose figure svg .fig-fill-card { fill: var(--color-bg); }
+/* A shape with words on it: a pale fill with its colour as the outline, so the
+   words keep their contrast in both themes (#1024). */
+.prose figure svg .fig-tint { fill-opacity: 0.16; stroke-width: 1.5; }
+.prose figure svg .fig-tint.fig-fill-blue { stroke: var(--color-deep-blue); }
+.prose figure svg .fig-tint.fig-fill-success { stroke: var(--color-success); }
+.prose figure svg .fig-tint.fig-fill-warn { stroke: var(--fig-outline-warn); }
 
 /* A label on a filled shape, and orange text on the page. These come after
    the text classes above, so they decide the colour whichever of those the
@@ -1802,6 +1807,14 @@ details[open] > .disclosure::after,
     margin-left: 0;
     text-align: left;
   }
+}
+
+/* On paper nothing scrolls: the whole chart is drawn inside the page (#1024). */
+@media print {
+  .prose figure:has(> svg) { overflow: visible !important; margin-inline: 0 !important; }
+  .prose figure:has(> svg) > svg { min-width: 0 !important; width: 100%; max-width: 100% !important; height: auto; }
+  .prose figure:has(> svg)::before { content: none !important; }
+  .prose figure { break-inside: avoid; }
 }
 
 /* Every width (#813): a figure is drawn at least as wide as keeps its

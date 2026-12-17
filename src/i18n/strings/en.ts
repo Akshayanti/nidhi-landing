@@ -443,7 +443,7 @@ export const en = {
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
     },
     reviewed: {
-      scope: 'The last full review was on 10 November 2026. It covered 62 pages at five screen widths, in the light and the dark theme and in all five languages, with an automated checker and checks by hand, in a browser on a computer. A second pass looked at touch, slow connections, printing, high-contrast mode and the emails, by imitating each one in that browser.',
+      scope: 'The last full review was on November 10, 2026. It covered 62 pages at five screen widths, in the light and the dark theme and in all five languages, with an automated checker and checks by hand, in a browser on a computer. A second pass looked at touch, slow connections, printing, high-contrast mode and the emails, by imitating each one in that browser.',
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
@@ -1259,6 +1259,12 @@ export const en = {
    * strings are the only page copy on the site that is not reached through a
    * route's own locale.
    */
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'On this page',
+    olderCorrections: 'Earlier corrections ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'Page not found (404) | nidhi',
@@ -1287,7 +1293,7 @@ export const en = {
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     button: 'Subscribe',
     /** Split around the link, so a translation can move it inside the sentence. */
-    privacyBefore: 'Double opt-in. Unsubscribe anytime. ',
+    privacyBefore: 'Double opt-in. ',
     privacyLink: 'Privacy notice',
     privacyAfter: '.',
     rssFollow: 'Follow by RSS',

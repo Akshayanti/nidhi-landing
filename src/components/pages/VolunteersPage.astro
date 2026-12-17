@@ -67,14 +67,14 @@ const webPageSchema = {
       </header>
 
       <h2>{v.nowHeading}</h2>
-      <ul class="chips" role="list">
-        {OPEN.map((l) => <li class="chip chip--open" lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].label}</li>)}
+      <ul class="names" role="list">
+        {OPEN.map((l) => <li lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].label}</li>)}
       </ul>
       <p class="vol-note">{v.nowNote}</p>
 
       <h2>{v.nextHeading}</h2>
-      <ul class="chips" role="list">
-        {UPCOMING.map((u) => <li class="chip" lang={u.lang} dir={u.dir}>{u.name}</li>)}
+      <ul class="names" role="list">
+        {UPCOMING.map((u) => <li lang={u.lang} dir={u.dir}>{u.name}</li>)}
       </ul>
       <p class="vol-note">{v.nextNote}</p>
 
@@ -135,31 +135,21 @@ const webPageSchema = {
 
   h2 {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-lead);
     color: var(--color-deep-blue);
-    margin: var(--space-6) 0 var(--space-3);
+    margin: var(--space-10) 0 var(--space-4);
   }
 
-  .chips {
+  /* Names to read, not buttons to press (#1024). */
+  .names {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-6);
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-
-  .chip {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    padding: 0.3rem 0.85rem;
-    font-size: var(--text-ui);
-    color: var(--color-deep-blue);
-  }
-
-  .chip--open {
-    border-color: var(--color-teal);
+    color: var(--color-text-primary);
     font-weight: 600;
   }
 

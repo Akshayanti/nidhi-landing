@@ -102,9 +102,9 @@ Suppose you buy a €300,000 property with a 20% down payment of €60,000. The 
 | Scenario | Property value | Your equity | Your return |
 |---|---|---|---|
 | +10% appreciation | €330,000 | €90,000 | +50% on your €60,000 |
-| -10% depreciation | €270,000 | €30,000 | -50% on your €60,000 |
-| -20% depreciation | €240,000 | €0 | -100% on your €60,000 |
-| -25% depreciation | €225,000 | -€15,000 | Underwater: you owe more than the property is worth |
+| −10% depreciation | €270,000 | €30,000 | −50% on your €60,000 |
+| −20% depreciation | €240,000 | €0 | −100% on your €60,000 |
+| −25% depreciation | €225,000 | −€15,000 | Underwater: you owe more than the property is worth |
 
 *Simplified; ignores mortgage interest paid and ownership costs.*
 

@@ -124,10 +124,10 @@ Imagine two companies. One makes sunscreen, one makes umbrellas. Both are decent
 
 | Year | Sunscreen return | Umbrella return | 50/50 portfolio |
 |---|---|---|---|
-| Year 1 (sunny) | +30% | -20% | +5% |
-| Year 2 (rainy) | -25% | +35% | +5% |
-| Year 3 (sunny) | +25% | -15% | +5% |
-| Year 4 (rainy) | -20% | +30% | +5% |
+| Year 1 (sunny) | +30% | −20% | +5% |
+| Year 2 (rainy) | −25% | +35% | +5% |
+| Year 3 (sunny) | +25% | −15% | +5% |
+| Year 4 (rainy) | −20% | +30% | +5% |
 | **Average return** | **+2.5%** | **+7.5%** | **+5%** |
 | **Volatility** | Very high | Very high | Flat |
 

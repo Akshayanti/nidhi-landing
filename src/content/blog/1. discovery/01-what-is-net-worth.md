@@ -70,7 +70,7 @@ Net worth captures the full picture: how much you earn, how much you spend, how 
 
 ## But isn't net worth just for rich people?
 
-No. A negative net worth is common, especially early in a career. If you have a €20,000 student loan and €2,000 in the bank, your net worth is €-18,000. That's not a failure, it's a starting point.
+No. A negative net worth is common, especially early in a career. If you have a €20,000 student loan and €2,000 in the bank, your net worth is −€18,000. That's not a failure, it's a starting point.
 
 What matters is the direction. Is your net worth growing or shrinking? That trend tells you more than the absolute number.
 

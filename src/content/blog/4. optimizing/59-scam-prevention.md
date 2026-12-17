@@ -79,22 +79,22 @@ One signal is a reason for scepticism. Several in the same conversation is almos
   <desc id="fig-flags-desc">A grid of six boxes, each showing one warning sign. Guaranteed returns above the risk-free rate. Time pressure. Unsolicited contact. Unusual payment methods. Tiered or downline structures. Requests for credentials or account access. Each box has a short label and a warning-icon indicator.</desc>
   <text class="fig-title" x="360" y="42" text-anchor="middle">Six patterns that signal a scam</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle">Any one triggers scepticism. Multiple is near-certain.</text>
-  <rect x="60" y="110" width="200" height="80" class="fig-fill-warn" opacity="0.4" rx="8" />
+  <rect x="60" y="110" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="160" y="145" text-anchor="middle">Guaranteed returns</text>
   <text class="fig-quote-small" x="160" y="170" text-anchor="middle">above risk-free rate</text>
-  <rect x="280" y="110" width="200" height="80" class="fig-fill-warn" opacity="0.4" rx="8" />
+  <rect x="280" y="110" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="380" y="145" text-anchor="middle">Time pressure</text>
   <text class="fig-quote-small" x="380" y="170" text-anchor="middle">act now or miss out</text>
-  <rect x="500" y="110" width="200" height="80" class="fig-fill-warn" opacity="0.4" rx="8" />
+  <rect x="500" y="110" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="600" y="145" text-anchor="middle">Unsolicited contact</text>
   <text class="fig-quote-small" x="600" y="170" text-anchor="middle">they reached you first</text>
-  <rect x="60" y="210" width="200" height="80" class="fig-fill-warn" opacity="0.55" rx="8" />
+  <rect x="60" y="210" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="160" y="245" text-anchor="middle">Unusual payment</text>
   <text class="fig-quote-small" x="160" y="270" text-anchor="middle">crypto, wire, gift cards</text>
-  <rect x="280" y="210" width="200" height="80" class="fig-fill-warn" opacity="0.55" rx="8" />
+  <rect x="280" y="210" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="380" y="245" text-anchor="middle">Downline structure</text>
   <text class="fig-quote-small" x="380" y="270" text-anchor="middle">recruit to earn</text>
-  <rect x="500" y="210" width="200" height="80" class="fig-fill-warn" opacity="0.55" rx="8" />
+  <rect x="500" y="210" width="200" height="80" class="fig-fill-warn fig-tint" rx="8" />
   <text class="fig-tick" x="600" y="245" text-anchor="middle">Credential request</text>
   <text class="fig-quote-small" x="600" y="270" text-anchor="middle">password, code, access</text>
   <text class="fig-quote-small" x="360" y="360" text-anchor="middle">Recognizing the pattern beats memorizing the scripts.</text>

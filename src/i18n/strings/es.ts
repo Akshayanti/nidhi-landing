@@ -1063,6 +1063,12 @@ export const es: Dict = {
     },
   },
 
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'En esta página',
+    olderCorrections: 'Correcciones anteriores ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'Página no encontrada (404) | nidhi',
@@ -1083,7 +1089,7 @@ export const es: Dict = {
     readers: '{n}+ personas reciben las lecciones nuevas por correo.',
     emailLabel: 'Correo electrónico',
     button: 'Suscribirme',
-    privacyBefore: 'Doble confirmación. Cancela cuando quieras. ',
+    privacyBefore: 'Doble confirmación. ',
     privacyLink: 'Aviso de privacidad',
     privacyAfter: '.',
     rssFollow: 'Seguir por RSS',

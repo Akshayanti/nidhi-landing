@@ -137,7 +137,7 @@ const tagItemListSchema = {
       <header class="topic-page-header">
         <p class="eyebrow eyebrow--muted topic-page-eyebrow">{topicStrings.eyebrow}</p>
         <h1>{formatted}</h1>
-        <p class="topic-page-desc">{description}</p>
+        <p class="topic-page-desc">{meta?.card ?? description}</p>
         {summary && <p class="topic-page-count">{summary}{strings.fullStop}</p>}
       </header>
 
@@ -190,6 +190,7 @@ const tagItemListSchema = {
   }
 
   .topic-page-desc {
+    max-width: var(--measure);
     margin: 0 0 var(--space-2);
     font-size: var(--text-prose);
     color: var(--color-text-secondary);

@@ -53,6 +53,9 @@ export const howToEn = {
     searchClear: 'Clear',
     resultsHeading: 'Guides that match',
     noGuides: 'No guide matches that yet.',
+    /** Said to a screen reader after a search. */
+    countOne: '1 guide matches.',
+    countOther: '{n} guides match.',
     lessonsFallback: 'Lessons that may help',
     commonHeading: 'Common questions',
     groupAll: 'All {count} guides in this group',
@@ -114,6 +117,9 @@ export const howToHi: typeof howToEn = {
     searchClear: 'साफ़ करें',
     resultsHeading: 'मिलती-जुलती गाइडें',
     noGuides: 'अभी कोई गाइड इससे मेल नहीं खाती।',
+    /** Said to a screen reader after a search. */
+    countOne: '1 गाइड मिली।',
+    countOther: '{n} गाइडें मिलीं।',
     lessonsFallback: 'ये पाठ मदद कर सकते हैं',
     commonHeading: 'आम सवाल',
     groupAll: 'इस समूह की सभी {count} गाइडें',
@@ -171,6 +177,9 @@ export const howToEs: typeof howToEn = {
     searchClear: 'Borrar',
     resultsHeading: 'Guías que coinciden',
     noGuides: 'Todavía ninguna guía coincide con eso.',
+    /** Said to a screen reader after a search. */
+    countOne: '1 guía coincide.',
+    countOther: '{n} guías coinciden.',
     lessonsFallback: 'Lecciones que pueden ayudar',
     commonHeading: 'Preguntas frecuentes',
     groupAll: 'Las {count} guías de este grupo',
@@ -228,6 +237,9 @@ export const howToCs: typeof howToEn = {
     searchClear: 'Vymazat',
     resultsHeading: 'Návody, které odpovídají',
     noGuides: 'Tomu zatím žádný návod neodpovídá.',
+    /** Said to a screen reader after a search. */
+    countOne: 'Počet nalezených návodů: 1.',
+    countOther: 'Počet nalezených návodů: {n}.',
     lessonsFallback: 'Lekce, které mohou pomoct',
     commonHeading: 'Časté otázky',
     groupAll: 'Všechny návody v této skupině ({count})',
@@ -285,6 +297,9 @@ export const howToMr: typeof howToEn = {
     searchClear: 'पुसा',
     resultsHeading: 'जुळणाऱ्या मार्गदर्शिका',
     noGuides: 'अजून कोणतीही मार्गदर्शिका याच्याशी जुळत नाही.',
+    /** Said to a screen reader after a search. */
+    countOne: '1 मार्गदर्शिका जुळते.',
+    countOther: '{n} मार्गदर्शिका जुळतात.',
     lessonsFallback: 'हे धडे मदत करू शकतात',
     commonHeading: 'नेहमीचे प्रश्न',
     groupAll: 'या गटातील सर्व {count} मार्गदर्शिका',
