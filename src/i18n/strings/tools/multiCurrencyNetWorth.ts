@@ -1869,7 +1869,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       fullName: 'Úplná verze',
       fullDesc: 'Všechny podrobnosti o aktivech, hodnoty a čisté jmění',
       redactedName: 'Verze se skrytými údaji',
-      redactedDesc: 'Žádné částky ani názvy. Přesto ukazuje: procenta a\u00a0pásmo každé měny, měny, ve\u00a0kterých dlužíte víc, než máte, měna vašich výdajů a\u00a0to, jestli je čisté jmění nulové nebo záporné.',
+      redactedDesc: 'Žádné částky ani názvy. Přesto ukazuje: procenta a\u00a0pásmo každé měny, měny, ve\u00a0kterých dlužíte víc, než máte, měnu vašich výdajů a\u00a0to, jestli je čisté jmění nulové nebo záporné.',
       cancel: 'Zrušit',
       copy: 'Kopírovat odkaz',
       refusedRowsOne: 'Nelze vytvořit odkaz se skrytými údaji: {count} řádek obsahuje částku, kterou nelze přečíst.',
