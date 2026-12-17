@@ -245,7 +245,7 @@ export const en = {
     },
     title: 'About nidhi',
     intro:
-      "nidhi is the name on this writing and the project it belongs to. I started it, the name stuck, and when you read the lessons, you're reading me.",
+      "nidhi is one person's project. When you read the lessons, you're reading me.",
     sections: {
       whoIsWriting: 'Who is writing',
       whyYouCanTrustIt: 'Why you can trust it',
@@ -254,9 +254,9 @@ export const en = {
     },
     body: {
       whoIsWriting:
-        "I started nidhi because I couldn't find a finance tool for an ordinary life with money in more than one currency, debts in another, and a future that crossed borders. The lessons come from the same place: real questions I have had to answer, explained the way I wish someone had explained them to me.",
+        "I couldn't find a finance tool for an ordinary life with money in more than one currency and a future across borders, so I started nidhi. The lessons answer questions I had to answer myself.",
       whyYouCanTrustIt1:
-        'The authority here is practitioner and research-led, not a wall of letters after a name. nidhi builds the tools that the lessons describe, which means the writing is grounded in working through the numbers, not in repeating talking points. Where a lesson rests on a study or a dataset, it names it, and the books, reference pages and primary material behind it are listed on each lesson under “Suggested reading.”',
+        'Judge it by the work, not by titles. I build the tools the lessons describe, so the numbers are worked through. A lesson that rests on a study names it, and lists its sources under “Suggested reading”.',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
         "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. Sources cited only inside a lesson's text are not counted here.",
@@ -273,7 +273,7 @@ export const en = {
         after: '.',
       },
       whyYouCanTrustIt2:
-        'What this is not: licensed financial advice. nidhi explains how money works so you can make your own decisions. It does not tell you which fund to buy, and it never will. For decisions that turn on your specific tax residency, legal situation, or risk tolerance, a qualified professional is the right call. That boundary is deliberate, and it is the same one stated in the footer of every page.',
+        'This is not licensed financial advice. nidhi explains how money works; it will never tell you which fund to buy. For a decision that turns on your tax residency, legal situation or risk tolerance, talk to a qualified professional.',
       /**
        * Sentences with a link inside them are split into three parts, so a
        * translation can put the link where its own clause order wants it. The
@@ -287,7 +287,7 @@ export const en = {
        */
       howPostsAreMade: {
         before:
-          'Each lesson starts from a concrete question, gets worked through with real numbers and worked examples, and is checked against cited references before it goes out. AI tools help research, draft, edit and check lessons, including questioning their financial reasoning, and help build the site and its free tools. AI output is a draft, never a source: a person is involved at every stage, and reads and approves every lesson before it is published. The full process, sourcing standards, and how corrections are handled live on the ',
+          'Each lesson starts from a concrete question, works through it with real numbers, and is checked against its sources. AI tools help research, draft, edit and check the lessons, and help build the site and its tools. AI output is a draft, never a source: a person is involved at every stage, and reads and approves every lesson before it is published. The full process is on the ',
         link: 'editorial policy page',
         after: '.',
       },
