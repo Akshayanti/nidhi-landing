@@ -248,7 +248,8 @@
 }
 
 .lc-fieldPreviewValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--color-text-primary);
   /* Tabular figures keep digit columns aligned across the live updates
@@ -1120,7 +1121,7 @@ legend.lc-fieldLabel--required {
 }
 
 /* The primary cards stack label over amount; nothing there wraps as a row. */
-.lc-resultListPrimary .lc-resultRow { flex-wrap: nowrap; }
+.lc-resultListPrimary .lc-resultRow { flex-wrap: nowrap; justify-content: flex-start; }
 .lc-resultListPrimary .lc-resultLabel { flex: none; }
 .lc-resultListPrimary .lc-resultValue { margin-left: 0; }
 

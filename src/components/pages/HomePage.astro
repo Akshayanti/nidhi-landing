@@ -587,13 +587,6 @@ const faqSchema = {
 
   .inline-link,
   .section-foot a,
-  .note-links {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-5);
-  }
-  .note-links > span { flex-basis: 100%; }
-
   .note-links a,
   .help-link,
   .jump {
@@ -602,6 +595,13 @@ const faqSchema = {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  .note-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+  .note-links > span { flex-basis: 100%; }
 
   .section-foot { margin: 24px 0 0; font-size: var(--text-ui); }
 
