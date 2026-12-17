@@ -465,6 +465,8 @@ UI semantic colors (error, warning, success, info) are mapped from the extended 
 | success | green | `#004D1A` | 10.1:1 | `#81C784` | 8.3:1 |
 | info | cyan | `#005566` | 8.4:1 | `#80DEEA` | 10.8:1 |
 
+**Debts and falling values** may use the error red in both projects (owner, Dec 18, 2026). There is no second red for amounts: the nearest, coral, differs from it by only 1.02:1 in light and 1.14:1 in dark. What tells an error from an amount is in `docs/interface-rules.md`.
+
 For UI elements that need lighter/darker variants (hover states, decorative surfaces), derive them from the same hue family while maintaining ≥ 4.5:1 (AA) for large text and ≥ 7:1 (AAA) for body text. The MUI `light`/`dark` shade variants in `frontend/src/theme/theme.ts` are sourced this way.
 
 ### Source of Truth

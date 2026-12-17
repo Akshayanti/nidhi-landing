@@ -27,7 +27,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Tighter letter spacing only on titles over 32 px, and never in Devanagari.
 - Text longer than two lines starts at the left, not centred.
 - Fixed-width type is for code and short machine strings such as verification codes, never for amounts.
-- Red is for errors and for buttons that delete for good. The planner may also use red, or another shade of it from the palette, for debts and falling values. Every other cost, loss or increase is ordinary text. An error has words; an amount has a sign or words that say what it is. Chart series and lesson levels keep their palette colours.
+- Red (`#991100` light, `#FF9E80` dark) is for errors and for buttons that delete for good, and may be used for debts and falling values. Every other cost, loss or increase is ordinary text. Colour alone never tells these apart: an error has a message and marks the field at fault, where there is one; an amount has a sign or words, and never a tinted box, an edge or an error icon. Chart series and lesson levels keep their palette colours.
 
 ## Space and shape
 
@@ -105,4 +105,3 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 | A wide table on a phone | one block per row | stays a table, scrolling in its own box with the row headings in place |
 | Heading space | reading pages, and the compact set in the tools | the compact set |
 | Centred introductions | on the free tools, up to four lines, until the owner decides (#1044) | the rule: from the left |
-| Debts and falling values | ordinary text, with a sign or words | may be red, with a sign or words |
