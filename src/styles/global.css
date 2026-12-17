@@ -2432,7 +2432,7 @@ summary:focus-visible {
   .level-page-scope a, .lp-levelAction, .post-series, .post-byline a, .post-covers-list a, .post-tag,
   .post-glossary-chip, .post-glossary-all, .changelog-section .changelog-permalink a, .changelog-section .changelog-archive a, .suggested-reading-list a, .chain-go, .plog-back a, .plog-yearLink,
   .changes-feed, .changes-feed a, .lp-cardTag, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
-  .note-links a, .help-link, .jump, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
+  .note-links a, .help-link, .jump, .if-situations a, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
 ) {
   min-height: 44px;
   padding-block: max(0px, (44px - 1lh) / 2);
@@ -2441,7 +2441,7 @@ summary:focus-visible {
    or hidden. */
 :where(
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
-  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .post-howto-line a
+  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .post-howto-line a, .section-foot a, .if-situations a
 ) { display: inline-block; }
 :root .crumbs a { min-width: 44px; }
 
