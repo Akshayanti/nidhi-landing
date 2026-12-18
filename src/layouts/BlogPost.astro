@@ -1262,6 +1262,9 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-next-main {
     max-width: 100%;
+    /* At 400% text on a narrow phone a long word is wider than the button:
+       it breaks at a syllable, with a hyphen. */
+    hyphens: auto;
     text-align: start;
     text-wrap: balance;
   }
