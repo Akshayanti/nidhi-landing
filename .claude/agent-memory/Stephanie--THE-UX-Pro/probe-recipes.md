@@ -36,3 +36,4 @@ metadata:
 - Hub and lesson search: a fresh page per query (retyping concatenates). The index is English only; "money" is a stop word except when it is the whole query (`TOPIC_ALONE` in `siteSearch.ts`, which also maps dinero, peníze and the hi/mr words to it).
 
 Related: [[review-method]].
+- Unmarked quoted words on /changes/: no browser needed. Import `CHANGES` and `markLanguages` with tsx, apply the page's rule mapping per edition, and scan the unmarked pieces for another script (Devanagari or Arabic on en/es/cs; Czech or Spanish diacritics on en/hi/mr). On 2026-12-18 only standalone digits of another script came up, which the council left without a language ([[standing-decisions]]). Latin words without diacritics quoted between Latin editions need a read by eye.
