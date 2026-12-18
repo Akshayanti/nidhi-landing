@@ -250,11 +250,12 @@ export const en = {
     },
     title: 'About nidhi',
     /**
-     * The subject in one sentence, by its two ends (owner's own wording,
-     * Dec 18 2026: no list of fields, no example questions), then who writes.
+     * The subject in one sentence, by its two ends (owner, Dec 18 2026: no
+     * list of fields, no example questions; shortened by the council at the
+     * owner's request), then who writes.
      */
     intro:
-      'nidhi is about personal finance: from understanding what banks are offering you before you make your first decision, to what to keep in mind for estate planning before and after you retire.',
+      'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
     introWho: "It's one person's project. When you read the lessons, you're reading me.",
     /** In the order the page shows them: the founder, the method, the proof, the limit. */
     sections: {
