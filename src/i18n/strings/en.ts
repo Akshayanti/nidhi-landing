@@ -219,7 +219,7 @@ export const en = {
     meta: {
       title: 'About nidhi: Personal Finance Explained | nidhi',
       description:
-        'Who writes nidhi, what its personal finance lessons cover, and how each one is researched, sourced and corrected.',
+        'nidhi teaches personal finance: earning, saving, borrowing, investing, tax and retirement. Who writes it, and how lessons are sourced and corrected.',
     },
     schema: {
       name: 'About nidhi',
@@ -250,21 +250,25 @@ export const en = {
     },
     title: 'About nidhi',
     intro:
-      "nidhi is one person's project. When you read the lessons, you're reading me. I write about personal finance for a whole working life, from the first pay slip to retirement and after.",
+      "nidhi teaches personal finance, from the first pay slip to retirement and after. It's one person's project. When you read the lessons, you're reading me.",
     /** In the order the page shows them: what it covers, the founder, the method, the proof, the limit. */
     sections: {
-      whatItCovers: 'Money questions nidhi helps you answer',
+      whatItCovers: 'What nidhi knows about',
       whyIStarted: 'Why I started nidhi',
       howLessonIsMade: 'How a lesson is made',
       checkMyWork: 'Check my work',
       whereItStops: 'Where nidhi stops',
     },
     body: {
-      /** Six questions across a working life: now, building, life changes, later. */
-      whatItCoversQuestions:
-        'How much can you save each month? What does borrowing cost? What risks come with investing? How do you share money with a partner? What changes when you move country? What will your savings buy in retirement?',
-      whatItCoversAnswer:
-        'Lessons, short guides and free calculators help you work them out. No country, currency or age is the default.',
+      /**
+       * The whole field, named as its parts (owner, Dec 18 2026: nidhi is
+       * about personal finance, not one aspect of it), then the human side.
+       * No example questions: a list of questions reads as a narrow set.
+       */
+      whatItCovers:
+        "Earning, spending, saving, borrowing and investing. Insurance, tax, pensions and planning ahead. And the parts that aren't arithmetic: how we think about money, how we share it with other people, and how we manage it across borders.",
+      whatItCoversFormats:
+        'Lessons teach it, short guides take you through one task, and free calculators run your own numbers. No country, currency or age is the default.',
       /**
        * Sentences with a link inside them are split into three parts, so a
        * translation can put the link where its own clause order wants it. The
