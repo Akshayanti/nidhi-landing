@@ -35,6 +35,12 @@ export interface ChangeItem {
    */
   lead?: Record<Locale, string>;
   text: Record<Locale, string>;
+  /**
+   * English names the other languages quote as they stand (a lesson heading,
+   * a search word), written exactly as in the text. The page marks each one
+   * as English there, so a screen reader says it in an English voice (#1051).
+   */
+  english?: string[];
 }
 
 export interface ChangeDay {
@@ -49,6 +55,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'next-lesson-first',
+        english: ['Suggested reading'],
         lead: {
           en: 'A button to the next lesson',
           hi: 'अगले पाठ का बटन',
@@ -173,6 +180,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-start-sooner',
+        english: ['Summary', 'TL;DR'],
         lead: {
           en: 'Less before a lesson begins',
           hi: 'पाठ तक पहुँचना जल्दी',
@@ -470,6 +478,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'correction-note-three-months',
+        english: ['Updated'],
         lead: {
           en: 'Corrections shown for three months',
           hi: 'सुधार तीन महीने तक दिखेंगे',
@@ -583,6 +592,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'search-finds-money-and-guides',
+        english: ['money'],
         text: {
           en: 'Searching the lessons for just “money” now finds them, where it used to find nothing, and the line above the results counts lessons and guides apart, such as “10 lessons, 1 guide”, so it agrees with the “Show all” button. When only guides match, the count says so too, for screen readers as well.',
           hi: 'पाठों में सिर्फ़ “money” खोजने पर अब पाठ मिलते हैं; पहले कुछ नहीं मिलता था। नतीजों के ऊपर की पंक्ति अब पाठ और गाइड अलग-अलग गिनती है, जैसे “10 पाठ, 1 गाइड”, इसलिए वह “सभी … दिखाएँ” बटन से मेल खाती है। जब सिर्फ़ गाइड मिलती हैं, तब भी गिनती यह बताती है, स्क्रीन रीडर के लिए भी।',

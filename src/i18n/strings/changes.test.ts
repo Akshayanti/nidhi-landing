@@ -36,6 +36,15 @@ describe("what's changed", () => {
     assert.deepEqual(names.filter((n) => (seen.has(n) ? true : (seen.add(n), false))), []);
   });
 
+  it('lists an English name only where every other language quotes it', () => {
+    // The page marks these as English in the other four languages; a name
+    // the sentence no longer holds would mark nothing and go unnoticed.
+    const stale = CHANGES.flatMap((c) => (c.english ?? []).flatMap((name) =>
+      LOCALES.filter((l) => l !== 'en' && !`${c.lead?.[l] ?? ''} ${c.text[l]}`.includes(name)).map((l) => `${c.id}:${l}:${name}`)));
+    assert.deepEqual(stale, []);
+    assert.deepEqual(CHANGES.filter((c) => c.english && c.english.length === 0).map((c) => c.id), []);
+  });
+
   it('announces the invest or pay off calculator on its lesson\'s day, first that day', () => {
     // Added at build time until Nov 2026, when the launch gates were removed.
     const day = CHANGE_DAYS.find((d) => d.date === '2026-11-04');

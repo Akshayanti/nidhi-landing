@@ -16,6 +16,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DATE_LOCALE, LOCALE_META, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
 import { plural } from '../../i18n/plural.ts';
 import { CHANGE_DAYS, type ChangeItem } from '../../i18n/strings/changes.ts';
+import { markEnglish } from '../../utils/markEnglish.ts';
 
 interface Props {
   locale: Locale;
@@ -24,6 +25,10 @@ interface Props {
 const { locale } = Astro.props;
 const strings = dict(locale);
 const { changes } = strings;
+
+// An English name quoted in another language's sentence is marked as English,
+// so a screen reader changes voice for it (#1051). The English page needs none.
+const pieces = (text: string, item: ChangeItem) => markEnglish(text, locale === 'en' ? [] : item.english);
 
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/changes/'), siteUrl).href;
@@ -90,7 +95,7 @@ const webPageSchema = {
                 <li id={item.id}>
                   {/* A merged item's old ids stay anchors, so old links land here. */}
                   {item.aliases?.map((a) => <span id={a} class="changes-alias" aria-hidden="true"></span>)}
-                  {item.lead && <><strong>{item.lead[locale]}{strings.fullStop}</strong>{' '}</>}{item.text[locale]}
+                  {item.lead && <><strong>{pieces(item.lead[locale], item).map((p) => (p.english ? <span lang="en">{p.text}</span> : p.text))}{strings.fullStop}</strong>{' '}</>}{pieces(item.text[locale], item).map((p) => (p.english ? <span lang="en">{p.text}</span> : p.text))}
                 </li>
               ))}
             </ul>
