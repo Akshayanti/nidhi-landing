@@ -78,7 +78,7 @@ export const investOrPayOffEn = {
         paths: { lead: 'Two paths. ', rest: 'In one, the extra money goes towards paying off the debt. In the other, the debt runs its normal course and the extra is invested. In both, once the debt is paid off, the old payment and the extra are invested every month.' },
         date: { lead: 'The same date. ', rest: 'Both are compared on the date you choose. Net wealth is what the investments are worth, less any tax on gains, less any debt still owed.' },
         returns: { lead: 'The investment. ', rest: 'A diversified world stock portfolio. Its yearly returns are drawn from a model fitted to world stock history from 1900 to 2025 (Dimson, Marsh and Staunton), with large swings from year to year. World stocks returned about {historical} a year after inflation, compounded, over that period. The cautious and optimistic settings put the model\'s compound yearly return at {low}% and {top}%, below and above that historical return.' },
-        paired: { lead: 'Paired scenarios. ', rest: 'Each of {paths} scenarios runs both paths through the same market years.' },
+        paired: { lead: 'Paired scenarios. ', rest: 'Each of {paths} scenarios runs both paths through the same market years, so the difference between them comes from the choice, not from luck.' },
         money: { lead: "Today's money. ", rest: 'The debt is charged at its own rate; the investment returns are turned into returns before inflation with your inflation figure; every result is then shown in today\'s money.' },
         timing: { lead: 'Timing. ', rest: 'Interest is charged and payments made at the end of each month. Relief on the interest is counted as money back each month and invested in the same path.' },
       },
