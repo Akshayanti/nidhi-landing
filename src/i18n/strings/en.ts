@@ -224,7 +224,7 @@ export const en = {
     schema: {
       name: 'About nidhi',
       description:
-        'Who writes nidhi, what its personal finance lessons cover, and how each one is researched, sourced and corrected.',
+        'nidhi teaches personal finance: earning, saving, borrowing, investing, tax and retirement. Who writes it, and how lessons are sourced and corrected.',
       organization:
         'nidhi.today is personal finance education for a whole working life: sourced lessons, short guides and free calculators covering everyday money, saving, borrowing, investing, risk, taxes and retirement.',
       /**
