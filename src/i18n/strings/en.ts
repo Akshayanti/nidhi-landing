@@ -590,13 +590,13 @@ export const en = {
    */
   volunteers: {
     meta: {
-      title: 'Help translate nidhi: volunteers wanted | nidhi',
+      title: 'Help Translate nidhi: Volunteers Wanted | nidhi',
       description:
-        'Native or near native speakers of Spanish, Czech, Marathi or the next languages: help make nidhi’s words clear and accurate, and help translate the lessons.',
+        'Native or near native speaker of Spanish, Czech, Marathi or the next languages? Help make nidhi’s words clear and accurate, and help translate the lessons.',
     },
     title: 'Help translate nidhi',
     lead:
-      'nidhi reads in five languages, with translations drafted using AI. I’m looking for native or near native speakers to make the words clear, natural and accurate, and to help translate the lessons, which are English only for now. A financial background is more than welcome.',
+      'nidhi reads in five languages, with translations drafted using AI. Native or near native speaker? Help make the words clear, natural and accurate, and help translate the lessons, which are English only for now. A financial background is more than welcome.',
     nowHeading: 'Help needed now',
     nowNote: 'Hindi is already covered.',
     cta: 'Open the volunteer form',
