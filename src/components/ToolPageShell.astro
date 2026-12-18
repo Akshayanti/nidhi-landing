@@ -254,6 +254,12 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   padding: var(--space-5);
   box-shadow: var(--shadow-sm);
 }
+/* The note that the lessons are in English is a box of text: the measure
+   plus its own padding, not the width of the card. */
+.toolp-related .lessons-note {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--measure) + 1.7rem);
+}
 .toolp-sectionTitle {
   font-family: var(--font-heading);
   font-weight: 700;
