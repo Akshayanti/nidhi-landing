@@ -109,7 +109,7 @@ export const monteCarloEn = {
         },
         steady: {
           lead: 'Steady saving and spending.',
-          rest: ' Real lives have a career break, a house, tuition, an inheritance. Each changes the result, sometimes more than markets do.',
+          rest: ' A career break, a house, tuition or an inheritance changes the result, sometimes more than markets do.',
         },
         taxes: {
           lead: 'No taxes, and simple fees.',
@@ -124,7 +124,7 @@ export const monteCarloEn = {
     },
     /** Above the planner waitlist box: why the planner matters for this tool. */
     useCases: [
-      "Seeing how wide the range is for a savings plan, rather than a single line.",
+      "Seeing the range of outcomes for a savings plan.",
       "Testing how long savings might last once you start living off them.",
       "Comparing a cautious and an optimistic return setting for the same plan.",
     ],
@@ -144,7 +144,7 @@ export const monteCarloEn = {
         flows:
           'Your monthly saving goes in at the start of each month. If you switch on withdrawals, a twelfth of the yearly amount comes out each month after the saving years end. A path that hits zero stays at zero.',
         runs:
-          'This repeats as many times as you choose, {defaultPaths} by default. The chart shows where the paths fall each year: the shaded bands hold the middle 8 in 10 and the middle half of them.',
+          'You choose how many paths to run ({defaultPaths} by default). Each year, the chart’s shaded bands show the middle 8 in 10 paths and the middle half.',
         deterministic:
           'The same inputs always give the same result, so a shared link shows exactly what you saw.',
       },
@@ -170,15 +170,15 @@ export const monteCarloEn = {
       items: [
         {
           q: 'What is a Monte Carlo simulation?',
-          a: 'Instead of assuming one fixed return every year, it plays your plan forward thousands of times ({defaultPaths} by default), each time with a different random sequence of good and bad years. The result is a spread: what a low, a median and a high outcome might look like. It shows how much the outcome can vary, which a single line hides.',
+          a: 'Instead of assuming one fixed return every year, it plays your plan forward thousands of times ({defaultPaths} by default), each time with a different random sequence of good and bad years. The low, median and high outcomes show the spread a single line hides.',
         },
         {
           q: 'Where do the return assumptions come from?',
-          a: 'From the long-run record of world stock and bond markets, 1900 to 2025, compiled by Dimson, Marsh and Staunton and reprinted in Exponential Wealth (CFA Institute Research Foundation, 2026). After inflation, world equities averaged {stocksMean} a year with a standard deviation of {stocksSd}, and world bonds {bondsMean} with {bondsSd}. The “{historical}” setting draws yearly returns from a distribution with those averages and swings. “{cautious}” and “{optimistic}” keep the same swings but set the compound yearly return to a cautious and an optimistic rate either side of that record\'s compound return (about 5.3% a year for stocks and 1.7% for bonds): stocks 4% or 6% a year after inflation, bonds 1% or 3%. No historical series is copied into the tool.',
+          a: 'From the long-run record of world stock and bond markets, 1900 to 2025, compiled by Dimson, Marsh and Staunton and reprinted in Exponential Wealth (CFA Institute Research Foundation, 2026). After inflation, world equities averaged {stocksMean} a year with a standard deviation of {stocksSd}, and world bonds {bondsMean} with {bondsSd}. The “{historical}” setting draws yearly returns from a distribution with those averages and swings. “{cautious}” and “{optimistic}” keep the same swings but set the compound yearly return either side of that record\'s compound return (about 5.3% a year for stocks and 1.7% for bonds): stocks 4% or 6% a year after inflation, bonds 1% or 3%. No historical series is copied into the tool.',
         },
         {
           q: 'How many paths should I run?',
-          a: '{defaultPaths} is plenty: going up to {maxPaths} usually moves the low, median and high figures by a few percent at most, and takes noticeably longer, especially on a phone. Fewer paths show how far a small sample can drift: with {minPaths}, the figures can be several percent away from what thousands of paths give.',
+          a: '{defaultPaths} is plenty. Going up to {maxPaths} usually moves the low, median and high figures by a few percent at most, and takes noticeably longer, especially on a phone. With {minPaths}, the figures can be several percent away from what thousands of paths give.',
         },
         {
           q: 'How are fees handled?',
@@ -194,7 +194,7 @@ export const monteCarloEn = {
         },
         {
           q: 'Why does the single line sit above most paths?',
-          a: 'Volatility costs compounding: a 20% loss needs a 25% gain to get back to where you were. So a plan that averages a given return with ups and downs usually ends below the same plan with that return every year. The single line is that second plan: the average return every year, with no ups and downs. More than half the paths usually end below it.',
+          a: 'Volatility costs compounding: a 20% loss needs a 25% gain to get back to where you were. So a plan that averages a given return with ups and downs usually ends below the same plan with that return every year. The single line is that second plan. More than half the paths usually end below it.',
         },
         {
           q: 'Is my data sent anywhere?',

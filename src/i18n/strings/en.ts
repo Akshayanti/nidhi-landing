@@ -1275,10 +1275,10 @@ export const en = {
     meta: {
       title: 'Page not found (404) | nidhi',
       description:
-        "That page doesn't exist on nidhi. It may have been moved, the URL might be mistyped, or the link may be out of date. Head back home to continue.",
+        "That page doesn’t exist on nidhi. It may have moved, or the address may be mistyped.",
     },
     heading: '404',
-    body: "The page you're looking for doesn't exist.",
+    body: "That page doesn’t exist.",
     cta: 'Go home',
     lessons: 'Lessons',
     tools: 'Free tools',
@@ -1292,7 +1292,7 @@ export const en = {
    */
   subscribe: {
     region: 'Newsletter subscription',
-    title: 'Receive new lessons directly in your inbox',
+    title: 'Get new lessons by email',
     text: 'One email when something new goes up. No spam, unsubscribe anytime.',
     inEnglish: 'The lessons and the emails are in English.',
     /** Under the text once 20 people have confirmed, rounded down to a multiple of 20 (src/utils/newsletterCount.ts). */
@@ -1308,8 +1308,8 @@ export const en = {
     alreadySubscribed: 'I already subscribed',
     notNow: 'Not now',
     successTitle: 'Check your inbox',
-    successBefore: 'A confirmation link is on its way to ',
-    successAfter: '. Click the button in that email to finish subscribing. Takes a second.',
+    successBefore: 'If ',
+    successAfter: ' isn’t already subscribed, a confirmation link is on its way. Click the button in that email to finish subscribing.',
     /** Stands in for the address until the script fills in the one typed. */
     yourEmail: 'your email',
     /** Covers an address that was already subscribed, which gets no new email: the form never says which case it is. */
@@ -1325,7 +1325,7 @@ export const en = {
     confirmChange: 'Change it',
     noScript: 'Signing up needs JavaScript, which is off or blocked in this browser. You can also write to hello@nidhi.today.',
     undo: 'Undo',
-    dismissedPermanent: 'Thanks for subscribing! This banner won’t show on this device again.',
+    dismissedPermanent: 'Thanks for subscribing. This banner won’t show on this device again.',
     dismissedLater: 'This banner will be back later.',
     sending: 'Sending…',
     notConfigured: 'Subscriptions are not configured yet. Check back soon, or grab the RSS feed.',

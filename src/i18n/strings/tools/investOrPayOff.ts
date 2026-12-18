@@ -56,10 +56,10 @@ export const investOrPayOffEn = {
     },
     leavesOut: {
       heading: 'What this leaves out',
-      intro: 'The comparison covers one debt and one investment. Things it does not model, any of which can matter more than the numbers here:',
+      intro: 'The comparison covers one debt and one investment. Any of the following can matter more than the numbers here.',
       items: {
-        match: { lead: 'An employer match. ', rest: 'Money an employer adds to a pension when you contribute can outweigh everything on this page; the lesson below covers it.' },
-        several: { lead: 'Several debts. ', rest: 'With more than one, the order they are paid in matters too.' },
+        match: { lead: 'An employer match. ', rest: 'Money an employer adds to a pension when you contribute can outweigh everything on this page.' },
+        several: { lead: 'Several debts. ', rest: 'The order you pay them off in matters too.' },
         variable: { lead: 'A variable rate. ', rest: 'The debt is charged the rate you enter for its whole life.' },
         prepayment: { lead: 'Fees for paying early. ', rest: 'Some loans charge to pay ahead of schedule, which lowers what paying off earns.' },
         incomeBased: { lead: 'Income-based and written-off loans. ', rest: 'Some student loans are repaid by income and written off after a period, which changes the case for paying them early.' },
@@ -75,10 +75,10 @@ export const investOrPayOffEn = {
     method: {
       heading: 'How it works',
       items: {
-        paths: { lead: 'Two paths. ', rest: 'In one, the extra money goes to the debt until it is paid, then the old payment and the extra are invested every month. In the other, the debt runs its normal course and the extra money is invested; once the debt ends, its payment is invested too.' },
+        paths: { lead: 'Two paths. ', rest: 'In one, the extra money goes towards paying off the debt. In the other, the debt runs its normal course and the extra is invested. In both, once the debt is paid off, the old payment and the extra are invested every month.' },
         date: { lead: 'The same date. ', rest: 'Both are compared on the date you choose. Net wealth is what the investments are worth, less any tax on gains, less any debt still owed.' },
         returns: { lead: 'The investment. ', rest: 'A diversified world stock portfolio. Its yearly returns are drawn from a model fitted to world stock history from 1900 to 2025 (Dimson, Marsh and Staunton), with large swings from year to year. World stocks returned about {historical} a year after inflation, compounded, over that period. The cautious and optimistic settings put the model\'s compound yearly return at {low}% and {top}%, below and above that historical return.' },
-        paired: { lead: 'Paired scenarios. ', rest: 'Each of {paths} scenarios runs both paths through the same market years, so the difference between them comes from the choice, not from luck.' },
+        paired: { lead: 'Paired scenarios. ', rest: 'Each of {paths} scenarios runs both paths through the same market years.' },
         money: { lead: "Today's money. ", rest: 'The debt is charged at its own rate; the investment returns are turned into returns before inflation with your inflation figure; every result is then shown in today\'s money.' },
         timing: { lead: 'Timing. ', rest: 'Interest is charged and payments made at the end of each month. Relief on the interest is counted as money back each month and invested in the same path.' },
       },
@@ -121,7 +121,7 @@ export const investOrPayOffEn = {
         },
         {
           q: 'What happens if I enter a high return?',
-          a: 'Your figure is used as you entered it. If it is more than {top}% a year after inflation, the model\'s optimistic setting, a note says so and the results are also shown with the cautious and optimistic settings, side by side. Nothing is capped.',
+          a: 'Your figure is used as entered and is not capped. If it is more than {top}% a year after inflation, the model\'s optimistic setting, a note says so and the results are also shown with the cautious and optimistic settings, side by side.',
         },
         {
           q: 'Where does the inflation figure come from?',

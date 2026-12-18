@@ -110,7 +110,7 @@ export const loanComparisonEn = {
           items: [
             {
               q: 'How does this loan comparison work?',
-              a: 'Enter the loan amount, annual interest rate, and either the term in months or the monthly payment for each lender you want to compare. You can compare two to five loan offers side by side. The calculator builds a full amortization schedule for each loan and shows the monthly payment, total months to payoff, total interest, APR (which folds the fee into the rate), and total amount paid.',
+              a: 'To compare two to five offers side by side, enter each lender’s loan amount, annual interest rate, and either the term in months or the monthly payment. The calculator builds a full amortization schedule for each loan and shows the monthly payment, total months to payoff, total interest, APR (which folds the fee into the rate), and total amount paid.',
             },
             {
               q: 'What kinds of loans can I compare?',
@@ -118,11 +118,11 @@ export const loanComparisonEn = {
             },
             {
               q: 'How many loans can I compare at once?',
-              a: 'Two to five. The page starts with two side-by-side cards and an obvious “Add an offer” tile that lets you grow the comparison up to a maximum of five loan offers. Each card has a remove button so you can drop an offer that no longer fits.',
+              a: 'Two to five. You start with two cards side by side. Add more with the “Add an offer” tile. Each card has a remove button.',
             },
             {
               q: 'Can I compare loans with different terms or rates?',
-              a: 'Yes. You can mix and match terms, rates, fees, and even monthly payments across all of the loans you compare. Each offer card lets you choose whether to solve for monthly payment (fixed term) or for payoff time (fixed monthly payment).',
+              a: 'Yes. Each offer can have different terms, rates, fees, and monthly payments. Each card lets you solve for monthly payment (fixed term) or payoff time (fixed monthly payment).',
             },
             {
               q: 'Which fields are required?',
@@ -155,7 +155,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'Does the calculator handle origination fees and closing costs?',
-              a: 'Yes. Enter them in the “Origination / closing fee” field under “Costs and fees” on each offer card. Fees are added to the total amount paid, so the side-by-side comparison reflects the true cost of the loan, and they are folded into the displayed APR.',
+              a: 'Yes. Enter them in the “Origination / closing fee” field under “Costs and fees” on each offer card. Each offer’s total amount paid and APR both include the fees.',
             },
           ],
         },
@@ -176,7 +176,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'How does the prepayment penalty work?',
-              a: 'Some loans charge a penalty if you pay them off early. Enter the penalty as a percent of the remaining balance and the last month at which it applies. The penalty is charged only when the loan is fully paid off (via lumps, extra principal, or a refinance) on or before that month. Penalties are added to the total amount paid, so the side-by-side comparison reflects the cost of an early payoff under this penalty. Some contracts also charge for paying off part of a loan early, often above a yearly allowance; that is not modelled.',
+              a: 'Some loans charge a penalty if you pay them off early. Enter the penalty as a percent of the remaining balance and the last month at which it applies. The penalty is charged only when the loan is fully paid off (via lumps, extra principal, or a refinance) on or before that month. The calculator adds the penalty to that offer’s total amount paid. Some contracts also charge for paying off part of a loan early, often above a yearly allowance; that is not modelled.',
             },
           ],
         },
@@ -185,11 +185,11 @@ export const loanComparisonEn = {
           items: [
             {
               q: 'How does the calculator handle a loan whose rate is fixed at first and then changes (a hybrid or ARM loan in the US)?',
-              a: 'Switch the rate type to “Fixed, then variable” in the “Rate structure” group, then enter the initial fixed period (e.g. 60 months for a rate fixed for five years) and the rate that takes effect after the fixed window. The amortization schedule is built at the initial rate up to the transition month and then recast: the remaining balance is re-amortized over the remaining contractual months at the subsequent rate, so the loan still pays off in the original term. The APR uses this schedule, with the rate you entered. When the rate changes, this calculator recalculates the payment so the loan still ends on its original term. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest. A real variable rate can also change many times; this shows one change.',
+              a: 'Switch the rate type to “Fixed, then variable” in the “Rate structure” group, then enter the initial fixed period (e.g. 60 months for a rate fixed for five years) and the rate that takes effect after the fixed window. The amortization schedule uses the initial rate until the transition month. The calculator then recalculates the payment at the subsequent rate you entered, re-amortizing the remaining balance over the rest of the original contractual term. The APR uses this schedule, with the rate you entered. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest. A real variable rate can also change many times; this shows one change.',
             },
             {
               q: 'Why is the “Fixed, then variable” option disabled when I picked “Months to pay off”?',
-              a: 'Fixed-then-variable loans need a fixed contractual term so the calculator can recast the payment at the rate transition. When you work out “Months to pay off” you are not providing a contractual term (you are providing a fixed monthly payment instead), so the recast is undefined. Switch “Work out” to “Monthly payment” to enable the option.',
+              a: 'The calculator needs a fixed contractual term to recalculate the payment when the rate changes. With “Months to pay off”, you supply a fixed monthly payment instead. Switch “Work out” to “Monthly payment” to enable the option.',
             },
           ],
         },

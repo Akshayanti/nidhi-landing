@@ -68,7 +68,7 @@ export const inflationEn = {
     useCases: [
       "Seeing what a salary from a few years ago would need to be today to buy the same, using a country's recorded inflation, before a conversation about a raise.",
       "Seeing what an amount from years ago is worth today, such as an old rent or a first salary.",
-      "Putting a price on a goal years away, such as tuition, at a rate you choose: costs like tuition can rise faster or slower than prices in general.",
+      "Pricing a goal years away at a rate you choose. Tuition, for example, can rise faster or slower than prices in general.",
     ],
     plannerPoints: [
       "It will show what higher inflation than you assumed does to your whole plan.",
@@ -95,7 +95,7 @@ export const inflationEn = {
       items: {
         steady: {
           lead: 'One rate, every year.',
-          rest: ' The tool applies the rate you type once a year, the same every year. Real prices rise unevenly: some years jump, a few fall, and an average over a decade hides both.',
+          rest: ' The tool applies the rate you type once a year. Real prices rise unevenly: some years jump, a few fall, and an average over a decade hides both.',
         },
         personal: {
           lead: 'National inflation is an average.',
@@ -146,11 +146,11 @@ export const inflationEn = {
       items: [
         {
           q: 'What does the answer mean?',
-          a: 'It works out one scenario: if prices rise at the rate you typed, every year, for the years you chose, what does an amount correspond to? “What will it buy later?” shows what an amount could buy in the future, in today\'s money. “What will it cost later?” carries a price forward. “What is an old amount worth today?” brings an old amount up to date. “Does it keep up?” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
+          a: 'It works out one scenario: prices rise at the rate you typed, every year, for the years you chose. “What will it buy later?” shows what an amount could buy in the future, in today\'s money. “What will it cost later?” carries a price forward. “What is an old amount worth today?” brings an old amount up to date. “Does it keep up?” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
         },
         {
           q: 'Why does every answer come with two more?',
-          a: 'Nobody knows what inflation will average over the next ten years. The line under each answer repeats the sum one percentage point lower and one higher (never below 0%), so you can see how much the answer depends on the rate. Over long periods a single point makes a large difference, which is why one figure on its own can read as more certain than it is.',
+          a: 'Nobody knows what inflation will average over the next ten years. The line under each answer repeats the sum one percentage point lower and one higher (never below 0%), so you can see how much the answer depends on the rate. Over long periods a single point makes a large difference, so one figure can look more certain than it is.',
         },
         {
           q: 'Is national inflation the same as my inflation?',

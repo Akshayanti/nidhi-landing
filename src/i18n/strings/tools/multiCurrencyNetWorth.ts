@@ -112,7 +112,7 @@ export const multiCurrencyNetWorthEn = {
     explainer: {
       heading: 'How the calculation works',
       intro:
-        'For each currency, the calculator nets your assets and liabilities, then converts the result to your spending currency using the latest official exchange rates. Sum those converted positions and you have your total net worth in one currency. Each currency’s share of that total is your concentration:',
+        'For each currency, the calculator nets your assets and liabilities, then converts the result to your spending currency using the latest official exchange rates. The sum is your net worth. Each currency’s share of that total is your concentration:',
       formula:
         'Concentration % = (Net in currency X × Rate to spending currency) / Total net worth × 100',
       items: [
@@ -129,7 +129,7 @@ export const multiCurrencyNetWorthEn = {
         {
           strong: 'Concentration bands',
           rest:
-            ' apply only to currencies you don\'t spend in. Under 20% is low, 20-40% is moderate, and over 40% is elevated. These bands are this tool\'s own way of grouping shares: they are not a standard and not a judgement. They describe how big a share of net worth sits in that currency, not what to do about it. Your spending currency gets no band.',
+            ' apply only to currencies you don\'t spend in. Under 20% is low, 20-40% is moderate, and over 40% is elevated. These bands are this tool\'s own way of grouping shares: they are not a standard and not a judgement. They describe how big a share of net worth sits in that currency, not what to do about it.',
         },
         {
           strong: "Debts and savings in the same currency cancel out here.",
@@ -180,7 +180,7 @@ export const multiCurrencyNetWorthEn = {
         {
           q: 'What is my spending currency?',
           a:
-            'Your spending currency is the currency you primarily spend and live in. It\'s the one your bills, rent, and groceries are priced in. It is left out of the bands because exchange-rate moves do not directly change what money in your spending currency buys at local prices.',
+            'It’s the currency you mainly spend in, the one your bills, rent, and groceries are priced in. It gets no band because exchange-rate moves don’t directly change what it buys at local prices.',
         },
         {
           q: 'What do “low”, “moderate”, and “elevated” mean?',
