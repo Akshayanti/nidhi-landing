@@ -164,12 +164,12 @@ export const en = {
      * has to carry markup. Keep the space at the end of `textBefore` and the
      * one at the start of `textAfter`.
      */
-    textBefore: 'We count pageviews either way, to see what’s helping. Can we also record ',
+    textBefore: 'I count pageviews either way, to see what’s helping. Can I also record ',
     textEmphasis: 'clicks',
-    textAfter: ' and keep a visitor ID in your browser that links your visits, so we can spot broken links and layouts that confuse people? No ads, no data sold.',
+    textAfter: ' and keep a visitor ID in your browser that links your visits, so I can spot broken links and layouts that confuse people? No ads, no data sold.',
     /** One answer covers this site and the planner: the choice is shared between them. */
-    planner: 'Your answer also applies in the planner at app.nidhi.today, unless your browser blocks cookies. There, a yes links usage events to your account, so we can see where people get stuck. We never record your screen.',
-    privacyLink: 'See what we actually collect →',
+    planner: 'Your answer also applies in the planner at app.nidhi.today, unless your browser blocks cookies. There, a yes links usage events to your account, so I can see where people get stuck. I never record your screen.',
+    privacyLink: 'See what I collect →',
     decline: 'No thanks',
     accept: 'Sure, that’s fine',
   },
