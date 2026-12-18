@@ -21,7 +21,10 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Labels and buttons are in sentence case, with no extra letter spacing. No capitals by style; currency codes and acronyms keep theirs.
 - Headings and main buttons are 700, labels and other buttons 600, text 400.
 - Headings have a line height of 1.25, or 1.4 in Devanagari, and break into even lines, except the home page's main title, which wraps as it comes.
-- Running text stops at about 65 characters a line. Tables, charts and panels do not.
+- Running text is body size (1rem) at every screen width, with a line height of 1.6, left-aligned in a text colour, in one shared measure of 35rem set on its container. Tables, charts and panels of figures are not held to the measure.
+- A box that holds only text is no wider than the measure plus its padding: the box is narrowed, never the text left to fill part of a wide box. Ordinary prose needs no box, only a heading.
+- On a page with a wide tool or figure, the prose below it is one centred reading column. A note about a result sits directly under that result and shares its left edge. A hint tied to a control may be 0.875rem and is no wider than the control.
+- Lessons and guides keep their own larger reading size.
 - Short headings take no full stop. A heading that is a whole sentence, such as a result, may keep it.
 - Italics are for titles of works and unfamiliar foreign words, never for emphasis, and never in Devanagari.
 - Tighter letter spacing only on titles over 32 px, and never in Devanagari.
