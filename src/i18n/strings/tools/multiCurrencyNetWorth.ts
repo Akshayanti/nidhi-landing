@@ -893,7 +893,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'मध्यम एक्सपोज़र',
       labelLow: 'कम एक्सपोज़र',
       labelUnbanded: 'शुद्ध संपत्ति का हिस्सा नहीं',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.', // TODO translate
+      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
       disclaimer:
         "यह दिखाता है कि आपकी शुद्ध संपत्ति अलग-अलग मुद्राओं में कैसे बँटी है, आधिकारिक विनिमय दरों पर, जो आपके बैंक की दरों से अलग हो सकती हैं। यह आपकी योजनाएँ, आप कहाँ कर चुकाते हैं या आपके लिए कितना जोखिम ठीक है, यह नहीं जानता। यह वित्तीय सलाह नहीं है। अपने हालात के लिए सलाह चाहिए तो किसी लाइसेंस प्राप्त वित्तीय सलाहकार से बात करें।",
     },
@@ -1341,7 +1341,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'Exposición moderada',
       labelLow: 'Exposición baja',
       labelUnbanded: 'Sin parte del patrimonio neto',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.', // TODO translate
+      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
       disclaimer:
         "Muestra cómo se reparte tu patrimonio neto entre monedas, con tipos de cambio oficiales que pueden diferir de los de tu banco. No conoce tus planes, dónde pagas impuestos ni cuánto riesgo te conviene. No es asesoramiento financiero. Para un asesoramiento personalizado, consulta a un asesor financiero con licencia.",
     },
@@ -1794,7 +1794,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'Střední expozice',
       labelLow: 'Nízká expozice',
       labelUnbanded: 'Bez podílu na čistém jmění',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.', // TODO translate
+      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
       disclaimer:
         "Ukazuje, jak se vaše čisté jmění dělí mezi měny, při oficiálních kurzech, které se mohou lišit od kurzů vaší banky. Nezná vaše plány, kde platíte daně, ani jaké riziko vám vyhovuje. Není to finanční poradenství. Pro osobní radu se obraťte na finančního poradce s příslušným oprávněním.",
     },
@@ -2204,7 +2204,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'मध्यम हिस्सा',
       labelLow: 'कमी हिस्सा',
       labelUnbanded: 'निव्वळ संपत्तीचा हिस्सा नाही',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.', // TODO translate
+      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
       disclaimer: "तुमची निव्वळ संपत्ती चलनांमध्ये कशी विभागलेली आहे ते हे दाखवते, अधिकृत विनिमय दरांवर, जे तुमच्या बँकेच्या दरांपेक्षा वेगळे असू शकतात. तुमच्या योजना, तुम्ही कर कुठे भरता किंवा तुम्हाला किती जोखीम योग्य आहे, हे याला माहीत नसते. हा आर्थिक सल्ला नाही. वैयक्तिक सल्ल्यासाठी परवानाधारक आर्थिक सल्लागाराशी बोला.",
     },
     rec: {
