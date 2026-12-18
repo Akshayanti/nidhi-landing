@@ -2253,7 +2253,7 @@ body[data-page="landing"] .site-footer {
     font-size: var(--text-base) !important;
   }
   /* Emphasis inside running text keeps its weight and takes the block's size. */
-  .belief-body strong, .belief-body a, .disclaimer strong, .privacy-container strong,
+  .belief-body h2, .belief-body strong, .belief-body a, .disclaimer strong, .privacy-container strong,
   .privacy-container code {
     font-size: inherit !important;
   }
