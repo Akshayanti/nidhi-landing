@@ -2,6 +2,7 @@ import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, u
 import { CURRENCIES } from '../utils/shared/money.ts';
 import {
   aggregate,
+  anyConverted,
   decodeCsv,
   getCurrencyLabel,
   isSingleCurrency,
@@ -1005,19 +1006,6 @@ export default function MultiCurrencyNetWorth({
         }
       />
 
-      {/* ---- Disclaimer ---- */}
-      {/*
-        The disclaimer mirrors the global template defined in the app
-        repo's docs/strategy/regulatory-advisory-classification.md, scoped
-        to what this calculator can and can't tell you. The deliberate
-        callouts are: (a) reference rates differ from retail rates;
-        (b) future spending plans / tax residency / hedging are not modelled;
-        (c) consult a licensed advisor for personalized advice.
-      */}
-      <p className="mcnw-disclaimer">
-        {strings.results.disclaimer}
-      </p>
-
       {!withheld && !pendingRates && <PrintedReport
         strings={strings}
         exportStrings={exportStrings}
@@ -1413,6 +1401,13 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
           </div>
         ))}
       </div>
+      {/* The last line of the results, and only when an amount was converted:
+          (a) reference rates differ from the rates a bank or broker gives;
+          (b) the shares say where net worth sits today, and do not account
+          for plans, tax residency or how much risk suits the reader. */}
+      {anyConverted(result) && (
+        <p className="mcnw-disclaimer">{strings.results.ratesNote} {strings.results.disclaimer}</p>
+      )}
       </Withheld>
     </section>
   );

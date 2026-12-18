@@ -481,6 +481,15 @@ export function isSingleCurrency(result: AggregationResult, functionalCurrency: 
 }
 
 /**
+ * True when an amount in another currency was converted at a reference rate,
+ * so the results show a converted amount or a share worked out from one. Not
+ * for nothing entered, for one currency alone, or while no rate is held.
+ */
+export function anyConverted(result: AggregationResult): boolean {
+  return result.positions.some((p) => !p.isFunctional && !p.rateUnavailable);
+}
+
+/**
  * What missing rates leave to show (#795). 'some': a subtotal, and nothing is
  * a share of it. 'all': original amounts, with no total either. A view without
  * amounts has nothing original to show, so it is never 'all'.

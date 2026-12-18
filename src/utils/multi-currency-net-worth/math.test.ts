@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 
 import {
   aggregate,
+  anyConverted,
   concentrationShares,
   isSingleCurrency,
   isSupportedCurrency,
@@ -1255,6 +1256,36 @@ describe('rateGap', () => {
   it('is never "all" for a view without amounts, which has no original amounts to fall back on', () => {
     assert.equal(rateGap(result('partial', position('EUR'), position('USD', missing)), 'EUR', false), 'some');
     assert.equal(rateGap(result('none', position('EUR'), position('USD', missing)), 'EUR', false), null);
+  });
+});
+
+describe('anyConverted', () => {
+  const position = (code: string, more: Partial<CurrencyPosition> = {}): CurrencyPosition => ({
+    code, netAmountOriginal: 100, netAmountFunctional: 100, pctOfTotal: 50, isFunctional: code === 'EUR', riskLevel: 'low', riskLabel: '', ...more,
+  });
+  const result = (hasRates: AggregationResult['hasRates'], ...positions: CurrencyPosition[]): AggregationResult => ({ positions, totalNetWorthFunctional: 0, hasRates });
+  const missing = { rateUnavailable: true };
+  const row = (value: string, currency: string): AssetRow => ({ name: '', value, currency, type: 'asset' });
+
+  it('is so once one other currency has its rate, beside the spending currency or without it', () => {
+    assert.equal(anyConverted(result('full', position('EUR'), position('USD'))), true);
+    assert.equal(anyConverted(result('full', position('USD'))), true);
+    assert.equal(anyConverted(result('partial', position('EUR'), position('USD'), position('GBP', missing))), true);
+    assert.equal(anyConverted(aggregate([row('1000', 'EUR'), row('2000', 'USD')], 'EUR', { USD: 1.1 })), true);
+  });
+
+  it('is not so with nothing entered, or with everything in the spending currency', () => {
+    assert.equal(anyConverted(result('full')), false);
+    assert.equal(anyConverted(result('full', position('EUR'))), false);
+    assert.equal(anyConverted(aggregate([], 'EUR', { USD: 1.1 })), false);
+    assert.equal(anyConverted(aggregate([row('1000', 'EUR')], 'EUR', { USD: 1.1 })), false);
+  });
+
+  it('is not so while no other currency has a rate', () => {
+    assert.equal(anyConverted(result('partial', position('EUR'), position('USD', missing))), false);
+    assert.equal(anyConverted(result('none', position('USD', missing), position('GBP', missing))), false);
+    assert.equal(anyConverted(aggregate([row('1000', 'EUR'), row('2000', 'USD')], 'EUR', null)), false);
+    assert.equal(anyConverted(aggregate([row('1000', 'EUR'), row('2000', 'USD')], 'EUR', { GBP: 0.5 })), false);
   });
 });
 

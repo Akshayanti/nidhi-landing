@@ -68,6 +68,9 @@ const cards = () => [...document.querySelectorAll('.mcnw-riskCard')].map((card) 
   };
 });
 const heads = () => cards().map((c) => c.head);
+/** The note about rates and shares, as drawn: its words, or none. */
+const NOTE = 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you. The shares show where your net worth sits today. They do not account for your plans, where you pay tax or how much risk suits you.';
+const notes = () => [...document.querySelectorAll('p.mcnw-disclaimer')].map((p) => p.textContent);
 const chart = () => document.querySelectorAll('.mcnw-chartSection').length;
 
 describe('with nothing entered', () => {
@@ -80,6 +83,8 @@ describe('with nothing entered', () => {
     assert.equal(asked, 1);
     // Nothing to save yet.
     assert.equal(document.querySelectorAll('.test-actions').length, 0);
+    // Nothing was converted, so nothing is said of rates or shares.
+    assert.deepEqual(notes(), []);
   });
 
   it('offers no example once one is not wanted', () => {
@@ -92,6 +97,7 @@ describe('with nothing entered', () => {
     assert.deepEqual([...document.querySelectorAll('.tool-resultReason')].map((p) => p.textContent), [REASON]);
     assert.equal(document.querySelectorAll('.test-actions').length, 1);
     assert.equal(document.querySelectorAll('.mcnw-emptyState').length, 0);
+    assert.deepEqual(notes(), []);
   });
 });
 
@@ -113,9 +119,10 @@ describe('everything in the spending currency', () => {
     assert.ok(Number(sizes[0]) > 0);
     assert.equal(document.querySelector('.mcnw-singleNote')?.textContent, r.singleNote.replace('{currency}', name.EUR));
     assert.equal(document.querySelectorAll('.test-actions').length, 1);
-    // No exchange rate is involved: no chart and no cards.
+    // No exchange rate is involved: no chart, no cards, and no note about rates.
     assert.equal(chart(), 0);
     assert.equal(cards().length, 0);
+    assert.deepEqual(notes(), []);
   });
 
   it('what is owed and a total below zero are marked as owed, what is held is not', () => {
@@ -186,6 +193,23 @@ describe('several currencies, all with rates', () => {
       { band: 'moderate', head: `${name.USD} · 25.0% of net worth · €1,000.00`, badge: ['Moderate', 'var(--risk-moderate)'], label: null, sentences: 1 },
     ]);
     assert.equal(document.querySelectorAll('.test-actions').length, 1);
+  });
+
+  it('the note about rates and shares is the last line of the results, one paragraph, in the two strings\' words', () => {
+    panel(result, { actions: ACTIONS });
+    assert.deepEqual(notes(), [NOTE]);
+    assert.equal(`${r.ratesNote} ${r.disclaimer}`, NOTE);
+    const note = document.querySelector('p.mcnw-disclaimer')!;
+    const results = document.querySelector('section.mcnw-results')!;
+    assert.ok(results.contains(note), 'inside the results');
+    // After the cards, with nothing after it: the last element of the last part of the results.
+    assert.ok(note.previousElementSibling === document.querySelector('.mcnw-riskCards'));
+    assert.ok(note.nextElementSibling === null && note.parentElement === results.lastElementChild?.firstElementChild);
+  });
+
+  it('withheld results keep the note with them, out of reach', () => {
+    panel(result, { withheld: REASON });
+    assert.ok(document.querySelector('p.mcnw-disclaimer')?.closest('.tool-withheld[inert]'));
   });
 
   it('without shares: Hidden in place of each share, amounts kept', () => {
@@ -292,6 +316,8 @@ describe('a currency missing its rate', () => {
       // Unconverted, in its own currency, with the one sentence saying why.
       { band: 'unbanded', head: `${name.CZK} · Rate unavailable · 700.00\u00a0Kč`, badge: null, label: null, sentences: 1 },
     ]);
+    // The dollars were converted: the note is there.
+    assert.deepEqual(notes(), [NOTE]);
   });
 
   it('while rates are still on the way, the currency is not yet called unavailable', () => {
@@ -315,6 +341,8 @@ describe('a currency missing its rate', () => {
       { band: 'unbanded', head: `${name.EUR} · €1,000.00`, badge: null, label: null, sentences: 0 },
       { band: 'unbanded', head: `${name.CZK} · Rate unavailable · 700.00\u00a0Kč`, badge: null, label: null, sentences: 0 },
     ]);
+    // Nothing was converted: no note about rates.
+    assert.deepEqual(notes(), []);
   });
 
   it('with no rates at all: the amounts as they were typed, the spending currency first (#971)', () => {
@@ -322,6 +350,7 @@ describe('a currency missing its rate', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null));
     assert.ok(total() === null);
     assert.deepEqual(heads(), [`${name.EUR} · €1,000.00`, `${name.USD} · Rate unavailable · $2,000.00\u00a0USD`]);
+    assert.deepEqual(notes(), []);
   });
 
   it('a view without amounts or rates bands a currency with no rate as no band, never low', () => {

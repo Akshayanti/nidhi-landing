@@ -135,8 +135,12 @@ describe('net worth report: the reader’s own list, every rate known', () => {
     });
   });
 
-  it('says where the rates come from, and that this is not advice', () => {
+  it('says where the rates come from, then what the shares do not account for, each once', () => {
     assert.deepEqual(report.assumptions, [x.ratesText, island.results.disclaimer]);
+    assert.equal(island.results.disclaimer, 'The shares show where your net worth sits today. They do not account for your plans, where you pay tax or how much risk suits you.');
+    // The page's sentence about rates is not printed beside the report's own, and the footer alone says it is not advice.
+    assert.ok(!report.assumptions.includes(island.results.ratesNote));
+    assert.ok(!report.assumptions.join(' ').includes('advice'));
   });
 
   it('names currencies on the bars in the page’s language', () => {
