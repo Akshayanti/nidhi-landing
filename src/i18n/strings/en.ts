@@ -219,12 +219,12 @@ export const en = {
     meta: {
       title: 'About nidhi: Personal Finance Explained | nidhi',
       description:
-        'nidhi teaches personal finance: earning, saving, borrowing, investing, tax and retirement. Who writes it, and how lessons are sourced and corrected.',
+        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
     },
     schema: {
       name: 'About nidhi',
       description:
-        'nidhi teaches personal finance: earning, saving, borrowing, investing, tax and retirement. Who writes it, and how lessons are sourced and corrected.',
+        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
       organization:
         'nidhi.today is personal finance education for a whole working life: sourced lessons, short guides and free calculators covering everyday money, saving, borrowing, investing, risk, taxes and retirement.',
       /**
@@ -249,26 +249,21 @@ export const en = {
       breadcrumbAbout: 'About',
     },
     title: 'About nidhi',
+    /**
+     * The subject in one sentence, by its two ends (owner's own wording,
+     * Dec 18 2026: no list of fields, no example questions), then who writes.
+     */
     intro:
-      "nidhi teaches personal finance, from the first pay slip to retirement and after. It's one person's project. When you read the lessons, you're reading me.",
-    /** In the order the page shows them: what it covers, the founder, the method, the proof, the limit. */
+      'nidhi is about personal finance: from understanding what banks are offering you before you make your first decision, to what to keep in mind for estate planning before and after you retire.',
+    introWho: "It's one person's project. When you read the lessons, you're reading me.",
+    /** In the order the page shows them: the founder, the method, the proof, the limit. */
     sections: {
-      whatItCovers: 'What nidhi knows about',
       whyIStarted: 'Why I started nidhi',
       howLessonIsMade: 'How a lesson is made',
       checkMyWork: 'Check my work',
       whereItStops: 'Where nidhi stops',
     },
     body: {
-      /**
-       * The whole field, named as its parts (owner, Dec 18 2026: nidhi is
-       * about personal finance, not one aspect of it), then the human side.
-       * No example questions: a list of questions reads as a narrow set.
-       */
-      whatItCovers:
-        "Earning, spending, saving, borrowing and investing. Insurance, tax, pensions and planning ahead. And the parts that aren't arithmetic: how we think about money, how we share it with other people, and how we manage it across borders.",
-      whatItCoversFormats:
-        'Lessons teach it, short guides take you through one task, and free calculators run your own numbers. No country, currency or age is the default.',
       /**
        * Sentences with a link inside them are split into three parts, so a
        * translation can put the link where its own clause order wants it. The
