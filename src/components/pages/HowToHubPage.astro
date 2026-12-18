@@ -326,7 +326,7 @@ const english = locale !== DEFAULT_LOCALE;
      tall for a pointer, 44px for a thumb (#405). */
   .ht-crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; min-width: 24px; }
   @media (width < 640px) {
-    .ht-crumbs a { min-height: 44px; }
+    .ht-crumbs a { min-height: 44px; min-width: 44px; justify-content: flex-start; }
   }
   /* Brand colour by role (council, Nov 10 2026): blue for the page's headings and
      links; repeated cards stay neutral. */

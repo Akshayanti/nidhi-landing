@@ -2126,7 +2126,7 @@ function ConcentrationChart({ positions: allPositions, functionalCurrency, strin
                 <SeriesMarker index={arc.slot} color={arc.color} className="mcnw-legendSwatch" />
                 <span className="mcnw-legendCode">{arc.pos.code}</span>
                 <span className="mcnw-legendPct">{pct(arc.amount)}</span>
-                {showAmounts && <span className="mcnw-legendAmount"><Amount>{amountOf(arc.pos)}</Amount></span>}
+                {showAmounts && <span className="mcnw-legendAmount"><SignedAmount>{amountOf(arc.pos)}</SignedAmount></span>}
               </button>
             </li>
           ))}

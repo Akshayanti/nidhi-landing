@@ -108,6 +108,8 @@ describe('the currency donut', () => {
     assert.deepEqual(text('.mcnw-legendPct'), ['76.9%', '12.8%', '10.3%']);
     // The debt with a true minus, as on the cards, never a hyphen.
     assert.deepEqual(text('.mcnw-legendAmount'), ['€1,500', '\u2212€250', '€200']);
+    // What is owed is marked, as on the cards under the chart.
+    assert.deepEqual(text('.mcnw-legendAmount .mcnw-owed'), ['\u2212€250']);
     assert.equal(one('svg.mcnw-chart').getAttribute('aria-label'),
       'Currency concentration donut chart. Euro (EUR): 76.9%. Japanese Yen (JPY): 12.8%. US Dollar (USD): 10.3%');
     assert.deepEqual(all('.mcnw-srOnly tbody tr').map((tr) => [...tr.children].map((td) => td.textContent)), [

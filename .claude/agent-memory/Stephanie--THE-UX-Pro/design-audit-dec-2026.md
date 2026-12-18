@@ -16,6 +16,8 @@ Findings reported to the main session, waiting for the owner's choice. Check eac
 
 **Status, Dec 18, 2026:** most of these are fixed in the pull request for #1024 to #1030; what was left has an issue of its own. Check the code first.
 
+**Final review of that pull request, Dec 18, 2026 (NOT YET):** the "Corrected on <date>" summary was `display: inline-flex` with bare text and `<time>` children, so each became a flex item: the spaces between them were dropped ("Corrected onNovember 17") and on a phone the words split into columns ("an/d"). Any flex or grid box holding bare text beside an element loses its word spaces: scan for it (text node with leading or trailing space as a sibling of an element, gap under 3 px), and look at a screenshot of every new one-line summary. Measured fine and not worth repeating: red amounts in the net worth calculator (8.2 to 9.3:1 on every surface, both themes, whole on one line from 320 px to 400% text, hidden while a row has an unreadable value); the loan asterisk at 15.7:1; section lists on the privacy notice and editorial policy. Still open then: the waitlist form sits 38 px to the right of its heading on a tool page at 1280 px; the `/beta/` box touches the screen edges on a phone; the donut legend's negative amounts are not red while the cards under it are; the loan asterisk is explained only by a `title` tooltip.
+
 **Why:** the owner asked for options, not a to-do list; character changes (side stripes, serif note, centred heads) are the owner's.
 **How to apply:** judged right, do not re-report: text contrast in both themes (16 pages at 390 px, none under 8:1), no wide pages, Back keeps the scroll position, the "New" label lasts a week and only on unread lessons.
 

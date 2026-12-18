@@ -113,6 +113,9 @@ const webPageSchema = {
 </BaseLayout>
 
 <style>
+  /* The sign-up box keeps the page's margin on a phone, as on the home page. */
+  .beta-page + :global(.waitlist) { padding-inline: var(--space-4); }
+
   .beta-page {
     display: flex;
     justify-content: center;

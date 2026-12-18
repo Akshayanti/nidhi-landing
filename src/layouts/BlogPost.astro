@@ -251,7 +251,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             wrong and what the lesson says now behind it. */}
         {corrections.length > 0 && (
           <details class="post-corrections">
-            <summary class="disclosure">Corrected on {correctedOn.map((d, i) => <Fragment>{i > 0 && (i === correctedOn.length - 1 ? ' and ' : ', ')}<time datetime={d.toISOString()}>{formatEnglishDate(d)}</time></Fragment>)}</summary>
+            <summary class="disclosure"><span>Corrected on {correctedOn.map((d, i) => <Fragment>{i > 0 && (i === correctedOn.length - 1 ? ' and ' : ', ')}<time datetime={d.toISOString()}>{formatEnglishDate(d)}</time></Fragment>)}</span></summary>
             {corrections.map((c) => <p>{corrections.length > 1 && <strong>{formatEnglishDate(c.date)}: </strong>}{c.note}</p>)}
           </details>
         )}

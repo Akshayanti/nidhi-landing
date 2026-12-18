@@ -611,6 +611,12 @@
 /* Required-field marker. Tiny asterisk beside the label of a
    required input. Hidden from screen readers via aria-hidden in JSX;
    the input itself carries aria-required="true". */
+.lc-requiredNote {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+.lc-requiredNote .lc-required { margin-left: 0; }
 .lc-required {
   color: var(--color-text-primary);
   font-weight: 700;

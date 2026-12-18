@@ -1762,6 +1762,10 @@ export default function LoanCompare({
       </div>
 
       <h2 className="lc-srOnly" id={`${aprDocsId}-h`}>{strings.cardsHeading}</h2>
+      {/* What the mark beside a label means, in words on the page: a hover
+          title never reaches a thumb or a keyboard. Each box says "required"
+          to a screen reader itself, so this line is for the eye only. */}
+      <p className="lc-requiredNote" aria-hidden="true"><span className="lc-required">*</span> {strings.card.requiredTitle}</p>
       <div className="lc-grid" role="group" aria-labelledby={`${aprDocsId}-h`} aria-describedby={aprDocsId}>
         {vendors.map((v, i) => (
           <Fragment key={i}>
