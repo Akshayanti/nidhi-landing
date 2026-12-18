@@ -36,9 +36,11 @@ export interface ChangeItem {
   lead?: Record<Locale, string>;
   text: Record<Locale, string>;
   /**
-   * English names the other languages quote as they stand (a lesson heading,
-   * a search word), written exactly as in the text. The page marks each one
-   * as English there, so a screen reader says it in an English voice (#1051).
+   * English words another language's sentence keeps as they stand (a lesson
+   * heading, a search word, a gloss in brackets), written exactly as in the
+   * text. The page marks each one as English wherever it stands as whole
+   * words in the other four languages, so a screen reader says it in an
+   * English voice (#1051). Brand names, abbreviations and key names need none.
    */
   english?: string[];
 }
@@ -405,6 +407,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'how-to-pay-and-shared-bills',
+        english: ['exchange rate'],
         lead: {
           en: 'Pay, shared bills and your own money',
           hi: 'वेतन, साझा ख़र्च और आपका पैसा',
@@ -733,6 +736,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'confirmation-mail-mentions-reminder',
+        english: ['we', 'I', 'post', 'lesson'],
         text: {
           en: 'The email that asks you to confirm your newsletter sign-up now says that if you ignore it, you’ll get at most one reminder and nothing after that. It used to promise no more email at all, though one reminder could follow. The sign-up emails also say “I” instead of “we” now, and “lesson” instead of “post”.',
           hi: 'न्यूज़लेटर के साइनअप की पुष्टि माँगने वाला ईमेल अब बताता है कि उसे अनदेखा करने पर ज़्यादा से ज़्यादा एक रिमाइंडर आएगा और उसके बाद कुछ नहीं। पहले उसमें वादा था कि आगे कोई ईमेल नहीं आएगा, जबकि एक रिमाइंडर आ सकता था। साथ ही, साइनअप के ईमेल (जो अंग्रेज़ी में हैं) अब “we” की जगह “I” और “post” की जगह “lesson” कहते हैं।',
@@ -818,6 +822,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-say-lesson-and-match-tools',
+        english: ['post', 'we'],
         text: {
           en: 'The lessons and the privacy notice now call a lesson a lesson, where some still said “post”. The lessons speak to you directly where they used to say “we”, and use one set of words, such as maths and current account. Their figure for world stocks now matches the tools: about 5.3% a year after inflation, in US dollars, 1900 to 2025, with a dated correction on each lesson that changed.',
           hi: 'पाठ और प्राइवेसी नोटिस अब पाठ को पाठ ही कहते हैं, जहाँ कुछ जगह अब भी “post” लिखा था। जहाँ पाठ “we” कहते थे, वहाँ अब सीधे आपसे बात करते हैं, और हर जगह एक जैसे शब्द इस्तेमाल करते हैं। दुनिया के शेयरों का उनका आँकड़ा अब टूल से मेल खाता है: 1900 से 2025 तक महँगाई के बाद सालाना लगभग 5.3%, अमेरिकी डॉलर में, और जिस पाठ में यह बदला, उस पर तारीख़ के साथ सुधार दर्ज है।',
@@ -918,6 +923,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'swiss-franc-true-minus',
+        english: ['net\u00a0worth'],
         text: {
           en: 'In the net worth calculator and Invest or pay off, a negative amount in Swiss francs now has a true minus sign, as other currencies already did: “CHF−1,650”, not “CHF-1,650”. A screen reader could skip the hyphen after the currency code, so an amount owed, or a gap in favour of paying off, could be heard as a positive amount.',
           hi: 'शुद्ध संपत्ति (net\u00a0worth) कैलकुलेटर और निवेश या कर्ज़ चुकाना टूल में स्विस फ़्रैंक की शून्य से कम (माइनस) राशि में अब असली माइनस चिह्न है, जैसा दूसरी मुद्राओं में पहले से था: “CHF−1,650”, न कि “CHF-1,650”। स्क्रीन रीडर मुद्रा कोड के बाद का हाइफ़न छोड़ सकता था, इसलिए बकाया राशि, या कर्ज़ चुकाने के पक्ष वाला अंतर, शून्य से ज़्यादा राशि की तरह सुनाई दे सकता था।',
@@ -1113,6 +1119,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'missing-page-in-your-language',
+        english: ['Inclusive finances'],
         text: {
           en: 'On a missing page at a Hindi, Spanish, Czech or Marathi address, the menu, the footer, the “Skip to content” link and the cookie question are now in that language too, not in English. On English lesson pages, the level badge now shows the level’s number in a circle instead of an emoji; Inclusive finances shows its name only. The email field and button of the newsletter and waitlist forms now use the site’s own fonts instead of a plain system font.',
           hi: 'हिन्दी, स्पैनिश, चेक या मराठी पते पर कोई पेज न मिलने पर अब मेन्यू, फ़ुटर, “मुख्य सामग्री पर जाएँ” लिंक और कुकी वाला सवाल भी उसी भाषा में दिखते हैं, अंग्रेज़ी में नहीं। अंग्रेज़ी पाठों के पेज पर स्तर वाले बैज में अब इमोजी की जगह गोले में स्तर का नंबर दिखता है; Inclusive finances में सिर्फ़ नाम दिखता है। न्यूज़लेटर और वेटलिस्ट के फ़ॉर्म में ईमेल वाला ख़ाना और बटन अब सिस्टम के सादे फ़ॉन्ट की जगह साइट के अपने फ़ॉन्ट में दिखते हैं।',
@@ -1158,6 +1165,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-apr-by-country',
+        english: ['comparison rate', 'Interest Act'],
         text: {
           en: 'A correction in the loan comparison: the answer about APR said that documents in Canada and Japan state it as the monthly rate times twelve. Neither country compounds the rate, but each uses its own formula, and the answer now says so; it also names Australia’s figure as its comparison rate. The note about Canadian mortgages now says half-yearly compounding is the usual way to state the rate, and that Canada’s Interest Act allows yearly or half-yearly. Lesson 27 carries the same correction in its own record.',
           hi: 'लोन तुलना टूल में एक सुधार: APR वाले जवाब में लिखा था कि कनाडा और जापान के काग़ज़ों में यह मासिक दर को बारह से गुणा करके बताया जाता है। ये दोनों देश चक्रवृद्धि नहीं जोड़ते, पर अपने-अपने सूत्र अपनाते हैं, और जवाब अब यही कहता है; ऑस्ट्रेलिया के आँकड़े को भी अब उसके सही नाम, तुलना दर (comparison rate), से बताया गया है। कनाडा के मॉर्गेज वाली टिप्पणी अब कहती है कि दर आम तौर पर छमाही चक्रवृद्धि के हिसाब से बताई जाती है, और कनाडा का Interest Act सालाना या छमाही, दोनों की इजाज़त देता है। पाठ 27 में यही सुधार उसके अपने रिकॉर्ड में दर्ज है।',
@@ -1223,6 +1231,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'glossary-effective-annual-rate',
+        english: ['Effective annual rate'],
         text: {
           en: 'The glossary and lesson 27 now explain “Effective annual rate”, with an example of monthly compounding. The explanation also distinguishes compounding from whether a disclosed loan rate includes fees.',
           hi: 'शब्दावली और पाठ 27 में अब “Effective annual rate” की व्याख्या मासिक चक्रवृद्धि के उदाहरण के साथ दी गई है। इसमें यह भी स्पष्ट किया गया है कि चक्रवृद्धि की गणना और दर बताने के नियमों के अनुसार ऋण शुल्क शामिल करना अलग बातें हैं।',
@@ -1273,6 +1282,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'policy-says-what-is-sourced',
+        english: ['rules\u00a0of\u00a0thumb'],
         text: {
           en: 'The editorial policy now says which figures carry a source and which are rules of thumb, and a few explanations in the free tools describe rather than advise.',
           hi: 'संपादकीय नीति अब बताती है कि किन आँकड़ों के साथ स्रोत दिया जाता है और कौन से मोटे-मोटे नियम (rules\u00a0of\u00a0thumb) हैं, और मुफ़्त टूल की कुछ व्याख्याएँ अब सलाह देने के बजाय बताती हैं कि चीज़ें कैसे काम करती हैं।',
@@ -1428,6 +1438,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'sign-up-sends-less',
+        english: ['analytics'],
         text: {
           en: 'The waitlist and newsletter forms now send less to my analytics. Signing up used to send the part of your email address after the @, and on a personal or small company domain that part can point to one person. It is no longer sent, and a waitlist sign-up is now counted under a random code, not one made from your address.',
           hi: 'वेटलिस्ट और न्यूज़लेटर के फ़ॉर्म अब एनालिटिक्स को कम भेजते हैं। पहले साइन अप करने पर आपके ईमेल पते का @ के बाद वाला हिस्सा भी भेजा जाता था, और निजी या छोटी कंपनी के डोमेन में वह हिस्सा किसी एक व्यक्ति की ओर इशारा कर सकता है। अब वह नहीं भेजा जाता, और वेटलिस्ट का साइन अप अब एक रैंडम कोड के तहत गिना जाता है, आपके पते से बने कोड के तहत नहीं।',
@@ -1548,6 +1559,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beliefs-in-practice',
+        english: ['accessibility'],
         text: {
           en: 'The beliefs page now says, under five of the beliefs, what I do about each one in practice, with a link to where you can check. There is also a new Accessibility page: what works today, the barriers I know are still open, and how to tell me about one. You do not need to share a diagnosis. It is linked at the bottom of every page.',
           hi: 'सिद्धांतों वाले पन्ने पर अब पाँच सिद्धांतों के नीचे लिखा है कि व्यवहार में उनके लिए क्या किया जाता है, साथ में वह लिंक जहाँ आप इसे जाँच सकते हैं। एक नया सुगम्यता (accessibility) पन्ना भी है: आज क्या काम करता है, कौन-सी रुकावटें अब भी खुली हैं और मुझे पता हैं, और रुकावट के बारे में मुझे कैसे बताएँ। आपको अपना कोई निदान बताने की ज़रूरत नहीं है। इसका लिंक हर पन्ने के सबसे नीचे है।',
@@ -1749,6 +1761,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-apr-two-conventions',
+        english: ['compounding'],
         text: {
           en: 'The loan comparison can now show APR either of the two ways lenders write it. There are two ways to turn a monthly rate into a yearly one: multiply it by 12, as documents in the US and Canada do, or compound it over the year, as documents in the EU and the UK do. The tool used to show only the first, so the same loan with no fee read 6.50% where the second way gives 6.70%. A switch above the offers now picks the way, its starting choice follows the currency, and every card says which one it shows. The guide on comparing loan offers and the lesson on loan terms say which one they use too.',
           hi: 'लोन तुलना अब APR उन दोनों तरीक़ों से दिखा सकती है जिनसे लोन देने वाले उसे लिखते हैं। मासिक दर से सालाना दर दो तरीक़ों से बनती है: उसे 12 से गुणा करके, जैसा अमेरिका और कनाडा के काग़ज़ों में होता है, या साल भर की चक्रवृद्धि (compounding) से, जैसा यूरोपीय संघ और ब्रिटेन के काग़ज़ों में होता है। पहले टूल सिर्फ़ पहला तरीक़ा दिखाता था, इसलिए बिना शुल्क वाला एक ही लोन 6.50% दिखता था, जबकि दूसरे तरीक़े से वह 6.70% बनता है। अब ऑफ़रों के ऊपर का एक विकल्प तरीक़ा चुनता है, शुरुआती चुनाव मुद्रा के हिसाब से होता है, और हर कार्ड पर लिखा है कि वह कौन-सा तरीक़ा दिखा रहा है। लोन ऑफ़रों की तुलना वाली गाइड और लोन की शर्तों वाला पाठ भी अब बताते हैं कि वे कौन-सा तरीक़ा इस्तेमाल करते हैं।',
@@ -2024,6 +2037,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'psychology-lessons-evidence',
+        english: ['bias'],
         text: {
           en: 'The ten psychology lessons now say more about the evidence behind their claims and where it stops, and less about what you should do. The lesson on building an anti-bias financial life now notes where the law already makes retirement saving automatic or compulsory, as in the UK, New Zealand and Australia.',
           es: 'Las diez lecciones de psicología dicen ahora más sobre las pruebas en las que se basan y sus límites, y menos sobre lo que deberías hacer. La lección sobre cómo construir una vida financiera a prueba de sesgos indica ahora dónde la ley ya hace automático u obligatorio el ahorro para la jubilación, como en el Reino Unido, Nueva Zelanda y Australia.',
@@ -2034,6 +2048,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beginner-lessons-more-countries',
+        english: ['emergency fund'],
         text: {
           en: 'The 16 beginner lessons now explain how things differ between countries where the rules change the answer: when retirement savings can be reached early, how unemployment benefits change the size of an emergency fund, how student loans are repaid, how health cover works, and what inflation far above 2% does to cash. I also fixed a chart in the snowball and avalanche lesson that showed the wrong months.',
           es: 'Las 16 lecciones para quien empieza explican ahora en qué se diferencian los países cuando las normas cambian la respuesta: cuándo se puede sacar antes el ahorro para la jubilación, cómo el subsidio de desempleo cambia el tamaño del fondo de emergencia, cómo se devuelven los préstamos de estudios, cómo funciona la cobertura sanitaria y qué le hace al efectivo una inflación muy por encima del 2 %. También corregí un gráfico de la lección sobre los métodos bola de nieve y avalancha que mostraba meses equivocados.',
@@ -2254,6 +2269,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'ai-assistant-visits',
+        english: ['analytics'],
         text: {
           en: 'The analytics that note when a visit comes from an AI assistant or tool now recognize more of them, such as Mistral Vibe, Meta AI, NotebookLM, Duck.ai, Poe, Qwen Chat and Kimi. No new kind of information is recorded, and the privacy notice lists them all.',
           es: 'La analítica que registra las visitas que llegan desde un asistente o una herramienta de IA ahora reconoce más, como Mistral Vibe, Meta AI, NotebookLM, Duck.ai, Poe, Qwen Chat y Kimi. No se registra ningún tipo de información nuevo, y el aviso de privacidad los enumera todos.',
@@ -2284,6 +2300,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'volunteer-translators',
+        english: ['volunteer'],
         text: {
           en: 'I added a volunteers page for native or near native speakers who want to improve nidhi’s translations, help translate the lessons, or hear from me when their language opens. The home page and the footer point to it, and the privacy notice says what its form collects and how long it is kept.',
           es: 'He añadido una página de voluntariado para quien hable un idioma de forma nativa o casi nativa y quiera mejorar las traducciones de nidhi, ayudar a traducir las lecciones o saber cuándo se abre su idioma. La página de inicio y el pie de página llevan a ella, y el aviso de privacidad explica qué recoge su formulario y cuánto tiempo se guarda.',
@@ -2463,6 +2480,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lesson-index-button',
+        english: ['In this lesson'],
         text: {
           en: 'Lessons now have an “In this lesson” button: once the list at the top scrolls away, it opens that list again, so you can jump to any part without scrolling back up.',
           hi: 'पाठों में अब “In this lesson” बटन है: ऊपर की सूची स्क्रॉल होकर ओझल हो जाए, तो यह उसे फिर खोल देता है, ताकि आप बिना वापस ऊपर गए किसी भी हिस्से पर जा सकें।',

@@ -49,4 +49,29 @@ describe('markEnglish', () => {
       { text: ' b', english: false },
     ]);
   });
+
+  it('marks a name only as whole words, never inside a longer word', () => {
+    const cs = 'E-maily newsletteru říkají „I“ místo „we“';
+    const pieces = markEnglish(cs, ['we', 'I']);
+    assert.deepEqual(pieces.filter((p) => p.english).map((p) => p.text), ['I', 'we']);
+    assert.equal(pieces.map((p) => p.text).join(''), cs);
+    assert.deepEqual(markEnglish('newsletteru', ['we']), [{ text: 'newsletteru', english: false }]);
+    assert.deepEqual(markEnglish('we2 2we', ['we']), [{ text: 'we2 2we', english: false }]);
+    // A Devanagari vowel sign or letter beside the name joins it to a word too.
+    assert.deepEqual(markEnglish('weि', ['we']), [{ text: 'weि', english: false }]);
+    assert.deepEqual(markEnglish('कwe', ['we']), [{ text: 'कwe', english: false }]);
+  });
+
+  it('finds a whole name after passing the same letters inside a word', () => {
+    const pieces = markEnglish('lessons, then “lesson”', ['lesson']);
+    assert.deepEqual(pieces, [
+      { text: 'lessons, then “', english: false },
+      { text: 'lesson', english: true },
+      { text: '”', english: false },
+    ]);
+  });
+
+  it('returns nothing for an empty sentence', () => {
+    assert.deepEqual(markEnglish('', ['we']), []);
+  });
 });

@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { LOCALES } from '../config.ts';
+import { markEnglish } from '../../utils/markEnglish.ts';
 import { CHANGES, CHANGE_DAYS } from './changes.ts';
 
 const lines = (locale: (typeof LOCALES)[number]) => CHANGES.map((c, i) => ({ i, value: c.text[locale] }));
@@ -36,11 +37,14 @@ describe("what's changed", () => {
     assert.deepEqual(names.filter((n) => (seen.has(n) ? true : (seen.add(n), false))), []);
   });
 
-  it('lists an English name only where every other language quotes it', () => {
+  it('lists an English name only where another language still holds it', () => {
     // The page marks these as English in the other four languages; a name
-    // the sentence no longer holds would mark nothing and go unnoticed.
-    const stale = CHANGES.flatMap((c) => (c.english ?? []).flatMap((name) =>
-      LOCALES.filter((l) => l !== 'en' && !`${c.lead?.[l] ?? ''} ${c.text[l]}`.includes(name)).map((l) => `${c.id}:${l}:${name}`)));
+    // no sentence holds any more would mark nothing and go unnoticed.
+    const marked = (c: (typeof CHANGES)[number], l: (typeof LOCALES)[number], name: string) =>
+      [c.lead?.[l] ?? '', c.text[l]].some((t) => markEnglish(t, [name]).some((p) => p.english));
+    const stale = CHANGES.flatMap((c) => (c.english ?? [])
+      .filter((name) => !LOCALES.some((l) => l !== 'en' && marked(c, l, name)))
+      .map((name) => `${c.id}:${name}`));
     assert.deepEqual(stale, []);
     assert.deepEqual(CHANGES.filter((c) => c.english && c.english.length === 0).map((c) => c.id), []);
   });

@@ -25,6 +25,7 @@ metadata:
 - Focused element's AX node: `Runtime.evaluate('document.activeElement')` → `DOM.describeNode` → `Accessibility.getPartialAXTree({backendNodeId})`; scanning the full tree for `focused` returns the RootWebArea.
 - Sideways-scroll culprit: list the deepest elements with right edge past `clientWidth`, filtering the sticky header. SVG text past the edge inside self-scrolling figures is not a culprit. Mid-word breaks: `Range.getClientRects` per word (split on hyphens first) or per child node.
 - `getComputedStyle` returns `color(srgb r g b)` for `color-mix()` tokens: scale by 255, a naive rgb regex reads near-black.
+- Hyphenation: Chrome skips capitalised words in English only (Spanish and Czech capitalised words do hyphenate), so `hyphens: auto` does nothing for Title Case English; test with the real text, and look at a screenshot. A `lang="en"` span inside es/cs text therefore loses hyphenation for its capitalised words at 400%. Line-by-line text from per-character `Range` rects: take the LAST rect of each character, the first puts a line's first letter on the line above. A fresh profile hyphenated once `hyphen-data/` was copied in from an installed Chrome profile.
 
 **Driving state**
 - Net worth rates: intercept `api.frankfurter.dev` and answer with CORS headers; abort it for the no-rates path. Tool state from tsx (`encodeFullData`, `encodeShared`), opened after `#`.
