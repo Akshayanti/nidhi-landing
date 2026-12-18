@@ -460,9 +460,9 @@ export const multiCurrencyNetWorthEn = {
       functionalMost:
         '{pct}% of your net worth is in your spending currency ({currency}). The remaining {rest}% sits in other currencies and moves with their exchange rates.',
       functionalMuch:
-        '{pct}% of your net worth is in your spending currency ({currency}). The remaining {rest}% is held in other currencies, so a meaningful share of your day-to-day purchasing power moves with their exchange rates.',
+        '{pct}% of your net worth is in your spending currency ({currency}). The remaining {rest}% is held in other currencies, so a meaningful share of your net worth, measured in {currency}, moves with their exchange rates.',
       functionalLittle:
-        '{pct}% of your net worth is in your spending currency ({currency}). The remaining {rest}% is held in other currencies, so most of your purchasing power moves with their exchange rates.',
+        '{pct}% of your net worth is in your spending currency ({currency}). The remaining {rest}% is held in other currencies, so most of your net worth, measured in {currency}, moves with their exchange rates.',
       functionalOver:
         'What you hold in your spending currency ({currency}) comes to {pct}% of your net worth, more than the whole of it. The difference is what you owe, net, in other currencies.',
       functionalDebt:

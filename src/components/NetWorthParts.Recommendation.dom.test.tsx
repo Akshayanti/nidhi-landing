@@ -47,13 +47,13 @@ describe('the spending currency', () => {
   it('a quarter: a meaningful share moves with other currencies', () => {
     // 1,000 euros and 6,000 dollars (3,000 euros): 25% of 4,000.
     const eur = position(worked([own('1000'), own('6000', 'USD')]), 'EUR');
-    assert.equal(said(eur), '25% of your net worth is in your spending currency (EUR). The remaining 75% is held in other currencies, so a meaningful share of your day-to-day purchasing power moves with their exchange rates.');
+    assert.equal(said(eur), '25% of your net worth is in your spending currency (EUR). The remaining 75% is held in other currencies, so a meaningful share of your net worth, measured in EUR, moves with their exchange rates.');
   });
 
   it('exactly a fifth is little of it', () => {
     // 1,000 euros and 8,000 dollars (4,000 euros): 20% of 5,000.
     const eur = position(worked([own('1000'), own('8000', 'USD')]), 'EUR');
-    assert.equal(said(eur), '20% of your net worth is in your spending currency (EUR). The remaining 80% is held in other currencies, so most of your purchasing power moves with their exchange rates.');
+    assert.equal(said(eur), '20% of your net worth is in your spending currency (EUR). The remaining 80% is held in other currencies, so most of your net worth, measured in EUR, moves with their exchange rates.');
   });
 
   it('nothing left in it once its own debt is taken off: none of net worth, all of it elsewhere', () => {
@@ -109,7 +109,7 @@ describe('the spending currency', () => {
   it('names the spending currency the page uses', () => {
     // In dollars: 2,000 dollars and 1,000 euros (2,000 dollars): half each.
     const usd = position(worked([own('2000', 'USD'), own('1000')], 'USD', { USD: 1, EUR: 0.5 }), 'USD');
-    assert.equal(said(usd, { currency: 'USD' }), format(island.rec.functionalMuch, '50', '50').replace('(EUR)', '(USD)'));
+    assert.equal(said(usd, { currency: 'USD' }), format(island.rec.functionalMuch, '50', '50').replace('(EUR)', '(USD)').replace('measured in EUR', 'measured in USD'));
   });
 });
 

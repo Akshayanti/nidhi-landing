@@ -265,7 +265,7 @@ describe('net worth report: nothing entered', () => {
       tool: 'Net worth calculator',
       currency: 'EUR',
       answer: ANSWER,
-      meaning: `${MEANING} ${SHARES} ${CONVERTED}`,
+      meaning: MEANING,
       entered: null,
       chart: null,
       tables: [],
@@ -273,8 +273,9 @@ describe('net worth report: nothing entered', () => {
     });
   });
 
-  it('with no rates loaded it does not say amounts were converted', () => {
-    assert.equal(own([], null).meaning, `${MEANING} ${SHARES}`);
+  it('explains no shares and no conversion, with rates or without', () => {
+    assert.equal(own([], RATES).meaning, MEANING);
+    assert.equal(own([], null).meaning, MEANING);
   });
 });
 

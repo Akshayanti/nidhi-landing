@@ -40,9 +40,10 @@ export function netWorthReport(e: Omit<NetWorthExport, 'date' | 'page'> & { answ
   const shares = !isSingleCurrency(result, functionalCurrency) && !gap && !unknown && !result.noShares;
   const meaning = [x.meaning, ...(shares ? [x.meaningShares] : []), ...(converted ? [x.meaningRates] : [])].join(' ');
 
-  // Nothing entered yet: the answer says so, and there is nothing to tabulate.
+  // Nothing entered yet: the answer says so, and there is nothing to tabulate,
+  // no share to explain and no amount that was converted.
   if (result.positions.length === 0) {
-    return { tool: x.tool, currency: functionalCurrency, answer, meaning, entered: null, chart: null, tables: [], assumptions: [] };
+    return { tool: x.tool, currency: functionalCurrency, answer, meaning: x.meaning, entered: null, chart: null, tables: [], assumptions: [] };
   }
 
   return {
