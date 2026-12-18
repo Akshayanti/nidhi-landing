@@ -455,28 +455,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         <LocalRules areas={localRules} />
 
         {/*
-          One next step, straight after the lesson (owner, Dec 17 2026): the
-          next lesson is the main button, and everything else on the page
-          follows it. On a phone it used to sit four screens further down.
-        */}
-        {(prevSlug || nextSlug || seriesPosition) && (
-          <nav class="post-next" aria-label="Next and previous lesson">
-            {nextSlug && nextTitle && (
-              <a class="btn btn--primary post-next-main" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">Next lesson: {nextTitle}</a>
-            )}
-            {seriesPosition && levelLabel && (
-              <p class="post-next-place">
-                This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
-                <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
-              </p>
-            )}
-            {prevSlug && prevTitle && (
-              <p class="post-next-place">Previous lesson: <a href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">{prevTitle}</a></p>
-            )}
-          </nav>
-        )}
-
-        {/*
           Learn, Understand, Apply: placed straight after the article so a
           reader who just learned the idea can try it on their own numbers.
           The middle step appears when the lesson names its `idea`.
@@ -553,6 +531,28 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
               ))}
             </ul>
           </section>
+        )}
+
+        {/*
+          One next step (owner, Dec 17 2026): the next lesson is the main
+          button. It comes after the lesson's own material, the questions and
+          the suggested reading (owner, Dec 18 2026), and before the rest.
+        */}
+        {(prevSlug || nextSlug || seriesPosition) && (
+          <nav class="post-next" aria-label="Next and previous lesson">
+            {nextSlug && nextTitle && (
+              <a class="btn btn--primary post-next-main" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">Next lesson: {nextTitle}</a>
+            )}
+            {seriesPosition && levelLabel && (
+              <p class="post-next-place">
+                This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
+                <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
+              </p>
+            )}
+            {prevSlug && prevTitle && (
+              <p class="post-next-place">Previous lesson: <a href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">{prevTitle}</a></p>
+            )}
+          </nav>
         )}
 
         <div class="disclaimer">
@@ -1252,7 +1252,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-muted);
   }
 
-  /* The next step, right after the lesson */
+  /* The next step, after the suggested reading */
   .post-next {
     display: grid;
     gap: var(--space-3);

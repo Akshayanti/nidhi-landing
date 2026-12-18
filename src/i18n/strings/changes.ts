@@ -50,18 +50,18 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'next-lesson-first',
         lead: {
-          en: 'The next lesson, right where you finish',
-          hi: 'पाठ ख़त्म होते ही अगला पाठ',
-          es: 'La siguiente lección, justo al terminar',
-          cs: 'Další lekce hned na konci',
-          mr: 'धडा संपताच पुढचा धडा',
+          en: 'A button to the next lesson',
+          hi: 'अगले पाठ का बटन',
+          es: 'Un botón para la siguiente lección',
+          cs: 'Tlačítko k\u00a0další lekci',
+          mr: 'पुढच्या धड्याचे बटण',
         },
         text: {
-          en: 'The end of a lesson now starts with a button to the next one. If a lesson was corrected, one line under its title says when, and opens to say what changed. The main button on the home page continues your reading once you have read a lesson.',
-          hi: 'पाठ के अंत में अब सबसे पहले अगले पाठ का बटन है। किसी पाठ में सुधार हुआ हो, तो शीर्षक के नीचे एक लाइन उसकी तारीख़ बताती है, और खोलने पर क्या बदला यह भी। एक पाठ पढ़ लेने के बाद होम पेज का मुख्य बटन आपकी पढ़ाई आगे बढ़ाता है।',
-          es: 'El final de una lección empieza ahora con un botón para pasar a la siguiente. Si una lección se ha corregido, una línea bajo el título dice cuándo y, al abrirla, qué cambió. Y cuando ya has leído una lección, el botón principal de la página de inicio continúa tu lectura.',
-          cs: 'Konec lekce teď začíná tlačítkem k\u00a0té další. Pokud byla lekce opravena, jeden řádek pod nadpisem říká kdy a\u00a0po rozbalení i\u00a0co se změnilo. Jakmile máte nějakou lekci přečtenou, hlavní tlačítko na úvodní stránce pokračuje ve čtení.',
-          mr: 'धड्याच्या शेवटी आता सर्वात आधी पुढच्या धड्याचे बटण आहे. धड्यात दुरुस्ती झाली असेल, तर शीर्षकाखालची एक ओळ ती कधी झाली ते सांगते आणि उघडल्यावर काय बदलले तेही. एक धडा वाचून झाल्यावर मुख्यपृष्ठावरचे मुख्य बटण तुमचे वाचन पुढे नेते.',
+          en: 'Below a lesson’s “Suggested reading” section, there is now a button to the next lesson. If a lesson was corrected, one line under its title says when, and opens to say what changed. The main button on the home page continues your reading once you have read a lesson.',
+          hi: 'पाठ के “Suggested reading” वाले हिस्से के नीचे अब अगले पाठ का बटन है। किसी पाठ में सुधार हुआ हो, तो शीर्षक के नीचे एक लाइन उसकी तारीख़ बताती है, और खोलने पर क्या बदला यह भी। एक पाठ पढ़ लेने के बाद होम पेज का मुख्य बटन आपकी पढ़ाई आगे बढ़ाता है।',
+          es: 'Debajo de «Suggested reading» ahora hay un botón para pasar a la siguiente lección. Si una lección se ha corregido, una línea bajo el título dice cuándo y, al abrirla, qué cambió. Y cuando ya has leído una lección, el botón principal de la página de inicio continúa tu lectura.',
+          cs: 'Pod částí „Suggested reading“ teď najdete tlačítko k\u00a0další lekci. Pokud byla lekce opravena, jeden řádek pod nadpisem říká kdy a\u00a0po rozbalení i\u00a0co se změnilo. Jakmile máte nějakou lekci přečtenou, hlavní tlačítko na úvodní stránce pokračuje ve čtení.',
+          mr: 'धड्यातील “Suggested reading” या भागाखाली आता पुढच्या धड्याचे बटण आहे. धड्यात दुरुस्ती झाली असेल, तर शीर्षकाखालची एक ओळ ती कधी झाली ते सांगते आणि उघडल्यावर काय बदलले तेही. एक धडा वाचून झाल्यावर मुख्यपृष्ठावरचे मुख्य बटण तुमचे वाचन पुढे नेते.',
         },
       },
       {
