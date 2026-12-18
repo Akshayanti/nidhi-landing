@@ -15,12 +15,12 @@ export const howToEn = {
     /** The section's name: breadcrumbs, search result labels. */
     name: 'How-to',
     meta: {
-      title: 'How-to: short answers to everyday money questions | nidhi',
+      title: 'How-to: Short Answers to Everyday Money Questions | nidhi',
       description: 'Short guides that answer one money question each, in plain words: what the answer is, what to check, and where to read more. Free, no sign-up.',
     },
     crumbHome: 'Home',
     h1: 'What do you need help with?',
-    lede: 'Each guide answers one money question in a few minutes, in plain words. It starts with the answer, then shows what to check, and, where there is one, links to a longer lesson.',
+    lede: 'Each guide answers one money question in a few minutes, in plain words: the answer first, then what to check, and, where there is one, a link to a longer lesson.',
     scope: 'The guides explain how to work something out or check it. They do not decide for you: what to do next depends on your country, your income and your contracts.',
     /** Hub groups, in the reader's words. Ids match `group` in src/content.config.ts. */
     groups: {

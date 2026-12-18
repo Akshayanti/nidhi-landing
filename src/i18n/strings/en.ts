@@ -744,7 +744,7 @@ export const en = {
     title: 'Free personal finance tools that run in your browser',
     lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
     /** Under the tool cards: the planner, with a link to /beta/. */
-    planner: { text: "Each tool answers one question. The planner is being built to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
+    planner: { text: "Each tool answers one question. I’m building the planner to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'One currency or several',
@@ -797,10 +797,10 @@ export const en = {
       },
     },
     footer: {
-      before: 'Want the longer reasoning behind these tools? Read the ',
-      blogLink: 'nidhi learning path',
-      middle: ', the curriculum that informs them, or learn what I ',
-      beliefsLink: 'believe about money and planning',
+      before: 'Want the reasoning behind these tools? Read the ',
+      blogLink: 'learning path',
+      middle: ', the curriculum that informs them, or ',
+      beliefsLink: 'what I believe about money and planning',
       after: '.',
     },
   },

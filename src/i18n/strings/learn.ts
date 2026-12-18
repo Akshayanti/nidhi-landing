@@ -75,7 +75,7 @@ export const learnEn = {
         covered: 'Budgeting, risk, asset classes, investment accounts, diversification, financial independence intro, multi-currency, real estate, loan terms, passive income, goals, dashboard, health metrics, taxes',
       },
       psychology: {
-        description: 'How your mind helps and hurts your money. Behavioural biases, mental models, and building better money habits.',
+        description: 'How your mind helps and hurts your money: behavioural biases, mental models and building better money habits.',
         covered: 'Loss aversion, mental accounting, present bias, overconfidence, framing and anchoring, herd behaviour, narrative economics, money scripts, anti-bias systems',
       },
       optimizing: {
@@ -150,55 +150,55 @@ export const learnEn = {
       },
       'fundamentals': {
         name: 'Fundamentals',
-        title: 'Financial Fundamentals: Personal Finance Literacy | nidhi',
-        description: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more. Free financial literacy from nidhi.',
+        title: 'Personal Finance Fundamentals | nidhi',
+        description: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more.',
         card: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more.',
       },
       'debt': {
         name: 'Debt',
-        title: 'Understanding and Managing Debt: Finance Literacy | nidhi',
-        description: 'How debt works, why interest rates matter, and the common ways people get out of debt. Practical personal finance literacy from nidhi.',
+        title: 'Understanding and Managing Debt | nidhi',
+        description: 'How debt works, why interest rates matter, and the common ways people get out of debt.',
         card: 'How debt works, why interest rates matter, and the common ways people get out of debt.',
       },
       'saving': {
         name: 'Saving',
-        title: 'Saving Money: Personal Finance Basics | nidhi',
-        description: 'How to save effectively: emergency funds, savings rates, and when saving beats investing. Personal finance literacy lessons from nidhi.',
-        card: 'How to save effectively: emergency funds, savings rates, and when saving beats investing.',
+        title: 'Saving Money: Emergency Funds and Savings Rates | nidhi',
+        description: 'Emergency funds, savings rates, and when saving beats investing.',
+        card: 'Emergency funds, savings rates, and when saving beats investing.',
       },
       'investing': {
         name: 'Investing',
-        title: 'Investing Basics: Financial Literacy | nidhi',
-        description: 'Learn to invest: asset classes, risk, compound interest, and when to start. Beginner-friendly investing lessons for personal finance literacy.',
-        card: 'Learn to invest: asset classes, risk, compound interest, and when to start. Beginner-friendly investing lessons for personal finance literacy.',
+        title: 'Investing Basics: Asset Classes, Risk and When to Start | nidhi',
+        description: 'Investing for beginners: asset classes, risk, compound interest, and when to start.',
+        card: 'Investing for beginners: asset classes, risk, compound interest, and when to start.',
       },
       'risk': {
         name: 'Risk',
-        title: 'Understanding Financial Risk: Investing Literacy | nidhi',
-        description: 'Risk isn\'t danger, it\'s uncertainty. Learn the difference between volatility and permanent loss, and what a longer horizon changes about risk, and what it does not. Financial literacy from nidhi.',
-        card: 'Risk isn\'t danger, it\'s uncertainty. Learn the difference between volatility and permanent loss, and what a longer horizon changes about risk, and what it does not.',
+        title: 'Investment Risk: Volatility, Permanent Loss and Time | nidhi',
+        description: 'Risk isn’t danger, it’s uncertainty: how volatility differs from permanent loss, and what a longer horizon changes and what it does not.',
+        card: 'Risk isn’t danger, it’s uncertainty: how volatility differs from permanent loss, and what a longer horizon changes and what it does not.',
       },
       'planning': {
         name: 'Planning',
         title: 'Financial Planning: Accounts, Taxes, and Tracking | nidhi',
-        description: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track. Practical financial planning lessons from nidhi.',
+        description: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track.',
         card: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track.',
       },
       'goals': {
         name: 'Goals',
         title: 'Financial Goals and Tracking Your Progress | nidhi',
-        description: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard. Planning lessons from nidhi.',
+        description: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard.',
         card: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard.',
       },
       'fire': {
         name: 'FIRE',
         title: 'Financial Independence (FIRE): The Basics | nidhi',
-        description: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes. Honest lessons from nidhi.',
+        description: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes.',
         card: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes.',
       },
       'taxes': {
         name: 'Taxes',
-        title: 'Taxes and Investing: Personal Finance Literacy | nidhi',
+        title: 'Taxes and Investing | nidhi',
         description: 'How taxes shape every financial decision, and where tax-advantaged accounts fit. Educational lessons with a country-by-country reference table.',
         card: 'How taxes shape every financial decision, and where tax-advantaged accounts fit. Educational lessons with a country-by-country reference table.',
       },
@@ -211,7 +211,7 @@ export const learnEn = {
       'real-estate': {
         name: 'Real Estate',
         title: 'Real Estate as an Investment: The Basics | nidhi',
-        description: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths. Personal finance literacy from nidhi.',
+        description: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths.',
         card: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths.',
       },
     } as Record<string, { name: string; title: string; description: string; card: string }>,
@@ -268,7 +268,7 @@ export const learnEn = {
   blogIndex: {
     meta: {
       title: 'Learn About Your Money: Free Personal Finance Lessons | nidhi',
-      description: 'Free personal finance education: net worth, budgeting, saving, investing, and debt management. Build your financial literacy step by step with practical lessons.',
+      description: 'Free personal finance lessons on net worth, budgeting, saving, investing and debt. Build your financial literacy step by step.',
     },
     schema: {
       breadcrumbLearn: 'Learn',
@@ -311,7 +311,7 @@ export const learnEn = {
       exploreInclusive: 'Explore Inclusive Finances',
       /** The card that leads to the lesson finder (/blog/find/). */
       finderHeading: 'Find lessons for what you need',
-      finderBody: 'Pick what you would like to understand and get a hand-picked set of lessons and how-to guides, from any level.',
+      finderBody: 'Choose what you want to understand and get hand-picked lessons and how-to guides from any level.',
       finderLink: 'Open the lesson finder',
       seeAll: 'See all {level} lessons',
       pathHeading: 'The learning path',
@@ -361,8 +361,8 @@ export const learnEn = {
   /** One topic's lessons, at `/blog/tag/<tag>/`. */
   topic: {
     meta: {
-      titleFallback: '{tag}: Personal Finance Literacy | nidhi',
-      descriptionFallback: 'Lessons on {tag}: practical personal finance literacy and financial education from nidhi.',
+      titleFallback: '{tag}: Personal Finance Lessons | nidhi',
+      descriptionFallback: 'Personal finance lessons on {tag}.',
     },
     schema: {
       itemListName: '{tag} lessons',
@@ -396,7 +396,7 @@ export const learnEn = {
       collectionName: 'Lesson topics',
     },
     h1: 'Browse by topic',
-    subtitle: 'Every topic on the learning path, with a lesson count for each. Pick one to read every lesson in that area.',
+    subtitle: 'Every topic on the learning path, with lesson counts. Pick a topic to read all its lessons.',
     empty: 'No topics yet.',
     /** A tag with no curated entry still gets a card, with this line. */
     fallbackCard: 'Lessons tagged “{tag}”.',
@@ -429,11 +429,11 @@ export const learnEn = {
    */
   lessonFinder: {
     meta: {
-      title: 'Lesson finder: lessons for what you want to understand | nidhi',
+      title: 'Personal Finance Lesson Finder | nidhi',
       description: 'Pick what you would like to understand about money and see a hand-picked set of free lessons and how-to guides for it. Nothing you pick is saved.',
     },
     h1: 'Lesson finder',
-    intro: 'A few short questions help choose and order readings for you. After each answer, you can see a suggested first read and up to two more, so you can stop at any point. Which ones you read is up to you.',
+    intro: 'A few short questions help pick and order readings for you. After each answer you can see a suggested first read and up to two more, so you can stop at any point. Which ones you read is up to you.',
     question: 'What would you like to understand?',
     show: 'Show results now',
     pickFirst: 'Pick one of the options first.',
