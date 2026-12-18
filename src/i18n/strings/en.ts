@@ -634,8 +634,8 @@ export const en = {
    */
   beta: {
     meta: {
-      title: "Free personal finance planner beta | nidhi",
-      description: "The nidhi planner beta is free and invite-only, through the waitlist. Beta testers get the paid features free for 12 months after the planner launches.",
+      title: "Free Personal Finance Planner Beta | nidhi",
+      description: "Join the waitlist for the free, invite-only nidhi planner beta. Beta testers get the paid features free for 12 months after launch.",
     },
     title: "The planner beta",
     lead: "I'm building a planner for real lives. It shows what you own, owe, earn and expect to spend in one place, projected forward with the assumptions shown.",
@@ -685,7 +685,7 @@ export const en = {
     why: {
       early: "You see the planner before it opens to everyone.",
       shape: "What you tell me shapes what it becomes.",
-      whole: "The free tools answer one question at a time. The planner is being built to keep the whole picture together, so you can compare decisions before you make them.",
+      whole: "The free tools answer one question at a time. I'm building the planner so you can see the whole picture and compare decisions before you make them.",
     },
     howHeading: "How to become a beta tester",
     invite: "The beta is by invite only. Invites go out in stages, so not everyone can create an account straight away.",
