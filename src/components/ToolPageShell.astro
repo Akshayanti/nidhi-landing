@@ -299,8 +299,10 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 .toolp-faq {
   padding-inline: 0;
 }
-.toolp-faq > .toolp-sectionTitle {
-  padding-inline-start: var(--space-3);
+/* The heading keeps the column's own edges, as the other fold titles do, so
+   every fold's chevron in the column ends on one line. */
+.toolp-panel.toolp-faq > .toolp-sectionTitle {
+  margin-inline: var(--space-3);
 }
 /* A box that opens, so its edge is a control's edge. On the page's own
    background it takes the card surface, so it still reads as a box. */
@@ -429,9 +431,10 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   overflow-wrap: anywhere;
 }
 .toolp-relatedDesc {
-  font-size: var(--text-small);
+  max-inline-size: var(--measure);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 @media (max-width: 800px) {
   .toolp-relatedGrid {
@@ -464,8 +467,8 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
     margin-top: var(--space-5);
     padding-inline: 0;
   }
-  .toolp-faq > .toolp-sectionTitle {
-    padding-inline-start: 0;
+  .toolp-panel.toolp-faq > .toolp-sectionTitle {
+    margin-inline: 0;
   }
   .toolp-faqGroupTitle {
     margin-inline: 0;

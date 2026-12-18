@@ -1890,12 +1890,17 @@ export default function LoanCompare({
       />
       </Withheld>
 
-      <details className="lc-disclaimerWrap">
-        <summary className="lc-disclaimerSummary disclosure">{strings.disclaimer.summary}</summary>
-        <ul className="lc-disclaimer">
-          {strings.disclaimer.items.map((item, i) => <li key={i}>{item}</li>)}
-        </ul>
-      </details>
+      {/* The site's fold (global.css, .fold): the title is a heading outside
+          the summary, so it is in the page's list of headings (#951). */}
+      <div className="lc-disclaimerWrap fold">
+        <h2 id="lc-assumptions-h" className="toolp-sectionTitle fold-title disclosure">{strings.disclaimer.summary}</h2>
+        <details>
+          <summary aria-labelledby="lc-assumptions-h" />
+          <ul className="lc-disclaimer">
+            {strings.disclaimer.items.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </details>
+      </div>
 
       {!withheld && <PrintedReport strings={strings} exportStrings={exportStrings} currency={currency} vendors={vendors} results={results} />}
       </>

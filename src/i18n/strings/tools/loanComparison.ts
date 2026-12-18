@@ -710,7 +710,7 @@ export const loanComparisonEn = {
         'A one-off cost can be added to the fee field. A cost paid every month is not modelled, and adding its lifetime total as a fee overstates the APR.',
         'Canadian fixed-rate mortgages are usually stated with half-yearly compounding (Canada’s Interest Act allows yearly or half-yearly) and Brazilian and some UK products use other compounding conventions. On those products the monthly-compounding figures here will be slightly off.',
         'Real adjustable-rate loans track an index plus a margin and may have rate caps that this calculator does not enforce. The subsequent rate you enter is your own what-if rate.',
-        'When the rate changes, this calculator recalculates the payment so the loan still ends on its original term. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest.',
+        'When the rate changes, this calculator recalculates the payment so the loan still ends on its original term, unless you choose “Keep the payment and change the term”. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest.',
         'A real variable rate can also change many times. This shows one change.',
         'Property taxes, building or community service charges, home insurance, and the tax treatment of loan interest in your jurisdiction are not modelled.',
         'These figures are estimates from the numbers you entered. The figures in a lender’s own offer document are the ones that count.',

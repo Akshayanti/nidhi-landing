@@ -53,7 +53,7 @@ describe('the spending currency', () => {
   it('exactly a fifth is little of it', () => {
     // 1,000 euros and 8,000 dollars (4,000 euros): 20% of 5,000.
     const eur = position(worked([own('1000'), own('8000', 'USD')]), 'EUR');
-    assert.equal(said(eur), 'Only 20% of your net worth is in your spending currency (EUR). The remaining 80% is held in other currencies, so most of your purchasing power moves with their exchange rates.');
+    assert.equal(said(eur), '20% of your net worth is in your spending currency (EUR). The remaining 80% is held in other currencies, so most of your purchasing power moves with their exchange rates.');
   });
 
   it('nothing left in it once its own debt is taken off: none of net worth, all of it elsewhere', () => {

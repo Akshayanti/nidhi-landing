@@ -49,6 +49,9 @@ describe('loan printed report: its heading and words', () => {
     assert.equal(assumptions.length, 10);
     assert.equal(assumptions[0], 'Calculations assume monthly compounding and on-time payments.');
     assert.equal(assumptions[9], 'These figures are estimates from the numbers you entered. The figures in a lender’s own offer document are the ones that count.');
+    // The rate-change line names the other choice by the control's own label, so the two cannot drift.
+    assert.equal(island.card.atChange.payment, 'Keep the payment and change the term');
+    assert.ok(assumptions[6].includes(`unless you choose “${island.card.atChange.payment}”.`), assumptions[6]);
     // Each is a whole sentence or two: none ends on the semicolon that used to join them.
     for (const line of assumptions) assert.match(line, /^[A-Z].*\.$/, line);
   });

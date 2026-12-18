@@ -1404,9 +1404,12 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
       {/* The last line of the results, and only when an amount was converted:
           (a) reference rates differ from the rates a bank or broker gives;
           (b) the shares say where net worth sits today, and do not account
-          for plans, tax residency or how much risk suits the reader. */}
+          for plans, tax residency or how much risk suits the reader. (b) is
+          said only beside a share or a band: not over a subtotal, nor when
+          net worth is zero or less. A view that hides the percentages still
+          shows the bands, so it keeps (b). */}
       {anyConverted(result) && (
-        <p className="mcnw-disclaimer">{strings.results.ratesNote} {strings.results.disclaimer}</p>
+        <p className="mcnw-disclaimer">{[strings.results.ratesNote, ...(!gap && !noShares ? [strings.results.disclaimer] : [])].join(' ')}</p>
       )}
       </Withheld>
     </section>

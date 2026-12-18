@@ -390,15 +390,18 @@ export function ToolReport({ report, strings, locale }: { report: Report; string
 
       {report.tables.map((t, i) => <Table key={i} table={t} locale={locale} />)}
 
-      <section className="tool-reportBlock">
-        <h2>{r.assumptions}</h2>
-        {report.assumptionTable && <Table table={report.assumptionTable} locale={locale} />}
-        {report.assumptions.length > 0 && (
-          <ul>
-            {report.assumptions.map((a, i) => <li key={i}>{a}</li>)}
-          </ul>
-        )}
-      </section>
+      {/* No heading over nothing: a report with nothing assumed has no such block. */}
+      {(report.assumptionTable || report.assumptions.length > 0) && (
+        <section className="tool-reportBlock">
+          <h2>{r.assumptions}</h2>
+          {report.assumptionTable && <Table table={report.assumptionTable} locale={locale} />}
+          {report.assumptions.length > 0 && (
+            <ul>
+              {report.assumptions.map((a, i) => <li key={i}>{a}</li>)}
+            </ul>
+          )}
+        </section>
+      )}
 
       <footer className="tool-reportFooter">
         <p>{date ? format(r.footer, { date }) : ''}</p>

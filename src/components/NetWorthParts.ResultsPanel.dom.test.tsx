@@ -70,6 +70,8 @@ const cards = () => [...document.querySelectorAll('.mcnw-riskCard')].map((card) 
 const heads = () => cards().map((c) => c.head);
 /** The note about rates and shares, as drawn: its words, or none. */
 const NOTE = 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you. The shares show where your net worth sits today. They do not account for your plans, where you pay tax or how much risk suits you.';
+/** The same note where no share or band is on screen: the sentence about rates alone. */
+const RATES_NOTE = 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.';
 const notes = () => [...document.querySelectorAll('p.mcnw-disclaimer')].map((p) => p.textContent);
 const chart = () => document.querySelectorAll('.mcnw-chartSection').length;
 
@@ -199,6 +201,7 @@ describe('several currencies, all with rates', () => {
     panel(result, { actions: ACTIONS });
     assert.deepEqual(notes(), [NOTE]);
     assert.equal(`${r.ratesNote} ${r.disclaimer}`, NOTE);
+    assert.equal(r.ratesNote, RATES_NOTE);
     const note = document.querySelector('p.mcnw-disclaimer')!;
     const results = document.querySelector('section.mcnw-results')!;
     assert.ok(results.contains(note), 'inside the results');
@@ -215,6 +218,8 @@ describe('several currencies, all with rates', () => {
   it('without shares: Hidden in place of each share, amounts kept', () => {
     panel(result, { hidePct: true });
     assert.deepEqual(heads(), [`${name.EUR} · Hidden · €1,000.00`, `${name.JPY} · Hidden · €2,000.00`, `${name.USD} · Hidden · €1,000.00`]);
+    // The bands still show, so the sentences about the shares stay.
+    assert.deepEqual(notes(), [NOTE]);
   });
 
   it('without amounts: the total reads Hidden and the cards give shares only', () => {
@@ -271,6 +276,8 @@ describe('several currencies, all with rates', () => {
       ['unbanded', `${name.USD} · €1,000.00`, ['No band', 'var(--risk-unbanded)'], 'No share of net worth'],
     ]);
     assert.equal(chart(), 1);
+    // The dollars were converted, and no share is stated: the sentence about rates alone.
+    assert.deepEqual(notes(), [RATES_NOTE]);
   });
 
   it('amounts that cancel inside one currency: a plain zero and no shares, never a share of what the floats left (#824)', () => {
@@ -316,8 +323,9 @@ describe('a currency missing its rate', () => {
       // Unconverted, in its own currency, with the one sentence saying why.
       { band: 'unbanded', head: `${name.CZK} · Rate unavailable · 700.00\u00a0Kč`, badge: null, label: null, sentences: 1 },
     ]);
-    // The dollars were converted: the note is there.
-    assert.deepEqual(notes(), [NOTE]);
+    // The dollars were converted: the sentence about rates is there. No share
+    // or band is drawn from a subtotal, so nothing is said about shares.
+    assert.deepEqual(notes(), [RATES_NOTE]);
   });
 
   it('while rates are still on the way, the currency is not yet called unavailable', () => {

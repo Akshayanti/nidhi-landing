@@ -200,12 +200,24 @@ describe('the loan comparison: Undo after an offer is removed (#1018)', () => {
 });
 
 describe('the loan comparison: what it assumes and leaves out', () => {
-  it('is a closed fold under the results, holding a list with one assumption an item, in order', () => {
+  it('is a closed fold under the results, its title a heading that names the summary, holding a list with one assumption an item, in order', () => {
     mount();
-    const fold = one('.lc-root > details.lc-disclaimerWrap') as HTMLDetailsElement;
+    const wrap = one('.lc-root > div.lc-disclaimerWrap');
+    assert.equal(wrap.className, 'lc-disclaimerWrap fold');
+    // The site's fold: an h2 outside the summary, so the title is in the list of headings.
+    const title = one('h2', wrap);
+    assert.ok(title.parentElement === wrap && wrap.firstElementChild === title);
+    assert.equal(title.textContent, 'What this assumes and leaves out');
+    assert.equal(title.className, 'toolp-sectionTitle fold-title disclosure');
+    assert.equal(title.id, 'lc-assumptions-h');
+    const fold = one('details', wrap) as HTMLDetailsElement;
+    assert.ok(fold.parentElement === wrap && title.nextElementSibling === fold && fold.nextElementSibling === null);
     assert.equal(fold.open, false);
-    assert.equal(one('summary', fold).textContent, 'What this assumes and leaves out');
-    assert.equal(one('summary', fold).className, 'lc-disclaimerSummary disclosure');
+    const summary = one('summary', fold);
+    assert.ok(fold.firstElementChild === summary);
+    assert.equal(summary.textContent, '');
+    assert.equal(summary.getAttribute('aria-labelledby'), 'lc-assumptions-h');
+    assert.equal(document.querySelectorAll('#lc-assumptions-h').length, 1);
     const list = one('ul.lc-disclaimer', fold);
     assert.ok(list.parentElement === fold && list.nextElementSibling === null);
     const items = all('li', list).map((li) => li.textContent);

@@ -2251,9 +2251,7 @@ body[data-page="landing"] .site-footer {
   .privacy-container code {
     font-size: inherit !important;
   }
-  .ft-desc,
   .post-related-card-desc,
-  .tagHub-cardDesc,
   .route-meta {
     font-size: var(--text-ui) !important;
   }

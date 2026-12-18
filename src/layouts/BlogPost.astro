@@ -715,7 +715,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   .post-corrections p {
-    max-width: var(--measure);
+    /* The lessons' own line length, as the lesson body's (global.css). */
+    max-width: 65ch;
     margin: 0 0 var(--space-2);
   }
 

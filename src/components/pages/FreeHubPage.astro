@@ -388,10 +388,12 @@ const collectionPageSchema = {
     line-height: 1.3;
   }
 
+  /* A sentence or more, so body size, and never past the measure. */
   .ft-desc {
-    font-size: var(--text-small);
+    max-inline-size: var(--measure);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .ft-cta {

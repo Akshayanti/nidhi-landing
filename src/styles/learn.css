@@ -231,9 +231,10 @@
 }
 
 .lp-cardDesc {
-  font-size: var(--text-small);
+  max-inline-size: var(--measure);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
   margin: 0 0 var(--space-2) 0;
 }
 
@@ -410,10 +411,6 @@
   .lp-cardReadingTime,
   .lp-newLabel {
     font-size: var(--text-caption) !important;
-  }
-  .lp-cardDesc,
-  .learn-levelSummary {
-    font-size: var(--text-ui) !important;
   }
 
   .lp-cardTitle {
@@ -811,8 +808,9 @@
 }
 
 .learn-levelSummary {
-  font-size: var(--text-small);
-  line-height: 1.4;
+  max-inline-size: var(--measure);
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
   overflow-wrap: break-word;
   hyphens: auto;
@@ -1171,8 +1169,9 @@
   margin: 0;
   padding-left: 1.1em;
   color: var(--color-text-secondary);
-  font-size: var(--text-small);
-  line-height: 1.45;
+  max-inline-size: var(--measure);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
 .lp-covers li + li {
