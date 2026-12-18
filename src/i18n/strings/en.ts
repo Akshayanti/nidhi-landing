@@ -323,20 +323,27 @@ export const en = {
    */
   beliefs: {
     meta: {
-      title: 'What I Believe: Honest Personal Finance Tools | nidhi',
+      title: 'What I Believe About Personal Finance | nidhi',
       description:
-        'What I believe, building nidhi: honest personal finance tools, free financial literacy education, no ads, no data selling, and lessons that are free forever.',
+        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
     },
     schema: {
       name: 'What I Believe',
       description:
-        'What I believe, building nidhi: honest personal finance tools, free financial literacy education, no ads, no data selling.',
-      organization: 'Personal finance tools and financial literacy education.',
+        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
+      organization:
+        'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
       foundingLocation: 'Prague',
       knowsAbout: {
         personalFinance: 'Personal Finance',
         financialLiteracy: 'Financial Literacy',
         moneyManagement: 'Money Management',
+        saving: 'Saving',
+        debt: 'Debt',
+        investing: 'Investing',
+        retirementPlanning: 'Retirement Planning',
+        financialIndependence: 'Financial Independence',
+        netWorthTracking: 'Net Worth Tracking',
         multiCurrencyFinance: 'Multi-Currency Finance',
       },
       breadcrumbHome: 'Home',
@@ -345,32 +352,32 @@ export const en = {
     title: 'What I believe',
     items: {
       frustration: {
-        heading: 'This whole thing started out of frustration',
-        body: "I wanted something that could help a regular person plan their money, see where it's going, and make better decisions about it. Nothing like that existed. So here I am, building it myself.",
+        heading: 'Frustration got me started',
+        body: "I wanted a simple way to see where my money was going, plan ahead and decide better. I couldn't find one, so I'm building it.",
       },
       noPlanner: {
-        heading: "Financial planning shouldn't require a financial planner",
-        body: "Whether you just landed your first job or you're five years from retirement, you deserve tools and guidance that actually make sense. Not jargon. Not upsells. Just straight answers.",
+        heading: 'Hiring a financial planner should be a choice',
+        body: 'First job or five years from retirement, you deserve straight answers. No jargon, no upsells.',
       },
       accessibility: {
         heading: 'Built for everyone tech keeps forgetting',
-        body: "A lot of apps conveniently forget that money tools should work whether you're colour blind, use a screen reader, or take in information differently, for example through ADHD or dyslexia. I'm queer, neurodivergent, and a person of colour, so I never had that luxury. Leaving anyone out of their own money just feels cheap.",
+        body: "A lot of apps forget that money tools should work whether you're colour blind, use a screen reader, or have ADHD or dyslexia. I'm queer, neurodivergent, and a person of colour, so I never had that luxury. Leaving anyone out of their own money just feels cheap.",
       },
       freeForever: {
         heading: 'The lessons are free, forever',
-        body: 'No paywalls, no “subscribe for the good stuff” nonsense. If something I wrote helped you make a better decision, even if you never touch my product, that\'s the whole point. Tell me about it. That kind of thing keeps me going.',
+        body: "No paywalls, no “subscribe for the good stuff”. If a lesson helps you decide and you never touch my product, that's the whole point. Tell me about it.",
       },
       rulesOfThumb: {
-        heading: 'Not just the rules of thumb',
-        body: 'A rule of thumb is a starting point, not an answer. Where a lesson gives one, it also explains why it exists, where it breaks, and what depends on you: your country, your income, your debts, how far ahead you are planning. I would rather you understand the reasoning than follow a rule that was never written for your life.',
+        heading: 'Every rule of thumb needs a “why”',
+        body: 'A rule of thumb is a starting point, not an answer.',
       },
       noAds: {
-        heading: 'No ads, no data selling, no asterisks',
-        body: 'I don\'t run ads. I don\'t sell your data. I don\'t do that creepy thing where you search “term insurance” and then see ads for it everywhere for a week. Your finances are your business. Literally.',
+        heading: 'No ads. No selling your data.',
+        body: 'Your finances are your business. Literally.',
       },
       madeInPrague: {
-        heading: 'Made in Prague, powered by word of mouth',
-        body: "No VC money. No growth team. No billboard on the highway. If you think nidhi is useful, tell someone. That's my main marketing strategy.",
+        heading: 'Made in Prague, spread by word of mouth',
+        body: "No VC money, no growth team. If nidhi is useful, tell someone. That's my main marketing strategy.",
       },
     },
     /**
