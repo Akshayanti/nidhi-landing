@@ -124,6 +124,23 @@ export const CHANGE_DAYS: ChangeDay[] = [
           mr: 'काही धड्यांच्या चार्टमधील शब्द, विशेषतः डार्क थीममध्ये, वाचायला कठीण होते; आता ते स्पष्ट आहेत. धडा प्रिंट करताना किंवा PDF म्हणून जतन करताना चार्ट आता उजवीकडून कापले जात नाहीत.',
         },
       },
+      {
+        id: 'english-names-read-as-english',
+        lead: {
+          en: 'English names read as English',
+          hi: 'अंग्रेज़ी नाम अंग्रेज़ी में पढ़े जाते हैं',
+          es: 'Los nombres en inglés se leen en inglés',
+          cs: 'Anglické názvy se čtou anglicky',
+          mr: 'इंग्रजी नावे इंग्रजीत वाचली जातात',
+        },
+        text: {
+          en: 'In the Hindi, Spanish, Czech and Marathi versions of this page, some names and words, such as lesson headings, stay in English. They are now marked as English, so a screen reader says them in an English voice.',
+          hi: 'इस पेज के हिन्दी, स्पैनिश, चेक और मराठी संस्करणों में कुछ नाम और शब्द अंग्रेज़ी में ही हैं, जैसे पाठों के शीर्षक। अब इन्हें अंग्रेज़ी के रूप में चिह्नित किया गया है, ताकि स्क्रीन रीडर इन्हें अंग्रेज़ी आवाज़ में पढ़े।',
+          es: 'En las versiones de esta página en hindi, español, checo y maratí, algunos nombres y palabras, como los títulos de las lecciones, se mantienen en inglés. Ahora están marcados como texto en inglés, para que un lector de pantalla los lea con una voz en inglés.',
+          cs: 'V\u00a0překladech této stránky do hindštiny, španělštiny, češtiny a\u00a0maráthštiny zůstávají některé názvy a\u00a0slova v\u00a0angličtině, třeba nadpisy lekcí. Nově jsou označené jako anglické, aby je čtečka obrazovky mohla přečíst anglickým hlasem.',
+          mr: 'या पानाच्या हिंदी, स्पॅनिश, चेक आणि मराठी आवृत्त्यांमध्ये काही नावे आणि शब्द इंग्रजीतच आहेत, जसे की धड्यांची शीर्षके. आता त्यांना इंग्रजी म्हणून चिन्हांकित केले आहे, जेणेकरून स्क्रीन रीडर ते इंग्रजी आवाजात वाचू शकेल.',
+        },
+      },
     ],
   },
   {
@@ -736,6 +753,8 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'confirmation-mail-mentions-reminder',
+        // Short words: marked wherever they stand whole, so a rewording in Czech
+        // ("I" opens a sentence) or Spanish ("post") must keep them quoted only.
         english: ['we', 'I', 'post', 'lesson'],
         text: {
           en: 'The email that asks you to confirm your newsletter sign-up now says that if you ignore it, you’ll get at most one reminder and nothing after that. It used to promise no more email at all, though one reminder could follow. The sign-up emails also say “I” instead of “we” now, and “lesson” instead of “post”.',
@@ -822,6 +841,8 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-say-lesson-and-match-tools',
+        // Short words: marked wherever they stand whole, so a rewording in Czech
+        // ("I" opens a sentence) or Spanish ("post") must keep them quoted only.
         english: ['post', 'we'],
         text: {
           en: 'The lessons and the privacy notice now call a lesson a lesson, where some still said “post”. The lessons speak to you directly where they used to say “we”, and use one set of words, such as maths and current account. Their figure for world stocks now matches the tools: about 5.3% a year after inflation, in US dollars, 1900 to 2025, with a dated correction on each lesson that changed.',
