@@ -119,8 +119,6 @@ export const es: Dict = {
     textEmphasis: 'clics',
     textAfter:
       ' y guardar en tu navegador un ID de visitante que enlaza tus visitas, para detectar enlaces rotos y diseños que confunden a la gente? Sin anuncios y sin vender datos.',
-    planner:
-      'Tu respuesta también vale en el planificador de app.nidhi.today, salvo que tu navegador bloquee las cookies. Allí, un sí enlaza los eventos de uso con tu cuenta, para ver dónde se atasca la gente. Nunca grabamos tu pantalla.',
     privacyLink: 'Mira lo que recogemos de verdad →',
     decline: 'No, gracias',
     accept: 'Sí, me parece bien',

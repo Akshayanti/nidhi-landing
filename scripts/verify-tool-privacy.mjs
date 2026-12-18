@@ -952,6 +952,10 @@ async function run(browser, base, { slug, locale, viewport, consent }) {
     note.leaving = false;
     page = await context.newPage();
     page.nidhiNote = note;
+    // A yes given earlier: the answer is kept in this site's localStorage (no cookie since Dec 2026).
+    if (consent === 'accepted') {
+      await page.evaluateOnNewDocument(() => { try { localStorage.setItem('nidhi-cookie-consent', 'accepted'); } catch { /* no storage */ } });
+    }
     page.nidhiLocale = locale;
     await page.setViewport(VIEWPORTS[viewport]);
     await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36');
@@ -996,9 +1000,6 @@ async function run(browser, base, { slug, locale, viewport, consent }) {
   const restored = () => page.evaluate((amount) => [...document.querySelectorAll('astro-island input')].some((i) => i.value.replace(/\D/g, '') === amount) || document.querySelector('astro-island').innerText.replace(/\D/g, '').includes(amount), String(A1));
 
   try {
-    if (consent === 'accepted') {
-      await context.setCookie({ name: 'nidhi-cookie-consent', value: 'accepted', url: base, path: '/' });
-    }
 
     // 1. Use the tool. Without the cookie, the banner is at the bottom of the page:
     // a reader who does not consent answers it with "decline", once.

@@ -116,8 +116,6 @@ export const cs: Dict = {
     textBefore: 'Zobrazení stránek počítáme v každém případě, abychom viděli, co pomáhá. Můžeme zaznamenávat také ',
     textEmphasis: 'kliknutí',
     textAfter: ' a uložit ve vašem prohlížeči ID návštěvníka, které propojí vaše návštěvy, abychom našli nefunkční odkazy a matoucí rozvržení? Žádné reklamy, žádný prodej dat.',
-    planner:
-      'Vaše odpověď platí i v plánovači na app.nidhi.today, pokud váš prohlížeč neblokuje cookies. Tam souhlas propojí události používání s vaším účtem, abychom viděli, kde se lidé zasekávají. Vaši obrazovku nikdy nenahráváme.',
     privacyLink: 'Podívejte se, co skutečně sbíráme →',
     decline: 'Ne, děkuji',
     accept: 'Ano, souhlasím',

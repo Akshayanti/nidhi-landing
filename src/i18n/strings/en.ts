@@ -167,8 +167,6 @@ export const en = {
     textBefore: 'This site counts pageviews either way, to see what’s helping. Can the site also record ',
     textEmphasis: 'clicks',
     textAfter: ' and keep a visitor ID in your browser that links your visits, to spot broken links and layouts that confuse people? No ads, no data sold.',
-    /** One answer covers this site and the planner: the choice is shared between them. */
-    planner: 'Your answer also applies in the planner at app.nidhi.today, unless your browser blocks cookies. There, a yes links usage events to your account, to show where people get stuck. Your screen is never recorded.',
     privacyLink: 'See what the site collects →',
     decline: 'No',
     accept: 'Yes',
@@ -938,16 +936,18 @@ export const en = {
         'A random visitor ID that PostHog keeps in your browser (localStorage), so your visits are linked to each other. It holds no name or email, but because it links your visits over time, it tells your browser apart from others. That makes it pseudonymous, not anonymous, which is why it waits for your yes. Saying no later removes it; after that, the ID lasts only for the page you’re on, so later events aren’t linked to earlier ones.',
       planner: {
         anonymous:
-          'Unless you say yes on the cookie banner: pageviews and usage events, such as which screen you opened, or that you added an account, ran a projection or saved a what-if. Those events record amounts only as rough ranges. They carry no name, email or account ID, and every account or item ID in a page address is replaced before anything is sent. Nothing is stored in your browser for them.',
+          'Unless you say yes to the planner’s own cookie question: pageviews and usage events, such as which screen you opened, or that you added an account, ran a projection or saved a what-if. Those events record amounts only as rough ranges. They carry no name, email or account ID, and every account or item ID in a page address is replaced before anything is sent. Nothing is stored in your browser for them.',
         consented:
-          'Only if you say yes: the same events, linked to a code made from your account, so we can see where one person gets stuck across visits. The code doesn’t contain your name, email or account ID and can’t be turned back into them, but we can match it to your account when you ask us to find or delete your events. PostHog then keeps a random visitor ID in your browser to join your visits.',
+          'Only if you say yes there: the same events, linked to a code made from your account, so we can see where one person gets stuck across visits. The code doesn’t contain your name, email or account ID and can’t be turned back into them, but we can match it to your account when you ask us to find or delete your events. PostHog then keeps a random visitor ID in your browser to join your visits.',
       },
       consentChoice: {
-        before: 'Since November 6, 2026, it is kept in a cookie (',
+        before: 'It is kept in your browser’s localStorage, for this site only: the answer under ',
+        middle: ' and, under ',
         after:
-          ') for nidhi.today and its subdomains, which include the planner, for a year, so one answer covers both. It holds only “accepted” or “declined”, and your browser sends it with each request to both sites.',
+          ', the date used to decide when to ask again. It holds only “accepted” or “declined” and that date, and is never sent anywhere. The banner asks again after a year. You can change your answer at any time under “Cookie settings”.',
         older:
-          'A choice made before that date stays in your browser’s localStorage under the same name and applies on this site only; the planner asks for itself. Once this site sees a shared answer, that older copy is removed, so it can’t come back here. If your browser blocks cookies, your answer is kept in this site’s localStorage instead, applies on this site only, and lasts until you clear your browser data.',
+          'From November 6 to December 18, 2026, the answer was kept in a cookie for nidhi.today and its subdomains, where your browser allowed cookies. The next time you visit, this site tries to move that answer into localStorage and delete the cookie. If your browser doesn’t let the site save your answer, the banner asks again on each visit.',
+        planner: 'Your answer here does not apply to the planner. When the planner launches, it will ask for itself.',
       },
     },
 

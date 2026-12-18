@@ -169,6 +169,7 @@ const EXPECTED_EVENTS: Record<string, string[]> = {
 
 const EXPECTED_STORAGE_KEYS = [
   'nidhi-cookie-consent',
+  'nidhi-cookie-consent-date',
   'nidhi-internal',
   'nidhi-newsletter-dismissed',
   'nidhi-newsletter-subscription',
@@ -281,7 +282,7 @@ const EXPECTED_MENTIONS = [
   'components/BaseHead.astro: getItem x1',
   'components/BaseHead.astro: localStorage x1',
   'components/BaseHead.astro: setAttribute x1',
-  'components/CookieConsent.astro: cookie x51',
+  'components/CookieConsent.astro: cookie x50',
   'components/Footer.astro: cookie x6',
   'components/Header.astro: setAttribute x4',
   'components/InflationCalculator.tsx: capture x1',
@@ -407,14 +408,14 @@ const EXPECTED_MENTIONS = [
   'utils/shared/cleanUrls.js: location x2',
   'utils/shared/consentPrompt.js: cookie x14',
   'utils/shared/consentPrompt.js: setAttribute x1',
-  'utils/shared/consentRuntime.js: cookie x8',
-  'utils/shared/consentRuntime.js: getItem x1',
-  'utils/shared/consentRuntime.js: localStorage x7',
+  'utils/shared/consentRuntime.js: cookie x17',
+  'utils/shared/consentRuntime.js: getItem x4',
+  'utils/shared/consentRuntime.js: localStorage x5',
   'utils/shared/consentRuntime.js: location x2',
   'utils/shared/consentRuntime.js: posthog x2',
   'utils/shared/consentRuntime.js: removeItem x3',
   'utils/shared/consentRuntime.js: sessionStorage x1',
-  'utils/shared/consentRuntime.js: setItem x1',
+  'utils/shared/consentRuntime.js: setItem x5',
   'utils/shared/exportFile.ts: createElement x1',
   'utils/shared/formReply.js: fetch x1',
   'utils/shared/langSwitch.js: .open( x1',
@@ -453,7 +454,7 @@ const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/
 const EXPECTED_WHOLE_FILES = [
   'components/Analytics.astro: sha256 5843462b9eec0f40',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
-  'utils/shared/consentRuntime.js: sha256 5108ae8eca7ad0ff',
+  'utils/shared/consentRuntime.js: sha256 e6e9f9ffacbbfbfd',
 ];
 
 describe('privacy surface: click labels', () => {

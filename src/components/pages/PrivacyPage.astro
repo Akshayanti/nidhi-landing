@@ -67,6 +67,7 @@ const KEY = {
   updates: 'updates@nidhi.today',
   rates: 'api.frankfurter.dev',
   cookieConsent: 'nidhi-cookie-consent',
+  cookieConsentDate: 'nidhi-cookie-consent-date',
   themeMode: 'nidhi-theme-mode',
   internal: 'nidhi-internal',
   readingProgress: 'nidhi-reading-progress',
@@ -334,8 +335,9 @@ const archiveRange = earliest && first
       </ul>
       <p><strong>{lead.consentChoice}</strong></p>
       <ul>
-        <li>{collect.consentChoice.before}<code>{KEY.cookieConsent}</code>{collect.consentChoice.after}</li>
+        <li>{collect.consentChoice.before}<code>{KEY.cookieConsent}</code>{collect.consentChoice.middle}<code>{KEY.cookieConsentDate}</code>{collect.consentChoice.after}</li>
         <li>{collect.consentChoice.older}</li>
+        <li>{collect.consentChoice.planner}</li>
       </ul>
       <p><strong>{lead.browserOnly}</strong></p>
       <ul>

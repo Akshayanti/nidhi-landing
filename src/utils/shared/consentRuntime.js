@@ -1,14 +1,24 @@
 /**
- * The cookie-banner answer, shared with the planner at app.nidhi.today, and
- * the one place it is applied to PostHog.
+ * The cookie-banner answer, for this site only, and the one place it is
+ * applied to PostHog.
  *
- * Since Nov 6 2026 an answer is kept in a cookie on .nidhi.today, which the
- * planner reads too, so one answer covers both sites. An answer given before
- * then is in localStorage, where this site always kept it: it keeps applying
- * here, but not in the planner, which it never covered. Once this site sees a
- * shared answer, that older copy is removed, so it can't come back here after
- * the cookie expires; an expired shared answer means the banner asks again.
- * localStorage is also where the answer goes when cookies are blocked.
+ * The answer is kept in this site's localStorage: "accepted" or "declined"
+ * under nidhi-cookie-consent, and under nidhi-cookie-consent-date the date
+ * used to decide when to ask again (a day, nothing finer). An answer a year
+ * old or more, or with a date that cannot be read, counts as no answer: both
+ * keys are removed and the banner asks. Where storage is blocked there is
+ * nowhere to keep an answer, so the banner asks again.
+ *
+ * From Nov 6 to Dec 2026 the answer was in a cookie on .nidhi.today, written
+ * so the planner could read it too. The planner now asks for itself, so on
+ * nidhi.today that cookie is moved here and deleted when it is seen:
+ *   - it gets the date 2026-11-06, the earliest day it could have been given,
+ *     since a cookie's expiry cannot be read;
+ *   - where an undated answer from before the cookie disagrees with it, the no
+ *     wins: nothing says which was given last;
+ *   - an answer that already has a date is newer than any cookie, and stays,
+ *     so a cookie that could not be deleted never undoes a later choice.
+ * An undated answer with no cookie gets the day it is first seen.
  *
  * Without a yes, PostHog keeps its visitor ID in memory, so it lasts only for
  * the page, and any PostHog storage left in the browser is removed. Until
@@ -25,46 +35,102 @@
   if (root.nidhiConsent) return;
 
   var KEY = 'nidhi-cookie-consent';
+  var DATE_KEY = 'nidhi-cookie-consent-date';
   var PATTERN = /(?:^|;\s*)nidhi-cookie-consent=(accepted|declined)(?:;|$)/;
+  var SHARED_SINCE = '2026-11-06';
   var lastApplied = null;
 
   function storage() {
     try { return root.localStorage; } catch (_) { return null; }
   }
 
-  function readCookieChoice() {
-    var m = PATTERN.exec(root.document.cookie || '');
-    return m ? m[1] : null;
+  function isAnswer(v) { return v === 'accepted' || v === 'declined'; }
+
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  // 'none', 'fresh', 'expired' or 'unreadable'. ISO dates compare as text.
+  function dateState(d) {
+    if (d === null || d === undefined || d === '') return 'none';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 'unreadable';
+    var now = today();
+    if (d > now) return 'unreadable';
+    var askAgain = (Number(d.slice(0, 4)) + 1) + d.slice(4);
+    return now >= askAgain ? 'expired' : 'fresh';
   }
 
-  function read() {
-    var shared = readCookieChoice();
-    var ls = storage();
-    if (shared) {
-      try { if (ls) ls.removeItem(KEY); } catch (_) {}
-      return shared;
-    }
+  function onLiveSite() {
+    var host = root.location && root.location.hostname;
+    return host === 'nidhi.today' || host === 'www.nidhi.today';
+  }
+
+  function readCookieChoice() {
     try {
-      var old = ls ? ls.getItem(KEY) : null;
-      return old === 'accepted' || old === 'declined' ? old : null;
+      var m = PATTERN.exec(root.document.cookie || '');
+      return m ? m[1] : null;
     } catch (_) { return null; }
   }
 
-  function save(choice) {
-    var host = root.location.hostname;
-    var live = /(^|\.)nidhi\.today$/.test(host);
-    var shared = live ? '; Domain=.nidhi.today' : '';
-    var secure = live || root.location.protocol === 'https:' ? '; Secure' : '';
+  function deleteSharedCookie() {
     try {
-      root.document.cookie = KEY + '=' + choice + shared + '; Path=/; Max-Age=31536000; SameSite=Lax' + secure;
+      root.document.cookie = KEY + '=; Domain=.nidhi.today; Path=/; Max-Age=0; SameSite=Lax; Secure';
     } catch (_) {}
+  }
+
+  function forget(ls) {
+    try { ls.removeItem(KEY); } catch (_) {}
+    try { ls.removeItem(DATE_KEY); } catch (_) {}
+  }
+
+  function read() {
+    var ls = storage();
+    var shared = onLiveSite() ? readCookieChoice() : null;
+    var local = null;
+    var date = null;
+    try {
+      if (ls) { local = ls.getItem(KEY); date = ls.getItem(DATE_KEY); }
+    } catch (_) { local = null; date = null; ls = null; }
+    if (!isAnswer(local)) local = null;
+
+    if (shared) {
+      // A dated answer is newer than the cookie: keep it, and only remove the cookie.
+      if (!(local && dateState(date) !== 'none')) {
+        var moved = local && local !== shared ? 'declined' : shared;
+        var kept = false;
+        if (ls) {
+          try {
+            ls.setItem(KEY, moved);
+            ls.setItem(DATE_KEY, SHARED_SINCE);
+            kept = ls.getItem(KEY) === moved;
+          } catch (_) { kept = false; }
+        }
+        local = kept ? moved : null;
+        try { date = kept ? ls.getItem(DATE_KEY) : null; } catch (_) { date = null; }
+      }
+      deleteSharedCookie();
+    }
+
+    if (!local) return null;
+    var state = dateState(date);
+    if (state === 'expired' || state === 'unreadable') {
+      forget(ls);
+      return null;
+    }
+    if (state === 'none') {
+      try { ls.setItem(DATE_KEY, today()); } catch (_) {}
+    }
+    return local;
+  }
+
+  function save(choice) {
+    if (!isAnswer(choice)) return;
     var ls = storage();
     try {
-      // Check the cookie itself: the localStorage fallback may already hold the
-      // same answer, and must survive when cookies are blocked.
-      if (readCookieChoice() === choice) { if (ls) ls.removeItem(KEY); }
-      else if (ls) ls.setItem(KEY, choice);
+      if (ls) {
+        ls.setItem(KEY, choice);
+        ls.setItem(DATE_KEY, today());
+      }
     } catch (_) {}
+    if (onLiveSite() && readCookieChoice()) deleteSharedCookie();
   }
 
   function forgetStoredAnalyticsId() {
