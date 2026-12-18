@@ -199,6 +199,26 @@ describe('the loan comparison: Undo after an offer is removed (#1018)', () => {
   });
 });
 
+describe('the loan comparison: what it assumes and leaves out', () => {
+  it('is a closed fold under the results, holding a list with one assumption an item, in order', () => {
+    mount();
+    const fold = one('.lc-root > details.lc-disclaimerWrap') as HTMLDetailsElement;
+    assert.equal(fold.open, false);
+    assert.equal(one('summary', fold).textContent, 'What this assumes and leaves out');
+    assert.equal(one('summary', fold).className, 'lc-disclaimerSummary disclosure');
+    const list = one('ul.lc-disclaimer', fold);
+    assert.ok(list.parentElement === fold && list.nextElementSibling === null);
+    const items = all('li', list).map((li) => li.textContent);
+    assert.deepEqual(items, [...island.disclaimer.items]);
+    assert.equal(items.length, 10);
+    assert.equal(items[0], 'Calculations assume monthly compounding and on-time payments.');
+    assert.equal(items[9], 'These figures are estimates from the numbers you entered. The figures in a lender’s own offer document are the ones that count.');
+    // The list says it once: no paragraph beside it, and no "advice" line (the report's footer has its own).
+    assert.equal(all('p', fold).length, 0);
+    assert.ok(!fold.textContent?.includes('advice'));
+  });
+});
+
 describe('the loan comparison: the currency, the reset and the tabs', () => {
   it('names each currency in the page\'s language', () => {
     const hi = TOOL_STRINGS.hi.loanComparison.island;

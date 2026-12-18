@@ -1892,9 +1892,9 @@ export default function LoanCompare({
 
       <details className="lc-disclaimerWrap">
         <summary className="lc-disclaimerSummary disclosure">{strings.disclaimer.summary}</summary>
-        <p className="lc-disclaimer">
-          {strings.disclaimer.body}
-        </p>
+        <ul className="lc-disclaimer">
+          {strings.disclaimer.items.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
       </details>
 
       {!withheld && <PrintedReport strings={strings} exportStrings={exportStrings} currency={currency} vendors={vendors} results={results} />}
