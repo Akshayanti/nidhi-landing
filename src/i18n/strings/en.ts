@@ -253,7 +253,7 @@ export const en = {
       "nidhi is one person's project. When you read the lessons, you're reading me. I write about personal finance for a whole working life, from the first pay slip to retirement and after.",
     /** In the order the page shows them: what it covers, the founder, the method, the proof, the limit. */
     sections: {
-      whatItCovers: 'Money today and years from now',
+      whatItCovers: 'Money questions nidhi helps you answer',
       whyIStarted: 'Why I started nidhi',
       howLessonIsMade: 'How a lesson is made',
       checkMyWork: 'Check my work',
@@ -262,9 +262,9 @@ export const en = {
     body: {
       /** Six questions across a working life: now, building, life changes, later. */
       whatItCoversQuestions:
-        'How much can you put aside each month? What does borrowing cost? What risks come with investing? How do you share money with a partner? What changes when you move country? What will your savings buy in retirement?',
+        'How much can you save each month? What does borrowing cost? What risks come with investing? How do you share money with a partner? What changes when you move country? What will your savings buy in retirement?',
       whatItCoversAnswer:
-        'Lessons, short guides and free calculators help you work out the answers. No country, currency or age is the default.',
+        'Lessons, short guides and free calculators help you work them out. No country, currency or age is the default.',
       /**
        * Sentences with a link inside them are split into three parts, so a
        * translation can put the link where its own clause order wants it. The
@@ -278,8 +278,8 @@ export const en = {
        */
       whyIStarted: {
         before:
-          "I couldn't find a finance tool for an ordinary life with money in more than one currency and a future across borders, so I started nidhi. The lessons grew from questions I had to answer myself. What I believe about money is in ",
-        link: 'my beliefs',
+          "I couldn't find a finance tool for an ordinary life with money in more than one currency and a future across borders, so I started nidhi. The lessons grew from my own questions. Read ",
+        link: 'what I believe',
         after: '.',
       },
       howLessonIsMade: {
@@ -289,7 +289,7 @@ export const en = {
         after: '.',
       },
       checkMyWork:
-        'Judge it by the work, not by titles. I build the tools the lessons describe, so the numbers are worked through. A lesson that rests on a study names it, and lists its sources under “Suggested reading”.',
+        'Judge the work, not the credentials. I build the tools the lessons describe, so the numbers are worked through. A lesson that rests on a study names it, and lists its sources under “Suggested reading”.',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
         "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. Sources cited only inside a lesson's text are not counted here.",
