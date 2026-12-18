@@ -84,15 +84,12 @@
 }
 .lc-aprDocs {
   margin: var(--space-1) 0 0;
-  max-width: 75ch;
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 .lc-deltaNote {
   margin: var(--space-3) 0 0;
-  font-size: var(--text-small);
-  color: var(--color-text-secondary);
 }
 
 /* The starting offers are an example until one is changed. */
@@ -219,7 +216,6 @@
   font-weight: 400;
   color: var(--color-text-muted);
   line-height: 1.4;
-  max-width: 32ch;
 }
 
 /* Live preview row under the Display currency picker. Renders one
@@ -853,7 +849,8 @@ legend.lc-fieldLabel--required {
 .lc-chartLead {
   margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
-  font-size: var(--text-ui);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
 /* How-it-works panel: prose. */
@@ -906,33 +903,46 @@ legend.lc-fieldLabel--required {
    Disclaimer collapse
    --------------------------------------------------------------------------- */
 
+/* What the tool assumes and leaves out: prose, so it sits in the page's
+   centred reading column (as .toolp-panel does), a fold with no box. */
 .lc-disclaimerWrap {
-  margin-top: var(--space-5);
-  font-size: var(--text-small);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--measure) + 2 * var(--space-3));
+  margin: var(--space-8) auto 0;
+  padding-inline: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
 .lc-disclaimerSummary {
   cursor: pointer;
-  color: var(--color-text-muted);
+  color: var(--color-deep-blue);
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.3;
   /* The chevron comes from .disclosure. */
   padding: 6px 36px 6px 0;
   min-height: 44px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
 }
 
-.lc-disclaimerWrap .lc-disclaimer {
+.lc-disclaimer {
   margin: var(--space-2) 0 0;
-  padding: var(--space-3);
-  background: var(--color-card-bg);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  text-align: left;
+  padding-left: var(--space-5);
+}
+
+.lc-disclaimer li {
+  margin-bottom: var(--space-2);
+}
+
+@media (width < 640px) {
+  .lc-disclaimerWrap {
+    margin-top: var(--space-5);
+    padding-inline: 0;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1204,10 +1214,10 @@ legend.lc-fieldLabel--required {
 }
 
 .lc-deltaHero {
-  font-size: var(--text-ui);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
   margin: 0 0 var(--space-3);
-  line-height: 1.5;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -1234,7 +1244,8 @@ legend.lc-fieldLabel--required {
 }
 
 .lc-deltaNote {
-  font-size: var(--text-small);
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
   white-space: normal;
 }
@@ -1428,23 +1439,13 @@ legend.lc-fieldLabel--required {
 .lc-splitCaption {
   margin: var(--space-3) 0 0;
   color: var(--color-text-secondary);
-  font-size: var(--text-small);
-  line-height: 1.55;
+  font-size: var(--text-base);
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
 .lc-splitCaption strong {
   color: var(--color-text-primary);
-}
-
-.lc-disclaimer {
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  max-width: 70ch;
-  margin: 0 auto;
-  text-align: center;
-  text-wrap: pretty;
 }
 
 /* Reduced motion: loan compare */
@@ -1824,7 +1825,6 @@ legend.lc-fieldLabel--required {
   font-weight: 400;
   color: var(--color-text-secondary);
   line-height: 1.4;
-  max-width: 36ch;
 }
 
 .mcnw-toolbarActions {
@@ -2466,8 +2466,8 @@ legend.lc-fieldLabel--required {
 .mcnw-csvNote {
   flex: 1 0 100%;
   margin: 0;
-  font-size: var(--text-small);
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
@@ -2724,18 +2724,19 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-riskRec {
-  font-size: var(--text-small);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Disclaimer */
+/* The note on rates and shares: the last line of the results, under the
+   cards it is about and on their left edge. */
 .mcnw-disclaimer {
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: var(--space-4) 0 0;
   text-wrap: pretty;
 }
 
@@ -2808,20 +2809,7 @@ legend.lc-fieldLabel--required {
     font-size: var(--text-caption) !important;
   }
   .lc-fieldHint, .lc-resultHint { font-size: var(--text-small) !important; }
-  .lc-disclaimer,
-  .mcnw-disclaimer,
-  .toolp-faqQ,
-  .toolp-faqA,
-  .toolp-panel li,
-  .toolp-lesson,
-  .iopp-intro,
-  .toolp-source,
-  .mcnw-explainer p,
-  .toolp-lead,
-  .mcnw-limit,
-  .lc-chartLead,
-  .lc-splitCaption,
-  .mcs-caveat {
+  .mcnw-limit {
     font-size: var(--text-base) !important;
   }
   .toolp-relatedDesc {
@@ -3028,8 +3016,8 @@ legend.lc-fieldLabel--required {
 .mcs-lastedHead,
 .mcs-caveat {
   margin: 0;
-  font-size: var(--text-ui);
-  line-height: 1.55;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
 }
 .mcs-lastedHead {
@@ -3045,7 +3033,6 @@ legend.lc-fieldLabel--required {
   border-radius: var(--radius-sm);
 }
 .mcs-caveat {
-  font-size: var(--text-small);
   color: var(--color-text-muted);
 }
 .mcs-figure {
@@ -3976,7 +3963,8 @@ legend.lc-fieldLabel--required {
 }
 .lc-chartHint {
   margin: var(--space-2) 0 0;
-  font-size: var(--text-small);
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 @media (width < 640px) {
@@ -4440,8 +4428,8 @@ button.mcnw-legendItem:focus-visible {
 }
 .ifc-note {
   margin: 0;
-  font-size: var(--text-small);
-  line-height: 1.55;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
 }
 .ifc-note--warn {
@@ -4688,7 +4676,7 @@ button.mcnw-legendItem:focus-visible {
 .ifc-sentence {
   margin: 0;
   font-size: var(--text-base);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }
@@ -4697,8 +4685,8 @@ button.mcnw-legendItem:focus-visible {
 }
 .ifc-band {
   margin: 0;
-  font-size: var(--text-ui);
-  line-height: 1.55;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -4718,7 +4706,8 @@ button.mcnw-legendItem:focus-visible {
 }
 .ifc-method {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 .ifc-figure {
@@ -5192,8 +5181,10 @@ button.mcnw-legendItem:focus-visible {
   display: grid;
   /* The least width is in rem, so it grows with the reader's text size: at a
      large size on a phone the cards drop to one column instead of holding
-     text they have no room for (#661). */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.375rem), 1fr));
+     text they have no room for (#661). Until the row is 61.5rem wide (four
+     choices of 15rem) the least width is half the row, so four choices stand
+     two a row on a tablet as on a phone, never four with a hint a hand wide. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.375rem, min(50% - var(--space-2), (61.5rem - 100%) * 999))), 1fr));
   gap: var(--space-2);
 }
 /* Three long sentences: side by side only where each has room. */
@@ -5316,8 +5307,8 @@ button.mcnw-legendItem:focus-visible {
   padding: var(--space-3);
   background: var(--color-bg);
   border-radius: var(--radius-sm, 4px);
-  font-size: var(--text-ui);
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-primary);
 }
 .iop-linkBtn {
@@ -5337,7 +5328,7 @@ button.mcnw-legendItem:focus-visible {
 }
 .iop-answer p {
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 /* Each line of the answer is the box its amounts are fitted to. */
 .iop-answer p,
@@ -5810,11 +5801,6 @@ button.mcnw-legendItem > .mcnw-legendAmount {
   }
 }
 
-/* The reading measure in the tools (#1017): notes, answers and methods ran to
-   94 to 112 characters a line on a laptop. */
-:is(.toolp-faqA, .toolp-faqA p, .mcs-hint, .mcs-note, .ifc-hint, .ifc-note, .ifc-method p, .ifc-method li, .iop-note, .mcnw-disclaimer, .lc-disclaimer, .lc-method p, .lc-method li) {
-  max-width: 58ch; /* as the reading pages whose text is set smaller */
-}
 .mcnw-modalAssetTable .is-num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Done: a tick beside the word, and it stays as long as the word does. It
@@ -5846,15 +5832,27 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 /* At a large text size "Undo" breaks with a hyphen, not bare. */
 .tool-undo .btn { hyphens: auto; }
 
-/* Running text in the tools keeps the site's line length: captions, notes,
-   sources and the folds under a tool. Results, tables and controls use the
-   width they need. :where() keeps every other rule stronger. */
-:where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root, .toolp-page, main) :where(
-  .lc-splitCaption, .lc-aprDocs, .mcnw-csvNote, .mcs-caveat, .mcsp-source, .toolp-source,
-  .iopp-intro, .iop-answer p
-) {
-  max-width: var(--measure);
+/* Running text in the tools: one measure, one size.
+   A paragraph or list item anywhere in a tool is no wider than the measure
+   (--measure, set once in global.css), so a note sits under the figure, chart
+   or group it explains, on its left edge, and never runs the width of a wide
+   card. Not what is laid out rather than read: a table, a chart and its key,
+   a headline amount, a row with its own button. :where() keeps this weaker
+   than any class's own width. Screen only: the printed report is laid out by
+   its own sheet. Notes are body size (1rem, line height 1.6) in their own
+   rules above; a hint tied to a control is 0.875rem and takes its control's
+   width (below). */
+@media screen {
+  :where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root) :where(p, li):not(:where(table *, svg *, figure li, .tool-report *, .ifc-headline:not(.iop-headline), .iop-pathRange, .iop-chartRow, .mcnw-exampleNote, .lc-fieldPreview)) {
+    max-inline-size: var(--measure);
+  }
 }
-:where(main) :where(details, .toolp-notes, .mcsp-steps, .mcnw-explainer, .mcnw-explainerList, .iopp-limits) :where(p, li):not(:where(table *)) {
-  max-width: var(--measure);
+/* A note about the result above it, in the invest-or-pay-off answer: body size. */
+.iop-answer > .ifc-hint,
+.iop-moreBody > .ifc-hint {
+  font-size: var(--text-base);
+}
+/* The net worth currency help is as wide as the picker it explains. */
+.mcnw-funcCurrencyField > .mcnw-fieldHelp {
+  contain: inline-size;
 }

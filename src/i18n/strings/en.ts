@@ -789,10 +789,6 @@ export const en = {
         strong: 'No signup, no account, no email needed.',
         rest: ' The tools are usable straight from the page. Nothing goes into the page address while you use a tool. An optional share link carries your inputs after the # sign, a part of the address browsers never send to a server, so you control whether to share, and with whom.',
       },
-      education: {
-        strong: 'Educational, not advice.',
-        rest: ' Each tool shows you the maths behind the answer and the assumptions it makes, so you can apply the same logic to your own situation. For decisions that matter, talk to a qualified professional.',
-      },
     },
     footer: {
       before: 'Want the reasoning behind these tools? Read the ',

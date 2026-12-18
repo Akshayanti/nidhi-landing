@@ -411,11 +411,6 @@
   .lp-newLabel {
     font-size: var(--text-caption) !important;
   }
-  .if-scope,
-  .level-page-covered p,
-  .level-page-scope {
-    font-size: var(--text-base) !important;
-  }
   .lp-cardDesc,
   .learn-levelSummary {
     font-size: var(--text-ui) !important;

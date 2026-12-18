@@ -533,9 +533,9 @@ const archiveRange = earliest && first
      changelog's language. Both are set apart from the copy they qualify:
      a reader who skims the intro or the log should still not miss them. */
   .privacy-note {
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     color: var(--color-deep-blue);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
     padding: var(--space-2) var(--space-3);
     background: var(--color-border-light);
@@ -628,8 +628,11 @@ const archiveRange = earliest && first
      A visually-distinct block that signals "this is meta/audit content,
      not policy text". Card background + an eyebrow label, plus entries
      rendered in a timeline style with a left rail and date markers. */
+  /* A box of text: no wider than the measure plus its padding, centred. */
   .changelog-section {
-    margin-top: var(--space-10);
+    box-sizing: border-box;
+    max-inline-size: calc(var(--measure) + 2 * var(--space-6));
+    margin: var(--space-10) auto 0;
     padding: var(--space-6) var(--space-6) var(--space-5);
     background: var(--color-border-light);
     border-radius: var(--radius-lg);
@@ -653,9 +656,9 @@ const archiveRange = earliest && first
   }
 
   .changelog-section .changelog-intro {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 
@@ -750,7 +753,7 @@ const archiveRange = earliest && first
   /* Scope the changelog summary/details typography so they don't inherit
      the default .privacy-container p/ul styles. */
   .changelog-section .changelog-summary {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-primary);
     line-height: var(--leading-body);
     margin: 0;
@@ -761,7 +764,7 @@ const archiveRange = earliest && first
     margin: var(--space-2) 0 0;
     padding-left: var(--space-4);
     list-style: disc;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: var(--leading-body);
   }

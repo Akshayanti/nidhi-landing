@@ -4,6 +4,11 @@
  * lead, the line for a browser without scripts, then the tool and its own
  * panels (the default slot), then the questions and the related lessons.
  *
+ * Below the tool the page is one centred reading column on the page's own
+ * background (`toolp-panel`): notes, method, limits, sources and questions
+ * are headings, paragraphs and lists with no card, in one measure. Only the
+ * question boxes (controls) and the related lessons (cards) keep a box.
+ *
  * It exists so the tools cannot drift apart again. Each tool page used to
  * carry its own copy of these elements under its own prefix (`ifcp-`, `iopp-`,
  * `mcsp-`) with about 220 lines of scoped CSS, and the copies had started to
@@ -109,7 +114,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   </div>
 
   {related.cards.length > 0 && (
-    <aside class="toolp-panel" aria-labelledby="toolp-related-h">
+    <aside class="toolp-related" aria-labelledby="toolp-related-h">
       <h2 id="toolp-related-h" class="toolp-sectionTitle">{related.heading}</h2>
       <LessonsInEnglish locale={locale} />
       <div class="toolp-relatedGrid">
@@ -175,8 +180,8 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 .toolp-lead {
   color: var(--color-text-secondary);
   font-size: var(--text-base);
-  line-height: 1.55;
-  max-width: 62ch;
+  line-height: 1.6;
+  max-inline-size: var(--measure);
   margin: 0 auto;
   /* Keeps a lone last word off its own line; ignored where unsupported. */
   text-wrap: pretty;
@@ -186,7 +191,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 /* Centred with the lead on a laptop, left with it on a phone; the list
    inside reads left-aligned either way. */
 .toolp-uses {
-  max-width: min(62ch, 100%);
+  max-inline-size: var(--measure);
   margin: var(--space-2) auto 0;
 }
 /* The box keeps one width open and closed, and this fold's chevron follows
@@ -222,13 +227,26 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   margin: var(--space-1) 0 0;
   padding-inline-start: min(1.2em, 1.5rem);
   color: var(--color-text-secondary);
-  font-size: var(--text-ui);
-  line-height: 1.55;
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 .toolp-usesList li + li {
   margin-top: var(--space-1);
 }
+/* The reading column: text only, so no box. It is the measure plus the
+   padding of a question box, so prose, questions and answers share one left
+   edge and one line length. Fluid below that; no breakpoint. */
 .toolp-panel {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--measure) + 2 * var(--space-3));
+  margin: var(--space-8) auto 0;
+  padding-inline: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+/* The related lessons are cards in a grid: they keep their card and width. */
+.toolp-related {
   margin-top: var(--space-8);
   background: var(--color-bg-white);
   border: 1px solid var(--color-border);
@@ -243,12 +261,9 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   color: var(--color-deep-blue);
   margin: 0 0 var(--space-3);
 }
-.toolp-panel ul {
+.toolp-panel :is(ul, ol) {
   margin: 0;
   padding-left: var(--space-5);
-  color: var(--color-text-secondary);
-  font-size: var(--text-ui);
-  line-height: 1.6;
 }
 .toolp-panel li {
   margin-bottom: var(--space-2);
@@ -256,13 +271,9 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 .toolp-panel li strong {
   color: var(--color-text-primary);
 }
-.toolp-notes {
-}
 .toolp-lesson {
   margin: var(--space-4) 0 0;
   color: var(--color-text-primary);
-  font-size: var(--text-ui);
-  line-height: 1.6;
 }
 .toolp-lesson a {
   font-family: var(--font-heading);
@@ -270,10 +281,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   color: var(--color-deep-blue);
 }
 .toolp-source {
-  margin: 0;
-  font-size: var(--text-small);
-  color: var(--color-text-secondary);
-  line-height: 1.6;
+  margin: 0 0 var(--space-2);
   overflow-wrap: anywhere;
 }
 .toolp-source a {
@@ -286,13 +294,23 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 .toolp-panel.fold > .toolp-sectionTitle {
   margin: 0;
 }
-/* A box that opens, so its edge is a control's edge. */
+/* The questions: one column of boxes as wide as the reading column, so a
+   question, its answer and the prose around them start on one left edge. */
+.toolp-faq {
+  padding-inline: 0;
+}
+.toolp-faq > .toolp-sectionTitle {
+  padding-inline-start: var(--space-3);
+}
+/* A box that opens, so its edge is a control's edge. On the page's own
+   background it takes the card surface, so it still reads as a box. */
 .toolp-faqItem {
   border: 1px solid var(--color-control-edge);
   border-radius: var(--radius-md);
   padding: var(--space-3);
-  background: var(--color-bg);
-  margin-top: var(--space-2);
+  background: var(--color-bg-white);
+  /* Its 1px edge sits outside the column, so its text starts where the prose does. */
+  margin: var(--space-2) -1px 0;
 }
 /* The question fills the box's padding, so the whole closed box is the
    target, and the box keeps the size it had. */
@@ -329,7 +347,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   --amt-k: 0.57;
   margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
-  font-size: var(--text-ui);
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 /* The questions of one topic, under a small heading (the loan comparison). */
@@ -341,7 +359,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text-muted);
-  margin: 0 0 var(--space-2);
+  margin: 0 var(--space-3) var(--space-2);
   padding-bottom: 6px;
   border-bottom: 1px solid var(--color-border-light);
 }
@@ -440,7 +458,19 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   .toolp-page {
     padding: var(--space-4) var(--layout-gutter) var(--space-8);
   }
+  /* On a phone the column is the screen: the prose starts at the page's
+     edge, and only the question boxes keep their padding. */
   .toolp-panel {
+    margin-top: var(--space-5);
+    padding-inline: 0;
+  }
+  .toolp-faq > .toolp-sectionTitle {
+    padding-inline-start: 0;
+  }
+  .toolp-faqGroupTitle {
+    margin-inline: 0;
+  }
+  .toolp-related {
     margin-top: var(--space-5);
     padding: var(--space-4) var(--space-3);
   }

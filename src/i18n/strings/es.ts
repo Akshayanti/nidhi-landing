@@ -657,10 +657,6 @@ export const es: Dict = {
         strong: 'Sin registro, sin cuenta y sin correo electrónico.',
         rest: ' Puedes usar las herramientas directamente desde la página. Mientras usas una herramienta, no se escribe nada en la dirección de la página. Un enlace para compartir opcional lleva tus datos después del signo #, una parte de la dirección que los navegadores nunca envían a un servidor, así que tú decides si compartes y con quién.',
       },
-      education: {
-        strong: 'Educativas, no asesoramiento.',
-        rest: ' Cada herramienta te muestra los cálculos que hay detrás del resultado y los supuestos que usa, para que puedas aplicar la misma lógica a tu situación. Para las decisiones importantes, consulta a un profesional acreditado.',
-      },
     },
     footer: {
       before: '¿Quieres el razonamiento completo detrás de estas herramientas? Lee la ',

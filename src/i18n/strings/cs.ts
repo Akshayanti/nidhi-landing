@@ -625,10 +625,6 @@ export const cs: Dict = {
         strong: 'Bez registrace, bez účtu, bez e-mailu.',
         rest: ' Nástroje můžete používat přímo na stránce. Při práci s nástrojem se do adresy stránky nic nezapisuje. Volitelný odkaz ke sdílení nese vaše údaje za znakem #, v části adresy, kterou prohlížeče nikdy neposílají na server, takže je na vás, zda a s kým sdílet.',
       },
-      education: {
-        strong: 'Vzdělávání, ne poradenství.',
-        rest: ' Každý nástroj ukazuje výpočet za odpovědí i předpoklady, se kterými pracuje, aby šlo stejnou logiku použít na vaši situaci. U rozhodnutí, na kterých záleží, se poraďte s kvalifikovaným odborníkem.',
-      },
     },
     footer: {
       before: 'Chcete delší úvahy, ze kterých tyto nástroje vycházejí? Přečtěte si ',

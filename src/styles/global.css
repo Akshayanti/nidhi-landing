@@ -388,7 +388,9 @@ html:is([lang="hi"], [lang="mr"]) {
   --layout-wide: 1080px;
   --layout-index: 832px;
   --layout-reading: 720px;
-  --measure: 65ch;
+  /* The one line length of running text (docs/interface-rules.md): set on a
+     container, in rem so it follows the reader's text size, fluid below it. */
+  --measure: 35rem;
   --layout-gutter: 16px;
 
   /* Stacking order (#415). Every layer above the page is one of these, in
@@ -640,10 +642,14 @@ h1, h2, h3, h4, h5, h6 {
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
-/* The reading measure (#1017): running text stops at about 65 characters.
-   Figures, tables and the tools' own panels keep the full width. */
-:where(.prose) > :where(p, ul, ol, blockquote, dl) { max-width: var(--measure); }
-:is(.about-container, .policy-container, .a11y-container, .privacy-container, .changes-container, .beta-container, .beliefs-container, .plog-container) :is(p, li) { max-width: 58ch; } /* same length of line as a lesson: these pages' own text is set smaller */
+/* The reading measure. Lessons keep their own larger reading size, and the
+   line length that goes with it (#1017): figures and tables there keep the
+   full width. */
+:where(.prose) > :where(p, ul, ol, blockquote, dl) { max-width: 65ch; }
+/* The reading pages: running text is body size in the one shared measure
+   (--measure). The blocks are held, not each list item, so a paragraph and
+   the list under it end on one right edge. */
+:where(.about-container, .policy-container, .a11y-container, .privacy-container, .changes-container, .beta-container, .beliefs-container, .plog-container, .vol-container) :where(p, ul, ol, dl, blockquote) { max-inline-size: var(--measure); }
 
 /* Czech heading words can be wider than a narrow phone's line at a larger text
    size ("Porozumějte"): there, and only there, they hyphenate rather than
@@ -2221,9 +2227,6 @@ body[data-page="landing"] .site-footer {
   .post-tldr li,
   .post-faq-a,
   .post-faq-a p,
-  .about-intro,
-  .about-body,
-  .about-body p,
   .belief-body p,
   .beliefs-intro,
   .disclaimer,
@@ -2234,16 +2237,7 @@ body[data-page="landing"] .site-footer {
   .privacy-container p:not(.eyebrow, .privacy-updated),
   .privacy-container li,
   .privacy-intro,
-  .changelog-intro,
-  .changelog-summary,
-  .changelog-details li,
-  .plog-summary,
-  .plog-details li,
-  .policy-body p,
-  .policy-intro,
   .local-rules p,
-  .ft-howList li,
-  .ft-pageFooter p,
   .tool-waitlist__line,
   .waitlist-input,
   .subscribe-input,
