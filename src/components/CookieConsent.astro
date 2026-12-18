@@ -27,8 +27,8 @@ const strings = dict(locale);
   </p>
   <p id="cookie-planner" class="cookie-text">{strings.cookie.planner}</p>
   <div class="cookie-actions">
-    <button type="button" id="cookie-decline" class="btn btn--outline" data-attr="cookie-decline">{strings.cookie.decline}</button>
-    <button type="button" id="cookie-accept" class="btn btn--outline" data-attr="cookie-accept">{strings.cookie.accept}</button>
+    <button type="button" id="cookie-decline" class="btn btn--outline" aria-describedby="cookie-text" data-attr="cookie-decline">{strings.cookie.decline}</button>
+    <button type="button" id="cookie-accept" class="btn btn--outline" aria-describedby="cookie-text" data-attr="cookie-accept">{strings.cookie.accept}</button>
   </div>
   <p class="cookie-sub">
     <a href={localizedPath(locale, '/privacy/')} data-attr="cookie-privacy-link">{strings.cookie.privacyLink}</a>

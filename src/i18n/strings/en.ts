@@ -372,7 +372,7 @@ export const en = {
         body: 'A rule of thumb is a starting point, not an answer.',
       },
       noAds: {
-        heading: 'No ads. No selling your data.',
+        heading: 'No ads, no selling your data',
         body: 'Your finances are your business. Literally.',
       },
       madeInPrague: {
@@ -1316,8 +1316,8 @@ export const en = {
     hintBefore: 'No email after a minute? If this address was already subscribed, nothing changes and no new email comes. Otherwise check spam, or ',
     hintRetry: 'try a different address',
     hintAfter: '.',
-    compactSentBefore: 'Confirmation link sent to ',
-    compactSentAfter: '.',
+    compactSentBefore: 'If ',
+    compactSentAfter: ' isn’t subscribed, a link is on its way.',
     compactRetry: 'Use a different email',
     /** The check shown before anything is sent, with the typed address after it. */
     confirmPrompt: 'Is this the right address?',
