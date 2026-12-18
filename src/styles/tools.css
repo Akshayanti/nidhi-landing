@@ -4032,10 +4032,12 @@ button.mcnw-legendItem {
   text-align: left;
   cursor: pointer;
 }
+/* An edge, not a fill: the amounts in a row keep their 8:1 on the card,
+   red ones included, and a figure never changes under the pointer. The
+   chosen row needs `button` in its selector, or the rule above wins. */
 button.mcnw-legendItem:hover,
-.mcnw-legendItem--on {
-  background: color-mix(in srgb, var(--color-deep-blue) 9%, transparent);
-  border-color: color-mix(in srgb, var(--color-deep-blue) 35%, transparent);
+button.mcnw-legendItem--on {
+  border-color: var(--color-text-secondary);
 }
 button.mcnw-legendItem:focus-visible {
   outline: 2px solid var(--color-teal);
