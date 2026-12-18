@@ -45,10 +45,11 @@ export interface ChangeItem {
   english?: string[];
   /**
    * Words quoted from a language other than English (a Hindi tagline on the
-   * English page, a Czech amount, digits of another script), each with its
-   * language. The page marks them on every edition but that language's own
-   * and the ones named in `notOn`: a word Hindi and Marathi share is not
-   * marked as Hindi on the Marathi page (#1052).
+   * English page, a Czech amount), each with its language. The page marks
+   * them on every edition but that language's own and the ones named in
+   * `notOn`: a word Hindi and Marathi share is not marked as Hindi on the
+   * Marathi page (#1052). Digits of another script standing alone get no
+   * language: a numeral script names no one language.
    */
   quoted?: Array<{ lang: string; words: string[]; notOn?: Locale[] }>;
 }
@@ -907,7 +908,6 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'inflation-years-own-digits',
-        quoted: [{ lang: 'hi', words: ['१०'], notOn: ['mr'] }],
         text: {
           en: 'In the inflation calculator, the years box now reads Devanagari digits too, like every other box in the free tools: type १० and it counts ten years. Before, that box would not take them at all.',
           hi: 'महँगाई कैलकुलेटर में सालों वाला बॉक्स भी अब देवनागरी अंक पढ़ लेता है, जैसे मुफ़्त टूल के बाकी सभी बॉक्स पढ़ते हैं: १० लिखें तो यह दस साल गिनता है। पहले यह बॉक्स इन अंकों को लेता ही नहीं था।',
@@ -1466,11 +1466,6 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'tools-read-other-digits',
-        quoted: [
-          { lang: 'hi', words: ['१२३'], notOn: ['mr'] },
-          { lang: 'ar', words: ['١٢٣'] },
-          { lang: 'fa', words: ['۱۲۳'] },
-        ],
         text: {
           en: 'The free tools now read numbers typed with Devanagari (१२३), Eastern Arabic (١٢٣) or Persian (۱۲۳) digits. If your keyboard writes १२३, the tools take it as 123 and no longer ask you for a number.',
           hi: 'मुफ़्त टूल अब देवनागरी (१२३), पूर्वी अरबी (١٢٣) या फ़ारसी (۱۲۳) अंकों में लिखी संख्याएँ भी पढ़ लेते हैं। अगर आपका कीबोर्ड १२३ लिखता है, तो टूल उसे 123 मानते हैं और अब संख्या भरने को नहीं कहते।',
