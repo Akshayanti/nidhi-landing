@@ -217,7 +217,7 @@ export const en = {
 
   about: {
     meta: {
-      title: 'About nidhi: Personal Finance for a Whole Working Life | nidhi',
+      title: 'About nidhi: Personal Finance Explained | nidhi',
       description:
         'Who writes nidhi, what its personal finance lessons cover, and how each one is researched, sourced and corrected.',
     },
