@@ -170,8 +170,8 @@ export const en = {
     /** One answer covers this site and the planner: the choice is shared between them. */
     planner: 'Your answer also applies in the planner at app.nidhi.today, unless your browser blocks cookies. There, a yes links usage events to your account, so I can see where people get stuck. I never record your screen.',
     privacyLink: 'See what I collect →',
-    decline: 'No thanks',
-    accept: 'Sure, that’s fine',
+    decline: 'No',
+    accept: 'Yes',
   },
 
   theme: {
@@ -874,7 +874,7 @@ export const en = {
     /** The bold line that opens a list. The component supplies the `<strong>`. */
     lead: {
       always: 'Always, to keep the site working and improving:',
-      withConsent: 'Only if you click “Sure, that’s fine” on the cookie banner:',
+      withConsent: 'Only if you click “Yes” on the cookie banner:',
       newsletter: 'If you subscribe to the blog newsletter:',
       waitlist: 'If you join the planner waitlist:',
       volunteers: 'If you volunteer to help translate the site:',

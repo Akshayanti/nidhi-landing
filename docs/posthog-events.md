@@ -258,8 +258,8 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 | `data-attr` value | Element |
 |---|---|
 | `cookie-privacy-link` | Privacy policy link in consent banner |
-| `cookie-decline` | "No thanks" button |
-| `cookie-accept` | "Sure, that's fine" button |
+| `cookie-decline` | "No" button |
+| `cookie-accept` | "Yes" button |
 
 ### Home page (`src/pages/index.astro`)
 
