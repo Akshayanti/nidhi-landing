@@ -177,7 +177,7 @@ const faqSchema = {
             after it. Both come before the lead, so a long translated lead
             never pushes them down the first screen. */}
         <p class="hero-actions">
-          <a class="btn btn--primary btn--hero hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" {...lessonLang}>{blogIndex.island.readLesson1}</a>
+          <a class="btn btn--primary btn--hero hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" data-hero-start data-continue={blogIndex.island.continueReading} data-continue-href={localizedPath(locale, '/blog/')} {...lessonLang}>{blogIndex.island.readLesson1}</a>
           <a class="btn btn--outline hero-planner" href="#signup" data-attr="home-hero-planner">{home.hero.plannerLink}&nbsp;<span aria-hidden="true">&darr;</span></a>
         </p>
         <p class="hero-lead">{home.hero.lead}</p>
@@ -257,10 +257,6 @@ const faqSchema = {
           {home.lessons.body} <a class="inline-link" href={href('/blog/find/')} data-attr="home-lesson-finder">{home.lessons.finderLink}</a>
         </p>
       </div>
-
-      {/* Every line below opens an English lesson: the routes are named in
-          the page's language, the lessons they open are not. */}
-      <LessonsInEnglish locale={locale} />
 
       {/* One line per route. Each opens the first lesson this browser has not
           read yet. Inclusive Finances, a collection beside the levels, is the
@@ -392,16 +388,12 @@ const faqSchema = {
           <p class="note-links">
             <span>{home.note.trustLine}</span>{' '}
             <a href={href('/about/')} data-attr="home-cta-about">{footer.links.about}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/beliefs/')} data-attr="home-cta-beliefs">{footer.links.beliefs}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/editorial-policy/')} data-attr="home-editorial-policy">{footer.links.editorialPolicy}</a>
-            <span aria-hidden="true"> · </span>
             <a href={href('/privacy/')} data-attr="home-privacy">{footer.links.privacy}</a>
           </p>
         </figure>
       <div class="help-card">
-        <p class="eyebrow help-eyebrow">{home.helpCard.eyebrow}</p>
         <h2 class="help-heading" id="help-heading">{home.helpCard.heading}</h2>
         <p class="help-body">{home.helpCard.body}</p>
         <a class="help-link" href={href('/volunteers/')} data-attr="home-help-volunteer" aria-describedby="help-heading">{home.helpCard.link}&nbsp;<span aria-hidden="true">&rarr;</span></a>
@@ -462,6 +454,14 @@ const faqSchema = {
   // Each route line leads to the first lesson on its route this browser has
   // not read yet, from the same local key.
   const read = readSlugs();
+  // Someone who has read a lesson is not told to read the first one: the main
+  // button leads to the learning path, which opens at their next lesson.
+  const start = document.querySelector<HTMLAnchorElement>('[data-hero-start]');
+  if (start && read.length > 0) {
+    start.href = start.dataset.continueHref || '/blog/';
+    start.textContent = start.dataset.continue || '';
+    start.removeAttribute('hreflang');
+  }
   document.querySelectorAll<HTMLAnchorElement>('[data-start-route]').forEach((door) => {
     try {
       const route = JSON.parse(door.dataset.startRoute || '[]') as LessonLink[];
@@ -561,7 +561,7 @@ const faqSchema = {
   h2 {
     font-family: var(--font-heading);
     font-size: clamp(1.6rem, 2.2vw + 0.6rem, 2.3rem);
-    line-height: 1.15;
+    line-height: 1.25;
     color: var(--color-deep-blue);
     margin: 0 0 12px;
     font-weight: 700;
@@ -595,6 +595,13 @@ const faqSchema = {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  .note-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+  .note-links > span { flex-basis: 100%; }
 
   .section-foot { margin: 24px 0 0; font-size: var(--text-ui); }
 
@@ -1030,7 +1037,6 @@ const faqSchema = {
     max-width: 34em;
     font-family: var(--font-personal);
     font-size: var(--text-lg);
-    font-style: italic;
     line-height: 1.5;
     color: var(--color-text-primary);
     /* The opening quote mark hangs in the margin, inside the paragraph's own
@@ -1043,7 +1049,7 @@ const faqSchema = {
   }
 
   /* No faked italics or Latin serif for Devanagari, once the note is translated. */
-  .note-say:is(:lang(hi), :lang(mr)) p { font-family: var(--font-body); font-style: normal; text-indent: 0; margin-inline-start: 0; padding-inline-start: 0; }
+  .note-say:is(:lang(hi), :lang(mr)) p { font-family: var(--font-body); text-indent: 0; margin-inline-start: 0; padding-inline-start: 0; }
 
   .note-by {
     font-family: var(--font-personal);
@@ -1069,10 +1075,6 @@ const faqSchema = {
     border: 1px solid var(--color-border);
     border-radius: 10px;
     background: var(--color-bg-white);
-  }
-
-  .help-eyebrow {
-    margin: 0;
   }
 
   .help-heading {

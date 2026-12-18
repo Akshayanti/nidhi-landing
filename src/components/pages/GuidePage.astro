@@ -249,7 +249,7 @@ const breadcrumbSchema = {
   }
   .guide-meta { display: flex; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 var(--space-2); }
   .guide-correction { font-size: var(--text-small); padding: var(--space-2) var(--space-3); border-inline-start: 3px solid var(--color-deep-blue); background: var(--color-border-light); }
-  .guide-title { font-size: var(--title-page); line-height: var(--leading-tight); color: var(--color-deep-blue); letter-spacing: -0.02em; margin: 0 0 var(--space-2); }
+  .guide-title { font-size: var(--title-page); line-height: var(--leading-tight); color: var(--color-deep-blue); margin: 0 0 var(--space-2); }
   .guide-outcome { color: var(--color-text-secondary); margin: 0 0 var(--space-5); }
   /* Calm by design (council, Nov 10 2026): headings and labels in text colour,
      blue only for links, two surfaces only (the short answer and the stop). */
@@ -266,7 +266,7 @@ const breadcrumbSchema = {
   .guide-answer .guide-label { color: var(--color-teal-text); }
   .guide-answer {
     background: color-mix(in srgb, var(--color-teal) 9%, var(--color-bg-white));
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: var(--space-4) var(--space-5);
     margin-bottom: var(--space-4);
     font-size: var(--text-prose);
@@ -281,7 +281,7 @@ const breadcrumbSchema = {
   .guide-protect {
     border: 1px solid var(--color-border);
     border-inline-start: 4px solid var(--color-warning);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: var(--space-4) var(--space-5);
     margin-bottom: var(--space-5);
     background: var(--color-bg-white);
@@ -298,7 +298,7 @@ const breadcrumbSchema = {
   .guide-needs p { margin: 0; }
   .guide-time { margin-top: var(--space-2) !important; font-size: var(--text-small); color: var(--color-text-secondary); }
 
-  .guide-steps h2, .guide-stop h2, .guide-depends h2, .guide-deeper h2, .guide-template h2 { font-size: var(--text-lg); color: var(--color-deep-blue); margin: var(--space-8) 0 var(--space-3); }
+  .guide-steps h2, .guide-stop h2, .guide-depends h2, .guide-deeper h2, .guide-template h2 { font-size: var(--text-lg); color: var(--color-deep-blue); margin: var(--space-10) 0 var(--space-4); }
   .guide-step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
   .guide-step { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-3); overflow-wrap: anywhere; }
   .guide-step-n {
@@ -309,7 +309,7 @@ const breadcrumbSchema = {
   .guide-step-action { font-size: var(--text-prose); margin: 0.2rem 0 var(--space-1); }
   .guide-step p { margin: 0 0 var(--space-2); line-height: 1.6; }
   .guide-step-example, .guide-step-caution { font-size: var(--text-ui); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
-  .guide-step-example { border-inline-start: 3px solid var(--color-border); border-radius: 0; }
+  .guide-step-example { border-radius: 0; }
   /* Its amounts are one unit each, fitted to the line (AmountText, .amt). */
   .guide-step-example { container-type: inline-size; --amt-k: 0.57; }
   .guide-step-caution { border-inline-start: 3px solid var(--color-warning); border-radius: 0; }
@@ -318,14 +318,14 @@ const breadcrumbSchema = {
   .guide-stop {
     margin-top: var(--space-8);
     padding: var(--space-4) var(--space-5);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--color-border-light);
   }
   .guide-stop h2 { margin: 0 0 var(--space-2) !important; font-size: var(--text-lead) !important; color: var(--color-text-primary); }
   .guide-stop p { margin: 0; }
 
   .guide-template-note { font-size: var(--text-small); color: var(--color-text-secondary); }
-  .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-small); min-height: 36px; padding: 2px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
+  .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-ui); min-height: 44px; padding: 2px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
   .guide-template-wrap { overflow-x: auto; }
   .guide-template-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
   /* A header word stays whole at large text; the sheet's box scrolls instead (as .gv-table does). */
@@ -347,8 +347,9 @@ const breadcrumbSchema = {
   .guide-ref-pub { font-size: var(--text-small); color: var(--color-text-muted); }
   .guide-sources { margin-top: var(--space-3); font-size: var(--text-small); }
   .guide-note { margin-top: var(--space-8); font-size: var(--text-small); color: var(--color-text-muted); }
-  .guide-others { margin-top: var(--space-6); }
-  .guide-others ul { padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }
+  .guide-others { margin-top: var(--space-10); }
+  .guide-others ul { padding-inline-start: 1.2em; margin: var(--space-2) 0; }
+  .guide-others a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide-print-foot { display: none; }
   .guide-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

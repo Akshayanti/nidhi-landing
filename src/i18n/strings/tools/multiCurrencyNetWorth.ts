@@ -91,7 +91,6 @@ export const multiCurrencyNetWorthEn = {
       freeTools: 'Free tools',
       this: 'Net worth calculator',
     },
-    eyebrow: 'Free tools',
     title: 'Net worth calculator, in one currency or several',
     /**
      * One string rather than a fragment per sentence: the lead is a paragraph of
@@ -301,7 +300,9 @@ export const multiCurrencyNetWorthEn = {
       shareUrlAria: 'Shareable link URL',
     },
     rates: {
-      errorBefore: 'Exchange rates unavailable, showing raw amounts without conversion.',
+      errorBefore: 'The exchange rates could not be loaded, so each currency is shown on its own, without a total.',
+      /** Beside it while nothing can be shared. */
+      shareOff: 'You can share once the rates load.',
       retry: 'Retry',
       loading: 'Loading exchange rates…',
       partial:
@@ -332,7 +333,7 @@ export const multiCurrencyNetWorthEn = {
       colCurrency: 'Currency',
       colType: 'Type',
       colActions: 'Actions',
-      addAsset: '+ Add asset',
+      addAsset: '+ Add a row',
       /** The row that unfolds the two CSV buttons. */
       csvFold: 'Import or save rows',
       uploadCsv: 'Upload CSV',
@@ -588,7 +589,6 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'शुद्ध संपत्ति कैलकुलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'शुद्ध संपत्ति (Net\u00A0Worth) कैलकुलेटर, एक मुद्रा में या कई में',
     lead:
       "जो आपके पास है और जो आप पर बकाया है, उसे 38 में से किसी भी मुद्रा में दर्ज करें, और अपनी शुद्ध संपत्ति उस मुद्रा में देखें जिसमें आप खर्च करते हैं। आप जो लिखते हैं, वह आपके ब्राउज़र में ही रहता है।",
@@ -779,7 +779,8 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       shareUrlAria: 'शेयर करने योग्य लिंक',
     },
     rates: {
-      errorBefore: 'विनिमय दरें उपलब्ध नहीं हैं, इसलिए रकमें अपनी मूल मुद्रा में, बिना बदले दिखाई जा रही हैं।',
+      errorBefore: 'विनिमय दरें लोड नहीं हो सकीं, इसलिए हर मुद्रा अलग से दिखाई गई है, कुल जोड़ के बिना।',
+      shareOff: 'दरें लोड होने पर आप शेयर कर सकेंगे।',
       retry: 'फिर कोशिश करें',
       loading: 'विनिमय दरें लाई जा रही हैं…',
       partial:
@@ -808,7 +809,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       colCurrency: 'मुद्रा',
       colType: 'क़िस्म',
       colActions: 'क्रियाएँ',
-      addAsset: '+ संपत्ति जोड़ें',
+      addAsset: '+ पंक्ति जोड़ें',
       /** The row that unfolds the two CSV buttons. */
       csvFold: 'पंक्तियाँ इंपोर्ट या सेव करें',
       uploadCsv: 'CSV अपलोड करें',
@@ -1031,7 +1032,6 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Calculadora de patrimonio neto',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Calculadora de patrimonio neto, en una moneda o en varias',
     lead:
       "Añade lo que tienes y lo que debes, en cualquiera de 38 monedas, y consulta tu patrimonio neto en la moneda en la que gastas. Lo que escribes se queda en tu navegador.",
@@ -1224,7 +1224,8 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       shareUrlAria: 'URL del enlace para compartir',
     },
     rates: {
-      errorBefore: 'Tipos de cambio no disponibles: se muestran las cantidades originales sin convertir.',
+      errorBefore: 'No se han podido cargar los tipos de cambio, así que cada moneda se muestra por separado, sin un total.',
+      shareOff: 'Podrás compartir cuando se carguen.',
       retry: 'Reintentar',
       loading: 'Cargando tipos de cambio…',
       partial:
@@ -1253,7 +1254,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       colCurrency: 'Moneda',
       colType: 'Tipo',
       colActions: 'Acciones',
-      addAsset: '+ Añadir activo',
+      addAsset: '+ Añadir una fila',
       /** The row that unfolds the two CSV buttons. */
       csvFold: 'Importar o guardar filas',
       uploadCsv: 'Subir CSV',
@@ -1485,7 +1486,6 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Kalkulačka čistého jmění',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Kalkulačka čistého jmění, v jedné měně i ve více',
     lead:
       "Zadejte, co vlastníte a co dlužíte, v kterékoli z 38 měn, a uvidíte své čisté jmění v měně, ve které utrácíte. Co napíšete, zůstává ve vašem prohlížeči.",
@@ -1677,7 +1677,8 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       shareUrlAria: 'Adresa odkazu ke sdílení',
     },
     rates: {
-      errorBefore: 'Směnné kurzy nejsou k dispozici, částky se zobrazují bez převodu.',
+      errorBefore: 'Směnné kurzy se nepodařilo načíst, proto je každá měna uvedená zvlášť, bez celkového součtu.',
+      shareOff: 'Sdílet půjde, až se kurzy načtou.',
       retry: 'Zkusit znovu',
       loading: 'Načítání směnných kurzů…',
       partial:
@@ -1706,7 +1707,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       colCurrency: 'Měna',
       colType: 'Typ',
       colActions: 'Akce',
-      addAsset: '+ Přidat aktivum',
+      addAsset: '+ Přidat řádek',
       /** The row that unfolds the two CSV buttons. */
       csvFold: 'Nahrát nebo uložit řádky',
       uploadCsv: 'Nahrát CSV',
@@ -1925,7 +1926,6 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       freeTools: 'मोफत साधने',
       this: 'निव्वळ संपत्ती कॅल्क्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'निव्वळ संपत्ती (Net Worth) कॅल्क्युलेटर, एका किंवा अनेक चलनांमध्ये',
     lead: "तुमच्याकडे काय आहे आणि तुमची देणी काय आहेत ते 38 पैकी कोणत्याही चलनात भरा, आणि तुम्ही ज्या चलनात खर्च करता त्यात तुमची निव्वळ संपत्ती पाहा. तुम्ही जे लिहिता ते तुमच्या ब्राउझरमध्येच राहते.",
     useCases: [
@@ -2090,7 +2090,8 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       shareUrlAria: 'शेअर करता येणाऱ्या लिंकचा URL',
     },
     rates: {
-      errorBefore: 'विनिमय दर उपलब्ध नाहीत; रकमा न बदलता जशाच्या तशा दाखवल्या जात आहेत.',
+      errorBefore: 'विनिमय दर लोड होऊ शकले नाहीत, त्यामुळे प्रत्येक चलन स्वतंत्रपणे दाखवले आहे, एकूण रकमेशिवाय.',
+      shareOff: 'दर लोड झाल्यावर तुम्ही शेअर करू शकाल.',
       retry: 'पुन्हा प्रयत्न करा',
       loading: 'विनिमय दर लोड होत आहेत…',
       partial: 'एक किंवा अधिक चलनांचे चालू दर मिळाले नाहीत, त्यामुळे ती खालील एकूण रकमेतून वगळली आहेत. त्यांच्या मूळ चलनातील रकमा प्रत्येक चलनाच्या कार्डवर दाखवल्या आहेत.',
@@ -2117,7 +2118,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       colCurrency: 'चलन',
       colType: 'प्रकार',
       colActions: 'क्रिया',
-      addAsset: '+ मालमत्ता जोडा',
+      addAsset: '+ ओळ जोडा',
       /** The row that unfolds the two CSV buttons. */
       csvFold: 'ओळी इंपोर्ट किंवा सेव्ह करा',
       uploadCsv: 'CSV अपलोड करा',

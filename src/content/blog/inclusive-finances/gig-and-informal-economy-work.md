@@ -115,17 +115,17 @@ A year of freelance income, with 25% set aside for tax (illustrative; the right 
 
 | Month | Income | Tax aside | Left after tax | Salary | Holding account change | Running balance |
 |---|---|---|---|---|---|---|
-| Jan | €1,800 | €450 | €1,350 | €2,000 | -€650 | -€650 |
+| Jan | €1,800 | €450 | €1,350 | €2,000 | −⁠€650 | −⁠€650 |
 | Feb | €4,200 | €1,050 | €3,150 | €2,000 | +€1,150 | €500 |
-| Mar | €900 | €225 | €675 | €2,000 | -€1,325 | -€825 |
-| Apr | €3,600 | €900 | €2,700 | €2,000 | +€700 | -€125 |
-| May | €2,700 | €675 | €2,025 | €2,000 | +€25 | -€100 |
+| Mar | €900 | €225 | €675 | €2,000 | −⁠€1,325 | −⁠€825 |
+| Apr | €3,600 | €900 | €2,700 | €2,000 | +€700 | −⁠€125 |
+| May | €2,700 | €675 | €2,025 | €2,000 | +€25 | −⁠€100 |
 | Jun | €5,100 | €1,275 | €3,825 | €2,000 | +€1,825 | €1,725 |
-| Jul | €1,200 | €300 | €900 | €2,000 | -€1,100 | €625 |
+| Jul | €1,200 | €300 | €900 | €2,000 | −⁠€1,100 | €625 |
 | Aug | €3,300 | €825 | €2,475 | €2,000 | +€475 | €1,100 |
-| Sep | €2,400 | €600 | €1,800 | €2,000 | -€200 | €900 |
+| Sep | €2,400 | €600 | €1,800 | €2,000 | −⁠€200 | €900 |
 | Oct | €4,500 | €1,125 | €3,375 | €2,000 | +€1,375 | €2,275 |
-| Nov | €600 | €150 | €450 | €2,000 | -€1,550 | €725 |
+| Nov | €600 | €150 | €450 | €2,000 | −⁠€1,550 | €725 |
 | Dec | €3,900 | €975 | €2,925 | €2,000 | +€925 | €1,650 |
 
 Income was €34,200 and €8,550 went to tax, leaving an average of about €2,140 a month, so a €2,000 salary was sustainable. The running balance bottomed out at -€825 in March, so a starting buffer of one month's salary would have covered the year comfortably. The year ended €1,650 ahead, which can fund the leave fund, a retirement contribution or a slightly higher salary next year. Income that swung between €600 and €5,100 became a flat €2,000 a month.
@@ -179,7 +179,7 @@ Income was €34,200 and €8,550 went to tax, leaving an average of about €2,
   <text class="fig-eyebrow" x="492.5" y="298" text-anchor="middle">What you pay yourself</text>
   <text class="fig-tick" x="300" y="322" text-anchor="middle" style="font-style: italic;">Illustrative · tax leaves before the salary is paid</text>
 </svg>
-<figcaption>Every payment lands in one account; the same salary leaves it on the same day each month. The account's balance does the swinging, so the household budget does not have to.</figcaption>
+<figcaption>Every payment lands in one account; the same salary leaves it on the same day each month. The account’s balance does the swinging, so the household budget does not have to.</figcaption>
 </figure>
 
 A common way to set the salary is below the after-tax average, not at it: around 90% of it with a year of history, or the weakest realistic month without one, raised later. Raising a salary is pleasant; cutting one after spending has grown is not.

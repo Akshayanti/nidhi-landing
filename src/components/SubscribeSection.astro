@@ -301,6 +301,12 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     var endpoint = form.getAttribute('data-endpoint') || '';
     var button = form.querySelector('button[type="submit"]');
     var input = form.querySelector('input[type="email"]');
+    if (input) {
+      input.addEventListener('input', function () {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      });
+    }
     var confirmEl = section && section.querySelector('[data-confirm]');
     var confirmEmail = confirmEl && confirmEl.querySelector('[data-confirm-email]');
     var yesBtn = confirmEl && confirmEl.querySelector('[data-confirm-yes]');
@@ -562,7 +568,12 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
           if (outcome === 'invalid_email') {
             // Back to the field, so the address can be corrected.
             closeConfirm();
-            if (input) { try { input.focus(); } catch (_) {} }
+            if (input) {
+              // The message belongs to this box: said with it, and the box marked.
+              input.setAttribute('aria-invalid', 'true');
+              input.setAttribute('aria-describedby', statusId);
+              try { input.focus(); } catch (_) {}
+            }
           } else if (yesBtn) {
             yesBtn.removeAttribute('aria-disabled');
             yesBtn.textContent = msg.confirmYes;
@@ -721,7 +732,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe--full .subscribe-box {
     background: var(--subscribe-tint);
     border: 1px solid var(--color-link-edge);
-    border-inline-start: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-lg);
     padding: var(--space-6) var(--space-5);
     text-align: center;
@@ -750,7 +760,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     padding: var(--space-5);
     background: var(--subscribe-tint);
     border: 1px solid var(--color-link-edge);
-    border-inline-start: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-lg);
   }
   /* Email field and button on one row, like the homepage signup. */

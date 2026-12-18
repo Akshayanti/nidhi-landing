@@ -177,7 +177,7 @@ If a payout has already happened anywhere, the urgent questions are whether the 
 </details>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: the old provider's form says "pay the balance to me, then I will deposit it with my new pension". Is that the same as a transfer?</summary>
+<summary class="disclosure">Quick check: the old provider’s form says “pay the balance to me, then I will deposit it with my new pension”. Is that the same as a transfer?</summary>
 
 No. In many systems the money stops being pension money the moment it is paid to you, and tax, penalties or a short deadline can follow. A direct transfer, provider to provider, avoids that.
 

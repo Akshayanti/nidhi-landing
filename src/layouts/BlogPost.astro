@@ -5,7 +5,6 @@ import BaseLayout from './BaseLayout.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import type { CollectionEntry } from 'astro:content';
 import SubscribeSection from '../components/SubscribeSection.astro';
-import WaitlistSection from '../components/WaitlistSection.astro';
 import { LADDER_LEVELS } from '../utils/home/startingPoints';
 import LocalRules from '../components/LocalRules.astro';
 import type { LocalRuleArea } from '../utils/localRules';
@@ -72,6 +71,8 @@ const { title, seoTitle, description, tldr, pubDate, updatedDate, corrections = 
 // Ladder levels only: an Inclusive Finances guide is not a step in a series.
 const levelLabel = (LADDER_LEVELS as readonly string[]).includes(level) ? dict(DEFAULT_LOCALE).learn.levels[level] : undefined;
 const relatedToolId = relatedTool?.url.split('/').filter(Boolean).pop();
+// The level is named above the title, so it is not listed again as a topic.
+const topicTags = tags.filter((t) => t !== level);
 const faqIndexLabel = faq && faq.length > 0
   ? (faq.length === 1 ? 'Answer to 1 common question' : `Answers to ${faq.length} common questions`)
   : null;
@@ -85,6 +86,8 @@ const indexItems = takeaways.length > 0 && takeaways.every((t) => typeof t !== '
   : [];
 
 const dateStr = formatEnglishDate(pubDate);
+// Each day a correction was made, once, oldest first.
+const correctedOn = [...new Set(corrections.map((c) => c.date.getTime()))].sort((a, b) => a - b).map((t) => new Date(t));
 // Surface "Updated <date>" only when the updated date is meaningfully later
 // than the publish date (more than seven days). This avoids noisy "updated"
 // labels for fixes made within the publication window, while letting genuine
@@ -243,13 +246,15 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             </span>
           )}
         </div>
-        {/* Shown, not swapped in quietly: what was wrong and what the lesson says now. */}
-        {corrections.map((c) => (
-          <p class="post-correction">
-            <strong>Corrected on <time datetime={c.date.toISOString()}>{formatEnglishDate(c.date)}</time>:</strong> {c.note}
-          </p>
-        ))}
         <h1 class="post-title">{title}</h1>
+        {/* Shown, not swapped in quietly: one line under the title, and what was
+            wrong and what the lesson says now behind it. */}
+        {corrections.length > 0 && (
+          <details class="post-corrections">
+            <summary class="disclosure"><span>Corrected on {correctedOn.map((d, i) => <Fragment>{i > 0 && (i === correctedOn.length - 1 ? ' and ' : ', ')}<time datetime={d.toISOString()}>{formatEnglishDate(d)}</time></Fragment>)}</span></summary>
+            {corrections.map((c) => <p>{corrections.length > 1 && <strong>{formatEnglishDate(c.date)}: </strong>}{c.note}</p>)}
+          </details>
+        )}
         <div class="post-tldr">
           <span class="tldr-label">Summary</span>
           <ul class="post-tldr-list">{tldr.map((bullet) => <li>{bullet}</li>)}</ul>
@@ -314,13 +319,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             </details>
           </section>
         )}
-        {tags.length > 0 && (
-          <div class="post-tags">
-            {tags.map((tag) => (
-              <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
-            ))}
-          </div>
-        )}
       </header>
 
       {regulatoryNote === 'caution' && (
@@ -365,7 +363,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                 var words = rows[r].cells[c].textContent.trim();
                 if (!words) continue;
                 filled++;
-                if (/\d/.test(words) && /^[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?$/.test(words)) figures++;
+                if (/\d/.test(words) && /^(?:(?:about|around|roughly|over|under|up to) )?[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?(?:\s?(?:to|[-\u2013])\s?[-+\u2212~\u2248]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3})?$/.test(words)) figures++;
               }
               // Rows named by a figure ("10" years) keep their column's name on a phone.
               if (c === 0 && figures > filled / 2) table.classList.add('stacks--figures');
@@ -521,18 +519,40 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
         {referentialReading && referentialReading.length > 0 && (
           <section class="suggested-reading">
-            <h2 class="suggested-reading-title">Suggested Reading</h2>
+            <h2 class="suggested-reading-title">Suggested reading</h2>
             <ul class="suggested-reading-list">
               {referentialReading.map((ref) => (
                 <li>
                   {/* The word joiner keeps the arrow on the title's last line. */}
                   <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}&#x2060;<span class="ref-external" aria-hidden="true">↗</span><span class="ref-new-tab"> (opens in a new tab)</span></a>
                   {ref.author && <span class="ref-author"> by {ref.author}</span>}
-                  <span class="ref-type">{ref.type}</span>
+                  <span class="ref-type">{/wikipedia\.org\//.test(ref.url) ? 'reference' : ref.type}</span>
                 </li>
               ))}
             </ul>
           </section>
+        )}
+
+        {/*
+          One next step (owner, Dec 17 2026): the next lesson is the main
+          button. It comes after the lesson's own material, the questions and
+          the suggested reading (owner, Dec 18 2026), and before the rest.
+        */}
+        {(prevSlug || nextSlug || seriesPosition) && (
+          <nav class="post-next" aria-label="Next and previous lesson">
+            {nextSlug && nextTitle && (
+              <a class="btn btn--primary post-next-main" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">Next lesson: {nextTitle}</a>
+            )}
+            {seriesPosition && levelLabel && (
+              <p class="post-next-place">
+                This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
+                <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
+              </p>
+            )}
+            {prevSlug && prevTitle && (
+              <p class="post-next-place">Previous lesson: <a href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">{prevTitle}</a></p>
+            )}
+          </nav>
         )}
 
         <div class="disclaimer">
@@ -545,30 +565,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         <p class="lesson-print-foot">
           {title}. From nidhi.today/blog/{slug}/. Published {dateStr}.{changedSince && ` Updated ${formatEnglishDate(changedSince)}.`} <span data-print-saved></span> Lessons can change: the latest version and any corrections are at this address.
         </p>
-
-        {seriesPosition && levelLabel && (
-          <p class="post-series-foot">
-            You are on lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
-            <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
-          </p>
-        )}
-
-        {(prevSlug || nextSlug) && (
-          <nav class="post-nav" aria-label="Adjacent posts">
-            {prevSlug && prevTitle && (
-              <a class="post-nav-link post-nav-prev" href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">
-                <span class="post-nav-direction">Previous</span>
-                <span class="post-nav-title">{prevTitle}</span>
-              </a>
-            )}
-            {nextSlug && nextTitle && (
-              <a class="post-nav-link post-nav-next" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">
-                <span class="post-nav-direction">Next</span>
-                <span class="post-nav-title">{nextTitle}</span>
-              </a>
-            )}
-          </nav>
-        )}
 
         {relatedPosts.length > 0 && (
           <aside class="post-related" aria-labelledby="post-related-h">
@@ -588,10 +584,14 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           </aside>
         )}
 
-        {/* The planner waitlist, the same box as the home page and the tools. Lessons are English. */}
-        <div class="post-waitlist">
-          <WaitlistSection locale={DEFAULT_LOCALE} />
-        </div>
+        {topicTags.length > 0 && (
+          <p class="post-tags">
+            Topics:
+            {topicTags.map((tag) => (
+              <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
+            ))}
+          </p>
+        )}
 
         <SubscribeSection variant="full" />
       </div>
@@ -668,14 +668,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   /* The way to the Hindi learning path, in the same row as the lesson's other
      meta. Sized and coloured like the series link beside it. */
-  .post-series-foot {
-    margin-top: var(--space-10);
-    margin-bottom: 0;
-    font-size: var(--text-small);
-    color: var(--color-text-secondary);
-  }
-
-  .post-series-foot + .post-nav { margin-top: var(--space-4); }
 
   .post-reading-time {
     font-size: var(--text-caption);
@@ -706,19 +698,30 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-muted);
   }
 
-  .post-correction {
-    margin: var(--space-3) 0 0;
-    padding: 0.6rem 0.85rem;
+  .post-corrections {
+    margin: 0 0 var(--space-4);
     font-size: var(--text-small);
     line-height: 1.5;
     color: var(--color-text-secondary);
-    background: var(--color-bg);
-    border-inline-start: 3px solid var(--color-teal);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
 
-  .post-correction strong {
+  .post-corrections summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
     color: var(--color-text-primary);
+  }
+
+  .post-corrections p {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-2);
+  }
+
+  /* On paper the notes are always written out. */
+  @media print {
+    .post-corrections::details-content { content-visibility: visible; block-size: auto; }
   }
 
   /* Updated label sits next to the publish date when the post has a
@@ -740,12 +743,11 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-size: var(--title-page);
     color: var(--color-deep-blue);
     margin-bottom: var(--space-4);
-    letter-spacing: -0.02em;
   }
 
   .post-tldr {
     background: var(--color-border-light);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: var(--space-3) var(--space-5);
     margin-bottom: var(--space-4);
   }
@@ -854,8 +856,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-4) var(--space-4) var(--space-3);
     background: var(--color-bg-white);
     border: 1px solid var(--color-link-edge);
-    border-left: 4px solid var(--color-deep-blue);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     box-shadow: 0 1px 3px color-mix(in srgb, var(--color-deep-blue) 12%, transparent);
   }
 
@@ -1003,8 +1004,12 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-tags {
     display: flex;
+    align-items: center;
     gap: var(--space-2);
     flex-wrap: wrap;
+    margin: var(--space-8) 0 0;
+    font-size: var(--text-small);
+    color: var(--color-text-secondary);
   }
 
   .post-tag {
@@ -1042,8 +1047,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-5) var(--space-6);
     background: var(--color-bg);
     border: 1px solid var(--color-border-light);
-    border-left: 4px solid var(--color-teal);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
 
 
@@ -1248,55 +1252,29 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-muted);
   }
 
-  /* Post navigation */
-  .post-nav {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-top: var(--space-10);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border-light);
+  /* The next step, after the suggested reading */
+  .post-next {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    margin: var(--space-8) 0;
   }
 
-  .post-nav-link {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-decoration: none;
-    max-width: 45%;
-    transition: color var(--motion-standard) var(--motion-ease);
+  .post-next-main {
+    max-width: 100%;
+    text-align: start;
+    text-wrap: balance;
   }
 
-  .post-nav-next {
-    text-align: right;
-    margin-left: auto;
-  }
-
-  .post-nav-direction {
-    font-family: var(--font-heading);
-    font-size: var(--text-caption);
-    color: var(--color-text-muted);
-  }
-
-  .post-nav-title {
-    font-weight: 500;
+  .post-next-place {
+    margin: 0;
     font-size: var(--text-small);
-    color: var(--color-deep-blue);
-    line-height: 1.35;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
   }
 
-  .post-nav-link:hover .post-nav-title {
-    color: var(--color-teal-text);
-  }
-
-  @media (max-width: 480px) {
-    .post-nav { flex-direction: column; gap: var(--space-3); }
-    .post-nav-link { max-width: 100%; }
-    .post-nav-next { text-align: left; }
-  }
-
-  /* "Keep reading" block. Sits between the prev/next pager and the
-     subscribe CTA. Card visuals mirror the related-reads pattern on the
+  /* "Keep reading" block. Sits between the share buttons and the
+     newsletter form. Card visuals mirror the related-reads pattern on the
      multi-currency tool and the new tag hub page so the affordance reads
      consistently across the site. */
   .post-related {
@@ -1330,7 +1308,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding: var(--space-4) 40px var(--space-4) var(--space-4);
     background: var(--color-bg);
     border: 1px solid var(--color-link-edge);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
     transition: border-color var(--motion-standard) var(--motion-ease), transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
@@ -1435,19 +1413,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   /* The hand-off: as "In this lesson" goes under the header, a copy of it
      shrinks into the button's corner, so the eye follows the list to where
      it now lives. Motion only; skipped for reduced motion. */
-  :global(.lesson-index-ghost) {
-    position: fixed;
-    z-index: calc(var(--z-header) - 11);
-    margin: 0;
-    padding: var(--space-3) var(--space-5);
-    overflow: hidden;
-    background: var(--color-bg-white);
-    border: 1px solid var(--color-control-edge);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    transform-origin: top left;
-    pointer-events: none;
-  }
 
 
   @media (min-width: 1200px) {
@@ -1614,8 +1579,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     .reading-progress,
     .post-tags,
     .post-tool,
-    .post-series-foot,
-    .post-nav,
+    .post-next,
     .post-related {
       display: none;
     }
@@ -1642,10 +1606,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     width: 0%;
     transition: width 0.1s linear;
   }
-  /* The planner box as wide as the newsletter panel under it, so the two
-     asks at the end of a lesson line up and differ only in look (owner, Nov
-     29 2026). */
-  .post-waitlist :global(.waitlist-box) { max-width: none; }
 </style>
 
 <script is:inline>
@@ -1693,28 +1653,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
     var shown = false;
     var current = null;
-    // The hand-off plays once a page view, and only if the reader saw the
-    // list before it went: not on a reload or a link that lands mid-lesson.
-    var sawList = false;
-    // Seeing counts only once the reader has acted: a page opened on a
-    // #section link is scrolled there by the browser, past the list, with
-    // the list never read.
-    var readerActed = false;
-    // Checked at the moment of acting too, so a big jump (End, a link in
-    // the list, a fast flick) that clears the list before the next frame
-    // still counts.
-    function onReaderActed() {
-      readerActed = true;
-      var box = covers.getBoundingClientRect();
-      if (box.bottom > (header ? header.getBoundingClientRect().bottom : 0) && box.top < window.innerHeight) sawList = true;
-    }
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(type) {
-      window.addEventListener(type, onReaderActed, { passive: true, once: true });
-    });
-    var handedOff = false;
-    var flying = false;
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     // The first arrival shows the words for six seconds, then the icon.
     var labelledOnce = false;
     function arrive() {
@@ -1725,54 +1663,13 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       setTimeout(function() { button.removeAttribute('data-labelled'); }, 6000);
     }
 
-    function handOff(headerBottom) {
-      var from = covers.getBoundingClientRect();
-      // Land on the labelled pill the button arrives as, not the icon.
-      if (!labelledOnce) button.setAttribute('data-labelled', '');
-      var to = button.getBoundingClientRect();
-      var ghost = covers.cloneNode(true);
-      ghost.removeAttribute('id');
-      ghost.removeAttribute('aria-labelledby');
-      Array.prototype.forEach.call(ghost.querySelectorAll('[id]'), function(el) { el.removeAttribute('id'); });
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.inert = true;
-      Array.prototype.forEach.call(ghost.querySelectorAll('a'), function(a) { a.setAttribute('tabindex', '-1'); });
-      ghost.classList.add('lesson-index-ghost');
-      var height = Math.min(from.height + 24, 160);
-      ghost.style.left = from.left + 'px';
-      ghost.style.top = headerBottom + 'px';
-      ghost.style.width = from.width + 'px';
-      ghost.style.height = height + 'px';
-      document.body.appendChild(ghost);
-      flying = true;
-      var dx = to.left - from.left;
-      var dy = to.top - headerBottom;
-      var anim = ghost.animate([
-        { transform: 'none', opacity: 1, borderRadius: '8px' },
-        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + (to.width / from.width) + ', ' + (to.height / height) + ')', opacity: 0.3, borderRadius: '999px' }
-      ], { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
-      anim.onfinish = anim.oncancel = function() {
-        ghost.remove();
-        flying = false;
-        if (shown) arrive();
-      };
-    }
-
     function update() {
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      var coversBottom = covers.getBoundingClientRect().bottom;
-      if (coversBottom > headerBottom && covers.getBoundingClientRect().top < window.innerHeight && readerActed) sawList = true;
-      var inRange = coversBottom <= headerBottom && end.getBoundingClientRect().bottom > window.innerHeight / 2;
+      var inRange = covers.getBoundingClientRect().bottom <= headerBottom && end.getBoundingClientRect().bottom > window.innerHeight / 2;
       if (inRange !== shown) {
         shown = inRange;
         if (shown) {
-          if (!handedOff && sawList && !calm.matches && typeof covers.animate === 'function') {
-            handedOff = true;
-            handOff(headerBottom);
-          } else if (!flying) {
-            handedOff = true;
-            arrive();
-          }
+          arrive();
         } else {
           button.removeAttribute('data-shown');
         }

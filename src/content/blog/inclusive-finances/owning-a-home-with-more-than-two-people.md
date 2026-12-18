@@ -104,7 +104,7 @@ If someone contributes without being on the title or the loan, a written agreeme
 Married couples who separate have a legal framework for dividing a home. A group of owners has much less of a default framework, so what it writes down matters more. A [co-ownership agreement](#term-co-ownership-agreement) is a contract among the owners, and six clauses do most of the work: contributions, a buy-out formula, non-payment, sale, death and incapacity, and disputes.
 
 <details class="lesson-depth">
-<summary class="disclosure">Six clauses for an owners' agreement</summary>
+<summary class="disclosure">Six clauses for an owners’ agreement</summary>
 
 - **Contributions.** What each person put in, as deposit, improvements and continuing payments. Kai's €60,000 belongs here.
 - **The buy-out formula.** How a leaving owner's share is valued and paid, and how fast: an independent valuation paid for jointly, the average of two valuations, or a formula based on the purchase price and an agreed index, with first refusal for the others before an outsider.

@@ -79,15 +79,15 @@ The psychologist Daniel Kahneman, awarded the 2002 Nobel Prize in economics for 
   <text class="fig-eyebrow" x="205" y="142" text-anchor="middle">System 1</text>
   <text class="fig-label" x="205" y="172" text-anchor="middle">Fast. Automatic.</text>
   <text class="fig-label" x="205" y="196" text-anchor="middle">Emotional.</text>
-  <text class="fig-sublabel" x="205" y="234" text-anchor="middle">"The market is crashing."</text>
-  <text class="fig-sublabel" x="205" y="256" text-anchor="middle">"Sell. Sell now."</text>
+  <text class="fig-sublabel" x="205" y="234" text-anchor="middle">“The market is crashing.”</text>
+  <text class="fig-sublabel" x="205" y="256" text-anchor="middle">“Sell. Sell now.”</text>
   <text class="fig-quote-small" x="205" y="288" text-anchor="middle">Reacts first</text>
   <rect x="380" y="110" width="270" height="190" rx="12" class="fig-fill-blue-soft fig-stroke-blue" />
   <text class="fig-eyebrow" x="515" y="142" text-anchor="middle">System 2</text>
   <text class="fig-label" x="515" y="172" text-anchor="middle">Slow. Deliberate.</text>
   <text class="fig-label" x="515" y="196" text-anchor="middle">Logical.</text>
-  <text class="fig-sublabel" x="515" y="234" text-anchor="middle">"Check the plan first."</text>
-  <text class="fig-sublabel" x="515" y="256" text-anchor="middle">"This is normal volatility."</text>
+  <text class="fig-sublabel" x="515" y="234" text-anchor="middle">“Check the plan first.”</text>
+  <text class="fig-sublabel" x="515" y="256" text-anchor="middle">“This is normal volatility.”</text>
   <text class="fig-quote-small" x="515" y="288" text-anchor="middle">Often arrives later</text>
   <text class="fig-quote-small" x="360" y="346" text-anchor="middle">By the time the slow system explains why, the fast system has often already acted.</text>
 </svg>

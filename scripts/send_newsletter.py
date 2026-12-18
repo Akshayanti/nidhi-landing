@@ -411,7 +411,7 @@ def extract_post(
     for sel in [
         ".toc",
         ".suggested-reading",
-        ".post-nav",
+        ".post-next",
         ".subscribe",
         ".disclaimer",
         ".post-tags",

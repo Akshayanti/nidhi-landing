@@ -5,7 +5,7 @@
  * frontmatter, the same list that renders the lesson's own "Glossary" card,
  * so a definition is written once. Each entry links back to the
  * term in its lesson. A term defined by more than one lesson lists each
- * definition with its lesson, and two lessons that spell a term differently
+ * different definition once, with the lessons that give it, and two lessons that spell a term differently
  * but share its anchor fail the build.
  *
  * Like the topic pages and the hubs, the page's chrome is translated and the
@@ -34,7 +34,7 @@ const posts = (await getCollection('blog'))
   .filter((p) => (isDev || p.data.pubDate <= now) && p.data.glossary?.length)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-type Source = { definition: string; title: string; href: string };
+type Source = { definition: string; lessons: Array<{ title: string; href: string }> };
 const byTerm = new Map<string, { term: string; id: string; oldId?: string; sources: Source[] }>();
 for (const post of posts) {
   for (const { term, definition, anchor } of post.data.glossary ?? []) {
@@ -47,7 +47,11 @@ for (const post of posts) {
     if (entry.term !== term) {
       throw new Error(`Glossary: "${term}" (${post.data.slug}) and "${entry.term}" share the anchor #${id}; use one spelling`);
     }
-    entry.sources.push({ definition, title: post.data.title, href: `${lessonPath(post.data.slug)}#${id}` });
+    const lesson = { title: post.data.title, href: `${lessonPath(post.data.slug)}#${id}` };
+    // The same words in several lessons are shown once, with all of them.
+    const same = entry.sources.find((s) => s.definition.trim() === definition.trim());
+    if (same) same.lessons.push(lesson);
+    else entry.sources.push({ definition, lessons: [lesson] });
     byTerm.set(id, entry);
   }
 }
@@ -111,7 +115,14 @@ const jsonLd = [{
               {x.sources.map((s) => (
                 <dd>
                   <span lang="en">{s.definition}</span>
-                  <a class="glossary-source" href={s.href}>{t.inContext} <span lang="en">{s.title}</span></a>
+                  {s.lessons.length === 1
+                    ? <a class="glossary-source" href={s.lessons[0].href}>{t.inContext} <span lang="en">{s.lessons[0].title}</span></a>
+                    : (
+                      <div class="glossary-sources">
+                        <span>{t.inContext}</span>
+                        <ul>{s.lessons.map((l) => <li><a class="glossary-source" href={l.href} lang="en">{l.title}</a></li>)}</ul>
+                      </div>
+                    )}
                 </dd>
               ))}
             </div>
@@ -177,7 +188,7 @@ const jsonLd = [{
     color: var(--color-deep-blue);
     border-bottom: 1px solid var(--color-border);
     padding-bottom: var(--space-2);
-    margin: var(--space-6) 0 var(--space-4);
+    margin: var(--space-10) 0 var(--space-4);
     scroll-margin-top: 80px;
   }
 
@@ -205,11 +216,19 @@ const jsonLd = [{
   .glossary-entry dd {
     margin: var(--space-1) 0 0;
     line-height: 1.6;
+    max-width: var(--measure);
   }
 
   .glossary-source {
     display: block;
     margin-top: var(--space-1);
     font-size: var(--text-ui);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
+
+  /* One definition given by several lessons: the words once, then the lessons. */
+  .glossary-sources { margin-top: var(--space-1); font-size: var(--text-ui); color: var(--color-text-secondary); }
+  .glossary-sources ul { margin: 0; padding-inline-start: 1.2em; }
+  .glossary-sources .glossary-source { margin-top: 0; }
 </style>

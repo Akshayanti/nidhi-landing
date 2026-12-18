@@ -24,7 +24,7 @@ describe('the header\'s destinations', () => {
       'blog', 'blog-topics', 'blog-glossary', 'learn-editorial',
       'tool-multi-currency-net-worth', 'tool-loan-comparison', 'tool-monte-carlo-simulator',
       'tool-inflation-calculator', 'tool-invest-or-pay-off', 'tool-all',
-      'about', 'beliefs', 'editorial-policy', 'email', 'instagram',
+      'about', 'beliefs', 'editorial-policy', 'changes', 'email', 'instagram',
     ]);
     assert.equal(new Set(links(all).map((l) => l.attr)).size, links(all).length);
   });

@@ -23,9 +23,9 @@ describe('the form and the results while a large run is under way', () => {
       // running: said under the form, the results marked, the buttons waiting and saying why
       await choosePaths('100000');
       assert.equal(status().textContent, 'Running 100.000 paths…');
-      assert.equal(results().className, 'mcs-results mcs-results--busy');
+      assert.equal(one('.mcs-results .mcs-working').textContent, 'Running 100.000 paths…');
       assert.equal(results().getAttribute('aria-busy'), 'true');
-      assert.equal(one('.mcs-quick').className, 'mcs-quick mcs-quick--busy');
+      assert.equal(one('.mcs-quick').textContent, 'Running 100.000 paths…');
       assert.equal(share().getAttribute('aria-disabled'), 'true');
       assert.ok(screen.getByText(t.export.notReady), 'a long run is said, unlike a moment’s settling');
       assert.equal(heading().textContent, 'After 1 year of saving', 'the last result stays meanwhile');
@@ -38,7 +38,7 @@ describe('the form and the results while a large run is under way', () => {
       assert.equal(one('.mcs-results .tool-resultReason').textContent, island.actions.fix);
       await runDone();
       assert.equal(one('.mcs-results .tool-resultReason').textContent, island.actions.fix);
-      assert.equal(results().className, 'mcs-results');
+      none('.mcs-working');
     }
     {
       // corrected: the reason is now the run, until its result is on screen

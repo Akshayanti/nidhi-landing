@@ -29,7 +29,29 @@ export interface ChangeItem {
    * link to a merged item still lands here, and are never reused.
    */
   aliases?: string[];
+  /**
+   * What the item is about in a few words, shown in bold before it, so the
+   * page can be skimmed. No full stop. Every item from December 2026 on has one.
+   */
+  lead?: Record<Locale, string>;
   text: Record<Locale, string>;
+  /**
+   * English words another language's sentence keeps as they stand (a lesson
+   * heading, a search word, a gloss in brackets), written exactly as in the
+   * text. The page marks each one as English wherever it stands as whole
+   * words in the other four languages, so a screen reader says it in an
+   * English voice (#1051). Brand names, abbreviations and key names need none.
+   */
+  english?: string[];
+  /**
+   * Words quoted from a language other than English (a Hindi tagline on the
+   * English page, a Czech amount), each with its language. The page marks
+   * them on every edition but that language's own and the ones named in
+   * `notOn`: a word Hindi and Marathi share is not marked as Hindi on the
+   * Marathi page (#1052). Digits of another script standing alone get no
+   * language: a numeral script names no one language.
+   */
+  quoted?: Array<{ lang: string; words: string[]; notOn?: Locale[] }>;
 }
 
 export interface ChangeDay {
@@ -40,10 +62,108 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-18',
+    items: [
+      {
+        id: 'next-lesson-first',
+        english: ['Suggested reading'],
+        lead: {
+          en: 'A button to the next lesson',
+          hi: 'अगले पाठ का बटन',
+          es: 'Un botón para la siguiente lección',
+          cs: 'Tlačítko k\u00a0další lekci',
+          mr: 'पुढच्या धड्याचे बटण',
+        },
+        text: {
+          en: 'Below a lesson’s “Suggested reading” section, there is now a button to the next lesson. If a lesson was corrected, one line under its title says when, and opens to say what changed. The main button on the home page continues your reading once you have read a lesson.',
+          hi: 'पाठ के “Suggested reading” वाले हिस्से के नीचे अब अगले पाठ का बटन है। किसी पाठ में सुधार हुआ हो, तो शीर्षक के नीचे एक लाइन उसकी तारीख़ बताती है, और खोलने पर क्या बदला यह भी। एक पाठ पढ़ लेने के बाद होम पेज का मुख्य बटन आपकी पढ़ाई आगे बढ़ाता है।',
+          es: 'Debajo de «Suggested reading» ahora hay un botón para pasar a la siguiente lección. Si una lección se ha corregido, una línea bajo el título dice cuándo y, al abrirla, qué cambió. Y cuando ya has leído una lección, el botón principal de la página de inicio continúa tu lectura.',
+          cs: 'Pod částí „Suggested reading“ teď najdete tlačítko k\u00a0další lekci. Pokud byla lekce opravena, jeden řádek pod nadpisem říká kdy a\u00a0po rozbalení i\u00a0co se změnilo. Jakmile máte nějakou lekci přečtenou, hlavní tlačítko na úvodní stránce pokračuje ve čtení.',
+          mr: 'धड्यातील “Suggested reading” या भागाखाली आता पुढच्या धड्याचे बटण आहे. धड्यात दुरुस्ती झाली असेल, तर शीर्षकाखालची एक ओळ ती कधी झाली ते सांगते आणि उघडल्यावर काय बदलले तेही. एक धडा वाचून झाल्यावर मुख्यपृष्ठावरचे मुख्य बटण तुमचे वाचन पुढे नेते.',
+        },
+      },
+      {
+        id: 'calmer-pages',
+        lead: {
+          en: 'Calmer pages',
+          hi: 'पेज अब ज़्यादा शांत',
+          es: 'Páginas más tranquilas',
+          cs: 'Klidnější stránky',
+          mr: 'पाने आता अधिक शांत',
+        },
+        text: {
+          en: 'Coloured stripes are now kept for warnings, errors and quotations, and things said twice are said once. The privacy notice and the editorial policy begin with a list of their sections, and this page opens on the latest month only, with each change named in bold.',
+          hi: 'रंगीन पट्टियाँ अब सिर्फ़ चेतावनी, ग़लती और उद्धरण के लिए हैं, और दो बार कही गई बातें अब एक बार कही जाती हैं। प्राइवेसी नोटिस और संपादकीय नीति अपने हिस्सों की सूची से शुरू होती हैं, और यह पेज सिर्फ़ सबसे नया महीना खोलकर दिखाता है, हर बदलाव का नाम मोटे अक्षरों में।',
+          es: 'Las franjas de color quedan solo para avisos, errores y citas, y lo que se decía dos veces se dice una. El aviso de privacidad y la política editorial empiezan con una lista de sus secciones, y esta página muestra abierto solo el último mes, con cada cambio en negrita.',
+          cs: 'Barevné pruhy teď patří jen varováním, chybám a\u00a0citacím a\u00a0co bylo řečeno dvakrát, je tu jednou. Zásady ochrany soukromí a\u00a0redakční zásady začínají seznamem svých částí a\u00a0tato stránka ukazuje otevřený jen poslední měsíc, každou změnu s\u00a0tučným názvem.',
+          mr: 'रंगीत पट्ट्या आता फक्त इशारे, चुका आणि अवतरणांसाठी आहेत, आणि दोनदा सांगितलेल्या गोष्टी आता एकदाच सांगितल्या जातात. गोपनीयता सूचना आणि संपादकीय धोरण त्यांच्या भागांच्या यादीने सुरू होतात, आणि हे पान फक्त सर्वात नवीन महिना उघडून दाखवते, प्रत्येक बदलाचे नाव ठळक अक्षरांत.',
+        },
+      },
+      {
+        id: 'tools-point-at-the-box',
+        lead: {
+          en: 'Tools that point at the right box',
+          hi: 'टूल अब सही ख़ाना दिखाते हैं',
+          es: 'Herramientas que señalan la casilla correcta',
+          cs: 'Nástroje ukážou na správné pole',
+          mr: 'साधने आता योग्य रकाना दाखवतात',
+        },
+        text: {
+          en: 'In the loan comparison, a mistake is now explained under the box it is in, and only that box turns red. On a phone, the table for selling early says which offer each amount belongs to. The simulator says when it is working instead of fading the old result. The net worth calculator now shows what you owe and any net worth below zero in red, with a minus sign.',
+          hi: 'लोन की तुलना में ग़लती अब उसी ख़ाने के नीचे समझाई जाती है जिसमें वह है, और सिर्फ़ वही ख़ाना लाल होता है। फ़ोन पर, जल्दी बेचने वाली तालिका बताती है कि कौन सी रकम किस ऑफ़र की है। सिमुलेटर पुराने नतीजे को धुंधला करने की जगह बताता है कि गणना चल रही है। शुद्ध संपत्ति कैलकुलेटर अब आप पर बकाया रकम और शून्य से कम शुद्ध संपत्ति को माइनस के निशान के साथ लाल रंग में दिखाता है।',
+          es: 'En la comparación de préstamos, un error se explica ahora bajo la casilla donde está, y solo esa se pone roja. En el teléfono, la tabla para vender antes de tiempo dice a qué oferta corresponde cada cantidad. El simulador avisa de que está calculando en vez de atenuar el resultado anterior. La calculadora de patrimonio neto muestra ahora en rojo y con un signo menos lo que debes y cualquier patrimonio neto por debajo de cero.',
+          cs: 'V\u00a0porovnání úvěrů se chyba vysvětlí pod polem, ve kterém je, a\u00a0zčervená jen to. Na telefonu tabulka pro dřívější prodej říká, ke které nabídce která částka patří. Simulátor teď oznámí, že počítá, místo aby starý výsledek zešedl. Kalkulačka čistého jmění teď ukazuje dluhy i\u00a0čisté jmění pod nulou červeně, se znaménkem minus.',
+          mr: 'कर्ज तुलनेत चूक आता ज्या रकान्यात आहे त्याच्याखालीच समजावली जाते, आणि फक्त तोच रकाना लाल होतो. फोनवर, लवकर विकण्याचा तक्ता कोणती रक्कम कोणत्या ऑफरची आहे ते सांगतो. सिम्युलेटर जुना निकाल फिका करण्याऐवजी गणना चालू असल्याचे सांगतो. निव्वळ संपत्ती कॅल्क्युलेटर आता तुमची देणी आणि शून्यापेक्षा कमी असलेली निव्वळ संपत्ती उणे चिन्हासह लाल रंगात दाखवतो.',
+        },
+      },
+      {
+        id: 'charts-readable-and-whole',
+        lead: {
+          en: 'Charts in lessons',
+          hi: 'पाठों के चार्ट',
+          es: 'Los gráficos de las lecciones',
+          cs: 'Grafy v\u00a0lekcích',
+          mr: 'धड्यांमधील चार्ट',
+        },
+        text: {
+          en: 'Labels inside some lesson charts were hard to read, mostly in the dark theme, and are clear now. Charts are no longer cut off at the right edge when you print a lesson or save it as a PDF.',
+          hi: 'कुछ पाठों के चार्ट के अंदर लिखे शब्द, ज़्यादातर डार्क थीम में, मुश्किल से पढ़े जाते थे; अब वे साफ़ हैं। पाठ प्रिंट करने या PDF में सेव करने पर चार्ट अब दाईं ओर से नहीं कटते।',
+          es: 'Las etiquetas dentro de algunos gráficos se leían mal, sobre todo con el tema oscuro, y ahora se ven claras. Y los gráficos ya no se cortan por la derecha al imprimir una lección o guardarla como PDF.',
+          cs: 'Popisky v\u00a0některých grafech se špatně četly, hlavně v\u00a0tmavém režimu, a\u00a0teď jsou zřetelné. Při tisku lekce nebo uložení do PDF už graf není vpravo uříznutý.',
+          mr: 'काही धड्यांच्या चार्टमधील शब्द, विशेषतः डार्क थीममध्ये, वाचायला कठीण होते; आता ते स्पष्ट आहेत. धडा प्रिंट करताना किंवा PDF म्हणून जतन करताना चार्ट आता उजवीकडून कापले जात नाहीत.',
+        },
+      },
+      {
+        id: 'english-names-read-as-english',
+        lead: {
+          en: 'English names read as English',
+          hi: 'अंग्रेज़ी नाम अंग्रेज़ी में पढ़े जाते हैं',
+          es: 'Los nombres en inglés se leen en inglés',
+          cs: 'Anglické názvy se čtou anglicky',
+          mr: 'इंग्रजी नावे इंग्रजीत वाचली जातात',
+        },
+        text: {
+          en: 'In the Hindi, Spanish, Czech and Marathi versions of this page, some names and words, such as lesson headings, stay in English. They are now marked as English, so a screen reader says them in an English voice.',
+          hi: 'इस पेज के हिन्दी, स्पैनिश, चेक और मराठी संस्करणों में कुछ नाम और शब्द अंग्रेज़ी में ही हैं, जैसे पाठों के शीर्षक। अब इन्हें अंग्रेज़ी के रूप में चिह्नित किया गया है, ताकि स्क्रीन रीडर इन्हें अंग्रेज़ी आवाज़ में पढ़े।',
+          es: 'En las versiones de esta página en hindi, español, checo y maratí, algunos nombres y palabras, como los títulos de las lecciones, se mantienen en inglés. Ahora están marcados como texto en inglés, para que un lector de pantalla los lea con una voz en inglés.',
+          cs: 'V\u00a0překladech této stránky do hindštiny, španělštiny, češtiny a\u00a0maráthštiny zůstávají některé názvy a\u00a0slova v\u00a0angličtině, třeba nadpisy lekcí. Nově jsou označené jako anglické, aby je čtečka obrazovky mohla přečíst anglickým hlasem.',
+          mr: 'या पानाच्या हिंदी, स्पॅनिश, चेक आणि मराठी आवृत्त्यांमध्ये काही नावे आणि शब्द इंग्रजीतच आहेत, जसे की धड्यांची शीर्षके. आता त्यांना इंग्रजी म्हणून चिन्हांकित केले आहे, जेणेकरून स्क्रीन रीडर ते इंग्रजी आवाजात वाचू शकेल.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-17',
     items: [
       {
         id: 'undo-remove-reset',
+        lead: {
+          en: 'Undo in the free tools',
+          hi: 'फ़्री टूल्स में वापस लेने का बटन',
+          es: 'Deshacer en las herramientas',
+          cs: 'Krok zpět v\u00a0nástrojích',
+          mr: 'साधनांमध्ये कृती मागे घेण्याची सोय',
+        },
         text: {
           en: "You can now undo in the free tools. Remove an offer or a row and an Undo button stands in its place; press Reset and Undo appears beside it. And removing is now a word, “Remove”, instead of a cross.",
           hi: "फ़्री टूल्स में अब किया हुआ वापस लिया जा सकता है। कोई ऑफ़र या पंक्ति हटाने पर उसी जगह वापस लाने का बटन आता है, और रीसेट दबाने पर उसके पास। हटाने के लिए अब क्रॉस की जगह “हटाएँ” लिखा है।",
@@ -54,6 +174,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'share-choice-asked',
+        lead: {
+          en: 'Sharing your net worth asks first',
+          hi: 'शुद्ध संपत्ति शेयर करने से पहले सवाल',
+          es: 'Compartir el patrimonio pregunta antes',
+          cs: 'Sdílení jmění se nejdřív zeptá',
+          mr: 'निव्वळ संपत्ती शेअर करण्याआधी प्रश्न',
+        },
         text: {
           en: "When you share your net worth, the calculator now asks first whether to show everything or hide the amounts and names. Nothing is chosen for you.",
           hi: "शुद्ध संपत्ति शेयर करते समय कैलकुलेटर अब पहले पूछता है: सब कुछ दिखाना है, या रकम और नाम छिपाने हैं। पहले से कुछ भी चुना हुआ नहीं होता।",
@@ -64,6 +191,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'easier-to-read-and-press',
+        lead: {
+          en: 'Easier to read and press',
+          hi: 'पढ़ने और दबाने में आसान',
+          es: 'Más fácil de leer y pulsar',
+          cs: 'Snazší čtení i\u00a0ovládání',
+          mr: 'वाचायला आणि वापरायला सोपे',
+        },
         text: {
           en: "The whole site is easier to read and to press. Small print and links are darker or brighter, the dark theme is a softer blue-grey, and the buttons and menus are bigger. Labels are no longer in capitals, and lines of text are shorter.",
           hi: "पूरी साइट अब पढ़ने और इस्तेमाल करने में आसान है। छोटे अक्षर और लिंक ज़्यादा साफ़ दिखते हैं, डार्क थीम अब हल्के नीले-स्लेटी रंग की है, और बटन व मेन्यू बड़े हैं। टेक्स्ट की लाइनें भी छोटी हैं।",
@@ -74,6 +208,14 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-start-sooner',
+        english: ['Summary', 'TL;DR'],
+        lead: {
+          en: 'Less before a lesson begins',
+          hi: 'पाठ तक पहुँचना जल्दी',
+          es: 'Menos cosas antes de la lección',
+          cs: 'Méně věcí před začátkem lekce',
+          mr: 'धड्याआधी कमी गोष्टी',
+        },
         text: {
           en: "Lessons start sooner. The buttons to share or save a lesson are now only at its end, and the short list at the top is called “Summary” instead of “TL;DR”.",
           hi: "पाठ अब जल्दी शुरू होते हैं। पाठ शेयर या सेव करने के बटन अब सिर्फ़ अंत में हैं, और ऊपर की छोटी सूची का नाम “TL;DR” की जगह “Summary” (सार) है।",
@@ -84,6 +226,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-on-a-phone',
+        lead: {
+          en: 'Lessons on a phone',
+          hi: 'फ़ोन पर पाठ',
+          es: 'Lecciones en el teléfono',
+          cs: 'Lekce na telefonu',
+          mr: 'फोनवर धडे',
+        },
         text: {
           en: "On a phone, the list of lessons in a level shows its titles properly again, and wide tables in lessons turn into one block per row, so no figure is out of sight.",
           hi: "फ़ोन पर हर स्तर के पाठों की सूची में शीर्षक अब फिर ठीक से दिखते हैं। पाठों की चौड़ी तालिकाएँ हर पंक्ति के लिए एक अलग हिस्सा बन जाती हैं, ताकि कोई आँकड़ा नज़र से न छूटे।",
@@ -94,6 +243,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beta-page-plainer',
+        lead: {
+          en: 'A clearer beta page',
+          hi: 'बीटा पेज अब ज़्यादा साफ़',
+          es: 'Página de la beta más clara',
+          cs: 'Přehlednější stránka o\u00a0betě',
+          mr: 'बीटा पान अधिक स्पष्ट',
+        },
         text: {
           en: "The planner beta page is easier to follow. It starts with what beta testers get, as three steps: during the beta, the 12 months after the planner launches, and after that. The two choices when the free year ends now each have a heading of their own. The terms are the same as before.",
           hi: "प्लानर बीटा वाला पेज अब समझने में आसान है। यह बीटा टेस्टर्स को मिलने वाली चीज़ों से शुरू होता है, तीन चरणों में: बीटा के दौरान, प्लानर के लॉन्च के बाद के 12 महीने, और उसके बाद। मुफ़्त साल ख़त्म होने पर मिलने वाले दोनों विकल्पों का अब अपना-अपना शीर्षक है। शर्तें पहले जैसी ही हैं।",
@@ -109,6 +265,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'beta-opening-q1-2027',
+        lead: {
+          en: 'New date for the beta',
+          hi: 'बीटा की नई तारीख़',
+          es: 'Nueva fecha para la beta',
+          cs: 'Nový termín bety',
+          mr: 'बीटाची नवीन तारीख',
+        },
         text: {
           en: "The planner beta is now planned to open in the first quarter of 2027, not in January. The home page, the beta page and the files you download from the tools say so.",
           hi: "प्लानर बीटा को अब 2027 की पहली तिमाही में खोलने की योजना है, जनवरी में नहीं। होम पेज, बीटा वाला पेज और टूल्स से डाउनलोड की गई फ़ाइलें यही बताती हैं।",
@@ -124,6 +287,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'beta-page-year-line',
+        lead: {
+          en: 'What the beta will have',
+          hi: 'बीटा में क्या होगा',
+          es: 'Qué tendrá la beta',
+          cs: 'Co bude v\u00a0betě',
+          mr: 'बीटामध्ये काय असेल',
+        },
         text: {
           en: "The home page and the beta page now promise only what the planner beta will have. The year your savings could cover your spending is still there, but no longer how much more each month would bring it closer. They now say that net worth is shown in the currencies you choose, and that nothing is charged unless you choose to subscribe. The privacy notice now says that the planner’s database holds nothing yet, since the planner is not running, and that an admin may add a short note to an invitation.",
           hi: "होम पेज और बीटा वाला पेज अब उतना ही वादा करते हैं जितना प्लानर के बीटा में होगा। वह साल जब आपकी बचत आपका खर्च उठा सकती है, अब भी वहाँ है, पर यह नहीं कि हर महीने कितना ज़्यादा बचाने से वह पास आता। अब वे कहते हैं कि शुद्ध संपत्ति आपकी चुनी मुद्राओं में दिखती है, और जब तक आप ख़ुद सब्सक्रिप्शन न चुनें, कोई पैसा नहीं कटता। प्राइवेसी नोटिस अब कहती है कि प्लानर के डेटाबेस में अभी कुछ नहीं है, क्योंकि प्लानर अभी चालू नहीं है, और यह कि निमंत्रण पर एडमिन द्वारा एक छोटी टिप्पणी जोड़ी जा सकती है।",
@@ -134,6 +304,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-part-month-and-large-loans',
+        lead: {
+          en: 'Part months and very large loans',
+          hi: 'अधूरे महीने और बहुत बड़े लोन',
+          es: 'Meses incompletos y préstamos muy grandes',
+          cs: 'Neúplné měsíce a\u00a0velmi vysoké úvěry',
+          mr: 'अपूर्ण महिने आणि खूप मोठी कर्जे',
+        },
         text: {
           en: "The loan comparison now says so when a term, or the last month of a prepayment penalty, has part of a month in it, instead of quietly rounding it to a whole month. The monthly payment on a very large loan is now exact to the smallest unit of its currency; an offer whose required payments alone do not repay the loan now says so beside its APR, instead of showing one worked out on those payments, which could be far from right; and two offers whose names differ only after the 31st character get sheets of their own in the spreadsheet.",
           hi: "लोन तुलना अब बता देती है जब अवधि में, या समय से पहले भुगतान पर जुर्माने के अंतिम महीने में, महीने का कोई हिस्सा हो, बजाय उसे चुपचाप पूरे महीने में बदलने के। बहुत बड़े लोन की मासिक किस्त अब उसकी मुद्रा की सबसे छोटी इकाई तक सटीक है; जिस ऑफ़र की ज़रूरी किस्तें अकेले लोन नहीं चुकातीं, वह अब APR के पास यही बताता है, बजाय उन किस्तों पर निकाला गया APR दिखाने के, जो सही से काफ़ी दूर हो सकता था; और जिन दो ऑफ़र के नाम 31वें अक्षर के बाद ही अलग होते हैं, उन्हें स्प्रेडशीट में अपनी-अपनी शीट मिलती है।",
@@ -144,6 +321,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-term-last-payment',
+        lead: {
+          en: 'A loan ends with its term',
+          hi: 'लोन अपनी अवधि में ख़त्म',
+          es: 'El préstamo termina en su plazo',
+          cs: 'Úvěr končí s\u00a0dobou splatnosti',
+          mr: 'कर्ज मुदतीतच संपते',
+        },
         text: {
           en: "In the loan comparison, a loan with a term now ends no later than its term, unless you keep the payment when the rate changes: whatever is still owed in the term’s last month is cleared by that month’s payment. A small loan over many years, or one at a very high rate, used to run on past its term. When rounding leaves a last payment more than twice the monthly payment, a note says so and why. A screen reader now reads out only the first sentence of each long note after the figures, and the rest stays on the card. And when you keep the payment as the rate changes and that payment alone would never repay the loan, the offer no longer shows an APR worked out on your own extra payments.",
           hi: "लोन तुलना में, अवधि वाला लोन अब अपनी अवधि के बाद नहीं चलता, जब तक आप दर बदलने पर किस्त वही न रखें: अवधि के आखिरी महीने में जो भी बकाया हो, उस महीने की किस्त उसे चुका देती है। कई सालों का छोटा लोन, या बहुत ऊँची दर वाला लोन, पहले अपनी अवधि के बाद भी चलता रहता था। जब गोलाई के कारण आखिरी किस्त मासिक किस्त के दोगुने से ज़्यादा हो, तो एक टिप्पणी यह बताती है, और कारण भी। स्क्रीन रीडर अब आँकड़ों के बाद हर लंबी टिप्पणी का सिर्फ़ पहला वाक्य पढ़ता है, और बाकी कार्ड पर रहता है। और जब दर बदलने पर आप किस्त वही रखते हैं और अकेली वह किस्त लोन कभी नहीं चुकाती, तो ऑफ़र अब आपकी अपनी अतिरिक्त किस्तों पर निकाला गया APR नहीं दिखाता।",
@@ -154,6 +338,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'invest-or-pay-off-first-payment-level',
+        lead: {
+          en: 'A debt cleared in the first month',
+          hi: 'पहले महीने में चुका कर्ज़',
+          es: 'Una deuda pagada el primer mes',
+          cs: 'Dluh splacený v\u00a0prvním měsíci',
+          mr: 'पहिल्याच महिन्यात फिटलेले कर्ज',
+        },
         text: {
           en: "In Invest or pay off, a debt that is cleared in the first month now shows the two paths as level and says why. That happens when the monthly payment alone clears the debt, or when the extra money does and you compare on the day the debt is paid off. It used to count one path as ahead in every scenario, by a rounding difference far too small to show in any amount.",
           hi: "निवेश या कर्ज़ चुकाना कैलकुलेटर में, जो कर्ज़ पहले ही महीने में चुक जाता है, उसमें अब दोनों रास्ते बराबर दिखते हैं, और कारण भी बताया जाता है। ऐसा तब होता है जब अकेली मासिक किस्त कर्ज़ चुका देती है, या जब अतिरिक्त पैसा उसे चुका देता है और आप कर्ज़ चुकने के दिन पर तुलना करते हैं। पहले हर परिदृश्य में एक रास्ते को आगे गिना जाता था, गोलाई के ऐसे अंतर से जो इतना छोटा था कि किसी रकम में दिखता ही नहीं।",
@@ -169,6 +360,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'lesson-finder',
+        lead: {
+          en: 'A lesson finder',
+          hi: 'पाठ खोजने का नया पेज',
+          es: 'Un buscador de lecciones',
+          cs: 'Hledání lekcí',
+          mr: 'धडा शोधण्याचे नवीन पान',
+        },
         text: {
           en: "The learning path has a new page in place of “Help me choose a level”. The lesson finder asks a few short questions, starting with what you would like to understand, and narrows the library to a small hand-picked set: a suggested first read and two more, from any level. Every level stays open, and nothing you answer is saved.",
           hi: "सीखने के रास्ते पर “स्तर चुनने में मेरी मदद करें” की जगह अब एक नया पन्ना है। पाठ खोजक कुछ छोटे सवाल पूछता है, सबसे पहले यह कि आप क्या समझना चाहते हैं, और पूरे संग्रह में से एक छोटा, चुना हुआ चयन निकालता है: पहले पढ़ने का एक सुझाव और दो और, किसी भी स्तर से। हर स्तर खुला रहता है, और आपके जवाब सहेजे नहीं जाते।",
@@ -179,6 +377,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-say-what-they-cover',
+        lead: {
+          en: 'What each lesson covers',
+          hi: 'हर पाठ में क्या है',
+          es: 'Qué trata cada lección',
+          cs: 'O\u00a0čem je každá lekce',
+          mr: 'प्रत्येक धड्यात काय आहे',
+        },
         text: {
           en: "Lesson lists now say what each lesson covers, so you can tell whether it is the one you want before opening it.",
           hi: "पाठों की सूचियों में अब लिखा है कि हर पाठ में क्या है, ताकि खोलने से पहले ही पता चल जाए कि वह आपके काम का है या नहीं।",
@@ -189,6 +394,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'inflation-one-year-earlier',
+        lead: {
+          en: 'Inflation from one year earlier',
+          hi: 'एक साल पहले से महँगाई',
+          es: 'La inflación, desde un año antes',
+          cs: 'Inflace o\u00a0rok dřív',
+          mr: 'एक वर्ष आधीपासून महागाई',
+        },
         text: {
           en: "In the inflation calculator, “What is an old amount worth today?” can now start one year earlier for each country: the year before the first figure of its unbroken run. Each year’s figure is the change from the year before, so that year needs no figure of its own.",
           hi: "महँगाई कैलकुलेटर में “पुरानी रकम आज कितनी है?” अब हर देश के लिए एक साल पहले से शुरू हो सकता है: बिना रुकावट वाले आँकड़ों के पहले साल से ठीक पहले वाले साल से। हर साल का आँकड़ा पिछले साल की तुलना में बदलाव होता है, इसलिए उस साल का अपना आँकड़ा होना ज़रूरी नहीं।",
@@ -199,6 +411,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'monte-carlo-line-average-returns',
+        lead: {
+          en: 'Average returns in the spreadsheet',
+          hi: 'स्प्रेडशीट में औसत रिटर्न',
+          es: 'Rendimientos medios en la hoja de cálculo',
+          cs: 'Průměrné výnosy v\u00a0tabulce',
+          mr: 'स्प्रेडशीटमध्ये सरासरी परतावा',
+        },
         text: {
           en: "The Monte Carlo simulator’s spreadsheet now gives the average yearly returns the single line grows at, beside the growth a year the chosen setting describes. The average is the higher of the two, which is why the line sits above most paths.",
           hi: "मोंटे कार्लो सिम्युलेटर की स्प्रेडशीट में अब वे सालाना औसत रिटर्न भी हैं जिनसे सीधी लकीर बढ़ती है, चुनी गई सेटिंग में बताई गई सालाना बढ़त के साथ। औसत इन दोनों में ज़्यादा होता है, इसीलिए लकीर ज़्यादातर रास्तों से ऊपर रहती है।",
@@ -214,6 +433,14 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'how-to-pay-and-shared-bills',
+        english: ['exchange rate'],
+        lead: {
+          en: 'Pay, shared bills and your own money',
+          hi: 'वेतन, साझा ख़र्च और आपका पैसा',
+          es: 'Nómina, gastos compartidos y tu dinero',
+          cs: 'Mzda, společné účty a\u00a0vaše peníze',
+          mr: 'पगार, सामायिक खर्च आणि तुमचे पैसे',
+        },
         text: {
           en: "Eight new how-to guides. On pay and shared costs: reading a payslip, comparing two job offers beyond the salary, what a yearly bill comes to per month, and your share of rent and bills. On money you have: how much of it you can get to and when, the exchange rate your card used abroad, what covering a short month would cost, and what last month's income left.",
           hi: "आठ नई ‘कैसे करें’ गाइड जुड़ी हैं। वेतन और साझा खर्चों पर: सैलरी स्लिप पढ़ना, वेतन के अलावा नौकरी के दो ऑफ़र की तुलना, सालाना बिल महीने के हिसाब से कितना पड़ता है, और किराए और बिलों में आपका हिस्सा। आपके अपने पैसे पर: उसमें से कितना और कब हाथ में आ सकता है, विदेश में कार्ड पर कौन-सी विनिमय दर (exchange rate) लगी, कम पड़ने वाले महीने की भरपाई पर कितना खर्च आएगा, और पिछले महीने की आय में से कितना बचा। गाइड अंग्रेज़ी में हैं।",
@@ -224,6 +451,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'net-worth-debt-card-minus',
+        lead: {
+          en: 'A minus sign where you owe more',
+          hi: 'ज़्यादा कर्ज़ पर माइनस का निशान',
+          es: 'Un signo menos donde debes más',
+          cs: 'Znaménko minus u\u00a0většího dluhu',
+          mr: 'जास्त कर्जावर उणे चिन्ह',
+        },
         text: {
           en: "On the net worth calculator, the card for a currency in which you owe more than you hold now shows a minus sign before its amount, as the total already does.",
           hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आपकी बकाया रकम आपके पास मौजूद रकम से ज़्यादा है, उस मुद्रा के कार्ड पर अब रकम के आगे माइनस का निशान दिखता है, जैसा कुल रकम में पहले से दिखता है।",
@@ -239,6 +473,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'net-worth-debt-size-card-order',
+        lead: {
+          en: 'Currency cards: size and order',
+          hi: 'मुद्रा कार्ड: आकार और क्रम',
+          es: 'Tarjetas de moneda: tamaño y orden',
+          cs: 'Karty měn: velikost a\u00a0pořadí',
+          mr: 'चलन कार्ड: आकार आणि क्रम',
+        },
         text: {
           en: "On the net worth calculator, the card for a currency you owe more in than you hold now says how much a 10% move changes your net worth, not only which way. After your spending currency, the currency cards are listed by size even when your net worth is zero or less, and in the order you entered them when there are no exchange rates. A line under the CSV buttons says what that file is for.",
           hi: "शुद्ध संपत्ति कैलकुलेटर में, जिस मुद्रा में आप पर बकाया आपके पास रखी रकम से ज़्यादा है, उसका कार्ड अब यह भी बताता है कि 10% के बदलाव से आपकी शुद्ध संपत्ति कितनी बदलती है, सिर्फ़ यह नहीं कि किस तरफ़। खर्च की मुद्रा के बाद, शुद्ध संपत्ति शून्य या माइनस में होने पर भी मुद्राओं के कार्ड आकार के क्रम में लगते हैं, और विनिमय दरें न होने पर उसी क्रम में जिसमें आपने उन्हें भरा था। CSV\u00a0बटनों के नीचे की एक पंक्ति बताती है कि वह फ़ाइल किस काम की है।",
@@ -249,6 +490,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'fold-headings-listed',
+        lead: {
+          en: 'Headings a screen reader can list',
+          hi: 'स्क्रीन रीडर की सूची में शीर्षक',
+          es: 'Títulos que el lector de pantalla enumera',
+          cs: 'Nadpisy pro čtečku obrazovky',
+          mr: 'स्क्रीन रीडरच्या यादीत शीर्षके',
+        },
         text: {
           en: "Sections that open and close (the questions under a lesson and on the home page, the older months on this page, and the questions and other folded sections on the free tools) now have their titles as ordinary headings, so a screen reader lists them with the page’s other headings.",
           hi: "खुलने-बंद होने वाले हिस्सों (पाठ के नीचे और होम पेज के सवाल, इस पेज के पुराने महीने, और मुफ़्त टूल के सवाल और बाकी मुड़े हुए हिस्से) के शीर्षक अब सामान्य शीर्षक हैं, इसलिए स्क्रीन रीडर उन्हें पेज के बाकी शीर्षकों के साथ सूची में दिखाता है।",
@@ -259,6 +507,14 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'correction-note-three-months',
+        english: ['Updated'],
+        lead: {
+          en: 'Corrections shown for three months',
+          hi: 'सुधार तीन महीने तक दिखेंगे',
+          es: 'Correcciones visibles tres meses',
+          cs: 'Opravy viditelné tři měsíce',
+          mr: 'दुरुस्त्या तीन महिने दिसतात',
+        },
         text: {
           en: "A correction to a lesson is now shown at the top of that lesson for three months. After that it stays in the list on the editorial policy page, and the lesson’s “Updated” date still shows that it changed.",
           hi: "पाठ में किया गया सुधार अब उस पाठ के ऊपर तीन महीने तक दिखता है। उसके बाद वह संपादकीय नीति वाले पेज की सूची में दर्ज रहता है, और पाठ की “Updated” तारीख़ बताती रहती है कि पाठ बदला है।",
@@ -269,6 +525,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beta-opens-in-english',
+        lead: {
+          en: 'The beta starts in English',
+          hi: 'बीटा की शुरुआत अंग्रेज़ी में',
+          es: 'La beta empieza en inglés',
+          cs: 'Beta začíná v\u00a0angličtině',
+          mr: 'बीटाची सुरुवात इंग्रजीत',
+        },
         text: {
           en: "The planner beta opens in English first, and other languages are added one at a time. The beta page now says so, and outside English the waitlist box says it too.",
           hi: "प्लानर बीटा पहले अंग्रेज़ी में खुलेगा, और बाकी भाषाएँ एक-एक करके जुड़ेंगी। बीटा वाला पेज अब यह बताता है, और वेटलिस्ट बॉक्स भी।",
@@ -284,6 +547,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'loan-chart-slider',
+        lead: {
+          en: 'A slider for the loan chart',
+          hi: 'लोन के चार्ट में स्लाइडर',
+          es: 'Un control deslizante para el gráfico',
+          cs: 'Posuvník u\u00a0grafu úvěru',
+          mr: 'कर्जाच्या चार्टसाठी स्लायडर',
+        },
         text: {
           en: "On a phone, the loan comparison’s balance chart used to show one point per tap. It now has a slider and four buttons under it, so you can move along the years and months.",
           hi: "फ़ोन पर लोन तुलना टूल का बकाए वाला चार्ट पहले हर टैप पर एक ही बिंदु दिखाता था। अब उसके नीचे एक स्लाइडर और चार बटन हैं, जिनसे साल और महीने एक-एक करके आगे-पीछे देखे जा सकते हैं।",
@@ -294,6 +564,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'a11y-report-on-github',
+        lead: {
+          en: 'Another way to report a barrier',
+          hi: 'रुकावट बताने का एक और तरीक़ा',
+          es: 'Otra forma de avisar de una barrera',
+          cs: 'Další způsob, jak nahlásit překážku',
+          mr: 'अडथळा कळवण्याचा आणखी एक मार्ग',
+        },
         text: {
           en: "The Accessibility page now gives a third way to tell me about a barrier: you can open an issue on GitHub. Email and Instagram work as before.",
           hi: "सुगम्यता वाला पेज अब रुकावट बताने का तीसरा रास्ता भी देता है: GitHub पर रिपोर्ट दर्ज की जा सकती है। ईमेल और Instagram पहले की तरह चलते हैं।",
@@ -344,6 +621,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'search-finds-money-and-guides',
+        english: ['money'],
         text: {
           en: 'Searching the lessons for just “money” now finds them, where it used to find nothing, and the line above the results counts lessons and guides apart, such as “10 lessons, 1 guide”, so it agrees with the “Show all” button. When only guides match, the count says so too, for screen readers as well.',
           hi: 'पाठों में सिर्फ़ “money” खोजने पर अब पाठ मिलते हैं; पहले कुछ नहीं मिलता था। नतीजों के ऊपर की पंक्ति अब पाठ और गाइड अलग-अलग गिनती है, जैसे “10 पाठ, 1 गाइड”, इसलिए वह “सभी … दिखाएँ” बटन से मेल खाती है। जब सिर्फ़ गाइड मिलती हैं, तब भी गिनती यह बताती है, स्क्रीन रीडर के लिए भी।',
@@ -484,6 +762,9 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'confirmation-mail-mentions-reminder',
+        // Short words: marked wherever they stand whole, so a rewording in Czech
+        // ("I" opens a sentence) or Spanish ("post") must keep them quoted only.
+        english: ['we', 'I', 'post', 'lesson'],
         text: {
           en: 'The email that asks you to confirm your newsletter sign-up now says that if you ignore it, you’ll get at most one reminder and nothing after that. It used to promise no more email at all, though one reminder could follow. The sign-up emails also say “I” instead of “we” now, and “lesson” instead of “post”.',
           hi: 'न्यूज़लेटर के साइनअप की पुष्टि माँगने वाला ईमेल अब बताता है कि उसे अनदेखा करने पर ज़्यादा से ज़्यादा एक रिमाइंडर आएगा और उसके बाद कुछ नहीं। पहले उसमें वादा था कि आगे कोई ईमेल नहीं आएगा, जबकि एक रिमाइंडर आ सकता था। साथ ही, साइनअप के ईमेल (जो अंग्रेज़ी में हैं) अब “we” की जगह “I” और “post” की जगह “lesson” कहते हैं।',
@@ -569,6 +850,9 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lessons-say-lesson-and-match-tools',
+        // Short words: marked wherever they stand whole, so a rewording in Czech
+        // ("I" opens a sentence) or Spanish ("post") must keep them quoted only.
+        english: ['post', 'we'],
         text: {
           en: 'The lessons and the privacy notice now call a lesson a lesson, where some still said “post”. The lessons speak to you directly where they used to say “we”, and use one set of words, such as maths and current account. Their figure for world stocks now matches the tools: about 5.3% a year after inflation, in US dollars, 1900 to 2025, with a dated correction on each lesson that changed.',
           hi: 'पाठ और प्राइवेसी नोटिस अब पाठ को पाठ ही कहते हैं, जहाँ कुछ जगह अब भी “post” लिखा था। जहाँ पाठ “we” कहते थे, वहाँ अब सीधे आपसे बात करते हैं, और हर जगह एक जैसे शब्द इस्तेमाल करते हैं। दुनिया के शेयरों का उनका आँकड़ा अब टूल से मेल खाता है: 1900 से 2025 तक महँगाई के बाद सालाना लगभग 5.3%, अमेरिकी डॉलर में, और जिस पाठ में यह बदला, उस पर तारीख़ के साथ सुधार दर्ज है।',
@@ -669,6 +953,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'swiss-franc-true-minus',
+        english: ['net\u00a0worth'],
         text: {
           en: 'In the net worth calculator and Invest or pay off, a negative amount in Swiss francs now has a true minus sign, as other currencies already did: “CHF−1,650”, not “CHF-1,650”. A screen reader could skip the hyphen after the currency code, so an amount owed, or a gap in favour of paying off, could be heard as a positive amount.',
           hi: 'शुद्ध संपत्ति (net\u00a0worth) कैलकुलेटर और निवेश या कर्ज़ चुकाना टूल में स्विस फ़्रैंक की शून्य से कम (माइनस) राशि में अब असली माइनस चिह्न है, जैसा दूसरी मुद्राओं में पहले से था: “CHF−1,650”, न कि “CHF-1,650”। स्क्रीन रीडर मुद्रा कोड के बाद का हाइफ़न छोड़ सकता था, इसलिए बकाया राशि, या कर्ज़ चुकाने के पक्ष वाला अंतर, शून्य से ज़्यादा राशि की तरह सुनाई दे सकता था।',
@@ -864,6 +1149,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'missing-page-in-your-language',
+        english: ['Inclusive finances'],
         text: {
           en: 'On a missing page at a Hindi, Spanish, Czech or Marathi address, the menu, the footer, the “Skip to content” link and the cookie question are now in that language too, not in English. On English lesson pages, the level badge now shows the level’s number in a circle instead of an emoji; Inclusive finances shows its name only. The email field and button of the newsletter and waitlist forms now use the site’s own fonts instead of a plain system font.',
           hi: 'हिन्दी, स्पैनिश, चेक या मराठी पते पर कोई पेज न मिलने पर अब मेन्यू, फ़ुटर, “मुख्य सामग्री पर जाएँ” लिंक और कुकी वाला सवाल भी उसी भाषा में दिखते हैं, अंग्रेज़ी में नहीं। अंग्रेज़ी पाठों के पेज पर स्तर वाले बैज में अब इमोजी की जगह गोले में स्तर का नंबर दिखता है; Inclusive finances में सिर्फ़ नाम दिखता है। न्यूज़लेटर और वेटलिस्ट के फ़ॉर्म में ईमेल वाला ख़ाना और बटन अब सिस्टम के सादे फ़ॉन्ट की जगह साइट के अपने फ़ॉन्ट में दिखते हैं।',
@@ -909,6 +1195,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-apr-by-country',
+        english: ['comparison rate', 'Interest Act'],
         text: {
           en: 'A correction in the loan comparison: the answer about APR said that documents in Canada and Japan state it as the monthly rate times twelve. Neither country compounds the rate, but each uses its own formula, and the answer now says so; it also names Australia’s figure as its comparison rate. The note about Canadian mortgages now says half-yearly compounding is the usual way to state the rate, and that Canada’s Interest Act allows yearly or half-yearly. Lesson 27 carries the same correction in its own record.',
           hi: 'लोन तुलना टूल में एक सुधार: APR वाले जवाब में लिखा था कि कनाडा और जापान के काग़ज़ों में यह मासिक दर को बारह से गुणा करके बताया जाता है। ये दोनों देश चक्रवृद्धि नहीं जोड़ते, पर अपने-अपने सूत्र अपनाते हैं, और जवाब अब यही कहता है; ऑस्ट्रेलिया के आँकड़े को भी अब उसके सही नाम, तुलना दर (comparison rate), से बताया गया है। कनाडा के मॉर्गेज वाली टिप्पणी अब कहती है कि दर आम तौर पर छमाही चक्रवृद्धि के हिसाब से बताई जाती है, और कनाडा का Interest Act सालाना या छमाही, दोनों की इजाज़त देता है। पाठ 27 में यही सुधार उसके अपने रिकॉर्ड में दर्ज है।',
@@ -964,6 +1251,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'charts-lakh-crore-every-currency',
+        quoted: [{ lang: 'hi', words: ['लाख'], notOn: ['mr'] }],
         text: {
           en: 'On Hindi and Marathi pages, chart labels and headings in the free tools now show every currency in lakhs and crores, not only rupees: a label that read “€1.87M” now reads “€18.7\u00a0लाख”. English, Spanish and Czech pages are unchanged.',
           hi: 'हिन्दी और मराठी पेजों पर मुफ़्त टूल के चार्ट लेबल और शीर्षक अब हर मुद्रा की राशि लाख और करोड़ में दिखाते हैं, सिर्फ़ रुपये की नहीं: जहाँ पहले “€1.87M” लिखा आता था, वहाँ अब “€18.7\u00a0लाख” आता है। अंग्रेज़ी, स्पैनिश और चेक पेज वैसे ही हैं।',
@@ -974,6 +1262,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'glossary-effective-annual-rate',
+        english: ['Effective annual rate'],
         text: {
           en: 'The glossary and lesson 27 now explain “Effective annual rate”, with an example of monthly compounding. The explanation also distinguishes compounding from whether a disclosed loan rate includes fees.',
           hi: 'शब्दावली और पाठ 27 में अब “Effective annual rate” की व्याख्या मासिक चक्रवृद्धि के उदाहरण के साथ दी गई है। इसमें यह भी स्पष्ट किया गया है कि चक्रवृद्धि की गणना और दर बताने के नियमों के अनुसार ऋण शुल्क शामिल करना अलग बातें हैं।',
@@ -999,6 +1288,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'charts-name-their-unit',
+        quoted: [
+          { lang: 'cs', words: ['1,5 mil. Kč', 'mil. Kč'] },
+          { lang: 'es', words: ['mil'] },
+          { lang: 'hi', words: ['लाख'], notOn: ['mr'] },
+          { lang: 'hi', words: ['करोड़'] },
+          { lang: 'mr', words: ['कोटी'] },
+        ],
         text: {
           en: 'The charts in the free tools now say once, above the chart, what their amounts are counted in (“Amounts in thousands of €”), and the gridlines carry plain numbers. Before, on a phone, the Czech pages cut the front off amounts such as “1,5 mil. Kč”, so a gridline could read “mil. Kč”. On Hindi and Marathi pages, rupee amounts on a chart now read लाख and करोड़ (कोटी in Marathi) instead of L and Cr, and Spanish pages write “mil” instead of K, and the Monte Carlo simulator’s quick result gives its range in full amounts. A few rough edges are fixed too: a page reopened with the back button now uses the theme chosen since then, “.5” and “5.” are now read as numbers in the inflation calculator and the invest or pay off tool, as the loan comparison already did, and when a calculated monthly payment only covers the interest, the loan comparison now says so and names the amount, rate and term that can change it.',
           hi: 'मुफ़्त टूल के चार्ट अब एक बार, चार्ट के ऊपर, बताते हैं कि उनकी राशियाँ किस इकाई में हैं (“राशियाँ (लाख ₹\u00a0में)”), और रेखाओं पर सादी संख्याएँ रहती हैं। पहले, फ़ोन पर चेक भाषा के पेजों में “1,5 mil. Kč” जैसी राशियों का शुरुआती हिस्सा कट जाता था, और रेखा पर सिर्फ़ “mil. Kč” दिखता था। हिन्दी और मराठी पेजों पर चार्ट की रुपये वाली राशियाँ अब L और Cr की जगह लाख और करोड़ (मराठी में कोटी) में लिखी जाती हैं, स्पैनिश पेजों पर K की जगह “mil” आता है, और मोंटे कार्लो सिम्युलेटर का झटपट नतीजा अपना दायरा पूरी राशियों में देता है। कुछ छोटी खामियाँ भी ठीक हुई हैं: बैक बटन से दोबारा खुला पेज अब बाद में चुनी गई थीम लेता है, महँगाई कैलकुलेटर और निवेश या कर्ज़ चुकाना टूल अब “.5” और “5.” को संख्या की तरह पढ़ते हैं, जैसे लोन तुलना टूल पहले से पढ़ता था, और जब गणना से निकली मासिक किस्त सिर्फ़ ब्याज भर पाती है, तो लोन तुलना टूल अब यही बताता है और राशि, ब्याज दर और अवधि का नाम लेता है जिन्हें बदला जा सकता है।',
@@ -1024,6 +1320,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'policy-says-what-is-sourced',
+        english: ['rules\u00a0of\u00a0thumb'],
         text: {
           en: 'The editorial policy now says which figures carry a source and which are rules of thumb, and a few explanations in the free tools describe rather than advise.',
           hi: 'संपादकीय नीति अब बताती है कि किन आँकड़ों के साथ स्रोत दिया जाता है और कौन से मोटे-मोटे नियम (rules\u00a0of\u00a0thumb) हैं, और मुफ़्त टूल की कुछ व्याख्याएँ अब सलाह देने के बजाय बताती हैं कि चीज़ें कैसे काम करती हैं।',
@@ -1179,6 +1476,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'sign-up-sends-less',
+        english: ['analytics'],
         text: {
           en: 'The waitlist and newsletter forms now send less to my analytics. Signing up used to send the part of your email address after the @, and on a personal or small company domain that part can point to one person. It is no longer sent, and a waitlist sign-up is now counted under a random code, not one made from your address.',
           hi: 'वेटलिस्ट और न्यूज़लेटर के फ़ॉर्म अब एनालिटिक्स को कम भेजते हैं। पहले साइन अप करने पर आपके ईमेल पते का @ के बाद वाला हिस्सा भी भेजा जाता था, और निजी या छोटी कंपनी के डोमेन में वह हिस्सा किसी एक व्यक्ति की ओर इशारा कर सकता है। अब वह नहीं भेजा जाता, और वेटलिस्ट का साइन अप अब एक रैंडम कोड के तहत गिना जाता है, आपके पते से बने कोड के तहत नहीं।',
@@ -1299,6 +1597,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beliefs-in-practice',
+        english: ['accessibility'],
         text: {
           en: 'The beliefs page now says, under five of the beliefs, what I do about each one in practice, with a link to where you can check. There is also a new Accessibility page: what works today, the barriers I know are still open, and how to tell me about one. You do not need to share a diagnosis. It is linked at the bottom of every page.',
           hi: 'सिद्धांतों वाले पन्ने पर अब पाँच सिद्धांतों के नीचे लिखा है कि व्यवहार में उनके लिए क्या किया जाता है, साथ में वह लिंक जहाँ आप इसे जाँच सकते हैं। एक नया सुगम्यता (accessibility) पन्ना भी है: आज क्या काम करता है, कौन-सी रुकावटें अब भी खुली हैं और मुझे पता हैं, और रुकावट के बारे में मुझे कैसे बताएँ। आपको अपना कोई निदान बताने की ज़रूरत नहीं है। इसका लिंक हर पन्ने के सबसे नीचे है।',
@@ -1500,6 +1799,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'loan-apr-two-conventions',
+        english: ['compounding'],
         text: {
           en: 'The loan comparison can now show APR either of the two ways lenders write it. There are two ways to turn a monthly rate into a yearly one: multiply it by 12, as documents in the US and Canada do, or compound it over the year, as documents in the EU and the UK do. The tool used to show only the first, so the same loan with no fee read 6.50% where the second way gives 6.70%. A switch above the offers now picks the way, its starting choice follows the currency, and every card says which one it shows. The guide on comparing loan offers and the lesson on loan terms say which one they use too.',
           hi: 'लोन तुलना अब APR उन दोनों तरीक़ों से दिखा सकती है जिनसे लोन देने वाले उसे लिखते हैं। मासिक दर से सालाना दर दो तरीक़ों से बनती है: उसे 12 से गुणा करके, जैसा अमेरिका और कनाडा के काग़ज़ों में होता है, या साल भर की चक्रवृद्धि (compounding) से, जैसा यूरोपीय संघ और ब्रिटेन के काग़ज़ों में होता है। पहले टूल सिर्फ़ पहला तरीक़ा दिखाता था, इसलिए बिना शुल्क वाला एक ही लोन 6.50% दिखता था, जबकि दूसरे तरीक़े से वह 6.70% बनता है। अब ऑफ़रों के ऊपर का एक विकल्प तरीक़ा चुनता है, शुरुआती चुनाव मुद्रा के हिसाब से होता है, और हर कार्ड पर लिखा है कि वह कौन-सा तरीक़ा दिखा रहा है। लोन ऑफ़रों की तुलना वाली गाइड और लोन की शर्तों वाला पाठ भी अब बताते हैं कि वे कौन-सा तरीक़ा इस्तेमाल करते हैं।',
@@ -1775,6 +2075,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'psychology-lessons-evidence',
+        english: ['bias'],
         text: {
           en: 'The ten psychology lessons now say more about the evidence behind their claims and where it stops, and less about what you should do. The lesson on building an anti-bias financial life now notes where the law already makes retirement saving automatic or compulsory, as in the UK, New Zealand and Australia.',
           es: 'Las diez lecciones de psicología dicen ahora más sobre las pruebas en las que se basan y sus límites, y menos sobre lo que deberías hacer. La lección sobre cómo construir una vida financiera a prueba de sesgos indica ahora dónde la ley ya hace automático u obligatorio el ahorro para la jubilación, como en el Reino Unido, Nueva Zelanda y Australia.',
@@ -1785,6 +2086,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'beginner-lessons-more-countries',
+        english: ['emergency fund'],
         text: {
           en: 'The 16 beginner lessons now explain how things differ between countries where the rules change the answer: when retirement savings can be reached early, how unemployment benefits change the size of an emergency fund, how student loans are repaid, how health cover works, and what inflation far above 2% does to cash. I also fixed a chart in the snowball and avalanche lesson that showed the wrong months.',
           es: 'Las 16 lecciones para quien empieza explican ahora en qué se diferencian los países cuando las normas cambian la respuesta: cuándo se puede sacar antes el ahorro para la jubilación, cómo el subsidio de desempleo cambia el tamaño del fondo de emergencia, cómo se devuelven los préstamos de estudios, cómo funciona la cobertura sanitaria y qué le hace al efectivo una inflación muy por encima del 2 %. También corregí un gráfico de la lección sobre los métodos bola de nieve y avalancha que mostraba meses equivocados.',
@@ -1800,6 +2102,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'header-tagline',
+        quoted: [{ lang: 'hi', words: ['पैसे की समझ, एकदम सहज'] }, { lang: 'mr', words: ['पैशाची समज, एकदम सहज'] }],
         text: {
           en: 'The header now shows nidhi’s tagline under the name, in the language of the page: “Money, understood” in English. On phones it has its own line just below the header. Hindi and Marathi have new taglines: “पैसे की समझ, एकदम सहज” and “पैशाची समज, एकदम सहज”.',
           hi: 'पेज के सबसे ऊपर, nidhi नाम के नीचे, अब पेज की भाषा में टैगलाइन दिखती है। फ़ोन पर यह पेज के ऊपरी हिस्से के ठीक नीचे अलग पंक्ति में आती है। हिन्दी की टैगलाइन नई है: “पैसे की समझ, एकदम सहज”।',
@@ -2005,6 +2308,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'ai-assistant-visits',
+        english: ['analytics'],
         text: {
           en: 'The analytics that note when a visit comes from an AI assistant or tool now recognize more of them, such as Mistral Vibe, Meta AI, NotebookLM, Duck.ai, Poe, Qwen Chat and Kimi. No new kind of information is recorded, and the privacy notice lists them all.',
           es: 'La analítica que registra las visitas que llegan desde un asistente o una herramienta de IA ahora reconoce más, como Mistral Vibe, Meta AI, NotebookLM, Duck.ai, Poe, Qwen Chat y Kimi. No se registra ningún tipo de información nuevo, y el aviso de privacidad los enumera todos.',
@@ -2035,6 +2339,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'volunteer-translators',
+        english: ['volunteer'],
         text: {
           en: 'I added a volunteers page for native or near native speakers who want to improve nidhi’s translations, help translate the lessons, or hear from me when their language opens. The home page and the footer point to it, and the privacy notice says what its form collects and how long it is kept.',
           es: 'He añadido una página de voluntariado para quien hable un idioma de forma nativa o casi nativa y quiera mejorar las traducciones de nidhi, ayudar a traducir las lecciones o saber cuándo se abre su idioma. La página de inicio y el pie de página llevan a ella, y el aviso de privacidad explica qué recoge su formulario y cuánto tiempo se guarda.',
@@ -2214,6 +2519,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'lesson-index-button',
+        english: ['In this lesson'],
         text: {
           en: 'Lessons now have an “In this lesson” button: once the list at the top scrolls away, it opens that list again, so you can jump to any part without scrolling back up.',
           hi: 'पाठों में अब “In this lesson” बटन है: ऊपर की सूची स्क्रॉल होकर ओझल हो जाए, तो यह उसे फिर खोल देता है, ताकि आप बिना वापस ऊपर गए किसी भी हिस्से पर जा सकें।',

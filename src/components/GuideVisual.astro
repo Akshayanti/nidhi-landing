@@ -34,6 +34,10 @@ const lastBalance = timeline.length ? timeline[timeline.length - 1].balance : 0;
 // Notes are numbered in order, skipping lines that have none, so the marks run 1, 2, 3.
 let noteCount = 0;
 const docLines = visual.kind === 'annotated' ? visual.lines.map((l) => ({ ...l, n: l.note ? ++noteCount : 0 })) : [];
+
+/** A table column that holds only figures (an amount, a share, a count). */
+const amountColumn = (i: number) => i > 0 && visual.kind === 'table'
+  && visual.rows.every((r) => /^(about )?[−+-]?[€$£₹]?\s?\d[\d\s.,]*\s?(%|Kč)?$/.test(r[i] ?? ''));
 ---
 
 <figure class="gv" data-kind={visual.kind}>
@@ -67,12 +71,12 @@ const docLines = visual.kind === 'annotated' ? visual.lines.map((l) => ({ ...l, 
   {visual.kind === 'table' && (
     <div class="gv-table-wrap" role="group" aria-label={visual.caption} data-scroll-box>
       <table class="gv-table">
-        <thead><tr>{visual.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <thead><tr>{visual.columns.map((c, i) => <th scope="col" class={amountColumn(i) ? 'gv-num' : undefined}>{c}</th>)}</tr></thead>
         <tbody>
-          {visual.rows.map((r) => <tr>{r.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td><AmountText text={cell} /></td>)}</tr>)}
+          {visual.rows.map((r) => <tr>{r.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td class={amountColumn(i) ? 'gv-num' : undefined}><AmountText text={cell} /></td>)}</tr>)}
         </tbody>
         {visual.total && (
-          <tfoot><tr>{visual.total.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td><AmountText text={cell} /></td>)}</tr></tfoot>
+          <tfoot><tr>{visual.total.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td class={amountColumn(i) ? 'gv-num' : undefined}><AmountText text={cell} /></td>)}</tr></tfoot>
         )}
       </table>
     </div>
@@ -129,7 +133,7 @@ const docLines = visual.kind === 'annotated' ? visual.lines.map((l) => ({ ...l, 
     margin: var(--space-6) 0;
     padding: var(--space-4);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--color-bg-white);
   }
   /* A table needs no card around it: light rules are enough (council, Nov 10 2026). */
@@ -213,6 +217,8 @@ const docLines = visual.kind === 'annotated' ? visual.lines.map((l) => ({ ...l, 
   /* A cell is at least as wide as its longest word, so "(…4821)" never splits
      where it would fit: the table scrolls in its box instead (#814). */
   .gv-table th, .gv-table td { text-align: start; padding: var(--space-2); border-bottom: 1px solid var(--color-border-light); vertical-align: top; overflow-wrap: break-word; }
+  /* Amounts line up at their last digit, so they can be compared down a column. */
+  .gv-table .gv-num { text-align: end; }
   .gv-table thead th { font-size: var(--text-small); color: var(--color-text-secondary); }
   .gv-table tbody th { font-weight: 600; color: var(--color-text-primary); }
   .gv-table tfoot th, .gv-table tfoot td { font-weight: 700; border-bottom: none; border-top: 2px solid var(--color-border); }

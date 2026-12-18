@@ -32,7 +32,7 @@ const { freeHub: hub } = dict(locale);
 
 const siteUrl = 'https://nidhi.today';
 
-type Preview = 'donut' | 'bars' | 'browse' | 'fan' | 'rise';
+type Preview = 'donut' | 'bars' | 'browse' | 'fan' | 'rise' | 'paths';
 type ToolKey = keyof typeof hub.tools;
 
 interface ToolSpec {
@@ -70,7 +70,7 @@ const specs: ToolSpec[] = [
   {
     key: 'investOrPayOff',
     url: localizedPath(locale, INVEST_OR_PAY_OFF_URL),
-    preview: 'bars',
+    preview: 'paths',
     dataAttr: 'free-cta-invest-or-pay-off',
   },
 ];
@@ -142,7 +142,6 @@ const collectionPageSchema = {
     </nav>
 
     <header class="ft-pageHeader">
-      <p class="eyebrow ft-eyebrow">{hub.eyebrow}</p>
       <h1 class="ft-pageTitle">{hub.title}</h1>
       <p class="ft-pageLead">{hub.lead}</p>
     </header>
@@ -195,6 +194,17 @@ const collectionPageSchema = {
                   <rect x="42" y="33" width="9" height="15" rx="1.5" fill="var(--chart-usd)" opacity="0.55" />
                   <rect x="57" y="37" width="9" height="11" rx="1.5" fill="var(--chart-usd)" opacity="0.4" />
                   <path d="M 12 40 Q 40 34 68 12" stroke="var(--chart-eur)" stroke-width="2.5" fill="none" />
+                </svg>
+              )}
+              {tool.preview === 'paths' && (
+                <svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
+                  {/* Two ways from one starting point that end apart: pay off
+                      the debt, or invest. */}
+                  <path d="M 10 46 C 30 44 48 30 68 14" stroke="var(--chart-eur)" stroke-width="2.5" fill="none" />
+                  <path d="M 10 46 C 30 45 48 40 68 32" stroke="var(--chart-usd)" stroke-width="2.5" fill="none" />
+                  <circle cx="10" cy="46" r="4" fill="var(--chart-eur)" />
+                  <circle cx="68" cy="14" r="4" fill="var(--chart-eur)" />
+                  <circle cx="68" cy="32" r="4" fill="var(--chart-usd)" />
                 </svg>
               )}
               {tool.preview === 'browse' && (
@@ -274,6 +284,7 @@ const collectionPageSchema = {
     padding: 0;
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 6px;
   }
 
@@ -289,15 +300,12 @@ const collectionPageSchema = {
     text-align: center;
   }
 
-  .ft-eyebrow {
-    margin: 0 0 var(--space-2);
-  }
 
   .ft-pageTitle {
     font-family: var(--font-heading);
     font-size: var(--title-hub);
     line-height: var(--leading-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-hub);
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-3);
     font-weight: 700;
@@ -399,6 +407,11 @@ const collectionPageSchema = {
     transition: transform var(--motion-standard) var(--motion-ease);
   }
 
+  /* The words "Open the tool" say it: no second arrow beside them. */
+  .ft-toolCard.link-card::after {
+    content: none;
+  }
+
   .ft-toolCard:hover .ft-cta {
     transform: translateX(2px);
   }
@@ -423,7 +436,6 @@ const collectionPageSchema = {
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-4);
     font-weight: 700;
-    letter-spacing: -0.01em;
   }
 
   .ft-howList {
@@ -442,6 +454,7 @@ const collectionPageSchema = {
     line-height: 1.55;
     padding-left: var(--space-4);
     position: relative;
+    max-width: var(--measure);
   }
 
   .ft-howList li::before {

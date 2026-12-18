@@ -312,7 +312,7 @@ version, and the changelog stays in English in every edition (see `CLAUDE.md`).
 | refinancing scenario | escenario de refinanciación | |
 | n/a | n. d. | |
 | input prompt (Enter...) | Escribe... | *Escribe la cantidad*, *Escribe valores arriba*; not *Introduce*. |
-| Add (button) | Añadir | Infinitive on buttons: *Añadir entidad*, *+ Añadir activo*. |
+| Add (button) | Añadir | Infinitive on buttons: *Añadir entidad*, *+ Añadir una fila*. |
 | simulation, path | simulación, trayectoria | |
 | inflation calculator | calculadora de inflación | |
 | raise (in pay) | subida salarial | *Aumento de sueldo* is fine in prose; the field says *subida*. |

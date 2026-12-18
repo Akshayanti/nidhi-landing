@@ -26,6 +26,18 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 18, 2026',
+    iso: '2026-12-18',
+    material: true,
+    summary: 'The home page uses the reading progress kept in your browser for its main button too, the phone menu links to What\'s changed, and this notice starts with a list of its sections.',
+    details: [
+      'Reading progress (the nidhi-reading-progress key): the home page already reads it to point each learning route at the next lesson you have not read. Its main button now uses it as well: once a lesson is marked as read on this device, the button says "Continue reading" and leads to the learning path. The key still never leaves your browser, and nothing new is stored in it.',
+      'New data-attr label on the link to What\'s changed in the phone menu, recorded only if you accept the cookie banner, as before: nav-menu-changes. The phone menu no longer lists the editorial policy twice, so nav-menu-learn-editorial is no longer sent; nav-menu-editorial-policy stays.',
+      'This notice now begins with a list of links to its own sections, and the cookie banner\'s link to it is easier to tap. What the notice says is unchanged.',
+      'No analytics event, storage key or outside request is new or changed.',
+    ],
+  },
+  {
     date: 'Dec 17, 2026',
     iso: '2026-12-17',
     material: true,

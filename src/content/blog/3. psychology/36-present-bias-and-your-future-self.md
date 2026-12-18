@@ -90,7 +90,7 @@ No wonder now keeps winning. We are wired to take care of the person we can feel
   <text class="fig-sublabel" x="540" y="296" text-anchor="end">one week here barely registers</text>
   <text class="fig-quote-small" x="360" y="366" text-anchor="middle">Illustrative. The steep early drop is what makes saving feel so costly in the moment.</text>
 </svg>
-<figcaption>The discount curve is steepest right at the present. That single fact explains why "I'll start saving next month" feels so reasonable and so rarely happens.</figcaption>
+<figcaption>The discount curve is steepest right at the present. That single fact explains why “I’ll start saving next month” feels so reasonable and so rarely happens.</figcaption>
 </figure>
 
 ## Why "I'll start next month" never arrives

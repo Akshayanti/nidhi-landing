@@ -204,7 +204,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   ['loan amount is too large', 'amountMax'],
   ['loan is too small for this term', 'tooSmall'],
   ['monthly payment only covers the interest', 'interestOnly'],
-  ['enter a non-negative interest rate', 'rate'],
+  ['enter an interest rate of 0 or more', 'rate'],
   ['initial fixed period must be a whole number', 'initialFixed'],
   ['enter a term of at least one month', 'termMin'],
   ['term must be a whole number of months', 'termWhole'],
@@ -214,7 +214,7 @@ export const ENGINE_PHRASES: [phrase: string, key: keyof Strings['engine']['erro
   // `refinanceComparison`.
   ['refinance month must be at least', 'refiMonth'],
   ['refinance month must be before', 'refiMonthEnd'],
-  ['new rate must be non-negative', 'refiRate'],
+  ['the new rate must be 0 or more', 'refiRate'],
   ['new term must be at least', 'refiTerm'],
   ['no remaining balance at the refinance', 'refiBalance'],
   ['new loan is not valid', 'newLoan'],
@@ -262,6 +262,32 @@ export function engineErrorKey(raw: string): keyof Strings['engine']['errors'] |
   const lower = raw.toLowerCase();
   return ENGINE_PHRASES.find(([phrase]) => lower.includes(phrase))?.[1];
 }
+
+type RequiredField = 'principal' | 'annualRatePct' | 'termMonths' | 'monthlyPayment';
+
+/**
+ * The required boxes each message is about. Only those are marked: a reader
+ * with one wrong rate must not hear that the amount and the term are wrong
+ * too (#1024). A message about how the boxes go together names them all.
+ */
+const REQUIRED_AT_FAULT: Partial<Record<keyof Strings['engine']['errors'], readonly RequiredField[]>> = {
+  amount: ['principal'],
+  principal: ['principal'],
+  amountMax: ['principal'],
+  amountUnreadable: ['principal'],
+  rate: ['annualRatePct'],
+  term: ['termMonths'],
+  termMin: ['termMonths'],
+  termMax: ['termMonths'],
+  termWhole: ['termMonths'],
+  payment: ['monthlyPayment'],
+  paymentEnter: ['monthlyPayment'],
+  paymentUnreadable: ['monthlyPayment'],
+  belowInterest: ['monthlyPayment'],
+  notAmortizing: ['monthlyPayment'],
+  tooSmall: ['principal', 'termMonths'],
+  interestOnly: ['principal', 'annualRatePct', 'termMonths'],
+};
 
 /**
  * The coarse kind of problem the validation event sends as `firstReason`
@@ -1736,6 +1762,10 @@ export default function LoanCompare({
       </div>
 
       <h2 className="lc-srOnly" id={`${aprDocsId}-h`}>{strings.cardsHeading}</h2>
+      {/* What the mark beside a label means, in words on the page: a hover
+          title never reaches a thumb or a keyboard. Each box says "required"
+          to a screen reader itself, so this line is for the eye only. */}
+      <p className="lc-requiredNote" aria-hidden="true"><span className="lc-required">*</span> {strings.card.requiredTitle}</p>
       <div className="lc-grid" role="group" aria-labelledby={`${aprDocsId}-h`} aria-describedby={aprDocsId}>
         {vendors.map((v, i) => (
           <Fragment key={i}>
@@ -1979,11 +2009,7 @@ function VendorCard({
     setEdited((before) => new Set([...before, ...Object.keys(patch)]));
     onEdit(patch);
   };
-  // An amount or payment that cannot be read is named by itself, and only
-  // its box is marked: not an optional box, nor the rate or term (#898, council).
   const errorKey = result.error ? engineErrorKey(result.error) : undefined;
-  // A term with part of a month is the term box's alone (#930).
-  const unreadableRequired = errorKey === 'amountUnreadable' ? 'principal' : errorKey === 'paymentUnreadable' ? 'monthlyPayment' : errorKey === 'termWhole' ? 'termMonths' : null;
   // The optional boxes the card's message is about: each is marked and
   // pointed at it, as the required boxes are. Only the fault the message
   // names is marked: a second box marked as well would point a screen reader
@@ -2001,15 +2027,23 @@ function VendorCard({
       : errorKey === 'pointsAboveFee' ? (pointsCostAboveFee(vendor) ? ['pointsCostMajor'] : [])
       : [],
   );
-  // When that is what is wrong, the required boxes are not marked as well.
-  // Nor for a changing rate on a loan set by its payment: the message says
-  // where to go, and the amount, rate and payment are not what is wrong.
-  const requiredError = hasError && badOptional.size === 0 && errorKey !== 'hybridMode';
   // While a ? that arrived is still unedited, only the box holding it is
   // marked: the message says "this value", and a reader moving through the
   // boxes should not hear it on the one they just typed in (#825 review).
-  const marked = (field: 'principal' | 'annualRatePct' | 'termMonths' | 'monthlyPayment') =>
-    arrived ? !edited.has(field) && valueHoldsMarker(vendor[field]) : unreadableRequired ? field === unreadableRequired : requiredError;
+  const atFault = errorKey ? REQUIRED_AT_FAULT[errorKey] : undefined;
+  const marked = (field: RequiredField) =>
+    arrived ? !edited.has(field) && valueHoldsMarker(vendor[field]) : Boolean(atFault?.includes(field));
+  const shownRequired: RequiredField[] = ['principal', 'annualRatePct', vendor.modeKind === 'term' ? 'termMonths' : 'monthlyPayment'];
+  const wrong: (RequiredField | OptionalField)[] = [...shownRequired.filter(marked), ...badOptional];
+  // One wrong box has the message under it. A message about several boxes, or
+  // about none of them, stands where the results would be.
+  const errorAt = wrong.length === 1 ? wrong[0] : null;
+  const errorText = hasError && (
+    <p className="lc-error" id={errorId}>
+      <ErrorText>{arrived ? unreadableText : engineError(result.error ?? '', strings)}</ErrorText>
+    </p>
+  );
+  const errorUnder = (field: RequiredField | OptionalField) => (errorAt === field ? errorText : null);
   // Stryker disable next-line StringLiteral: equivalent. An empty suffix still gives the card a unique id, and the heading and what it labels use the same one.
   const headingId = id('heading');
   const notPaid = isNotPaidOff(result);
@@ -2148,6 +2182,7 @@ function VendorCard({
           aria-describedby={marked('principal') ? errorId : undefined}
           autoComplete="off"
         />
+        {errorUnder('principal')}
       </div>
 
       <div className="lc-field">
@@ -2165,6 +2200,7 @@ function VendorCard({
           aria-describedby={marked('annualRatePct') ? errorId : undefined}
           autoComplete="off"
         />
+        {errorUnder('annualRatePct')}
       </div>
 
       <fieldset className="lc-modeFieldset">
@@ -2215,6 +2251,7 @@ function VendorCard({
             aria-describedby={marked('termMonths') ? errorId : undefined}
             autoComplete="off"
           />
+          {errorUnder('termMonths')}
         </div>
       ) : (
         <div className="lc-field">
@@ -2232,15 +2269,14 @@ function VendorCard({
             aria-describedby={marked('monthlyPayment') ? errorId : undefined}
             autoComplete="off"
           />
+          {errorUnder('monthlyPayment')}
         </div>
       )}
 
       {/* Not a live region: the tool's one announcement says the settled result. */}
       <div className="lc-results" ref={results}>
         {hasError ? (
-          <p className="lc-error" id={errorId}>
-            <ErrorText>{arrived ? unreadableText : engineError(result.error ?? '', strings)}</ErrorText>
-          </p>
+          errorAt === null ? errorText : <p className="lc-resultsWait">{strings.delta.fix}</p>
         ) : (
           <>
             {/* Top three at-a-glance numbers. APR is the cross-vendor
@@ -2491,6 +2527,7 @@ function VendorCard({
                 aria-describedby={describedBy('initialFixedMonths', badOptional.has('initialFixedMonths'))}
                 autoComplete="off"
               />
+              {errorUnder('initialFixedMonths')}
               <p id={id('initialFixedMonths-help')} className="lc-fieldHelp">{strings.card.initialFixedHelp}</p>
             </div>
             <div className="lc-field">
@@ -2508,6 +2545,7 @@ function VendorCard({
                 aria-describedby={describedBy('subsequentRatePct', badOptional.has('subsequentRatePct'))}
                 autoComplete="off"
               />
+              {errorUnder('subsequentRatePct')}
               <p id={id('subsequentRatePct-help')} className="lc-fieldHelp">
                 {strings.card.subsequentRateHelp}
               </p>
@@ -2554,6 +2592,7 @@ function VendorCard({
             aria-describedby={badOptional.has('feeMajor') ? errorId : undefined}
             autoComplete="off"
           />
+          {errorUnder('feeMajor')}
         </div>
         <div className="lc-field">
           <label className="lc-fieldLabel" htmlFor={id('pointsCost')}>
@@ -2569,6 +2608,7 @@ function VendorCard({
             aria-describedby={describedBy('pointsCost', badOptional.has('pointsCostMajor'))}
             autoComplete="off"
           />
+          {errorUnder('pointsCostMajor')}
           <p id={id('pointsCost-help')} className="lc-fieldHelp">
             {strings.card.pointsCostHelp}
           </p>
@@ -2587,6 +2627,7 @@ function VendorCard({
             aria-describedby={describedBy('pointsReduction', badOptional.has('pointsRateReductionPct'))}
             autoComplete="off"
           />
+          {errorUnder('pointsRateReductionPct')}
           <p id={id('pointsReduction-help')} className="lc-fieldHelp">{strings.card.pointsReductionHelp}</p>
         </div>
       </FieldGroup>
@@ -2606,6 +2647,7 @@ function VendorCard({
             aria-describedby={badOptional.has('extraMonthly') ? errorId : undefined}
             autoComplete="off"
           />
+          {errorUnder('extraMonthly')}
         </div>
         <div className="lc-field">
           <label className="lc-fieldLabel" htmlFor={id('lumpSums')}>
@@ -2624,6 +2666,7 @@ function VendorCard({
             spellCheck={false}
             placeholder="12:5000;36:3000"
           />
+          {errorUnder('lumpSumsEncoded')}
           <p id={id('lumpSums-help')} className="lc-fieldHelp">
             {strings.card.lumpsHelp.before}
             <code>{strings.card.lumpsHelp.format}</code>
@@ -2649,6 +2692,7 @@ function VendorCard({
             aria-describedby={badOptional.has('prepayPenaltyPct') ? errorId : undefined}
             autoComplete="off"
           />
+          {errorUnder('prepayPenaltyPct')}
         </div>
         <div className="lc-field">
           <label className="lc-fieldLabel" htmlFor={id('prepayUntil')}>
@@ -2664,6 +2708,7 @@ function VendorCard({
             aria-describedby={describedBy('prepayUntil', badOptional.has('prepayPenaltyUntilMonth'))}
             autoComplete="off"
           />
+          {errorUnder('prepayPenaltyUntilMonth')}
           <p id={id('prepayUntil-help')} className="lc-fieldHelp">
             {strings.card.penaltyUntilHelp}
           </p>
@@ -3645,7 +3690,7 @@ function HorizonSection({
               <tr>
                 <th scope="col"><span className="lc-srOnly">{strings.delta.metricAria}</span></th>
                 {validRows.map((row) => (
-                  <th key={row.i}>
+                  <th key={row.i} scope="col">
                     {shownName(row.v.name, row.i, strings)}
                   </th>
                 ))}
@@ -3657,7 +3702,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.principalPaidMinor, currency)}</Amount>
                     </td>
                   );
@@ -3668,7 +3713,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.interestPaidMinor, currency)}</Amount>
                     </td>
                   );
@@ -3679,7 +3724,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.balanceMinor, currency)}</Amount>
                     </td>
                   );
@@ -3690,7 +3735,7 @@ function HorizonSection({
                 {validRows.map((row) => {
                   const snap = equityAtMonth(row.r.schedule, horizon, row.r.feeMinor);
                   return (
-                    <td key={row.i}>
+                    <td key={row.i} data-slot={VENDOR_LABELS[row.i]} style={{ '--lc-color': VENDOR_COLORS[row.i] } as React.CSSProperties}>
                       <Amount>{formatMoney(snap.totalOutOfPocketMinor, currency)}</Amount>
                     </td>
                   );

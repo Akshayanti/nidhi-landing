@@ -47,7 +47,7 @@ If [net worth](/blog/what-is-net-worth/) is a snapshot of your finances, cash fl
 
 Cash flow is simply the difference between money coming in and money going out over a specific period, usually a month. "Money coming in" means what reaches your account, your [take-home pay](/blog/gross-and-take-home-pay/), not the figure in your contract.
 
-> Cash Flow = Income - Expenses
+> Cash Flow = Income − Expenses
 
 **Positive cash flow**: You earn more than you spend. The difference can be saved, invested, or used to pay down debt. This is how wealth starts.
 
@@ -96,7 +96,7 @@ These are rough targets, not rules, and the split was written for US households:
 
 Once you know your cash flow number, turn it into a percentage:
 
-> Savings Rate = (Income - Expenses) x 100 / Income
+> Savings Rate = (Income − Expenses) × 100 / Income
 
 If you earn €3,000 and spend €2,400, your savings rate is 20%. For tracking whether you are building wealth, that number often tells you more than your salary alone. Someone earning €6,000 with a 5% savings rate is building wealth slower than someone earning €3,000 with a 20% savings rate.
 

@@ -108,9 +108,9 @@ Over 20 to 30 years, US stocks have ended ahead in every period in this table be
 
 | Time Horizon | Worst Historical Return (stocks, annualized) | Best Historical Return | Range |
 |---|---|---|---|
-| 1 year | -44% | +53% | 97 percentage points |
-| 5 years | -13% | +28% | 41 percentage points |
-| 10 years | -2% | +20% | 22 percentage points |
+| 1 year | −44% | +53% | 97 percentage points |
+| 5 years | −13% | +28% | 41 percentage points |
+| 10 years | −2% | +20% | 22 percentage points |
 | 20 years | +2% | +18% | 16 percentage points |
 
 *S&P 500 total returns with dividends reinvested, before inflation, for every rolling period from 1928 to 2025 (annual data compiled by Aswath Damodaran, NYU Stern). After inflation, each figure is lower by roughly the inflation of its period, which averaged about 3% a year in the US. Past performance does not indicate future results, and this table says nothing about other countries. The "time narrows risk" pattern is not a guarantee for any single market over any single window.*

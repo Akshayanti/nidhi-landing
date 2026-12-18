@@ -3,7 +3,7 @@
  * "What's changed", in whichever language it was asked for.
  *
  * One plain item per change a reader could notice, grouped by day and month,
- * newest first. The two latest months are open; older months fold under their
+ * newest first. The latest month is open; older months fold under their
  * name and a count, so the page stays short as it grows. The items live in
  * src/i18n/strings/changes.ts with all five languages side by side, so a
  * change cannot ship in one edition only; the page's own words are in the
@@ -16,13 +16,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DATE_LOCALE, LOCALE_META, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
 import { plural } from '../../i18n/plural.ts';
 import { CHANGE_DAYS, type ChangeItem } from '../../i18n/strings/changes.ts';
+import { markLanguages } from '../../utils/markLanguages.ts';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { changes } = dict(locale);
+const strings = dict(locale);
+const { changes } = strings;
+
+// A word quoted from another language is marked with that language, so a
+// screen reader changes voice for it (#1051, #1052): English kept in a
+// translated sentence, a Hindi tagline or a Czech amount on the other pages.
+// A phrase this page does not mark (its own language, or one named in
+// `notOn`) is still taken whole, with no language, so a shorter word from
+// another rule is not marked inside it: Spanish "mil" inside Czech "mil. Kč".
+const pieces = (text: string, item: ChangeItem) =>
+  markLanguages(text, [{ lang: 'en', words: item.english ?? [] }, ...(item.quoted ?? [])]
+    .map((q) => (q.lang === locale || ('notOn' in q && q.notOn?.includes(locale)) ? { lang: '', words: q.words } : q)));
 
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/changes/'), siteUrl).href;
@@ -48,8 +60,8 @@ for (const d of CHANGE_DAYS) {
   month.days.push({ date: d.date, label: dayLabel.format(asDate(d.date)), items: d.items });
   month.count += d.items.length;
 }
-// The two latest months stay open; older ones fold.
-const OPEN_MONTHS = 2;
+// The latest month stays open; older ones fold.
+const OPEN_MONTHS = 1;
 const countLabel = (n: number) =>
   format(plural(LOCALE_META[locale].htmlLang, n, changes.countOne, changes.countFew, changes.countOther), { count: n });
 
@@ -89,7 +101,7 @@ const webPageSchema = {
                 <li id={item.id}>
                   {/* A merged item's old ids stay anchors, so old links land here. */}
                   {item.aliases?.map((a) => <span id={a} class="changes-alias" aria-hidden="true"></span>)}
-                  {item.text[locale]}
+                  {item.lead && <><strong>{pieces(item.lead[locale], item).map((p) => (p.lang ? <span lang={p.lang}>{p.text}</span> : p.text))}{strings.fullStop}</strong>{' '}</>}{pieces(item.text[locale], item).map((p) => (p.lang ? <span lang={p.lang}>{p.text}</span> : p.text))}
                 </li>
               ))}
             </ul>
@@ -160,7 +172,7 @@ const webPageSchema = {
   .changes-month h2 {
     display: block;
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-lead);
     color: var(--color-deep-blue);
     margin: var(--space-10) 0 var(--space-4);

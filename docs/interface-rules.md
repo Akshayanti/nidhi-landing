@@ -22,6 +22,12 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Headings and main buttons are 700, labels and other buttons 600, text 400.
 - Headings have a line height of 1.25, or 1.4 in Devanagari, and break into even lines, except the home page's main title, which wraps as it comes.
 - Running text stops at about 65 characters a line. Tables, charts and panels do not.
+- Short headings take no full stop. A heading that is a whole sentence, such as a result, may keep it.
+- Italics are for titles of works and unfamiliar foreign words, never for emphasis, and never in Devanagari.
+- Tighter letter spacing only on titles over 32 px, and never in Devanagari.
+- Text longer than two lines starts at the left, not centred.
+- Fixed-width type is for code and short machine strings such as verification codes, never for amounts.
+- Red (`#991100` light, `#FF9E80` dark) is for errors and for buttons that delete for good, and may be used for debts and falling values. Every other cost, loss or increase is ordinary text. Colour alone never tells these apart: an error has a message and marks the field at fault, where there is one; an amount has a sign or words, and never a tinted box, an edge or an error icon. Chart series and lesson levels keep their palette colours.
 
 ## Space and shape
 
@@ -30,6 +36,17 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Corners are 12 px on a card, 8 px on what is inside it, 4 px further in. Pills are round.
 - In light mode, a card that can be pressed has a soft two-layer shadow. In dark mode a lighter surface and an edge show height, not a shadow.
 - Text beside a figure lines up on the baseline; an icon beside text lines up on its middle.
+- Parts of a screen are told apart by space first, then a background, then a border. A box is for a control, or for content that stands apart from the text around it.
+- A coloured stripe down the side of a box is kept for warnings, errors and quotations, and never carries the meaning alone.
+- A card carries at most three tags. Details a person needs, such as a date or a status, are not tags.
+
+## What a screen says
+
+- The main task or result has the most weight on a screen. Things of equal importance look equal.
+- A thing is said once, unless repeating it helps a person understand, compare or act.
+- Where a page has a natural next step, its end offers that one first, after any notice or choice that is required. Anything else comes after it.
+- Progress shows what is done, without streaks, pressure to catch up, or countdowns meant to hurry. Deadlines and overdue items are stated plainly.
+- A person's data and control over their money are always protected. When clarity and looks disagree, clarity wins.
 
 ## Buttons and things to press
 
@@ -45,6 +62,8 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 
 - Every field has a label that stays in view. A placeholder never repeats the label.
 - An error stands beside its field, says what to do, and keeps what was typed.
+- An error marks only the field at fault. When several fields cause it together, the message names them; when none is at fault, it stands by the result or the action that failed.
+- A field for a person's own figure starts empty, or shows what they recorded before, never a figure chosen for them. Where a tool opens with a worked example instead, it says so in words.
 - One way of marking fields in each form: the fewer ones are marked, in words ("optional") or with the form's explained asterisk, never both. A field's width hints at what goes in it.
 - Nothing is chosen for a person when the choice is about their privacy or money: sharing asks "full" or "amounts hidden" first.
 - An empty screen says what will be here and offers one next step.
@@ -85,3 +104,4 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 | When a wait is shown | an answer or a "working" line within 400 ms | no sign of waiting under one second |
 | A wide table on a phone | one block per row | stays a table, scrolling in its own box with the row headings in place |
 | Heading space | reading pages, and the compact set in the tools | the compact set |
+| Centred introductions | on the free tools, up to four lines, until the owner decides (#1044) | the rule: from the left |

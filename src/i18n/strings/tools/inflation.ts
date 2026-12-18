@@ -79,7 +79,6 @@ export const inflationEn = {
       freeTools: 'Free tools',
       this: 'Inflation calculator',
     },
-    eyebrow: 'Free tools',
     title: 'Inflation calculator: what money buys over time',
     /**
      * Three parts: phones show the first and the last (`toolp-wideOnly` hides
@@ -437,7 +436,7 @@ export const inflationEn = {
       /** The fallback prompt when the clipboard is unavailable. */
       copyPrompt: 'Copy this link:',
       /** Over the copied address, kept under the buttons until the form changes (#711). */
-      copiedBar: 'Link copied. You can also copy it from here:',
+      copiedBar: 'Link copied. It contains the numbers you entered. You can also copy it from here:',
       shareUrlAria: 'Link to this calculation',
       shareStatus: 'Link copied to the clipboard.',
       reset: 'Reset',
@@ -496,7 +495,6 @@ export const inflationHi: typeof inflationEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'महँगाई कैलकुलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'महँगाई कैलकुलेटर: समय के साथ पैसे से कितना ख़रीदा जा सकता है',
     lead: {
       before: 'देखें कि सालों में महँगाई किसी रकम पर क्या असर डालती है',
@@ -793,7 +791,7 @@ export const inflationHi: typeof inflationEn = {
       copy: 'इस हिसाब का लिंक कॉपी करें',
       copied: 'लिंक कॉपी हो गया',
       copyPrompt: 'यह लिंक कॉपी करें:',
-      copiedBar: 'लिंक कॉपी हो गया। आप इसे यहाँ से भी कॉपी कर सकते हैं:',
+      copiedBar: 'लिंक कॉपी हो गया। इसमें आपके लिखे आँकड़े हैं। आप इसे यहाँ से भी कॉपी कर सकते हैं:',
       shareUrlAria: 'इस हिसाब का लिंक',
       shareStatus: 'लिंक क्लिपबोर्ड पर कॉपी हो गया।',
       reset: 'रीसेट करें',
@@ -849,7 +847,6 @@ export const inflationEs: typeof inflationEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Calculadora de inflación',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Calculadora de inflación: qué compra el dinero con el tiempo',
     lead: {
       before: 'Mira qué le hace la inflación a una cantidad con los años',
@@ -1146,7 +1143,7 @@ export const inflationEs: typeof inflationEn = {
       copy: 'Copiar un enlace a este cálculo',
       copied: 'Enlace copiado',
       copyPrompt: 'Copia este enlace:',
-      copiedBar: 'Enlace copiado. También puedes copiarlo desde aquí:',
+      copiedBar: 'Enlace copiado. Contiene las cifras que escribiste. También puedes copiarlo desde aquí:',
       shareUrlAria: 'Enlace a este cálculo',
       shareStatus: 'Enlace copiado al portapapeles.',
       reset: 'Restablecer',
@@ -1205,7 +1202,6 @@ export const inflationCs: typeof inflationEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Inflační kalkulačka',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Inflační kalkulačka: co si za peníze koupíte v průběhu času',
     lead: {
       before: 'Podívejte se, co inflace s částkou udělá v průběhu let',
@@ -1502,7 +1498,7 @@ export const inflationCs: typeof inflationEn = {
       copy: 'Kopírovat odkaz na tento výpočet',
       copied: 'Odkaz zkopírován',
       copyPrompt: 'Zkopírujte tento odkaz:',
-      copiedBar: 'Odkaz zkopírován. Můžete ho zkopírovat i\u00a0odsud:',
+      copiedBar: 'Odkaz zkopírován. Obsahuje zadaná čísla. Můžete ho zkopírovat i\u00a0odsud:',
       shareUrlAria: 'Odkaz na tento výpočet',
       shareStatus: 'Odkaz zkopírován do schránky.',
       reset: 'Obnovit výchozí',
@@ -1553,7 +1549,6 @@ export const inflationMr: typeof inflationEn = {
       freeTools: 'मोफत साधने',
       this: 'महागाई कॅल्क्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'महागाई कॅल्क्युलेटर (Inflation Calculator): काळानुसार पैशात काय मिळते',
     lead: {
       before: 'वर्षानुवर्षे महागाई एखाद्या रकमेचे काय करते ते पाहा',
@@ -1850,7 +1845,7 @@ export const inflationMr: typeof inflationEn = {
       copy: 'या हिशेबाची लिंक कॉपी करा',
       copied: 'लिंक कॉपी झाली',
       copyPrompt: 'ही लिंक कॉपी करा:',
-      copiedBar: 'लिंक कॉपी झाली. तुम्ही ती इथूनही कॉपी करू शकता:',
+      copiedBar: 'लिंक कॉपी झाली. तिच्यात तुम्ही लिहिलेले आकडे आहेत. तुम्ही ती इथूनही कॉपी करू शकता:',
       shareUrlAria: 'या हिशेबाची लिंक',
       shareStatus: 'लिंक क्लिपबोर्डवर कॉपी झाली.',
       reset: 'रीसेट करा',

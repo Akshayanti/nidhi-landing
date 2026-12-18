@@ -72,12 +72,6 @@ const summaryParts = [
 const summary = summaryParts.join(topicStrings.summary.join);
 
 // Every tag a card on this page can show needs its own link.
-const tagHrefs: Record<string, string> = {};
-const tagLabels: Record<string, string> = {};
-for (const t of lessons.flatMap((p) => p.tags)) {
-  tagHrefs[t] = blogTagPath(locale, t);
-  tagLabels[t] = tagChipLabel(t, learn.tags[t]?.name, locale === DEFAULT_LOCALE);
-}
 
 const tagBreadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -141,9 +135,8 @@ const tagItemListSchema = {
         <span aria-current="page">{formatted}</span>
       </nav>
       <header class="topic-page-header">
-        <p class="eyebrow eyebrow--muted topic-page-eyebrow">{topicStrings.eyebrow}</p>
         <h1>{formatted}</h1>
-        <p class="topic-page-desc">{description}</p>
+        <p class="topic-page-desc">{meta?.card ?? description}</p>
         {summary && <p class="topic-page-count">{summary}{strings.fullStop}</p>}
       </header>
 
@@ -153,8 +146,6 @@ const tagItemListSchema = {
         client:idle
         groups={islandGroups}
         strings={learn.island}
-        tagHrefs={tagHrefs}
-        tagLabels={tagLabels}
         inclusiveLabel={learn.levels['inclusive-finances'] ?? learn.levelFallback}
         dateLocale={DATE_LOCALE[locale]}
       />
@@ -186,10 +177,6 @@ const tagItemListSchema = {
     margin-bottom: var(--space-8);
   }
 
-  .topic-page-eyebrow {
-    margin: 0;
-  }
-
   .topic-page-header h1 {
     margin: var(--space-1) 0 var(--space-2);
     font-size: var(--title-hub);
@@ -198,6 +185,7 @@ const tagItemListSchema = {
   }
 
   .topic-page-desc {
+    max-width: var(--measure);
     margin: 0 0 var(--space-2);
     font-size: var(--text-prose);
     color: var(--color-text-secondary);

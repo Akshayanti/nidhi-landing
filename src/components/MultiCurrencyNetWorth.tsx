@@ -932,6 +932,7 @@ export default function MultiCurrencyNetWorth({
         <div className="mcnw-banner mcnw-bannerWarn" role="alert">
           <span>
             {strings.rates.errorBefore}{' '}
+            {hasData && !canShare && <>{strings.rates.shareOff}{' '}</>}
             <button
               type="button"
               className="btn btn--outline mcnw-retryBtn"
@@ -1237,6 +1238,20 @@ function TotalAnnouncement({ withheld, result, functionalCurrency, hidden, strin
   );
 }
 
+/**
+ * The class of a drawn amount: red when it is owed or below zero, the same red
+ * as in the planner (docs/interface-rules.md). Read from the minus sign the
+ * amount shows, so colour and sign never disagree.
+ */
+function owedClass(drawn: string): string | undefined {
+  return drawn.includes('\u2212') ? 'mcnw-owed' : undefined;
+}
+
+/** One amount, red with its minus sign when it is owed or below zero. */
+function SignedAmount({ children, shared }: { children: string; shared?: number }) {
+  return <span className={owedClass(children)}><Amount shared={shared}>{children}</Amount></span>;
+}
+
 function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRates, strings, hidePct = false, hideAmounts = false, rows, actions, onExample }: ResultsPanelProps) {
   const { formatMoney, formatPercent } = useMoney();
   // Net worth of zero or less: no position is a share of it, so no card states one.
@@ -1286,14 +1301,14 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
         ) : (
           <div className="mcnw-total">
             <span className="mcnw-totalLabel">{strings.results.totalLabel}</span>
-            <span className="mcnw-totalValue"><Amount>{money(result.positions[0].netAmountOriginal)}</Amount></span>
+            <span className="mcnw-totalValue"><SignedAmount>{money(result.positions[0].netAmountOriginal)}</SignedAmount></span>
           </div>
         )}
         {split && !hideAmounts && (
           // What is owned and what is owed are compared, so they share one size.
           <dl className="mcnw-split">
             <div><dt>{strings.results.whatYouOwn}</dt><dd><Amount shared={splitLength}>{money(split.owned)}</Amount></dd></div>
-            <div><dt>{strings.results.whatYouOwe}</dt><dd><Amount shared={splitLength}>{money(split.owed > 0 ? -split.owed : 0)}</Amount></dd></div>
+            <div><dt>{strings.results.whatYouOwe}</dt><dd><SignedAmount shared={splitLength}>{money(split.owed > 0 ? -split.owed : 0)}</SignedAmount></dd></div>
           </dl>
         )}
         <p className="mcnw-singleNote">
@@ -1341,7 +1356,7 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
       ) : ratesUsable && totalLabel ? (
         <div className="mcnw-total">
           <span className={`mcnw-totalLabel${partial ? ' mcnw-totalLabel--partial' : ''}`}>{totalWord}</span>
-          <span className="mcnw-totalValue"><Amounts>{totalLabel}</Amounts></span>
+          <span className="mcnw-totalValue"><span className={owedClass(totalLabel)}><Amounts>{totalLabel}</Amounts></span></span>
           {partial && (
             <span className="mcnw-totalHint">
               {strings.results.partialHint}
@@ -1377,9 +1392,9 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
                   // Exposure, named as what it is: with a debt in another currency it can pass 100%.
                   pos.pctOfTotal !== 0 && !noShares && <> · {Math.abs(pos.pctOfTotal) > 999 ? strings.results.overOfNetWorth : format(strings.results.ofNetWorth, { pct: formatPercent(pos.pctOfTotal, functionalCurrency).replace('-', '\u2212') })}</>
                 )}
-                {!hideAmounts && gap !== 'all' && !pos.rateUnavailable && pos.netAmountFunctional !== 0 && <> · <Amount>{cardMoney(pos.netAmountFunctional, functionalCurrency)}</Amount></>}
+                {!hideAmounts && gap !== 'all' && !pos.rateUnavailable && pos.netAmountFunctional !== 0 && <> · <SignedAmount>{cardMoney(pos.netAmountFunctional, functionalCurrency)}</SignedAmount></>}
                 {/* Unconverted, in its own currency, from the rows. */}
-                {!hideAmounts && (pos.rateUnavailable || gap === 'all') && <> · <Amount>{cardMoney(pos.netAmountOriginal, pos.code)}</Amount></>}
+                {!hideAmounts && (pos.rateUnavailable || gap === 'all') && <> · <SignedAmount>{cardMoney(pos.netAmountOriginal, pos.code)}</SignedAmount></>}
               </span>
               {!gap && (
                 <span
@@ -1391,9 +1406,9 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
                 </span>
               )}
             </div>
-            {/* With no rate, the paragraph below says so once (#618); the head
-                already reads "Rate unavailable". */}
-            {!gap && !pos.rateUnavailable && <p className="mcnw-riskLabel">{riskLabel(strings, pos.riskLevel)}</p>}
+            {/* The badge names the level; a card with no band says why here. With no
+                rate, the paragraph below says so once (#618). */}
+            {!gap && !pos.rateUnavailable && pos.riskLevel === 'unbanded' && <p className="mcnw-riskLabel">{riskLabel(strings, pos.riskLevel)}</p>}
             {((!gap && !(unknown && !pos.rateUnavailable)) || (partial && pos.rateUnavailable)) && <Recommendation pos={pos} functionalCurrency={functionalCurrency} hidePct={hidePct} noShares={noShares} strings={strings} />}
           </div>
         ))}
@@ -2111,7 +2126,7 @@ function ConcentrationChart({ positions: allPositions, functionalCurrency, strin
                 <SeriesMarker index={arc.slot} color={arc.color} className="mcnw-legendSwatch" />
                 <span className="mcnw-legendCode">{arc.pos.code}</span>
                 <span className="mcnw-legendPct">{pct(arc.amount)}</span>
-                {showAmounts && <span className="mcnw-legendAmount"><Amount>{amountOf(arc.pos)}</Amount></span>}
+                {showAmounts && <span className="mcnw-legendAmount"><SignedAmount>{amountOf(arc.pos)}</SignedAmount></span>}
               </button>
             </li>
           ))}

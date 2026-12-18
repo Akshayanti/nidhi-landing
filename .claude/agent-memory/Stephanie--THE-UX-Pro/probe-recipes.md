@@ -25,6 +25,9 @@ metadata:
 - Focused element's AX node: `Runtime.evaluate('document.activeElement')` → `DOM.describeNode` → `Accessibility.getPartialAXTree({backendNodeId})`; scanning the full tree for `focused` returns the RootWebArea.
 - Sideways-scroll culprit: list the deepest elements with right edge past `clientWidth`, filtering the sticky header. SVG text past the edge inside self-scrolling figures is not a culprit. Mid-word breaks: `Range.getClientRects` per word (split on hyphens first) or per child node.
 - `getComputedStyle` returns `color(srgb r g b)` for `color-mix()` tokens: scale by 255, a naive rgb regex reads near-black.
+- Hyphenation: Chrome skips capitalised words in English only (Spanish and Czech capitalised words do hyphenate), so `hyphens: auto` does nothing for Title Case English; test with the real text, and look at a screenshot. A `lang="en"` span inside es/cs text therefore loses hyphenation for its capitalised words at 400%. Line-by-line text from per-character `Range` rects: take the LAST rect of each character, the first puts a line's first letter on the line above. A fresh profile hyphenated once `hyphen-data/` was copied in from an installed Chrome profile.
+- tsx compiles a named arrow function inside `page.evaluate` to a `__name(...)` call the page does not have ("__name is not defined"): write helpers inline, with no `const f = () =>` in the evaluated function.
+- A `lang` span is not layout-neutral: it splits the shaping run, so a line can rewrap by a word (hi /changes/ at 1280 px: one item a line taller), and at `max-width: 9em` a `lang="en"` span in Hindi or Marathi gains `hyphens: auto` (global.css). To judge it, unwrap the spans in the page, `normalize()` and compare `li` heights and per-character lines; a benign rewrap is not a finding, a quote mark alone on a line that the unwrapped text did not have is worth a note.
 
 **Driving state**
 - Net worth rates: intercept `api.frankfurter.dev` and answer with CORS headers; abort it for the no-rates path. Tool state from tsx (`encodeFullData`, `encodeShared`), opened after `#`.
@@ -33,3 +36,4 @@ metadata:
 - Hub and lesson search: a fresh page per query (retyping concatenates). The index is English only; "money" is a stop word except when it is the whole query (`TOPIC_ALONE` in `siteSearch.ts`, which also maps dinero, peníze and the hi/mr words to it).
 
 Related: [[review-method]].
+- Unmarked quoted words on /changes/: no browser needed. Import `CHANGES` and `markLanguages` with tsx, apply the page's rule mapping per edition, and scan the unmarked pieces for another script (Devanagari or Arabic on en/es/cs; Czech or Spanish diacritics on en/hi/mr). On 2026-12-18 only standalone digits of another script came up, which the council left without a language ([[standing-decisions]]). Latin words without diacritics quoted between Latin editions need a read by eye.

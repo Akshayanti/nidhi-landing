@@ -72,7 +72,7 @@ const href = (path: string) => navHref(locale, path);
     </nav>
     <div class="footer-bottom">
       <p class="disclaimer">
-        {strings.footer.disclaimerShort}{' '}<span class="footer-wideOnly">{strings.footer.disclaimerLong}</span>
+        {strings.footer.disclaimerShort}{' '}{strings.footer.disclaimerLong}
       </p>
       <p class="footer-copy">
         <span class="footer-copyText">{format(strings.footer.copyright, { year })}</span>
@@ -228,8 +228,7 @@ const href = (path: string) => navHref(locale, path);
 
     /* Only while the header menu can open: it is opened by a script, which
        marks the page with .js (#404). Without it the columns stay. */
-    :global(html.js) .footer-cols,
-    .footer-wideOnly { display: none; }
+    :global(html.js) .footer-cols { display: none; }
 
     .footer-bottom {
       border-top: 0;

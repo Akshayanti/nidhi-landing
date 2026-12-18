@@ -90,17 +90,17 @@ Lower costs move both at once. €80,000 of income with €48,000 of spending is
   <text class="fig-title" x="360" y="42" text-anchor="middle">Same income, different expense base</text>
   <text class="fig-subtitle" x="360" y="68" text-anchor="middle">€80,000 net income. Illustrative FI timelines from savings-rate maths.</text>
   <text class="fig-tick" x="200" y="112" text-anchor="middle">High-cost location</text>
-  <rect x="150" y="130" width="100" height="150.0" class="fig-fill-warn" opacity="0.55" />
+  <rect x="150" y="130" width="100" height="150.0" class="fig-fill-warn fig-tint" />
   <text class="fig-quote-small" x="200" y="203.0" text-anchor="middle">Expenses</text>
   <text class="fig-quote-small" x="200" y="221.0" text-anchor="middle">€48k</text>
-  <rect x="150" y="280.0" width="100" height="100.0" class="fig-fill-success" opacity="0.6" />
+  <rect x="150" y="280.0" width="100" height="100.0" class="fig-fill-success fig-tint" />
   <text class="fig-quote-small" x="200" y="335.0" text-anchor="middle">Save €32k</text>
   <text class="fig-tick" x="200" y="408" text-anchor="middle">FI in ~22 years</text>
   <text class="fig-tick" x="520" y="112" text-anchor="middle">Low-cost location</text>
-  <rect x="470" y="130" width="100" height="75.0" class="fig-fill-warn" opacity="0.55" />
+  <rect x="470" y="130" width="100" height="75.0" class="fig-fill-warn fig-tint" />
   <text class="fig-quote-small" x="520" y="165.5" text-anchor="middle">Expenses</text>
   <text class="fig-quote-small" x="520" y="183.5" text-anchor="middle">€24k</text>
-  <rect x="470" y="205.0" width="100" height="175.0" class="fig-fill-success" opacity="0.6" />
+  <rect x="470" y="205.0" width="100" height="175.0" class="fig-fill-success fig-tint" />
   <text class="fig-quote-small" x="520" y="297.5" text-anchor="middle">Save €56k</text>
   <text class="fig-tick" x="520" y="408" text-anchor="middle">FI in ~9 years</text>
 </svg>

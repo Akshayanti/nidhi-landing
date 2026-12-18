@@ -1,0 +1,59 @@
+---
+/**
+ * A long page's list of its sections, under its introduction, so a reader can
+ * see what is there and go to it (#1024). Plain links to anchors.
+ */
+interface Props {
+  title: string;
+  items: readonly { id: string; label: string }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<nav class="page-sections" aria-labelledby="page-sections-h">
+  <h2 id="page-sections-h" class="page-sections-title">{title}</h2>
+  <ul role="list">
+    {items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .page-sections {
+    margin: 0 0 var(--space-8);
+  }
+
+  .page-sections .page-sections-title {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-heading);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .page-sections ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 18rem;
+    column-gap: var(--space-8);
+  }
+
+  .page-sections li {
+    break-inside: avoid;
+    margin: 0;
+  }
+
+  .page-sections a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-deep-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media print {
+    .page-sections { display: none; }
+  }
+</style>

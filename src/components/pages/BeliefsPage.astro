@@ -106,7 +106,6 @@ const breadcrumbSchema = {
           />
         </div>
         <h1 class="beliefs-title">{beliefs.title}</h1>
-        <p class="beliefs-intro">{beliefs.intro}</p>
       </div>
 
       <div class="beliefs-list">
@@ -164,7 +163,7 @@ const breadcrumbSchema = {
           </div>
         </div>
 
-        <div class="belief" style="--accent: var(--color-danger);">
+        <div class="belief" style="--accent: var(--color-deep-blue);">
           <div class="belief-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </div>
@@ -217,7 +216,6 @@ const breadcrumbSchema = {
   }
 
   .hero {
-    text-align: center;
     margin-bottom: var(--space-10);
   }
 
@@ -251,13 +249,6 @@ const breadcrumbSchema = {
     margin-bottom: var(--space-2);
   }
 
-  .beliefs-intro {
-    font-size: var(--text-base);
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-    font-style: italic;
-  }
-
   .beliefs-list {
     display: flex;
     flex-direction: column;
@@ -272,15 +263,13 @@ const breadcrumbSchema = {
     padding: var(--space-5);
     background: var(--color-bg-subtle);
     border-radius: var(--radius-lg);
-    border-left: 3px solid var(--accent);
   }
 
   .belief-icon {
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background: rgba(0, 137, 123, 0.06);
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -350,7 +339,6 @@ const breadcrumbSchema = {
   .cta-block {
     margin-top: var(--space-10);
     padding: var(--space-6);
-    text-align: center;
     background: var(--color-bg-white);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
@@ -373,7 +361,6 @@ const breadcrumbSchema = {
   .cta-links {
     display: flex;
     gap: var(--space-4);
-    justify-content: center;
     flex-wrap: wrap;
   }
 
@@ -382,6 +369,6 @@ const breadcrumbSchema = {
     .belief-icon { width: 36px; height: 36px; }
     .belief strong { font-size: var(--text-small); }
     .belief p { font-size: var(--text-small); }
-    .cta-links { flex-direction: column; align-items: center; }
+    .cta-links { flex-direction: column; align-items: flex-start; }
   }
 </style>

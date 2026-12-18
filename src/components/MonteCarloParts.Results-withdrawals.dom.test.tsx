@@ -10,7 +10,7 @@ import { Results } from './MonteCarloSimulator.tsx';
 
 type Plan = ReturnType<typeof worked>;
 const panel = (plan: Plan, style: Style = {}, shown: Plan = plan) =>
-  draw(<Results result={shown.worded} exact={shown.exact} state={plan.state} code={plan.state.currency} busy={false} withheld={null} strings={island} actions={null} />, style);
+  draw(<Results result={shown.worded} exact={shown.exact} state={plan.state} code={plan.state.currency} busy={false} working={null} withheld={null} strings={island} actions={null} />, style);
 const oneYear = (withdrawal: number) => drawdown(withdrawal, { start: 100_000, withdrawYears: 1 });
 
 describe('the results of a plan with withdrawals', () => {

@@ -99,6 +99,7 @@ export const en = {
       about: 'About nidhi',
       beliefs: 'What I believe',
       editorialPolicy: 'Editorial policy',
+      changes: "What's changed",
       contact: 'Contact',
       email: 'Email',
       instagram: 'Instagram',
@@ -253,9 +254,9 @@ export const en = {
     },
     body: {
       whoIsWriting:
-        "Every lesson on this site goes out under one name: nidhi. I started it because I couldn't find a finance tool for an ordinary life with money in more than one currency, debts in another, and a future that crossed borders. The lessons come from the same place: real questions I have had to answer, explained the way I wish someone had explained them to me.",
+        "I started nidhi because I couldn't find a finance tool for an ordinary life with money in more than one currency, debts in another, and a future that crossed borders. The lessons come from the same place: real questions I have had to answer, explained the way I wish someone had explained them to me.",
       whyYouCanTrustIt1:
-        'The authority here is practitioner and research-led, not a wall of letters after a name. nidhi builds the tools that the lessons describe, which means the writing is grounded in working through the numbers, not in repeating talking points. Where a lesson rests on a study or a dataset, it names it, and the books, reference pages and primary material behind it are listed on each lesson under “Suggested Reading.”',
+        'The authority here is practitioner and research-led, not a wall of letters after a name. nidhi builds the tools that the lessons describe, which means the writing is grounded in working through the numbers, not in repeating talking points. Where a lesson rests on a study or a dataset, it names it, and the books, reference pages and primary material behind it are listed on each lesson under “Suggested reading.”',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
         "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. Sources cited only inside a lesson's text are not counted here.",
@@ -329,11 +330,9 @@ export const en = {
         multiCurrencyFinance: 'Multi-Currency Finance',
       },
       breadcrumbHome: 'Home',
-      breadcrumbAbout: 'What I Believe',
+      breadcrumbAbout: 'What I believe',
     },
-    title: 'What I Believe',
-    intro:
-      "I started nidhi because I couldn't find a decent finance tool, so I got annoyed enough to build one",
+    title: 'What I believe',
     items: {
       frustration: {
         heading: 'This whole thing started out of frustration',
@@ -394,10 +393,10 @@ export const en = {
       },
     },
     cta: {
-      text: "Convinced? Or think I'm full of it?",
+      text: 'Do you agree, or see it differently?',
       sub: "Either way, I'd love to hear from you",
-      email: 'Drop me a love letter',
-      instagram: 'Slide into my DMs',
+      email: 'Email hello@nidhi.today',
+      instagram: 'Instagram @nidhi.today',
     },
   },
 
@@ -442,7 +441,7 @@ export const en = {
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
     },
     reviewed: {
-      scope: 'The last full review was on 10 November 2026. It covered 62 pages at five screen widths, in the light and the dark theme and in all five languages, with an automated checker and checks by hand, in a browser on a computer. A second pass looked at touch, slow connections, printing, high-contrast mode and the emails, by imitating each one in that browser.',
+      scope: 'The last full review was on November 10, 2026. It covered 62 pages at five screen widths, in the light and the dark theme and in all five languages, with an automated checker and checks by hand, in a browser on a computer. A second pass looked at touch, slow connections, printing, high-contrast mode and the emails, by imitating each one in that browser.',
       limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
     },
     barriers: {
@@ -489,9 +488,9 @@ export const en = {
       // Its own key rather than reuse of `name`, as on the other two prose
       // pages: a breadcrumb label wants to be short, and in some languages a
       // page title and a trail label genuinely differ.
-      breadcrumbThis: 'Editorial Policy',
+      breadcrumbThis: 'Editorial policy',
     },
-    title: 'Editorial Policy',
+    title: 'Editorial policy',
     intro:
       'Money writing should be easy to check and honest about its limits. This page explains how every lesson on nidhi is built, sourced, checked and corrected, how AI tools are used along the way, and where the line sits between education and advice.',
     sections: {
@@ -533,7 +532,7 @@ export const en = {
       anyCountry:
         'The lessons are written for readers anywhere, not for one country. The ideas they teach, such as net worth, diversification or how inflation shrinks savings, work the same way everywhere. The rules around those ideas do not: tax, retirement and tax-advantaged accounts, state pensions and benefits, credit scoring, deposit protection and consumer law differ from country to country, and sometimes within one. Lessons explain the general idea on purpose. Where one depends on rules like these, it says so, and a “Where to check locally” note after the lesson names the usual places to check them where you live, such as your tax authority, your financial regulator or a qualified local adviser. Examples are often in euros; that is a choice of currency, not a sign that a rule is European. Where evidence comes from one country\'s data, such as US stock market history, the lesson says that too, along with what it may not tell you about other markets.',
       sourcesAndFigures:
-        'Claims rest on primary and reputable secondary sources: established books, recognized reference material and public data. Where a lesson draws on specific sources, they are listed on the lesson itself under “Suggested Reading,” so you can follow the trail rather than take my word for it. Figures a reader could act on are given with their source and what they cover, and lessons are checked against each other so that the same quantity carries the same value. Rules of thumb with no single source are labelled as rules of thumb. If you find a figure that is neither sourced nor labelled, or two lessons that disagree, see Corrections below. Worked examples use realistic numbers, and where a number is illustrative rather than a forecast, the lesson says so. Exchange rates in the free tools are reference rates from central banks and other official sources, dated on screen.',
+        'Claims rest on primary and reputable secondary sources: established books, recognized reference material and public data. Where a lesson draws on specific sources, they are listed on the lesson itself under “Suggested reading,” so you can follow the trail rather than take my word for it. Figures a reader could act on are given with their source and what they cover, and lessons are checked against each other so that the same quantity carries the same value. Rules of thumb with no single source are labelled as rules of thumb. If you find a figure that is neither sourced nor labelled, or two lessons that disagree, see Corrections below. Worked examples use realistic numbers, and where a number is illustrative rather than a forecast, the lesson says so. Exchange rates in the free tools are reference rates from central banks and other official sources, dated on screen.',
       aiUsed1:
         "nidhi uses AI tools, including Anthropic's Claude and other AI agents, in its work. They help research, draft and edit lessons; check lessons against this page; question the financial reasoning in a lesson or a tool from the point of view of an experienced adviser; and build the site and its free tools. Separate AI agents are set against each other's work on purpose, to catch what one of them misses.",
       aiUsed2: {
@@ -734,8 +733,7 @@ export const en = {
       home: 'Home',
       this: 'Free tools',
     },
-    eyebrow: 'Free tools',
-    title: 'Free personal finance tools that run in your browser.',
+    title: 'Free personal finance tools that run in your browser',
     lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
     /** Under the tool cards: the planner, with a link to /beta/. */
     planner: { text: "Each tool answers one question. The planner is being built to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
@@ -1259,6 +1257,12 @@ export const en = {
    * strings are the only page copy on the site that is not reached through a
    * route's own locale.
    */
+  /** A long page's list of its own sections, and the fold of its older corrections. */
+  longPage: {
+    sections: 'On this page',
+    olderCorrections: 'Earlier corrections ({n})',
+  },
+
   notFound: {
     meta: {
       title: 'Page not found (404) | nidhi',
@@ -1268,6 +1272,8 @@ export const en = {
     heading: '404',
     body: "The page you're looking for doesn't exist.",
     cta: 'Go home',
+    lessons: 'Lessons',
+    tools: 'Free tools',
   },
 
   /**
@@ -1287,7 +1293,7 @@ export const en = {
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     button: 'Subscribe',
     /** Split around the link, so a translation can move it inside the sentence. */
-    privacyBefore: 'Double opt-in. Unsubscribe anytime. ',
+    privacyBefore: 'Double opt-in. ',
     privacyLink: 'Privacy notice',
     privacyAfter: '.',
     rssFollow: 'Follow by RSS',
@@ -1405,7 +1411,7 @@ export const en = {
      */
     volunteers: { text: 'Fluent in another language?', link: 'Help translate nidhi' },
     hero: {
-      heading: 'Understand your money, one step at a time.',
+      heading: 'Understand your money, one step at a time',
       lead: 'Read a short lesson. Try it on your own numbers with a free tool. Soon, see the whole picture in the planner.',
       /** Jumps to the planner section; the page adds the arrow. */
       plannerLink: 'See the planner',
@@ -1489,8 +1495,7 @@ export const en = {
     },
     /** The card beside the founder's note, while the call for translators runs. */
     helpCard: {
-      eyebrow: 'Volunteers wanted',
-      heading: 'Help translate nidhi.',
+      heading: 'Help translate nidhi',
       /** Names the number of languages in words; the page fails the build if LOCALES no longer has five. */
       body: 'The interface is in five languages, translated with AI help. Check a translation, or help translate the English-only lessons.',
       link: 'Learn more',

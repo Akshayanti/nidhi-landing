@@ -118,9 +118,15 @@ describe('everything in the spending currency', () => {
     assert.equal(cards().length, 0);
   });
 
+  it('what is owed and a total below zero are marked as owed, what is held is not', () => {
+    panel(result, { rows, actions: ACTIONS });
+    assert.deepEqual([...document.querySelectorAll('.mcnw-owed')].map((e) => e.textContent), [`${MINUS}€1,500.00`, `${MINUS}€2,500.00`]);
+  });
+
   it('nothing owed is a plain zero, not a minus zero', () => {
     const held = [own('1000'), own('500')];
     panel(worked(held), { rows: held });
+    assert.equal(document.querySelectorAll('.mcnw-owed').length, 0);
     assert.deepEqual([...document.querySelectorAll('.mcnw-split dd')].map((d) => d.textContent), ['€1,500.00', '€0.00']);
   });
 
@@ -175,9 +181,9 @@ describe('several currencies, all with rates', () => {
     assert.equal(chart(), 1);
     assert.equal(document.querySelector('.mcnw-riskCardsTitle')?.textContent, r.riskHeading);
     assert.deepEqual(cards(), [
-      { band: 'functional', head: `${name.EUR} · 25.0% of net worth · €1,000.00`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 1 },
-      { band: 'elevated', head: `${name.JPY} · 50.0% of net worth · €2,000.00`, badge: ['Elevated', 'var(--risk-elevated)'], label: 'Elevated exposure', sentences: 1 },
-      { band: 'moderate', head: `${name.USD} · 25.0% of net worth · €1,000.00`, badge: ['Moderate', 'var(--risk-moderate)'], label: 'Moderate exposure', sentences: 1 },
+      { band: 'functional', head: `${name.EUR} · 25.0% of net worth · €1,000.00`, badge: ['Spending currency', 'var(--risk-functional)'], label: null, sentences: 1 },
+      { band: 'elevated', head: `${name.JPY} · 50.0% of net worth · €2,000.00`, badge: ['Elevated', 'var(--risk-elevated)'], label: null, sentences: 1 },
+      { band: 'moderate', head: `${name.USD} · 25.0% of net worth · €1,000.00`, badge: ['Moderate', 'var(--risk-moderate)'], label: null, sentences: 1 },
     ]);
     assert.equal(document.querySelectorAll('.test-actions').length, 1);
   });
@@ -237,7 +243,7 @@ describe('several currencies, all with rates', () => {
     panel(worked([owe('5000'), own('2000', 'USD')]));
     assert.equal(total()?.value, `${MINUS}€4,000.00`);
     assert.deepEqual(cards().map((c) => [c.band, c.head, c.badge, c.label]), [
-      ['functional', `${name.EUR} · ${MINUS}€5,000.00`, ['Spending currency', 'var(--risk-functional)'], 'Your spending currency'],
+      ['functional', `${name.EUR} · ${MINUS}€5,000.00`, ['Spending currency', 'var(--risk-functional)'], null],
       ['unbanded', `${name.USD} · €1,000.00`, ['No band', 'var(--risk-unbanded)'], 'No share of net worth'],
     ]);
     assert.equal(chart(), 1);
@@ -328,7 +334,7 @@ describe('a currency missing its rate', () => {
     panel(worked([own('1000'), own('2000', 'USD')], 'EUR', null), { hideAmounts: true });
     // The euro's own rate is 1: what is not known is its share, and its card says that (#922).
     assert.deepEqual(heads(), [`${name.EUR} · Share unknown: no exchange rates`, `${name.USD} · Rate unavailable`]);
-    assert.deepEqual(cards()[0], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: 'Your spending currency', sentences: 0 });
+    assert.deepEqual(cards()[0], { band: 'functional', head: `${name.EUR} · Share unknown: no exchange rates`, badge: ['Spending currency', 'var(--risk-functional)'], label: null, sentences: 0 });
     assert.ok(!document.body.textContent!.includes('0%'), 'no share of nothing');
     // The dollar's sentence says once why it is left out, as before.
     assert.equal(cards()[1].sentences, 1);

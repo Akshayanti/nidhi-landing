@@ -305,7 +305,9 @@ const rows = [...alternates].sort((a, b) => LOCALE_META[a].tag.localeCompare(LOC
   a.lang-picker__row:focus-visible {
     color: var(--color-deep-blue);
     background: var(--color-bg);
-    outline: none;
+    /* Seen only where forced colours take the bar away. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
     /* Focus is shown by the bar rather than by the browser's ring, which on a
        row this wide draws attention away from the name. */
     box-shadow: inset 3px 0 0 var(--color-teal);

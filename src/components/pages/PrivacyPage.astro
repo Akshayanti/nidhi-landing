@@ -22,6 +22,7 @@
  * before the extraction. Local dev and shallow CI checkouts fall back to the
  * top changelog entry's date.
  */
+import PageSections from '../PageSections.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { execSync } from 'node:child_process';
 import { NOTICE_ENTRIES, entryAnchor, entryYear } from '../../utils/privacyChangelog.ts';
@@ -33,7 +34,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { privacy } = dict(locale);
+const strings = dict(locale);
+const { privacy } = strings;
 const {
   collect,
   newsletter,
@@ -231,7 +233,21 @@ const archiveRange = earliest && first
         </p>
       </header>
 
-      <h2>{sections.collect}</h2>
+      <PageSections
+        title={strings.longPage.sections}
+        items={[
+          { id: 'what-we-collect', label: sections.collect },
+          { id: 'why', label: sections.why },
+          { id: 'where-it-lives', label: sections.whereItLives },
+          { id: 'what-we-dont-do', label: sections.whatWeDontDo },
+          { id: 'retention', label: sections.retention },
+          { id: 'your-rights', label: sections.rights },
+          { id: 'children', label: sections.children },
+          { id: 'changelog', label: log.title },
+        ]}
+      />
+
+      <h2 id="what-we-collect">{sections.collect}</h2>
 
       <p><strong>{lead.always}</strong></p>
       <ul>
@@ -333,7 +349,7 @@ const archiveRange = earliest && first
 
       <p>{privacy.clearsEverything}</p>
 
-      <h2>{sections.why}</h2>
+      <h2 id="why">{sections.why}</h2>
       <ul>
         <li><strong>{why.analytics.lead}</strong>{why.analytics.rest}</li>
         <li><strong>{why.newsletter.lead}</strong>{why.newsletter.rest}</li>
@@ -342,7 +358,7 @@ const archiveRange = earliest && first
         <li><strong>{why.localPreferences.lead}</strong>{why.localPreferences.rest}</li>
       </ul>
 
-      <h2>{sections.whereItLives}</h2>
+      <h2 id="where-it-lives">{sections.whereItLives}</h2>
       <ul>
         <li><strong>{where.processors.posthog.name}</strong>{where.processors.posthog.rest}</li>
         <li>
@@ -359,7 +375,7 @@ const archiveRange = earliest && first
         <strong>{where.frankfurter.lead}</strong> (<code>{KEY.rates}</code>){where.frankfurter.rest}
       </p>
 
-      <h2>{sections.whatWeDontDo}</h2>
+      <h2 id="what-we-dont-do">{sections.whatWeDontDo}</h2>
       <ul>
         <li>{dontDo.ads}</li>
         <li>{dontDo.sell}</li>
@@ -369,7 +385,7 @@ const archiveRange = earliest && first
         <li>{dontDo.imports}</li>
       </ul>
 
-      <h2>{sections.retention}</h2>
+      <h2 id="retention">{sections.retention}</h2>
       <ul>
         <li><strong>{retention.analytics.lead}</strong>{retention.analytics.rest}</li>
         <li><strong>{retention.newsletter.lead}</strong>{retention.newsletter.rest}</li>
@@ -383,7 +399,7 @@ const archiveRange = earliest && first
         <li><strong>{retention.localStorage.lead}</strong>{retention.localStorage.rest}</li>
       </ul>
 
-      <h2>{sections.rights}</h2>
+      <h2 id="your-rights">{sections.rights}</h2>
       <p>{rights.intro}</p>
       <ul>
         <li>{rights.unsubscribe}</li>
@@ -395,7 +411,7 @@ const archiveRange = earliest && first
         </li>
       </ul>
 
-      <h2>{sections.children}</h2>
+      <h2 id="children">{sections.children}</h2>
       <p>{privacy.children}</p>
 
       <section class="changelog-section" aria-labelledby="changelog">
@@ -502,7 +518,6 @@ const archiveRange = earliest && first
     line-height: var(--leading-tight);
     color: var(--color-deep-blue);
     margin: 0 0 var(--space-3);
-    letter-spacing: -0.02em;
   }
 
   .privacy-intro {
@@ -522,7 +537,6 @@ const archiveRange = earliest && first
     margin: 0 0 var(--space-3);
     padding: var(--space-2) var(--space-3);
     background: var(--color-border-light);
-    border-left: 3px solid var(--color-teal);
     border-radius: var(--radius-sm);
   }
 
@@ -533,7 +547,6 @@ const archiveRange = earliest && first
     color: var(--color-text-muted);
     font-family: var(--font-heading);
     font-weight: 500;
-    letter-spacing: 0.02em;
     margin: 0;
   }
 
@@ -543,7 +556,8 @@ const archiveRange = earliest && first
     font-size: var(--text-lg);
     color: var(--color-deep-blue);
     margin: var(--space-10) 0 var(--space-4);
-    letter-spacing: -0.01em;
+    /* Clears the sticky header when a link lands on a section. */
+    scroll-margin-top: 80px;
   }
 
   .privacy-container h2:first-of-type {
@@ -617,7 +631,6 @@ const archiveRange = earliest && first
     padding: var(--space-6) var(--space-6) var(--space-5);
     background: var(--color-border-light);
     border-radius: var(--radius-lg);
-    border-left: 3px solid var(--color-deep-blue);
   }
 
   /* The section's own type is prefixed with .changelog-section: under Astro's
@@ -653,7 +666,6 @@ const archiveRange = earliest && first
   .changelog-intro--note {
     padding: var(--space-2) var(--space-3);
     background: var(--color-bg-white);
-    border-left: 3px solid var(--color-teal);
     border-radius: var(--radius-sm);
     color: var(--color-deep-blue);
   }
@@ -711,12 +723,11 @@ const archiveRange = earliest && first
   }
 
   .changelog-date {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-small);
     font-variant-numeric: tabular-nums;
     color: var(--color-deep-blue);
     font-weight: 600;
-    letter-spacing: 0.01em;
   }
 
   .changelog-tag {

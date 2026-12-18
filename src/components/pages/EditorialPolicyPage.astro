@@ -15,11 +15,12 @@
  * spelling in every language, so an existing link to `#any-country` still
  * lands after a switch to Hindi.
  */
+import PageSections from '../PageSections.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { relative } from 'node:path';
-import { LOCALE_META, LOCALES, dict, lessonPath, localizedPath, type Locale } from '../../i18n';
+import { LOCALE_META, LOCALES, dict, format, lessonPath, localizedPath, type Locale } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { publishedCorrections } from '../../utils/corrections';
 import { formatLongDate } from '../../utils/longDate.ts';
@@ -64,6 +65,10 @@ const modified = lastModified();
 // Every published correction, newest first. The list stays off the page until
 // there is one: an empty ledger would be a promise with nothing behind it yet.
 const corrections = publishedCorrections(await getCollection('blog'), import.meta.env.DEV ? new Date('2999-01-01') : new Date());
+// The latest few stand open; the rest are one press away, so the section after
+// them is not thousands of pixels further down (#1024).
+const CORRECTIONS_OPEN = 5;
+const correctionSets = [corrections.slice(0, CORRECTIONS_OPEN), corrections.slice(CORRECTIONS_OPEN)];
 const correctionDate = (d: Date) => formatLongDate(d, locale);
 
 // Built from the path rather than hardcoded with a locale prefix, so the
@@ -120,6 +125,19 @@ const { body } = policy;
         <p class="policy-intro">{policy.intro}</p>
       </header>
 
+      <PageSections
+        title={strings.longPage.sections}
+        items={[
+          { id: 'how-a-lesson-is-built', label: policy.sections.howALessonIsBuilt },
+          { id: 'any-country', label: policy.sections.anyCountry },
+          { id: 'sources', label: policy.sections.sourcesAndFigures },
+          { id: 'ai', label: policy.sections.ai },
+          { id: 'advice', label: policy.sections.advice },
+          { id: 'corrections', label: policy.sections.corrections },
+          { id: 'who', label: policy.sections.whoIsBehind },
+        ]}
+      />
+
       <div class="policy-body">
         <h2 id="how-a-lesson-is-built">{policy.sections.howALessonIsBuilt}</h2>
         <p>{body.builtIntro}</p>
@@ -135,7 +153,7 @@ const { body } = policy;
         <h2 id="any-country">{policy.sections.anyCountry}</h2>
         <p>{body.anyCountry}</p>
 
-        <h2>{policy.sections.sourcesAndFigures}</h2>
+        <h2 id="sources">{policy.sections.sourcesAndFigures}</h2>
         <p>{body.sourcesAndFigures}</p>
 
         <h2 id="ai">{policy.sections.ai}</h2>
@@ -144,7 +162,7 @@ const { body } = policy;
           {body.aiUsed2.before}<a href={privacyUrl}>{body.aiUsed2.link}</a>{body.aiUsed2.after}
         </p>
 
-        <h2>{policy.sections.advice}</h2>
+        <h2 id="advice">{policy.sections.advice}</h2>
         <p>{body.advice}</p>
 
         <h2 id="corrections">{policy.sections.corrections}</h2>
@@ -155,18 +173,29 @@ const { body } = policy;
           <>
             <p>{body.correctionsList}</p>
             {/* Lesson titles and notes are the lesson's own words, in English. */}
-            <ul>
-              {corrections.map((c) => (
-                <li>
-                  <time datetime={c.date.toISOString()}>{correctionDate(c.date)}</time>{' · '}
-                  <a href={lessonPath(c.slug)} hreflang="en" lang="en">{c.title}</a>: <span lang="en">{c.note}</span>
-                </li>
-              ))}
-            </ul>
+            {correctionSets.map((set, i) => {
+              if (set.length === 0) return null;
+              const list = (
+                <ul>
+                  {set.map((c) => (
+                    <li>
+                      <time datetime={c.date.toISOString()}>{correctionDate(c.date)}</time>{' · '}
+                      <a href={lessonPath(c.slug)} hreflang="en" lang="en">{c.title}</a>: <span lang="en">{c.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              );
+              return i === 0 ? list : (
+                <details class="policy-older">
+                  <summary class="disclosure">{format(strings.longPage.olderCorrections, { n: set.length })}</summary>
+                  {list}
+                </details>
+              );
+            })}
           </>
         )}
 
-        <h2>{policy.sections.whoIsBehind}</h2>
+        <h2 id="who">{policy.sections.whoIsBehind}</h2>
         <p>
           {body.whoIsBehind.before}<a href={aboutUrl}>{body.whoIsBehind.aboutLink}</a>{body.whoIsBehind.middle}<a
             href={beliefsUrl}>{body.whoIsBehind.beliefsLink}</a>{body.whoIsBehind.after}
@@ -206,9 +235,17 @@ const { body } = policy;
     line-height: 1.7;
   }
 
+  .policy-older summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
   .policy-body h2 {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-lead);
     color: var(--color-deep-blue);
     margin: var(--space-10) 0 var(--space-4);

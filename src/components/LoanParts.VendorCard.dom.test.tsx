@@ -332,14 +332,15 @@ describe('the offer card: the required boxes', () => {
     assert.deepEqual(rows(card)[3], { label: r.timeToPayoff, value: '1 yr', hints: ['12 payments'] });
   });
 
-  it('says what is wrong with a required box, marks the required boxes and points each at the message', () => {
+  it('says what is wrong with a required box under that box, and marks no other (#1024)', () => {
     const { card } = show(loan({ principal: '' }));
     const error = errorOf(card) as HTMLElement;
     assert.equal(error.textContent, `Error: ${s.engine.errors.amount}`);
     assert.equal(error.tagName, 'P');
-    for (const input of [box(card, LABELS.principal), box(card, LABELS.rate), box(card, LABELS.term)]) {
-      assert.deepEqual(wiring(card, input), MARKED);
-    }
+    assert.deepEqual(wiring(card, box(card, LABELS.principal)), MARKED);
+    assert.ok(error.closest('.lc-field') === box(card, LABELS.principal).closest('.lc-field'), 'the message is under its box');
+    assert.equal(card.querySelector('.lc-results')?.textContent, s.delta.fix);
+    for (const other of [LABELS.rate, LABELS.term]) assert.deepEqual(wiring(card, box(card, other)), UNMARKED, other);
     // No result is shown beside an error, and the optional boxes are not blamed.
     assert.deepEqual(rows(card), []);
     assert.ok(card.querySelector('.lc-resultDetails') === null);
@@ -420,6 +421,59 @@ describe('the offer card: the required boxes', () => {
     assert.equal(errorOf(card)?.textContent, `Error: ${t.export.fieldUnreadable}`);
     assert.deepEqual(wiring(card, box(card, LABELS.principal)), MARKED);
     assert.deepEqual(wiring(card, box(card, LABELS.rate)), UNMARKED);
+  });
+
+  it('marks each required box for its own faults, and all of a message\'s boxes when it is about how they go together (#1024)', () => {
+    const e = s.engine.errors;
+    const cases: [VendorInput, string, string[]][] = [
+      [loan({ annualRatePct: '' }), e.rate, [LABELS.rate]],
+      [loan({ termMonths: '' }), e.termMin, [LABELS.term]],
+      [loan({ termMonths: '12.5' }), e.termWhole, [LABELS.term]],
+      [loan({ annualRatePct: '12', modeKind: 'payment', monthlyPayment: '5' }), e.belowInterest, [LABELS.monthly]],
+    ];
+    for (const [vendor, message, wrong] of cases) {
+      const { card } = show(vendor);
+      assert.equal(errorOf(card)?.textContent, `Error: ${message}`);
+      const boxes = [LABELS.principal, LABELS.rate, vendor.modeKind === 'term' ? LABELS.term : LABELS.monthly];
+      for (const label of boxes) assert.deepEqual(wiring(card, box(card, label)), wrong.includes(label) ? MARKED : UNMARKED, `${message} ${label}`);
+      assert.equal(card.querySelectorAll('.lc-error').length, 1);
+      assert.ok(errorOf(card)?.closest('.lc-field') === box(card, wrong[0]).closest('.lc-field'));
+      cleanup();
+    }
+  });
+
+  it('every message the engine can give marks its own boxes, and only those (#1024)', () => {
+    // The engine's own English wording, as the card receives it, for each
+    // message about a required box. Some come from checks an ordinary card
+    // cannot reach, so each is handed to the card as a result.
+    const byTerm = loan();
+    const byPayment = loan({ modeKind: 'payment', monthlyPayment: '900' });
+    const failed = (vendor: VendorInput, error: string) => ({ ...computeFromInput({ ...vendor, principal: '' }, 'EUR'), error });
+    const cases: [VendorInput, string, string[]][] = [
+      [byTerm, 'Principal must be greater than zero.', [LABELS.principal]],
+      [byTerm, 'Enter a loan amount greater than zero.', [LABELS.principal]],
+      [byTerm, 'This loan amount is too large for the tool. Enter a smaller amount.', [LABELS.principal]],
+      [byTerm, 'Enter an interest rate of 0 or more.', [LABELS.rate]],
+      [byTerm, 'Term must be at least one month.', [LABELS.term]],
+      [byTerm, 'Enter a term of at least one month.', [LABELS.term]],
+      [byTerm, 'Term must be a whole number of months.', [LABELS.term]],
+      [byTerm, 'Term cannot exceed 1200 months.', [LABELS.term]],
+      [byPayment, 'Monthly payment must be greater than zero.', [LABELS.monthly]],
+      [byPayment, 'Enter a monthly payment greater than zero.', [LABELS.monthly]],
+      [byPayment, 'Monthly payment does not even cover the first month of interest.', [LABELS.monthly]],
+      [byPayment, 'Loan does not amortize within 1200 months. Increase the monthly payment.', [LABELS.monthly]],
+      [byTerm, 'The loan is too small for this term. Enter a larger amount or a shorter term.', [LABELS.principal, LABELS.term]],
+      [byTerm, 'With this amount, rate and term, the monthly payment only covers the interest, so the loan is never paid off.', [LABELS.principal, LABELS.rate, LABELS.term]],
+    ];
+    for (const [vendor, error, wrong] of cases) {
+      const { card } = show(vendor, { result: failed(vendor, error) });
+      const boxes = [LABELS.principal, LABELS.rate, vendor.modeKind === 'term' ? LABELS.term : LABELS.monthly];
+      assert.deepEqual(boxes.filter((label) => box(card, label).getAttribute('aria-invalid') === 'true'), wrong, error);
+      // One wrong box has the message under it; several have it where the results would be.
+      const under = errorOf(card)?.closest('.lc-field') ?? null;
+      assert.ok(wrong.length === 1 ? under === box(card, wrong[0]).closest('.lc-field') : under === null, error);
+      cleanup();
+    }
   });
 
   it('names the fault at once for a wrong value that carries no mark of having arrived', () => {
@@ -1076,10 +1130,11 @@ describe('the offer card: a rate that changes', () => {
     // The message says where to go: the amount, rate and payment are not what is wrong, so none is marked.
     for (const label of [LABELS.principal, LABELS.rate, LABELS.monthly]) assert.deepEqual(wiring(empty.card, box(empty.card, label)), UNMARKED, label);
     cleanup();
-    // With the payment missing as well, that is said first and the required boxes are marked as ever.
+    // With the payment missing as well, that is said first, and it is the only box marked.
     const noPayment = show(loan({ rateKind: 'hybrid', modeKind: 'payment', monthlyPayment: '' }));
     assert.equal(errorOf(noPayment.card)?.textContent, `Error: ${s.engine.errors.paymentEnter}`);
-    for (const label of [LABELS.principal, LABELS.rate, LABELS.monthly]) assert.deepEqual(wiring(noPayment.card, box(noPayment.card, label)), MARKED, label);
+    assert.deepEqual(wiring(noPayment.card, box(noPayment.card, LABELS.monthly)), MARKED);
+    for (const label of [LABELS.principal, LABELS.rate]) assert.deepEqual(wiring(noPayment.card, box(noPayment.card, label)), UNMARKED, label);
 
     cleanup();
     // Whatever the two boxes, which are not on the page, still hold, and however small the payment: the message is the same (issue 914).

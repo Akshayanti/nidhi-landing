@@ -360,7 +360,7 @@ describe('the net worth calculator on its page', () => {
     fillRow(1, { value: '1000' });
     fireEvent.click(addButton());
     fillRow(2, { value: '500', currency: 'USD' });
-    const failure = () => ['mcnw-banner mcnw-bannerWarn', 'alert', `${island.rates.errorBefore} ${island.rates.retry}`];
+    const failure = () => ['mcnw-banner mcnw-bannerWarn', 'alert', `${island.rates.errorBefore} ${island.rates.shareOff} ${island.rates.retry}`];
     const retry = () => button('mcnw-rates-retry');
     await failRequest('offline');
     assert.deepEqual(banners()[0], failure());
@@ -645,7 +645,7 @@ describe('the net worth calculator on its page', () => {
     // A row that cannot be read holds every result back: there are no raw amounts to warn about.
     assert.deepEqual(banners(), []);
     fillRow(2, { value: '50' });
-    assert.deepEqual(banners()[0][2], `${island.rates.errorBefore} ${island.rates.retry}`);
+    assert.deepEqual(banners()[0][2], `${island.rates.errorBefore} ${island.rates.shareOff} ${island.rates.retry}`);
     fireEvent.click(button('mcnw-rates-retry'));
     await answer(EUR_RATES);
     fireEvent.click(addButton());

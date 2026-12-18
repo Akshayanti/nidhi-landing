@@ -111,7 +111,7 @@ Daniel's drop is a [benefit cliff](#term-benefit-cliff): a small gain in income 
   <text class="fig-sublabel" x="80" y="232" text-anchor="start">benefit plus pay</text>
   <line x1="70" y1="320" x2="560" y2="320" class="fig-stroke-rule" stroke-width="1.5" />
   <text class="fig-tick" x="560" y="340" text-anchor="end">Hours worked each week →</text>
-  <text class="fig-tick" x="300" y="368" text-anchor="middle" style="font-style: italic;">Illustrative · not any country's rules</text>
+  <text class="fig-tick" x="300" y="368" text-anchor="middle" style="font-style: italic;">Illustrative · not any country’s rules</text>
 </svg>
 <figcaption>Two extra hours of work cost Daniel €800 a month. Under a cliff, the way back to where he started is almost three times the hours. A taper removes the drop, which is why it is worth knowing which one your benefit uses.</figcaption>
 </figure>
@@ -142,7 +142,7 @@ Staying below every limit for life is not a plan. Some countries offer a [protec
 A [trust](#term-trust) holds money for someone else's benefit, managed by trustees. A [special-needs trust](#term-special-needs-trust), named differently in different places, may, in some jurisdictions and if suitably drafted, keep its assets from being treated as the disabled person's own; which payments affect eligibility, and what trustees may pay for, such as equipment, therapies, travel or a better wheelchair than the standard issue, depend on the trust and the benefit rules. The design matters: if the beneficiary can demand the money, it usually counts as theirs, so these trusts generally leave payments to the trustees' discretion. Many families use a specialist lawyer, because a badly written trust can fail at the one thing it was for.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: why do special-needs trusts usually leave payments to the trustees' discretion?</summary>
+<summary class="disclosure">Quick check: why do special-needs trusts usually leave payments to the trustees’ discretion?</summary>
 
 In some systems, a right to demand payment can cause the money to be treated as the beneficiary's own. Whether trustee discretion prevents that depends on the trust and the means test.
 

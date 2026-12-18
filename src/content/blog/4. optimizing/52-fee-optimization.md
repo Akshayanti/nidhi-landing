@@ -110,7 +110,7 @@ Illustratively, fund 1.0% plus platform 0.3% plus adviser 1.0% plus trading and 
 </details>
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: Marcus's statement shows a 1.0% fund fee. Why might he be paying 2.6%?</summary>
+<summary class="disclosure">Quick check: Marcus’s statement shows a 1.0% fund fee. Why might he be paying 2.6%?</summary>
 
 Because the platform (0.3%), the adviser (1.0%) and trading and tax drag (0.3%) sit on top of the fund fee and do not appear as separate lines on the statement.
 

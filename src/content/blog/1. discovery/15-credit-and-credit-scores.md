@@ -103,7 +103,7 @@ Applying for multiple new credit lines in a short period suggests financial pres
     <text x="500" y="312" text-anchor="start" class="fig-tick">smallest lever</text>
     <text x="440" y="378" text-anchor="middle" class="fig-tick" style="font-style: italic;">Directional ranking. Exact weights vary by country and bureau (FICO, SCHUFA, Experian, CIBIL, and others).</text>
   </svg>
-  <figcaption>The exact weights are FICO's (payment history about 35%, its largest category); most other systems publish less and weigh things differently. Missed payments, though, are recorded by positive and negative-data systems alike, which is why paying on time travels well.</figcaption>
+  <figcaption>The exact weights are FICO’s (payment history about 35%, its largest category); most other systems publish less and weigh things differently. Missed payments, though, are recorded by positive and negative-data systems alike, which is why paying on time travels well.</figcaption>
 </figure>
 
 **A note on how systems differ:** In some countries (like the US), a score is built from a record of borrowing and repaying, so someone who has never borrowed has little to show. Others (like France, whose central register lists only repayment problems) focus on negative data, so a clean record with no defaults is itself a strong indicator. Germany's SCHUFA sits in between, using both positive and negative information. Some countries don't have consumer credit scores at all; lenders pull reports and make their own assessment (Japan, for example, has several credit bureaus and no single universal score). The advice in this lesson, to pay on time, keep utilization low, avoid unnecessary applications, works well regardless of which system your country uses.

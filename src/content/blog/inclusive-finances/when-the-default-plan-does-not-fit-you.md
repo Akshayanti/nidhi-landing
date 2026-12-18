@@ -196,7 +196,7 @@ When a scheme treats the form as guidance, people commonly:
 - where the stakes are high, look into an arrangement that does not depend on the trustees' discretion, such as life cover set up for the partner; ownership, eligibility and tax treatment depend on local rules.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: your scheme calls its form an "expression of wishes". Does filling it in still matter?</summary>
+<summary class="disclosure">Quick check: your scheme calls its form an “expression of wishes”. Does filling it in still matter?</summary>
 
 Usually yes. The trustees make the final decision, but the form gives them direct evidence of what you wanted and is one of the factors they consider.
 

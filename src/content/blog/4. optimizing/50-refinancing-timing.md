@@ -89,7 +89,7 @@ The quick sum is costs ÷ monthly saving. For Eva, €4,000 ÷ €200 = 20 month
   <text class="fig-quote-small" x="280" y="215" text-anchor="middle">Break-even</text>
   <text class="fig-quote-small" x="280" y="255" text-anchor="middle">month 20</text>
   <text class="fig-quote-small" x="670" y="105" text-anchor="end">+€8,000</text>
-  <text class="fig-quote-small" x="90" y="300" text-anchor="start">-€4,000</text>
+  <text class="fig-quote-small" x="90" y="300" text-anchor="start">−€4,000</text>
   <text class="fig-quote-small" x="80" y="360" text-anchor="start">Month 0</text>
   <text class="fig-quote-small" x="680" y="360" text-anchor="end">Month 60</text>
 </svg>

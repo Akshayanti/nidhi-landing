@@ -27,6 +27,8 @@ const blocks = [DEFAULT_LOCALE, ...MIRRORED_LOCALES].map((locale) => ({
   lang: LOCALE_META[locale].htmlLang,
   strings: dict(locale).notFound,
   home: localizedPath(locale, '/'),
+  lessons: localizedPath(locale, '/blog/'),
+  tools: localizedPath(locale, '/free/'),
 }));
 
 // What the head script needs to recognise a prefixed address: the prefix, the
@@ -86,6 +88,28 @@ const switchCss = [
       <a href={block.home} class="btn btn--primary">
         {block.strings.cta}
       </a>
+      <p class="notfound-more">
+        <a href={block.lessons}>{block.strings.lessons}</a>
+        <a href={block.tools}>{block.strings.tools}</a>
+      </p>
     </div>
   ))}
 </BaseLayout>
+
+<style>
+  .notfound-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-6);
+    margin: var(--space-4) 0 0;
+  }
+  .notfound-more a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    /* A short word ("धडे", "पाठ") is still wide enough for a thumb. */
+    min-width: 44px;
+  }
+</style>

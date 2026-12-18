@@ -299,7 +299,7 @@ describe('the loan comparison: the box being typed in stays where it is (#827)',
     assert.ok(one('.lc-example').parentElement === note);
     assert.ok(note.querySelector('[data-attr="lc-reset"]') !== null, 'Reset sits in the same row');
     measured(note, () => (note.querySelector('.lc-example') ? 60 : 44));
-    measured(results, () => (results.querySelector('.lc-error') ? 40 : 300));
+    measured(results, () => (results.querySelector('.lc-resultsWait') ? 40 : 300));
     measured(heading, () => 30);
     measured(tabsRow, () => 50);
 
@@ -308,7 +308,8 @@ describe('the loan comparison: the box being typed in stays where it is (#827)',
     // A fee that cannot be read: the note goes, and the results give way to the error.
     fireEvent.change(fee, { target: { value: 'x' } });
     assert.ok(note.querySelector('.lc-example') === null, 'the note has gone');
-    assert.ok(results.querySelector('.lc-error') !== null, 'the error shows at once');
+    assert.ok(results.querySelector('.lc-error') === null);
+    assert.ok(fee.closest('.lc-field')?.querySelector('.lc-error') !== null, 'the error shows at once, under its box');
     assert.equal(note.style.minHeight, '60px');
     assert.equal(results.style.minHeight, '300px');
     // What did not change holds nothing.

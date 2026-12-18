@@ -984,7 +984,7 @@ describe('a refinance worked by hand: 1,200.00 at 0%, refinanced after month 6 w
 
     it('a new rate that is not a rate', () => {
       for (const rate of [NaN, Infinity, -0.01]) {
-        assert.equal(failed(refinanceComparison(original, 6, rate, 12, 0)), 'New rate must be non-negative.', String(rate));
+        assert.equal(failed(refinanceComparison(original, 6, rate, 12, 0)), 'The new rate must be 0 or more.', String(rate));
       }
     });
 

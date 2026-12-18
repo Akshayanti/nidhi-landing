@@ -89,7 +89,7 @@ Two pension lines sit under the pay a household sees.
   <title id="fig-break-title">What a five-year break takes from a pension</title>
   <desc id="fig-break-desc">Two bars drawn to the same scale. The first, €30,000, is the pension contributions not paid during a five-year break and on the lower salary afterwards. The second, €94,000, is how much less is in the pension at 65 because of them, after 5% real growth.</desc>
   <text class="fig-title" x="300" y="34" text-anchor="middle">€30,000 not paid in, €94,000 missing</text>
-  <text class="fig-subtitle" x="300" y="58" text-anchor="middle">Ana's pension after a five-year break at 35, counted at 65</text>
+  <text class="fig-subtitle" x="300" y="58" text-anchor="middle">Ana’s pension after a five-year break at 35, counted at 65</text>
   <text class="fig-eyebrow" x="40" y="96" text-anchor="start">Not paid in</text>
   <rect x="40" y="104" width="158" height="44" rx="6" class="fig-fill-blue" />
   <text class="fig-label" x="210" y="132" text-anchor="start">€30k</text>

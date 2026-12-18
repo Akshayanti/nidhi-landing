@@ -194,7 +194,7 @@ Illustrative (a separate example from the APR table above; the rate is rounded t
     <text x="660" y="430" text-anchor="middle" class="fig-tick">Month 300</text>
     <text x="400" y="465" text-anchor="middle" class="fig-tick" style="font-style: italic;">Illustrative · constant monthly payment, the split changes every month</text>
   </svg>
-  <figcaption>Same payment, every month, for 25 years. Early on, you're mostly paying interest; the principal barely moves. By the final years, almost the entire payment is principal. This is why an extra €1,000 in month 1 cancels 25 years of interest on that euro, and the same €1,000 near month 290 saves almost nothing.</figcaption>
+  <figcaption>Same payment, every month, for 25 years. Early on, you’re mostly paying interest; the principal barely moves. By the final years, almost the entire payment is principal. This is why an extra €1,000 in month 1 cancels 25 years of interest on that euro, and the same €1,000 near month 290 saves almost nothing.</figcaption>
 </figure>
 
 Two consequences people almost always underestimate:

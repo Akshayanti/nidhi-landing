@@ -84,7 +84,6 @@ export const monteCarloEn = {
       freeTools: 'Free tools',
       this: 'Monte Carlo simulator',
     },
-    eyebrow: 'Free tools',
     title: 'Monte Carlo simulator: the spread, not the single line',
     /**
      * Three parts, because phones show the first and the last and hide the
@@ -354,7 +353,7 @@ export const monteCarloEn = {
       /** The fallback prompt when the clipboard is unavailable. */
       copyPrompt: 'Copy this link:',
       /** Over the copied address, kept under the buttons until the form changes (#711). */
-      copiedBar: 'Link copied. You can also copy it from here:',
+      copiedBar: 'Link copied. It contains the numbers you entered. You can also copy it from here:',
       shareUrlAria: 'Link to this plan',
       shareStatus: 'Link copied to the clipboard.',
       reset: 'Reset',
@@ -507,7 +506,6 @@ export const monteCarloHi: typeof monteCarloEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'मोंटे कार्लो सिम्युलेटर',
     },
-    eyebrow: 'मुफ़्त टूल',
     title: 'मोंटे कार्लो सिम्युलेटर: एक सीधी लकीर नहीं, पूरा फैलाव',
     lead: {
       before: 'अपनी बचत को हज़ारों बार आगे चलाकर देखें',
@@ -722,7 +720,7 @@ export const monteCarloHi: typeof monteCarloEn = {
       copy: 'इस योजना का लिंक कॉपी करें',
       copied: 'लिंक कॉपी हो गया',
       copyPrompt: 'यह लिंक कॉपी करें:',
-      copiedBar: 'लिंक कॉपी हो गया। आप इसे यहाँ से भी कॉपी कर सकते हैं:',
+      copiedBar: 'लिंक कॉपी हो गया। इसमें आपके लिखे आँकड़े हैं। आप इसे यहाँ से भी कॉपी कर सकते हैं:',
       shareUrlAria: 'इस योजना का लिंक',
       shareStatus: 'लिंक क्लिपबोर्ड पर कॉपी हो गया।',
       reset: 'रीसेट करें',
@@ -855,7 +853,6 @@ export const monteCarloEs: typeof monteCarloEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Simulador Monte Carlo',
     },
-    eyebrow: 'Herramientas gratuitas',
     title: 'Simulador Monte Carlo: el abanico, no una sola línea',
     lead: {
       before: 'Proyecta tus ahorros hacia el futuro miles de veces',
@@ -1070,7 +1067,7 @@ export const monteCarloEs: typeof monteCarloEn = {
       copy: 'Copiar un enlace a este plan',
       copied: 'Enlace copiado',
       copyPrompt: 'Copia este enlace:',
-      copiedBar: 'Enlace copiado. También puedes copiarlo desde aquí:',
+      copiedBar: 'Enlace copiado. Contiene las cifras que escribiste. También puedes copiarlo desde aquí:',
       shareUrlAria: 'Enlace a este plan',
       shareStatus: 'Enlace copiado al portapapeles.',
       reset: 'Restablecer',
@@ -1205,7 +1202,6 @@ export const monteCarloCs: typeof monteCarloEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Simulátor Monte Carlo',
     },
-    eyebrow: 'Nástroje zdarma',
     title: 'Simulátor Monte Carlo: rozpětí, ne jedna čára',
     lead: {
       before: 'Nasimulujte budoucí vývoj svých úspor v tisících variant',
@@ -1420,7 +1416,7 @@ export const monteCarloCs: typeof monteCarloEn = {
       copy: 'Kopírovat odkaz na tento plán',
       copied: 'Odkaz zkopírován',
       copyPrompt: 'Zkopírujte tento odkaz:',
-      copiedBar: 'Odkaz zkopírován. Můžete ho zkopírovat i\u00a0odsud:',
+      copiedBar: 'Odkaz zkopírován. Obsahuje zadaná čísla. Můžete ho zkopírovat i\u00a0odsud:',
       shareUrlAria: 'Odkaz na tento plán',
       shareStatus: 'Odkaz zkopírován do schránky.',
       reset: 'Obnovit výchozí',
@@ -1547,7 +1543,6 @@ export const monteCarloMr: typeof monteCarloEn = {
       freeTools: 'मोफत साधने',
       this: 'मॉन्टे कार्लो सिम्युलेटर',
     },
-    eyebrow: 'मोफत साधने',
     title: 'मॉन्टे कार्लो सिम्युलेटर: एका रेषेऐवजी संपूर्ण पल्ला',
     lead: {
       before: 'तुमची बचत हजारो वेळा पुढे नेऊन पाहा',
@@ -1752,7 +1747,7 @@ export const monteCarloMr: typeof monteCarloEn = {
       copy: 'या योजनेची लिंक कॉपी करा',
       copied: 'लिंक कॉपी झाली',
       copyPrompt: 'ही लिंक कॉपी करा:',
-      copiedBar: 'लिंक कॉपी झाली. तुम्ही ती इथूनही कॉपी करू शकता:',
+      copiedBar: 'लिंक कॉपी झाली. तिच्यात तुम्ही लिहिलेले आकडे आहेत. तुम्ही ती इथूनही कॉपी करू शकता:',
       shareUrlAria: 'या योजनेची लिंक',
       shareStatus: 'लिंक क्लिपबोर्डवर कॉपी झाली.',
       reset: 'रीसेट करा',

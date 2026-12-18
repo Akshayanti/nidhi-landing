@@ -805,7 +805,7 @@ export function computeLoan(inputs: LoanInputs, mode: LoanMode): LoanResult {
       : [rateSpec.initialAnnualRate, rateSpec.subsequentAnnualRate];
   for (const r of ratesToCheck) {
     if (!Number.isFinite(r) || r < 0) {
-      return emptyResult(feeMinor, 'Enter a non-negative interest rate.');
+      return emptyResult(feeMinor, 'Enter an interest rate of 0 or more.');
     }
   }
   // The month of the change is a whole one, from the first. No upper limit:
@@ -1515,7 +1515,7 @@ export function refinanceComparison(
     return { error: 'Refinance month must be before the original loan ends.' };
   }
   if (!Number.isFinite(newAnnualRate) || newAnnualRate < 0) {
-    return { error: 'New rate must be non-negative.' };
+    return { error: 'The new rate must be 0 or more.' };
   }
   if (!Number.isFinite(newTermMonths) || newTermMonths < 1) {
     return { error: 'New term must be at least 1 month.' };

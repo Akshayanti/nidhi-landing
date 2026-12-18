@@ -340,6 +340,7 @@ html:is([lang="hi"], [lang="mr"]) {
      phone step is written once, below, so no page can forget it. */
   --title-page:   2rem;
   --title-hub:    2.4rem;
+  --tracking-hub: -0.02em;   /* only titles over 32px are set tighter */
   --title-hero:   clamp(2.25rem, 0.6rem + 4.2vw, 3.6rem);
   --leading-tight: 1.25;     /* headings (1.4 for Devanagari) */
   --leading-snug:  1.4;
@@ -660,16 +661,17 @@ p, li { text-wrap: pretty; }
   :is(:lang(en), :lang(es), :lang(cs)) { hyphens: auto; }
 }
 
-h1 { font-size: var(--title-page); letter-spacing: -0.02em; }
+h1 { font-size: var(--title-page); }
 
 /* The one phone step for page and hub titles (#410). */
 @media (width < 640px) {
   :root {
     --title-page: 1.75rem;
     --title-hub: 1.75rem;
+    --tracking-hub: normal;
   }
 }
-h2 { font-size: var(--text-2xl); letter-spacing: -0.01em; }
+h2 { font-size: var(--text-2xl); }
 h3 { font-size: var(--text-lg); }
 h4 { font-size: var(--text-base); font-weight: 600; }
 
@@ -1285,7 +1287,6 @@ details[open] > .disclosure::after,
   background: var(--color-bg-white);
   color: var(--color-text-primary);
   border: 1px solid var(--color-link-edge);
-  border-left: 4px solid var(--color-deep-blue);
   border-radius: var(--radius-md);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--color-deep-blue) 18%, transparent);
   font-size: var(--text-ui);
@@ -1367,7 +1368,6 @@ details[open] > .disclosure::after,
 .prose details.quick-check {
   background: color-mix(in srgb, var(--color-teal) 7%, var(--color-bg-white));
   border: 1px solid color-mix(in srgb, var(--color-teal) 25%, var(--color-border));
-  border-left: 3px solid var(--color-teal);
 }
 
 .prose details.lesson-depth > summary,
@@ -1513,15 +1513,16 @@ details[open] > .disclosure::after,
   text-decoration-thickness: 2px;
 }
 
+/* In a lesson this box holds a formula or a note beside the text, never a
+   quotation: so no stripe and no italics. */
 .prose blockquote {
-  border-left: 3px solid var(--color-teal);
   padding: var(--space-3) var(--space-5);
   margin: var(--space-6) 0;
-  background: rgba(0, 137, 123, 0.04);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-style: italic;
-  color: var(--color-text-secondary);
+  background: rgba(0, 137, 123, 0.06);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
 }
+.prose blockquote > :last-child { margin-bottom: 0; }
 
 [data-theme="dark"] .prose blockquote {
   background: rgba(0, 137, 123, 0.08);
@@ -1712,13 +1713,12 @@ details[open] > .disclosure::after,
   box-sizing: border-box;
 }
 
-/* Figcaption (SVG diagrams): italic narrative context */
+/* Figcaption (SVG diagrams): upright, since some run to several lines (#1024). */
 .prose figcaption {
   font-size: var(--text-small);
   color: var(--color-text-muted);
   margin: var(--space-3) auto 0;
   line-height: 1.55;
-  font-style: italic;
   max-width: 92%;
 }
 
@@ -1734,7 +1734,7 @@ details[open] > .disclosure::after,
 }
 
 /* Semantic SVG classes (referenced inside each figure's <svg>) */
-.prose figure svg .fig-title { font: 700 24px var(--font-heading); fill: var(--color-text-primary); letter-spacing: -0.01em; }
+.prose figure svg .fig-title { font: 700 24px var(--font-heading); fill: var(--color-text-primary); }
 .prose figure svg .fig-subtitle { font: 400 15px var(--font-heading); fill: var(--color-text-secondary); }
 .prose figure svg .fig-label { font: 600 16px var(--font-heading); fill: var(--color-text-primary); }
 .prose figure svg .fig-sublabel { font: 400 13px var(--font-heading); fill: var(--color-text-secondary); }
@@ -1745,7 +1745,7 @@ details[open] > .disclosure::after,
 .prose figure svg .fig-num-md { font: 700 22px var(--font-heading); fill: var(--fig-on-fill); }
 .prose figure svg .fig-num-blue { font: 700 28px var(--font-heading); fill: var(--color-deep-blue); }
 .prose figure svg .fig-quote-large { font: 600 20px var(--font-heading); fill: var(--color-text-primary); }
-.prose figure svg .fig-quote-small { font: 400 14px var(--font-heading); fill: var(--color-text-muted); font-style: italic; }
+.prose figure svg .fig-quote-small { font: 400 14px var(--font-heading); fill: var(--color-text-secondary); }
 .prose figure svg .fig-eyebrow { font: 700 13px var(--font-heading); fill: var(--color-text-muted); }
 
 .prose figure svg .fig-fill-blue { fill: var(--color-deep-blue); }
@@ -1758,6 +1758,12 @@ details[open] > .disclosure::after,
 .prose figure svg .fig-fill-text { fill: var(--color-text-primary); }
 .prose figure svg .fig-fill-muted { fill: var(--color-border-light); }
 .prose figure svg .fig-fill-card { fill: var(--color-bg); }
+/* A shape with words on it: a pale fill with its colour as the outline, so the
+   words keep their contrast in both themes (#1024). */
+.prose figure svg .fig-tint { fill-opacity: 0.16; stroke-width: 1.5; }
+.prose figure svg .fig-tint.fig-fill-blue { stroke: var(--color-deep-blue); }
+.prose figure svg .fig-tint.fig-fill-success { stroke: var(--color-success); }
+.prose figure svg .fig-tint.fig-fill-warn { stroke: var(--fig-outline-warn); }
 
 /* A label on a filled shape, and orange text on the page. These come after
    the text classes above, so they decide the colour whichever of those the
@@ -1802,6 +1808,14 @@ details[open] > .disclosure::after,
     margin-left: 0;
     text-align: left;
   }
+}
+
+/* On paper nothing scrolls: the whole chart is drawn inside the page (#1024). */
+@media print {
+  .prose figure:has(> svg) { overflow: visible !important; margin-inline: 0 !important; }
+  .prose figure:has(> svg) > svg { min-width: 0 !important; width: 100%; max-width: 100% !important; height: auto; }
+  .prose figure:has(> svg)::before { content: none !important; }
+  .prose figure { break-inside: avoid; }
 }
 
 /* Every width (#813): a figure is drawn at least as wide as keeps its
@@ -1940,7 +1954,6 @@ details[open] > .disclosure::after,
   font-size: var(--title-page);
   color: var(--color-deep-blue);
   margin: 0 0 var(--space-3);
-  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -2200,7 +2213,6 @@ body[data-page="landing"] .site-footer {
   .ft-kicker,
   .level-badge,
   .ref-type,
-  .post-nav-direction,
   .post-tool-stepLabel {
     font-size: var(--text-caption) !important;
   }
@@ -2431,7 +2443,7 @@ summary:focus-visible {
   .crumbs a, .blog-index-subtitle a, .learn-topics, .subscribe-rss, .subscribe-dismiss-link,
   .level-page-scope a, .lp-levelAction, .post-series, .post-byline a, .post-covers-list a, .post-tag,
   .post-glossary-chip, .post-glossary-all, .changelog-section .changelog-permalink a, .changelog-section .changelog-archive a, .suggested-reading-list a, .chain-go, .plog-back a, .plog-yearLink,
-  .changes-feed, .changes-feed a, .lp-cardTag, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
+  .changes-feed, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
   .note-links a, .help-link, .jump, .if-situations a, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
 ) {
   min-height: 44px;
@@ -2443,7 +2455,10 @@ summary:focus-visible {
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
   .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
 ) { display: inline-block; }
-:root .crumbs a { min-width: 44px; }
+/* For a finger only: on a laptop the spare width reads as a gap after "Home". */
+@media (pointer: coarse), (width < 640px) {
+  :root .crumbs a { min-width: 44px; text-align: start; justify-content: flex-start; }
+}
 
 /* The tick after copying a lesson's link, as in the free tools: one short pulse. */
 .lesson-share .is-copied::before {

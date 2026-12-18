@@ -104,10 +104,9 @@ const english = locale !== DEFAULT_LOCALE;
       <nav class="crumbs ht-crumbs" aria-label={strings.a11y.breadcrumb}>
         <a href={localizedPath(locale, '/')}>{howTo.crumbHome}</a> <span aria-hidden="true">/</span> <span>{howTo.name}</span>
       </nav>
-      <p class="ht-eyebrow">{howTo.eyebrow}</p>
       <h1 class="ht-h1">{howTo.h1}</h1>
       <p class="ht-lede">{howTo.lede}</p>
-      <LessonsInEnglish locale={locale} />
+      <LessonsInEnglish locale={locale} what="guides" />
 
       {groups.length === 0 ? (
         <p class="ht-empty">{howTo.empty} <a href={localizedPath(locale, '/blog/')}>{howTo.emptyLink}</a></p>
@@ -122,9 +121,10 @@ const english = locale !== DEFAULT_LOCALE;
           </form>
           <p class="ht-scope">{howTo.scope}</p>
 
-          <div class="ht-results" data-ht-results hidden aria-live="polite">
+          <p class="sr-only" role="status" data-ht-said data-none={howTo.noGuides} data-one={howTo.countOne} data-other={howTo.countOther}></p>
+          <div class="ht-results" data-ht-results hidden>
             <h2 class="ht-group-h" data-ht-results-h>{howTo.resultsHeading}</h2>
-            <p class="ht-none" data-ht-none hidden>{howTo.noGuides}</p>
+            <p class="ht-none" data-ht-none hidden>{howTo.noGuides} <a href={localizedPath(locale, '/blog/')}>{howTo.emptyLink}</a></p>
             <ul class="ht-cards" role="list" data-ht-list></ul>
             <div data-ht-lessons hidden>
               <h3 class="ht-sub">{howTo.lessonsFallback}</h3>
@@ -232,10 +232,21 @@ const english = locale !== DEFAULT_LOCALE;
     const lessonList = document.querySelector<HTMLElement>('[data-ht-lesson-list]')!;
     const browse = document.querySelector<HTMLElement>('[data-ht-browse]')!;
 
+    // A screen reader hears how many, once typing has paused, and never the list
+    // again at every letter.
+    const said = document.querySelector<HTMLElement>('[data-ht-said]')!;
+    let saying = 0;
+    const say = (count: number | null) => {
+      window.clearTimeout(saying);
+      const { none: nothing = '', one = '', other = '' } = said.dataset;
+      const words = count === null ? '' : count === 0 ? nothing : (count === 1 ? one : other).replace('{n}', String(count));
+      saying = window.setTimeout(() => { said.textContent = words; }, 600);
+    };
+
     const run = () => {
       const q = input.value.trim();
       clear.hidden = q === '';
-      if (!q) { results.hidden = true; browse.hidden = false; return; }
+      if (!q) { results.hidden = true; browse.hidden = false; say(null); return; }
       const found = search(guideIndex, q);
       list.replaceChildren(...found.map((r) => {
         const li = document.createElement('li');
@@ -244,6 +255,7 @@ const english = locale !== DEFAULT_LOCALE;
         return li;
       }));
       none.hidden = found.length > 0;
+      say(found.length);
       const lessonHits = found.length > 0 ? [] : search(lessonIndex, q).slice(0, 3);
       lessonList.replaceChildren(...lessonHits.map((r) => {
         const l = lessonById.get(r.id)!;
@@ -312,16 +324,15 @@ const english = locale !== DEFAULT_LOCALE;
   .ht-crumbs { margin-bottom: var(--space-4); }
   /* A breadcrumb link is a target of its own, not a link in a sentence: 24px
      tall for a pointer, 44px for a thumb (#405). */
-  .ht-crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; min-width: 24px; vertical-align: middle; }
+  .ht-crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; min-width: 24px; }
   @media (width < 640px) {
-    .ht-crumbs a { min-height: 44px; }
+    .ht-crumbs a { min-height: 44px; min-width: 44px; justify-content: flex-start; }
   }
   /* Brand colour by role (council, Nov 10 2026): blue for the page's headings and
-     links, green for the eyebrow; repeated cards stay neutral. */
-  .ht-eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-ui); color: var(--color-teal-text); margin: 0 0 var(--space-1); }
-  .ht-h1 { font-size: var(--title-hub); color: var(--color-deep-blue); letter-spacing: -0.02em; margin: 0 0 var(--space-3); line-height: var(--leading-tight); }
+     links; repeated cards stay neutral. */
+  .ht-h1 { font-size: var(--title-hub); color: var(--color-deep-blue); letter-spacing: var(--tracking-hub); margin: 0 0 var(--space-3); line-height: var(--leading-tight); }
   .ht-lede { font-size: var(--text-prose); line-height: 1.6; margin: 0 0 var(--space-2); max-width: 40rem; }
-  .ht-scope { color: var(--color-text-muted); font-size: var(--text-small); margin: var(--space-2) 0 0; max-width: 40rem; }
+  .ht-scope { color: var(--color-text-muted); font-size: var(--text-small); margin: var(--space-2) 0 0; max-width: var(--measure); }
   .ht-empty { margin-top: var(--space-6); }
   .ht-groups { display: grid; gap: var(--space-10, 2.5rem); margin-top: var(--space-8); }
   .ht-group-h { font-size: var(--text-lg); color: var(--color-deep-blue); margin: 0 0 var(--space-3); }
@@ -332,7 +343,7 @@ const english = locale !== DEFAULT_LOCALE;
     height: 100%;
     padding: var(--space-4) 40px var(--space-4) var(--space-4);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--color-bg-white);
     text-decoration: none;
     color: inherit;

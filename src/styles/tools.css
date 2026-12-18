@@ -198,9 +198,8 @@
 }
 
 .lc-select:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 
@@ -249,7 +248,8 @@
 }
 
 .lc-fieldPreviewValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--color-text-primary);
   /* Tabular figures keep digit columns aligned across the live updates
@@ -393,7 +393,7 @@
 .lc-cardRemove {
   margin-left: auto;
   --btn-ink: var(--color-text-secondary);
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   flex: none;
   white-space: nowrap;
 }
@@ -482,7 +482,6 @@
   font-weight: 600;
   font-size: var(--text-caption);
   color: var(--color-text-secondary);
-  letter-spacing: 0.02em;
 }
 
 .lc-input {
@@ -504,9 +503,8 @@
 }
 
 .lc-input:focus-visible {
-  outline: none;
-  border-color: var(--lc-color, var(--color-deep-blue));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lc-color, var(--color-deep-blue)) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .lc-input[aria-invalid="true"] {
@@ -537,10 +535,10 @@
   gap: 6px;
   padding: 8px 10px;
   min-height: 44px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-edge);
   border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   color: var(--color-text-secondary);
   background: var(--color-bg-white);
   transition: border-color var(--motion-standard) var(--motion-ease), background var(--motion-standard) var(--motion-ease), color var(--motion-standard) var(--motion-ease);
@@ -610,11 +608,17 @@
    Card structure
    --------------------------------------------------------------------------- */
 
-/* Required-field marker. Tiny red asterisk beside the label of a
+/* Required-field marker. Tiny asterisk beside the label of a
    required input. Hidden from screen readers via aria-hidden in JSX;
    the input itself carries aria-required="true". */
+.lc-requiredNote {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+.lc-requiredNote .lc-required { margin-left: 0; }
 .lc-required {
-  color: var(--color-danger-ink);
+  color: var(--color-text-primary);
   font-weight: 700;
   margin-left: 2px;
 }
@@ -970,9 +974,12 @@ legend.lc-fieldLabel--required {
   color: var(--color-text-muted);
 }
 
+/* Each figure stands under its own label, at the same edge. */
 .lc-resultListPrimary .lc-resultValue {
   font-family: var(--font-heading);
   font-weight: 600;
+  margin-left: 0;
+  text-align: start;
   font-size: var(--text-base);
   color: var(--color-deep-blue);
 }
@@ -1120,7 +1127,7 @@ legend.lc-fieldLabel--required {
 }
 
 /* The primary cards stack label over amount; nothing there wraps as a row. */
-.lc-resultListPrimary .lc-resultRow { flex-wrap: nowrap; }
+.lc-resultListPrimary .lc-resultRow { flex-wrap: nowrap; justify-content: flex-start; }
 .lc-resultListPrimary .lc-resultLabel { flex: none; }
 .lc-resultListPrimary .lc-resultValue { margin-left: 0; }
 
@@ -1147,6 +1154,15 @@ legend.lc-fieldLabel--required {
   color: var(--color-text-muted);
   margin-top: 2px;
 }
+
+/* In the results' place while a box above is wrong: the message itself is under that box. */
+.lc-resultsWait {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.lc-field .lc-error { margin-top: var(--space-2); }
 
 .lc-error {
   font-size: var(--text-small);
@@ -1284,8 +1300,8 @@ legend.lc-fieldLabel--required {
 }
 
 .lc-deltaCost {
-  color: var(--color-danger-ink);
-  font-weight: 600;
+  color: var(--color-text-primary);
+  font-weight: 700;
 }
 
 .lc-legendItem {
@@ -1406,7 +1422,6 @@ legend.lc-fieldLabel--required {
 .lc-splitFootnote {
   font-family: var(--font-body);
   font-size: var(--chart-fs, 14px);
-  font-style: italic;
   fill: var(--color-text-muted);
 }
 
@@ -1508,6 +1523,7 @@ legend.lc-fieldLabel--required {
     min-height: 44px;
     border-radius: var(--radius-md);
     font: inherit;
+    font-weight: 600;
     cursor: pointer;
   }
 
@@ -1770,7 +1786,6 @@ legend.lc-fieldLabel--required {
   font-weight: 600;
   font-size: var(--text-caption);
   color: var(--color-text-secondary);
-  letter-spacing: 0.02em;
 }
 
 .mcnw-select {
@@ -1799,9 +1814,8 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-select:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .mcnw-fieldHelp {
@@ -2196,9 +2210,8 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-input:focus-visible {
-  outline: none;
-  border-color: var(--color-deep-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-deep-blue) 22%, transparent);
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 /* Asset table */
@@ -2320,7 +2333,7 @@ legend.lc-fieldLabel--required {
 
 .mcnw-removeBtn {
   --btn-ink: var(--color-text-secondary);
-  font-size: var(--text-small);
+  font-size: var(--text-ui);
   padding-inline: var(--space-2);
   white-space: nowrap;
 }
@@ -2408,7 +2421,7 @@ legend.lc-fieldLabel--required {
   color: var(--color-text-secondary);
 }
 .mcnw-linkBtn {
-  min-height: 32px;
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
   background: none;
@@ -2472,18 +2485,12 @@ legend.lc-fieldLabel--required {
   margin-bottom: var(--space-1);
 }
 
-.mcnw-total--hidden {
-  opacity: 0.55;
-}
-
 .mcnw-totalValue--hidden {
-  font-style: italic;
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
 
 .mcnw-riskHidden {
-  font-style: italic;
   font-size: var(--text-caption);
   color: var(--color-text-muted);
 }
@@ -2502,6 +2509,12 @@ legend.lc-fieldLabel--required {
 }
 .mcnw-total {
   container-type: inline-size;
+}
+
+/* What is owed, and a net worth below zero: red beside its minus sign, never
+   red alone (docs/interface-rules.md). On paper it keeps the paper's ink. */
+@media screen {
+  .mcnw-owed { color: var(--color-danger-ink); }
 }
 
 /* A sentence, not a label: capitals and tracking broke its words at large text. */
@@ -2677,12 +2690,6 @@ legend.lc-fieldLabel--required {
   background: var(--color-bg);
 }
 
-.mcnw-riskCard--functional { border-left: 4px solid var(--risk-functional); }
-.mcnw-riskCard--low { border-left: 4px solid var(--risk-low); }
-.mcnw-riskCard--moderate { border-left: 4px solid var(--risk-moderate); }
-.mcnw-riskCard--unbanded { border-left: 4px solid var(--risk-unbanded); }
-.mcnw-riskCard--elevated { border-left: 4px solid var(--risk-elevated); }
-.mcnw-riskCard--net-debt { border-left: 4px solid var(--risk-net-debt); }
 
 .mcnw-riskCardHead {
   display: flex;
@@ -2712,7 +2719,7 @@ legend.lc-fieldLabel--required {
 
 .mcnw-riskLabel {
   font-size: var(--text-small);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin: 0 0 var(--space-1);
 }
 
@@ -3034,7 +3041,6 @@ legend.lc-fieldLabel--required {
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border-left: 4px solid var(--color-teal);
   background: var(--color-bg);
   border-radius: var(--radius-sm);
 }
@@ -3275,13 +3281,8 @@ legend.lc-fieldLabel--required {
     display: grid;
     gap: 2px;
     padding: var(--space-3) var(--space-4);
-    border-left: 4px solid var(--color-deep-blue);
     border-radius: var(--radius-sm);
     background: var(--color-bg);
-    transition: opacity var(--motion-standard) var(--motion-ease);
-  }
-  .mcs-quick--busy {
-    opacity: 0.55;
   }
   /* Phones: a way past the rest of the form to the full result. */
   .mcs-jump {
@@ -3429,6 +3430,11 @@ legend.lc-fieldLabel--required {
   cursor: pointer;
   text-align: center;
 }
+/* "Optimistický" is wider than a third of a phone: one choice per row there,
+   rather than a word broken before its last letter (#1024). */
+@container mcs-form (max-width: 24em) {
+  .mcs-switchRow:lang(cs) { grid-template-columns: minmax(0, 1fr); }
+}
 /* The radio is unseen; the whole label selects it. */
 .mcs-switchOpt input {
   position: absolute;
@@ -3509,15 +3515,16 @@ legend.lc-fieldLabel--required {
     opacity: 0 !important;
   }
 }
+/* While a new result is worked out: the old figures stay readable under it. */
+.mcs-working {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
 .mcs-switchOpt--on .mcs-tip {
   visibility: hidden !important;
   opacity: 0 !important;
-}
-.mcs-results--busy .mcs-cards,
-.mcs-results--busy .mcs-figure,
-.mcs-results--busy .mcs-lasted {
-  opacity: 0.55;
-  transition: opacity var(--motion-standard) var(--motion-ease);
 }
 @media (max-width: 800px) {
   .mcs-grid--assumptions {
@@ -3533,10 +3540,7 @@ legend.lc-fieldLabel--required {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mcs-tip,
-  .mcs-results--busy .mcs-cards,
-  .mcs-results--busy .mcs-figure,
-  .mcs-results--busy .mcs-lasted {
+  .mcs-tip {
     transition: none;
   }
 }
@@ -4028,10 +4032,12 @@ button.mcnw-legendItem {
   text-align: left;
   cursor: pointer;
 }
+/* An edge, not a fill: the amounts in a row keep their 8:1 on the card,
+   red ones included, and a figure never changes under the pointer. The
+   chosen row needs `button` in its selector, or the rule above wins. */
 button.mcnw-legendItem:hover,
-.mcnw-legendItem--on {
-  background: color-mix(in srgb, var(--color-deep-blue) 9%, transparent);
-  border-color: color-mix(in srgb, var(--color-deep-blue) 35%, transparent);
+button.mcnw-legendItem--on {
+  border-color: var(--color-text-secondary);
 }
 button.mcnw-legendItem:focus-visible {
   outline: 2px solid var(--color-teal);
@@ -4359,6 +4365,7 @@ button.mcnw-legendItem:focus-visible {
 .ifc-history.ifc-history--fold {
   display: block;
   padding: 0;
+  border-color: var(--color-control-edge);
 }
 .ifc-historySummary {
   display: grid;
@@ -4664,7 +4671,6 @@ button.mcnw-legendItem:focus-visible {
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
-  border-left: 4px solid var(--color-deep-blue);
   background: var(--color-bg);
   border-radius: var(--radius-sm);
   min-width: 0;
@@ -4774,6 +4780,7 @@ button.mcnw-legendItem:focus-visible {
   /* A currency's full name needs the whole row on a phone. */
   .ifc-grid > .ifc-field--currency {
     grid-column: 1 / -1;
+    margin-bottom: var(--space-3);
   }
   .ifc-history {
     padding: var(--space-3);
@@ -4989,6 +4996,9 @@ button.mcnw-legendItem:focus-visible {
   .tool-reportTable thead th {
     border-bottom: 1.25pt solid #111;
     font-weight: 700;
+    /* A heading of ours never breaks inside a word; only a reader's own name may (below). */
+    overflow-wrap: normal;
+    word-break: normal;
   }
   .tool-reportTable tbody th {
     font-weight: 400;
@@ -5304,7 +5314,6 @@ button.mcnw-legendItem:focus-visible {
 .iop-note {
   margin: 0;
   padding: var(--space-3);
-  border-left: 4px solid var(--color-teal);
   background: var(--color-bg);
   border-radius: var(--radius-sm, 4px);
   font-size: var(--text-ui);
@@ -5836,3 +5845,16 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 
 /* At a large text size "Undo" breaks with a hyphen, not bare. */
 .tool-undo .btn { hyphens: auto; }
+
+/* Running text in the tools keeps the site's line length: captions, notes,
+   sources and the folds under a tool. Results, tables and controls use the
+   width they need. :where() keeps every other rule stronger. */
+:where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root, .toolp-page, main) :where(
+  .lc-splitCaption, .lc-aprDocs, .mcnw-csvNote, .mcs-caveat, .mcsp-source, .toolp-source,
+  .iopp-intro, .iop-answer p
+) {
+  max-width: var(--measure);
+}
+:where(main) :where(details, .toolp-notes, .mcsp-steps, .mcnw-explainer, .mcnw-explainerList, .iopp-limits) :where(p, li):not(:where(table *)) {
+  max-width: var(--measure);
+}

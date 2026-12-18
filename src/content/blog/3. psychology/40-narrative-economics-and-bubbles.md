@@ -73,7 +73,7 @@ When you notice those four ingredients gathering, especially the fourth, you are
   <title id="fig-narr-title">The self-reinforcing loop that inflates a bubble</title>
   <desc id="fig-narr-desc">A circular loop with four stages connected by arrows. A plausible story leads to people buying, which leads to rising prices, which seems to confirm the story, which leads back to more buying. In the centre sit the words this time is different, the phrase that keeps the loop spinning by dismissing history.</desc>
   <text class="fig-title" x="360" y="42" text-anchor="middle">How a story becomes a bubble</text>
-  <text class="fig-subtitle" x="360" y="68" text-anchor="middle">A loop that feeds itself until it doesn't</text>
+  <text class="fig-subtitle" x="360" y="68" text-anchor="middle">A loop that feeds itself until it doesn’t</text>
   <rect x="270" y="92" width="180" height="48" rx="10" class="fig-fill-blue-soft fig-stroke-blue" />
   <text class="fig-label" x="360" y="121" text-anchor="middle">A plausible story</text>
   <rect x="500" y="178" width="170" height="48" rx="10" class="fig-fill-blue-soft fig-stroke-blue" />
@@ -83,7 +83,7 @@ When you notice those four ingredients gathering, especially the fourth, you are
   <rect x="50" y="178" width="170" height="48" rx="10" class="fig-fill-blue-soft fig-stroke-blue" />
   <text class="fig-label" x="135" y="200" text-anchor="middle">Story looks</text>
   <text class="fig-label" x="135" y="220" text-anchor="middle">confirmed</text>
-  <text class="fig-quote-small" x="360" y="208" text-anchor="middle">"This time is different"</text>
+  <text class="fig-quote-small" x="360" y="208" text-anchor="middle">“This time is different”</text>
   <path d="M 450 116 C 510 130, 560 150, 580 176" class="fig-stroke-muted" stroke-width="2" marker-end="url(#arr)" />
   <path d="M 560 226 C 520 256, 470 270, 452 282" class="fig-stroke-muted" stroke-width="2" marker-end="url(#arr)" />
   <path d="M 270 286 C 200 280, 150 256, 132 228" class="fig-stroke-muted" stroke-width="2" marker-end="url(#arr)" />

@@ -78,7 +78,7 @@ The same household, budgeted with support as a fixed cost:
 Their income and support did not change, but the budget now shows the trade-off. To save €400 rather than €200, they have allocated €200 less to everything else. Putting support near the top stops it being mistaken for spare money, while the saving amount stays a choice they make. The [goals lesson](/blog/setting-financial-goals/) argued that a goal needs an amount and a date, and the same applies here: "we help when we can" cannot be budgeted; "€500 a month, reviewed each January" can.
 
 <details class="quick-check">
-<summary class="disclosure">Quick check: where did Arjun and Meera's extra €200 of saving come from?</summary>
+<summary class="disclosure">Quick check: where did Arjun and Meera’s extra €200 of saving come from?</summary>
 
 Moving the line did not create money. The revised budget saves €200 more because it gives €200 less to everything else; showing support explicitly made that trade-off visible.
 

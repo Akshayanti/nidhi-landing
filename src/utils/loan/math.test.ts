@@ -485,7 +485,7 @@ describe('computeLoan', () => {
       { principalMinor: toMinor(1000, 'USD'), annualRate: -0.01 },
       { kind: 'term', months: 60 },
     );
-    assert.match(r.error ?? '', /non-negative|negative/i);
+    assert.match(r.error ?? '', /interest rate of 0 or more/i);
   });
 
   it('rejects invalid term', () => {

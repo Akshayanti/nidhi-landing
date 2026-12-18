@@ -75,10 +75,6 @@ const isOptional = (p: PostData) => p.level === INCLUSIVE;
 /** Props every card needs beyond the post itself. */
 interface CardContext {
   strings: Strings;
-  /** Tag slug to its locale-aware link, built by the page. */
-  tagHrefs: Record<string, string>;
-  /** Tag slug to the chip's text in the page's language, built by the page. */
-  tagLabels: Record<string, string>;
   /** The Inclusive Finances level name, for a companion with no host line. */
   inclusiveLabel: string;
   /** BCP-47 tag for the card's short date, so a month reads in the page's language. */
@@ -140,6 +136,10 @@ interface PostNodeProps extends CardContext {
   post: PostData;
   isRead: boolean;
   isStartHere: boolean;
+  /** A lesson of this list is read already: the marked one is the next, not the first. */
+  started?: boolean;
+  /** The lesson's heading level, one below the heading its list stands under. */
+  heading?: 'h2' | 'h3';
   levelColor: string;
   /** The level's colour as text (#761); the level colour when not given. */
   levelText?: string;
@@ -156,8 +156,8 @@ interface PostNodeProps extends CardContext {
   onPath?: boolean;
 }
 
-function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, tagHrefs, tagLabels, inclusiveLabel, dateLocale }: PostNodeProps) {
-  const ctx: CardContext = { strings, tagHrefs, tagLabels, inclusiveLabel, dateLocale };
+function PostNode({ post, isRead, isStartHere, started = false, heading: Heading = 'h2', levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, inclusiveLabel, dateLocale }: PostNodeProps) {
+  const ctx: CardContext = { strings, inclusiveLabel, dateLocale };
   const d = new Date(post.pubDate);
   // One Intl call, so each language puts the day and month in its own order
   // ("Apr 19", "19 अप्रैल"). UTC, because a pubDate is a UTC midnight: a local
@@ -180,7 +180,7 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
   ].filter(Boolean).join(' ');
 
   return (
-    <div className="lp-postNode">
+    <div className="lp-postNode" role="listitem">
       <div className="lp-nodeDotWrapper">
         <div
           className={`lp-nodeDot ${isInclusive ? 'lp-nodeDotCompanion' : ''}`}
@@ -194,7 +194,7 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
       <div className={cardClasses} style={!isRead && !isStartHere ? { borderLeftColor: levelColor } : undefined}>
         {(isStartHere || isNew) && (
           <div className="lp-cardBadges">
-            {isStartHere && <span className="lp-startHereLabel">{strings.startHere}</span>}
+            {isStartHere && <span className="lp-startHereLabel">{started ? strings.next : strings.startHere}</span>}
             {isNew && <span className="lp-newLabel">{strings.new}</span>}
           </div>
         )}
@@ -220,10 +220,13 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
         )}
         {/* Lessons are English on every edition, so their words carry their own
             language for a screen reader on a Hindi page. */}
-        <a href={post.href} lang="en" hrefLang="en" className={`lp-cardTitle ${isRead ? 'lp-cardTitleRead' : ''}`} data-attr={`blog-card-${post.id}`}>
-          {post.title}
-        </a>
-        <p className="lp-cardDesc" lang="en">{post.description}</p>
+        <Heading className="lp-cardHead">
+          <a href={post.href} lang="en" hrefLang="en" className={`lp-cardTitle ${isRead ? 'lp-cardTitleRead' : ''}`} data-attr={`blog-card-${post.id}`}>
+            {post.title}
+          </a>
+        </Heading>
+        {/* One of the two says what the lesson is about, never both. */}
+        {!post.covers?.length && <p className="lp-cardDesc" lang="en">{post.description}</p>}
         {/* What the lesson covers, so a reader can tell whether it is the one
             they want before opening it (council, Dec 6 2026): two phrases,
             the rest in a native fold. */}
@@ -237,15 +240,6 @@ function PostNode({ post, isRead, isStartHere, levelColor, levelText = levelColo
                 <ul lang="en">{post.covers.slice(2).map((c) => <li key={c}>{c}</li>)}</ul>
               </details>
             )}
-          </div>
-        )}
-        {post.tags.length > 0 && (
-          <div className="lp-cardTags">
-            {post.tags.slice(0, 3).map((tag) => (
-              <a key={tag} href={tagHrefs[tag]} className="lp-cardTag">
-                {tagLabels[tag] ?? tag}
-              </a>
-            ))}
           </div>
         )}
       </div>
@@ -280,8 +274,8 @@ export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardCo
   }, []);
 
   return (
-    <div className="lp-pathContainer">
-      <div className="lp-pathLine" />
+    <div className="lp-pathContainer" role="list">
+      <div className="lp-pathLine" role="presentation" />
       {posts.map((post) => (
         <PostNode
           key={post.id}
@@ -364,7 +358,7 @@ export function LevelLessons({ level, posts, ...ctx }: { level: string; posts: P
         )}
       </div>
       <p className="lp-orderHint" style={{ color: LEVEL_TEXT_COLORS[level] }}>{ctx.strings.orderHint}</p>
-      <div className="lp-levelPosts">
+      <div className="lp-levelPosts" role="list">
         {posts.map((post) => (
           <PostNode
             key={post.id}
@@ -374,6 +368,7 @@ export function LevelLessons({ level, posts, ...ctx }: { level: string; posts: P
             stepCount={core.length}
             isRead={readPosts.has(post.id)}
             isStartHere={post.id === firstUnreadId}
+            started={readCount > 0}
             levelColor={post.level === INCLUSIVE ? LEVEL_COLORS[INCLUSIVE] : color}
             levelText={LEVEL_TEXT_COLORS[post.level === INCLUSIVE ? INCLUSIVE : level]}
             onToggleRead={toggleRead}
@@ -424,6 +419,7 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
   const firstUnreadId = groups
     .flatMap((g) => g.posts)
     .find((p) => !isOptional(p) && !readPosts.has(p.id))?.id ?? null;
+  const started = groups.some((g) => g.posts.some((p) => readPosts.has(p.id)));
 
   return (
     <div className="lp-pathContainer lp-levelPage lp-topicPage">
@@ -443,7 +439,7 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
                 {format(inclusive ? ctx.strings.allGuides : ctx.strings.allLessons, { level: group.label })} ({group.levelTotal})
               </a>
             </div>
-            <div className="lp-levelPosts">
+            <div className="lp-levelPosts" role="list">
               {group.posts.map((post) => (
                 <PostNode
                   key={post.id}
@@ -453,6 +449,8 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
                   stepCount={post.stepCount}
                   isRead={readPosts.has(post.id)}
                   isStartHere={post.id === firstUnreadId}
+                  started={started}
+                  heading="h3"
                   levelColor={color}
                   levelText={LEVEL_TEXT_COLORS[group.level]}
                   onToggleRead={toggleRead}

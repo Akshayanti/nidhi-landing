@@ -92,8 +92,16 @@ describe('lint-figures', () => {
   });
 
   it('leaves tinted shapes to ordinary text', () => {
-    const tinted = GOOD.replace('<rect class="fig-fill-blue" x="10"', '<rect class="fig-fill-blue" fill-opacity="0.2" x="10"').replace('class="fig-on-fill" x="20"', 'class="fig-label" x="20"');
+    const tinted = GOOD.replace('<rect class="fig-fill-blue" x="10"', '<rect class="fig-fill-blue fig-tint" x="10"').replace('class="fig-on-fill" x="20"', 'class="fig-label" x="20"');
     assert.deepEqual(lint(tinted), []);
+  });
+
+  it('wants fig-tint, not an opacity, on a shape that holds a label', () => {
+    for (const [faded, ink] of [['fill-opacity="0.2"', 'fig-label'], ['opacity="0.5"', 'fig-on-fill']]) {
+      const errors = lint(GOOD.replace('<rect class="fig-fill-blue" x="10"', `<rect class="fig-fill-blue" ${faded} x="10"`).replace('class="fig-on-fill" x="20"', `class="${ink}" x="20"`));
+      assert.equal(errors.length, 1, errors.join('\n'));
+      assert.match(errors[0], /at part strength\. Give the shape class="fig-tint"/);
+    }
   });
 
   it('reports a fill and ink pair under 4.5:1 in the stylesheet', () => {

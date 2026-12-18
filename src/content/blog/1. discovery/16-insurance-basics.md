@@ -199,7 +199,7 @@ A useful rule of thumb: insure what you can't afford to lose. Self-insure what y
     <text x="700" y="166" text-anchor="end" class="fig-tick">unlikely events</text>
     <text x="440" y="398" text-anchor="middle" class="fig-tick" style="font-style: italic;">Conceptual. Total cost = premiums paid plus the risk you carry yourself. Optimal coverage depends on your assets and risk tolerance.</text>
   </svg>
-  <figcaption>Insurance is not a thing you maximize. Too little and one bad day undoes years of saving; too much and you bleed cash flow on risks you could absorb. The goal is the bottom of the curve: cover what you couldn't survive, self-insure the rest.</figcaption>
+  <figcaption>Insurance is not a thing you maximize. Too little and one bad day undoes years of saving; too much and you bleed cash flow on risks you could absorb. The goal is the bottom of the curve: cover what you couldn’t survive, self-insure the rest.</figcaption>
 </figure>
 
 ## Insurance and your net worth

@@ -54,7 +54,7 @@ const confirmSpelledId = `${idPrefix}-confirm-spelled`;
 const confirmTextId = `${idPrefix}-confirm-text`;
 ---
 
-<section class="waitlist" aria-label={waitlist.region} data-remembered-note={rememberedNote ? '' : undefined}>
+<section class="waitlist" id="waitlist" aria-label={waitlist.region} data-remembered-note={rememberedNote ? '' : undefined}>
   <div class="waitlist-box">
     <!-- Pre-submit: form -->
     <div class="waitlist-pre" data-waitlist-state="pre">
@@ -187,6 +187,12 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     var endpoint = form.getAttribute('data-endpoint') || '';
     var button = form.querySelector('button[type="submit"]');
     var input = form.querySelector('input[type="email"]');
+    if (input) {
+      input.addEventListener('input', function () {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      });
+    }
     var ctaLabel = (button && button.getAttribute('data-cta')) || '';
     var confirmEl = form.querySelector('[data-confirm]');
     var confirmEmail = confirmEl && confirmEl.querySelector('[data-confirm-email]');
@@ -338,7 +344,12 @@ const confirmTextId = `${idPrefix}-confirm-text`;
           if (outcome === 'invalid_email') {
             // Back to the field, so the address can be corrected.
             closeConfirm();
-            if (input) { try { input.focus(); } catch (_) {} }
+            if (input) {
+              // The message belongs to this box: said with it, and the box marked.
+              input.setAttribute('aria-invalid', 'true');
+              input.setAttribute('aria-describedby', statusId);
+              try { input.focus(); } catch (_) {}
+            }
           } else if (yesBtn) {
             yesBtn.removeAttribute('aria-disabled');
             yesBtn.textContent = confirmYesLabel;
@@ -382,7 +393,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     background: var(--color-callout-bg);
     border-radius: var(--radius-lg);
     padding: var(--space-5) var(--space-5);
-    text-align: center;
+    text-align: start;
   }
 
   @media (width >= 640px) {
@@ -393,7 +404,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     font-size: var(--text-xl);
     color: var(--color-callout-fg);
     margin-bottom: var(--space-4);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .waitlist-text {
@@ -415,9 +426,10 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     padding: var(--space-1) var(--space-2);
   }
 
+  /* Starts where the title and the sentence above it start: one edge. */
   .waitlist-form {
     max-width: 420px;
-    margin: 0 auto;
+    margin: 0;
   }
 
   /* The field's name stays on screen once something is typed (#840). */
@@ -509,7 +521,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   }
   .waitlist-confirm-change:hover:not([aria-disabled="true"]) { color: var(--color-callout-fg); }
   .waitlist-confirm-change:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .waitlist .waitlist-confirm-actions { justify-content: center; }
 
   .waitlist-status {
     font-size: var(--text-small);

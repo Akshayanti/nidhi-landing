@@ -278,14 +278,14 @@ const ENGINE_MESSAGES: [raw: string, key: keyof typeof s.engine.errors][] = [
   ['This loan amount is too large for the tool. Enter a smaller amount.', 'amountMax'],
   ['The loan is too small for this term. Enter a larger amount or a shorter term.', 'tooSmall'],
   ['With this amount, rate and term, the monthly payment only covers the interest, so the loan is never paid off. Enter a lower rate, a shorter term or a larger amount.', 'interestOnly'],
-  ['Enter a non-negative interest rate.', 'rate'],
+  ['Enter an interest rate of 0 or more.', 'rate'],
   ['Initial fixed period must be a whole number of months, from 1 up.', 'initialFixed'],
   ['Enter a term of at least one month.', 'termMin'],
   ['Enter a monthly payment greater than zero.', 'paymentEnter'],
   ['Fixed-then-variable loans need a fixed term: under “Work out”, choose “Monthly payment”.', 'hybridMode'],
   ['Refinance month must be at least 1.', 'refiMonth'],
   ['Refinance month must be before the original loan ends.', 'refiMonthEnd'],
-  ['New rate must be non-negative.', 'refiRate'],
+  ['The new rate must be 0 or more.', 'refiRate'],
   ['New term must be at least 1 month.', 'refiTerm'],
   ['Original loan has no remaining balance at the refinance month.', 'refiBalance'],
   ['New loan is not valid.', 'newLoan'],
@@ -375,7 +375,7 @@ describe('the engine\'s messages, in the reader\'s language', () => {
   });
 
   it('recognises a message whatever its capitals', () => {
-    assert.equal(engineError('ENTER A NON-NEGATIVE INTEREST RATE.', es), es.engine.errors.rate);
+    assert.equal(engineError('ENTER AN INTEREST RATE OF 0 OR MORE.', es), es.engine.errors.rate);
   });
 
   it('passes a message it does not know through unchanged', () => {

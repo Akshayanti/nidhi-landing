@@ -97,7 +97,7 @@ Every time you check, you create a chance to react, and reacting is usually wher
   <title id="fig-anti-title">Each design principle disarms a specific bias</title>
   <desc id="fig-anti-desc">A table pairing six design principles with the biases they defend against. Automate fights present bias and herd feeling. Good defaults fight inertia. Checklists fight the fast emotional brain. Pre-commitment fights loss aversion and panic. Fewer decisions fight loss aversion from over-checking. Keeping it boring fights overconfidence and FOMO.</desc>
   <text class="fig-title" x="360" y="44" text-anchor="middle">The system, and what each part defends against</text>
-  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">You don't beat the bias. You design around it.</text>
+  <text class="fig-subtitle" x="360" y="72" text-anchor="middle">You don’t beat the bias. You design around it.</text>
   <line x1="60" y1="100" x2="660" y2="100" class="fig-stroke-rule" />
   <text class="fig-eyebrow" x="70" y="120" text-anchor="start">Design principle</text>
   <text class="fig-eyebrow" x="400" y="120" text-anchor="start">Bias it disarms</text>

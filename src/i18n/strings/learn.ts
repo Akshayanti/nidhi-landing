@@ -152,19 +152,19 @@ export const learnEn = {
         name: 'Fundamentals',
         title: 'Financial Fundamentals: Personal Finance Literacy | nidhi',
         description: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more. Free financial literacy from nidhi.',
-        card: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more. Free financial literacy from nidhi.',
+        card: 'The core ideas of personal finance: assets, liabilities, cash flow, compound interest, and more.',
       },
       'debt': {
         name: 'Debt',
         title: 'Understanding and Managing Debt: Finance Literacy | nidhi',
         description: 'How debt works, why interest rates matter, and the common ways people get out of debt. Practical personal finance literacy from nidhi.',
-        card: 'How debt works, why interest rates matter, and the common ways people get out of debt. Practical personal finance literacy from nidhi.',
+        card: 'How debt works, why interest rates matter, and the common ways people get out of debt.',
       },
       'saving': {
         name: 'Saving',
         title: 'Saving Money: Personal Finance Basics | nidhi',
         description: 'How to save effectively: emergency funds, savings rates, and when saving beats investing. Personal finance literacy lessons from nidhi.',
-        card: 'How to save effectively: emergency funds, savings rates, and when saving beats investing. Personal finance literacy lessons from nidhi.',
+        card: 'How to save effectively: emergency funds, savings rates, and when saving beats investing.',
       },
       'investing': {
         name: 'Investing',
@@ -182,19 +182,19 @@ export const learnEn = {
         name: 'Planning',
         title: 'Financial Planning: Accounts, Taxes, and Tracking | nidhi',
         description: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track. Practical financial planning lessons from nidhi.',
-        card: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track. Practical financial planning lessons from nidhi.',
+        card: 'How to turn financial knowledge into a plan: accounts, taxes, rebalancing, goals, and what to track.',
       },
       'goals': {
         name: 'Goals',
         title: 'Financial Goals and Tracking Your Progress | nidhi',
         description: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard. Planning lessons from nidhi.',
-        card: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard. Planning lessons from nidhi.',
+        card: 'How to set concrete financial goals and know if you are on track: target amounts, health metrics, and a simple dashboard.',
       },
       'fire': {
         name: 'FIRE',
         title: 'Financial Independence (FIRE): The Basics | nidhi',
         description: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes. Honest lessons from nidhi.',
-        card: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes. Honest lessons from nidhi.',
+        card: 'What financial independence means, how the FIRE number and safe withdrawal rates work, and what passive income really takes.',
       },
       'taxes': {
         name: 'Taxes',
@@ -212,7 +212,7 @@ export const learnEn = {
         name: 'Real Estate',
         title: 'Real Estate as an Investment: The Basics | nidhi',
         description: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths. Personal finance literacy from nidhi.',
-        card: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths. Personal finance literacy from nidhi.',
+        card: 'Real estate beyond owning a home: returns, leverage, illiquidity, and the rent-versus-buy maths.',
       },
     } as Record<string, { name: string; title: string; description: string; card: string }>,
 
@@ -233,6 +233,7 @@ export const learnEn = {
      * the titles, and should say what the browser can do about it.
      */
     lessonsInEnglish: 'The lessons are in English. Your browser can translate them as you read.',
+    guidesInEnglish: 'The guides are in English. Your browser can translate them as you read.',
 
     /**
      * What `LearningPath.tsx` renders: the cards, the read toggles and the
@@ -242,6 +243,7 @@ export const learnEn = {
     island: {
       minRead: 'min read',
       startHere: 'Start here',
+      next: 'Next',
       new: 'New',
       markRead: 'Mark as read',
       markUnread: 'Mark as unread',
@@ -365,7 +367,6 @@ export const learnEn = {
     schema: {
       itemListName: '{tag} lessons',
     },
-    eyebrow: 'Topic',
     /** The one-line count under the intro, joined from its two parts. */
     summary: {
       lessonsOne: '{count} lesson in {levels}',
@@ -409,7 +410,7 @@ export const learnEn = {
     eyebrow: 'No prerequisite, relevant at any stage',
     h1: 'When the default plan does not fit you',
     lede1: 'Most financial advice quietly assumes one kind of household: a legally married couple or a single adult, a steady employer, a family the law recognizes, a life lived in one country. Survivor benefits, joint tax filing, inheritance rules, and workplace pensions are all built around that shape.',
-    lede2: 'These guides are for everyone else. Each one takes a single default, shows what breaks when it does not hold for you, and walks through the deliberate choices that replace it. You do not need to have read anything else on this site first.',
+    lede2: 'These guides are for everyone else. Each one takes a single default, shows what breaks when it does not hold for you, and walks through the deliberate choices that replace it.',
     scope: 'These guides teach what to check and what to ask. The legal details differ by country, so they never tell you what the law where you live says. For that, speak to a local professional.',
     situations: {
       heading: 'Explore by situation',
@@ -448,7 +449,7 @@ export const learnEn = {
       familiarity: 'How familiar is this topic?',
       form: 'What would help today?',
     },
-    stepOf: 'Question {n} of {total}',
+    stepOf: 'Question {n}',
     optional: 'Optional',
     next: 'Next question',
     notSure: 'Not sure',
@@ -660,19 +661,19 @@ export const learnHi: typeof learnEn = {
         name: 'बुनियाद',
         title: 'वित्त की बुनियाद: वित्तीय साक्षरता | nidhi',
         description: 'पर्सनल फाइनेंस की बुनियादी अवधारणाएँ: संपत्तियाँ, देनदारियाँ, कैश फ़्लो, चक्रवृद्धि ब्याज, और बहुत कुछ। nidhi से मुफ़्त वित्तीय साक्षरता।',
-        card: 'पर्सनल फाइनेंस की बुनियादी अवधारणाएँ: संपत्तियाँ, देनदारियाँ, कैश फ़्लो, चक्रवृद्धि ब्याज, और बहुत कुछ। nidhi से मुफ़्त वित्तीय साक्षरता।',
+        card: 'पर्सनल फाइनेंस की बुनियादी अवधारणाएँ: संपत्तियाँ, देनदारियाँ, कैश फ़्लो, चक्रवृद्धि ब्याज, और बहुत कुछ।',
       },
       'debt': {
         name: 'कर्ज़',
         title: 'कर्ज़ को समझना और संभालना: वित्तीय साक्षरता | nidhi',
         description: 'कर्ज़ कैसे काम करता है, ब्याज दरें क्यों मायने रखती हैं, और कर्ज़ से निकलने के आम तरीक़े। nidhi से व्यावहारिक वित्तीय साक्षरता।',
-        card: 'कर्ज़ कैसे काम करता है, ब्याज दरें क्यों मायने रखती हैं, और कर्ज़ से निकलने के आम तरीक़े। nidhi से व्यावहारिक वित्तीय साक्षरता।',
+        card: 'कर्ज़ कैसे काम करता है, ब्याज दरें क्यों मायने रखती हैं, और कर्ज़ से निकलने के आम तरीक़े।',
       },
       'saving': {
         name: 'बचत',
         title: 'पैसा बचाना: पर्सनल फाइनेंस की मूल बातें | nidhi',
         description: 'बचत कैसे असरदार बनाएँ: आपातकालीन कोष, बचत दरें, और बचत कब निवेश से बेहतर है। nidhi से वित्तीय साक्षरता के पाठ।',
-        card: 'बचत कैसे असरदार बनाएँ: आपातकालीन कोष, बचत दरें, और बचत कब निवेश से बेहतर है। nidhi से वित्तीय साक्षरता के पाठ।',
+        card: 'बचत कैसे असरदार बनाएँ: आपातकालीन कोष, बचत दरें, और बचत कब निवेश से बेहतर है।',
       },
       'investing': {
         name: 'निवेश',
@@ -690,19 +691,19 @@ export const learnHi: typeof learnEn = {
         name: 'योजना',
         title: 'वित्तीय योजना: खाते, कर और प्रगति पर नज़र | nidhi',
         description: 'वित्तीय ज्ञान को योजना में कैसे बदलें: खाते, कर, रीबैलेंसिंग, लक्ष्य, और किन बातों पर नज़र रखें। nidhi से व्यावहारिक वित्तीय योजना के पाठ।',
-        card: 'वित्तीय ज्ञान को योजना में कैसे बदलें: खाते, कर, रीबैलेंसिंग, लक्ष्य, और किन बातों पर नज़र रखें। nidhi से व्यावहारिक वित्तीय योजना के पाठ।',
+        card: 'वित्तीय ज्ञान को योजना में कैसे बदलें: खाते, कर, रीबैलेंसिंग, लक्ष्य, और किन बातों पर नज़र रखें।',
       },
       'goals': {
         name: 'लक्ष्य',
         title: 'वित्तीय लक्ष्य और प्रगति पर नज़र | nidhi',
         description: 'ठोस वित्तीय लक्ष्य कैसे तय करें और पता करें कि आप सही रास्ते पर हैं या नहीं: लक्ष्य राशि, वित्तीय सेहत के पैमाने, और एक सरल डैशबोर्ड। nidhi से योजना के पाठ।',
-        card: 'ठोस वित्तीय लक्ष्य कैसे तय करें और पता करें कि आप सही रास्ते पर हैं या नहीं: लक्ष्य राशि, वित्तीय सेहत के पैमाने, और एक सरल डैशबोर्ड। nidhi से योजना के पाठ।',
+        card: 'ठोस वित्तीय लक्ष्य कैसे तय करें और पता करें कि आप सही रास्ते पर हैं या नहीं: लक्ष्य राशि, वित्तीय सेहत के पैमाने, और एक सरल डैशबोर्ड।',
       },
       'fire': {
         name: 'FIRE',
         title: 'वित्तीय स्वतंत्रता और जल्दी रिटायरमेंट (FIRE): मूल बातें | nidhi',
         description: 'वित्तीय स्वतंत्रता का मतलब क्या है, FIRE संख्या और सुरक्षित निकासी दरें कैसे काम करती हैं, और निष्क्रिय आय में असल में क्या लगता है। nidhi से ईमानदार पाठ।',
-        card: 'वित्तीय स्वतंत्रता का मतलब क्या है, FIRE संख्या और सुरक्षित निकासी दरें कैसे काम करती हैं, और निष्क्रिय आय में असल में क्या लगता है। nidhi से ईमानदार पाठ।',
+        card: 'वित्तीय स्वतंत्रता का मतलब क्या है, FIRE संख्या और सुरक्षित निकासी दरें कैसे काम करती हैं, और निष्क्रिय आय में असल में क्या लगता है।',
       },
       'taxes': {
         name: 'कर',
@@ -720,7 +721,7 @@ export const learnHi: typeof learnEn = {
         name: 'रियल एस्टेट',
         title: 'निवेश के रूप में रियल एस्टेट: मूल बातें | nidhi',
         description: 'अपना घर होने से आगे रियल एस्टेट: रिटर्न, लीवरेज (उधार से निवेश), कम तरलता, और किराया बनाम खरीद का गणित। nidhi से वित्तीय साक्षरता।',
-        card: 'अपना घर होने से आगे रियल एस्टेट: रिटर्न, लीवरेज (उधार से निवेश), कम तरलता, और किराया बनाम खरीद का गणित। nidhi से वित्तीय साक्षरता।',
+        card: 'अपना घर होने से आगे रियल एस्टेट: रिटर्न, लीवरेज (उधार से निवेश), कम तरलता, और किराया बनाम खरीद का गणित।',
       },
     },
     crumb: {
@@ -735,9 +736,11 @@ export const learnHi: typeof learnEn = {
      * और उनका अनुवाद नहीं है, इसलिए वह बात पन्ने को ही कहनी चाहिए।
      */
     lessonsInEnglish: 'पाठ अंग्रेज़ी में हैं। आपका ब्राउज़र पढ़ते समय इनका अनुवाद कर सकता है।',
+    guidesInEnglish: 'गाइडें अंग्रेज़ी में हैं। आपका ब्राउज़र पढ़ते समय इनका अनुवाद कर सकता है।',
     island: {
       minRead: 'मिनट में पढ़ें',
       startHere: 'यहाँ से शुरू करें',
+      next: 'अगला',
       new: 'नया',
       markRead: 'पढ़ा हुआ चिह्नित करें',
       markUnread: 'न पढ़ा चिह्नित करें',
@@ -845,7 +848,6 @@ export const learnHi: typeof learnEn = {
     schema: {
       itemListName: '{tag} के पाठ',
     },
-    eyebrow: 'विषय',
     summary: {
       lessonsOne: '{levels} में {count} पाठ',
       lessonsMany: '{levels} में {count} पाठ',
@@ -884,7 +886,7 @@ export const learnHi: typeof learnEn = {
     eyebrow: 'पहले कुछ पढ़ना ज़रूरी नहीं, किसी भी चरण में उपयुक्त',
     h1: 'जब आम योजना आप पर फ़िट नहीं बैठती',
     lede1: 'ज़्यादातर वित्तीय सलाह चुपचाप एक तरह के घर को मान लेती है: कानूनी रूप से विवाहित जोड़ा या अकेला वयस्क, स्थिर नौकरी, कानून की मान्यता वाला परिवार, एक ही देश में बीता जीवन। जीवनसाथी की मृत्यु के बाद मिलने वाले लाभ, संयुक्त कर फ़ाइलिंग, विरासत के नियम और कार्यस्थल पेंशन, सब उसी ढाँचे पर बने हैं।',
-    lede2: 'ये मार्गदर्शिकाएँ बाक़ी सबके लिए हैं। हर मार्गदर्शिका एक आम धारणा लेती है, दिखाती है कि वह आप पर लागू न हो तो क्या टूटता है, और उसकी जगह सोच-समझकर किए जा सकने वाले चुनावों को समझाती है। इस साइट पर पहले कुछ और पढ़ना ज़रूरी नहीं।',
+    lede2: 'ये मार्गदर्शिकाएँ बाक़ी सबके लिए हैं। हर मार्गदर्शिका एक आम धारणा लेती है, दिखाती है कि वह आप पर लागू न हो तो क्या टूटता है, और उसकी जगह सोच-समझकर किए जा सकने वाले चुनावों को समझाती है।',
     scope: 'ये मार्गदर्शिकाएँ सिखाती हैं कि क्या जाँचें और क्या पूछें। कानूनी ब्योरे देश-दर-देश अलग होते हैं, इसलिए ये कभी नहीं बतातीं कि आपके यहाँ कानून क्या कहता है। उसके लिए स्थानीय पेशेवर से बात करें।',
     situations: {
       heading: 'स्थिति से देखें',
@@ -919,7 +921,7 @@ export const learnHi: typeof learnEn = {
       familiarity: 'यह विषय आपके लिए कितना जाना-पहचाना है?',
       form: 'आज किस तरह की मदद काम आएगी?',
     },
-    stepOf: 'सवाल {n} / {total}',
+    stepOf: 'सवाल {n}',
     optional: 'वैकल्पिक',
     next: 'अगला सवाल',
     notSure: 'तय नहीं',
@@ -1130,19 +1132,19 @@ export const learnEs: typeof learnEn = {
         name: 'Fundamentos',
         title: 'Fundamentos financieros: finanzas personales | nidhi',
         description: 'Lo esencial de las finanzas personales: activos, pasivos, flujo de efectivo, interés compuesto y más. Educación financiera gratis.',
-        card: 'Los conceptos básicos de las finanzas personales: activos, pasivos, flujo de efectivo, interés compuesto y más. Educación financiera gratuita de nidhi.',
+        card: 'Los conceptos básicos de las finanzas personales: activos, pasivos, flujo de efectivo, interés compuesto y más.',
       },
       'debt': {
         name: 'Deuda',
         title: 'Entender y gestionar la deuda: educación financiera | nidhi',
         description: 'Cómo funciona la deuda, por qué importan las tasas de interés y las formas habituales de salir de deudas. Educación financiera práctica de nidhi.',
-        card: 'Cómo funciona la deuda, por qué importan las tasas de interés y las formas habituales de salir de deudas. Educación financiera práctica de nidhi.',
+        card: 'Cómo funciona la deuda, por qué importan las tasas de interés y las formas habituales de salir de deudas.',
       },
       'saving': {
         name: 'Ahorro',
         title: 'Ahorrar dinero: nociones de finanzas personales | nidhi',
         description: 'Cómo ahorrar de forma eficaz: fondos de emergencia, tasas de ahorro y cuándo ahorrar es mejor que invertir. Lecciones de educación financiera de nidhi.',
-        card: 'Cómo ahorrar de forma eficaz: fondos de emergencia, tasas de ahorro y cuándo ahorrar es mejor que invertir. Lecciones de educación financiera de nidhi.',
+        card: 'Cómo ahorrar de forma eficaz: fondos de emergencia, tasas de ahorro y cuándo ahorrar es mejor que invertir.',
       },
       'investing': {
         name: 'Inversión',
@@ -1160,19 +1162,19 @@ export const learnEs: typeof learnEn = {
         name: 'Planificación',
         title: 'Planificación financiera: cuentas, impuestos y control | nidhi',
         description: 'Cómo convertir el conocimiento financiero en un plan: cuentas, impuestos, reequilibrio, objetivos y qué seguir de cerca. Lecciones prácticas de planificación.',
-        card: 'Cómo convertir el conocimiento financiero en un plan: cuentas, impuestos, reequilibrio, objetivos y qué seguir de cerca. Lecciones prácticas de planificación financiera de nidhi.',
+        card: 'Cómo convertir el conocimiento financiero en un plan: cuentas, impuestos, reequilibrio, objetivos y qué seguir de cerca.',
       },
       'goals': {
         name: 'Objetivos',
         title: 'Objetivos financieros y seguimiento de tu progreso | nidhi',
         description: 'Cómo fijar objetivos financieros concretos y saber si vas por buen camino: cantidades objetivo, indicadores de salud financiera y un panel sencillo.',
-        card: 'Cómo fijar objetivos financieros concretos y saber si vas por buen camino: cantidades objetivo, indicadores de salud financiera y un panel sencillo. Lecciones de planificación de nidhi.',
+        card: 'Cómo fijar objetivos financieros concretos y saber si vas por buen camino: cantidades objetivo, indicadores de salud financiera y un panel sencillo.',
       },
       'fire': {
         name: 'FIRE',
         title: 'Independencia financiera (FIRE): lo básico | nidhi',
         description: 'Qué significa la independencia financiera, cómo funcionan la cifra FIRE y las tasas de retiro seguras, y qué exigen de verdad los ingresos pasivos.',
-        card: 'Qué significa la independencia financiera, cómo funcionan la cifra FIRE y las tasas de retiro seguras, y qué exigen de verdad los ingresos pasivos. Lecciones honestas de nidhi.',
+        card: 'Qué significa la independencia financiera, cómo funcionan la cifra FIRE y las tasas de retiro seguras, y qué exigen de verdad los ingresos pasivos.',
       },
       'taxes': {
         name: 'Impuestos',
@@ -1190,7 +1192,7 @@ export const learnEs: typeof learnEn = {
         name: 'Inmuebles',
         title: 'Los inmuebles como inversión: lo básico | nidhi',
         description: 'Los inmuebles más allá de la vivienda propia: rentabilidad, apalancamiento, falta de liquidez y las cuentas de alquilar o comprar. Educación financiera.',
-        card: 'Los inmuebles más allá de tener vivienda propia: rentabilidad, apalancamiento, falta de liquidez y las cuentas de alquilar frente a comprar. Educación financiera de nidhi.',
+        card: 'Los inmuebles más allá de tener vivienda propia: rentabilidad, apalancamiento, falta de liquidez y las cuentas de alquilar frente a comprar.',
       },
     },
     crumb: {
@@ -1200,9 +1202,11 @@ export const learnEs: typeof learnEn = {
     },
     levelFallback: 'Finanzas inclusivas',
     lessonsInEnglish: 'Las lecciones están en inglés. Tu navegador puede traducirlas mientras lees.',
+    guidesInEnglish: 'Las guías están en inglés. Tu navegador puede traducirlas mientras lees.',
     island: {
       minRead: 'min de lectura',
       startHere: 'Empieza aquí',
+      next: 'Siguiente',
       new: 'Nueva',
       markRead: 'Marcar como leída',
       markUnread: 'Marcar como no leída',
@@ -1312,7 +1316,6 @@ export const learnEs: typeof learnEn = {
     schema: {
       itemListName: 'Lecciones sobre {tag}',
     },
-    eyebrow: 'Tema',
     summary: {
       lessonsOne: '{count} lección en {levels}',
       lessonsMany: '{count} lecciones en {levels}',
@@ -1351,7 +1354,7 @@ export const learnEs: typeof learnEn = {
     eyebrow: 'No hace falta leer nada antes; útil en cualquier etapa',
     h1: 'Cuando el plan estándar no encaja contigo',
     lede1: 'La mayoría de los consejos financieros dan por hecho, sin decirlo, un solo tipo de hogar: una pareja casada legalmente o una persona adulta sola, un empleo estable, una familia que la ley reconoce, una vida en un solo país. Las prestaciones por fallecimiento de la pareja, la declaración conjunta de impuestos, las normas de herencia y las pensiones ligadas al empleo se construyen en torno a esa forma.',
-    lede2: 'Estas guías son para todas las demás personas. Cada una toma un solo supuesto de partida, muestra qué falla cuando no se cumple en tu caso y repasa las decisiones deliberadas que lo sustituyen. No hace falta haber leído nada más en este sitio.',
+    lede2: 'Estas guías son para todas las demás personas. Cada una toma un solo supuesto de partida, muestra qué falla cuando no se cumple en tu caso y repasa las decisiones deliberadas que lo sustituyen.',
     scope: 'Estas guías enseñan qué comprobar y qué preguntar. Los detalles legales cambian de un país a otro, así que nunca te dirán lo que establece la ley donde vives. Para eso, busca asesoramiento profesional local.',
     situations: {
       heading: 'Explorar por situación',
@@ -1386,7 +1389,7 @@ export const learnEs: typeof learnEn = {
       familiarity: '¿Cuánto conoces este tema?',
       form: '¿Qué te ayudaría hoy?',
     },
-    stepOf: 'Pregunta {n} de {total}',
+    stepOf: 'Pregunta {n}',
     optional: 'Opcional',
     next: 'Siguiente pregunta',
     notSure: 'No lo tengo claro',
@@ -1605,19 +1608,19 @@ export const learnCs: typeof learnEn = {
         name: 'Základy',
         title: 'Finanční základy: gramotnost v osobních financích | nidhi',
         description: 'Základní pojmy osobních financí: aktiva, závazky, peněžní tok, složené úročení a další. Finanční gramotnost zdarma na webu nidhi.',
-        card: 'Základní pojmy osobních financí: aktiva, závazky, peněžní tok, složené úročení a další. Finanční gramotnost zdarma na webu nidhi.',
+        card: 'Základní pojmy osobních financí: aktiva, závazky, peněžní tok, složené úročení a další.',
       },
       'debt': {
         name: 'Dluh',
         title: 'Jak funguje dluh a jak ho zvládat: finanční gramotnost | nidhi',
         description: 'Jak dluh funguje, proč záleží na úrokových sazbách a\u00a0jaké postupy lidé při splácení dluhů běžně používají. Praktická finanční gramotnost na webu nidhi.',
-        card: 'Jak dluh funguje, proč záleží na úrokových sazbách a\u00a0jaké postupy lidé při splácení dluhů běžně používají. Praktická finanční gramotnost na webu nidhi.',
+        card: 'Jak dluh funguje, proč záleží na úrokových sazbách a\u00a0jaké postupy lidé při splácení dluhů běžně používají.',
       },
       'saving': {
         name: 'Spoření',
         title: 'Spoření: základy osobních financí | nidhi',
         description: 'Jak efektivně spořit: finanční rezerva, míra úspor a kdy má spoření před investováním přednost. Lekce finanční gramotnosti na webu nidhi.',
-        card: 'Jak efektivně spořit: finanční rezerva, míra úspor a kdy má spoření před investováním přednost. Lekce finanční gramotnosti na webu nidhi.',
+        card: 'Jak efektivně spořit: finanční rezerva, míra úspor a kdy má spoření před investováním přednost.',
       },
       'investing': {
         name: 'Investování',
@@ -1635,19 +1638,19 @@ export const learnCs: typeof learnEn = {
         name: 'Plánování',
         title: 'Finanční plánování: účty, daně a sledování | nidhi',
         description: 'Jak z finančních znalostí udělat plán: účty, daně, rebalancování, cíle a co sledovat. Praktické lekce finančního plánování na webu nidhi.',
-        card: 'Jak z finančních znalostí udělat plán: účty, daně, rebalancování, cíle a co sledovat. Praktické lekce finančního plánování na webu nidhi.',
+        card: 'Jak z finančních znalostí udělat plán: účty, daně, rebalancování, cíle a co sledovat.',
       },
       'goals': {
         name: 'Cíle',
         title: 'Finanční cíle a sledování pokroku | nidhi',
         description: 'Jak si stanovit konkrétní finanční cíle a poznat, zda jste na dobré cestě: cílové částky, ukazatele finančního zdraví a jednoduchý přehled. Lekce plánování na webu nidhi.',
-        card: 'Jak si stanovit konkrétní finanční cíle a poznat, zda jste na dobré cestě: cílové částky, ukazatele finančního zdraví a jednoduchý přehled. Lekce plánování na webu nidhi.',
+        card: 'Jak si stanovit konkrétní finanční cíle a poznat, zda jste na dobré cestě: cílové částky, ukazatele finančního zdraví a jednoduchý přehled.',
       },
       'fire': {
         name: 'FIRE',
         title: 'Finanční nezávislost (FIRE): základy | nidhi',
         description: 'Co znamená finanční nezávislost, jak funguje číslo FIRE a takzvaná bezpečná míra čerpání a co pasivní příjem opravdu obnáší. Lekce bez příkras na webu nidhi.',
-        card: 'Co znamená finanční nezávislost, jak funguje číslo FIRE a takzvaná bezpečná míra čerpání a co pasivní příjem opravdu obnáší. Lekce bez příkras na webu nidhi.',
+        card: 'Co znamená finanční nezávislost, jak funguje číslo FIRE a takzvaná bezpečná míra čerpání a co pasivní příjem opravdu obnáší.',
       },
       'taxes': {
         name: 'Daně',
@@ -1665,7 +1668,7 @@ export const learnCs: typeof learnEn = {
         name: 'Nemovitosti',
         title: 'Nemovitosti jako investice: základy | nidhi',
         description: 'Nemovitosti nad rámec vlastního bydlení: výnosy, finanční páka, nízká likvidita a výpočet, zda se vyplatí nájem, nebo koupě. Finanční gramotnost na webu nidhi.',
-        card: 'Nemovitosti nad rámec vlastního bydlení: výnosy, finanční páka, nízká likvidita a výpočet, zda se vyplatí nájem, nebo koupě. Finanční gramotnost na webu nidhi.',
+        card: 'Nemovitosti nad rámec vlastního bydlení: výnosy, finanční páka, nízká likvidita a výpočet, zda se vyplatí nájem, nebo koupě.',
       },
     } as Record<string, { name: string; title: string; description: string; card: string }>,
 
@@ -1678,10 +1681,12 @@ export const learnCs: typeof learnEn = {
     levelFallback: 'Inkluzivní finance',
 
     lessonsInEnglish: 'Lekce jsou v angličtině. Prohlížeč je umí přeložit přímo při čtení.',
+    guidesInEnglish: 'Návody jsou v\u00a0angličtině. Prohlížeč je umí přeložit přímo při čtení.',
 
     island: {
       minRead: 'min čtení',
       startHere: 'Začít tady',
+      next: 'Další',
       new: 'Nové',
       markRead: 'Označit jako přečtené',
       markUnread: 'Označit jako nepřečtené',
@@ -1789,7 +1794,6 @@ export const learnCs: typeof learnEn = {
     schema: {
       itemListName: 'Lekce na téma {tag}',
     },
-    eyebrow: 'Téma',
     summary: {
       lessonsOne: '{count} lekce (úroveň {levels})',
       lessonsMany: '{count} lekcí (úrovně {levels})',
@@ -1828,7 +1832,7 @@ export const learnCs: typeof learnEn = {
     eyebrow: 'Bez předchozích znalostí, užitečné v jakékoli fázi',
     h1: 'Když vám výchozí plán nesedí',
     lede1: 'Většina finančních rad mlčky předpokládá jeden typ domácnosti: manželský pár nebo jednoho dospělého, stálé zaměstnání, rodinu, kterou uznává zákon, a život v jedné zemi. Dávky pro pozůstalé, společné zdanění, dědické právo i zaměstnanecké penzijní programy jsou postavené kolem tohoto uspořádání.',
-    lede2: 'Tito průvodci jsou pro všechny ostatní. Každý vezme jeden výchozí předpoklad, ukáže, co se rozbije, když pro vás neplatí, a projde záměrné volby, které ho nahradí. Nic jiného na tomto webu není třeba číst předem.',
+    lede2: 'Tito průvodci jsou pro všechny ostatní. Každý vezme jeden výchozí předpoklad, ukáže, co se rozbije, když pro vás neplatí, a projde záměrné volby, které ho nahradí.',
     scope: 'Tito průvodci učí, co si ověřit a na co se ptát. Právní podrobnosti se liší podle země, takže nikdy neříkají, co stanoví zákon tam, kde žijete. K tomu se obraťte na místního odborníka.',
     situations: {
       heading: 'Procházet podle situace',
@@ -1863,7 +1867,7 @@ export const learnCs: typeof learnEn = {
       familiarity: 'Jak dobře toto téma znáte?',
       form: 'Co by dnes pomohlo?',
     },
-    stepOf: 'Otázka {n} z {total}',
+    stepOf: 'Otázka {n}',
     optional: 'Nepovinné',
     next: 'Další otázka',
     notSure: 'Nevím jistě',
@@ -2075,19 +2079,19 @@ export const learnMr: typeof learnEn = {
         name: 'मूलतत्त्वे',
         title: 'आर्थिक मूलतत्त्वे: वैयक्तिक वित्ताची साक्षरता | nidhi',
         description: 'वैयक्तिक वित्ताच्या मूलभूत संकल्पना: मालमत्ता, देणी, रोख प्रवाह, चक्रवाढ व्याज आणि बरेच काही. nidhi कडून मोफत आर्थिक साक्षरता.',
-        card: 'वैयक्तिक वित्ताच्या मूलभूत संकल्पना: मालमत्ता, देणी, रोख प्रवाह, चक्रवाढ व्याज आणि बरेच काही. nidhi कडून मोफत आर्थिक साक्षरता.',
+        card: 'वैयक्तिक वित्ताच्या मूलभूत संकल्पना: मालमत्ता, देणी, रोख प्रवाह, चक्रवाढ व्याज आणि बरेच काही.',
       },
       debt: {
         name: 'कर्ज',
         title: 'कर्ज समजून घेणे आणि सांभाळणे: आर्थिक साक्षरता | nidhi',
         description: 'कर्ज कसे काम करते, व्याजदर का महत्त्वाचे असतात, आणि कर्जातून बाहेर पडण्यासाठी लोक वापरत असलेल्या पद्धती. nidhi कडून व्यवहारोपयोगी आर्थिक साक्षरता.',
-        card: 'कर्ज कसे काम करते, व्याजदर का महत्त्वाचे असतात, आणि कर्जातून बाहेर पडण्यासाठी लोक वापरत असलेल्या पद्धती. nidhi कडून व्यवहारोपयोगी आर्थिक साक्षरता.',
+        card: 'कर्ज कसे काम करते, व्याजदर का महत्त्वाचे असतात, आणि कर्जातून बाहेर पडण्यासाठी लोक वापरत असलेल्या पद्धती.',
       },
       saving: {
         name: 'बचत',
         title: 'पैशांची बचत: वैयक्तिक वित्ताच्या मूलभूत गोष्टी | nidhi',
         description: 'परिणामकारक बचत कशी करायची: आपत्कालीन निधी, बचतीचा दर, आणि गुंतवणुकीपेक्षा बचत कधी सरस ठरते. nidhi कडून वैयक्तिक वित्त साक्षरतेचे धडे.',
-        card: 'परिणामकारक बचत कशी करायची: आपत्कालीन निधी, बचतीचा दर, आणि गुंतवणुकीपेक्षा बचत कधी सरस ठरते. nidhi कडून वैयक्तिक वित्त साक्षरतेचे धडे.',
+        card: 'परिणामकारक बचत कशी करायची: आपत्कालीन निधी, बचतीचा दर, आणि गुंतवणुकीपेक्षा बचत कधी सरस ठरते.',
       },
       investing: {
         name: 'गुंतवणूक',
@@ -2105,7 +2109,7 @@ export const learnMr: typeof learnEn = {
         name: 'नियोजन',
         title: 'आर्थिक नियोजन: खाती, कर आणि मागोवा | nidhi',
         description: 'आर्थिक ज्ञानाचे योजनेत रूपांतर कसे करायचे: खाती, कर, पुनर्संतुलन, उद्दिष्टे, आणि कशाचा मागोवा ठेवायचा. nidhi कडून व्यवहारोपयोगी आर्थिक नियोजनाचे धडे.',
-        card: 'आर्थिक ज्ञानाचे योजनेत रूपांतर कसे करायचे: खाती, कर, पुनर्संतुलन, उद्दिष्टे, आणि कशाचा मागोवा ठेवायचा. nidhi कडून व्यवहारोपयोगी आर्थिक नियोजनाचे धडे.',
+        card: 'आर्थिक ज्ञानाचे योजनेत रूपांतर कसे करायचे: खाती, कर, पुनर्संतुलन, उद्दिष्टे, आणि कशाचा मागोवा ठेवायचा.',
       },
       goals: {
         name: 'उद्दिष्टे',
@@ -2117,7 +2121,7 @@ export const learnMr: typeof learnEn = {
         name: 'FIRE',
         title: 'आर्थिक स्वातंत्र्य (FIRE): मूलभूत गोष्टी | nidhi',
         description: 'आर्थिक स्वातंत्र्य म्हणजे काय, FIRE आकडा आणि पैसे काढण्याचा सुरक्षित दर कसे काम करतात, आणि निष्क्रिय उत्पन्नासाठी काय लागते. nidhi चे प्रामाणिक धडे.',
-        card: 'आर्थिक स्वातंत्र्य म्हणजे काय, FIRE आकडा आणि पैसे काढण्याचा सुरक्षित दर कसे काम करतात, आणि निष्क्रिय उत्पन्नासाठी काय लागते. nidhi चे प्रामाणिक धडे.',
+        card: 'आर्थिक स्वातंत्र्य म्हणजे काय, FIRE आकडा आणि पैसे काढण्याचा सुरक्षित दर कसे काम करतात, आणि निष्क्रिय उत्पन्नासाठी काय लागते.',
       },
       taxes: {
         name: 'कर',
@@ -2135,7 +2139,7 @@ export const learnMr: typeof learnEn = {
         name: 'स्थावर मालमत्ता',
         title: 'गुंतवणूक म्हणून स्थावर मालमत्ता: मूलभूत गोष्टी | nidhi',
         description: 'स्वतःच्या घरापलीकडची स्थावर मालमत्ता: परतावा, कर्ज घेऊन गुंतवणूक, अतरलता, आणि भाड्याने राहणे विरुद्ध घर घेणे याचे गणित. nidhi कडून वैयक्तिक वित्त साक्षरता.',
-        card: 'स्वतःच्या घरापलीकडची स्थावर मालमत्ता: परतावा, कर्ज घेऊन गुंतवणूक, अतरलता, आणि भाड्याने राहणे विरुद्ध घर घेणे याचे गणित. nidhi कडून वैयक्तिक वित्त साक्षरता.',
+        card: 'स्वतःच्या घरापलीकडची स्थावर मालमत्ता: परतावा, कर्ज घेऊन गुंतवणूक, अतरलता, आणि भाड्याने राहणे विरुद्ध घर घेणे याचे गणित.',
       },
     },
     crumb: {
@@ -2145,9 +2149,11 @@ export const learnMr: typeof learnEn = {
     },
     levelFallback: 'सर्वसमावेशक वित्त',
     lessonsInEnglish: 'धडे इंग्रजीत आहेत. वाचताना तुमचा ब्राउझर त्यांचे भाषांतर करू शकतो.',
+    guidesInEnglish: 'मार्गदर्शिका इंग्रजीत आहेत. वाचताना तुमचा ब्राउझर त्यांचे भाषांतर करू शकतो.',
     island: {
       minRead: 'मिनिटांचे वाचन',
       startHere: 'इथून सुरुवात करा',
+      next: 'पुढचा',
       new: 'नवीन',
       markRead: 'वाचले म्हणून खूण करा',
       markUnread: 'न वाचलेले म्हणून खूण करा',
@@ -2252,7 +2258,6 @@ export const learnMr: typeof learnEn = {
     schema: {
       itemListName: '{tag} विषयीचे धडे',
     },
-    eyebrow: 'विषय',
     summary: {
       lessonsOne: '{levels} मध्ये {count} धडा',
       lessonsMany: '{levels} मध्ये {count} धडे',
@@ -2289,7 +2294,7 @@ export const learnMr: typeof learnEn = {
     eyebrow: 'पूर्वज्ञानाची गरज नाही, कोणत्याही टप्प्यावर उपयोगी',
     h1: 'पूर्वनिश्चित योजना तुम्हाला बसत नाही तेव्हा',
     lede1: 'बहुतेक आर्थिक सल्ला न सांगता एकाच प्रकारचे घर गृहीत धरतो: कायदेशीर विवाहित जोडपे किंवा एकटी प्रौढ व्यक्ती, स्थिर नोकरी देणारा नियोक्ता, कायद्याने मान्य केलेले कुटुंब, आणि एकाच देशात जगलेले आयुष्य. वारसांना मिळणारे लाभ, संयुक्त कर विवरण, वारसा नियम आणि कामाच्या ठिकाणची पेन्शन हे सगळे त्याच साच्याभोवती बांधलेले आहेत.',
-    lede2: 'या मार्गदर्शिका बाकी सगळ्यांसाठी आहेत. प्रत्येक मार्गदर्शिका एक पूर्वनिश्चित गृहीतक घेते, ते तुमच्या बाबतीत लागू पडत नाही तेव्हा काय बिघडते ते दाखवते, आणि त्याची जागा घेणारे विचारपूर्वक निवडलेले पर्याय समजावते. यासाठी या साइटवरचे इतर काहीही आधी वाचलेले असण्याची गरज नाही.',
+    lede2: 'या मार्गदर्शिका बाकी सगळ्यांसाठी आहेत. प्रत्येक मार्गदर्शिका एक पूर्वनिश्चित गृहीतक घेते, ते तुमच्या बाबतीत लागू पडत नाही तेव्हा काय बिघडते ते दाखवते, आणि त्याची जागा घेणारे विचारपूर्वक निवडलेले पर्याय समजावते.',
     scope: 'या मार्गदर्शिका काय तपासायचे आणि काय विचारायचे ते शिकवतात. कायदेशीर तपशील देशानुसार बदलतात, त्यामुळे तुम्ही राहता तिथला कायदा काय सांगतो हे त्या कधीच सांगत नाहीत. त्यासाठी स्थानिक तज्ज्ञाशी बोला.',
     situations: {
       heading: 'परिस्थितीनुसार पाहा',
@@ -2324,7 +2329,7 @@ export const learnMr: typeof learnEn = {
       familiarity: 'हा विषय तुम्हाला कितपत परिचित आहे?',
       form: 'आज कशा प्रकारची मदत उपयोगी पडेल?',
     },
-    stepOf: 'प्रश्न {n} / {total}',
+    stepOf: 'प्रश्न {n}',
     optional: 'ऐच्छिक',
     next: 'पुढचा प्रश्न',
     notSure: 'नक्की नाही',

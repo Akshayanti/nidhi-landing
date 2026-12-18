@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { LOCALES } from '../config.ts';
+import { markLanguages } from '../../utils/markLanguages.ts';
 import { CHANGES, CHANGE_DAYS } from './changes.ts';
 
 const lines = (locale: (typeof LOCALES)[number]) => CHANGES.map((c, i) => ({ i, value: c.text[locale] }));
@@ -36,6 +37,20 @@ describe("what's changed", () => {
     assert.deepEqual(names.filter((n) => (seen.has(n) ? true : (seen.add(n), false))), []);
   });
 
+  it('lists a quoted word only where an edition that marks it still holds it', () => {
+    // The page marks these with their language on the other editions; a word
+    // no sentence holds any more would mark nothing and go unnoticed.
+    type Change = (typeof CHANGES)[number];
+    const rules = (c: Change) => [{ lang: 'en', words: c.english ?? [], notOn: [] as string[] }, ...(c.quoted ?? []).map((q) => ({ ...q, notOn: (q.notOn ?? []) as string[] }))];
+    const marked = (c: Change, l: (typeof LOCALES)[number], lang: string, word: string) =>
+      [c.lead?.[l] ?? '', c.text[l]].some((t) => markLanguages(t, [{ lang, words: [word] }]).some((p) => p.lang));
+    const stale = CHANGES.flatMap((c) => rules(c).flatMap((r) => r.words
+      .filter((word) => !LOCALES.some((l) => l !== r.lang && !r.notOn.includes(l) && marked(c, l, r.lang, word)))
+      .map((word) => `${c.id}:${r.lang}:${word}`)));
+    assert.deepEqual(stale, []);
+    assert.deepEqual(CHANGES.filter((c) => (c.english && c.english.length === 0) || c.quoted?.some((q) => q.words.length === 0)).map((c) => c.id), []);
+  });
+
   it('announces the invest or pay off calculator on its lesson\'s day, first that day', () => {
     // Added at build time until Nov 2026, when the launch gates were removed.
     const day = CHANGE_DAYS.find((d) => d.date === '2026-11-04');
@@ -48,6 +63,16 @@ describe("what's changed", () => {
     assert.deepEqual(missing, []);
     const copied = CHANGES.flatMap((c, i) => LOCALES.filter((l) => l !== 'en' && c.text[l] === c.text.en).map((l) => `${i}:${l}`));
     assert.deepEqual(copied, []);
+  });
+
+  it('names every change from December 2026 on in a few words, in every language and without a full stop', () => {
+    const due = CHANGES.filter((c) => c.date >= '2026-12-01');
+    const bad = due.flatMap((c) => LOCALES.filter((l) => {
+      const lead = c.lead?.[l] ?? '';
+      return lead.trim() === '' || lead.length > 50 || /[.।!]$/.test(lead) || /\u2014|--|"/.test(lead) || (l !== 'en' && lead === c.lead?.en);
+    }).map((l) => `${c.id}:${l}`));
+    assert.deepEqual(bad, []);
+    assert.deepEqual(due.filter((c) => /(^|[^\p{L}])[vkszouai] (?=\S)/iu.test(c.lead?.cs ?? '')).map((c) => c.id), []);
   });
 
   it('uses no em dash and no double dash', () => {

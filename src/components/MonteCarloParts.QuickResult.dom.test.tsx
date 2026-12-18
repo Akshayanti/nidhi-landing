@@ -10,8 +10,8 @@ import { describe, it } from 'node:test';
 import { QuickResult } from './MonteCarloSimulator.tsx';
 
 type Plan = ReturnType<typeof worked>;
-const quick = (plan: Plan, change: Partial<{ busy: boolean; withheld: boolean }> = {}, amountLocale: string | null = null) =>
-  draw(<QuickResult result={plan.worded} state={plan.state} busy={change.busy ?? false} withheld={change.withheld ?? false} strings={island} />, { amountLocale });
+const quick = (plan: Plan, change: Partial<{ working: string; withheld: boolean }> = {}, amountLocale: string | null = null) =>
+  draw(<QuickResult result={plan.worded} state={plan.state} working={change.working ?? null} withheld={change.withheld ?? false} strings={island} />, { amountLocale });
 
 describe('the quick answer', () => {
   it('a plan of saving: the median after the years, and the range 8 in 10 paths fell in', () => {
@@ -90,22 +90,25 @@ describe('the quick answer', () => {
   it('says nothing about withdrawals for a plan that takes nothing out, whatever result it is shown with', () => {
     // The moment between a plan and its result is never drawn by the page; the part still keeps to the plan.
     const saving = worked();
-    const { unmount } = draw(<QuickResult result={drawdown(30_000).worded} state={saving.state} busy={false} withheld={false} strings={island} />);
+    const { unmount } = draw(<QuickResult result={drawdown(30_000).worded} state={saving.state} working={null} withheld={false} strings={island} />);
     assert.equal(text('.mcs-quickRange').length, 1);
     unmount();
-    draw(<QuickResult result={drawdown(30_000).worded} state={worked({ saveYears: 0 }).state} busy={false} withheld={false} strings={island} />);
+    draw(<QuickResult result={drawdown(30_000).worded} state={worked({ saveYears: 0 }).state} working={null} withheld={false} strings={island} />);
     none('.mcs-quick');
   });
 
-  it('is marked while a run is under way, and while its result is withheld', () => {
-    const plan = worked();
-    let drawn = quick(plan, { busy: true });
-    assert.equal(one('.mcs-quick').className, 'mcs-quick mcs-quick--busy');
+  it('says it is working in place of the last answer, and is marked while its result is withheld', () => {
+    const plan = worked({ saveYears: 10, withdrawal: 30_000, withdrawYears: 20 });
+    const working = 'Running 10,000 paths…';
+    let drawn = quick(plan, { working });
+    assert.equal(one('.mcs-quick').className, 'mcs-quick');
+    assert.equal(one('.mcs-quick').textContent, working, 'no old figure stands beside it');
     drawn.unmount();
     drawn = quick(plan, { withheld: true });
     assert.equal(one('.mcs-quick').className, 'mcs-quick tool-withheld');
     drawn.unmount();
-    quick(plan, { busy: true, withheld: true });
-    assert.equal(one('.mcs-quick').className, 'mcs-quick mcs-quick--busy tool-withheld');
+    quick(plan, { working, withheld: true });
+    assert.equal(one('.mcs-quick').className, 'mcs-quick tool-withheld');
+    assert.equal(one('.mcs-quick').textContent, working);
   });
 });
