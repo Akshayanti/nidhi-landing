@@ -442,6 +442,40 @@ describe('the offer card: the required boxes', () => {
     }
   });
 
+  it('every message the engine can give marks its own boxes, and only those (#1024)', () => {
+    // The engine's own English wording, as the card receives it, for each
+    // message about a required box. Some come from checks an ordinary card
+    // cannot reach, so each is handed to the card as a result.
+    const byTerm = loan();
+    const byPayment = loan({ modeKind: 'payment', monthlyPayment: '900' });
+    const failed = (vendor: VendorInput, error: string) => ({ ...computeFromInput({ ...vendor, principal: '' }, 'EUR'), error });
+    const cases: [VendorInput, string, string[]][] = [
+      [byTerm, 'Principal must be greater than zero.', [LABELS.principal]],
+      [byTerm, 'Enter a loan amount greater than zero.', [LABELS.principal]],
+      [byTerm, 'This loan amount is too large for the tool. Enter a smaller amount.', [LABELS.principal]],
+      [byTerm, 'Enter an interest rate of 0 or more.', [LABELS.rate]],
+      [byTerm, 'Term must be at least one month.', [LABELS.term]],
+      [byTerm, 'Enter a term of at least one month.', [LABELS.term]],
+      [byTerm, 'Term must be a whole number of months.', [LABELS.term]],
+      [byTerm, 'Term cannot exceed 1200 months.', [LABELS.term]],
+      [byPayment, 'Monthly payment must be greater than zero.', [LABELS.monthly]],
+      [byPayment, 'Enter a monthly payment greater than zero.', [LABELS.monthly]],
+      [byPayment, 'Monthly payment does not even cover the first month of interest.', [LABELS.monthly]],
+      [byPayment, 'Loan does not amortize within 1200 months. Increase the monthly payment.', [LABELS.monthly]],
+      [byTerm, 'The loan is too small for this term. Enter a larger amount or a shorter term.', [LABELS.principal, LABELS.term]],
+      [byTerm, 'With this amount, rate and term, the monthly payment only covers the interest, so the loan is never paid off.', [LABELS.principal, LABELS.rate, LABELS.term]],
+    ];
+    for (const [vendor, error, wrong] of cases) {
+      const { card } = show(vendor, { result: failed(vendor, error) });
+      const boxes = [LABELS.principal, LABELS.rate, vendor.modeKind === 'term' ? LABELS.term : LABELS.monthly];
+      assert.deepEqual(boxes.filter((label) => box(card, label).getAttribute('aria-invalid') === 'true'), wrong, error);
+      // One wrong box has the message under it; several have it where the results would be.
+      const under = errorOf(card)?.closest('.lc-field') ?? null;
+      assert.ok(wrong.length === 1 ? under === box(card, wrong[0]).closest('.lc-field') : under === null, error);
+      cleanup();
+    }
+  });
+
   it('names the fault at once for a wrong value that carries no mark of having arrived', () => {
     const { card } = show(loan({ annualRatePct: '-1' }));
     assert.equal(errorOf(card)?.textContent, `Error: ${s.engine.errors.rate}`);
