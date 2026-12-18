@@ -89,11 +89,26 @@ const breadcrumbSchema = {
       </div>
 
       <div class="about-body">
-        <h2>{about.sections.whoIsWriting}</h2>
-        <p>{about.body.whoIsWriting}</p>
+        <h2>{about.sections.whatItCovers}</h2>
+        <p>{about.body.whatItCoversQuestions}</p>
+        <p>{about.body.whatItCoversAnswer}</p>
 
-        <h2>{about.sections.whyYouCanTrustIt}</h2>
-        <p>{about.body.whyYouCanTrustIt1}</p>
+        <h2>{about.sections.whyIStarted}</h2>
+        <p>
+          {about.body.whyIStarted.before}
+          <a href={localizedPath(locale, '/beliefs/')}>{about.body.whyIStarted.link}</a>
+          {about.body.whyIStarted.after}
+        </p>
+
+        <h2>{about.sections.howLessonIsMade}</h2>
+        <p>
+          {about.body.howLessonIsMade.before}
+          <a href={localizedPath(locale, '/editorial-policy/')}>{about.body.howLessonIsMade.link}</a>
+          {about.body.howLessonIsMade.after}
+        </p>
+
+        <h2>{about.sections.checkMyWork}</h2>
+        <p>{about.body.checkMyWork}</p>
         <p>{format(about.body.sourcesCount, { lessons: sources.lessons, sources: sources.distinct })}</p>
         {correctionCount > 0 && (
           <p>
@@ -101,21 +116,9 @@ const breadcrumbSchema = {
               href={`${localizedPath(locale, '/editorial-policy/')}#corrections`}>{corrections.link}</a>{corrections.after}
           </p>
         )}
-        <p>{about.body.whyYouCanTrustIt2}</p>
 
-        <h2>{about.sections.howPostsAreMade}</h2>
-        <p>
-          {about.body.howPostsAreMade.before}
-          <a href={localizedPath(locale, '/editorial-policy/')}>{about.body.howPostsAreMade.link}</a>
-          {about.body.howPostsAreMade.after}
-        </p>
-
-        <h2>{about.sections.whatNidhiKnowsAbout}</h2>
-        <p>
-          {about.body.whatNidhiKnowsAbout.before}
-          <a href={localizedPath(locale, '/beliefs/')}>{about.body.whatNidhiKnowsAbout.link}</a>
-          {about.body.whatNidhiKnowsAbout.after}
-        </p>
+        <h2>{about.sections.whereItStops}</h2>
+        <p>{about.body.whereItStops}</p>
       </div>
 
       <div class="about-cta">

@@ -217,45 +217,78 @@ export const en = {
 
   about: {
     meta: {
-      title: 'About nidhi: Who Writes This and Why You Can Trust It | nidhi',
+      title: 'About nidhi: Personal Finance for a Whole Working Life | nidhi',
       description:
-        'Who writes nidhi, the qualifications behind the writing, and how every personal finance lesson is researched and sourced.',
+        'Who writes nidhi, what its personal finance lessons cover, and how each one is researched, sourced and corrected.',
     },
     schema: {
       name: 'About nidhi',
       description:
-        'Who writes nidhi, why the writing can be trusted, and how each lesson is researched and sourced.',
+        'Who writes nidhi, what its personal finance lessons cover, and how each one is researched, sourced and corrected.',
       organization:
-        'Practitioner and research-led personal finance education on nidhi.today, covering net worth, multi-currency money management, and financial independence. Builds the tools the lessons describe and cites its sources in each lesson.',
+        'nidhi.today is personal finance education for a whole working life: sourced lessons, short guides and free calculators covering everyday money, saving, borrowing, investing, risk, taxes and retirement.',
       /**
        * Read in this order into the JSON-LD `knowsAbout` array, so reordering
        * here reorders the structured data. Named keys rather than an array so
-       * a translator sees what each entry is.
+       * a translator sees what each entry is. The whole subject comes first:
+       * the site is about personal finance, not one part of it.
        */
       knowsAbout: {
         personalFinance: 'Personal Finance',
         financialLiteracy: 'Financial Literacy',
+        moneyManagement: 'Money Management',
+        saving: 'Saving',
+        debt: 'Debt',
+        investing: 'Investing',
+        retirementPlanning: 'Retirement Planning',
+        financialIndependence: 'Financial Independence',
         netWorthTracking: 'Net Worth Tracking',
         multiCurrencyFinance: 'Multi-Currency Finance',
-        financialIndependence: 'Financial Independence',
-        moneyManagement: 'Money Management',
       },
       breadcrumbHome: 'Home',
       breadcrumbAbout: 'About',
     },
     title: 'About nidhi',
     intro:
-      "nidhi is one person's project. When you read the lessons, you're reading me.",
+      "nidhi is one person's project. When you read the lessons, you're reading me. I write about personal finance for a whole working life, from the first pay slip to retirement and after.",
+    /** In the order the page shows them: what it covers, the founder, the method, the proof, the limit. */
     sections: {
-      whoIsWriting: 'Who is writing',
-      whyYouCanTrustIt: 'Why you can trust it',
-      howPostsAreMade: 'How lessons are made',
-      whatNidhiKnowsAbout: 'What nidhi knows about',
+      whatItCovers: 'Money today and years from now',
+      whyIStarted: 'Why I started nidhi',
+      howLessonIsMade: 'How a lesson is made',
+      checkMyWork: 'Check my work',
+      whereItStops: 'Where nidhi stops',
     },
     body: {
-      whoIsWriting:
-        "I couldn't find a finance tool for an ordinary life with money in more than one currency and a future across borders, so I started nidhi. The lessons answer questions I had to answer myself.",
-      whyYouCanTrustIt1:
+      /** Six questions across a working life: now, building, life changes, later. */
+      whatItCoversQuestions:
+        'How much can you put aside each month? What does borrowing cost? What risks come with investing? How do you share money with a partner? What changes when you move country? What will your savings buy in retirement?',
+      whatItCoversAnswer:
+        'Lessons, short guides and free calculators help you work out the answers. No country, currency or age is the default.',
+      /**
+       * Sentences with a link inside them are split into three parts, so a
+       * translation can put the link where its own clause order wants it. The
+       * two languages do not have to agree: Hindi writes "... पढ़नी हो तो
+       * हमारे सिद्धांत पढ़ें।" where English writes "... read our beliefs.",
+       * with the verb landed after the link rather than before it. A single
+       * format string with a placeholder could not move a link across a verb,
+       * nor put the closing punctuation on the side the target language wants
+       * it. `before` ends with a space; `after` starts with whatever the link
+       * needs, which for the editorial-policy sentence is a leading space.
+       */
+      whyIStarted: {
+        before:
+          "I couldn't find a finance tool for an ordinary life with money in more than one currency and a future across borders, so I started nidhi. The lessons grew from questions I had to answer myself. What I believe about money is in ",
+        link: 'my beliefs',
+        after: '.',
+      },
+      howLessonIsMade: {
+        before:
+          'Each lesson starts from a concrete question, works through it with real numbers, and is checked against its sources. AI tools help research, draft, edit and check the lessons, and help build the site and its tools. AI output is a draft, never a source: a person is involved at every stage, and reads and approves every lesson before it is published. The full process is on the ',
+        link: 'editorial policy page',
+        after: '.',
+      },
+      checkMyWork:
         'Judge it by the work, not by titles. I build the tools the lessons describe, so the numbers are worked through. A lesson that rests on a study names it, and lists its sources under “Suggested reading”.',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
@@ -272,31 +305,8 @@ export const en = {
         link: 'the editorial policy',
         after: '.',
       },
-      whyYouCanTrustIt2:
-        'This is not licensed financial advice. nidhi explains how money works; it will never tell you which fund to buy. For a decision that turns on your tax residency, legal situation or risk tolerance, talk to a qualified professional.',
-      /**
-       * Sentences with a link inside them are split into three parts, so a
-       * translation can put the link where its own clause order wants it. The
-       * two languages do not have to agree: Hindi writes "... पढ़नी हो तो
-       * हमारे सिद्धांत पढ़ें।" where English writes "... read our beliefs.",
-       * with the verb landed after the link rather than before it. A single
-       * format string with a placeholder could not move a link across a verb,
-       * nor put the closing punctuation on the side the target language wants
-       * it. `before` ends with a space; `after` starts with whatever the link
-       * needs, which for the editorial-policy sentence is a leading space.
-       */
-      howPostsAreMade: {
-        before:
-          'Each lesson starts from a concrete question, works through it with real numbers, and is checked against its sources. AI tools help research, draft, edit and check the lessons, and help build the site and its tools. AI output is a draft, never a source: a person is involved at every stage, and reads and approves every lesson before it is published. The full process is on the ',
-        link: 'editorial policy page',
-        after: '.',
-      },
-      whatNidhiKnowsAbout: {
-        before:
-          'The writing concentrates on net worth and how to measure it, managing money across currencies, cash flow and saving, debt, and the path to financial independence. If you want the worldview behind all of it, read ',
-        link: 'my beliefs',
-        after: '.',
-      },
+      whereItStops:
+        'nidhi explains how money works; it will never tell you which fund to buy. This is not licensed financial advice. For a decision that turns on your tax residency, legal situation or risk tolerance, talk to a qualified professional.',
     },
     cta: {
       text: 'Questions, corrections, or just want to say hello?',
