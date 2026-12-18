@@ -1,17 +1,22 @@
 /**
- * English names quoted in a translated sentence are found and nothing is lost.
+ * Words quoted from another language are found and nothing is lost.
  *
  * Run with:  npm test
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { markEnglish } from './markEnglish.ts';
+import { markLanguages, type TextPiece } from './markLanguages.ts';
 
-describe('markEnglish', () => {
+// The tests below were written for English names alone; this keeps their shape.
+const markEnglish = (text: string, names: readonly string[] = []) =>
+  markLanguages(text, [{ lang: 'en', words: names }]).map((p) => ({ text: p.text, english: p.lang === 'en' }));
+const langs = (pieces: TextPiece[]) => pieces.filter((p) => p.lang).map((p) => `${p.lang}:${p.text}`);
+
+describe('markLanguages', () => {
   it('leaves a sentence with no names as one piece', () => {
     assert.deepEqual(markEnglish('Pod nadpisem', []), [{ text: 'Pod nadpisem', english: false }]);
-    assert.deepEqual(markEnglish('Pod nadpisem'), [{ text: 'Pod nadpisem', english: false }]);
+    assert.deepEqual(markLanguages('Pod nadpisem'), [{ text: 'Pod nadpisem' }]);
     assert.deepEqual(markEnglish('Pod nadpisem', ['Summary']), [{ text: 'Pod nadpisem', english: false }]);
   });
 
@@ -73,5 +78,34 @@ describe('markEnglish', () => {
 
   it('returns nothing for an empty sentence', () => {
     assert.deepEqual(markEnglish('', ['we']), []);
+  });
+
+  it('gives each quoted piece its own language', () => {
+    const en = 'Amounts such as “1,5 mil. Kč” read लाख and करोड़ (कोटी in Marathi), and “mil” in Spanish';
+    const pieces = markLanguages(en, [
+      { lang: 'cs', words: ['1,5 mil. Kč', 'mil. Kč'] },
+      { lang: 'hi', words: ['लाख', 'करोड़'] },
+      { lang: 'mr', words: ['कोटी'] },
+      { lang: 'es', words: ['mil'] },
+    ]);
+    assert.deepEqual(langs(pieces), ['cs:1,5 mil. Kč', 'hi:लाख', 'hi:करोड़', 'mr:कोटी', 'es:mil']);
+    assert.equal(pieces.map((p) => p.text).join(''), en);
+    assert.ok(pieces.filter((p) => !p.lang).every((p) => !('lang' in p)));
+  });
+
+  it('takes the longer phrase across languages, and the first rule for a phrase named twice', () => {
+    assert.deepEqual(langs(markLanguages('„mil. Kč“', [{ lang: 'es', words: ['mil'] }, { lang: 'cs', words: ['mil. Kč'] }])), ['cs:mil. Kč']);
+    assert.deepEqual(langs(markLanguages('a mil b', [{ lang: 'es', words: ['mil'] }, { lang: 'cs', words: ['mil'] }])), ['es:mil']);
+  });
+
+  it('marks digits of another script as whole numbers only', () => {
+    assert.deepEqual(langs(markLanguages('(१२३) or ١٢٣, not १२३४', [{ lang: 'hi', words: ['१२३'] }, { lang: 'ar', words: ['١٢٣'] }])), ['hi:१२३', 'ar:١٢٣']);
+  });
+
+  it('takes a phrase with an empty language whole, and marks nothing in it', () => {
+    // The Czech page: its own "mil. Kč" is not marked, and Spanish "mil" is not marked inside it.
+    const pieces = markLanguages('„1,5 mil. Kč“, ve Španělsku „mil“', [{ lang: '', words: ['1,5 mil. Kč'] }, { lang: 'es', words: ['mil'] }]);
+    assert.deepEqual(langs(pieces), ['es:mil']);
+    assert.equal(pieces.map((p) => p.text).join(''), '„1,5 mil. Kč“, ve Španělsku „mil“');
   });
 });

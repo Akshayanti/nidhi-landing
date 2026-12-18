@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { LOCALES } from '../config.ts';
-import { markEnglish } from '../../utils/markEnglish.ts';
+import { markLanguages } from '../../utils/markLanguages.ts';
 import { CHANGES, CHANGE_DAYS } from './changes.ts';
 
 const lines = (locale: (typeof LOCALES)[number]) => CHANGES.map((c, i) => ({ i, value: c.text[locale] }));
@@ -37,16 +37,18 @@ describe("what's changed", () => {
     assert.deepEqual(names.filter((n) => (seen.has(n) ? true : (seen.add(n), false))), []);
   });
 
-  it('lists an English name only where another language still holds it', () => {
-    // The page marks these as English in the other four languages; a name
+  it('lists a quoted word only where an edition that marks it still holds it', () => {
+    // The page marks these with their language on the other editions; a word
     // no sentence holds any more would mark nothing and go unnoticed.
-    const marked = (c: (typeof CHANGES)[number], l: (typeof LOCALES)[number], name: string) =>
-      [c.lead?.[l] ?? '', c.text[l]].some((t) => markEnglish(t, [name]).some((p) => p.english));
-    const stale = CHANGES.flatMap((c) => (c.english ?? [])
-      .filter((name) => !LOCALES.some((l) => l !== 'en' && marked(c, l, name)))
-      .map((name) => `${c.id}:${name}`));
+    type Change = (typeof CHANGES)[number];
+    const rules = (c: Change) => [{ lang: 'en', words: c.english ?? [], notOn: [] as string[] }, ...(c.quoted ?? []).map((q) => ({ ...q, notOn: (q.notOn ?? []) as string[] }))];
+    const marked = (c: Change, l: (typeof LOCALES)[number], lang: string, word: string) =>
+      [c.lead?.[l] ?? '', c.text[l]].some((t) => markLanguages(t, [{ lang, words: [word] }]).some((p) => p.lang));
+    const stale = CHANGES.flatMap((c) => rules(c).flatMap((r) => r.words
+      .filter((word) => !LOCALES.some((l) => l !== r.lang && !r.notOn.includes(l) && marked(c, l, r.lang, word)))
+      .map((word) => `${c.id}:${r.lang}:${word}`)));
     assert.deepEqual(stale, []);
-    assert.deepEqual(CHANGES.filter((c) => c.english && c.english.length === 0).map((c) => c.id), []);
+    assert.deepEqual(CHANGES.filter((c) => (c.english && c.english.length === 0) || c.quoted?.some((q) => q.words.length === 0)).map((c) => c.id), []);
   });
 
   it('announces the invest or pay off calculator on its lesson\'s day, first that day', () => {

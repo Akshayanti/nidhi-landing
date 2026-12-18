@@ -16,7 +16,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DATE_LOCALE, LOCALE_META, LOCALES, dict, format, localizedPath, type Locale } from '../../i18n';
 import { plural } from '../../i18n/plural.ts';
 import { CHANGE_DAYS, type ChangeItem } from '../../i18n/strings/changes.ts';
-import { markEnglish } from '../../utils/markEnglish.ts';
+import { markLanguages } from '../../utils/markLanguages.ts';
 
 interface Props {
   locale: Locale;
@@ -26,9 +26,15 @@ const { locale } = Astro.props;
 const strings = dict(locale);
 const { changes } = strings;
 
-// An English name quoted in another language's sentence is marked as English,
-// so a screen reader changes voice for it (#1051). The English page needs none.
-const pieces = (text: string, item: ChangeItem) => markEnglish(text, locale === 'en' ? [] : item.english);
+// A word quoted from another language is marked with that language, so a
+// screen reader changes voice for it (#1051, #1052): English kept in a
+// translated sentence, a Hindi tagline or a Czech amount on the other pages.
+// A phrase this page does not mark (its own language, or one named in
+// `notOn`) is still taken whole, with no language, so a shorter word from
+// another rule is not marked inside it: Spanish "mil" inside Czech "mil. Kč".
+const pieces = (text: string, item: ChangeItem) =>
+  markLanguages(text, [{ lang: 'en', words: item.english ?? [] }, ...(item.quoted ?? [])]
+    .map((q) => (q.lang === locale || ('notOn' in q && q.notOn?.includes(locale)) ? { lang: '', words: q.words } : q)));
 
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/changes/'), siteUrl).href;
@@ -95,7 +101,7 @@ const webPageSchema = {
                 <li id={item.id}>
                   {/* A merged item's old ids stay anchors, so old links land here. */}
                   {item.aliases?.map((a) => <span id={a} class="changes-alias" aria-hidden="true"></span>)}
-                  {item.lead && <><strong>{pieces(item.lead[locale], item).map((p) => (p.english ? <span lang="en">{p.text}</span> : p.text))}{strings.fullStop}</strong>{' '}</>}{pieces(item.text[locale], item).map((p) => (p.english ? <span lang="en">{p.text}</span> : p.text))}
+                  {item.lead && <><strong>{pieces(item.lead[locale], item).map((p) => (p.lang ? <span lang={p.lang}>{p.text}</span> : p.text))}{strings.fullStop}</strong>{' '}</>}{pieces(item.text[locale], item).map((p) => (p.lang ? <span lang={p.lang}>{p.text}</span> : p.text))}
                 </li>
               ))}
             </ul>

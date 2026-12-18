@@ -43,6 +43,14 @@ export interface ChangeItem {
    * English voice (#1051). Brand names, abbreviations and key names need none.
    */
   english?: string[];
+  /**
+   * Words quoted from a language other than English (a Hindi tagline on the
+   * English page, a Czech amount, digits of another script), each with its
+   * language. The page marks them on every edition but that language's own
+   * and the ones named in `notOn`: a word Hindi and Marathi share is not
+   * marked as Hindi on the Marathi page (#1052).
+   */
+  quoted?: Array<{ lang: string; words: string[]; notOn?: Locale[] }>;
 }
 
 export interface ChangeDay {
@@ -899,6 +907,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'inflation-years-own-digits',
+        quoted: [{ lang: 'hi', words: ['१०'], notOn: ['mr'] }],
         text: {
           en: 'In the inflation calculator, the years box now reads Devanagari digits too, like every other box in the free tools: type १० and it counts ten years. Before, that box would not take them at all.',
           hi: 'महँगाई कैलकुलेटर में सालों वाला बॉक्स भी अब देवनागरी अंक पढ़ लेता है, जैसे मुफ़्त टूल के बाकी सभी बॉक्स पढ़ते हैं: १० लिखें तो यह दस साल गिनता है। पहले यह बॉक्स इन अंकों को लेता ही नहीं था।',
@@ -1242,6 +1251,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'charts-lakh-crore-every-currency',
+        quoted: [{ lang: 'hi', words: ['लाख'], notOn: ['mr'] }],
         text: {
           en: 'On Hindi and Marathi pages, chart labels and headings in the free tools now show every currency in lakhs and crores, not only rupees: a label that read “€1.87M” now reads “€18.7\u00a0लाख”. English, Spanish and Czech pages are unchanged.',
           hi: 'हिन्दी और मराठी पेजों पर मुफ़्त टूल के चार्ट लेबल और शीर्षक अब हर मुद्रा की राशि लाख और करोड़ में दिखाते हैं, सिर्फ़ रुपये की नहीं: जहाँ पहले “€1.87M” लिखा आता था, वहाँ अब “€18.7\u00a0लाख” आता है। अंग्रेज़ी, स्पैनिश और चेक पेज वैसे ही हैं।',
@@ -1278,6 +1288,13 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'charts-name-their-unit',
+        quoted: [
+          { lang: 'cs', words: ['1,5 mil. Kč', 'mil. Kč'] },
+          { lang: 'es', words: ['mil'] },
+          { lang: 'hi', words: ['लाख'], notOn: ['mr'] },
+          { lang: 'hi', words: ['करोड़'] },
+          { lang: 'mr', words: ['कोटी'] },
+        ],
         text: {
           en: 'The charts in the free tools now say once, above the chart, what their amounts are counted in (“Amounts in thousands of €”), and the gridlines carry plain numbers. Before, on a phone, the Czech pages cut the front off amounts such as “1,5 mil. Kč”, so a gridline could read “mil. Kč”. On Hindi and Marathi pages, rupee amounts on a chart now read लाख and करोड़ (कोटी in Marathi) instead of L and Cr, and Spanish pages write “mil” instead of K, and the Monte Carlo simulator’s quick result gives its range in full amounts. A few rough edges are fixed too: a page reopened with the back button now uses the theme chosen since then, “.5” and “5.” are now read as numbers in the inflation calculator and the invest or pay off tool, as the loan comparison already did, and when a calculated monthly payment only covers the interest, the loan comparison now says so and names the amount, rate and term that can change it.',
           hi: 'मुफ़्त टूल के चार्ट अब एक बार, चार्ट के ऊपर, बताते हैं कि उनकी राशियाँ किस इकाई में हैं (“राशियाँ (लाख ₹\u00a0में)”), और रेखाओं पर सादी संख्याएँ रहती हैं। पहले, फ़ोन पर चेक भाषा के पेजों में “1,5 mil. Kč” जैसी राशियों का शुरुआती हिस्सा कट जाता था, और रेखा पर सिर्फ़ “mil. Kč” दिखता था। हिन्दी और मराठी पेजों पर चार्ट की रुपये वाली राशियाँ अब L और Cr की जगह लाख और करोड़ (मराठी में कोटी) में लिखी जाती हैं, स्पैनिश पेजों पर K की जगह “mil” आता है, और मोंटे कार्लो सिम्युलेटर का झटपट नतीजा अपना दायरा पूरी राशियों में देता है। कुछ छोटी खामियाँ भी ठीक हुई हैं: बैक बटन से दोबारा खुला पेज अब बाद में चुनी गई थीम लेता है, महँगाई कैलकुलेटर और निवेश या कर्ज़ चुकाना टूल अब “.5” और “5.” को संख्या की तरह पढ़ते हैं, जैसे लोन तुलना टूल पहले से पढ़ता था, और जब गणना से निकली मासिक किस्त सिर्फ़ ब्याज भर पाती है, तो लोन तुलना टूल अब यही बताता है और राशि, ब्याज दर और अवधि का नाम लेता है जिन्हें बदला जा सकता है।',
@@ -1449,6 +1466,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
       },
       {
         id: 'tools-read-other-digits',
+        quoted: [
+          { lang: 'hi', words: ['१२३'], notOn: ['mr'] },
+          { lang: 'ar', words: ['١٢٣'] },
+          { lang: 'fa', words: ['۱۲۳'] },
+        ],
         text: {
           en: 'The free tools now read numbers typed with Devanagari (१२३), Eastern Arabic (١٢٣) or Persian (۱۲۳) digits. If your keyboard writes १२३, the tools take it as 123 and no longer ask you for a number.',
           hi: 'मुफ़्त टूल अब देवनागरी (१२३), पूर्वी अरबी (١٢٣) या फ़ारसी (۱۲۳) अंकों में लिखी संख्याएँ भी पढ़ लेते हैं। अगर आपका कीबोर्ड १२३ लिखता है, तो टूल उसे 123 मानते हैं और अब संख्या भरने को नहीं कहते।',
@@ -2085,6 +2107,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
     items: [
       {
         id: 'header-tagline',
+        quoted: [{ lang: 'hi', words: ['पैसे की समझ, एकदम सहज'] }, { lang: 'mr', words: ['पैशाची समज, एकदम सहज'] }],
         text: {
           en: 'The header now shows nidhi’s tagline under the name, in the language of the page: “Money, understood” in English. On phones it has its own line just below the header. Hindi and Marathi have new taglines: “पैसे की समझ, एकदम सहज” and “पैशाची समज, एकदम सहज”.',
           hi: 'पेज के सबसे ऊपर, nidhi नाम के नीचे, अब पेज की भाषा में टैगलाइन दिखती है। फ़ोन पर यह पेज के ऊपरी हिस्से के ठीक नीचे अलग पंक्ति में आती है। हिन्दी की टैगलाइन नई है: “पैसे की समझ, एकदम सहज”।',
