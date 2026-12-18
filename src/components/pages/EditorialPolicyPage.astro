@@ -122,19 +122,21 @@ const { body } = policy;
     <div class="policy-container">
       <header class="policy-header">
         <h1 class="policy-title">{policy.title}</h1>
-        <p class="policy-intro">{policy.intro}</p>
+        <p class="policy-intro">
+          {policy.intro.before}<a href={aboutUrl}>{policy.intro.aboutLink}</a>{policy.intro.middle}<a
+            href={beliefsUrl}>{policy.intro.beliefsLink}</a>{policy.intro.after}
+        </p>
       </header>
 
       <PageSections
         title={strings.longPage.sections}
         items={[
           { id: 'how-a-lesson-is-built', label: policy.sections.howALessonIsBuilt },
-          { id: 'any-country', label: policy.sections.anyCountry },
           { id: 'sources', label: policy.sections.sourcesAndFigures },
+          { id: 'any-country', label: policy.sections.anyCountry },
           { id: 'ai', label: policy.sections.ai },
           { id: 'advice', label: policy.sections.advice },
           { id: 'corrections', label: policy.sections.corrections },
-          { id: 'who', label: policy.sections.whoIsBehind },
         ]}
       />
 
@@ -149,29 +151,40 @@ const { body } = policy;
           <li><strong>{body.builtSteps.depends.lead}</strong>{body.builtSteps.depends.rest}</li>
         </ol>
         <p>{body.builtOutro}</p>
-
-        <h2 id="any-country">{policy.sections.anyCountry}</h2>
-        <p>{body.anyCountry}</p>
+        <p>{body.builtReadBack}</p>
 
         <h2 id="sources">{policy.sections.sourcesAndFigures}</h2>
-        <p>{body.sourcesAndFigures}</p>
+        <p>{body.sources.where}</p>
+        <p>{body.sources.figures}</p>
+        <p>{body.sources.labels}</p>
+        <p>{body.sources.rates}</p>
+
+        <h2 id="any-country">{policy.sections.anyCountry}</h2>
+        <p>{body.anyCountry.rules}</p>
+        <p>{body.anyCountry.note}</p>
+        <p>{body.anyCountry.evidence}</p>
 
         <h2 id="ai">{policy.sections.ai}</h2>
-        <p>{body.aiUsed1}</p>
+        <p>{body.ai.uses}</p>
+        <p>{body.ai.checks}</p>
+        <p>{body.ai.person}</p>
         <p>
-          {body.aiUsed2.before}<a href={privacyUrl}>{body.aiUsed2.link}</a>{body.aiUsed2.after}
+          {body.ai.privacy.before}<a href={privacyUrl}>{body.ai.privacy.link}</a>{body.ai.privacy.after}
         </p>
 
         <h2 id="advice">{policy.sections.advice}</h2>
-        <p>{body.advice}</p>
+        <p>{body.advice.not}</p>
+        <p>{body.advice.past}</p>
+        <p>{body.advice.professional}</p>
 
         <h2 id="corrections">{policy.sections.corrections}</h2>
         <p>
           {body.corrections.before}<a href="mailto:hello@nidhi.today">hello@nidhi.today</a>{body.corrections.after}
         </p>
+        <p>{body.correctionsHow}</p>
+        <p>{body.correctionsTypos}</p>
         {corrections.length > 0 && (
           <>
-            <p>{body.correctionsList}</p>
             {/* Lesson titles and notes are the lesson's own words, in English. */}
             {correctionSets.map((set, i) => {
               if (set.length === 0) return null;
@@ -194,12 +207,6 @@ const { body } = policy;
             })}
           </>
         )}
-
-        <h2 id="who">{policy.sections.whoIsBehind}</h2>
-        <p>
-          {body.whoIsBehind.before}<a href={aboutUrl}>{body.whoIsBehind.aboutLink}</a>{body.whoIsBehind.middle}<a
-            href={beliefsUrl}>{body.whoIsBehind.beliefsLink}</a>{body.whoIsBehind.after}
-        </p>
       </div>
     </div>
   </section>
