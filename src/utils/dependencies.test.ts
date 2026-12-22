@@ -210,7 +210,25 @@ describe('package.json: dependencies snapshot', () => {
     //   glob 14.0.6: the tap runner pins 13, and only 14.0.2 and later fix
     //     the AbortSignal cancellation bypass (GHSA-3g3m-2fjr-6pw4).
     const pins = { qs: '6.16.1', minimatch: '11.0.10', glob: '14.0.6' };
-    assert.deepEqual(pkg.overrides ?? {}, { '@stryker-mutator/core': pins, '@stryker-mutator/tap-runner': pins });
+    // SVGO 4.1.0 still selects css-select 6 (domutils 3, GHSA-42h4-gpjh-8xhf)
+    // and css-what 7 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff).
+    // Only css-select 7 supports the patched domutils API. Remove these pins
+    // when SVGO accepts the fixed versions itself. Check npm ls and SVG output.
+    assert.deepEqual(pkg.overrides ?? {}, {
+      'svgo@4.1.0': { 'css-select': '7.0.0', 'css-what': '8.1.0' },
+      '@stryker-mutator/core': pins,
+      '@stryker-mutator/tap-runner': pins,
+    });
+  });
+
+  it('resolves the reviewed SVG selector dependencies without older nested copies', () => {
+    const { packages } = lock as Lockfile & { packages: Record<string, { version: string }> };
+    for (const [name, version] of Object.entries({ 'css-select': '7.0.0', 'css-what': '8.1.0', domutils: '4.1.2' })) {
+      const resolved = Object.entries(packages)
+        .filter(([path]) => path.endsWith('node_modules/' + name))
+        .map(([, entry]) => entry.version);
+      assert.deepEqual(resolved, [version], name);
+    }
   });
 
   it('does not declare optionalDependencies, peerDependencies, or bundleDependencies', () => {
