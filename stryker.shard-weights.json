@@ -1788,8 +1788,8 @@
       "export type Pair = readonly [key: string, value: string];": 0,
       "export function pairsOf(state: string): Pair[] {": 0.8,
       "export function checkOf(pairs: readonly Pair[]): string {": 3.7,
-      "export function sealState(state: string, format: string): string {": 5.7,
-      "export function openState(state: string, format: string): 'plain' | 'whole' | 'damaged' {": 23.6
+      "export function sealState(state: string, format: string, formatKey: 'f' | 'v' = FORMAT_KEY): string {": 5.7,
+      "export function openState(state: string, format: string, formatKey: 'f' | 'v' = FORMAT_KEY): 'plain' | 'whole' | 'damaged' {": 23.6
     },
     "src/utils/shared/cleanElements.js": {
       "(function (root) {": 120.8

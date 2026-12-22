@@ -721,7 +721,8 @@ function NumberField(props: {
   const [typed, setTyped] = useState(false);
   const arrived = !typed && props.value === 'NaN';
   const pause = useInputPause();
-  const showError = !pause.typing && props.invalid && Boolean(props.error);
+  const markInvalid = !pause.typing && props.invalid;
+  const showError = markInvalid && Boolean(props.error);
   const described = [showError ? errorId : '', props.hint ? hintId : ''].filter(Boolean).join(' ');
   return (
     <div className="mcs-field" {...pause.events}>
@@ -735,7 +736,7 @@ function NumberField(props: {
         autoComplete="off"
         value={props.value}
         onValueChange={(value) => { setTyped(true); props.onChange(value); }}
-        aria-invalid={showError || undefined}
+        aria-invalid={markInvalid || undefined}
         aria-describedby={described || undefined}
       />
       {showError && <span className="ifc-error" id={errorId}><ErrorText>{arrived || tooLongForLink(props.value) ? unreadable : props.error ?? ''}</ErrorText></span>}

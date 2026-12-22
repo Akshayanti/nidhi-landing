@@ -24,7 +24,7 @@ export const SCOPES = {
   // the loan engine it came from: its kills were measured as loan's, and
   // loan's floor was set with them in (moved to shared, loan logic would
   // drop from 72.6% to 69.4%, below its floor of 72).
-  loan: ['src/utils/loan/*.ts', 'src/components/LoanCompare.tsx', 'src/utils/shared/money.ts'],
+  loan: ['src/utils/loan/*.ts', 'src/components/LoanCompare.tsx', 'src/components/LoanFields.tsx', 'src/utils/shared/money.ts'],
   'net-worth': ['src/utils/multi-currency-net-worth/*.ts', 'src/components/MultiCurrencyNetWorth.tsx'],
   // What the tools share: the helpers, and the components every tool draws with.
   shared: [
