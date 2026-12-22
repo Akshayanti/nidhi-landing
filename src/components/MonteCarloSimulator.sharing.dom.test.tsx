@@ -46,7 +46,7 @@ describe('sharing and saving', () => {
       {
         // copies a link to the plan, with the plan after the #, and says so
         fireEvent.click(button);
-        assert.deepEqual(written, [`https://nidhi.today/free/?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=monte_carlo#s=20000&n=100`]);
+        assert.deepEqual(written, [`https://nidhi.today/free/?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=monte_carlo#v=1&s=20000&n=100&z=f0c2e4c3`]);
         assert.deepEqual(events.at(-1), ['free_monte_carlo_share_copied', undefined]);
         await settle(20);
         assert.ok(button.textContent?.includes(island.actions.copied));

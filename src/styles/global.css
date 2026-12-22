@@ -1628,9 +1628,10 @@ details[open] > .disclosure::after,
   font-variant-numeric: tabular-nums;
 }
 
-/* On a phone a table of four columns or more is one block per row, each cell
-   beside its column's name (BlogPost.astro writes `data-label`). */
-@media (width < 640px) {
+/* Two or three columns usually fit a phone if we trim the cell padding.
+   Keep the type size, and use labelled rows only if they still overflow. */
+@media screen and (width < 640px), screen and (width <= 40em) {
+  .prose .short-table.tight:not(.stacks) :is(th, td) { padding-inline: var(--space-1); }
   .prose table.stacks,
   .prose .stacks :is(tbody, tr) { display: block; }
   .prose .stacks thead {
@@ -1663,7 +1664,8 @@ details[open] > .disclosure::after,
   }
   /* The first cell names the row. */
   .prose .stacks td:first-child { font-weight: 600; }
-  .prose .stacks:not(.stacks--figures) td:first-child::before { content: none; }
+  /* A textual heading can name one side of a comparison, too. */
+  .prose .stacks td[data-label=""]::before { content: none; }
   /* An empty cell says nothing here, unless its whole column is for the reader to fill in. */
   .prose .stacks td:empty:not(.is-blank) { display: none; }
   .prose .stacks td.is-blank { align-items: end; min-height: 2em; }
@@ -1673,12 +1675,16 @@ details[open] > .disclosure::after,
 
 /* At about twice the usual text size on a phone the name stands above its
    value, so both have the whole line. */
-@media (width < 640px) and (max-width: 15em) {
-  .prose .stacks td { display: block; }
+@media screen and (max-width: 15em) {
+  .prose .stacks td { display: block; container-type: inline-size; }
   .prose .stacks td::before,
   .prose .stacks-value { display: block; }
   .prose .stacks-value { hyphens: auto; overflow-wrap: anywhere; }
-  .prose .stacks-value.is-figure { overflow-wrap: normal; hyphens: manual; }
+  .prose .stacks-value.is-figure { hyphens: manual; }
+  .prose .stacks-money {
+    font-size: min(1em, calc(100cqi / (var(--figure-length) * 0.6)));
+    white-space: nowrap;
+  }
 }
 
 [data-theme="dark"] .prose th {
@@ -2447,10 +2453,7 @@ summary:focus-visible {
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
   .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
 ) { display: inline-block; }
-/* For a finger only: on a laptop the spare width reads as a gap after "Home". */
-@media (pointer: coarse), (width < 640px) {
-  :root .crumbs a { min-width: 44px; text-align: start; justify-content: flex-start; }
-}
+:root .crumbs a { min-width: 44px; text-align: start; justify-content: flex-start; }
 
 /* The tick after copying a lesson's link, as in the free tools: one short pulse. */
 .lesson-share .is-copied::before {

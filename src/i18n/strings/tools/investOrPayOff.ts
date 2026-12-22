@@ -348,10 +348,10 @@ export const investOrPayOffHi: InvestOrPayOff = {
     },
     leavesOut: {
       heading: 'इसमें क्या शामिल नहीं है',
-      intro: 'यह तुलना एक कर्ज़ और एक निवेश की है। ये बातें इसमें मॉडल नहीं की गईं, और इनमें से कोई भी यहाँ के आँकड़ों से ज़्यादा मायने रख सकती है:',
+      intro: 'यह तुलना एक कर्ज़ और एक निवेश की है। नीचे दी गई कोई भी बात यहाँ के आँकड़ों से ज़्यादा मायने रख सकती है।',
       items: {
-        match: { lead: 'नियोक्ता का योगदान। ', rest: 'आपके योगदान पर नियोक्ता जो पैसा पेंशन में जोड़ता है, वह इस पेज की हर चीज़ से बड़ा हो सकता है; नीचे दिया पाठ इसे समझाता है।' },
-        several: { lead: 'कई कर्ज़। ', rest: 'एक से ज़्यादा कर्ज़ हों, तो उन्हें किस क्रम में चुकाया जाए, यह भी मायने रखता है।' },
+        match: { lead: 'नियोक्ता का योगदान। ', rest: 'आपके योगदान करने पर नियोक्ता पेंशन में जो पैसा जोड़ता है, वह इस पेज की हर चीज़ पर भारी पड़ सकता है।' },
+        several: { lead: 'कई कर्ज़। ', rest: 'उन्हें किस क्रम में चुकाते हैं, यह भी मायने रखता है।' },
         variable: { lead: 'बदलती ब्याज दर। ', rest: 'कर्ज़ पर पूरी अवधि वही दर लगती है जो आप लिखते हैं।' },
         prepayment: { lead: 'जल्दी चुकाने का शुल्क। ', rest: 'कुछ लोन समय से पहले भुगतान पर शुल्क लेते हैं, जिससे कर्ज़ चुकाने का फ़ायदा घटता है।' },
         incomeBased: { lead: 'आय पर आधारित और माफ़ होने वाले लोन। ', rest: 'कुछ एजुकेशन लोन आय के हिसाब से चुकाए जाते हैं और एक अवधि के बाद माफ़ हो जाते हैं, जिससे उन्हें जल्दी चुकाने का हिसाब बदल जाता है।' },
@@ -367,7 +367,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
     method: {
       heading: 'यह कैसे काम करता है',
       items: {
-        paths: { lead: 'दो रास्ते। ', rest: 'एक में अतिरिक्त पैसा कर्ज़ चुकने तक कर्ज़ में जाता है, फिर पुरानी किस्त और अतिरिक्त रकम हर महीने निवेश होती है। दूसरे में कर्ज़ अपने सामान्य तरीक़े से चलता है और अतिरिक्त पैसा निवेश होता है; कर्ज़ ख़त्म होने पर उसकी किस्त भी निवेश होती है।' },
+        paths: { lead: 'दो रास्ते। ', rest: 'एक में अतिरिक्त पैसा कर्ज़ चुकाने में जाता है। दूसरे में कर्ज़ अपने सामान्य तरीक़े से चलता है और अतिरिक्त पैसा निवेश होता है। दोनों में, कर्ज़ चुक जाने पर पुरानी किस्त और अतिरिक्त रकम हर महीने निवेश होती है।' },
         date: { lead: 'एक ही तारीख़। ', rest: 'दोनों की तुलना आपकी चुनी तारीख़ पर होती है। शुद्ध संपत्ति यानी निवेश की उस दिन की क़ीमत, उसमें से मुनाफ़े पर कर और बाक़ी कर्ज़ घटाकर।' },
         returns: { lead: 'निवेश। ', rest: 'दुनिया भर के शेयरों का एक विविध पोर्टफ़ोलियो। उसके सालाना रिटर्न एक ऐसे मॉडल से निकाले जाते हैं जिसे दुनिया के शेयरों के 1900 से 2025 तक के इतिहास (Dimson, Marsh और Staunton) के मुताबिक़ ढाला गया है, और इनमें साल-दर-साल बड़े उतार-चढ़ाव होते हैं। उस दौर में दुनिया के शेयरों ने महँगाई के बाद, चक्रवृद्धि (compounding) के हिसाब से, सालाना लगभग {historical} रिटर्न दिया। सतर्क और आशावादी सेटिंग मॉडल के चक्रवृद्धि सालाना रिटर्न को {low}% और {top}% पर रखती हैं, यानी उस ऐतिहासिक रिटर्न से नीचे और ऊपर।' },
         paired: { lead: 'जोड़ीदार परिदृश्य। ', rest: '{paths} में से हर परिदृश्य दोनों रास्तों को बाज़ार के उन्हीं सालों से गुज़ारता है, ताकि दोनों का फ़र्क़ चुनाव से आए, क़िस्मत से नहीं।' },
@@ -413,7 +413,7 @@ export const investOrPayOffHi: InvestOrPayOff = {
         },
         {
           q: 'अगर मैं ऊँचा रिटर्न लिखूँ तो क्या होगा?',
-          a: 'आपका आँकड़ा वैसा ही इस्तेमाल होता है जैसा आपने लिखा। अगर वह महँगाई के बाद सालाना {top}% से ज़्यादा है, जो मॉडल की आशावादी सेटिंग है, तो एक नोट यह बताता है और नतीजे सतर्क और आशावादी सेटिंग के साथ, बगल में भी दिखते हैं। कोई ऊपरी सीमा नहीं लगाई जाती।',
+          a: 'आपका आँकड़ा जैसा भरा गया है वैसा ही इस्तेमाल होता है, उस पर कोई ऊपरी सीमा नहीं लगती। अगर वह महँगाई के बाद सालाना {top}% से ज़्यादा है, जो मॉडल की आशावादी सेटिंग है, तो एक नोट यह बताता है और नतीजे सतर्क और आशावादी सेटिंग के साथ भी, अगल-बगल दिखाए जाते हैं।',
         },
         {
           q: 'महँगाई का आँकड़ा कहाँ से आता है?',
@@ -632,10 +632,10 @@ export const investOrPayOffMr: InvestOrPayOff = {
     },
     leavesOut: {
       heading: 'यात काय नाही',
-      intro: 'ही तुलना एका कर्जाची आणि एका गुंतवणुकीची आहे. पुढील गोष्टी यात मॉडेल केलेल्या नाहीत, आणि त्यांपैकी कोणतीही इथल्या आकड्यांपेक्षा जास्त महत्त्वाची ठरू शकते:',
+      intro: 'ही तुलना एका कर्जाची आणि एका गुंतवणुकीची आहे. पुढीलपैकी कोणतीही गोष्ट इथल्या आकड्यांपेक्षा जास्त महत्त्वाची ठरू शकते.',
       items: {
-        match: { lead: 'नियोक्त्याचे योगदान. ', rest: 'तुम्ही योगदान दिल्यावर नियोक्ता पेन्शनमध्ये जी रक्कम घालतो, ती या पानावरील प्रत्येक गोष्टीपेक्षा मोठी ठरू शकते; खालचा धडा ते समजावतो.' },
-        several: { lead: 'अनेक कर्जे. ', rest: 'एकापेक्षा जास्त कर्जे असतील, तर ती कोणत्या क्रमाने फेडली जातात हेही महत्त्वाचे असते.' },
+        match: { lead: 'नियोक्त्याचे योगदान. ', rest: 'तुम्ही पैसे भरता तेव्हा नियोक्ता पेन्शनमध्ये जी रक्कम घालतो, ती या पानावरील प्रत्येक गोष्टीपेक्षा मोठी ठरू शकते.' },
+        several: { lead: 'अनेक कर्जे. ', rest: 'ती कोणत्या क्रमाने फेडता हेही महत्त्वाचे असते.' },
         variable: { lead: 'बदलता व्याजदर. ', rest: 'कर्जावर संपूर्ण काळ तुम्ही लिहिलेलाच दर लागतो.' },
         prepayment: { lead: 'लवकर फेडण्याचे शुल्क. ', rest: 'काही कर्जे मुदतपूर्व परतफेडीवर शुल्क घेतात, त्यामुळे कर्जफेडीचा फायदा कमी होतो.' },
         incomeBased: { lead: 'उत्पन्नावर आधारित आणि माफ होणारी कर्जे. ', rest: 'काही शैक्षणिक कर्जे उत्पन्नानुसार फेडली जातात आणि ठरावीक काळानंतर माफ होतात, त्यामुळे ती लवकर फेडण्याचा हिशेब बदलतो.' },
@@ -651,7 +651,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
     method: {
       heading: 'हे कसे चालते',
       items: {
-        paths: { lead: 'दोन मार्ग. ', rest: 'एकात जादा पैसे कर्ज फिटेपर्यंत कर्जात जातात, मग जुना हप्ता आणि जादा रक्कम दर महिन्याला गुंतवली जाते. दुसऱ्यात कर्ज नेहमीप्रमाणे चालते आणि जादा पैसे गुंतवले जातात; कर्ज संपल्यावर त्याचा हप्ताही गुंतवला जातो.' },
+        paths: { lead: 'दोन मार्ग. ', rest: 'एकात जादा पैसे कर्ज फेडण्यासाठी जातात. दुसऱ्यात कर्ज नेहमीप्रमाणे चालते आणि जादा पैसे गुंतवले जातात. दोन्हींत, कर्ज फिटल्यावर जुना हप्ता आणि जादा रक्कम दर महिन्याला गुंतवली जाते.' },
         date: { lead: 'एकच तारीख. ', rest: 'दोघांची तुलना तुम्ही निवडलेल्या तारखेला होते. निव्वळ संपत्ती म्हणजे गुंतवणुकीचे त्या दिवशीचे मूल्य, नफ्यावरील कर आणि बाकी कर्ज वजा करून.' },
         returns: { lead: 'गुंतवणूक. ', rest: 'जगभरातील शेअरचा एक वैविध्यपूर्ण पोर्टफोलिओ. त्याचे वार्षिक परतावे 1900 ते 2025 मधील जागतिक शेअरच्या इतिहासाशी (Dimson, Marsh आणि Staunton) जुळवलेल्या मॉडेलमधून घेतले जातात, आणि त्यांत वर्षागणिक मोठे चढ-उतार असतात. त्या काळात जागतिक शेअरनी महागाईनंतर, चक्रवाढीच्या (compounding) हिशेबाने, दरवर्षी सुमारे {historical} परतावा दिला. सावध आणि आशावादी सेटिंग्ज मॉडेलचा चक्रवाढ वार्षिक परतावा {low}% आणि {top}% वर ठेवतात, म्हणजे त्या ऐतिहासिक परताव्याच्या खाली आणि वर.' },
         paired: { lead: 'जोडीदार परिदृश्ये. ', rest: '{paths} पैकी प्रत्येक परिदृश्य दोन्ही मार्गांना बाजाराच्या त्याच वर्षांतून नेते, म्हणजे दोघांतील फरक निवडीमुळे येतो, नशिबामुळे नाही.' },
@@ -697,7 +697,7 @@ export const investOrPayOffMr: InvestOrPayOff = {
         },
         {
           q: 'मी जास्त परतावा लिहिला तर काय होते?',
-          a: 'तुमचा आकडा तुम्ही लिहिला तसाच वापरला जातो. तो महागाईनंतर दरवर्षी {top}% पेक्षा, म्हणजे मॉडेलच्या आशावादी सेटिंगपेक्षा, जास्त असेल तर एक टीप तसे सांगते आणि निकाल सावध आणि आशावादी सेटिंग्जशेजारीही दिसतात. कोणतीही वरची मर्यादा लावली जात नाही.',
+          a: 'तुमचा आकडा तुम्ही भरला तसाच वापरला जातो आणि त्यावर कमाल मर्यादा लावली जात नाही. तो महागाईनंतर दरवर्षी {top}% या मॉडेलच्या आशावादी सेटिंगपेक्षा जास्त असेल, तर एक टीप तसे सांगते आणि निकाल सावध आणि आशावादी सेटिंग्जसहही शेजारी शेजारी दाखवले जातात.',
         },
         {
           q: 'महागाईचा आकडा कुठून येतो?',
@@ -916,10 +916,10 @@ export const investOrPayOffEs: InvestOrPayOff = {
     },
     leavesOut: {
       heading: 'Lo que esto no incluye',
-      intro: 'La comparación cubre una deuda y una inversión. Estas cosas no están en el modelo, y cualquiera de ellas puede pesar más que las cifras de aquí:',
+      intro: 'La comparación abarca una deuda y una inversión. Cualquiera de los siguientes factores puede pesar más que las cifras de aquí.',
       items: {
-        match: { lead: 'La aportación de la empresa. ', rest: 'El dinero que una empresa añade a un plan de pensiones cuando aportas puede pesar más que todo lo de esta página; la lección de abajo lo explica.' },
-        several: { lead: 'Varias deudas. ', rest: 'Con más de una, también importa en qué orden se pagan.' },
+        match: { lead: 'La aportación de la empresa. ', rest: 'El dinero que una empresa añade a un plan de pensiones cuando aportas puede pesar más que todo lo de esta página.' },
+        several: { lead: 'Varias deudas. ', rest: 'También importa el orden en que las liquidas.' },
         variable: { lead: 'Una tasa de interés variable. ', rest: 'A la deuda se le aplica la tasa que escribes durante toda su vida.' },
         prepayment: { lead: 'Comisiones por pagar antes. ', rest: 'Algunos préstamos cobran por el pago anticipado, lo que reduce lo que gana quien paga antes.' },
         incomeBased: { lead: 'Préstamos según ingresos y condonables. ', rest: 'Algunos préstamos de estudios se devuelven según los ingresos y se condonan pasado un tiempo, lo que cambia el cálculo de pagarlos antes.' },
@@ -935,7 +935,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
     method: {
       heading: 'Cómo funciona',
       items: {
-        paths: { lead: 'Dos caminos. ', rest: 'En uno, el dinero extra va a la deuda hasta pagarla, y después la cuota anterior y el extra se invierten cada mes. En el otro, la deuda sigue su curso normal y el dinero extra se invierte; cuando la deuda termina, su cuota también se invierte.' },
+        paths: { lead: 'Dos caminos. ', rest: 'En una, el dinero extra se destina a liquidar la deuda. En la otra, la deuda sigue su curso normal y el extra se invierte. En ambas, una vez liquidada la deuda, la antigua cuota y el extra se invierten cada mes.' },
         date: { lead: 'La misma fecha. ', rest: 'Ambos se comparan en la fecha que elijas. El patrimonio neto es lo que valen las inversiones, menos el impuesto sobre la ganancia, menos la deuda pendiente.' },
         returns: { lead: 'La inversión. ', rest: 'Una cartera diversificada de acciones mundiales. Sus rentabilidades anuales salen de un modelo ajustado a la historia de las bolsas mundiales de 1900 a 2025 (Dimson, Marsh y Staunton), con grandes vaivenes de un año a otro. En ese periodo, las acciones mundiales rindieron alrededor de un {historical} anual compuesto, descontada la inflación. Las opciones prudente y optimista fijan la rentabilidad anual compuesta del modelo en el {low} % y el {top} %, por debajo y por encima de esa rentabilidad histórica.' },
         paired: { lead: 'Escenarios emparejados. ', rest: 'Cada uno de los {paths} escenarios hace pasar los dos caminos por los mismos años de mercado, así que la diferencia entre ellos viene de la decisión, no de la suerte.' },
@@ -981,7 +981,7 @@ export const investOrPayOffEs: InvestOrPayOff = {
         },
         {
           q: '¿Qué pasa si escribo una rentabilidad alta?',
-          a: 'Se usa tu cifra tal como la escribiste. Si supera el {top} % anual descontada la inflación, la opción optimista del modelo, un aviso lo dice y los resultados se muestran también, al lado, con las opciones prudente y optimista. No hay ningún tope.',
+          a: 'Tu cifra se usa tal como la escribes y sin tope. Si supera el {top}\u00A0% anual descontada la inflación, que es la opción optimista del modelo, un aviso lo indica y los resultados se muestran también con las opciones prudente y optimista, lado a lado.',
         },
         {
           q: '¿De dónde sale la cifra de inflación?',
@@ -1200,10 +1200,10 @@ export const investOrPayOffCs: InvestOrPayOff = {
     },
     leavesOut: {
       heading: 'Co tu chybí',
-      intro: 'Srovnání zahrnuje jeden dluh a jednu investici. Tyto věci model nezahrnuje, a kterákoli z nich může vážit víc než čísla tady:',
+      intro: 'Srovnání zahrnuje jeden dluh a\u00A0jednu investici. Kterákoli z\u00A0následujících věcí může vážit víc než čísla tady.',
       items: {
-        match: { lead: 'Příspěvek zaměstnavatele. ', rest: 'Peníze, které zaměstnavatel přidá k vašemu spoření na důchod, když spoříte i vy, mohou převážit všechno na této stránce; vysvětluje to lekce níže.' },
-        several: { lead: 'Více dluhů. ', rest: 'Když jich je víc, záleží i na pořadí, v jakém se splácejí.' },
+        match: { lead: 'Příspěvek zaměstnavatele. ', rest: 'Peníze, které zaměstnavatel přidá k\u00A0vašemu spoření na důchod, když do něj přispíváte, mohou převážit všechno na této stránce.' },
+        several: { lead: 'Více dluhů. ', rest: 'Záleží i\u00A0na pořadí, v\u00A0jakém je splácíte.' },
         variable: { lead: 'Pohyblivá úroková sazba. ', rest: 'Dluh se po celou dobu úročí sazbou, kterou zadáte.' },
         prepayment: { lead: 'Poplatky za předčasné splacení. ', rest: 'Některé úvěry si účtují poplatek za mimořádnou splátku, což snižuje, co předčasné splacení přinese.' },
         incomeBased: { lead: 'Úvěry splácené podle příjmu a odpouštěné. ', rest: 'Některé studentské úvěry se splácejí podle příjmu a po čase se odpouštějí, což mění úvahu o jejich předčasném splacení.' },
@@ -1219,7 +1219,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
     method: {
       heading: 'Jak to funguje',
       items: {
-        paths: { lead: 'Dvě cesty. ', rest: 'V jedné jdou peníze navíc na dluh, dokud není splacený, a pak se splátka i peníze navíc každý měsíc investují. Ve druhé dluh běží normálně a peníze navíc se investují; když dluh skončí, investuje se i jeho splátka.' },
+        paths: { lead: 'Dvě cesty. ', rest: 'V\u00A0jedné jdou peníze navíc na splacení dluhu. Ve druhé dluh běží normálně a\u00A0peníze navíc se investují. V\u00A0obou se po splacení dluhu každý měsíc investuje dřívější splátka i\u00A0peníze navíc.' },
         date: { lead: 'Stejné datum. ', rest: 'Obě cesty se porovnávají k datu, které zvolíte. Čisté jmění je hodnota investic, minus daň ze zisku, minus dluh, který zbývá.' },
         returns: { lead: 'Investice. ', rest: 'Diverzifikované portfolio světových akcií. Jeho roční výnosy se losují z modelu sestaveného podle historie světových akcií v letech 1900 až 2025 (Dimson, Marsh a Staunton), s velkými výkyvy z roku na rok. Za toto období činil složený roční výnos světových akcií po očištění o inflaci zhruba {historical}. Opatrné a optimistické nastavení posouvají složený roční výnos modelu na {low} % a {top} %, tedy pod tento historický výnos a nad něj.' },
         paired: { lead: 'Spárované scénáře. ', rest: 'Každý z {paths} scénářů provede obě cesty stejnými roky na trhu, takže rozdíl mezi nimi vychází z rozhodnutí, ne ze štěstí.' },
@@ -1265,7 +1265,7 @@ export const investOrPayOffCs: InvestOrPayOff = {
         },
         {
           q: 'Co když zadám vysoký výnos?',
-          a: 'Použije se vaše číslo tak, jak ho zadáte. Pokud je po očištění o inflaci vyšší než {top} % ročně, tedy než optimistické nastavení modelu, upozornění to řekne a výsledky se ukážou i s opatrným a optimistickým nastavením vedle sebe. Žádný strop se nepoužívá.',
+          a: 'Vaše číslo se použije tak, jak ho zadáte, bez stropu. Pokud po očištění o\u00A0inflaci přesahuje {top}\u00A0% ročně, tedy optimistické nastavení modelu, objeví se upozornění a\u00A0výsledky se ukážou také s\u00A0opatrným a\u00A0optimistickým nastavením vedle sebe.',
         },
         {
           q: 'Odkud se bere inflace?',

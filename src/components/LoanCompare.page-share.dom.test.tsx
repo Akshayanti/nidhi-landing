@@ -186,7 +186,7 @@ describe('the loan comparison: the validation event', () => {
       type(1, c.rate, '');
       wait(300);
       type(1, c.rate, '6');
-      type(0, c.term, '');
+      type(0, c.termMonths, '');
       wait(599);
       assert.deepEqual(reasons(), []);
       wait(1);
@@ -198,7 +198,7 @@ describe('the loan comparison: the validation event', () => {
         wait(600);
         return reasons();
       };
-      assert.deepEqual(next(0, c.term, '360'), []);
+      assert.deepEqual(next(0, c.termMonths, '360'), []);
       assert.deepEqual(next(1, c.rate, ''), [{ count: 1, firstReason: 'missing_rate', firstVendor: 'B' }]);
       assert.deepEqual(next(0, c.rate, '200'), [{ count: 2, firstReason: 'payment_below_interest', firstVendor: 'A' }]);
       assert.deepEqual(next(0, c.rate, '6'), [{ count: 1, firstReason: 'missing_rate', firstVendor: 'B' }]);

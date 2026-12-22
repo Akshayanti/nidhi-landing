@@ -14,6 +14,7 @@ import {
   page, mount, turn, settle, all, text, one, none, tab, selectedTab, box, choice, type, choose, headline, sentences, question, example, withheld, reason, said,
   shareButton, xlsxButton, pdfButton, copyLabel, disabled, errorOf, reportLines, reportEntered, reportMethod, fileText,
 } from '../../test/inflationParts.page.tsx';
+import { checkedScenario } from '../utils/shared/checkedLink.ts';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
@@ -106,7 +107,7 @@ describe('the inflation calculator on its page', () => {
       assert.equal(headline(), 'about €7,440');
       assert.equal(withheld(), false);
       assert.equal(said(), '');
-      assert.deepEqual(reportLines(), ['about €7,440', 'If inflation averages 3% a year, €10,000 in 10 years buys what about €7,440 buys today.', 'With one point less or more inflation: At 2% a year, about €8,200. At 4% a year, about €6,760.']);
+      assert.deepEqual(reportLines(), ['about €7,440', 'If inflation averages 3% a year, €10,000 in 10 years buys what about €7,440 buys today.', 'What if inflation changes by up to one percentage point? At 2% a year, about €8,200. At 4% a year, about €6,760.']);
       assert.deepEqual(reportEntered(), [['Question', island.tabs.buy], [f.amount.buy, '10,000.00'], [f.rate, '3.00'], [f.years.buy, '10']]);
       assert.deepEqual(reportMethod(), [island.results.method]);
       assert.deepEqual([shareButton(), xlsxButton(), pdfButton()].map(disabled), [false, false, false]);
@@ -243,9 +244,9 @@ describe('the inflation calculator on its page', () => {
     {
       // Copy: the link carries the figures after the #, never in the query string, and says so for two and a half seconds
       fireEvent.click(shareButton());
-      assert.deepEqual(copied, [`${SHARE}#a=6000&r=7&y=20`]);
+      assert.deepEqual(copied, [`${SHARE}#${checkedScenario('a=6000&r=7&y=20')}`]);
       assert.equal(new URL(copied[0]).search, '?utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=inflation_calculator');
-      assert.equal(new URL(copied[0]).hash, '#a=6000&r=7&y=20');
+      assert.equal(new URL(copied[0]).hash, '#' + checkedScenario('a=6000&r=7&y=20'));
       assert.deepEqual(events, [['free_inflation_share_copied', undefined]]);
       assert.equal(copyLabel(), island.actions.copy);
       await turn();
@@ -432,7 +433,7 @@ describe('the inflation calculator on its page', () => {
       settle();
       fireEvent.click(shareButton());
       await turn();
-      assert.deepEqual(prompts, [[island.actions.copyPrompt, `${SHARE}#a=250`]]);
+      assert.deepEqual(prompts, [[island.actions.copyPrompt, `${SHARE}#${checkedScenario('a=250')}`]]);
       assert.equal(copyLabel(), island.actions.copy);
       assert.equal(events.length, 3);
     }

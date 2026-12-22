@@ -20,6 +20,9 @@
 export const exportEn = {
   /** In front of a field's error message, so it is told apart from help text by more than colour. */
   fieldError: 'Error: {message}',
+  damagedHeading: 'This link cannot be opened',
+  damagedLink: 'This link is incomplete or has changed. Ask the sender for the full link, or start again.',
+  startAgain: 'Start again',
   fieldUnreadable: 'This value could not be read. Enter it again.',
   /** The button that brings back what was just removed or reset, and what is said once a Reset is undone. */
   undo: 'Undo',
@@ -91,6 +94,9 @@ export const exportEn = {
  */
 export const exportHi: typeof exportEn = {
   fieldError: 'त्रुटि: {message}',
+  damagedHeading: 'यह लिंक खोला नहीं जा सकता',
+  damagedLink: 'यह लिंक अधूरा है या बदल गया है। भेजने वाले से पूरा लिंक माँगें, या फिर से शुरू करें।',
+  startAgain: 'फिर से शुरू करें',
   fieldUnreadable: 'यह मान पढ़ा नहीं जा सका। इसे दोबारा लिखें।',
   undo: 'वापस लाएँ',
   undone: 'आपके आँकड़े वापस आ गए हैं।',
@@ -153,6 +159,9 @@ export const exportHi: typeof exportEn = {
 /** Spanish: tú, as the tools address the reader. */
 export const exportEs: typeof exportEn = {
   fieldError: 'Error: {message}',
+  damagedHeading: 'No se puede abrir este enlace',
+  damagedLink: 'Este enlace está incompleto o ha cambiado. Pide el enlace completo a quien te lo envió o empieza de nuevo.',
+  startAgain: 'Empezar de nuevo',
   fieldUnreadable: 'No se pudo leer este valor. Escríbelo de nuevo.',
   undo: 'Deshacer',
   undone: 'Se han recuperado tus cifras.',
@@ -215,6 +224,9 @@ export const exportEs: typeof exportEn = {
 /** Czech: vy, as the tools address the reader; imperatives in the plural. */
 export const exportCs: typeof exportEn = {
   fieldError: 'Chyba: {message}',
+  damagedHeading: 'Tento odkaz nelze otevřít',
+  damagedLink: 'Tento odkaz je neúplný nebo byl změněn. Požádejte odesílatele o\u00A0celý odkaz, nebo začněte znovu.',
+  startAgain: 'Začít znovu',
   fieldUnreadable: 'Tuto hodnotu se nepodařilo přečíst. Zadejte ji znovu.',
   undo: 'Vrátit zpět',
   undone: 'Vaše čísla jsou zpět.',
@@ -276,6 +288,9 @@ export const exportCs: typeof exportEn = {
 /** Marathi: तुम्ही, as the tools address the reader. */
 export const exportMr: typeof exportEn = {
   fieldError: 'त्रुटी: {message}',
+  damagedHeading: 'ही लिंक उघडता येत नाही',
+  damagedLink: 'ही लिंक अपूर्ण आहे किंवा बदलली गेली आहे. पाठवणाऱ्याकडे पूर्ण लिंक मागा किंवा पुन्हा सुरुवात करा.',
+  startAgain: 'पुन्हा सुरुवात करा',
   fieldUnreadable: 'हे मूल्य वाचता आले नाही. ते पुन्हा भरा.',
   undo: 'पूर्ववत करा',
   undone: 'तुमचे आकडे परत आले आहेत.',

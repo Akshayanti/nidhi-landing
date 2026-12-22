@@ -111,17 +111,19 @@ export const es: Dict = {
   },
 
   cookie: {
+    currentYes: 'Tu elección actual es «Sí».',
+    currentNo: 'Tu elección actual es «No».',
     title: 'Opciones de cookies',
     // The space at the end of `textBefore` and the one at the start of
     // `textAfter` are part of the sentence. The opening ¿ sits in `textBefore`.
     textBefore:
-      'Contamos las visitas a las páginas en cualquier caso, para ver qué resulta útil. ¿Podemos registrar también los ',
+      'Este sitio cuenta las visitas a las páginas en cualquier caso, para ver qué resulta útil. ¿Puede el sitio registrar también los ',
     textEmphasis: 'clics',
     textAfter:
-      ' y guardar en tu navegador un ID de visitante que enlaza tus visitas, para detectar enlaces rotos y diseños que confunden a la gente? Sin anuncios y sin vender datos.',
-    privacyLink: 'Mira lo que recogemos de verdad →',
-    decline: 'No, gracias',
-    accept: 'Sí, me parece bien',
+      ' y guardar en tu navegador un ID de visitante que enlace tus visitas, para detectar enlaces rotos y diseños que confunden a la gente? Sin anuncios y sin vender datos.',
+    privacyLink: 'Mira lo que recoge el sitio →',
+    decline: 'No',
+    accept: 'Sí',
   },
 
   theme: {
@@ -152,16 +154,16 @@ export const es: Dict = {
 
   about: {
     meta: {
-      title: 'Sobre nidhi: quién escribe y por qué confiar | nidhi',
+      title: 'Sobre nidhi: finanzas personales explicadas | nidhi',
       description:
-        'Quién escribe nidhi, la formación que hay detrás de los textos y cómo se investiga y documenta cada lección de finanzas personales.',
+        'Desde tu primera decisión en el banco hasta cómo planificar tu herencia. Conoce quién escribe las lecciones de finanzas personales de nidhi y qué fuentes usa.',
     },
     schema: {
       name: 'Sobre nidhi',
       description:
-        'Quién escribe nidhi, por qué puedes confiar en lo que escribe y cómo se investiga y documenta cada lección.',
+        'Desde tu primera decisión en el banco hasta cómo planificar tu herencia. Conoce quién escribe las lecciones de finanzas personales de nidhi y qué fuentes usa.',
       organization:
-        'Educación en finanzas personales basada en la práctica y la investigación, en nidhi.today, sobre patrimonio neto, gestión del dinero en varias monedas e independencia financiera. Construye las herramientas descritas en las lecciones y cita sus fuentes en cada una.',
+        'nidhi.today es educación en finanzas personales para toda la vida laboral: lecciones con fuentes, guías breves y calculadoras gratuitas sobre el dinero del día a día, ahorro, préstamos, inversión, riesgo, impuestos y jubilación.',
       knowsAbout: {
         personalFinance: 'Finanzas personales',
         financialLiteracy: 'Educación financiera',
@@ -169,29 +171,26 @@ export const es: Dict = {
         multiCurrencyFinance: 'Finanzas en varias monedas',
         financialIndependence: 'Independencia financiera',
         moneyManagement: 'Gestión del dinero',
+        saving: 'Ahorro',
+        debt: 'Deuda',
+        investing: 'Inversión',
+        retirementPlanning: 'Planificación de la jubilación',
       },
       breadcrumbHome: 'Inicio',
       breadcrumbAbout: 'Acerca de',
     },
     title: 'Sobre nidhi',
     intro:
-      'nidhi es el nombre que firma estos textos y el del proyecto al que pertenecen. Lo empecé yo, el nombre se quedó, y cuando lees las lecciones, me lees a mí.',
+      'nidhi trata de finanzas personales, desde entender la primera oferta de tu banco hasta pensar en la planificación patrimonial (testamento y herencia) antes y después de la jubilación.',
     sections: {
-      whoIsWriting: 'Quién escribe',
-      whyYouCanTrustIt: 'Por qué puedes confiar en ello',
-      howPostsAreMade: 'Cómo se hacen las lecciones',
-      whatNidhiKnowsAbout: 'De qué sabe nidhi',
+      whyIStarted: 'Por qué empecé nidhi',
+      howLessonIsMade: 'Cómo se hace una lección',
+      checkMyWork: 'Comprueba mi trabajo',
+      whereItStops: 'Hasta dónde llega nidhi',
     },
     body: {
-      // No gendered subject for the one person behind the site, as in the English.
-      whoIsWriting:
-        'Empecé nidhi porque no encontraba una herramienta financiera que sirviera para una vida corriente, con dinero en más de una moneda, deudas en otra y un futuro que cruzaba fronteras. Las lecciones salen de ese mismo lugar: preguntas reales que he tenido que responder, explicadas como me habría gustado que me las explicaran.',
-      // "Suggested reading" is the lessons' own English heading, so it is
-      // quoted as it appears there and glossed in Spanish.
-      whyYouCanTrustIt1:
-        'La autoridad aquí viene de la práctica y de la investigación, no de una lista de títulos detrás de un nombre. nidhi construye las herramientas descritas en las lecciones, así que lo escrito se apoya en hacer los números, no en repetir frases hechas. Cuando una lección se apoya en un estudio o en un conjunto de datos, lo nombra, y los libros, las páginas de referencia y el material primario en que se basa aparecen en cada lección bajo «Suggested reading» (para seguir leyendo).',
       sourcesCount:
-        'En las {lessons} lecciones publicadas, las listas de lecturas recomendadas remiten a {sources} libros, artículos y páginas de referencia distintos. Las fuentes citadas solo dentro del texto de una lección no se cuentan aquí.',
+        'En las {lessons} lecciones publicadas, las listas de lecturas recomendadas remiten a {sources} libros, artículos y páginas de referencia distintos. Este recuento solo incluye las fuentes que figuran en «Suggested reading» (lecturas recomendadas).',
       correctionsCount: {
         one: 'También he publicado 1 corrección en una lección, que se ve en la propia lección durante tres meses y aparece en ',
         few: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección durante tres meses y recogida en ',
@@ -199,26 +198,29 @@ export const es: Dict = {
         link: 'la política editorial',
         after: '.',
       },
-      whyYouCanTrustIt2:
-        'Lo que esto no es: asesoramiento financiero con licencia. nidhi explica cómo funciona el dinero para que puedas tomar tus propias decisiones. No te dice qué fondo comprar, ni lo hará nunca. Para las decisiones que dependen de tu residencia fiscal concreta, tu situación legal o tu tolerancia al riesgo, lo adecuado es acudir a un profesional acreditado. Ese límite es deliberado, y es el mismo que figura en el pie de cada página.',
-      howPostsAreMade: {
+      whyIStarted: {
         before:
-          'Cada lección parte de una pregunta concreta, se elabora con números reales y ejemplos resueltos, y se contrasta con referencias citadas antes de publicarse. Las herramientas de IA ayudan a investigar, redactar, editar y revisar las lecciones, lo que incluye cuestionar su razonamiento financiero, y a construir el sitio y sus herramientas gratuitas. Lo que produce la IA es un borrador, nunca una fuente: una persona interviene en cada etapa y lee y aprueba cada lección antes de publicarla. El proceso completo, los criterios sobre fuentes y cómo se gestionan las correcciones están en la ',
-        link: 'página de política editorial',
-        after: '.',
-      },
-      whatNidhiKnowsAbout: {
-        before:
-          'Los textos se centran en el patrimonio neto y cómo medirlo, la gestión del dinero entre monedas, el flujo de efectivo y el ahorro, las deudas y el camino hacia la independencia financiera. Si quieres conocer la visión del mundo que hay detrás de todo esto, lee ',
+          "Quería una herramienta para gestionar dinero en varias monedas y planificar una vida entre países. No encontré ninguna, así que empecé nidhi. Las lecciones surgieron de mis propias preguntas. Lee ",
         link: 'en qué creo',
         after: '.',
       },
+      howLessonIsMade: {
+        before:
+          'Cada lección parte de una pregunta concreta, la desarrolla con cifras reales y se contrasta con sus fuentes. Las herramientas de IA ayudan a investigar, redactar, editar y comprobar las lecciones, y a crear el sitio y sus herramientas. Lo que produce la IA es un borrador, nunca una fuente. Participo en cada etapa y leo y apruebo cada lección antes de publicarla. El proceso completo está en la ',
+        link: 'página de política editorial',
+        after: '.',
+      },
+      checkMyWork:
+        'Creo las herramientas descritas en las lecciones para que puedas probar los cálculos por tu cuenta. Una lección que se apoya en un estudio lo nombra y enumera sus fuentes en «Suggested reading» (lecturas recomendadas).',
+      whereItStops:
+        'nidhi explica cómo funciona el dinero; nunca te dirá qué fondo comprar. Esto no es asesoramiento financiero con licencia. Si tu decisión depende de tu residencia fiscal, tu situación legal o tu tolerancia al riesgo, consulta con un profesional acreditado.',
     },
     cta: {
       text: '¿Tienes preguntas, correcciones o simplemente quieres saludar?',
       email: 'Escribe a hello@nidhi.today',
       instagram: 'Instagram @nidhi.today',
     },
+    introWho: 'nidhi es un proyecto de una sola persona.',
   },
 
   /**
@@ -230,21 +232,27 @@ export const es: Dict = {
    */
   beliefs: {
     meta: {
-      title: 'En qué creo: herramientas financieras honestas | nidhi',
+      title: 'Mis principios sobre finanzas personales | nidhi',
       description:
-        'En qué creo al hacer nidhi: herramientas financieras honestas, educación financiera gratuita, sin anuncios ni venta de datos y lecciones gratis para siempre.',
+        'En qué creo al hacer nidhi: finanzas personales que cualquiera pueda seguir, una razón para cada regla, lecciones gratis, sin anuncios y sin vender tus datos.',
     },
     schema: {
       name: 'En qué creo',
       description:
-        'En qué creo al hacer nidhi: herramientas honestas de finanzas personales, educación financiera gratuita, sin anuncios y sin venta de datos.',
-      organization: 'Herramientas de finanzas personales y educación financiera.',
+        'En qué creo al hacer nidhi: finanzas personales que cualquiera pueda seguir, una razón para cada regla, lecciones gratis, sin anuncios y sin vender tus datos.',
+      organization: 'nidhi trata de finanzas personales, desde entender la primera oferta de tu banco hasta pensar en la planificación patrimonial (testamento y herencia) antes y después de la jubilación.',
       foundingLocation: 'Praga',
       knowsAbout: {
         personalFinance: 'Finanzas personales',
         financialLiteracy: 'Educación financiera',
         moneyManagement: 'Gestión del dinero',
         multiCurrencyFinance: 'Finanzas en varias monedas',
+        saving: 'Ahorro',
+        debt: 'Deuda',
+        investing: 'Inversión',
+        retirementPlanning: 'Planificación de la jubilación',
+        financialIndependence: 'Independencia financiera',
+        netWorthTracking: 'Seguimiento del patrimonio neto',
       },
       breadcrumbHome: 'Inicio',
       breadcrumbAbout: 'En qué creo',
@@ -252,60 +260,53 @@ export const es: Dict = {
     title: 'En qué creo',
     items: {
       frustration: {
-        heading: 'Todo esto empezó por pura frustración',
-        body: 'Quería algo que ayudara a cualquier persona a planificar su dinero, ver adónde va y tomar mejores decisiones con él. No existía nada así. Así que aquí estoy, construyéndolo por mi cuenta.',
+        heading: 'Gestionar el dinero debería ser más sencillo',
+        body: 'Deberías poder ver adónde va tu dinero, entender tus opciones y planificar el futuro sin necesitar formación en finanzas.',
       },
       noPlanner: {
-        heading: 'Planificar tus finanzas no debería exigir un planificador financiero',
-        body: 'Tanto si acabas de conseguir tu primer trabajo como si te faltan cinco años para jubilarte, mereces herramientas y orientación que de verdad tengan sentido. Sin jerga. Sin intentos de venderte más. Solo respuestas claras.',
+        heading: 'Contratar servicios de planificación financiera debería ser una elección',
+        body: 'Tanto si empiezas tu primer trabajo como si se acerca tu jubilación, deberías poder entender tus finanzas sin que alguien intente venderte algo.',
       },
       accessibility: {
-        heading: 'Hecho para todas las personas que la tecnología sigue olvidando',
-        body: 'Muchas aplicaciones olvidan, muy oportunamente, que las herramientas de dinero deberían funcionar tanto si tienes daltonismo como si usas un lector de pantalla o procesas la información de otra manera, por ejemplo por TDAH o dislexia. Soy una persona queer, neurodivergente y racializada, así que nunca tuve ese lujo. Dejar a alguien fuera de su propio dinero me parece mezquino.',
+        heading: 'Todo el mundo debería poder gestionar su propio dinero',
+        body: 'Soy una persona queer, neurodivergente y racializada. La accesibilidad es importante para mí. Las herramientas financieras deben funcionar si tienes daltonismo, usas un lector de pantalla o tienes TDAH o dislexia.',
       },
       freeForever: {
         heading: 'Las lecciones son gratis, para siempre',
-        body: 'Sin muros de pago, sin tonterías de «suscríbete para ver lo bueno». Si algo que escribí te ayudó a tomar una mejor decisión, aunque nunca llegues a usar mi producto, de eso se trata. Cuéntamelo. Eso es lo que me mantiene en marcha.',
+        body: 'Si una lección te ayuda a tomar una mejor decisión financiera, ha cumplido su propósito, aunque nunca llegues a usar el planificador.',
       },
       rulesOfThumb: {
-        heading: 'No solo las reglas generales',
-        body: 'Una regla general es un punto de partida, no una respuesta. Cuando una lección da una, también explica por qué existe, dónde falla y qué depende de ti: tu país, tus ingresos, tus deudas, con cuánta antelación planificas. Prefiero que entiendas el razonamiento a que sigas una regla que nunca se escribió para tu vida.',
+        heading: 'Toda regla general necesita un «porqué»',
+        body: 'Una regla general es un punto de partida, no una respuesta.',
       },
       noAds: {
-        heading: 'Sin anuncios, sin venta de datos, sin letra pequeña',
-        body: 'No pongo anuncios. No vendo tus datos. No hago eso tan inquietante de que busques «seguro de vida temporal» y luego te persigan anuncios de eso por todas partes durante una semana. Tus finanzas son asunto tuyo. Literalmente.',
+        heading: 'Sin anuncios y sin vender tus datos',
       },
       madeInPrague: {
-        heading: 'Hecho en Praga, impulsado por el boca a boca',
-        body: 'Sin dinero de capital de riesgo. Sin equipo de crecimiento. Sin carteles en la autopista. Si nidhi te parece útil, cuéntaselo a alguien. Esa es mi principal estrategia de marketing.',
+        heading: 'Hecho en Praga, difundido de boca en boca',
+        body: 'Creo nidhi de forma independiente en Praga, sin capital de riesgo ni equipo de marketing. Si te resulta útil, cuéntaselo a alguien a quien también pueda servirle.',
       },
     },
-    /**
-     * "In practice" notes under the beliefs that make a promise a reader can
-     * check: one fixed label, at most two short sentences, then one link to the
-     * page that holds the record. They state what is done and its limits, never a
-     * guarantee, and carry no date.
-     */
+    /** Each supporting note links to where the reader can check the commitment. */
     inPractice: {
-      label: 'En la práctica:',
       noPlanner: {
         text: 'Cada lección indica su nivel, para que empieces donde estás, y el glosario explica los términos que usan las lecciones.',
         link: 'Busca un término en el glosario',
       },
       accessibility: {
-        text: 'Construyo pensando en el uso con teclado, el tamaño de texto de tu navegador, el movimiento reducido y los dos temas. Quedan barreras que conozco.',
-        link: 'Mira qué funciona y qué sigue pendiente',
+        text: 'Al diseñar el sitio tengo en cuenta el uso del teclado, el tamaño de letra que eliges en tu navegador, la opción de reducir el movimiento y los dos temas. Sigo mejorando la accesibilidad.',
+        link: 'Mira qué he comprobado y cómo avisar de un problema',
       },
       freeForever: {
-        text: 'Hoy cada lección se abre sin cuenta y sin pago. Mantenerlo así es la promesa.',
+        text: 'Todas las lecciones están disponibles sin cuenta ni pago. Eso no va a cambiar.',
         link: 'Abre la ruta de aprendizaje',
       },
       rulesOfThumb: {
-        text: 'A cada lección le pido que diga por qué existe una regla, en qué evidencia se apoya, dónde falla y qué depende de ti.',
+        text: 'Explico por qué existe una regla, qué evidencia la respalda, dónde se queda corta y cómo influyen tus circunstancias.',
         link: 'Lee cómo se escriben y se corrigen las lecciones',
       },
       noAds: {
-        text: 'Las analíticas que podrían enlazar tus visitas esperan a tu sí, y lo que escribes en una herramienta se queda en tu navegador.',
+        text: 'Tus visitas solo se enlazan con tu permiso. Las cifras que escribes en una calculadora se quedan en tu navegador.',
         link: 'Lee el aviso de privacidad y sus cambios con fecha',
       },
     },
@@ -326,43 +327,43 @@ export const es: Dict = {
    */
   accessibility: {
     meta: {
-      title: 'Accesibilidad: qué funciona y qué todavía no | nidhi',
+      title: 'Accesibilidad y cómo avisar de una barrera | nidhi',
       description:
-        'Qué ofrece nidhi a quienes usan teclado, lector de pantalla o tienen baja visión, cómo se revisó el sitio, qué barreras siguen abiertas y cómo avisar de una.',
+        'Descubre cómo nidhi admite el teclado, el texto más grande y los lectores de pantalla, qué he probado y cómo avisar de una barrera.',
     },
     schema: {
       name: 'Accesibilidad',
       description:
-        'Qué ofrece nidhi a quienes usan teclado, lector de pantalla o tienen baja visión, cómo se revisó el sitio, qué barreras siguen abiertas y cómo avisar de una.',
+        'Descubre cómo nidhi admite el teclado, el texto más grande y los lectores de pantalla, qué he probado y cómo avisar de una barrera.',
       breadcrumbHome: 'Inicio',
       breadcrumbThis: 'Accesibilidad',
     },
     title: 'Accesibilidad',
     intro:
-      'Quiero que nidhi te funcione sea cual sea tu manera de leer, ver, oír o moverte por una página. Todavía no lo consigue del todo. Esta página dice qué funciona hoy, qué sé que está roto y cómo contarme cualquier cosa que se interponga en tu camino.',
+      'Quiero que puedas usar nidhi sea cual sea tu manera de leer o moverte por una página. Aquí tienes lo que he comprobado, lo que quizá se me haya escapado y cómo avisarme si algo te estorba.',
     sections: {
       works: 'Qué funciona hoy',
-      reviewed: 'Cómo se revisó',
+      reviewed: 'Cómo compruebo la accesibilidad',
       barriers: 'Barreras que conozco',
       report: 'Cuéntame una barrera',
     },
     works: {
       textSize: 'El texto crece con el tamaño de texto de tu navegador y con el zoom.',
-      keyboard: 'Los enlaces, los botones y los campos de los formularios están diseñados para llegar a ellos con el teclado, el elemento en el que estás aparece resaltado y cada página empieza con un enlace que salta al contenido principal. Cualquier excepción que conozca aparece en las barreras de abajo.',
+      keyboard: 'Puedes usar el teclado para moverte entre enlaces, botones y campos de formulario. Un contorno muestra dónde estás. Un enlace al principio de cada página te permite saltar al contenido principal.',
       motion: 'Si tu dispositivo pide movimiento reducido, las animaciones y el desplazamiento suave se desactivan.',
       theme: 'Hay un tema claro y uno oscuro, que se elige con el selector de la parte superior de la página o se toma de tu dispositivo.',
       charts: 'En las herramientas gratuitas, las líneas de un gráfico se distinguen por su trazo además de por el color, y los gráficos se pueden leer con el teclado. El gráfico del saldo pendiente del comparador de préstamos tiene además un control deslizante y botones debajo, para avanzar por los años sin señalar el gráfico.',
-      screenReader: 'En las herramientas gratuitas, un lector de pantalla oye el resultado en una frase breve cuando dejas de escribir, y la ayuda de cada campo al llegar a él.',
+      screenReader: 'Las herramientas gratuitas están diseñadas para que los lectores de pantalla anuncien el resultado en una frase breve cuando dejas de escribir y lean el texto de ayuda cuando llegas a un campo.',
       lessons: 'Cada lección empieza con un resumen breve, dice cuánto se tarda en leerla e indica su nivel, para que puedas decidir qué leer antes de empezar.',
       languages: 'Las páginas propias del sitio están en cinco idiomas. Las lecciones están solo en inglés.',
     },
     reviewed: {
-      scope: 'La última revisión completa fue el 10 de noviembre de 2026. Abarcó 62 páginas en cinco anchos de pantalla, en el tema claro y en el oscuro y en los cinco idiomas, con un comprobador automático y comprobaciones a mano, en un navegador de escritorio. Una segunda pasada miró el uso táctil, las conexiones lentas, la impresión, el modo de alto contraste y los correos, imitando cada uno en ese navegador.',
-      limits: 'Es una revisión, no una garantía. No incluyó pruebas con personas con discapacidad, con un lector de pantalla, en un teléfono real ni en Windows High Contrast, así que no puede demostrar que el sitio funcione para todo el mundo.',
+      scope: 'Antes de publicar cambios, unas comprobaciones automáticas buscan texto demasiado pequeño, controles difíciles de tocar y contenido que se sale de la pantalla. Revisan todas las páginas con el ancho de un teléfono. Las herramientas gratuitas también pasan comprobaciones de accesibilidad en todos los idiomas, tanto en el tema claro como en el oscuro.',
+      limits: 'Estas comprobaciones pueden pasar por alto problemas. No sustituyen tus comentarios ni las pruebas con un lector de pantalla, en un teléfono real o en Windows High Contrast. No puedo garantizar que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Esta lista está al día a 3 de diciembre de 2026. Un punto sale de la lista cuando se arregla, y entra uno nuevo cuando me entero de él.',
-      none: 'Hoy no hay ninguna en la lista. Eso quiere decir que no conozco ninguna, no que el sitio no tenga ninguna: si algo te estorba, cuéntamelo abajo.',
+      intro: 'Revisé esta lista por última vez el 22 de diciembre de 2026. Añado barreras cuando me entero de ellas y las quito cuando se arreglan.',
+      none: 'No conozco ninguna barrera pendiente en esta versión, pero puede que se me haya escapado alguna.',
     },
     report: {
       before: 'Escribe a ',
@@ -384,87 +385,98 @@ export const es: Dict = {
    */
   editorialPolicy: {
     meta: {
-      title: 'Política editorial: cómo escribe nidhi sus lecciones | nidhi',
+      title: 'Política editorial: cómo se escriben las lecciones | nidhi',
       description:
-        'Cómo se escribe y revisa cada lección de nidhi: de dónde salen sus cifras, por qué sirve en cualquier país, cómo se usa la IA y dónde acaba la educación.',
+        'Cómo se crea, documenta, revisa y corrige cada lección de finanzas personales de nidhi, cómo se usa la IA y dónde acaba la educación y empieza el asesoramiento.',
     },
     schema: {
       name: 'Política editorial',
       description:
-        'Cómo construye y revisa nidhi cada lección, sus criterios sobre fuentes, por qué las lecciones se escriben para cualquier país, cómo se usan las herramientas de IA, el límite con el asesoramiento y cómo se gestionan las correcciones.',
+        'Cómo se crea, documenta, revisa y corrige cada lección de finanzas personales de nidhi, cómo se usa la IA y dónde acaba la educación y empieza el asesoramiento.',
       breadcrumbHome: 'Inicio',
       breadcrumbThis: 'Política editorial',
     },
-    title: 'Política editorial',
+    title: 'Cómo se escriben las lecciones',
     intro:
-      'Lo que se escribe sobre dinero debería ser fácil de comprobar y honesto sobre sus límites. Esta página explica cómo se construye, documenta, revisa y corrige cada lección de nidhi, cómo se usan las herramientas de IA en el proceso y dónde está la línea entre educación y asesoramiento.',
+      {
+      before: 'Lo que se escribe sobre dinero debería ser fácil de comprobar y honesto sobre sus límites. Así creo, documento, reviso y corrijo cada lección. Lee ',
+      aboutLink: 'sobre nidhi',
+      middle: ' y ',
+      beliefsLink: 'en qué creo',
+      after: '.',
+    },
     sections: {
-      howALessonIsBuilt: 'Cómo se construye una lección',
-      anyCountry: 'Escrito para cualquier país',
-      sourcesAndFigures: 'Fuentes y cifras',
-      ai: 'Cómo se usa la IA',
-      advice: 'Educación, no asesoramiento',
+      howALessonIsBuilt: 'Cinco pasos para cada idea',
+      anyCountry: 'Qué cambia según dónde vives',
+      sourcesAndFigures: 'De dónde salen las cifras',
+      ai: 'Cómo uso la IA',
+      advice: 'Dónde acaba la educación',
       corrections: 'Correcciones',
-      whoIsBehind: 'Quién está detrás',
     },
     body: {
       builtIntro:
-        'Cada lección parte de una pregunta que haría una persona real y la trabaja con números de verdad. Muchas personas que leen esto se acercan al dinero por primera vez, y una frase dicha con seguridad puede sonar a instrucción, así que las lecciones explican en lugar de decirte qué hacer. Cada idea, regla general o práctica habitual pasa por los mismos cinco pasos:',
+        'Cada lección parte de una pregunta que haría una persona real y la trabaja con números de verdad. Cada idea, regla general o práctica habitual pasa por cinco pasos.',
       builtSteps: {
         idea: {
-          lead: 'La idea',
-          rest: ', en palabras sencillas, con la jerga definida la primera vez que aparece.',
+          lead: 'La idea.',
+          rest: ' En palabras sencillas, con la jerga definida la primera vez que aparece.',
         },
         why: {
-          lead: 'Por qué se usa',
-          rest: ': el problema que resuelve y por qué se extendió.',
+          lead: 'Por qué se usa.',
+          rest: ' El problema que resuelve y por qué se extendió.',
         },
         evidence: {
-          lead: 'La evidencia',
-          rest: ', citada y con sus límites: de qué país son los datos, de qué años y qué deja fuera.',
+          lead: 'La evidencia.',
+          rest: ' Citada y con sus límites: de qué país son los datos, de qué años y qué deja fuera.',
         },
         breaks: {
-          lead: 'Dónde falla',
-          rest: ': las situaciones para las que no se pensó.',
+          lead: 'Dónde falla.',
+          rest: ' Las situaciones para las que no se pensó.',
         },
         depends: {
-          lead: 'Qué depende de ti',
-          rest: ': el país, lo estables que son tus ingresos, cuánto tiempo tienes, las deudas y los impuestos.',
+          lead: 'Qué depende de ti.',
+          rest: ' El país, lo estables que son tus ingresos, el plazo que tienes, las deudas y los impuestos.',
         },
       },
       builtOutro:
-        'Una regla general es un punto de partida, no una respuesta, así que las lecciones describen lo que hace mucha gente y evitan «siempre» y «nunca» salvo que la evidencia lo respalde. Antes de publicar una lección, se relee buscando dos cosas: si sus afirmaciones están respaldadas y si alguien que empieza podría seguirla sin un glosario. Si algo se escapa, consulta Correcciones más abajo.',
+        'Una regla general es un punto de partida, no una respuesta. Las lecciones describen lo que hace mucha gente sin prescribirlo y evitan «siempre» y «nunca» salvo que la evidencia lo sostenga.',
       anyCountry:
-        'Las lecciones están escritas para quien lea desde cualquier lugar, no para un solo país. Las ideas que enseñan, como el patrimonio neto, la diversificación o cómo la inflación reduce el valor de los ahorros, funcionan igual en todas partes. Las reglas en torno a esas ideas no: los impuestos, la jubilación y las cuentas con ventajas fiscales, las pensiones y ayudas públicas, la puntuación de crédito, la protección de los depósitos y la legislación de protección al consumidor cambian de un país a otro, y a veces dentro de un mismo país. Las lecciones explican la idea general a propósito. Cuando una lección depende de reglas como estas, lo dice, y una nota «Where to check locally» (dónde consultarlo en tu país) al final de la lección indica los lugares habituales para comprobarlas allí donde vives, como tu autoridad fiscal, tu regulador financiero o un asesor local acreditado. Los ejemplos suelen estar en euros; es una elección de moneda, no una señal de que una regla sea europea. Cuando la evidencia viene de los datos de un solo país, como el historial de la bolsa de EE. UU., la lección también lo dice, junto con lo que quizá no te diga sobre otros mercados.',
-      sourcesAndFigures:
-        'Las afirmaciones se apoyan en fuentes primarias y en fuentes secundarias de prestigio: libros reconocidos, material de referencia acreditado y datos públicos. Cuando una lección se basa en fuentes concretas, aparecen en la propia lección bajo «Suggested reading» (para seguir leyendo), para que puedas seguir la pista en lugar de fiarte de mi palabra. Las cifras con las que alguien podría tomar una decisión se dan con su fuente y con lo que abarcan, y las lecciones se comparan entre sí para que una misma magnitud tenga el mismo valor. Las reglas generales que no tienen una fuente única se presentan como reglas generales. Si encuentras una cifra sin fuente y sin esa indicación, o dos lecciones que no coinciden, consulta «Correcciones» más abajo. Los ejemplos resueltos usan números realistas, y cuando un número es ilustrativo y no una previsión, la lección lo dice. Los tipos de cambio de las herramientas gratuitas son tipos de referencia de bancos centrales y otras fuentes oficiales, con su fecha en pantalla.',
-      aiUsed1:
-        'nidhi usa herramientas de IA en su trabajo, entre ellas Claude, de Anthropic, y otros agentes de IA. Ayudan a investigar, redactar y editar las lecciones; a revisar las lecciones frente a esta página; a cuestionar el razonamiento financiero de una lección o de una herramienta desde el punto de vista de un asesor con experiencia; y a construir el sitio y sus herramientas gratuitas. Distintos agentes de IA se enfrentan a propósito al trabajo de los demás, para detectar lo que a uno se le escapa.',
-      aiUsed2: {
-        // Spanish keeps the space before the link; the English's missing
-        // space is a known bug in that page only.
-        before:
-          'Lo que produce la IA es un borrador, nunca una fuente. Una persona interviene en cada etapa y lee y aprueba cada lección antes de publicarla. Un modelo de IA al que se le pide pensar como un asesor financiero sirve para comprobar el razonamiento, no ofrece el asesoramiento de un profesional con licencia. El propio sitio no envía a ningún servicio de IA nada de lo que escribes o haces; lo que recoge el sitio se describe en el ',
-        link: 'aviso de privacidad',
-        after: '.',
+        {
+        rules: 'Las ideas funcionan igual en todas partes; las normas que las rodean, no. Los impuestos, las cuentas de jubilación, las pensiones y ayudas públicas, la puntuación de crédito, la protección de depósitos y el derecho del consumidor cambian de un país a otro, y a veces dentro de un mismo país.',
+        note: 'Cuando una lección depende de estas normas, lo indica. Al final, la nota «Where to check locally» explica dónde puedes consultarlas en tu país.',
+        evidence: "Los ejemplos suelen estar en euros: es una elección de moneda, no una señal de que una regla sea europea. La evidencia basada en datos de un solo país, como el historial de la bolsa de EE. UU., se identifica como tal, junto con lo que quizá no diga sobre otros mercados.",
       },
       advice:
-        'nidhi no es un servicio de asesoría financiera con licencia, y nada de lo que hay en el sitio es asesoramiento financiero personal, de inversión ni fiscal. Las lecciones no recomiendan productos, fondos ni valores concretos. La rentabilidad pasada de cualquier inversión no es indicativa de resultados futuros. Para las decisiones que dependen de tu residencia fiscal, tu situación legal o tu tolerancia al riesgo, un profesional acreditado puede aplicar estas ideas a tus circunstancias.',
+        {
+        not: 'nidhi no es un servicio de asesoría financiera con licencia, y nada de lo que hay en el sitio es asesoramiento personal financiero, de inversión o fiscal. Las lecciones no recomiendan productos, fondos ni valores concretos.',
+        past: 'La rentabilidad pasada de cualquier inversión no es indicativa de resultados futuros.',
+        professional: 'Para una decisión que depende de tu residencia fiscal, situación legal o tolerancia al riesgo, un profesional acreditado puede aplicar estas ideas a tus circunstancias.',
+      },
       corrections: {
         before:
-          'Si algo está mal, quiero corregirlo. Si ves un error, una cifra desactualizada o una afirmación que ya no se sostiene, escribe a ',
+          '¿Has visto un error, una cifra desactualizada, una afirmación que ya no se sostiene, una cifra sin fuente ni etiqueta, o dos lecciones que se contradicen? Escribe a ',
         after:
-          '. Las correcciones de fondo se hacen en la lección y se reflejan en su fecha de «Updated» (actualizado), para que el cambio se vea en lugar de colarse en silencio. Los arreglos menores, como las erratas, se hacen sin cambiar la fecha.',
+          '.',
       },
-      correctionsList:
-        'Cuando corrijo algo que podría cambiar lo que entiendes o lo que decides, lo anoto en la lección durante tres meses y lo recojo aquí, donde se queda. Las erratas se corrigen sin aviso.',
-      whoIsBehind: {
-        before: 'Para saber quién escribe nidhi y la experiencia que hay detrás de los textos, consulta la ',
-        aboutLink: 'página Sobre nidhi',
-        middle: '. Para conocer la visión del mundo que guía lo que decido construir y publicar, lee ',
-        beliefsLink: 'en qué creo',
-        after: '.',
+      builtReadBack: 'Antes de publicar una lección, la releo para comprobar dos cosas: si sus afirmaciones están respaldadas y si alguien que empieza podría seguirla sin un glosario.',
+      sources: {
+        where: 'Las afirmaciones se apoyan en fuentes primarias y en fuentes secundarias de prestigio: libros consolidados, material de referencia reconocido y datos públicos. Cada lección enumera sus fuentes concretas en «Suggested reading» (lecturas recomendadas).',
+        figures: 'Las cifras que podrían llevarte a actuar indican su fuente y qué abarcan, y una misma cantidad tiene el mismo valor en todas las lecciones.',
+        labels: 'Los ejemplos resueltos usan números realistas. Una regla general sin una única fuente se señala como tal, y una cifra ilustrativa se presenta como ilustrativa, no como una previsión.',
+        rates: 'Los tipos de cambio de las herramientas gratuitas son tipos de referencia de bancos centrales y otras fuentes oficiales, con la fecha en pantalla.',
       },
+      ai: {
+        uses: "Uso Claude, de Anthropic, y otros agentes de IA para investigar, redactar y editar las lecciones, contrastarlas con esta página y crear el sitio y sus herramientas gratuitas.",
+        checks: "Distintos agentes de IA revisan el trabajo de los demás y cuestionan el razonamiento financiero de las lecciones y herramientas. Estas revisiones no pueden sustituir el asesoramiento profesional.",
+        person: 'Trato lo que produce la IA como un borrador. Nunca lo cito como fuente. Participo en cada etapa y leo y apruebo cada lección antes de publicarla.',
+        privacy: {
+          before: 'El sitio no envía a ningún servicio de IA nada de lo que escribes o haces. El ',
+          link: 'aviso de privacidad',
+          after: ' explica qué recopila el sitio.',
+        },
+      },
+      correctionsHow: 'Cuando una corrección puede cambiar lo que entiendes o decides, corrijo la lección y actualizo la fecha «Updated». Durante tres meses la señalo con una nota en la lección. También la registro en esta página, donde permanece.',
+      correctionsTypos: 'Corrijo las erratas sin cambiar la fecha «Updated».',
     },
   },
 
@@ -475,20 +487,20 @@ export const es: Dict = {
    */
   volunteers: {
     meta: {
-      title: 'Ayuda a traducir nidhi: voluntariado | nidhi',
+      title: 'Ayuda a traducir nidhi: se busca voluntariado | nidhi',
       description:
-        'Si hablas español, checo, maratí o uno de los próximos idiomas de forma nativa o casi nativa, ayuda a aclarar las palabras de nidhi y a traducir las lecciones.',
+        '¿Dominas el español, el checo, el maratí u otro de los próximos idiomas a nivel nativo o casi nativo? Ayuda a revisar nidhi y a traducir las lecciones.',
     },
     title: 'Ayuda a traducir nidhi',
     lead:
-      'nidhi se puede leer en cinco idiomas, con traducciones hechas con ayuda de IA. Busco personas que hablen su idioma de forma nativa o casi nativa, para que las palabras sean claras, naturales y precisas, y para ayudar a traducir las lecciones, que por ahora solo están en inglés. Si además sabes de finanzas, mejor aún.',
+      'Uso IA para hacer borradores de traducción de las páginas y herramientas de nidhi. Busco personas que hablen español, checo y maratí de forma nativa o casi nativa para revisarlos y ayudar a traducir las lecciones, que por ahora solo están en inglés. La experiencia en finanzas es bienvenida.',
     nowHeading: 'Se necesita ayuda ya',
     nowNote: 'El hindi ya está cubierto.',
     cta: 'Abrir el formulario de voluntariado',
     note: { before: 'El formulario está en inglés y se abre en Google Forms. Qué recoge y cuánto tiempo se guarda: ', link: 'aviso de privacidad', after: '.' },
     nextHeading: 'Próximos idiomas',
     nextNote:
-      '¿Hablas alguno de estos? Deja tu contacto en el mismo formulario y te escribiré cuando empiece el trabajo en tu idioma.',
+      'Deja tus datos de contacto en el formulario y te escribiré cuando empiece el trabajo en tu idioma.',
     doHeading: 'Qué harías',
     do: {
       review: 'Revisar las páginas y herramientas del sitio en tu idioma.',
@@ -508,16 +520,15 @@ export const es: Dict = {
         link: "Cómo funciona la beta",
         after: ".",
       },
-      brag: { lead: 'Motivo de orgullo:', rest: ' alguien puede leer sobre dinero en su idioma gracias a ti.' },
     },
   },
   beta: {
     meta: {
-      title: "Beta gratuita del planificador financiero personal | nidhi",
-      description: "Beta gratuita de nidhi, solo por invitación desde la lista de espera. Quienes participan tienen gratis las funciones de pago 12 meses tras lanzarse el planificador.",
+      title: "Beta gratuita del planificador de finanzas personales | nidhi",
+      description: "Anótate para la beta gratuita del planificador de nidhi, solo por invitación. Quienes la prueben tendrán funciones de pago gratis 12 meses tras el lanzamiento.",
     },
     title: "La beta del planificador",
-    lead: "Estoy creando un planificador para vidas reales. Muestra en un solo lugar lo que tienes, debes, ganas y prevés gastar, proyectado hacia el futuro con los supuestos a la vista.",
+    lead: "El planificador reúne lo que tienes, lo que debes, lo que ganas y lo que prevés gastar. Puedes ver cómo podría cambiar tu patrimonio neto con el tiempo y qué supuestos usa el planificador.",
     opens: "La beta es gratuita. Está previsto que se abra en el primer trimestre de 2027. El acceso puede abrirse antes, por etapas. La fecha de lanzamiento del planificador aún no está fijada.",
     inHeading: "Qué incluye el planificador",
     in: {
@@ -532,7 +543,7 @@ export const es: Dict = {
       during: { heading: "Durante la beta", text: "Las funciones de pago son gratuitas." },
       freeYear: { heading: "Durante 12 meses tras el lanzamiento del planificador", text: "Las funciones de pago siguen siendo gratuitas. Este es tu año gratuito." },
       after: { heading: "Después de tu año gratuito", text: "Tú eliges: conservar las funciones de pago a un precio de fundador o pasar al plan gratuito." },
-      noCard: "No se pide tarjeta durante la beta ni durante tu año gratuito. No se cobra nada a menos que decidas suscribirte.",
+      noCard: "No necesitarás tarjeta durante la beta ni en tu año gratuito. Solo se te cobrará si decides suscribirte.",
     },
     doesHeading: "Qué hace el planificador",
     currencies: "Puedes usar una moneda o varias.",
@@ -549,8 +560,8 @@ export const es: Dict = {
     end: {
       remind: "Una vez que tengas cuenta, te lo recordaré 30 días, 14 días y 1 día antes de que termine tu año gratuito, en el planificador y por correo. Entonces tendrás dos opciones.",
       keepHeading: "Conservar las funciones de pago",
-      keep: "Por formar parte de la beta, puedes suscribirte al precio de fundador. La facturación es anual. Puedes elegirlo hasta 30 días después de que termine tu año gratuito. El precio no cambia mientras mantengas la suscripción.",
-      cancel: "Si cancelas más adelante, el precio de fundador termina. Si vuelves, pagas el precio normal.",
+      keep: "Tienes hasta 30 días después de que termine tu año gratuito para suscribirte al precio fundador. El pago es anual y el precio se mantiene mientras sigas con la suscripción.",
+      cancel: "Si cancelas y vuelves más adelante, pagarás el precio normal.",
       freeHeading: "Pasar al plan gratuito",
       free: "Tus datos se conservan y puedes exportarlos cuando quieras.",
     },
@@ -560,7 +571,7 @@ export const es: Dict = {
     why: {
       early: "Ves el planificador antes de que se abra a todo el mundo.",
       shape: "Lo que me cuentes da forma a lo que llegue a ser.",
-      whole: "Las herramientas gratuitas responden a una pregunta cada vez. El planificador se está creando para reunir todo el panorama, para que puedas comparar decisiones antes de tomarlas.",
+      whole: "Las herramientas gratuitas responden a una pregunta cada vez. Estoy creando el planificador para que puedas ver el panorama completo y comparar decisiones antes de tomarlas.",
     },
     howHeading: "Cómo entrar en la beta",
     invite: "La beta es solo por invitación. Las invitaciones se envían por etapas, así que no todo el mundo podrá crear una cuenta enseguida.",
@@ -579,7 +590,7 @@ export const es: Dict = {
     },
     title: 'Qué ha cambiado',
     intro:
-      'Los pequeños cambios que hago en este sitio, a medida que salen, lo más reciente primero. Sin hoja de ruta ni cuenta atrás: solo lo que ha cambiado de verdad. Las lecciones nuevas están en la ruta de aprendizaje; esta página es para todo lo demás.',
+      'Novedades del sitio, lo más reciente primero. Encontrarás las lecciones nuevas en la ruta de aprendizaje.',
     feedTitle: 'Qué ha cambiado en nidhi',
     followRss: 'Sigue estos cambios por RSS',
     countOne: '{count} cambio',
@@ -611,7 +622,7 @@ export const es: Dict = {
     },
     title: 'Herramientas gratuitas de finanzas personales que funcionan en tu navegador',
     lead: 'No hace falta registro ni cuenta. Cada calculadora de esta página funciona por completo en tu navegador, así que lo que escribes se queda en tu dispositivo. Cuando hace falta convertir monedas, las herramientas usan tipos de cambio oficiales actualizados.',
-    planner: { text: "Cada herramienta responde a una pregunta. El planificador se está construyendo para reunir la situación completa. Quienes prueben la beta reciben sus funciones de pago gratis durante 12 meses tras el lanzamiento.", link: "Cómo funciona la beta del planificador" },
+    planner: { text: "Cada herramienta responde a una pregunta. Estoy creando el planificador para mantener unido el panorama completo. Quienes prueben la beta tendrán sus funciones de pago gratis durante 12 meses tras el lanzamiento.", link: "Cómo funciona la beta del planificador" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'Una moneda o varias',
@@ -626,7 +637,7 @@ export const es: Dict = {
       monteCarlo: {
         kicker: 'Proyecciones y jubilación',
         title: 'Simulador Monte Carlo',
-        desc: 'Proyecta tus ahorros miles de veces con rentabilidades tomadas del historial a largo plazo de los mercados mundiales. Mira un resultado bajo, uno mediano y uno alto, y con qué frecuencia el dinero dura una vez que vives de él.',
+        desc: 'Simula miles de resultados posibles para tus ahorros con rentabilidades históricas de los mercados mundiales. Mira un resultado bajo, uno mediano y uno alto, y con qué frecuencia el dinero dura una vez que vives de él.',
       },
       inflation: {
         kicker: 'Los precios con el tiempo',
@@ -659,9 +670,9 @@ export const es: Dict = {
       },
     },
     footer: {
-      before: '¿Quieres el razonamiento completo detrás de estas herramientas? Lee la ',
-      blogLink: 'ruta de aprendizaje de nidhi',
-      middle: ', el temario en el que se basan, o descubre ',
+      before: '¿Quieres saber el razonamiento detrás de estas herramientas? Lee la ',
+      blogLink: 'ruta de aprendizaje',
+      middle: ', el temario en el que se basan, o ',
       beliefsLink: 'lo que creo sobre el dinero y la planificación',
       after: '.',
     },
@@ -680,7 +691,7 @@ export const es: Dict = {
       breadcrumbHome: 'Inicio',
       breadcrumbThis: 'Privacidad',
     },
-    title: 'Privacidad, con franqueza',
+    title: 'Aviso de privacidad',
     intro:
       'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras. El planificador aún no está en marcha. Lo que este aviso dice sobre cómo el planificador trata los datos se aplicará cuando esté en marcha.',
     // The trailing space is the one before the date.
@@ -702,7 +713,7 @@ export const es: Dict = {
     lead: {
       always: 'Siempre, para que el sitio funcione y siga mejorando:',
       // Quotes the Spanish cookie banner's accept button (cookie.accept).
-      withConsent: 'Solo si haces clic en «Sí, me parece bien» en el aviso de cookies:',
+      withConsent: 'Solo si haces clic en «Sí» en el aviso de cookies:',
       newsletter: 'Si te suscribes al boletín del blog:',
       waitlist: 'Si te apuntas a la lista de espera del planificador:',
       volunteers: 'Si te ofreces para ayudar a traducir el sitio:',
@@ -762,16 +773,18 @@ export const es: Dict = {
         'Un ID de visitante aleatorio que PostHog guarda en tu navegador (localStorage), para enlazar tus visitas entre sí. No contiene nombre ni correo, pero como enlaza tus visitas a lo largo del tiempo, distingue tu navegador de los demás. Eso lo hace seudónimo, no anónimo, y por eso espera a tu sí. Si después dices que no, se elimina; a partir de ahí, el ID dura solo mientras estás en cada página, así que los eventos posteriores no se enlazan con los anteriores.',
       planner: {
         anonymous:
-          'Salvo que digas que sí en el aviso de cookies: visitas a páginas y eventos de uso, como qué pantalla abriste o que añadiste una cuenta, calculaste una proyección o guardaste un escenario hipotético. Esos eventos registran las cantidades solo como rangos aproximados. No llevan nombre, correo ni ID de cuenta, y cualquier ID de cuenta o de elemento en la dirección de una página se sustituye antes de enviar nada. No se guarda nada en tu navegador para ellos.',
+          'Salvo que digas que sí a la pregunta sobre cookies del propio planificador: visitas a páginas y eventos de uso, como qué pantalla abriste o que añadiste una cuenta, calculaste una proyección o guardaste un escenario hipotético. Esos eventos registran las cantidades solo como rangos aproximados. No llevan nombre, correo ni ID de cuenta, y cada ID de cuenta o de elemento en la dirección de una página se sustituye antes de enviar nada. No se guarda nada en tu navegador para ellos.',
         consented:
-          'Solo si dices que sí: los mismos eventos, enlazados con un código creado a partir de tu cuenta, para ver dónde se atasca una persona a lo largo de sus visitas. El código no contiene tu nombre, tu correo ni tu ID de cuenta y no se puede convertir de nuevo en ellos, pero podemos relacionarlo con tu cuenta cuando nos pidas encontrar o borrar tus eventos. Entonces PostHog guarda un ID de visitante aleatorio en tu navegador para unir tus visitas.',
+          'Solo si dices que sí ahí: los mismos eventos, enlazados con un código creado a partir de tu cuenta, para que podamos ver dónde se atasca una persona a lo largo de sus visitas. El código no contiene tu nombre, correo ni ID de cuenta y no se puede volver a convertir en ellos, pero podemos relacionarlo con tu cuenta cuando nos pidas encontrar o borrar tus eventos. Entonces PostHog guarda en tu navegador un ID de visitante aleatorio para unir tus visitas.',
       },
       consentChoice: {
-        before: 'Desde el 6 de noviembre de 2026 se guarda en una cookie (',
+        before: 'Se guarda en el localStorage de tu navegador, solo para este sitio: la respuesta, en ',
+        middle: ' y, en ',
         after:
-          ') para nidhi.today y sus subdominios, entre ellos el planificador, durante un año, así que una sola respuesta vale para los dos. Solo contiene «accepted» o «declined», y tu navegador la envía con cada solicitud a los dos sitios.',
+          ', la fecha que se usa para decidir cuándo volver a preguntar. Solo contiene «accepted» o «declined» y esa fecha, y nunca se envía a ningún sitio. El aviso vuelve a preguntar pasado un año. Puedes cambiar tu respuesta en cualquier momento en «Configuración de cookies».',
         older:
-          'Una elección hecha antes de esa fecha sigue en el localStorage de tu navegador con el mismo nombre y vale solo en este sitio; el planificador pregunta por su cuenta. En cuanto este sitio ve una respuesta compartida, esa copia anterior se elimina, así que no puede volver aquí. Si tu navegador bloquea las cookies, tu respuesta se guarda en el localStorage de este sitio, vale solo en este sitio y dura hasta que borres los datos de tu navegador.',
+          'Del 6 de noviembre al 22 de diciembre de 2026, la respuesta se guardaba en una cookie para nidhi.today y sus subdominios, cuando tu navegador permitía cookies. La próxima vez que visites el sitio, este intentará pasar esa respuesta a localStorage y borrar la cookie. Si tu navegador no permite que el sitio guarde tu respuesta, el aviso vuelve a preguntar en cada visita.',
+        planner: 'Tu respuesta aquí no se aplica al planificador. Cuando el planificador se lance, preguntará por su cuenta.',
       },
     },
 
@@ -1065,10 +1078,10 @@ export const es: Dict = {
     meta: {
       title: 'Página no encontrada (404) | nidhi',
       description:
-        'Esa página no existe en nidhi. Puede que se haya movido, que la URL esté mal escrita o que el enlace esté desactualizado. Vuelve al inicio para continuar.',
+        'Esa página no existe en nidhi. Puede que se haya movido o que la dirección esté mal escrita.',
     },
     heading: '404',
-    body: 'La página que buscas no existe.',
+    body: 'Esa página no existe.',
     cta: 'Ir al inicio',
     lessons: 'Lecciones',
     tools: 'Herramientas gratis',
@@ -1077,34 +1090,30 @@ export const es: Dict = {
   /** The newsletter box. See the English catalog for what it promises. */
   subscribe: {
     region: 'Suscripción al boletín',
-    title: 'Recibe las lecciones nuevas directamente en tu correo',
-    text: 'Un correo cuando hay algo nuevo. Sin spam, cancela cuando quieras.',
+    title: 'Recibe las lecciones nuevas por correo',
+    text: 'Cuando confirmes, recibirás un correo cada vez que se publique una nueva lección o guía de Finanzas inclusivas. Cancela la suscripción cuando quieras.',
     inEnglish: 'Las lecciones y los correos están en inglés.',
     readers: '{n}+ personas reciben las lecciones nuevas por correo.',
     emailLabel: 'Correo electrónico',
     button: 'Suscribirme',
-    privacyBefore: 'Doble confirmación. ',
+    privacyBefore: 'Confirma por correo. ',
     privacyLink: 'Aviso de privacidad',
     privacyAfter: '.',
-    rssFollow: 'Seguir por RSS',
     alreadySubscribed: 'Ya me suscribí',
     notNow: 'Ahora no',
     successTitle: 'Revisa tu correo',
-    successBefore: 'Un enlace de confirmación va de camino a ',
-    successAfter: '. Haz clic en el botón de ese correo para completar la suscripción. Es un momento.',
+    successBefore: 'Si ',
+    successAfter: ' aún no tiene suscripción, un enlace de confirmación va de camino. Haz clic en el botón de ese correo para completar la suscripción.',
     yourEmail: 'tu correo',
     hintBefore: '¿No te ha llegado nada en un minuto? Si esta dirección ya estaba suscrita, no cambia nada y no llega ningún correo nuevo. Si no, revisa el spam o ',
     hintRetry: 'prueba con otra dirección',
     hintAfter: '.',
-    compactSentBefore: 'Enlace de confirmación enviado a ',
-    compactSentAfter: '.',
-    compactRetry: 'Usar otro correo',
     confirmPrompt: '¿Es correcta esta dirección?',
     confirmYes: 'Sí, suscribirme',
     confirmChange: 'Cambiarla',
     noScript: 'Para apuntarte hace falta JavaScript, que en este navegador está desactivado o bloqueado. También puedes escribir a hello@nidhi.today.',
     undo: 'Deshacer',
-    dismissedPermanent: '¡Gracias por suscribirte! Este aviso no volverá a aparecer en este dispositivo.',
+    dismissedPermanent: 'Gracias por suscribirte. Este aviso no volverá a aparecer en este dispositivo.',
     dismissedLater: 'Este aviso volverá a aparecer más adelante.',
     sending: 'Enviando…',
     notConfigured: 'Las suscripciones aún no están configuradas. Vuelve pronto o suscríbete al feed RSS.',

@@ -17,16 +17,6 @@ export const GUIDE_HUB = '/how-to/';
 export const GUIDE_GROUPS = ['month', 'owe', 'stock', 'borders', 'safe'] as const;
 
 /**
- * The "Common questions" under the hub's search box: three guides for a
- * reader who doesn't know the word for their problem. Chosen by the council;
- * a guide that is not live yet is skipped.
- */
-export const COMMON_GUIDES = [
-  'will-my-money-last-until-payday',
-  'how-do-i-list-what-i-owe',
-  'how-can-i-check-a-suspicious-money-message',
-] as const;
-/**
  * The three guides named on /blog/'s "One money question?" side, one per
  * problem a scared reader recognises at a glance. Chosen by the council; a
  * guide that is not live yet is skipped.
@@ -118,8 +108,8 @@ export function assertGuides(guides: Guide[], lessons: CollectionEntry<'blog'>[]
 /** Checks that hold across guides: the lists of guide slugs kept outside the guides. */
 export function assertGuideLists(guides: Guide[]): void {
   const slugs = new Set(guides.map((g) => g.data.slug));
-  for (const [list, ids] of [['FEATURED_GUIDES', FEATURED_GUIDES], ['COMMON_GUIDES', COMMON_GUIDES]] as const) {
-    for (const id of ids) if (!slugs.has(id)) throw new Error(`${list} names "${id}", which is no guide`);
+  for (const id of FEATURED_GUIDES) {
+    if (!slugs.has(id)) throw new Error(`FEATURED_GUIDES names "${id}", which is no guide`);
   }
   for (const [locale, aliases] of Object.entries(HOW_TO_ALIASES)) {
     for (const id of Object.keys(aliases ?? {})) {

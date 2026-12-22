@@ -317,9 +317,9 @@ describe('a currency missing its rate', () => {
     assert.deepEqual(total(), { label: r.totalPartial, value: '€2,000.00', partialLabel: true, hint: r.partialHint });
     assert.equal(chart(), 0);
     assert.deepEqual(cards(), [
-      { band: 'unbanded', head: `${name.EUR} · Hidden · €3,000.00`, badge: null, label: null, sentences: 0 },
+      { band: 'unbanded', head: `${name.EUR} · Share unavailable · €3,000.00`, badge: null, label: null, sentences: 0 },
       // Without a band to say "debt", the amount carries its sign.
-      { band: 'unbanded', head: `${name.USD} · Hidden · ${MINUS}€1,000.00`, badge: null, label: null, sentences: 0 },
+      { band: 'unbanded', head: `${name.USD} · Share unavailable · ${MINUS}€1,000.00`, badge: null, label: null, sentences: 0 },
       // Unconverted, in its own currency, with the one sentence saying why.
       { band: 'unbanded', head: `${name.CZK} · Rate unavailable · 700.00\u00a0Kč`, badge: null, label: null, sentences: 1 },
     ]);
@@ -336,7 +336,15 @@ describe('a currency missing its rate', () => {
   it('without amounts: the subtotal is hidden, still named as one', () => {
     panel(result, { hideAmounts: true });
     assert.deepEqual(total(), { label: r.totalPartial, value: r.hidden, partialLabel: true, hint: null });
-    assert.deepEqual(heads(), [`${name.EUR} · Hidden`, `${name.USD} · Hidden`, `${name.CZK} · Rate unavailable`]);
+    assert.deepEqual(heads(), [`${name.EUR} · Share unavailable`, `${name.USD} · Share unavailable`, `${name.CZK} · Rate unavailable`]);
+  });
+
+  it('keeps deliberate concealment distinct from shares the subtotal cannot provide', () => {
+    panel(result, { hidePct: true });
+    assert.deepEqual(heads(), [
+      `${name.EUR} · Hidden · €3,000.00`, `${name.USD} · Hidden · ${MINUS}€1,000.00`, `${name.CZK} · Rate unavailable · 700.00\u00a0Kč`,
+    ]);
+    assert.equal(total()?.hint, r.partialHint);
   });
 
   it('with a rate for nothing held elsewhere: no total, and every amount in its own currency', () => {

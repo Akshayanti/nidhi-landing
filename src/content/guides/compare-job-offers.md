@@ -40,7 +40,7 @@ visual:
 stopHere: "You have both offers on one page. In the example, Offer A pays €2,000 a year more in salary; Offer B puts €1,740 a year more into a pension and adds a €1,200 allowance. Which difference matters more is not something the table can say."
 template:
   title: "Two offers, side by side"
-  columns: ["What the offer states", "Offer A", "Offer B", "Would I use it?", "When can I reach it?", "Do I keep it if I leave?"]
+  columns: ["Offer terms", "Offer A", "Offer B", "Would I use it?", "When can I use it?", "Keep if I leave?"]
   rows: 8
 leftToYou: "Which offer suits you is your decision, and pay is only part of it. On the money side it usually depends on:"
 dependsOn:

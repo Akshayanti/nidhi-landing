@@ -182,9 +182,7 @@ const blogItemListSchema = {
         topicsHref={localizedPath(locale, '/blog/tag/')}
         glossaryHref={localizedPath(locale, '/blog/glossary/')}
       />
-      <div class="blog-index-subscribe">
-        <SubscribeSection variant="compact" locale={locale} />
-      </div>
+      <SubscribeSection locale={locale} />
     </div>
   </section>
 </BaseLayout>
@@ -232,10 +230,6 @@ const blogItemListSchema = {
     text-underline-offset: 3px;
   }
 
-  .blog-index-subscribe {
-    margin-top: var(--space-10);
-  }
-
   @media (width < 640px) {
     .blog-index { padding: var(--space-6) 0 var(--space-8); }
 
@@ -246,7 +240,5 @@ const blogItemListSchema = {
     }
 
     .blog-index-subtitle { font-size: var(--text-base); }
-
-    .blog-index-subscribe { margin-top: var(--space-8); }
   }
 </style>

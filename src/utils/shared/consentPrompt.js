@@ -76,6 +76,12 @@
 
   // `byReader`: the reader asked for the sheet; `from`: the control they used.
   function openConsent(byReader, from) {
+    var current = document.getElementById('cookie-current');
+    if (current) {
+      var answer = byReader ? window.nidhiConsent.read() : null;
+      current.textContent = answer === 'accepted' ? current.dataset.yes : answer === 'declined' ? current.dataset.no : '';
+      current.hidden = !current.textContent;
+    }
     var wasOpen = !sheet.hidden;
     if (!wasOpen) {
       sheet.hidden = false;

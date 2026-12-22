@@ -61,6 +61,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Pressed is a solid 3.5 px line inside the edge, while the press lasts. Chosen is a fill and, where there is room, a mark. Unavailable is a dashed edge. The three never look alike.
 - Letting go outside a button does nothing.
 - Removing stands apart from saving and adding. What can be undone without changing other figures offers Undo in the same place; anything else asks first.
+- A net worth file replaces all rows at once. If any row has a name or value, ask before replacing it and label the action “Replace rows”. An empty tool imports the file directly.
 
 ## Forms and answers
 

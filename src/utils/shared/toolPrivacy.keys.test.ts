@@ -112,7 +112,7 @@ describe('the guard’s key pattern covers every key the encoder can emit', () =
 
   it('single-letter tools: the pattern is built from the encoder’s own key list', () => {
     for (const mod of [inflation, investOrPayOff, monteCarlo]) {
-      assert.equal(mod.STATE_KEY_PATTERN, `[${mod.STATE_KEYS.join('')}]`);
+      assert.equal(mod.STATE_KEY_PATTERN, `[${mod.STATE_KEYS.join('')}vz]`);
       for (const k of mod.STATE_KEYS) assert.equal(k.length, 1, `${k}: a character class matches one letter`);
     }
   });

@@ -58,7 +58,7 @@ visual:
     label: "Payday, 30th"
 stopHere: "You have an estimate of what's left on payday and any projected gap. If a €250 yearly insurance payment were also due on the 21st, Mira's example would end €79 short: the same list would show that too."
 template:
-  title: "Until payday: a sheet to fill in"
+  title: "Until payday"
   columns: ["Date", "What", "Amount", "Balance after"]
   rows: 10
 leftToYou: "What to do with a gap, or with money left over, is your decision. These are the things it usually depends on:"

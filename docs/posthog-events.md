@@ -36,13 +36,13 @@ Configured in `src/components/Analytics.astro`.
 
 | Event | Properties | Trigger |
 |---|---|---|
-| `blog_subscribe_submit` | `email_domain: string` — domain part of email<br>`source: string` — `window.location.pathname`<br>`variant: string` — A/B test variant | User submits the subscribe form |
-| `blog_subscribe_sent` | `variant: string` | Server responds OK (confirmation email queued) |
+| `blog_subscribe_submit` | `source: string` (page path), `variant: "full"` | User submits the subscribe form |
+| `blog_subscribe_sent` | `variant: string` | Server accepts the request, including an address already subscribed |
 | `blog_subscribe_dismissed` | `action: "already_subscribed" \| "not_now"`<br>`variant: string` | User dismisses the subscribe prompt |
 | `blog_subscribe_dismiss_undo` | `variant: string` | User clicks undo after dismissing |
-| `blog_subscribe_retry_clicked` | `variant: string` | User clicks retry after a failed submit |
+| `blog_subscribe_retry_clicked` | `variant: string` | Reader chooses to try another address from the success message |
 
-Also calls `window.posthog.identify(sha256(email))` on submit to alias the anonymous `distinct_id` to the subscriber's hashed email, stitching client + server events into a single user timeline.
+The Learning path and lessons use the same form. Its variant is `full` in all five events. Earlier Learning path events used `compact`. The submit event includes no part of the address. With consent and a successful hash, the browser also calls `window.posthog.identify(sha256(email))` to link its events to the subscriber’s server events.
 
 ### Product waitlist — `src/components/WaitlistSection.astro`
 

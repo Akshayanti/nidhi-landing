@@ -63,7 +63,7 @@ export const STATE_KEYS = ['m', 'c', 'a', 'r', 'y', 'g', 'n', 'f'] as const;
 export const SHARED_STATE_GLOBAL = '__nidhiInflationShared';
 
 /** Matches one state parameter name, for ToolStateGuard. */
-export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}]`;
+export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}vz]`;
 
 export function encodeState(state: ToolState): string {
   const p = new URLSearchParams();

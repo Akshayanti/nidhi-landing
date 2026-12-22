@@ -45,7 +45,7 @@ visual:
 stopHere: "You know the rate this payment was converted at and how far, in money and as a percentage, it was from a published rate for the same day."
 template:
   title: "One card payment abroad"
-  columns: ["Payment and date", "Foreign amount", "Cost to me, fees included", "Rate I got", "Reference rate", "Gap"]
+  columns: ["Payment and date", "Foreign amount", "Total with fees", "Rate I got", "Reference rate", "Gap"]
   rows: 6
 leftToYou: "Whether that gap is acceptable, and how you pay next time you're abroad, is your decision. It usually depends on:"
 dependsOn:

@@ -66,7 +66,7 @@ describe('loan printed report: what was entered', () => {
       [c.principal, amount(1200), amount(1200)],
       [c.rate, pct(12), pct(12)],
       [c.solveFor, c.modeTerm, c.modePayment],
-      [c.term, whole(3), null],
+      [c.termInMonths, whole(3), null],
       [c.monthly, null, amount(408.03)],
       [c.rateStructure.title, c.fixed, c.fixed],
       [c.fee, amount(12), amount(0)],
@@ -77,7 +77,7 @@ describe('loan printed report: what was entered', () => {
     const { entered } = report([['Bank A', offer({ lumpSumsEncoded: '1:500', prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '3' })], ['Bank B', FIXED]]);
     assert.ok(entered !== null);
     // Both offers are worked out from their term, so the payment row is left out as well.
-    assert.deepEqual(entered.rows.map((row) => row[0]), [c.principal, c.rate, c.solveFor, c.term, c.rateStructure.title, c.fee, c.lumps, c.penaltyPct, c.penaltyUntil]);
+    assert.deepEqual(entered.rows.map((row) => row[0]), [c.principal, c.rate, c.solveFor, c.termInMonths, c.rateStructure.title, c.fee, c.lumps, c.penaltyPct, c.penaltyUntil]);
     assert.deepEqual(entered.rows.slice(5), [
       [c.fee, amount(0), amount(12)],
       [c.lumps, 'Month 1: 500.00', null],

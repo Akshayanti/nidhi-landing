@@ -415,10 +415,11 @@ export const multiCurrencyNetWorthEn = {
       singleNote:
         'Everything here is in {currency}, so exchange rates don’t affect it. If you add something held in another currency, this will also show how much of your net worth depends on exchange rates.',
       partialHint:
-        'At least one currency was missing a current rate and is excluded from this total.',
+        'This total leaves out currencies with missing rates. Shares need a rate for every currency.',
       /** The two-word flag beside a currency whose rate the feed did not return. */
       rateUnavailable: 'Rate unavailable',
       /** Beside the spending currency when there are no rates at all: its own rate is 1, what is not known is its share (#922). */
+      shareUnavailable: 'Share unavailable',
       shareUnknown: 'Share unknown: no exchange rates',
       badgeFunctional: 'Spending currency',
       badgeNetDebt: 'Net debt',
@@ -524,7 +525,7 @@ export const multiCurrencyNetWorthEn = {
         'Uploading a CSV will replace your current {current} items with {pending} from the file. Continue?',
       confirmFew:
         'Uploading a CSV will replace your current {current} items with {pending} from the file. Continue?',
-      replace: 'Replace',
+      replace: 'Replace rows',
       cancel: 'Cancel',
     },
     shareModal: {
@@ -604,7 +605,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
     explainer: {
       heading: 'हिसाब कैसे लगता है',
       intro:
-        'हर मुद्रा में कैलकुलेटर आपकी संपत्तियों में से देनदारियाँ (liabilities) घटाकर शुद्ध स्थिति निकालता है, फिर उसे ताज़ा विनिमय दरों (exchange\u00A0rates) पर आपकी खर्च की मुद्रा में बदल देता है। इन बदली हुई रकमों को जोड़ें, और आपको एक ही मुद्रा में अपनी कुल शुद्ध संपत्ति मिल जाती है। उस कुल में हर मुद्रा का हिस्सा ही उसका जमाव है:',
+        'हर मुद्रा के लिए कैलकुलेटर आपकी संपत्तियों में से देनदारियाँ (liabilities) घटाता है, फिर नतीजे को ताज़ा आधिकारिक विनिमय दरों (exchange\u00A0rates) पर आपकी खर्च की मुद्रा में बदलता है। इनका जोड़ आपकी शुद्ध संपत्ति है। उस कुल में हर मुद्रा का हिस्सा ही आपका जमाव है:',
       formula: 'जमाव % = (मुद्रा X में शुद्ध रकम × खर्च की मुद्रा में दर) / कुल शुद्ध संपत्ति × 100',
       items: [
         {
@@ -620,7 +621,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           strong: 'जमाव के स्तर',
           rest:
-            ' सिर्फ़ उन मुद्राओं पर लागू होते हैं जो आपकी खर्च की मुद्रा नहीं हैं। 20% से नीचे को कम, 20-40% को मध्यम, और 40% से ऊपर को ज़्यादा माना जाता है। ये स्तर इस टूल का अपना बाँटने का तरीक़ा हैं: ये न कोई मानक हैं, न कोई फ़ैसला। ये बताते हैं कि शुद्ध संपत्ति का कितना बड़ा हिस्सा उस मुद्रा में पड़ा है, यह नहीं कि उसके बारे में क्या करना चाहिए। आपकी खर्च की मुद्रा को कोई स्तर नहीं दिया जाता।',
+            ' सिर्फ़ उन मुद्राओं पर लागू होते हैं जिनमें आप खर्च नहीं करते। 20% से नीचे कम, 20-40% मध्यम और 40% से ऊपर ज़्यादा है। ये स्तर हिस्सों को बाँटने का इस टूल का अपना तरीक़ा हैं: ये न कोई मानक हैं, न कोई फ़ैसला। ये बताते हैं कि शुद्ध संपत्ति का कितना बड़ा हिस्सा उस मुद्रा में है, यह नहीं कि उसके बारे में क्या करना है।',
         },
         {
           strong: "एक ही मुद्रा के कर्ज़ और बचत यहाँ एक-दूसरे को काट देते हैं।",
@@ -671,7 +672,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         {
           q: 'मेरी खर्च की मुद्रा (spending\u00A0currency) क्या है?',
           a:
-            'आपकी खर्च की मुद्रा (कैलकुलेटर में इस पर “खर्च की मुद्रा” का बैज लगता है) वह मुद्रा है जिसमें आपका रोज़ का खर्च चलता है: आपके बिल, किराया और राशन की क़ीमत उसी मुद्रा में होती है। इन स्तरों से इसे अलग रखा जाता है, क्योंकि विनिमय दरें बदलने से यह सीधे नहीं बदलता कि खर्च की मुद्रा में रखे पैसे से स्थानीय क़ीमतों पर क्या खरीदा जा सकता है।',
+            'यह वह मुद्रा है जिसमें आपका खर्च मुख्य रूप से होता है, यानी जिसमें आपके बिल, किराये और राशन की क़ीमत तय होती है। इसे कोई स्तर नहीं मिलता, क्योंकि विनिमय दरें बदलने से सीधे यह नहीं बदलता कि स्थानीय क़ीमतों पर इससे क्या ख़रीदा जा सकता है।',
         },
         {
           q: '“कम”, “मध्यम” और “ज़्यादा” का क्या मतलब है?',
@@ -876,8 +877,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       whatYouOwe: 'जो आप पर बकाया है',
       singleNote:
         'यहाँ सब कुछ एक ही मुद्रा में है: {currency}। इसलिए विनिमय दरों का इस पर असर नहीं पड़ता। अगर आप किसी और मुद्रा में रखी कोई चीज़ जोड़ेंगे, तो यह भी दिखेगा कि आपकी शुद्ध संपत्ति का कितना हिस्सा विनिमय दरों पर निर्भर है।',
-      partialHint: 'कम से कम एक मुद्रा की ताज़ा दर नहीं मिली, इसलिए वह इस जोड़ में शामिल नहीं है।',
+      partialHint: 'इस जोड़ में वे मुद्राएँ शामिल नहीं हैं जिनकी दरें नहीं मिलीं। हिस्से निकालने के लिए हर मुद्रा की दर चाहिए।',
       rateUnavailable: 'दर नहीं मिली',
+      shareUnavailable: 'हिस्सा उपलब्ध नहीं',
       shareUnknown: 'हिस्सा पता नहीं: विनिमय दरें नहीं मिलीं',
       badgeFunctional: 'खर्च की मुद्रा',
       badgeNetDebt: 'शुद्ध देनदारी',
@@ -893,9 +895,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'मध्यम एक्सपोज़र',
       labelLow: 'कम एक्सपोज़र',
       labelUnbanded: 'शुद्ध संपत्ति का हिस्सा नहीं',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
+      ratesNote: 'दूसरी मुद्राओं की रकम आधिकारिक संदर्भ दरों पर बदली जाती है, जो आपके बैंक या ब्रोकर से मिलने वाली दरों से अलग हो सकती हैं।',
       disclaimer:
-        "यह दिखाता है कि आपकी शुद्ध संपत्ति अलग-अलग मुद्राओं में कैसे बँटी है, आधिकारिक विनिमय दरों पर, जो आपके बैंक की दरों से अलग हो सकती हैं। यह आपकी योजनाएँ, आप कहाँ कर चुकाते हैं या आपके लिए कितना जोखिम ठीक है, यह नहीं जानता। यह वित्तीय सलाह नहीं है। अपने हालात के लिए सलाह चाहिए तो किसी लाइसेंस प्राप्त वित्तीय सलाहकार से बात करें।",
+        "ये हिस्से दिखाते हैं कि आज आपकी शुद्ध संपत्ति कहाँ है। इनमें आपकी योजनाओं, आप कहाँ कर चुकाते हैं या आपके लिए कितना जोखिम ठीक है, इसका हिसाब नहीं है।",
     },
     rec: {
       noRate:
@@ -905,9 +907,9 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
       functionalMost:
         'आपकी शुद्ध संपत्ति का {pct}% आपकी खर्च की मुद्रा ({currency}) में है। बाकी {rest}% दूसरी मुद्राओं में है और उनकी विनिमय दरों के साथ घटता-बढ़ता है।',
       functionalMuch:
-        'आपकी शुद्ध संपत्ति का {pct}% आपकी खर्च की मुद्रा ({currency}) में है। बाकी {rest}% दूसरी मुद्राओं में है, यानी आपकी रोज़मर्रा की क्रय शक्ति का एक अच्छा-ख़ासा हिस्सा उनकी विनिमय दरों के साथ घटता-बढ़ता है।',
+        'आपकी शुद्ध संपत्ति का {pct}% आपकी खर्च की मुद्रा ({currency}) में है। बाकी {rest}% दूसरी मुद्राओं में है, इसलिए {currency} में मापी गई आपकी शुद्ध संपत्ति का एक अच्छा-ख़ासा हिस्सा उनकी विनिमय दरों के साथ घटता-बढ़ता है।',
       functionalLittle:
-        'आपकी शुद्ध संपत्ति का सिर्फ़ {pct}% आपकी खर्च की मुद्रा ({currency}) में है। बाकी {rest}% दूसरी मुद्राओं में है, यानी आपकी ज़्यादातर क्रय शक्ति उनकी विनिमय दरों के साथ घटती-बढ़ती है।',
+        'आपकी शुद्ध संपत्ति का {pct}% आपकी खर्च की मुद्रा ({currency}) में है। बाकी {rest}% दूसरी मुद्राओं में है, इसलिए {currency} में मापी गई आपकी शुद्ध संपत्ति का ज़्यादातर हिस्सा उनकी विनिमय दरों के साथ घटता-बढ़ता है।',
       functionalOver:
         'आपकी खर्च की मुद्रा ({currency}) में जो है, वह आपकी शुद्ध संपत्ति का {pct}% है, यानी पूरी शुद्ध संपत्ति से ज़्यादा। यह अंतर दूसरी मुद्राओं में आपकी शुद्ध देनदारी है।',
       functionalDebt:
@@ -963,7 +965,7 @@ export const multiCurrencyNetWorthHi: typeof multiCurrencyNetWorthEn = {
         'CSV अपलोड करने पर आपकी मौजूदा सूची ({current} आइटम) की जगह फ़ाइल की सूची ({pending} आइटम) आ जाएगी। आगे बढ़ें?',
       confirmFew:
         'CSV अपलोड करने पर आपकी मौजूदा सूची ({current} आइटम) की जगह फ़ाइल की सूची ({pending} आइटम) आ जाएगी। आगे बढ़ें?',
-      replace: 'बदल दें',
+      replace: 'पंक्तियाँ बदलें',
       cancel: 'रद्द करें',
     },
     shareModal: {
@@ -1048,7 +1050,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
     explainer: {
       heading: 'Cómo se hace el cálculo',
       intro:
-        'Para cada moneda, la calculadora resta tus pasivos de tus activos y convierte el resultado a la moneda en la que gastas con tipos de cambio al día. Al sumar esas posiciones convertidas obtienes tu patrimonio neto total en una sola moneda. La parte de ese total que corresponde a cada moneda es su concentración:',
+        'Para cada moneda, la calculadora resta tus pasivos de tus activos y convierte el resultado a la moneda en la que gastas con los últimos tipos de cambio oficiales. La suma es tu patrimonio neto. La parte de ese total que corresponde a cada moneda es su concentración:',
       formula:
         'Concentración % = (Neto en la moneda X × Tipo de cambio a la moneda en la que gastas) / Patrimonio neto total × 100',
       items: [
@@ -1065,7 +1067,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           strong: 'Niveles de concentración',
           rest:
-            ' se aplican solo a las monedas en las que no gastas. Menos del 20 % es bajo, del 20 % al 40 % es moderado y más del 40 % es elevado. Estos niveles son la forma en que esta herramienta agrupa las partes: no son un estándar ni una valoración. Describen qué parte del patrimonio neto está en esa moneda, no qué hacer al respecto. La moneda en la que gastas no se clasifica en ningún nivel.',
+            ' se aplican solo a las monedas en las que no gastas. Menos del 20\u00A0% es bajo, del 20\u00A0% al 40\u00A0% es moderado y más del 40\u00A0% es elevado. Estos niveles son la forma en que esta herramienta agrupa las partes: no son un estándar ni una valoración. Describen qué parte del patrimonio neto está en esa moneda, no qué hacer al respecto.',
         },
         {
           strong: "Las deudas y los ahorros en la misma moneda se compensan aquí.",
@@ -1116,7 +1118,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         {
           q: '¿Cuál es la moneda en la que gasto?',
           a:
-            'La moneda en la que gastas es la de tu vida diaria: aquella en la que están tus facturas, tu alquiler y la compra del día a día. Queda fuera de los niveles porque los movimientos del tipo de cambio no cambian directamente lo que compra, a precios locales, el dinero que tienes en la moneda en la que gastas.',
+            'Es la moneda en la que más gastas, aquella en la que están tus facturas, tu alquiler y la compra de alimentos. No se le asigna nivel porque los movimientos del tipo de cambio no cambian directamente lo que compra a precios locales.',
         },
         {
           q: '¿Qué significan «bajo», «moderado» y «elevado»?',
@@ -1324,8 +1326,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       singleNote:
         'Todo lo que hay aquí está en {currency}, así que los tipos de cambio no le afectan. Si añades algo que tengas en otra moneda, también verás qué parte de tu patrimonio neto depende de los tipos de cambio.',
       partialHint:
-        'Faltaba el tipo de cambio actual de al menos una moneda, que queda fuera de este total.',
+        'Este total no incluye las monedas sin tipo de cambio. Para calcular las partes hace falta un tipo para cada moneda.',
       rateUnavailable: 'Tipo no disponible',
+      shareUnavailable: 'Parte no disponible',
       shareUnknown: 'Parte desconocida: sin tipos de cambio',
       badgeFunctional: 'Moneda de gasto',
       badgeNetDebt: 'Deuda neta',
@@ -1341,9 +1344,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'Exposición moderada',
       labelLow: 'Exposición baja',
       labelUnbanded: 'Sin parte del patrimonio neto',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
+      ratesNote: 'Las cantidades en otras monedas se convierten con tipos de referencia oficiales, que pueden diferir de los que te ofrece tu banco o bróker.',
       disclaimer:
-        "Muestra cómo se reparte tu patrimonio neto entre monedas, con tipos de cambio oficiales que pueden diferir de los de tu banco. No conoce tus planes, dónde pagas impuestos ni cuánto riesgo te conviene. No es asesoramiento financiero. Para un asesoramiento personalizado, consulta a un asesor financiero con licencia.",
+        "Las partes muestran dónde está hoy tu patrimonio neto. No tienen en cuenta tus planes, dónde pagas impuestos ni cuánto riesgo te conviene.",
     },
     rec: {
       noRate:
@@ -1353,9 +1356,9 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
       functionalMost:
         'El {pct} % de tu patrimonio neto está en la moneda en la que gastas ({currency}). El {rest} % restante está en otras monedas y varía con sus tipos de cambio.',
       functionalMuch:
-        'El {pct} % de tu patrimonio neto está en la moneda en la que gastas ({currency}). El {rest} % restante está en otras monedas, así que una parte considerable de tu poder adquisitivo diario varía con sus tipos de cambio.',
+        'El {pct}\u00A0% de tu patrimonio neto está en la moneda en la que gastas ({currency}). El {rest}\u00A0% restante está en otras monedas, así que una parte considerable de tu patrimonio neto, medido en {currency}, varía con sus tipos de cambio.',
       functionalLittle:
-        'Solo el {pct} % de tu patrimonio neto está en la moneda en la que gastas ({currency}). El {rest} % restante está en otras monedas, así que la mayor parte de tu poder adquisitivo varía con sus tipos de cambio.',
+        'El {pct}\u00A0% de tu patrimonio neto está en la moneda en la que gastas ({currency}). El {rest}\u00A0% restante está en otras monedas, así que la mayor parte de tu patrimonio neto, medido en {currency}, varía con sus tipos de cambio.',
       functionalOver:
         'Lo que tienes en la moneda en la que gastas ({currency}) equivale al {pct} % de tu patrimonio neto, más que su totalidad. La diferencia es lo que debes, en neto, en otras monedas.',
       functionalDebt:
@@ -1411,7 +1414,7 @@ export const multiCurrencyNetWorthEs: typeof multiCurrencyNetWorthEn = {
         'Al subir un CSV, lo que tienes ahora ({current} elementos) se sustituirá por el contenido del archivo ({pending}). ¿Quieres continuar?',
       confirmFew:
         'Al subir un CSV, lo que tienes ahora ({current} elementos) se sustituirá por el contenido del archivo ({pending}). ¿Quieres continuar?',
-      replace: 'Sustituir',
+      replace: 'Sustituir filas',
       cancel: 'Cancelar',
     },
     shareModal: {
@@ -1503,7 +1506,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
     explainer: {
       heading: 'Jak výpočet funguje',
       intro:
-        'U každé měny kalkulačka odečte vaše závazky od aktiv a výsledek převede do měny vašich výdajů podle aktuálních kurzů. Součet převedených pozic je vaše celkové čisté jmění v jedné měně. Podíl každé měny na tomto celku je vaše koncentrace:',
+        'U\u00A0každé měny kalkulačka odečte závazky od aktiv a\u00A0výsledek převede do měny vašich výdajů podle nejnovějších oficiálních směnných kurzů. Součet je vaše čisté jmění. Podíl každé měny na tomto celku je vaše koncentrace:',
       formula:
         'Koncentrace v % = (Čistá pozice v měně X × Kurz k měně výdajů) / Celkové čisté jmění × 100',
       items: [
@@ -1520,7 +1523,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           strong: 'Pásma koncentrace',
           rest:
-            ' platí jen pro měny jiné než měna výdajů (měny, ve kterých neutrácíte). Pod 20 % je expozice nízká, 20 až 40 % střední a nad 40 % zvýšená. Tato pásma jsou vlastním členěním tohoto nástroje: nejsou standardem ani hodnocením. Popisují, jak velká část čistého jmění připadá na danou měnu, ne co s tím dělat. Měna vašich výdajů nemá žádné pásmo.',
+            ' platí jen pro měny, ve kterých neutrácíte. Pod 20\u00A0% je expozice nízká, 20 až 40\u00A0% střední a\u00A0nad 40\u00A0% zvýšená. Tato pásma jsou vlastním členěním podílů v\u00A0tomto nástroji: nejsou standardem ani hodnocením. Popisují, jak velká část čistého jmění připadá na danou měnu, ne co s\u00A0tím dělat.',
         },
         {
           strong: "Dluhy a úspory ve stejné měně se tu vzájemně vyruší.",
@@ -1571,7 +1574,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         {
           q: 'Co je měna mých výdajů?',
           a:
-            'Měna vašich výdajů je měna, kterou používáte pro většinu výdajů v místě, kde žijete. Jsou v ní uvedené ceny vašich pravidelných plateb, nájmu a nákupů. Do pásem se nezapočítává, protože pohyby kurzů přímo nemění, co si za peníze v měně svých výdajů koupíte za místní ceny.',
+            'Je to měna, ve které hlavně utrácíte a\u00A0ve které jsou ceny vašich účtů, nájmu a\u00A0potravin. Nemá žádné pásmo, protože pohyby kurzů přímo nemění, co si za ni koupíte za místní ceny.',
         },
         {
           q: 'Co znamenají „Nízká“, „Střední“ a „Zvýšená“?',
@@ -1777,8 +1780,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       singleNote:
         'Vše je tu v měně {currency}, takže to směnné kurzy neovlivňují. Pokud přidáte něco v jiné měně, ukáže se tu také, jak velká část čistého jmění závisí na kurzech.',
       partialHint:
-        'U alespoň jedné měny chyběl aktuální kurz, a proto není zahrnutá do tohoto součtu.',
+        'Tento součet nezahrnuje měny s\u00A0chybějícím kurzem. K\u00A0výpočtu podílů je potřeba kurz každé měny.',
       rateUnavailable: 'Kurz chybí',
+      shareUnavailable: 'Podíl není k\u00A0dispozici',
       shareUnknown: 'Podíl neznámý: chybí směnné kurzy',
       badgeFunctional: 'Měna výdajů',
       badgeNetDebt: 'Čistý dluh',
@@ -1794,9 +1798,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'Střední expozice',
       labelLow: 'Nízká expozice',
       labelUnbanded: 'Bez podílu na čistém jmění',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
+      ratesNote: 'Částky v\u00A0jiných měnách se převádějí podle oficiálních referenčních kurzů, které se mohou lišit od kurzů vaší banky nebo brokera.',
       disclaimer:
-        "Ukazuje, jak se vaše čisté jmění dělí mezi měny, při oficiálních kurzech, které se mohou lišit od kurzů vaší banky. Nezná vaše plány, kde platíte daně, ani jaké riziko vám vyhovuje. Není to finanční poradenství. Pro osobní radu se obraťte na finančního poradce s příslušným oprávněním.",
+        "Podíly ukazují, jak je dnes vaše čisté jmění rozložené. Nezohledňují vaše plány, místo, kde platíte daně, ani to, jaké riziko vám vyhovuje.",
     },
     rec: {
       noRate:
@@ -1806,9 +1810,9 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
       functionalMost:
         '{pct} % vašeho čistého jmění je v měně vašich výdajů ({currency}). Zbývajících {rest} % je v jiných měnách a pohybuje se s jejich kurzy.',
       functionalMuch:
-        '{pct} % vašeho čistého jmění je v měně vašich výdajů ({currency}). Zbývajících {rest} % je drženo v jiných měnách, takže se s jejich kurzy pohybuje podstatná část vaší každodenní kupní síly.',
+        '{pct}\u00A0% vašeho čistého jmění je v\u00A0měně vašich výdajů ({currency}). Zbývajících {rest}\u00A0% je v\u00A0jiných měnách, takže se s\u00A0jejich kurzy pohybuje podstatná část vašeho čistého jmění vyjádřeného v\u00A0měně {currency}.',
       functionalLittle:
-        'Jen {pct} % vašeho čistého jmění je v měně vašich výdajů ({currency}). Zbývajících {rest} % je drženo v jiných měnách, takže se s jejich kurzy pohybuje většina vaší kupní síly.',
+        '{pct}\u00A0% vašeho čistého jmění je v\u00A0měně vašich výdajů ({currency}). Zbývajících {rest}\u00A0% je v\u00A0jiných měnách, takže se s\u00A0jejich kurzy pohybuje většina vašeho čistého jmění vyjádřeného v\u00A0měně {currency}.',
       functionalOver:
         'To, co máte v měně vašich výdajů ({currency}), odpovídá {pct} % vašeho čistého jmění, tedy víc než celému. Rozdíl je to, co v jiných měnách po odečtení aktiv dlužíte.',
       functionalDebt:
@@ -1864,7 +1868,7 @@ export const multiCurrencyNetWorthCs: typeof multiCurrencyNetWorthEn = {
         'Nahrání CSV nahradí vašich současných {current} položek obsahem souboru (počet nových položek: {pending}). Pokračovat?',
       confirmFew:
         'Nahrání CSV nahradí vaše současné {current} položky obsahem souboru (počet nových položek: {pending}). Pokračovat?',
-      replace: 'Nahradit',
+      replace: 'Nahradit položky',
       cancel: 'Zrušit',
     },
     shareModal: {
@@ -1942,7 +1946,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
     ],
     explainer: {
       heading: 'हिशेब कसा होतो',
-      intro: 'प्रत्येक चलनासाठी कॅल्क्युलेटर तुमची मालमत्ता आणि देणी (liabilities) यांची निव्वळ रक्कम काढतो, आणि मग चालू विनिमय दरांनी (exchange rates) ती तुमच्या खर्चाच्या चलनात बदलतो. बदललेल्या या सर्व स्थितींची बेरीज म्हणजे एका चलनातील तुमची एकूण निव्वळ संपत्ती. त्या एकूण रकमेतील प्रत्येक चलनाचा हिस्सा म्हणजे त्या चलनातील एकवटलेली गुंतवणूक:',
+      intro: 'प्रत्येक चलनासाठी कॅल्क्युलेटर तुमची मालमत्ता आणि देणी (liabilities) यांची निव्वळ रक्कम काढतो, मग ताज्या अधिकृत विनिमय दरांनी (exchange\u00A0rates) ती तुमच्या खर्चाच्या चलनात बदलतो. यांची बेरीज म्हणजे तुमची निव्वळ संपत्ती. तुमच्या एकूण निव्वळ संपत्तीत प्रत्येक चलनाचा हिस्सा असा मोजला जातो:',
       formula: 'हिस्सा % = (चलन X मधील निव्वळ रक्कम × खर्चाच्या चलनाचा दर) / एकूण निव्वळ संपत्ती × 100',
       items: [
         {
@@ -1955,7 +1959,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           strong: 'हिश्श्याचे पट्टे',
-          rest: ' फक्त खर्चाचे चलन नसलेल्या चलनांना लागू होतात (ज्या चलनांमध्ये तुम्ही खर्च करत नाही). 20% पेक्षा कमी म्हणजे कमी, 20 ते 40% म्हणजे मध्यम, आणि 40% पेक्षा जास्त म्हणजे जास्त. हे पट्टे म्हणजे या साधनाची हिस्से गटांत मांडण्याची स्वतःची पद्धत आहे: ते कोणतेही मानक नाहीत आणि कोणताही निवाडा नाहीत. ते निव्वळ संपत्तीचा किती मोठा हिस्सा त्या चलनात आहे याचे वर्णन करतात, त्याबद्दल काय करावे याचे नाही. तुमच्या खर्चाच्या चलनाला कोणताही पट्टा दिला जात नाही.',
+          rest: ' फक्त तुम्ही खर्च करत नसलेल्या चलनांना लागू होतात. 20%\u00A0पेक्षा कमी म्हणजे कमी, 20-40% म्हणजे मध्यम आणि 40%\u00A0पेक्षा जास्त म्हणजे जास्त. हे पट्टे म्हणजे हिस्से गटांत मांडण्याची या साधनाची स्वतःची पद्धत आहे: ते मानक नाहीत आणि निवाडाही नाहीत. निव्वळ संपत्तीचा किती मोठा हिस्सा त्या चलनात आहे याचे ते वर्णन करतात, त्याबद्दल काय करावे याचे नाही.',
         },
         {
           strong: "एकाच चलनातील कर्ज आणि बचत इथे एकमेकांना रद्द करतात.",
@@ -1997,7 +2001,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
         },
         {
           q: 'माझे खर्चाचे चलन (spending currency) कोणते?',
-          a: 'खर्चाचे चलन म्हणजे ज्या चलनात तुम्ही मुख्यतः खर्च करता आणि जगता ते. तुमची बिले, भाडे आणि किराणा ज्या चलनात मोजले जातात ते हेच. ते पट्ट्यांमधून वगळले जाते, कारण विनिमय दरातील बदलांमुळे तुमच्या खर्चाच्या चलनातील पैशात स्थानिक किमतींना तुम्हाला काय मिळते ते थेट बदलत नाही.',
+          a: 'हे तुम्ही मुख्यतः खर्च करता ते चलन आहे, ज्यात तुमची बिले, भाडे आणि किराणा यांच्या किमती असतात. त्याला कोणताही पट्टा दिला जात नाही, कारण विनिमय दरातील बदलांमुळे स्थानिक किमतींना त्यातून काय विकत घेता येते ते थेट बदलत नाही.',
         },
         {
           q: '“कमी”, “मध्यम” आणि “जास्त” यांचा अर्थ काय?',
@@ -2187,8 +2191,9 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       whatYouOwn: 'तुमच्याकडे काय आहे',
       whatYouOwe: 'तुमची देणी',
       singleNote: 'इथे सगळे {currency} मध्ये आहे, त्यामुळे विनिमय दरांचा त्यावर परिणाम होत नाही. तुम्ही दुसऱ्या चलनातील काही जोडले, तर तुमच्या निव्वळ संपत्तीचा किती भाग विनिमय दरांवर अवलंबून आहे हेही इथे दिसेल.',
-      partialHint: 'किमान एका चलनाचा चालू दर मिळाला नाही, त्यामुळे ते या एकूण रकमेतून वगळले आहे.',
+      partialHint: 'दर उपलब्ध नसलेली चलने या एकूण रकमेत धरलेली नाहीत. हिस्से काढण्यासाठी प्रत्येक चलनाचा दर लागतो.',
       rateUnavailable: 'दर उपलब्ध नाही',
+      shareUnavailable: 'हिस्सा उपलब्ध नाही',
       shareUnknown: 'हिस्सा माहीत नाही: विनिमय दर मिळाले नाहीत',
       badgeFunctional: 'खर्चाचे चलन',
       badgeNetDebt: 'निव्वळ कर्ज',
@@ -2204,15 +2209,15 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       labelModerate: 'मध्यम हिस्सा',
       labelLow: 'कमी हिस्सा',
       labelUnbanded: 'निव्वळ संपत्तीचा हिस्सा नाही',
-      ratesNote: 'Amounts in other currencies are converted at official reference rates, which can differ from the rates your bank or broker gives you.',
-      disclaimer: "तुमची निव्वळ संपत्ती चलनांमध्ये कशी विभागलेली आहे ते हे दाखवते, अधिकृत विनिमय दरांवर, जे तुमच्या बँकेच्या दरांपेक्षा वेगळे असू शकतात. तुमच्या योजना, तुम्ही कर कुठे भरता किंवा तुम्हाला किती जोखीम योग्य आहे, हे याला माहीत नसते. हा आर्थिक सल्ला नाही. वैयक्तिक सल्ल्यासाठी परवानाधारक आर्थिक सल्लागाराशी बोला.",
+      ratesNote: 'इतर चलनांमधील रकमा अधिकृत संदर्भ दरांनी बदलल्या जातात; हे दर तुमची बँक किंवा ब्रोकर देतात त्या दरांपेक्षा वेगळे असू शकतात.',
+      disclaimer: "हिस्से आज तुमची निव्वळ संपत्ती कुठे आहे ते दाखवतात. तुमच्या योजना, तुम्ही कर कुठे भरता किंवा तुम्हाला किती जोखीम योग्य आहे, याचा त्यांत विचार केलेला नाही.",
     },
     rec: {
       noRate: 'या पानावर {currency} च्या तुलनेत {code} चा संदर्भ दर नाही, त्यामुळे हे चलन एकूण रकमेत आणि हिश्श्यांमध्ये धरलेले नाही.',
       functionalHidden: 'हे तुमचे खर्चाचे चलन आहे. त्याच्या हिश्श्याची टक्केवारी या शेअरमध्ये समाविष्ट नाही.',
       functionalMost: 'तुमच्या निव्वळ संपत्तीपैकी {pct}% तुमच्या खर्चाच्या चलनात ({currency}) आहे. उरलेले {rest}% इतर चलनांमध्ये आहे आणि त्यांच्या विनिमय दरांनुसार हलते.',
-      functionalMuch: 'तुमच्या निव्वळ संपत्तीपैकी {pct}% तुमच्या खर्चाच्या चलनात ({currency}) आहे. उरलेले {rest}% इतर चलनांमध्ये आहे, त्यामुळे तुमच्या रोजच्या क्रयशक्तीचा लक्षणीय भाग त्यांच्या विनिमय दरांनुसार हलतो.',
-      functionalLittle: 'तुमच्या निव्वळ संपत्तीपैकी फक्त {pct}% तुमच्या खर्चाच्या चलनात ({currency}) आहे. उरलेले {rest}% इतर चलनांमध्ये आहे, त्यामुळे तुमच्या क्रयशक्तीचा बहुतेक भाग त्यांच्या विनिमय दरांनुसार हलतो.',
+      functionalMuch: 'तुमच्या निव्वळ संपत्तीपैकी {pct}% तुमच्या खर्चाच्या चलनात ({currency}) आहे. उरलेली {rest}% इतर चलनांमध्ये आहे, त्यामुळे {currency}\u00A0मध्ये मोजलेल्या तुमच्या निव्वळ संपत्तीचा लक्षणीय भाग त्या चलनांच्या विनिमय दरांनुसार बदलतो.',
+      functionalLittle: 'तुमच्या निव्वळ संपत्तीपैकी {pct}% तुमच्या खर्चाच्या चलनात ({currency}) आहे. उरलेली {rest}% इतर चलनांमध्ये आहे, त्यामुळे {currency}\u00A0मध्ये मोजलेल्या तुमच्या निव्वळ संपत्तीचा बहुतेक भाग त्या चलनांच्या विनिमय दरांनुसार बदलतो.',
       functionalOver:
         'तुमच्या खर्चाच्या चलनात ({currency}) जे आहे ते तुमच्या निव्वळ संपत्तीच्या {pct}% आहे, म्हणजे संपूर्ण निव्वळ संपत्तीपेक्षा जास्त. हा फरक म्हणजे इतर चलनांमधील तुमचे निव्वळ देणे.',
       functionalDebt:
@@ -2256,7 +2261,7 @@ export const multiCurrencyNetWorthMr: typeof multiCurrencyNetWorthEn = {
       confirmOne: 'CSV अपलोड केल्यावर तुमच्या सध्याच्या {current} नोंदीऐवजी फाइलमधील नोंदी (एकूण {pending}) येतील. पुढे जायचे?',
       confirmMany: 'CSV अपलोड केल्यावर तुमच्या सध्याच्या {current} नोंदींची जागा फाइलमधील {pending} नोंदी घेतील. पुढे जायचे?',
       confirmFew: 'CSV अपलोड केल्यावर तुमच्या सध्याच्या {current} नोंदींची जागा फाइलमधील {pending} नोंदी घेतील. पुढे जायचे?',
-      replace: 'बदला',
+      replace: 'ओळी बदला',
       cancel: 'रद्द करा',
     },
     shareModal: {

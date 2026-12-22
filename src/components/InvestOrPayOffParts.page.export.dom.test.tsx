@@ -1,3 +1,4 @@
+import { checkedScenario } from '../utils/shared/checkedLink.ts';
 /**
  * The invest or pay off calculator as its page mounts it (#790): copying a
  * link, the reset, the spreadsheet and the printed report. Links arriving
@@ -58,7 +59,7 @@ describe('the invest or pay off calculator: copying, starting again and saving',
     typeAndSettle('balance', '4321');
     fireEvent.click(shareButton());
     await turn();
-    assert.equal(copied[1], `${SHARE}#${shared()}`);
+    assert.equal(copied[1], `${SHARE}#${checkedScenario(String(shared()))}`);
     assert.equal(decodeState(new URL(copied[1]).hash)?.balance, 4321);
     assert.deepEqual(events.filter(([name]) => name === 'free_invest_or_pay_off_share_copied'), [['free_invest_or_pay_off_share_copied', undefined], ['free_invest_or_pay_off_share_copied', undefined]]);
     // while a figure is settling, nothing is copied or sent
@@ -77,12 +78,12 @@ describe('the invest or pay off calculator: copying, starting again and saving',
     const view = mount();
     fireEvent.click(shareButton());
     await turn();
-    assert.deepEqual(prompted, [[island.actions.copyPrompt, `${SHARE}#${LINK}`]]);
+    assert.deepEqual(prompted, [[island.actions.copyPrompt, `${SHARE}#${checkedScenario(LINK)}`]]);
     assert.equal(label(), island.actions.copy);
     // The address stays under the buttons, to copy by hand (#711).
     assert.equal(document.querySelector('.lc-shareUrlLabel')?.textContent, island.actions.copyPrompt);
     const field = document.querySelector<HTMLInputElement>('.lc-shareUrlInput');
-    assert.ok(field !== null && field.value === `${SHARE}#${LINK}` && field.readOnly);
+    assert.ok(field !== null && field.value === `${SHARE}#${checkedScenario(LINK)}` && field.readOnly);
     assert.equal(field.getAttribute('aria-label'), island.actions.shareUrlAria);
     assert.equal(field.hasAttribute('value'), false, 'the address is never an attribute');
     // Focus goes to it, so "Copy this link:" points at a box already found.

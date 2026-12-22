@@ -11,7 +11,7 @@
  * Instagram, or as an issue in the repository). The two lists are
  * mapped over the catalog, so fixing a barrier is deleting its key from every
  * catalog and a new one is a new key; nothing here needs to change. The
- * belief "Built for everyone tech keeps forgetting" links here for its proof.
+ * accessibility section on the Beliefs page links here.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LOCALE_META, LOCALES, dict, localizedPath, type Locale } from '../../i18n';
@@ -81,10 +81,10 @@ const breadcrumbSchema = {
         <p>{page.reviewed.limits}</p>
 
         <h2 id="barriers">{page.sections.barriers}</h2>
-        <p>{page.barriers.intro}</p>
+        <p>{page.barriers.intro}{openBarriers.length === 0 && <> {page.barriers.none}</>}</p>
         {openBarriers.length > 0
           ? <ul>{openBarriers.map((line) => <li>{line}</li>)}</ul>
-          : <p>{page.barriers.none}</p>}
+          : null}
 
         <h2 id="report">{page.sections.report}</h2>
         <p>

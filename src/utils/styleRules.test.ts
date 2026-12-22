@@ -157,3 +157,28 @@ describe('the dash rule: emails and the files that send them', () => {
     assert.deepEqual(offenders, [], 'CLAUDE.md, "Style Rules": use a colon, a comma, or reword. A test that needs the character writes it as an escape.');
   });
 });
+
+// Catch idle and hidden controls too. The browser audit checks inheritance
+// through the actual DOM and the background colours in the active theme.
+function errorSurfaces(css: string): string[] {
+  const ink = new Set<string>();
+  const grey = new Set<string>();
+  for (const [, selectors, body] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    for (const selector of selectors.split(',').map((s) => s.trim())) {
+      if (/(?:^|;)\s*color\s*:\s*var\(--color-danger-ink\)/.test(body)) ink.add(selector);
+      if (/(?:^|;)\s*background(?:-color)?\s*:[^;]*var\(--(?:color-border-light|neutral-50|neutral-surface-2-dark|code-bg|color-bg-subtle)\)/.test(body)) grey.add(selector);
+    }
+  }
+  return [...ink].filter((s) => [...grey].some((bg) => s === bg || s.startsWith(bg + ' ')));
+}
+
+it('keeps error text off the second surface (#1021)', () => {
+  const bad = '.row { background: var(--color-border-light); } .row .error { color: var(--color-danger-ink); }';
+  assert.deepEqual(errorSurfaces(bad), ['.row .error']);
+  assert.deepEqual(errorSurfaces(bad.replace('color-border-light', 'color-bg')), []);
+  for (const path of files(join(ROOT, 'src'), /\.(css|astro)$/)) {
+    const source = readFileSync(path, 'utf8');
+    const css = path.endsWith('.css') ? source : [...source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    assert.deepEqual(errorSurfaces(css), [], relative(ROOT, path));
+  }
+});

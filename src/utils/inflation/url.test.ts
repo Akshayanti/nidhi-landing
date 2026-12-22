@@ -74,9 +74,9 @@ describe('decodeState', () => {
     const isKey = new RegExp(`^(?:${STATE_KEY_PATTERN})$`);
     for (const k of ['m', 'c', 'a', 'r', 'y', 'g', 'n', 'f']) assert.ok(isKey.test(k), k);
     for (const k of ['utm_source', 'utm_content', 'q', 'internal']) assert.ok(!isKey.test(k), k);
-    // Exactly the eight letters: any other single letter in an address is not tool state.
-    assert.equal(STATE_KEY_PATTERN, '[mcarygnf]');
-    for (const k of 'bdehijklopqstuvwxz') assert.ok(!isKey.test(k), k);
+    // The eight input keys plus the version and check: any other single letter in an address is not tool state.
+    assert.equal(STATE_KEY_PATTERN, '[mcarygnfvz]');
+    for (const k of 'bdehijklopqstuwx') assert.ok(!isKey.test(k), k);
     assert.equal(SHARED_STATE_GLOBAL, '__nidhiInflationShared');
   });
 });

@@ -32,6 +32,69 @@ const remove = (i: number) => fireEvent.click(one('.lc-cardRemove', cards()[i]))
 const show = (i: number) => fireEvent.click(phoneTabs()[i]);
 const tab = (label: string) => all('[role="tab"]').find((b) => b.textContent?.includes(label)) as HTMLElement;
 
+describe('entering a term and extra payments', () => {
+  it('marks the boxes responsible for a term error and shows the sum in months', () => {
+    mount();
+    const card = cards()[0];
+    const years = box(card, c.termYears);
+    const months = box(card, c.termMonths);
+    type(0, c.termMonths, '');
+    type(0, c.termYears, '101');
+    assert.equal(years.getAttribute('aria-invalid'), 'true');
+    assert.ok(!months.hasAttribute('aria-invalid'));
+    assert.ok(byId(years.getAttribute('aria-describedby'))?.textContent?.includes(fill(island.engine.errors.termMax, { months: 1200 })));
+    type(0, c.termYears, '2.5');
+    assert.ok(one('.lc-error', card).textContent?.includes(c.wholeYears));
+    assert.equal(all('.lc-error', card).length, 1);
+    type(0, c.termYears, '');
+    type(0, c.termMonths, '12.5');
+    assert.ok(one('.lc-error', card).textContent?.includes(island.engine.errors.termWhole));
+    type(0, c.termMonths, '84');
+    assert.ok(card.textContent?.includes(c.totalMonths + ' 84'));
+    type(0, c.termYears, '7');
+    assert.ok(card.textContent?.includes(c.totalMonths + ' 168'));
+    type(0, c.termYears, '100');
+    assert.equal(months.getAttribute('aria-invalid'), 'true');
+    assert.equal(years.getAttribute('aria-invalid'), 'true');
+  });
+
+  it('discards payment Undo on reset even when all other fields are at their defaults', () => {
+    mount();
+    type(0, c.paymentMonth, '2');
+    type(0, c.paymentAmount, '400');
+    fireEvent.click(one('.lc-paymentRow button', cards()[0]));
+    assert.ok(cards()[0].textContent?.includes(c.undoPayment));
+    fireEvent.click(button('lc-reset'));
+    assert.ok(!cards()[0].textContent?.includes(c.undoPayment));
+  });
+
+  it('keeps a removed payment with its offer and discards Undo on replacement', () => {
+    arriveWith(link([offer(0, { lumpSumsEncoded: '2:5000' }), offer(1), offer(2)]));
+    mount();
+    const card = cards()[0];
+    const press = (label: string) => {
+      const match = all('button', card).find((b) => b.textContent?.startsWith(label));
+      assert.ok(match);
+      fireEvent.click(match);
+    };
+    press(c.removePayment);
+    press(c.undoPayment);
+    assert.equal(box(card, c.paymentAmount).value, '5000');
+    press(c.addPayment);
+    assert.equal(all('.lc-paymentRow', card).length, 2);
+    press(c.removePayment);
+    remove(0);
+    assert.ok(!cards()[0].textContent?.includes(c.undoPayment));
+    assert.equal(box(cards()[0], c.paymentAmount).value, '');
+    type(0, c.paymentMonth, '2');
+    type(0, c.paymentAmount, '400');
+    fireEvent.click(one('.lc-paymentRow button', cards()[0]));
+    assert.ok(cards()[0].textContent?.includes(c.undoPayment));
+    fireEvent.click(button('lc-reset'));
+    assert.ok(!cards()[0].textContent?.includes(c.undoPayment));
+  });
+});
+
 describe('the loan comparison: adding and removing offers', () => {
   it('adds offers up to five from either button, showing each one added, then offers no more', () => {
     mount();
@@ -380,7 +443,8 @@ describe('the loan comparison: the notes under a result are said with the result
   it('says an offer\'s note once, after its name and the figures, not while the month is being typed, and nowhere else', () => {
     mount();
     // Month 1200 is past any payoff: the lump sum is never paid, and the card says so.
-    type(0, c.lumps, '1200:100');
+    type(0, c.paymentMonth, '1200');
+    type(0, c.paymentAmount, '100');
     const line = one('.lc-warning', cards()[0]);
     const note = line.textContent ?? '';
     assert.match(note, /month 1200/);
@@ -400,7 +464,8 @@ describe('the loan comparison: the notes under a result are said with the result
     clock.pass(600);
     assert.ok((said() ?? '').endsWith(` North Bank: ${note}`), said() ?? '');
     // The note gone, the result is said without it.
-    type(0, c.lumps, '');
+    type(0, c.paymentMonth, '');
+    type(0, c.paymentAmount, '');
     clock.pass(600);
     assert.equal(times(said() ?? '', 'month 1200'), 0);
     assert.notEqual(said(), '');

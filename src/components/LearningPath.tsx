@@ -146,8 +146,7 @@ interface PostNodeProps extends CardContext {
   onToggleRead: (id: string) => void;
   /**
    * Position of the post in its level's reading order (1-based) and the
-   * level's count, shown as a step number so the order is unambiguous when
-   * posts sit in two columns. Undefined for optional companion posts and
+   * level's count, shown together. Undefined for optional companion posts and
    * off-path lists.
    */
   step?: number;
@@ -357,7 +356,6 @@ export function LevelLessons({ level, posts, ...ctx }: { level: string; posts: P
           </button>
         )}
       </div>
-      <p className="lp-orderHint" style={{ color: LEVEL_TEXT_COLORS[level] }}>{ctx.strings.orderHint}</p>
       <div className="lp-levelPosts" role="list">
         {posts.map((post) => (
           <PostNode

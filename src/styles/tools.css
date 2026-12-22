@@ -962,12 +962,12 @@ legend.lc-fieldLabel--required {
   container-type: normal;
   flex-direction: column;
   align-items: stretch;
-  gap: 2px;
+  gap: var(--space-2);
   font-size: var(--text-small);
   /* A well inside the white card: the page colour, as the share bar uses. */
   background: var(--color-bg);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  padding: var(--space-3) 10px;
 }
 
 .lc-resultListPrimary .lc-resultLabel {
@@ -2677,8 +2677,8 @@ legend.lc-fieldLabel--required {
   container-type: inline-size;
   /* A box of text: the measure plus its padding and edge, never wider. */
   box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-3) + 2px);
-  padding: var(--space-3);
+  max-inline-size: calc(var(--measure) + 2 * var(--space-4) + 2px);
+  padding: var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-light);
   background: var(--color-bg);
@@ -2690,7 +2690,7 @@ legend.lc-fieldLabel--required {
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
 }
 
 .mcnw-riskBadge {
@@ -2712,9 +2712,9 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-riskLabel {
-  font-size: var(--text-small);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-1);
+  margin: 0 0 var(--space-2);
 }
 
 .mcnw-riskRec {
@@ -3017,8 +3017,10 @@ legend.lc-fieldLabel--required {
 .mcs-lasted {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--measure) + 2 * var(--space-4));
   background: var(--color-bg);
   border-radius: var(--radius-sm);
 }
@@ -4006,7 +4008,7 @@ button.mcnw-legendItem {
   border-radius: var(--radius-md);
   background: transparent;
   font: inherit;
-  font-size: var(--text-small);
+  font-size: var(--text-base);
   text-align: left;
   cursor: pointer;
 }
@@ -4647,11 +4649,11 @@ button.mcnw-legendItem:focus-visible {
 .ifc-answer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  /* A box of text: the measure plus its padding, never wider. */
+  gap: var(--space-4);
+  --answer-inset: clamp(var(--space-4), 3vw, var(--space-6));
   box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-4));
-  padding: var(--space-4);
+  max-inline-size: calc(var(--measure) + 2 * var(--answer-inset));
+  padding: var(--answer-inset);
   background: var(--color-bg);
   border-radius: var(--radius-sm);
   min-width: 0;
@@ -4661,7 +4663,7 @@ button.mcnw-legendItem:focus-visible {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: clamp(1.6rem, 3vw + 0.9rem, 2.2rem);
-  line-height: 1.15;
+  line-height: 1.25;
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -4683,8 +4685,22 @@ button.mcnw-legendItem:focus-visible {
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
+/* Each scenario gets a line, even when both fit beside the label. */
+.ifc-bandLabel,
+.ifc-bandItem {
+  display: block;
+}
 .ifc-bandLabel {
-  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.ifc-bandItem + .ifc-bandItem {
+  margin-top: var(--space-1);
+}
+.ifc-answer > :not(.ifc-method) + .ifc-method {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
 }
 /* Each line of the answer is the box its amounts are fitted to (.amt). The
    range's items wrap between their words; each amount in them stays whole. */
@@ -5359,21 +5375,27 @@ button.mcnw-legendItem:focus-visible {
   color: var(--color-deep-blue);
   margin: 0 0 var(--space-2);
 }
-.iop-pathRange {
+.iop-answer .iop-pathRange {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--text-lead);
-  margin-top: var(--space-1, 4px) !important;
+  margin-block: var(--space-2) var(--space-1);
 }
 .iop-pathMiddle {
   color: var(--color-text-secondary);
 }
 .iop-pathFacts {
-  margin: var(--space-2) 0 0;
-  padding-left: var(--space-4);
-  font-size: var(--text-small);
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
+}
+.iop-pathFacts li + li {
+  margin-top: var(--space-2);
+}
+.iop-path .ifc-hint {
+  font-size: var(--text-base);
 }
 .iop-chart {
   margin: 0;
@@ -5716,6 +5738,8 @@ body .toolp-faqQ[class] {
    breaking between two digits (#486). The code and the share keep their fixed
    widths, so rows still line up. */
 button.mcnw-legendItem {
+  /* Fit the amount to the inside of its own row, after button padding. */
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   column-gap: 0;
@@ -5732,6 +5756,8 @@ button.mcnw-legendItem > .mcnw-legendCode {
 button.mcnw-legendItem > .mcnw-legendPct {
   flex: none;
   width: 4.5em;
+  max-width: 100%;
+  font-size: min(1em, 22cqi);
 }
 button.mcnw-legendItem > .mcnw-legendAmount {
   margin-left: auto;
@@ -5860,3 +5886,17 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 .mcnw-funcCurrencyField > .mcnw-fieldHelp {
   contain: inline-size;
 }
+
+/* Loan terms and one-off payments keep their labels above the values when
+   the card is narrow or the reader increases the text size. */
+.lc-entryGroup { margin: 0; border: 0; padding: 0; min-width: 0; }
+.lc-entryGroup legend { padding: 0; font-weight: 600; }
+.lc-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-2);
+}
+.lc-pair > div { min-width: 0; display: flex; flex-direction: column; }
+.lc-pair label { flex: 1; }
+.lc-paymentRow { margin-block: var(--space-3); }
+.lc-entryGroup > button { margin-top: var(--space-2); }

@@ -68,7 +68,7 @@ describe('the answer of the inflation calculator', () => {
       assert.deepEqual(lines(), [['ifc-sentence', BUY_SENTENCE]]);
       assert.deepEqual(text('.ifc-sentence .amt'), ['3%', '€10,000', '10', '€7,440']);
       // At 2%: 10,000 / 1.218994 = 8,203; at 4%: 10,000 / 1.480244 = 6,756.
-      assert.equal(one('.ifc-band').textContent, 'With one point less or more inflation: At 2% a year, about €8,200. At 4% a year, about €6,760.');
+      assert.equal(one('.ifc-band').textContent, 'What if inflation changes by up to one percentage point? At 2% a year, about €8,200. At 4% a year, about €6,760.');
       assert.equal(one('.ifc-bandLabel').textContent, r.bandLabel);
       assert.deepEqual(band(), ['At 2% a year, about €8,200.', ' At 4% a year, about €6,760.']);
       // Two sentences, a plain space between them: nothing hidden from a screen reader.

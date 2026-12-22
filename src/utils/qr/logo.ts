@@ -11,7 +11,7 @@
  * The finder patterns sit in three corners and the format information beside
  * them; a centred square never reaches either.
  */
-import { toSvg } from './encode.ts';
+import { makeMatrix, toSvg, versionOf } from './encode.ts';
 
 /** Share of the code's width the cleared square may take, at most. */
 export const LOGO_MAX_SHARE = 0.27;
@@ -67,4 +67,18 @@ export function toSvgWithLogo(matrix: boolean[][], border = 4, dark = '#000000')
     ICON +
     '</g>';
   return svg.replace('</svg>', `${logo}</svg>`);
+}
+
+/** The studio and printable worksheets use the same print-ready artwork. */
+export function makeStudioQr(url: string, { dark = '#000000', logo = true } = {}) {
+  const level = 'H'; // Leave room for the logo and wear on paper.
+  const border = 4; // Quiet zone on each side, in modules.
+  const matrix = makeMatrix(url, level);
+  return {
+    svg: logo ? toSvgWithLogo(matrix, border, dark) : toSvg(matrix, border, dark),
+    version: versionOf(matrix),
+    level,
+    modules: matrix.length,
+    fullSize: matrix.length + 2 * border,
+  };
 }

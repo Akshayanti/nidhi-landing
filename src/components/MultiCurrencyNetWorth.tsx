@@ -426,6 +426,11 @@ export default function MultiCurrencyNetWorth({
     afterDraw(() => focusRow(index));
   };
 
+  // A file can finish loading after the reader has started a new row.
+  const filledRows = rows.filter((r) => r.name.trim() !== '' || r.value.trim() !== '').length;
+  const hasDraft = useRef(false);
+  useLayoutEffect(() => { hasDraft.current = filledRows > 0; }, [filledRows]);
+
   // ---- CSV upload ----
 
   const handleCsvFile = useCallback(
@@ -465,7 +470,7 @@ export default function MultiCurrencyNetWorth({
           });
         }
         if (parsed.length > 0) {
-          if (rows.some((r) => r.value.trim() !== '')) {
+          if (hasDraft.current) {
             // Existing data: confirm before overwriting.
             setCsvConfirmPending(parsed);
           } else {
@@ -475,7 +480,7 @@ export default function MultiCurrencyNetWorth({
       };
       reader.readAsArrayBuffer(file);
     },
-    [rows, strings.row.asset, strings.row.liability],
+    [strings.row.asset, strings.row.liability],
   );
 
   const applyCsvRows = useCallback((newRows: AssetRow[]) => {
@@ -894,7 +899,7 @@ export default function MultiCurrencyNetWorth({
         {/* CSV confirm dialog */}
         {csvConfirmPending && (
           <CSVConfirmDialog
-            currentCount={filledCount}
+            currentCount={filledRows}
             pendingCount={csvConfirmPending.length}
             strings={strings}
             onConfirm={confirmCsvOverwrite}
@@ -1375,7 +1380,7 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
                   // The spending currency's own rate is 1: what is not known is its share (#922).
                   !pendingRates && <> · <span className="mcnw-riskHidden">{pos.isFunctional ? strings.results.shareUnknown : strings.results.rateUnavailable}</span></>
                 ) : gap === 'all' ? null : hidePct || partial ? (
-                  <> · <span className="mcnw-riskHidden">{strings.results.hidden}</span></>
+                  <> · <span className="mcnw-riskHidden">{hidePct ? strings.results.hidden : strings.results.shareUnavailable}</span></>
                 ) : (
                   // Exposure, named as what it is: with a debt in another currency it can pass 100%.
                   pos.pctOfTotal !== 0 && !noShares && <> · {Math.abs(pos.pctOfTotal) > 999 ? strings.results.overOfNetWorth : format(strings.results.ofNetWorth, { pct: formatPercent(pos.pctOfTotal, functionalCurrency).replace('-', '\u2212') })}</>

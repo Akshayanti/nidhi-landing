@@ -192,6 +192,8 @@
 
 .lp-cardMeta {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: var(--space-2);
 }
@@ -240,10 +242,11 @@
 }
 
 .lp-readToggle {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 2px solid var(--color-control-edge);
+  border: 0;
+  isolation: isolate;
   background: transparent;
   cursor: pointer;
   display: flex;
@@ -256,14 +259,17 @@
   position: relative;
 }
 
-/* 28px to see, 44px to tap. */
+/* The button is 44px. Inset the visible circle inside it. */
 .lp-readToggle::before {
   content: '';
   position: absolute;
-  inset: -10px;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid var(--color-control-edge);
 }
 
-.lp-readToggle:hover {
+.lp-readToggle:hover::before {
   border-color: var(--color-success);
   background: var(--color-border-light);
 }
@@ -271,15 +277,15 @@
 /* The tick takes the surface colour, which flips with the theme: white on
    the light theme's green, dark on the dark theme's lighter green, where a
    white tick was 2:1. */
-.lp-readToggleActive {
+.lp-readToggleActive::before {
   border-color: var(--color-success);
   background: var(--color-success);
-  color: var(--color-bg-white);
 }
+.lp-readToggleActive { color: var(--color-bg-white); }
 
 /* Red is for errors only: taking the tick off again is not one. */
+.lp-readToggleActive:hover::before { background: var(--color-bg-white); }
 .lp-readToggleActive:hover {
-  background: var(--color-bg-white);
   color: var(--color-success);
 }
 
@@ -373,19 +379,8 @@
 
   .lp-levelPage .lp-cardReadingTime { grid-area: time; }
 
-  /* 32px to see, 44px to tap. */
-  .lp-levelPage .lp-readToggle {
-    grid-area: toggle;
-    position: relative;
-    width: 32px;
-    height: 32px;
-  }
-
-  .lp-levelPage .lp-readToggle::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
+  .lp-levelPage .lp-readToggle { grid-area: toggle; }
+  .lp-levelPage .lp-readToggle::before { inset: 6px; }
 
   .lp-levelPage .lp-cardDate,
   .lp-levelPage .lp-cardDesc { display: none; }
@@ -435,11 +430,10 @@
 }
 
 /* Level pages (/blog/<level>/, LevelLessons): the lesson cards without the
-   path rail, which belongs to the tag pages' timeline. Two columns on wide
-   screens, reading order left to right, then down; compact rows on phones
-   ("Level pages on phones" above). */
+   path rail. Keep a single readable column in lesson order. */
 .lp-pathContainer.lp-levelPage {
-  max-width: none;
+  max-width: calc(var(--measure) + 2 * var(--space-5));
+  margin-inline: auto;
   padding-left: 0;
 }
 .lp-levelPage .lp-nodeDotWrapper,
@@ -467,17 +461,6 @@
 .lp-levelPageBar > div {
   height: 100%;
   border-radius: 3px;
-}
-@media (min-width: 1024px) {
-  .lp-levelPage .lp-levelPosts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-  .lp-levelPage .lp-levelPosts .lp-postNode {
-    margin-bottom: 0;
-    align-items: stretch;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-levelPageBar > div { transition: none; }
@@ -523,6 +506,8 @@
 }
 /* Step number on each learning-path card: the reading order within a level. */
 .lp-cardStep {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -536,18 +521,6 @@
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
   background: var(--color-bg-white);
-}
-/* Only needed where posts sit in two columns. */
-.lp-orderHint {
-  display: none;
-  margin: 0 0 var(--space-3);
-  font-size: var(--text-small);
-  font-weight: 600;
-}
-@media (min-width: 1024px) {
-  .lp-levelPage .lp-orderHint {
-    display: block;
-  }
 }
 
 /* ============================================================================
@@ -671,6 +644,11 @@
 
 .finder-progress:empty {
   display: none;
+}
+
+.finder-groupHeading {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-base);
 }
 
 .learn-checks {
@@ -1134,8 +1112,9 @@
 }
 
 @media (forced-colors: active) {
-  :root .lp-readToggleActive,
-  :root .lp-readToggleActive:hover {
+  :root .lp-readToggleActive { forced-color-adjust: none; color: HighlightText; }
+  :root .lp-readToggleActive::before,
+  :root .lp-readToggleActive:hover::before {
     forced-color-adjust: none;
     background: Highlight;
     border-color: Highlight;
@@ -1231,21 +1210,11 @@
   overflow-wrap: anywhere;
 }
 
-/* The breadcrumb back to the lessons: a tap height like the guides' crumbs,
-   24 px everywhere and 44 px on phones. */
+/* Breadcrumbs share the global 44px target, including short translations. */
 .learn-tool .crumbs a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
   vertical-align: middle;
-}
-
-@media (width < 640px) {
-  .learn-tool .crumbs a {
-    min-height: 44px;
-  }
 }
 
 .learn-tool [hidden] {

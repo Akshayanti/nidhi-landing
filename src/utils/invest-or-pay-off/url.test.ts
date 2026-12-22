@@ -108,7 +108,7 @@ describe('each code and each edge (#790)', () => {
   it('the tool’s address, its window property and its key pattern', () => {
     assert.equal(INVEST_OR_PAY_OFF_URL, '/free/invest-or-pay-off/');
     assert.equal(SHARED_STATE_GLOBAL, '__nidhiInvestOrPayOffShared');
-    assert.equal(STATE_KEY_PATTERN, '[cbrpxlnisofth' + 'a]');
+    assert.equal(STATE_KEY_PATTERN, '[cbrpxlnisofthavz]');
   });
 
   it('every return setting and comparison date has its own code, both ways', () => {

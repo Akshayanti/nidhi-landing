@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const {
-  COMMON_GUIDES, FEATURED_GUIDES, GUIDE_MAX_MINUTES,
+  FEATURED_GUIDES, GUIDE_MAX_MINUTES,
   assertGuideLists, assertGuides, guidePath, guideReadingMinutes, guideText, situationPath,
 } = await import('./guides.ts');
 type Guides = Parameters<typeof assertGuides>[0];
@@ -102,7 +102,7 @@ describe('lists of guides kept outside the guides', () => {
     .map((f) => /^slug:\s*["']?([a-z0-9-]+)/m.exec(readFileSync(new URL(`../content/guides/${f}`, import.meta.url), 'utf8'))?.[1])
     .filter((s): s is string => Boolean(s));
 
-  it('the featured and common guides, and every search phrase, name a guide that is written', () => {
+  it('the featured guides and every search phrase name a guide that is written', () => {
     assert.ok(written.length > 0);
     assert.doesNotThrow(() => assertGuideLists(written.map((s) => guide(s)) as unknown as Guides));
   });
@@ -110,7 +110,6 @@ describe('lists of guides kept outside the guides', () => {
   it('a list that names a guide that is gone fails the build', () => {
     const without = written.filter((s) => s !== FEATURED_GUIDES[0]);
     assert.throws(() => assertGuideLists(without.map((s) => guide(s)) as unknown as Guides), /names "[a-z0-9-]+", which is no guide/);
-    assert.equal(COMMON_GUIDES.length, 3);
     assert.equal(FEATURED_GUIDES.length, 3);
   });
 });

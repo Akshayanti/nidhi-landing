@@ -90,7 +90,7 @@ export const STATE_KEYS = ['c', 'b', 'r', 'p', 'x', 'l', 'n', 'i', 's', 'o', 'f'
 export const SHARED_STATE_GLOBAL = '__nidhiInvestOrPayOffShared';
 
 /** Matches one state parameter name, for ToolStateGuard. */
-export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}]`;
+export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}vz]`;
 
 /**
  * Two decimals: what the page's fields carry. Adding zero turns a minus zero

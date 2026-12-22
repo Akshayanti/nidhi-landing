@@ -335,11 +335,10 @@ describe('the engine\'s messages, in the reader\'s language', () => {
     assert.equal(engineErrorKey('Initial fixed period must be a positive number of months.'), undefined);
   });
 
-  it('says how a lump sum is written, in the words of the box: the format as its help names it', () => {
+  it('explains which month to enter without requiring the old link syntax', () => {
     const raw = 'A lump sum needs a whole month from 1 to 1200, written as month:amount. Correct it, or clear the box.';
-    assert.equal(engineError(raw, s), 'A lump sum is written as month:amount, with a whole month from 1 to 1,200. Correct it, or clear the box.');
-    for (const island of [s, es, hi]) assert.ok(engineError(raw, island).includes(island.card.lumpsHelp.format), island.card.lumpsHelp.format);
-    assert.equal(engineError(raw, es), es.engine.errors.lumpMonth);
+    assert.equal(engineError(raw, s), 'Enter a whole month from 1 to 1,200 for each extra payment.');
+    for (const island of [s, es, hi]) assert.equal(engineError(raw, island), island.engine.errors.lumpMonth);
   });
 
   it('names a message by the key of its translation, and a message it does not know by none', () => {

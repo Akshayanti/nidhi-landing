@@ -33,7 +33,8 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { monteCarloSheets } from '../utils/monte-carlo/export.ts';
 import { monteCarloReport } from '../utils/monte-carlo/report.ts';
 import type { Dict } from '../i18n/strings/types.ts';
-import { ErrorLeadContext, ErrorText, heldUntilReady, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { checkedScenario, damagedScenario } from '../utils/shared/checkedLink.ts';
+import { DamagedScenario, useScenarioRestart, useInputPause, ErrorLeadContext, ErrorText, heldUntilReady, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -283,9 +284,15 @@ export default function MonteCarloSimulator({
   // analytics start (see the page file), and leaves it here for us to read.
   // Nothing is published until the shared plan has been read, so the publish
   // below cannot overwrite it with the defaults first.
+  const [broken, setBroken] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     const raw = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
+    if (typeof raw === 'string' && damagedScenario(raw)) {
+      setBroken(raw);
+      setHydrated(true);
+      return;
+    }
     const shared = typeof raw === 'string' ? decodeState(raw) : null;
     setHydrated(true);
     if (!shared) return;
@@ -316,8 +323,8 @@ export default function MonteCarloSimulator({
     if (!hydrated) return;
     // Untouched publishes '' so the other language opens with its own
     // starting currency; anything changed carries as encoded.
-    publishToolState(SHARED_STATE_GLOBAL, publishableForm(form, defaultCurrency));
-  }, [hydrated, form, defaultCurrency]);
+    publishToolState(SHARED_STATE_GLOBAL, broken ?? publishableForm(form, defaultCurrency));
+  }, [hydrated, broken, form, defaultCurrency]);
 
   const errors = formErrors(form);
   const hasErrors = Object.values(errors).some(Boolean);
@@ -373,7 +380,7 @@ export default function MonteCarloSimulator({
     if (waiting) return;
     // publishableForm, not encodeState: an all-default plan in euros encodes
     // to '' and would reopen in rupees on a Hindi link, so it says c=EUR.
-    const state = publishableForm(form, defaultCurrency);
+    const state = checkedScenario(publishableForm(form, defaultCurrency));
     const utm = 'utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=monte_carlo';
     const url = `${window.location.origin}${window.location.pathname}?${utm}${state ? `#${state}` : ''}`;
     const answer = share.start();
@@ -438,6 +445,8 @@ export default function MonteCarloSimulator({
   const toolReady = useToolReady();
   // The example note goes at the first key: the box being typed in stays put (#827).
   const exampleRow = useSteadyAbove<HTMLDivElement>();
+  const { form: restoredForm, restart } = useScenarioRestart(broken, () => setBroken(null));
+  if (broken !== null) return <DamagedScenario words={exportStrings} restart={restart} />;
   return (
     <AmountLocaleContext.Provider value={amountLocale}>
     <ChartWordsContext.Provider value={exportStrings.chart}>
@@ -445,7 +454,7 @@ export default function MonteCarloSimulator({
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
     <div className="mcs-root" data-tool-root {...heldUntilReady(toolReady)}>
-      <form className="mcs-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
+      <form ref={restoredForm} tabIndex={-1} className="mcs-form" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         {/* The example line and Reset share the first row, as in the other tools. */}
         <div className="ifc-formHead" ref={exampleRow}>
           {resetUndo.line ?? <p className="ifc-example">{pristine ? strings.example : ''}</p>}
@@ -711,10 +720,11 @@ function NumberField(props: {
   // The mark that arrived, as against text being typed here.
   const [typed, setTyped] = useState(false);
   const arrived = !typed && props.value === 'NaN';
-  const showError = props.invalid && Boolean(props.error);
+  const pause = useInputPause();
+  const showError = !pause.typing && props.invalid && Boolean(props.error);
   const described = [showError ? errorId : '', props.hint ? hintId : ''].filter(Boolean).join(' ');
   return (
-    <div className="mcs-field">
+    <div className="mcs-field" {...pause.events}>
       <label className="mcs-label" htmlFor={props.id}>{props.label}</label>
       {/* A text box read by the page's language, as in the other tools: a number
           box reads by the browser's own rules, where "50.000" is fifty. */}
@@ -725,7 +735,7 @@ function NumberField(props: {
         autoComplete="off"
         value={props.value}
         onValueChange={(value) => { setTyped(true); props.onChange(value); }}
-        aria-invalid={props.invalid || undefined}
+        aria-invalid={showError || undefined}
         aria-describedby={described || undefined}
       />
       {showError && <span className="ifc-error" id={errorId}><ErrorText>{arrived || tooLongForLink(props.value) ? unreadable : props.error ?? ''}</ErrorText></span>}

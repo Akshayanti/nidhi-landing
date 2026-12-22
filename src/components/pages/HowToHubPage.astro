@@ -14,7 +14,7 @@
  * Finding a guide as the set grows (council, Nov 10 2026): a guide-only search
  * at the top (each language adds its own phrases from howToAliases.ts; what
  * is typed stays in the browser, never in the address, and nothing new is
- * sent), a few common questions, links to each group, and, switched off until
+ * sent), a topic index linking to each group, and, switched off until
  * the council reviews them (src/utils/guideLayers.ts), situation cards,
  * filters, and a preview per group linking to its own page.
  */
@@ -22,7 +22,7 @@ import { jsonForScript } from '../../utils/shared/jsonForScript.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LessonsInEnglish from '../LessonsInEnglish.astro';
 import { getCollection } from 'astro:content';
-import { COMMON_GUIDES, GUIDE_GROUPS, GUIDE_HUB, getGuides, getSituations, guidePath, guideReadingMinutes, situationPath } from '../../utils/guides';
+import { GUIDE_GROUPS, GUIDE_HUB, getGuides, getSituations, guidePath, guideReadingMinutes, situationPath } from '../../utils/guides';
 import { filtersShown, guideFacets, hubGroupView } from '../../utils/guideLayers';
 import { HOW_TO_ALIASES } from '../../i18n/strings/howToAliases';
 import { format } from '../../i18n/format';
@@ -39,8 +39,7 @@ const guides = await getGuides();
 const groups = GUIDE_GROUPS
   .map((id) => ({ id, guides: guides.filter((g) => g.data.group === id) }))
   .filter((grp) => grp.guides.length > 0)
-  .map((grp) => ({ ...grp, view: hubGroupView(grp.guides.length) }));
-const common = COMMON_GUIDES.map((id) => guides.find((g) => g.data.slug === id)).filter((g): g is NonNullable<typeof g> => Boolean(g));
+  .map((grp) => ({ ...grp, anchor: `ht-${grp.id}`, view: hubGroupView(grp.guides.length) }));
 const situations = await getSituations();
 const facets = guideFacets(guides.map((g) => g.data));
 const showFilters = filtersShown(facets);
@@ -133,14 +132,14 @@ const english = locale !== DEFAULT_LOCALE;
           </div>
 
           <div data-ht-browse>
-            {common.length > 0 && (
-              <section class="ht-common" aria-labelledby="ht-common-h">
-                <h2 class="ht-sub" id="ht-common-h">{howTo.commonHeading}</h2>
-                <ul role="list">
-                  {common.map((g) => <li><a href={guidePath(g.data.slug)} hreflang={english ? 'en' : undefined} lang="en">{g.data.title}</a></li>)}
-                </ul>
-              </section>
-            )}
+            <nav class="ht-topics" aria-labelledby="ht-topics-h">
+              <h2 class="ht-sub" id="ht-topics-h">{strings.topics.h1}</h2>
+              <ul role="list">
+                {groups.map((grp) => (
+                  <li><a href={`#${grp.anchor}`}>{howTo.groups[grp.id]}&nbsp;({grp.guides.length})</a></li>
+                ))}
+              </ul>
+            </nav>
 
             {situations.length > 0 && (
               <section class="ht-situations" aria-labelledby="ht-sit-h">
@@ -170,8 +169,8 @@ const english = locale !== DEFAULT_LOCALE;
 
             <div class="ht-groups">
               {groups.map((grp) => (
-                <section class="ht-group" aria-labelledby={`ht-${grp.id}`} data-ht-group={grp.id}>
-                  <h2 class="ht-group-h" id={`ht-${grp.id}`} tabindex="-1">{howTo.groups[grp.id]}</h2>
+                <section class="ht-group" aria-labelledby={grp.anchor} data-ht-group={grp.id}>
+                  <h2 class="ht-group-h" id={grp.anchor} tabindex="-1">{howTo.groups[grp.id]}</h2>
                   <ul class="ht-cards" role="list">
                     {grp.guides.map((g, i) => (
                       <li hidden={i >= grp.view.show ? true : undefined}>
@@ -304,10 +303,11 @@ const english = locale !== DEFAULT_LOCALE;
   .ht-sub { font-size: var(--text-base); color: var(--color-text-primary); margin: var(--space-5) 0 var(--space-2); }
   .ht-lessons { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: var(--space-2); }
   .ht-lessons a { color: var(--color-deep-blue); text-decoration: underline; text-underline-offset: 0.2em; }
-  /* Common questions: plain links, no pills (council, Nov 10 2026). */
-  .ht-common ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
-  @media (max-width: 40rem) { .ht-common ul { grid-template-columns: 1fr; } }
-  .ht-common a { display: flex; align-items: center; min-height: 44px; color: var(--color-deep-blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  /* The links follow the same order as the sections below. */
+  .ht-topics ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+  @media (max-width: 40rem) { .ht-topics ul { grid-template-columns: 1fr; } }
+  .ht-topics a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; color: var(--color-deep-blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  .ht-group-h[id] { scroll-margin-block-start: var(--space-3); }
   .ht-situations { margin-top: var(--space-8); }
   .ht-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
   .ht-filters-k { font-size: var(--text-small); color: var(--color-text-secondary); margin-inline-end: var(--space-1); }
@@ -322,12 +322,7 @@ const english = locale !== DEFAULT_LOCALE;
   .ht { padding: var(--space-8) 0 var(--space-16); }
   .ht-wrap { max-width: var(--layout-index); margin: 0 auto; padding: 0 var(--layout-gutter); }
   .ht-crumbs { margin-bottom: var(--space-4); }
-  /* A breadcrumb link is a target of its own, not a link in a sentence: 24px
-     tall for a pointer, 44px for a thumb (#405). */
-  .ht-crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; min-width: 24px; }
-  @media (width < 640px) {
-    .ht-crumbs a { min-height: 44px; min-width: 44px; justify-content: flex-start; }
-  }
+  .ht-crumbs a { display: inline-flex; align-items: center; }
   /* Brand colour by role (council, Nov 10 2026): blue for the page's headings and
      links; repeated cards stay neutral. */
   .ht-h1 { font-size: var(--title-hub); color: var(--color-deep-blue); letter-spacing: var(--tracking-hub); margin: 0 0 var(--space-3); line-height: var(--leading-tight); }

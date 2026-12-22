@@ -92,7 +92,7 @@ describe('the privacy notice and its changelog', () => {
   };
   const entry = after(now.log, 'export const writtenChangelog: ChangelogEntry[] = [', "\n  { date: 'Jan 2, 2099', iso: '2099-01-02', material: false, summary: 'A test.', details: [] },");
   const changes: Array<[string, Partial<Sources>]> = [
-    ['an English sentence', { catalog: now.catalog.replace('Privacy, honestly', 'Privacy, mostly') }],
+    ['an English sentence', { catalog: now.catalog.replace("title: 'Privacy notice',", "title: 'Privacy, mostly',") }],
     ['a new English sentence', { catalog: after(now.catalog, '\n  privacy: {', "\n    added: 'We now collect more.',") }],
     ['a storage key the notice quotes', { page: after(now.page, '\nconst KEY = {', "\n  added: 'nidhi-new-key',") }],
     ['a sentence taken off the page', { page: now.page.replace('<li>{collect.toolExports}</li>', '') }],
@@ -109,7 +109,7 @@ describe('the privacy notice and its changelog', () => {
   }
 
   it('an entry taken away is no entry', () => {
-    const edited = { ...now, catalog: now.catalog.replace('Privacy, honestly', 'Privacy, mostly') };
+    const edited = { ...now, catalog: now.catalog.replace("title: 'Privacy notice',", "title: 'Privacy, mostly',") };
     assert.equal(noticeProblems({ ...now, log: entry }, edited).length, 1);
   });
 

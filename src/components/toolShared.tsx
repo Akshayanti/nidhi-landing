@@ -19,6 +19,55 @@ import { retype, typedIn, type Typed } from './typedText.ts';
 import { resultGate } from '../utils/shared/settle.ts';
 import { steadyAbove, type Steady } from '../utils/shared/steadyAbove.ts';
 
+export function useScenarioRestart(broken: string | null, clear: () => void) {
+  const form = useRef<HTMLFormElement>(null);
+  const requested = useRef(false);
+  useEffect(() => {
+    if (!requested.current || broken !== null) return;
+    requested.current = false;
+    form.current?.focus();
+  }, [broken]);
+  return { form, restart: () => { requested.current = true; clear(); } };
+}
+
+export function DamagedScenario({ words, restart }: {
+  words: { damagedHeading: string; damagedLink: string; startAgain: string };
+  restart: () => void;
+}) {
+  return (
+    <div data-tool-root className="lc-linkDamaged">
+      <h2>{words.damagedHeading}</h2>
+      <p className="tool-resultReason" role="alert">{words.damagedLink}</p>
+      <button type="button" className="btn btn--outline" onClick={restart}>{words.startAgain}</button>
+    </div>
+  );
+}
+
+/** Only delay the field decoration and message. Invalid input must still
+ * prevent a calculation, export or share on the very first keystroke. */
+export function useInputPause() {
+  const [typing, setTyping] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const finish = () => {
+    clearTimeout(timer.current);
+    setTyping(false);
+  };
+  return {
+    typing,
+    events: {
+      onInputCapture(e: React.FormEvent<HTMLElement>) {
+        const input = e.target as HTMLInputElement;
+        if (input.type !== 'text' || input !== input.ownerDocument.activeElement) return;
+        clearTimeout(timer.current);
+        setTyping(true);
+        timer.current = setTimeout(finish, 600);
+      },
+      onBlurCapture: finish,
+    },
+  };
+}
+
 /** False in the server-rendered page and on the first render; true once the island runs. */
 export function useToolReady(): boolean {
   const [ready, setReady] = useState(false);

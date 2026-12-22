@@ -44,7 +44,7 @@ visual:
 stopHere: "You have a list of where your money is, how soon each amount could be spent and what reaching it would cost, with a total for each stretch of time."
 template:
   title: "Money I can get to, and when"
-  columns: ["Where", "Amount", "How soon", "What it costs to take out"]
+  columns: ["Where", "Amount", "How soon", "Cost to withdraw"]
   rows: 8
 leftToYou: "Whether the amounts within reach are enough, and whether anything should sit somewhere else, is your decision. It usually depends on:"
 dependsOn:

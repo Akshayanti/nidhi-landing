@@ -44,8 +44,8 @@ visual:
     - ["A bill paid later, by arrangement", "to ask", "Unknown until the terms are confirmed", "Has to be agreed; the bill is still due on the new date"]
 stopHere: "You have an approximate price, and the cost that isn't a number, beside each source you could use, and you know which prices you still have to ask for."
 template:
-  title: "What covering a gap would cost"
-  columns: ["Source", "Yearly rate", "Fee", "Interest for the period", "What else it costs"]
+  title: "Cost of covering a shortfall"
+  columns: ["Source", "Yearly rate", "Fee", "Interest for the period", "Other costs"]
   rows: 6
 leftToYou: "Which source to use, and whether to use any, is your decision. It usually depends on:"
 dependsOn:
