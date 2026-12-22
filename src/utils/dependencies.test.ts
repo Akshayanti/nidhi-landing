@@ -74,7 +74,7 @@ const EXPECTED_DEPENDENCIES: Record<string, string> = {
   '@astrojs/react': '^7.1.9',
   '@astrojs/rss': '^4.0.18',
   '@astrojs/sitemap': '^3.7.6',
-  astro: '^7.4.13',
+  astro: '^7.5.2',
   react: '^19.3.1',
   'react-dom': '^19.3.1',
 };
@@ -82,14 +82,14 @@ const EXPECTED_DEPENDENCIES: Record<string, string> = {
 const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // Used by one offline script, the reel script writer
   // (scripts/lib/media/llm-script-writer.mjs). Nothing under src/ imports it.
-  '@anthropic-ai/sdk': '^1.14.0',
+  '@anthropic-ai/sdk': '^1.23.0',
   // Mutation testing (#790): run in CI on every pull request, so pinned
   // exactly, like tsx. Nothing under src/ imports them.
   // Reads the tools' top-level statements to cut the mutation shards
   // (scripts/lib/checks/mutation-shards.mjs, #846), as Stryker reads them.
-  '@babel/parser': '7.29.15',
-  '@stryker-mutator/core': '10.1.1',
-  '@stryker-mutator/tap-runner': '10.1.1',
+  '@babel/parser': '7.29.21',
+  '@stryker-mutator/core': '10.2.0',
+  '@stryker-mutator/tap-runner': '10.2.0',
   // Component tests (*.dom.test.tsx): the five tools mounted in a test
   // browser. Pinned exactly, as test gates.
   '@testing-library/dom': '10.4.2',
@@ -114,7 +114,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   'github-slugger': '^2.0.0',
   // The test browser of the component tests (test/dom.ts). Pinned exactly.
   jsdom: '31.0.1',
-  puppeteer: '^26.0.0',
+  puppeteer: '^26.3.0',
   // Imported by scripts/render-logo-with-url.mjs. It was there only because
   // astro lists it as optional, so an astro update could have removed it.
   sharp: '^0.35.6',
@@ -123,7 +123,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   tsx: '4.23.15',
   // Pinned exactly: `npm run typecheck` gates CI, and a compiler minor can add
   // errors on its own.
-  typescript: '7.0.2',
+  typescript: '7.1.2',
   // Imported by src/utils/lessonRules.test.ts, to read frontmatter the way
   // the content collections do. Astro brings it too.
   yaml: '^2.9.1',
@@ -197,7 +197,7 @@ describe('package.json: dependencies snapshot', () => {
   });
 
   it('overrides exactly the expected packages, each to one exact version', () => {
-    // Stryker 10.1.1, the latest, pins versions of these three that have
+    // Stryker 10.2.0 still needs these three pins for packages with
     // security advisories (moderate, development only: neither reaches the
     // site). Each override forces the patched release, and only inside Stryker's own
     // tree, so a future dependency that pulls these in is not touched. Drop an

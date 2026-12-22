@@ -11,14 +11,14 @@
 // same on every run.
 //
 // The tap runner alone does not give one. It hands `tap.testFiles` to glob
-// (tap-helper.js, findTestyLookingFiles, 10.1.1), and glob looks for several
+// (tap-helper.js, findTestyLookingFiles, 10.2.0), and glob looks for several
 // patterns at once and returns the files as they are found: of 40 listings
 // of this project's 133 test files, 34 were not in the configured order,
 // and no two runs need agree.
 //
 // So this runner is the tap runner with one thing added: after it has listed
 // the files, they are put back in the configured order. Everything after
-// follows from that list (checked in the 10.1.1 source):
+// follows from that list (checked in the 10.2.0 source):
 //
 // - The first test run goes through the list in order (tap-test-runner.js,
 //   run), and records the coverage of each file as it goes.

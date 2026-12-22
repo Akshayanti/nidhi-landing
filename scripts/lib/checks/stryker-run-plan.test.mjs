@@ -60,7 +60,7 @@ describe('the reporter of the run\'s plan', () => {
     });
   });
 
-  it('writes Stryker\'s own text for the incremental file (10.1.1)', () => {
+  it('writes Stryker\'s own text for the incremental file (10.2.0)', () => {
     const helper = readFileSync(join(ROOT, 'node_modules/@stryker-mutator/core/dist/src/reporters/mutation-test-report-helper.js'), 'utf8');
     assert.ok(helper.includes('await this.fs.writeFile(this.options.incrementalFile, JSON.stringify(report, null, 2), \'utf-8\');'));
     // The reporters are told first, then the file is written, and only when the report was made.
