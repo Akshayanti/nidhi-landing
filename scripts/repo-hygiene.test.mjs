@@ -161,6 +161,15 @@ describe('the required checks run on every pull request, in one workflow, in ord
     for (const name of REQUIRED) assert.equal(names.filter((n) => n === name).length, 1, name);
   });
 
+  it('checks worksheet PDFs against the build before a PR can merge', () => {
+    const build = job('build');
+    const steps = build.split(/^      - name: /m);
+    const check = steps.findIndex(step => step.includes('run: node scripts/check-worksheet-pdfs.mjs\n'));
+    const compile = steps.findIndex(step => step.includes('run: npm run build\n'));
+    assert.ok(compile > 0 && check > compile);
+    assert.doesNotMatch(steps[check], /if:|continue-on-error/);
+  });
+
   it('is the only workflow a pull request starts, with no branch or path selection', () => {
     for (const name of readdirSync(join(ROOT, '.github/workflows')).filter((n) => /\.ya?ml$/.test(n))) {
       const triggers = triggersOf(read(join('.github/workflows', name)));
