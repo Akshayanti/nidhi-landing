@@ -3,6 +3,12 @@
 # The project's own agents and what they have learnt are versioned with it.
 !.claude/agents/
 !.claude/agent-memory/
+# Share Codex project settings and reviewers. Keep other local state private.
+.codex/*
+!.codex/config.toml
+!.codex/agents/
+.codex/agents/*
+!.codex/agents/*.toml
 .astro
 node_modules
 dist

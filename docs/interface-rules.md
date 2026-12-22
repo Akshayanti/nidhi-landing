@@ -54,6 +54,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 ## Buttons and things to press
 
 - Everything that can be pressed is at least 44 by 44 px. On a phone under 360 px wide, the theme and language buttons are 36 px wide and 44 px tall: the header has no more room. Links inside a sentence are exempt.
+- A button inside a field may be as small as 24 by 24 px only if it does exactly what pressing the field does (the arrow that opens a pick-list), the field is at least 44 by 44 px, and a press on the rest of the field does the same thing. Field and button are one named control with one tab stop, and it tells a screen reader its state, such as open or closed. A button with its own action, such as Clear, is at least 44 by 44 px.
 - Button text is 1rem. Sides have more padding than top and bottom: 20 px, or 16 px on a narrow screen. Only the main button of a landing page's first screen is larger.
 - One main button for each task.
 - A button says what it does: "Remove", never a cross on its own; "Save changes", never "OK".

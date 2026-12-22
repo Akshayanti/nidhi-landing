@@ -32,6 +32,13 @@ python -m unittest scripts/test_send_newsletter.py scripts/test_newsletter_sende
 
 Requires **Node.js 24 or later**; CI and deploys run the exact version in `.nvmrc` (`nvm use` picks it up). CI runs the Python steps on the exact version in `.python-version` (pyenv picks it up).
 
+### Working with Claude Code or Codex
+
+Start a fresh session in this checkout with `claude` or `codex -m gpt-6.3-astra`. In a trusted checkout, `codex` alone uses the [project default](.codex/config.toml). Keep Git symlinks enabled so [AGENTS.md](AGENTS.md) resolves to [CLAUDE.md](CLAUDE.md). Both tools use the same project rules, reviewer prompts and notes.
+
+- Ask either tool to “Have Jan check the figures in this lesson” or “Ask Stephanie to review this frontend diff for sign-off.”
+- To switch mid-task, ask “Write a handoff for this task”, then stop the first session. Open the other tool in the same worktree and say “Resume from `.claude/handoff.md`.” The note stays local. Uncommitted files and chat history do not travel between clones.
+
 ### Version pins
 
 `package-lock.json` decides what is installed: CI and deploys run `npm ci`, which installs exactly what the lockfile names and fails if `package.json` disagrees with it. So most ranges in `package.json` are carets, and a new version arrives only in a pull request that changes the lockfile. Three things are exact on top of that, because for them even the range is the control: `tsx` (it runs the tests) and `typescript` (a compiler minor can add errors), in the root and in `remotion/`, and the one approved install script below. `src/utils/dependencies.test.ts` holds a snapshot of all of it, so a dependency change, Dependabot's included, fails `npm test` until the snapshot is edited in the same pull request. GitHub Actions are pinned to commit SHAs, Python to the version in `.python-version`, pip to the version in `scripts/requirements-pip.txt` and the Python packages to exact versions in `scripts/requirements.txt`, each file by its hashes.
