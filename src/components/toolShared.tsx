@@ -56,7 +56,9 @@ export function useInputPause() {
   return {
     typing,
     events: {
-      onInputCapture(e: React.FormEvent<HTMLElement>) {
+      // Batch this with the controlled field's change. A render during input
+      // capture can restore the old value before React reads the first key.
+      onInput(e: React.FormEvent<HTMLElement>) {
         const input = e.target as HTMLInputElement;
         if (input.type !== 'text' || input !== input.ownerDocument.activeElement) return;
         clearTimeout(timer.current);

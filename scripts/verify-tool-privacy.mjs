@@ -647,6 +647,9 @@ async function reveal(page, selector, note, where = {}) {
 function boxKey(node, eachOne = true) {
   const name = (box) => {
     const suffix = /^_[^-]*_-(.+)$/.exec(box.id);
+    // A payment's row key changes on remove and undo. The position among
+    // like boxes below still distinguishes every row and every offer.
+    if (suffix && box.closest('.lc-paymentRow')) return suffix[1].replace(/^\d+-/, 'payment-');
     if (suffix) return suffix[1];
     if (box.type === 'range') return box.className;
     const label = box.labels?.[0]?.textContent || box.getAttribute('aria-label') || box.className;

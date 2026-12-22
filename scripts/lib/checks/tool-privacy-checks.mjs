@@ -31,7 +31,8 @@ export const BOXES = {
     { name: 'principal', selector: 'input[id$="-principal"]', value: AMOUNTS[0], all: true },
     { name: 'rate', selector: 'input[id$="-rate"]', value: '7.31', all: true },
     { name: 'term', selector: 'input[id$="-term"]', value: '347', all: true },
-    // The balance chart's Year slider (#950), while the term gives it 29 years:
+    { name: 'term years', selector: 'input[id$="-years"]', value: '17', all: true },
+    // The balance chart's Year slider (#950), while the term gives it 46 years:
     // what it holds must reach analytics no more than a typed month does.
     { name: 'chart year slider', selector: 'input.lc-chartYearSlider', value: '19', steps: 19 },
     // Before the extra payments and lump sums, which pay every offer off early:
@@ -46,7 +47,8 @@ export const BOXES = {
     { name: 'points cost', selector: 'input[id$="-pointsCost"]', value: AMOUNTS[3], all: true },
     { name: 'points reduction', selector: 'input[id$="-pointsReduction"]', value: '1.13', all: true },
     { name: 'extra', selector: 'input[id$="-extra"]', value: AMOUNTS[2], all: true },
-    { name: 'lump sums', selector: 'input[id$="-lumpSums"]', value: `23:${AMOUNTS[4]}`, all: true },
+    { name: 'payment month', selector: '.lc-paymentRow input[id$="-month"]', value: '23', all: true },
+    { name: 'payment amount', selector: '.lc-paymentRow input[id$="-amount"]', value: AMOUNTS[4], all: true },
     { name: 'penalty', selector: 'input[id$="-prepayPct"]', value: '2.71', all: true },
     { name: 'penalty until', selector: 'input[id$="-prepayUntil"]', value: '29', all: true },
     // Before the hybrid rate: a payment is refused beside one. The first offer
@@ -100,7 +102,10 @@ export function expectedLeaks(boxes) {
   });
 }
 
-const PROBES = [...new Set(Object.values(BOXES).flatMap(expectedLeaks))];
+// The loan engine and share links carry the two term fields as one total.
+const loanField = name => Number(BOXES['loan-comparison'].find(box => box.name === name).value);
+const termMonths = 12 * loanField('term years') + loanField('term');
+const PROBES = [...new Set([...Object.values(BOXES).flatMap(expectedLeaks), String(termMonths)])];
 /**
  * The decimal probes. Two decimal places at most: the tools read rates no
  * finer than that (parsePercent, maxDecimals 2). None ends in 0 or 5, the
