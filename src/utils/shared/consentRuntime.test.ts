@@ -36,7 +36,12 @@ interface Page {
   written: string[];
 }
 
+// The old cookie has a fixed migration date. Exercise it on both sides
+// of its anniversary, independent of when this suite runs.
+const TODAY = '2026-12-22';
+
 interface Options {
+  today?: string;
   blockCookies?: boolean;
   cookie?: string;
   /** The page's protocol; by default a local build is http and every other host https. */
@@ -88,12 +93,15 @@ function page(host = 'nidhi.today', opts: Options = {}): Page {
       set_config: (c: Record<string, unknown>) => {
         p.configs.push({ ...c }); // a copy made here, since the script's own objects belong to its context
         // The SDK writes its state out again whenever its settings change.
-        local.setItem('ph_key_posthog', '{"distinct_id":"written by the SDK"}');
+        try { local.setItem('ph_key_posthog', '{"distinct_id":"written by the SDK"}'); } catch { /* full or read-only */ }
       },
       ...(posthog === 'no-reset' ? {} : { reset: (...args: unknown[]) => { p.resets += 1; p.resetArgs.push(args); } }),
     };
   }
-  runClassicScript(SOURCE, { window: p.window, globalThis: p.window });
+  class PageDate extends Date {
+    constructor(value = (opts.today ?? TODAY) + 'T12:00:00Z') { super(value); }
+  }
+  runClassicScript(SOURCE, { window: p.window, globalThis: p.window, Date: PageDate });
   return p;
 }
 
@@ -103,7 +111,7 @@ const DELETE_SHARED = 'nidhi-cookie-consent=; Domain=.nidhi.today; Path=/; Max-A
 
 /** The day `days` ago (or ahead, when negative), as the script writes it. */
 function day(days = 0): string {
-  return new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+  return new Date(Date.parse(TODAY) - days * 86_400_000).toISOString().slice(0, 10);
 }
 
 /** A date exactly `years` years before today, by the calendar. */
@@ -149,7 +157,8 @@ describe('consentRuntime: reading', () => {
   });
 
   it('treats a date it cannot read, or one in the future, as no answer', () => {
-    for (const date of ['yesterday', '2026-1-5', '20261105', day(-2), '2026-11-06T10:00:00Z']) {
+    const recent = day(60).slice(0, 7);
+    for (const date of [`${recent}-00`, `${recent}-32`, '2026-02-30', 'yesterday', '2026-1-5', '20261105', day(-2), '2026-11-06T10:00:00Z']) {
       const p = page();
       p.local.setItem(KEY, 'accepted');
       p.local.setItem(DATE_KEY, date);
@@ -233,11 +242,70 @@ describe('consentRuntime: the cookie once shared with the planner', () => {
     assert.equal(p.window.document.cookie, 'nidhi-cookie-consent=declined', 'though the cookie is still there');
   });
 
+  it('never restores an older yes when cookie deletion fails and the newer answer is invalid', () => {
+    for (const date of [yearsAgo(1), 'unreadable', day(-2)]) {
+      const p = page('nidhi.today', { cookie: 'nidhi-cookie-consent=accepted', blockCookies: true });
+      p.local.setItem(KEY, 'declined');
+      p.local.setItem(DATE_KEY, date);
+      assert.equal(p.window.nidhiConsent.read(), null);
+      assert.equal(p.window.nidhiConsent.apply(), false);
+      assert.equal(p.local.getItem(KEY), null);
+      assert.equal(p.local.getItem(DATE_KEY), date);
+      const next = page('nidhi.today', { cookie: p.window.document.cookie });
+      next.local.setItem(DATE_KEY, date);
+      assert.equal(next.window.nidhiConsent.read(), null);
+      assert.deepEqual(next.local.keys(), [], 'the date goes once the cookie does');
+      p.window.nidhiConsent.save('accepted');
+      assert.equal(p.window.nidhiConsent.read(), 'accepted', 'a new choice replaces the old date');
+      assert.equal(p.local.getItem(DATE_KEY), TODAY);
+    }
+  });
+
+  it('a failed replacement keeps the date that blocks a stale cookie on the next visit', () => {
+    const cookie = 'nidhi-cookie-consent=accepted';
+    for (const failedKey of [KEY, DATE_KEY]) {
+      const p = page('nidhi.today', { cookie, blockCookies: true });
+      p.local.setItem(DATE_KEY, yearsAgo(1));
+      assert.equal(p.window.nidhiConsent.read(), null);
+      const write = p.local.setItem.bind(p.local);
+      p.local.setItem = (k, v) => {
+        if (k === failedKey) throw new Error('QuotaExceededError');
+        write(k, v);
+      };
+      p.window.nidhiConsent.save('declined');
+      assert.equal(p.window.nidhiConsent.apply(), false);
+      assert.equal(p.local.getItem(KEY), null);
+      const marker = p.local.getItem(DATE_KEY);
+      assert.equal(marker, failedKey === DATE_KEY ? yearsAgo(1) : TODAY);
+      const next = page('nidhi.today', { cookie, blockCookies: true });
+      next.local.setItem(DATE_KEY, marker!);
+      assert.equal(next.window.nidhiConsent.read(), null);
+      assert.equal(next.window.nidhiConsent.accepted(), false);
+    }
+  });
+
   it('a shared answer is asked again a year after Nov 6 2026, cookie or not', () => {
-    const p = page('nidhi.today', { cookie: 'nidhi-cookie-consent=accepted' });
-    p.window.nidhiConsent.read();
-    const expected = day() >= '2027-11-06' ? null : 'accepted';
-    assert.equal(p.window.nidhiConsent.read(), expected);
+    for (const today of ['2027-11-05', '2027-11-06', '2027-11-07']) {
+      const expected = today === '2027-11-05' ? 'accepted' : null;
+      const p = page('nidhi.today', { today, cookie: 'nidhi-cookie-consent=accepted' });
+      assert.equal(p.window.nidhiConsent.read(), expected, today);
+      assert.equal(p.window.nidhiConsent.read(), expected, today);
+      assert.deepEqual(p.written, [DELETE_SHARED]);
+    }
+  });
+
+  it('does not revive an undated yes when saving a conflicting no fails', () => {
+    for (const readOnly of [false, true]) {
+      const p = page('nidhi.today', { cookie: 'nidhi-cookie-consent=declined' });
+      p.local.setItem(KEY, 'accepted');
+      p.local.setItem = () => { throw new Error('QuotaExceededError'); };
+      if (readOnly) p.local.removeItem = () => { throw new Error('SecurityError'); };
+      assert.equal(p.window.nidhiConsent.read(), null);
+      assert.equal(p.window.nidhiConsent.apply(), false);
+      p.window.nidhiConsent.save('declined');
+      assert.deepEqual(p.written, readOnly ? [] : [DELETE_SHARED]);
+      assert.equal(p.local.getItem(KEY), readOnly ? 'accepted' : null);
+    }
   });
 
   it('deletes the cookie even where the answer cannot be kept, and then has no answer', () => {
@@ -296,12 +364,52 @@ describe('consentRuntime: saving', () => {
     assert.deepEqual(p.local.keys(), []);
   });
 
-  it('an answer saved without its date is dated on the next visit, never thrown away', () => {
+  it('an older answer with no date is dated on the next visit', () => {
     const p = page();
     p.window.nidhiConsent.save('accepted');
-    p.local.removeItem(DATE_KEY); // as if the second write had failed
+    p.local.removeItem(DATE_KEY);
     assert.equal(p.window.nidhiConsent.read(), 'accepted');
     assert.equal(p.local.getItem(DATE_KEY), day());
+  });
+
+  it('keeps recording off if either write fails or cannot be read back', () => {
+    for (const key of [KEY, DATE_KEY]) {
+      for (const throws of [true, false]) {
+        const p = page();
+        const write = p.local.setItem.bind(p.local);
+        p.local.setItem = (k, v) => {
+          if (k !== key) write(k, v);
+          else if (throws) throw new Error('QuotaExceededError');
+        };
+        p.window.nidhiConsent.save('accepted');
+        assert.equal(p.window.nidhiConsent.read(), null);
+        assert.deepEqual(p.local.keys(), []);
+        p.local.setItem = write;
+        p.window.nidhiConsent.save('accepted');
+        assert.equal(p.window.nidhiConsent.read(), 'accepted');
+      }
+    }
+  });
+
+  it('honours a withdrawal even when storage still reads back a yes', () => {
+    const p = page();
+    p.window.nidhiConsent.save('accepted');
+    assert.equal(p.window.nidhiConsent.apply(), true);
+    p.local.setItem = () => { throw new Error('QuotaExceededError'); };
+    p.local.removeItem = () => { throw new Error('SecurityError'); };
+    p.window.nidhiConsent.save('declined');
+    assert.equal(p.window.nidhiConsent.apply(), false);
+    assert.equal(p.configs.at(-1)?.autocapture, false);
+    assert.equal(p.resets, 1);
+    assert.equal(p.window.nidhiConsent.accepted(), false);
+  });
+
+  it('does not use a legacy yes when it cannot save the date', () => {
+    const p = page();
+    p.local.setItem(KEY, 'accepted');
+    p.local.setItem = () => { throw new Error('QuotaExceededError'); };
+    assert.equal(p.window.nidhiConsent.read(), null);
+    assert.deepEqual(p.local.keys(), []);
   });
 
   it('has nowhere to keep an answer where site data is blocked, so the banner asks again', () => {

@@ -6,7 +6,8 @@
  * under nidhi-cookie-consent, and under nidhi-cookie-consent-date the date
  * used to decide when to ask again (a day, nothing finer). An answer a year
  * old or more, or with a date that cannot be read, counts as no answer: both
- * keys are removed and the banner asks. Where storage is blocked there is
+ * keys are cleared and the banner asks, except that a date alone stays
+ * while an older shared answer could return. Where storage is blocked there is
  * nowhere to keep an answer, so the banner asks again.
  *
  * From Nov 6 to Dec 2026 the answer was in a cookie on .nidhi.today, written
@@ -39,6 +40,7 @@
   var PATTERN = /(?:^|;\s*)nidhi-cookie-consent=(accepted|declined)(?:;|$)/;
   var SHARED_SINCE = '2026-11-06';
   var lastApplied = null;
+  var saveFailed = false;
 
   function storage() {
     try { return root.localStorage; } catch (_) { return null; }
@@ -52,6 +54,8 @@
   function dateState(d) {
     if (d === null || d === undefined || d === '') return 'none';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 'unreadable';
+    var parsed = new Date(d + 'T00:00:00Z');
+    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== d) return 'unreadable';
     var now = today();
     if (d > now) return 'unreadable';
     var askAgain = (Number(d.slice(0, 4)) + 1) + d.slice(4);
@@ -76,12 +80,36 @@
     } catch (_) {}
   }
 
-  function forget(ls) {
+  function forget(ls, keepDate) {
     try { ls.removeItem(KEY); } catch (_) {}
+    if (keepDate) return;
     try { ls.removeItem(DATE_KEY); } catch (_) {}
   }
 
+  // Never let an old yes survive a failed withdrawal. Write the date first
+  // so an interrupted save cannot create a new, undated yes. If even removal
+  // fails, ignore the old answer on this page until a save succeeds.
+  function storeAnswer(ls, choice, date) {
+    saveFailed = true;
+    if (!ls) return false;
+    // Replace the date in place. If that fails, an older shared answer
+    // must not regain priority over a date the browser already holds.
+    forget(ls, true);
+    try {
+      if (ls.getItem(KEY) !== null) return false;
+      ls.setItem(DATE_KEY, date);
+      ls.setItem(KEY, choice);
+      if (ls.getItem(KEY) === choice && ls.getItem(DATE_KEY) === date) {
+        saveFailed = false;
+        return true;
+      }
+    } catch (_) {}
+    forget(ls, onLiveSite() && readCookieChoice());
+    return false;
+  }
+
   function read() {
+    if (saveFailed) return null;
     var ls = storage();
     var shared = onLiveSite() ? readCookieChoice() : null;
     var local = null;
@@ -93,44 +121,37 @@
 
     if (shared) {
       // A dated answer is newer than the cookie: keep it, and only remove the cookie.
-      if (!(local && dateState(date) !== 'none')) {
+      if (dateState(date) === 'none') {
         var moved = local && local !== shared ? 'declined' : shared;
-        var kept = false;
-        if (ls) {
-          try {
-            ls.setItem(KEY, moved);
-            ls.setItem(DATE_KEY, SHARED_SINCE);
-            kept = ls.getItem(KEY) === moved;
-          } catch (_) { kept = false; }
+        var kept = storeAnswer(ls, moved, SHARED_SINCE);
+        if (!kept && local === 'accepted' && shared === 'declined') {
+          // A read-only store may still hold the old yes. Keep the conflicting
+          // no in that case, so the next page cannot revive the yes either.
+          try { if (ls.getItem(KEY) === 'accepted') return null; } catch (_) { return null; }
         }
         local = kept ? moved : null;
-        try { date = kept ? ls.getItem(DATE_KEY) : null; } catch (_) { date = null; }
+        date = SHARED_SINCE;
       }
       deleteSharedCookie();
     }
 
-    if (!local) return null;
     var state = dateState(date);
-    if (state === 'expired' || state === 'unreadable') {
-      forget(ls);
+    if (!local || state === 'expired' || state === 'unreadable') {
+      // If the browser refused to delete an older cookie, do not resurrect
+      // it on the next read. Keep just the existing date until the cookie
+      // is gone or the reader answers again. A date alone never grants consent.
+      if (local || date) forget(ls, date && shared && readCookieChoice());
       return null;
     }
-    if (state === 'none') {
-      try { ls.setItem(DATE_KEY, today()); } catch (_) {}
-    }
+    if (state === 'none' && !storeAnswer(ls, local, today())) return null;
     return local;
   }
 
   function save(choice) {
     if (!isAnswer(choice)) return;
-    var ls = storage();
-    try {
-      if (ls) {
-        ls.setItem(KEY, choice);
-        ls.setItem(DATE_KEY, today());
-      }
-    } catch (_) {}
-    if (onLiveSite() && readCookieChoice()) deleteSharedCookie();
+    var kept = storeAnswer(storage(), choice, today());
+    var shared = onLiveSite() ? readCookieChoice() : null;
+    if (shared && (kept || shared === 'accepted')) deleteSharedCookie();
   }
 
   function forgetStoredAnalyticsId() {

@@ -26,21 +26,30 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 22, 2026',
+    iso: '2026-12-22',
+    material: true,
+    summary: 'Your answer on the cookie banner now covers this site only. It stays in your browser for a year, then the site asks again. The buttons now say “No” and “Yes”.',
+    details: [
+      'Cookie banner: the two buttons now read "No" and "Yes" in place of "No thanks" and "Sure, that\'s fine", so neither answer is worded more warmly than the other. They keep their order, size and weight, and what each one does is unchanged. This notice now names the "Yes" button where it named the old one.',
+      'Cookie banner: the question now speaks of "the site" ("Can the site also record clicks...") in place of "we", and its link to this notice reads "See what the site collects". What it asks for and what a yes or a no does are unchanged.',
+      'Cookie banner: your answer now covers this site only. The sentence saying it also applies in the planner at app.nidhi.today is gone: the planner is not running yet, and when it launches it will ask its own question and keep its own answer. This notice\'s lines on what the planner will collect now refer to the planner\'s own question.',
+      'Where the answer is kept: in this site\'s localStorage, under nidhi-cookie-consent ("accepted" or "declined", as before) and a new key, nidhi-cookie-consent-date, which holds the date used to decide when to ask again (a day, no time). The site sends neither value to us. Once the old cookie is removed, your browser no longer sends the answer with requests.',
+      'The cookie used since November 6, 2026 (nidhi-cookie-consent, for nidhi.today and its subdomains) may still be sent on your next visit. The site then tries to move the answer into localStorage with the date November 6, 2026, the earliest day it could have been given, and delete the cookie. If an older answer kept only in this browser disagrees with the cookie, the no is kept. If you do not come back, the cookie stays in your browser until it expires, a year after you answered. If the browser will not let the site remove an older yes, it keeps a conflicting no in the cookie so the yes cannot take its place. If the cookie cannot be deleted when a newer answer expires or has an invalid date, the site tries to remove that answer and keeps the date until the cookie is gone or you answer again. This stops the old cookie from counting as a new yes.',
+      'How long an answer lasts: a year from its date, then the banner asks again, for a yes and for a no. An invalid or future date makes the banner ask again. An answer given before November 6, 2026, or with cookies blocked, was kept without a date until you cleared your browser data; it now gets the date of your next visit and is asked again a year after that. The site checks that it saved both the answer and its date. If it cannot, it tries to clear the answer and keeps click recording off on that page. A date alone can stay if an older cookie is still present.',
+      'One storage key is new: nidhi-cookie-consent-date. No analytics event or outside request is new or changed.',
+    ],
+  },
+  {
     date: 'Dec 18, 2026',
     iso: '2026-12-18',
     material: true,
-    summary: 'Your answer on the cookie banner now covers this site only and is kept in your browser, not in a cookie shared with the planner\'s address; the banner asks again after a year. The banner asks its question as "the site" and its buttons say "No" and "Yes". The home page uses the reading progress kept in your browser for its main button too, the phone menu links to What\'s changed, and this notice starts with a list of its sections.',
+    summary: 'The home page uses the reading progress kept in your browser for its main button too, the phone menu links to What\'s changed, and this notice starts with a list of its sections.',
     details: [
       'Reading progress (the nidhi-reading-progress key): the home page already reads it to point each learning route at the next lesson you have not read. Its main button now uses it as well: once a lesson is marked as read on this device, the button says "Continue reading" and leads to the learning path. The key still never leaves your browser, and nothing new is stored in it.',
       'New data-attr label on the link to What\'s changed in the phone menu, recorded only if you accept the cookie banner, as before: nav-menu-changes. The phone menu no longer lists the editorial policy twice, so nav-menu-learn-editorial is no longer sent; nav-menu-editorial-policy stays.',
       'This notice now begins with a list of links to its own sections, and the cookie banner\'s link to it is easier to tap. What the notice says is unchanged.',
-      'Cookie banner: the two buttons now read "No" and "Yes" in place of "No thanks" and "Sure, that\'s fine", so neither answer is worded more warmly than the other. They keep their order, size and weight, and what each one does is unchanged. This notice now names the "Yes" button where it named the old one.',
-      'Cookie banner: the question now speaks of "the site" ("Can the site also record clicks...") in place of "we", and its link to this notice reads "See what the site collects". What it asks for and what a yes or a no does are unchanged.',
-      'Cookie banner: your answer now covers this site only. The sentence saying it also applies in the planner at app.nidhi.today is gone: the planner is not running yet, and when it launches it will ask its own question and keep its own answer. This notice\'s lines on what the planner will collect now refer to the planner\'s own question.',
-      'Where the answer is kept: in this site\'s localStorage, under nidhi-cookie-consent ("accepted" or "declined", as before) and a new key, nidhi-cookie-consent-date, which holds the date used to decide when to ask again (a day, no time). Neither is sent anywhere. The site no longer keeps any cookie, so nothing about your answer travels with your requests.',
-      'The cookie used since November 6, 2026 (nidhi-cookie-consent, for nidhi.today and its subdomains) is removed when you next visit nidhi.today: the site tries to move its answer into localStorage with the date November 6, 2026, the earliest day it could have been given, and delete the cookie. If an older answer kept only in this browser disagrees with the cookie, the no is kept. If you do not come back, the cookie stays in your browser until it expires, a year after you answered; nothing reads it.',
-      'How long an answer lasts: a year from its date, then the banner asks again, for a yes and for a no. An answer given before November 6, 2026, or with cookies blocked, was kept without a date until you cleared your browser data; it now gets the date of your next visit and is asked again a year after that. If your browser does not let the site save an answer, the banner asks on each visit.',
-      'One storage key is new: nidhi-cookie-consent-date. No analytics event or outside request is new or changed.',
+      'No analytics event, storage key or outside request is new or changed.',
     ],
   },
   {

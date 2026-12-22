@@ -408,14 +408,14 @@ const EXPECTED_MENTIONS = [
   'utils/shared/cleanUrls.js: location x2',
   'utils/shared/consentPrompt.js: cookie x14',
   'utils/shared/consentPrompt.js: setAttribute x1',
-  'utils/shared/consentRuntime.js: cookie x17',
-  'utils/shared/consentRuntime.js: getItem x4',
+  'utils/shared/consentRuntime.js: cookie x19',
+  'utils/shared/consentRuntime.js: getItem x6',
   'utils/shared/consentRuntime.js: localStorage x5',
   'utils/shared/consentRuntime.js: location x2',
   'utils/shared/consentRuntime.js: posthog x2',
   'utils/shared/consentRuntime.js: removeItem x3',
   'utils/shared/consentRuntime.js: sessionStorage x1',
-  'utils/shared/consentRuntime.js: setItem x5',
+  'utils/shared/consentRuntime.js: setItem x2',
   'utils/shared/exportFile.ts: createElement x1',
   'utils/shared/formReply.js: fetch x1',
   'utils/shared/langSwitch.js: .open( x1',
@@ -454,7 +454,7 @@ const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/
 const EXPECTED_WHOLE_FILES = [
   'components/Analytics.astro: sha256 5843462b9eec0f40',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
-  'utils/shared/consentRuntime.js: sha256 e6e9f9ffacbbfbfd',
+  'utils/shared/consentRuntime.js: sha256 534647616d28d7e3',
 ];
 
 describe('privacy surface: click labels', () => {

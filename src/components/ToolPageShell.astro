@@ -177,11 +177,19 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
   margin: 0 0 var(--space-3);
   text-wrap: balance;
 }
+/* The lead and first fold share the inset of the prose below the tool,
+   even when the reader's text size makes the column fill the screen. */
+.toolp-lead,
+.toolp-uses,
+.toolp-panel {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--measure) + 2 * var(--space-3));
+  padding-inline: var(--space-3);
+}
 .toolp-lead {
   color: var(--color-text-secondary);
   font-size: var(--text-base);
   line-height: 1.6;
-  max-inline-size: var(--measure);
   margin: 0 auto;
   /* Keeps a lone last word off its own line; ignored where unsupported. */
   text-wrap: pretty;
@@ -191,7 +199,6 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 /* Centred with the lead on a laptop, left with it on a phone; the list
    inside reads left-aligned either way. */
 .toolp-uses {
-  max-inline-size: var(--measure);
   margin: var(--space-2) auto 0;
 }
 /* The box keeps one width open and closed, and this fold's chevron follows
@@ -237,10 +244,7 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
    padding of a question box, so prose, questions and answers share one left
    edge and one line length. Fluid below that; no breakpoint. */
 .toolp-panel {
-  box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-3));
   margin: var(--space-8) auto 0;
-  padding-inline: var(--space-3);
   color: var(--color-text-secondary);
   font-size: var(--text-base);
   line-height: 1.6;
@@ -456,9 +460,11 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
     text-align: left;
     margin-bottom: var(--space-5);
   }
-  /* Left with the title: centred, the box sat indented once the screen was wider than its 62ch. */
+  /* On a phone the lead and first fold start at the title’s left edge. */
   .toolp-lead,
   .toolp-uses {
+    padding-inline: 0;
+    max-inline-size: var(--measure);
     margin-left: 0;
   }
   .toolp-uses > .toolp-usesHeading {

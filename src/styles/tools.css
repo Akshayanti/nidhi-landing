@@ -5841,6 +5841,10 @@ button.mcnw-legendItem > .mcnw-legendAmount {
   :where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root) :where(p, li, .ifc-hint, .mcs-hint):not(:where(table *, svg *, figure li, figcaption, .tool-report *, .ifc-headline:not(.iop-headline), .iop-pathRange, .iop-chartRow, .mcnw-exampleNote, .lc-fieldPreview)) {
     max-inline-size: var(--measure);
   }
+  /* A field hint uses smaller type than the paragraph below the form. */
+  .mcs-root span.mcs-hint {
+    max-inline-size: 30rem;
+  }
 }
 /* Notes, though they carry a hint's class: a sentence or more about a result
    or a whole form, not a line or two tied to one control. Body size. The tax
