@@ -26,9 +26,11 @@ describe('a pull request needs a free tools workflow unless it changes only what
   });
 
   for (const own of WORKFLOWS) {
-    it(`${own}: skips one that changes only docs, agent files, other workflows or the two root notes`, () => {
+    it(`${own}: skips one that changes only docs, agent files, other workflows or root notes`, () => {
       assert.equal(needsRun(['docs/plans/PLAYBOOK.md'], own), false);
       assert.equal(needsRun(['docs/i18n/hi-glossary.md', '.claude/agents/x.md', 'README.md', 'CLAUDE.md'], own), false);
+      assert.equal(needsRun(['AGENTS.md', '.codex/config.toml', '.codex/agents/jan.toml'], own), false);
+      assert.equal(needsRun(['AGENTS.md', '.codex/agents/jan.toml', 'src/utils/loan/math.ts'], own), true);
       assert.equal(needsRun(['.github/workflows/deploy.yml', '.github/dependabot.yml'], own), false);
     });
 
@@ -88,7 +90,7 @@ describe('a pull request needs a free tools workflow unless it changes only what
   });
 
   it('does not take a lookalike for a skipped place', () => {
-    for (const path of ['src/docs/notes.md', 'docs.md', 'README.md.bak', 'scripts/README.md', 'docs', '.githubx/a.yml', 'src/CLAUDE.md']) {
+    for (const path of ['src/docs/notes.md', 'docs.md', 'README.md.bak', 'scripts/README.md', 'docs', '.githubx/a.yml', 'src/CLAUDE.md', 'src/AGENTS.md', '.codexx/config.toml']) {
       assert.equal(isInput(path, PRIVACY), true, path);
     }
   });
@@ -161,6 +163,7 @@ describe('nothing the three workflows start reads what they skip', () => {
   it('catches a literal read of each skipped place', () => {
     for (const line of [
       "join(ROOT, 'docs', 'plans')", "readFileSync('docs/plans/PLAYBOOK.md', 'utf8')", "resolve('../../.claude/agents')",
+      "resolve('../../.codex/agents')", "readFileSync('AGENTS.md')",
       'readdirSync(`.github/workflows`)', 'new URL("../CLAUDE.md", import.meta.url)', "readFileSync(join(root, 'README.md'))",
     ]) assert.match(line, call, line);
     for (const line of ["join(ROOT, 'src', 'docs.ts')", "// see docs/color-palette.md", "readFileSync('scripts/README.md.bak')"]) assert.doesNotMatch(line, call, line);

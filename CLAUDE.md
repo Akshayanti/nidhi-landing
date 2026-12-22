@@ -1,5 +1,7 @@
 # Project Directives
 
+Claude Code and Codex share this file. `AGENTS.md` is a relative symlink to `CLAUDE.md`. Edit the target once for both. If the last section, "Decisions Go Through the Three-Model Council", is missing or cut short, read the rest of `CLAUDE.md` from disk before starting work.
+
 ## Privacy Policy is the Source of Truth
 
 Every change that affects privacy must come with an entry in the privacy policy changelog, the `writtenChangelog` array in `src/utils/privacyChangelogEntries.ts`. The notice (`src/components/pages/PrivacyPage.astro`, rendered by the thin routes `src/pages/privacy.astro` and `src/pages/[locale]/privacy.astro`) shows the latest three entries; the complete record is at `/privacy/changelog/`, a page per year (`src/components/pages/PrivacyChangelogPage.astro`). Do not wait for a reminder: this is mandatory. Changes that do not affect privacy get no entry, so the log stays a record of what the site collects and promises, not of everything that ships.
@@ -90,15 +92,23 @@ nidhi is two projects in two repositories. This one is the public site (nidhi.to
 
 ## Agents Live in the Repository
 
-The project's agents are files in `.claude/agents/`, and what they have learnt is in `.claude/agent-memory/`. Both are tracked, so every clone and every worktree has the same agents; the rest of `.claude/` is ignored.
+The reviewers' instructions live in `.claude/agents/` and their public notes in `.claude/agent-memory/`. Claude Code uses the Markdown files directly. The Codex agents in `.codex/agents/` read those same prompts and notes and inherit the Codex session model. Keep the role and review method in the Markdown body. The YAML front matter configures Claude Code.
 
-- **Jan** (`jan-financial-advisor`) checks whether what the site publishes is financially sound: a lesson's claims and figures, a tool's maths, defaults and caveats.
-- **Stephanie** (`Stephanie, THE UX Pro`) reviews pages, tools and forms for usability, accessibility and inclusivity, across languages, themes and screen widths.
+- **Jan** (`jan-financial-advisor` in Claude, `jan` in Codex) checks whether what the site publishes is financially sound: a lesson's claims and figures, a tool's maths, defaults and caveats.
+- **Stephanie** (`Stephanie, THE UX Pro` in Claude, `stephanie` in Codex) reviews pages, tools and forms for usability, accessibility and inclusivity, across languages, themes and screen widths.
 
 1. **This file is the source of the rules.** An agent prompt says who the agent is and how it works, and points here for anything every session must follow. A rule that matters is written here, not only in a prompt.
 2. **A change to an agent goes through a pull request**, like any other file. An agent's name is not changed without moving its memory folder, since memory is kept under the name.
 3. **Agent memory is public with the repository.** Nothing private goes in it: no personal data, no secrets, no planner internals.
 4. **Stephanie signs off every frontend change** (owner, Nov 21, 2026). A pull request that changes what a reader sees or uses (a page, component, layout, style, chart, form, tool's interface, the cookie or consent controls, the type scale or colours) is reviewed by Stephanie, and is not merged, nor set to auto-merge, until she answers SIGN OFF. This is on top of the council, not instead of it. The pull request names her verdict. When another agent built the pull request, the main session runs her review before calling it done. Her blocking findings are fixed in the same pull request; the rest are filed like any other finding.
+5. **Use the shared notes.** Each reviewer reads their `MEMORY.md` and the relevant linked notes before reviewing. In Codex the main session applies verified, durable corrections returned by the reviewer to that same folder and keeps the index current. If a required reviewer is unavailable, report the review as pending.
+
+## Switching Between Claude Code and Codex
+
+The tools share files in a worktree. Each has its own chat history. Keep one session editing a task at a time.
+
+- When asked to hand off a task, leave the work in place and write `.claude/handoff.md` (local and ignored by git). Record the goal, constraints, branch and HEAD, files changed, decisions, checks run and their results, outstanding reviews and the next step. Distinguish the owner's edits from the session's. Keep secrets, personal data and private findings out of the note.
+- When asked to resume, read the note, check `git status --short --branch`, HEAD, staged and unstaged diffs and relevant untracked files. Reconcile any differences before editing. Treat the note as context only. Verify which revision any sign-off covered and repeat affected checks after changes.
 
 ## Automated Visits Use the Internal Address
 
@@ -149,7 +159,7 @@ A layout fix checked at one size leaves the next size broken: the same tools wer
 
 ## The Mutation Cache Stays Narrow
 
-Mutation testing of the free tools is a required check, about 19,000 mutants in 33 shards (`stryker.shards.json`), as many at a time as there are free runners. When a pull request changes a mutation input, each shard tries to restore compatible results from an earlier run of the pull request or of main. With them it tests again only what the marking and safety rules below require; without them it starts fresh. A changed shared fingerprint rules out results saved under another one: the shard starts fresh unless it restores usable results under the fingerprint it asks for. A change only to files the suite does not read (`docs/`, `.claude/`, `README.md`, `CLAUDE.md`, the other workflows) skips the shards. The nightly run and a run started by hand test everything, whatever was restored.
+Mutation testing of the free tools is a required check, about 19,000 mutants in 33 shards (`stryker.shards.json`), as many at a time as there are free runners. When a pull request changes a mutation input, each shard tries to restore compatible results from an earlier run of the pull request or of main. With them it tests again only what the marking and safety rules below require; without them it starts fresh. A changed shared fingerprint rules out results saved under another one: the shard starts fresh unless it restores usable results under the fingerprint it asks for. A change only to files the suite does not read (`docs/`, `.claude/`, `.codex/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, the other workflows) skips the shards. The nightly run and a run started by hand test everything, whatever was restored.
 
 That reuse was broken three ways until Nov 26, 2026 (#903, #904): pass 2 ran again what pass 1 had just run, one changed file outside `src/` started every shard with nothing, and a one-line edit to one tool's strings tested nine tenths of everything again. These rules keep it working. The code is in `scripts/lib/checks/`, each file with its reasons at the top; the rules below say what must stay true, not how it works.
 
@@ -157,7 +167,7 @@ Three fingerprints decide what is reused. A **shared fingerprint** is in every s
 
 **Rules:**
 
-1. **The shared fingerprint stays limited to the machinery.** It is what `isFingerprinted` in `mutation-fingerprint.mjs` says: the tracked files at the root (all but `README.md` and `CLAUDE.md`; the few that are not machinery, such as `LICENSE`, hardly ever change), `test/`, `scripts/lib/checks/`, `scripts/mutation-*.mjs`, `scripts/check-mutation-deps.mjs`, the workflows `tool-mutation.yml`, `tool-suite.yml` and `pr-checks.yml`, and any `package.json` or `tsconfig*.json` among the mutation inputs outside the separate projects (`SEPARATE_PROJECTS`: `remotion/`, `tools/`). Do not add a content folder (`public/`, `emails/`, `remotion/`, the other scripts) to close a dependency gap: a test that reads such a file has it in its own fingerprint, so fix the analysis or let it widen. `mutation-fingerprint.test.mjs` holds the list.
+1. **The shared fingerprint stays limited to the machinery.** It is what `isFingerprinted` in `mutation-fingerprint.mjs` says: the tracked files at the root (all but `README.md`, `CLAUDE.md` and `AGENTS.md`; the few that are not machinery, such as `LICENSE`, hardly ever change), `test/`, `scripts/lib/checks/`, `scripts/mutation-*.mjs`, `scripts/check-mutation-deps.mjs`, the workflows `tool-mutation.yml`, `tool-suite.yml` and `pr-checks.yml`, and any `package.json` or `tsconfig*.json` among the mutation inputs outside the separate projects (`SEPARATE_PROJECTS`: `remotion/`, `tools/`). Do not add a content folder (`public/`, `emails/`, `remotion/`, the other scripts) to close a dependency gap: a test that reads such a file has it in its own fingerprint, so fix the analysis or let it widen. `mutation-fingerprint.test.mjs` holds the list.
 2. **A tool's tests reach that tool's strings only.** In a test file, and in a helper or re-export it goes through, import `loanComparisonEn` from `src/i18n/strings/tools/loanComparison.ts` (and the other languages' objects where the test uses them), never `dict`, `DICTS`, `src/i18n/strings/tools/index.ts` or a whole-language catalog: those hold every tool's strings, so an edit to any tool would mark the test. For a type, write an `import type` declaration: the analysis leaves it out. A type named inside an ordinary import (`import { type X }`) is not left out. The few test files that must reach a module holding every tool's strings are named, each with its reason, in `mutation-catalog-reach.test.mjs`; a new one is added there with its reason, or the test fails.
 3. **A test that runs a tool's code makes its reads easy to follow.** Write each path out (`readFileSync(new URL('../../components/LoanCompare.tsx', import.meta.url))`). The analysis also follows a constant and a path joined from known parts. A path whose start it cannot work out (a name taken from a list, a function's argument), or a file function handed on as a value, ties the whole test file to every tracked file a run can read; a path with a known start and an unknown end ties it to every file under that start. After changing how a test finds or reads files, look at what it now depends on and run the trace (below). Never narrow a dependency the analysis cannot work out just to get more reuse.
 4. **Checks that read the source as text live apart from tests that run mutated code.** A check that walks folders or reads the whole source (a rule checked against every `.astro` file, say) goes in a test file of its own, beside the file whose assertions run the code: `toolPrivacy.test.ts` reads the source, `toolPrivacy.keys.test.ts` runs the encoders. `mutation-wide-tests.test.mjs` checks the dependency graph against two lists in `mutation-wide-tests.mjs`: the test files that depend on everything and reach no mutated code (`READ_THE_SOURCE`), and the ones that still reach it, each with why (`STILL_COSTLY`: none since #907 untied the last three). A new test file that depends on everything fails until it is named in one of the two, with a reason and a review. The guard sees the graph, not what runs: the floors job's count (below) is the check on that.
@@ -217,19 +227,21 @@ The introduction-to-financial-independence lesson is the model: it presents the 
 
 Every decision is approved by all three members of the council before it is accepted:
 
-- **Claude** (Fable).
-- **DeepSeek** via Ollama: `ollama run deepseek-v4.1-flash:1214-cloud --hidethinking < brief.md > out.md` (strip ANSI codes from the output).
-- **Codex**, with the model most relevant to the decision: `codex exec --sandbox read-only --skip-git-repo-check -o out.md "<prompt>" </dev/null` (without `</dev/null` it hangs waiting on stdin).
+- **Claude** (Fable). From Codex, use `claude -p --model fable --tools "" --strict-mcp-config --no-session-persistence < "$round/brief.md" > "$round/claude-response.md"`.
+- **DeepSeek** via Ollama: `ollama run deepseek-v4.1-flash:1214-cloud --hidethinking < "$round/brief.md" > "$round/deepseek-response.md"` (strip ANSI codes from the output).
+- **Codex**, with the model most relevant to the decision (the project default is GPT-6.3 Astra). From Claude, use `codex exec --sandbox read-only --skip-git-repo-check -o "$round/codex-response.md" - < "$round/brief.md"`. Always redirect stdin so the command finishes reading the brief.
+
+The main session takes its own seat once and calls the other two members. Before each round, create a temporary directory with `round=$(mktemp -d)` and write the shared brief to `$round/brief.md`. Include all evidence needed for a tool-free review. Tell each invited member to answer only for its seat and never convene a nested council. Apply the local run limits above. A missing response leaves the decision pending.
 
 **Rules:**
 1. **A decision is accepted only when all three agree.** A 2-to-1 is not agreement, and a change of position without a reason does not count.
 2. **Agreement is reached by argument.** Write a shared brief, give each member every other member's position in each round, and end with a sign-off round where each member answers SIGN OFF or OBJECT, with a new argument for any objection.
 3. **When the council does not agree, the council decides the way forward**: another round with new evidence, splitting the decision into parts that can be agreed separately, a smaller or reversible step, or taking the open question to the user. No single member settles it alone.
-4. **Keep both runs alive.** Run Codex and DeepSeek in the background and check on them every 20 to 30 seconds; a stalled run is restarted, not waited out.
+4. **Keep both runs alive.** Run the other two members in the background and check on them every 20 to 30 seconds; a stalled run is restarted, not waited out.
 5. The council does not override the rest of this file: a decision that conflicts with the privacy policy, or that is the user's to make, still goes to the user.
 6. **No member leads.** Every member's vote is equal, and every member votes on everything. The member running the session writes briefs and compiles answers mechanically (who proposed what, who voted how); it does not draft the design or the answer for the others to critique. Every member checks the compile in the sign-off round.
 7. **Design questions go through three stages** (a page, a section, a format, a layout, a visual):
-   1. **Each member presents 2 to 3 designs on its own**, genuinely different in concept, without seeing anyone else's. Claude writes its designs before reading the others'.
+   1. **Each member presents 2 to 3 designs on its own**, genuinely different in concept, without seeing anyone else's. The main session writes its designs before reading the others'.
    2. **Every member sees all the designs**, picks the best items from each, and proposes 2 to 3 overall designs that combine them.
    3. **The overall designs are finalised into one** by votes on each item, then a sign-off round on the whole. Only the final design goes to the owner, with any choices that are the owner's to make.
-8. **Newer models are looked for on the planner's side** (owner, Dec 16, 2026). The planner session checks regularly whether a better model exists for a council seat or an expert; this project does not run a check of its own. The main session asks it for the result (see "Two Projects" above), and a change the owner approves is made here by pull request: the lines above, and the `model` line of each file in `.claude/agents/`.
+8. **Newer models are looked for on the planner's side** (owner, Dec 16, 2026). The planner session checks regularly whether a better model exists for a council seat or an expert; this project does not run a check of its own. The main session asks it for the result (see "Two Projects" above). Apply owner-approved changes by pull request to the relevant council command, Claude agent front matter or `.codex/config.toml`.

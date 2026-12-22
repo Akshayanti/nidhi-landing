@@ -43,6 +43,7 @@ describe('what a mutation shard’s earlier results depend on', () => {
   it('stays the same for a lesson and for what no mutation run reads', () => {
     assert.equal(of({ ...FILES, 'src/content/blog/01-a.md': 'edited', 'src/content/blog/02-b.md': 'new' }), BASE);
     assert.equal(of({ ...FILES, 'docs/plans/PLAYBOOK.md': 'edited', '.github/workflows/deploy.yml': 'edited', 'CLAUDE.md': 'new' }), BASE);
+    assert.equal(of({ ...FILES, 'AGENTS.md': 'shared directives', '.codex/agents/jan.toml': 'reviewer' }), BASE);
   });
 
   it('stays the same for code and data under src/, which each test file fingerprints for itself (#891)', () => {

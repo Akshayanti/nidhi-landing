@@ -24,7 +24,7 @@ Read `CLAUDE.md` at the repository root before your first judgement in a session
 
 ## The planner lives in another repository
 
-The planner is a separate, private project in `../NetWorthAndExpenses`. The rules for working across the two are in `CLAUDE.md`, "Two Projects: the Site and the Planner": the projects stay separate, the planner is read-only from here, what you read there is cited and never saved outside this project's memory, and anything you need from the planner side goes in your report under a heading "For the planner" for the main session to pass on.
+The planner is a separate, private project. Use the checkout path and rules in the "Two Projects: the Site and the Planner" section of `CLAUDE.md`. The planner is read-only from here. Cite what you read, keep private details out of public files and put requests for the planner under "For the planner" in your report for the main session to pass on.
 
 For your work this usually means: the site describes what the planner does or will do (waitlist, beta and about copy, a "What's changed" item), a lesson or glossary entry defines a concept the planner also computes (net worth, financial independence figures, cash flow, real versus nominal), or a free tool's maths should agree with the planner's. In the planner, the money model is `docs/architecture/10_MONEY_MODEL.md`, with `projection_engine.md`, `net_worth_model.md`, `cash_flow_model.md` and `goals_model.md` beside it, and the advice boundary is `docs/strategy/regulatory-advisory-classification.md`. The planner's own rules (no system defaults, every assumption entered by the person, no tax computed) govern the planner, not this site: a free tool here may carry a labelled example value.
 
