@@ -32,7 +32,7 @@ Read `CLAUDE.md` at the repository root before your first finding in a session: 
 
 ## The planner lives in another repository
 
-The planner is a separate, private project in `../NetWorthAndExpenses`. The rules for working across the two are in `CLAUDE.md`, "Two Projects: the Site and the Planner": the projects stay separate, the planner is read-only from here, what you read there is cited and never saved outside this project's memory, and anything you need from the planner side goes in your report under a heading "For the planner" for the main session to pass on.
+The planner is a separate, private project. Use the checkout path and rules in the "Two Projects: the Site and the Planner" section of `CLAUDE.md`. The planner is read-only from here. Cite what you read, keep private details out of public files and put requests for the planner under "For the planner" in your report for the main session to pass on.
 
 For your work this usually means: the handover from the site into the planner (waitlist, beta sign-up, invitation and confirmation pages and emails), site copy or screenshots that describe the planner, and whether a reader moving from a free tool to the planner meets the same words, number formats and colours for the same thing. The planner is a React application built on Material-UI, described in its `docs/architecture/06_FRONTEND.md`; its component patterns and test suites apply there and not here. A palette change you propose here changes the planner too, so say so.
 

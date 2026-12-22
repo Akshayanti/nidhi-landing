@@ -17,7 +17,7 @@
 // checked by hand before it lands.
 
 /** Prefixes (ending in /) and exact paths none of the three workflows reads. */
-export const NEVER_READ = ['docs/', '.claude/', '.github/', 'README.md', 'CLAUDE.md'];
+export const NEVER_READ = ['docs/', '.claude/', '.codex/', '.github/', 'README.md', 'CLAUDE.md', 'AGENTS.md'];
 
 /**
  * The three workflows, which name the three suites. Each reads one file

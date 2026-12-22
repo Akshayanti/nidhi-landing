@@ -1,0 +1,5 @@
+# The reviewers inherit the session model. Override it for one run with codex -m.
+model = "gpt-6.3-astra"
+
+# AGENTS.md points at the full project directives, already over 32 KiB.
+project_doc_max_bytes = 98304
