@@ -16,6 +16,8 @@ import assert from 'node:assert/strict';
 import {
   DEFAULT_GLOBAL_STATE,
   DEFAULT_VENDORS,
+  EXAMPLE_PRINCIPALS,
+  exampleVendors,
   MAX_VENDORS,
   MIN_VENDORS,
   VENDOR_LABELS,
@@ -41,7 +43,8 @@ import {
   SHARED_STATE_GLOBAL,
   boxNumber,
 } from './url.ts';
-import { parseNumber } from './inputs.ts';
+import { computeFromInput, parseNumber } from './inputs.ts';
+import { CURRENCIES } from './math.ts';
 import { checkOf, openState, pairsOf, sealState } from '../shared/checkedLink.ts';
 import { canonicalNumber } from '../shared/parseLocaleNumber.ts';
 
@@ -76,6 +79,37 @@ describe('vendor count bounds', () => {
 
   it('DEFAULT_VENDORS has exactly MIN_VENDORS entries', () => {
     assert.equal(DEFAULT_VENDORS.length, MIN_VENDORS);
+  });
+});
+
+describe('loan examples by currency', () => {
+  it('covers every currency with equal, fully repayable example loans', () => {
+    assert.deepEqual(Object.keys(EXAMPLE_PRINCIPALS).sort(), CURRENCIES.map((c) => c.code).sort());
+    for (const { code, factor } of CURRENCIES) {
+      const vendors = exampleVendors(code);
+      assert.equal(vendors.length, 2);
+      for (let i = 0; i < MAX_VENDORS; i++) {
+        const v = i < 2 ? vendors[i] : makeAddedVendor(i, code);
+        assert.deepEqual(v, { ...makeDefaultVendor(i), principal: String(EXAMPLE_PRINCIPALS[code]), feeMajor: '0' });
+        const result = computeFromInput(v, code);
+        assert.equal(result.feeMinor, 0);
+        assert.equal(result.schedule.length, 360, code);
+        assert.ok(result.schedule.every((r) => [r.payment, r.interest, r.principal, r.balance].every(Number.isSafeInteger)));
+        assert.equal(result.schedule.at(-1)?.balance, 0);
+        assert.equal(result.schedule.reduce((sum, r) => sum + r.principal, 0), EXAMPLE_PRINCIPALS[code] * factor);
+      }
+      const global = defaultGlobalState(code);
+      assert.equal(isPristineState(vendors, global, code), true);
+      assert.deepEqual(readSharedState(encodeSharedState(vendors, global))?.vendors, vendors);
+    }
+    assert.deepEqual(exampleVendors('QQQ'), DEFAULT_VENDORS);
+  });
+
+  it('keeps omitted legacy fields independent of the fresh example', () => {
+    const legacy = decodeFromQueryString('c=INR');
+    assert.deepEqual(legacy.vendors.map((v) => [v.principal, v.feeMajor]), [['250000', '0'], ['250000', '2500']]);
+    assert.deepEqual(exampleVendors('INR').map((v) => v.principal), ['5000000', '5000000']);
+    assert.equal(isPristineState(DEFAULT_VENDORS, legacy.global, 'INR'), false);
   });
 });
 
@@ -794,7 +828,7 @@ describe('page starting currency and the language switch', () => {
 
   it('treats the untouched comparison in the page currency as pristine', () => {
     assert.equal(isPristineState(fresh(), defaultGlobalState('EUR'), 'EUR'), true);
-    assert.equal(isPristineState(fresh(), defaultGlobalState('INR'), 'INR'), true);
+    assert.equal(isPristineState(exampleVendors('INR'), defaultGlobalState('INR'), 'INR'), true);
   });
 
   it('treats any change, or a currency other than the page one, as not pristine', () => {
@@ -807,7 +841,7 @@ describe('page starting currency and the language switch', () => {
   });
 
   it('publishes nothing while pristine and the share encoding once changed', () => {
-    assert.equal(publishableState(fresh(), defaultGlobalState('INR'), 'INR'), '');
+    assert.equal(publishableState(exampleVendors('INR'), defaultGlobalState('INR'), 'INR'), '');
     // The reader on the Hindi page picked euros: carried as the codec has it,
     // with no c, which reads as EUR on the other side.
     const eur = publishableState(fresh(), defaultGlobalState('EUR'), 'INR');

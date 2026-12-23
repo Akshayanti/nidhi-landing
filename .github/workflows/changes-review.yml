@@ -1,0 +1,34 @@
+name: Monthly review of What's changed
+
+on:
+  schedule:
+    - cron: '23 6 1 * *'
+
+permissions:
+  issues: write
+
+concurrency:
+  group: changes-review
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open one review issue for the month
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          month=$(date -u +%Y-%m)
+          title="Review What's changed for $month"
+          # A rerun must respect a reminder that was already closed.
+          titles=$(gh api --paginate "repos/$GH_REPO/issues?state=all&since=$month-01T00:00:00Z&per_page=100" --jq '.[] | select(.pull_request == null) | .title')
+          if grep -Fxq "$title" <<< "$titles"; then
+            exit 0
+          fi
+          cutoff=$(date -u -d "$month-01 -2 months" +%Y-%m-01)
+          gh issue create --title "$title" --label 'area: i18n-content' --body \
+            "Review the existing items on [What's changed](https://nidhi.today/changes/), including entries before $cutoff. Check the [open items](https://github.com/$GH_REPO/issues?q=is%3Aissue+is%3Aopen), close those that are resolved, then close this reminder."

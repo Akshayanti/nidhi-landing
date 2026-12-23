@@ -46,7 +46,6 @@ const BROAD = {
   'src/components/nav.test.ts': 'the navigation labels, which live in the catalog proper',
   'src/utils/home/startingPoints.test.ts': 'the home page\'s tool cards, in the catalog proper',
   'src/utils/spelling.test.ts': 'the spelling of the English catalog, read whole',
-  'src/utils/changesFeed.test.ts': 'the feed is built by changesFeed.ts, which takes its labels from the catalog as the site does',
 };
 
 const TOOLS = {

@@ -571,8 +571,6 @@ export const cs: Dict = {
     title: 'Co se změnilo',
     intro:
       'Novinky na webu, od nejnovějších. Nové lekce najdete na vzdělávací cestě.',
-    feedTitle: 'Co se změnilo na nidhi',
-    followRss: 'Sledujte tyto změny přes RSS',
     countOne: '{count} změna',
     countFew: '{count} změny',
     countOther: '{count} změn',

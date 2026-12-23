@@ -28,7 +28,7 @@ describe("what's changed", () => {
   });
 
   it('names every item once, with a short permanent id, and never reuses a merged one', () => {
-    // An id is the item's anchor and its address in the feeds; an alias is
+    // An id is the item's anchor. An alias is
     // the id of an item merged into it, still an anchor on the page. All of
     // them must be present, unique together and safe in a URL fragment.
     const names = CHANGES.flatMap((c) => [c.id, ...(c.aliases ?? [])]);

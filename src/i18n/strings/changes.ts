@@ -19,9 +19,8 @@ import type { Locale } from '../config.ts';
 
 export interface ChangeItem {
   /**
-   * A short, permanent name for the change: its anchor on /changes/ and its
-   * address (guid) in the feeds. Set once and never changed or reused, even if
-   * the wording is.
+   * A short, permanent anchor on /changes/. Never change or reuse it,
+   * even when the wording changes.
    */
   id: string;
   /**
@@ -96,6 +95,57 @@ export const CHANGE_DAYS: ChangeDay[] = [
           es: 'Elige «No» o «Sí» para este sitio. «Configuración de cookies» muestra tu respuesta. Tu navegador la conserva un año y después el sitio vuelve a preguntar. El planificador preguntará por separado cuando abra.',
           cs: 'Pro tento web zvolte „Ne“, nebo „Ano“. Vaši odpověď ukazuje „Nastavení cookies“. Prohlížeč ji uchová rok, potom se web zeptá znovu. Plánovač se po spuštění zeptá zvlášť.',
           mr: 'या साइटसाठी “नाही” किंवा “होय” निवडा. “कुकी सेटिंग्ज” मध्ये तुमचे उत्तर दिसते. ब्राउझर ते एक वर्ष जतन करतो, त्यानंतर साइट पुन्हा विचारते. प्लॅनर सुरू झाल्यावर वेगळे विचारले जाईल.',
+        },
+      },
+      {
+        id: 'changes-feed-retired',
+        lead: {
+          en: 'Site updates',
+          hi: 'साइट में बदलाव',
+          es: 'Novedades del sitio',
+          cs: 'Novinky na webu',
+          mr: 'साइटवरील बदल',
+        },
+        text: {
+          en: 'I’ll keep posting updates here. This page no longer has an RSS feed. You can still follow lessons and how-to guides by RSS.',
+          hi: 'साइट पर हुए बदलावों की जानकारी यहीं मिलती रहेगी। इस पेज की RSS फ़ीड अब बंद है। पाठों और गाइडों की RSS फ़ीड अब भी उपलब्ध हैं।',
+          es: 'Seguiré publicando aquí las novedades. Esta página ya no tiene canal RSS. Puedes seguir recibiendo las lecciones y las guías por RSS.',
+          cs: 'Novinky dál najdete tady. Tato stránka už nemá kanál RSS. Lekce a návody můžete přes RSS odebírat dál.',
+          mr: 'साइटवरील बदलांची माहिती इथेच मिळत राहील. या पानाची RSS फीड आता बंद आहे. धडे आणि मार्गदर्शिकांच्या RSS फीड अजूनही उपलब्ध आहेत.',
+        },
+      },
+      {
+        id: 'loan-example-currency',
+        lead: {
+          en: 'Loan examples',
+          hi: 'लोन के उदाहरण',
+          es: 'Ejemplos de préstamos',
+          cs: 'Příklady úvěrů',
+          mr: 'कर्जाची उदाहरणे',
+        },
+        text: {
+          en: 'The loan comparison now shows example amounts for the currency you choose. Changing currency leaves the numbers you enter alone.',
+          hi: 'लोन की तुलना में अब आपकी चुनी हुई मुद्रा के हिसाब से उदाहरण की रकमें दिखती हैं। मुद्रा बदलने पर आपके भरे हुए आँकड़े वही रहते हैं।',
+          es: 'El comparador de préstamos ahora muestra cantidades de ejemplo según la moneda que elijas. Si cambias de moneda, las cifras que has introducido se mantienen.',
+          cs: 'Srovnání úvěrů teď ukazuje příklady s částkami podle zvolené měny. Když měnu změníte, zadaná čísla zůstanou stejná.',
+          mr: 'कर्जांची तुलना करताना आता तुम्ही निवडलेल्या चलनानुसार उदाहरणातील रकमा दिसतात. चलन बदलले तरी तुम्ही भरलेले आकडे तसेच राहतात.',
+        },
+      },
+      {
+        id: 'tools-left-aligned',
+        lead: {
+          en: 'Free tools',
+          hi: 'मुफ़्त टूल',
+          es: 'Herramientas gratuitas',
+          cs: 'Nástroje zdarma',
+          mr: 'मोफत साधने',
+        },
+        text: {
+          en: 'The title, introduction and examples of when to use each tool now line up with the left edge of the calculator.',
+          hi: 'अब हर टूल का शीर्षक, परिचय और उसे कब इस्तेमाल करें इसके उदाहरण कैलकुलेटर के बाएँ किनारे से शुरू होते हैं।',
+          es: 'El título, la introducción y los ejemplos de uso de cada herramienta ahora se alinean con el borde izquierdo de la calculadora.',
+          cs: 'Nadpis, úvod a příklady použití každého nástroje teď začínají u levého okraje kalkulačky.',
+          mr: 'आता प्रत्येक साधनाचे शीर्षक, परिचय आणि ते कधी वापरावे याची उदाहरणे कॅल्क्युलेटरच्या डाव्या कडेपासून सुरू होतात.',
         },
       },
       {
@@ -2809,7 +2859,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
   },
 ];
 
-/** Every item with its day, newest first: what the feeds list, one entry per item. */
+/** Every item with its day, newest first. */
 export const CHANGES: Array<ChangeItem & { date: string }> = CHANGE_DAYS.flatMap((d) =>
   d.items.map((item) => ({ ...item, date: d.date })),
 );

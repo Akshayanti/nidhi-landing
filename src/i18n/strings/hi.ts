@@ -610,8 +610,6 @@ export const hi: Dict = {
     title: 'क्या बदला',
     intro:
       'साइट के बदलाव, सबसे नया सबसे ऊपर। नए पाठ सीखने के रास्ते पर मिलते हैं।',
-    feedTitle: 'nidhi पर क्या बदला',
-    followRss: 'इन बदलावों को RSS से फ़ॉलो करें',
     countOne: '{count} बदलाव',
     countFew: '{count} बदलाव',
     countOther: '{count} बदलाव',

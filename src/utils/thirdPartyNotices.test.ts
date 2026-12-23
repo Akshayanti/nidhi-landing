@@ -49,7 +49,7 @@ const CLIENT_PACKAGES: Record<string, string> = {
 
 /** Packages imported under src/ that run at build time only, each with where. */
 const BUILD_ONLY_PACKAGES: Record<string, string> = {
-  // The RSS endpoints (src/pages/rss.xml.ts, the changes feeds) run in the build.
+  // The RSS endpoints (src/pages/rss.xml.ts, the How-to feed) run in the build.
   '@astrojs/rss': 'feeds are written at build time',
   // Types and build-time helpers.
   astro: 'the framework; its own notice is in the file for the runtime it ships',

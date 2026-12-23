@@ -227,6 +227,22 @@ export function makeDefaultVendor(index: number): VendorInput {
   };
 }
 
+// Illustrative loan amounts in major units. These are round examples, not
+// exchange rates or estimates of the typical loan in a particular market.
+// Keep them separate from the templates used to decode old shared links.
+export const EXAMPLE_PRINCIPALS: Readonly<Record<string, number>> = {
+  AOA: 50_000_000, AUD: 500_000, BDT: 5_000_000, BRL: 500_000,
+  CAD: 500_000, CDF: 100_000_000, CHF: 500_000, CNY: 1_000_000,
+  CZK: 5_000_000, DKK: 2_000_000, EUR: 250_000, GBP: 250_000,
+  HKD: 3_000_000, HUF: 50_000_000, IDR: 1_000_000_000, INR: 5_000_000,
+  ISK: 50_000_000, JPY: 30_000_000, KES: 5_000_000, KRW: 300_000_000,
+  MXN: 2_000_000, MYR: 500_000, MZN: 5_000_000, NOK: 3_000_000,
+  NZD: 500_000, PHP: 3_000_000, PLN: 500_000, RON: 500_000,
+  SEK: 3_000_000, SGD: 500_000, THB: 3_000_000, TRY: 3_000_000,
+  TZS: 100_000_000, UGX: 100_000_000, USD: 250_000, XAF: 50_000_000,
+  XOF: 50_000_000, ZAR: 1_000_000,
+};
+
 /**
  * The vendor the "Add" button creates: the slot's starting amount, rate and
  * term, with every optional box empty. A fee sitting in a folded row would
@@ -235,8 +251,9 @@ export function makeDefaultVendor(index: number): VendorInput {
  * equals its slot's template, so older links depend on them. The page's
  * starting example is made the same way.
  */
-export function makeAddedVendor(index: number): VendorInput {
-  return { ...makeDefaultVendor(index), feeMajor: '0', extraMonthly: '0', ...ADVANCED_DEFAULTS };
+export function makeAddedVendor(index: number, currency: string = DEFAULT_CURRENCY): VendorInput {
+  const principal = String(EXAMPLE_PRINCIPALS[currency] ?? EXAMPLE_PRINCIPALS[DEFAULT_CURRENCY]);
+  return { ...makeDefaultVendor(index), principal, feeMajor: '0' };
 }
 
 /**
@@ -245,10 +262,11 @@ export function makeAddedVendor(index: number): VendorInput {
  * A share link is still read against `makeDefaultVendor`, so links made
  * before this keep the fee they were made with.
  */
-export const DEFAULT_VENDORS: VendorInput[] = Array.from(
-  { length: MIN_VENDORS },
-  (_, i) => makeAddedVendor(i),
-);
+export function exampleVendors(currency: string): VendorInput[] {
+  return Array.from({ length: MIN_VENDORS }, (_, i) => makeAddedVendor(i, currency));
+}
+
+export const DEFAULT_VENDORS = exampleVendors(DEFAULT_CURRENCY);
 
 export const DEFAULT_GLOBAL_STATE: GlobalState = {
   currency: DEFAULT_CURRENCY,
@@ -585,7 +603,7 @@ export function isPristineState(vendors: VendorInput[], global: GlobalState, pag
   return (
     global.currency === pageCurrency &&
     encodeToQueryString(vendors, { ...global, currency: DEFAULT_CURRENCY }) ===
-      encodeToQueryString(DEFAULT_VENDORS, DEFAULT_GLOBAL_STATE)
+      encodeToQueryString(exampleVendors(pageCurrency), DEFAULT_GLOBAL_STATE)
   );
 }
 

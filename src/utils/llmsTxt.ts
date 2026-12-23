@@ -115,7 +115,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     '',
     '## Feeds',
     `- [Lessons](${site}/rss.xml): every published lesson, newest first.`,
-    `- [What's changed](${site}/changes/rss.xml): changes to the site, newest first.`,
+    `- [How-to guides](${site}/how-to/rss.xml): every published guide, newest first.`,
     '',
   );
   return out.join('\n');

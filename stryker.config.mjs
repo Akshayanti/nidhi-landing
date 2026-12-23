@@ -107,6 +107,10 @@ export default {
     nodeArgs: ['--import', './test/mutationMemoryGuard.mjs', '--import', 'tsx', '--test-reporter=tap'],
     forceBail: true,
   },
+  // On a slow CI runner the initial suite took 299s, with another pass
+  // timing out at 300s (#1071). This limit only covers the baseline run.
+  // Each mutant still has its own unchanged timeout.
+  dryRunTimeoutMinutes: 10,
   coverageAnalysis: 'perTest',
   mutate,
   concurrency: Number(process.env.STRYKER_CONCURRENCY ?? 4),

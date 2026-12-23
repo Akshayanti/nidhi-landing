@@ -13,12 +13,13 @@
  */
 import {
   island, events, eventNames, published, arriveWith, cameFrom, mount, offer, link, oldLink, cards, currencySelect, has, box, c,
-  splitFollows, rowAmount, addressUntouched, one, all, page, type, shared, clipboard, shareButton, copied,
+  chooseCurrency, splitFollows, rowAmount, addressUntouched, one, all, page, type, shared, clipboard, shareButton, copied,
 } from '../../test/loanCompare.page.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { renderToString } from 'react-dom/server';
 import { act, fireEvent } from '@testing-library/react';
+import { DEFAULT_VENDORS, readSharedState } from '../utils/loan/url.ts';
 import { amountLength } from '../utils/shared/amountUnits.ts';
 import { checkOf, openState, pairsOf } from '../utils/shared/checkedLink.ts';
 
@@ -48,6 +49,25 @@ describe('the loan comparison: a shared link arriving', () => {
     assert.deepEqual(published, ['']);
     assert.deepEqual(events, []);
     assert.ok(addressUntouched());
+  });
+
+  it('does not replace shared figures even when they match the starting example', () => {
+    arriveWith(link(DEFAULT_VENDORS));
+    mount();
+    assert.ok(shared());
+    chooseCurrency('JPY');
+    const carried = readSharedState(shared() as string);
+    assert.equal(carried?.global.currency, 'JPY');
+    assert.deepEqual(carried?.vendors, DEFAULT_VENDORS);
+    assert.equal(has('.lc-example'), false);
+  });
+
+  it('carries the chosen currency and both example amounts across languages', () => {
+    mount();
+    chooseCurrency('JPY');
+    const carried = readSharedState(shared() as string);
+    assert.equal(carried?.global.currency, 'JPY');
+    assert.deepEqual(carried?.vendors.map((v) => v.principal), ['30000000', '30000000']);
   });
 
   it('opens a link as it was sent, says so once with where it came from, and keeps it for the switch', () => {
@@ -227,7 +247,7 @@ describe('the loan comparison: a link that did not arrive whole (issue 820)', ()
     act(() => { fireEvent.click(startButton()); });
 
     assert.ok(notice() === null);
-    assert.equal(cards().length, 2);
+    assert.deepEqual(cards().map((card) => box(card, c.principal).value), ['5000000', '5000000']);
     assert.equal(currencySelect().value, 'INR');
     assert.deepEqual(cards().map((card) => box(card, c.name).value), ['Offer A', 'Offer B']);
     const example = one('.lc-example');
