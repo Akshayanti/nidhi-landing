@@ -79,6 +79,19 @@ describe('llms.txt', () => {
     assert.match(buildLlmsTxt(input()), /written in English and are not translated yet/);
   });
 
+  it('distinguishes the live calculator from the planned beta and its waitlist', () => {
+    const intro = buildLlmsTxt(input()).split('## Who it is for')[0];
+    assert.match(intro, /calculate your net worth across currencies today/i);
+    assert.match(intro, /upcoming nidhi planner/i);
+    assert.match(intro, /invitation-only beta is planned/i);
+    assert.match(intro, /waitlist does not guarantee an invitation/i);
+  });
+
+  it('uses the homepage description from the catalog for the Home listing', () => {
+    const route = readFileSync(join(ROOT, 'src', 'pages', 'llms.txt.ts'), 'utf8');
+    assert.match(route, /title: 'Home', description: t\.home\.meta\.description, href: '\/'/);
+  });
+
   it('takes its lessons from the learning path, which leaves scheduled ones out', () => {
     const route = readFileSync(join(ROOT, 'src', 'pages', 'llms.txt.ts'), 'utf8');
     assert.match(route, /getPathPosts\(\)/);

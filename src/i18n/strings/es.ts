@@ -25,7 +25,7 @@ export const es: Dict = {
    * wherever it appears: here, the footer tagline and the keys under `home`.
    */
   meta: {
-    defaultImageAlt: 'nidhi: el dinero, entendido. Herramientas de finanzas personales y educación financiera.',
+    defaultImageAlt: 'nidhi: el dinero, entendido.',
   },
 
   languagePicker: {
@@ -530,12 +530,12 @@ export const es: Dict = {
     title: "La beta del planificador",
     lead: "El planificador reúne lo que tienes, lo que debes, lo que ganas y lo que prevés gastar. Puedes ver cómo podría cambiar tu patrimonio neto con el tiempo y qué supuestos usa el planificador.",
     opens: "La beta es gratuita. Está previsto que se abra en el primer trimestre de 2027. El acceso puede abrirse antes, por etapas. La fecha de lanzamiento del planificador aún no está fijada.",
-    inHeading: "Qué incluye el planificador",
+    inHeading: 'Qué podrás explorar',
     in: {
-      netWorth: "Tu patrimonio neto de hoy, en las monedas que elijas, y cuánto hay en cada moneda que tienes. Después, proyectado años hacia delante, con los supuestos a la vista.",
-      stop: "El año en que tus ahorros podrían cubrir tus gastos, con los supuestos que indiques.",
-      whatIf: "Qué pasaría si ahorras más, te bajan el sueldo, la inflación sube o la rentabilidad baja. Y los grandes planes: qué supone para todo lo demás una casa dentro de cinco años, unos estudios o una boda.",
-      not: "Lo que no es: una app de presupuestos ni un asesor. Tú introduces tus cifras; no se conecta a tu banco, no registra tus gastos y no elige inversiones.",
+      netWorth: 'Consulta tu patrimonio neto de hoy en las monedas que elijas, cómo se reparte entre ellas y cómo podría cambiar con el tiempo.',
+      stop: 'Estima a partir de qué año tus ahorros podrían cubrir tus gastos según los supuestos que introduzcas.',
+      whatIf: 'Prueba con un sueldo menor, más inflación o una rentabilidad menor. Mira qué pasaría si ahorraras más, pagaras una matrícula o planearas una boda.',
+      not: 'Tú introduces las cifras y ves los supuestos de cada estimación. El planificador no es una aplicación de presupuestos ni un asesor financiero. No se conecta a tu banco ni registra tus gastos ni elige inversiones.',
     },
     language: "La beta se abre primero en inglés. Los demás idiomas se irán añadiendo uno a uno.",
     getHeading: "Qué reciben quienes prueban la beta",
@@ -1136,7 +1136,7 @@ export const es: Dict = {
     privacyAfter: '.',
     successTitle: 'Ya estás en la lista',
     successBody: 'Tu invitación llegará por correo cuando se abra el acceso. Es el único correo que envía la lista de espera.',
-    rememberedBody: 'Ya te apuntaste desde este navegador. Tu invitación llegará por correo cuando se abra el acceso, así que no hace falta apuntarse otra vez en otro dispositivo.',
+    rememberedBody: 'Ya te anotaste desde este navegador. No hace falta que vuelvas a hacerlo. Si recibes una invitación, te llegará por correo electrónico.',
     confirmPrompt: '¿Es correcta esta dirección?',
     confirmYes: 'Sí, apúntame',
     confirmChange: 'Cambiarla',
@@ -1155,19 +1155,15 @@ export const es: Dict = {
   },
   home: {
     meta: {
-      title: 'nidhi | Entiende tu dinero y planifica lo que viene',
+      title: 'nidhi | ¿Cuánto suma todo tu dinero?',
       description:
-        'Lecciones gratuitas de finanzas personales y herramientas privadas para entender tu dinero y planificar el futuro, de lo básico a las finanzas multimoneda.',
-      // The brand line "Money, understood" is rendered "El dinero, entendido"
-      // everywhere; lower case here only because it follows a colon.
-      imageAlt:
-        'nidhi: el dinero, entendido. Lecciones gratuitas de finanzas personales y herramientas privadas para entender tu dinero y planificar tu futuro.',
+        'Calcula tu patrimonio neto en varias monedas, lee lecciones gratis en inglés o anótate en la lista de espera para la beta del planificador de nidhi.',
     },
     /** Structured data, not visible text. It still reads in the page's language. */
     schema: {
       slogan: 'El dinero, entendido',
       organization:
-        'nidhi ayuda a personas corrientes a entender su dinero: lecciones gratuitas y estructuradas de finanzas personales, herramientas privadas que funcionan en el navegador y un planificador para su futuro financiero. Empieza por lo básico y sigue siendo útil a medida que las finanzas se complican, también cuando el dinero está repartido entre varias monedas y países.',
+        'nidhi ofrece lecciones gratuitas de finanzas personales y guías prácticas en inglés, además de calculadoras que funcionan en tu navegador. El planificador multimoneda está en desarrollo.',
       knowsAbout: [
         'Finanzas personales',
         'Educación financiera',
@@ -1179,40 +1175,67 @@ export const es: Dict = {
         'Finanzas conductuales',
         'Finanzas en varias monedas',
       ],
-      site: 'El dinero, entendido. Aprende finanzas personales, entiende tu propio dinero y planifica tu futuro, desde lo básico hasta las finanzas que abarcan varias monedas y países.',
+      site:
+        'Ya puedes calcular tu patrimonio neto en varias monedas. Con el planificador de nidhi podrás ver cómo cambiarían tus planes si ahorraras más, ganaras menos o subieran los precios.',
     },
     /**
      * The bar under the header that points to /volunteers/ while the call
      * runs. The whole bar is one link; `link` is drawn as a pill after `text`,
      * and the page adds the arrow.
      */
-    volunteers: { text: '¿Hablas bien otro idioma?', link: 'Ayuda a traducir nidhi' },
+    volunteers: { text: '¿Hablas más de un idioma?', link: 'Ayuda a traducir nidhi' },
+    waitlist: {
+      heading: 'Anótate en la lista de espera para la beta del planificador',
+      privacyBefore: 'Si te invitamos, recibirás un único correo con la invitación. ',
+      successBody: 'Si te invitamos, la invitación te llegará por correo electrónico. Es el único correo que envía la lista de espera.',
+    },
     hero: {
-      heading: 'Entiende tu dinero, paso a paso',
-      lead: 'Lee una lección breve. Pruébala con tus propias cifras en una herramienta gratuita. Pronto podrás ver el panorama completo en el planificador.',
-      /** Jumps to the planner section; the page adds the arrow. */
-      plannerLink: 'Ver el planificador',
+      promise: 'El futuro planificador de nidhi reunirá tus ahorros, inversiones y deudas en distintas monedas en un solo plan.',
+      stories: [
+        {
+          heading: '¿Cuánto suma todo tu dinero?',
+          text: 'Podrás ver cuánto te queda al restar lo que debes de lo que tienes y explorar cómo cambiarían tus planes si ahorraras más cada mes.',
+          caption: 'Ahorrar más cada mes',
+        },
+        {
+          heading: '¿Y si ganaras menos?',
+          text: 'Podrás probar con un sueldo menor y ver cuánto podrías seguir ahorrando después de cubrir tus gastos.',
+          caption: 'Un sueldo menor',
+        },
+        {
+          heading: '¿Y si los precios subieran más rápido?',
+          text: 'Podrás probar con una inflación más alta y ver si tus ahorros podrían cubrir tus gastos y a partir de cuándo.',
+          caption: 'Un costo de vida más alto',
+        },
+      ],
+      example: 'Ejemplo ilustrativo',
+      previous: 'Ejemplo anterior',
+      next: 'Ejemplo siguiente',
+      pause: 'Pausar',
+      start: 'Iniciar',
+      resume: 'Reanudar',
+      replay: 'Repetir',
     },
     /** "Which sounds like you?": see the English catalog. */
     situations: {
-      heading: '¿Cuál se parece a tu caso?',
+      heading: 'Tres preguntas para empezar',
       read: 'Lee',
       try: 'Prueba',
-      plan: 'Planifica',
-      soon: 'en el planificador, pronto',
-      more: 'Muchas más preguntas como estas, en {lessons} lecciones y {tools} herramientas.',
-      moreLink: 'Encuentra la tuya',
+      plan: 'Planificador',
+      soon: 'En desarrollo',
+      more: 'Explora {lessons} lecciones y {tools} herramientas gratuitas.',
+      moreLink: 'Buscar una lección',
       items: {
-        basics: { who: '«Las finanzas son nuevas para mí y busco un punto de partida claro»', lesson: '¿Qué es el patrimonio neto?', plan: 'Lo que tienes, lo que debes, lo que ganas y lo que gastas, todo junto' },
-        currencies: { who: '«Tengo dinero en más de un país»', lesson: 'Gestionar el dinero en varias monedas' },
-        loans: { who: '«Estoy comparando ofertas de préstamo»', lesson: 'Cómo comparar las condiciones de un préstamo' },
+        basics: { who: '«¿Cuánto me queda al restar mis deudas?»', lesson: '¿Qué es el patrimonio neto?', plan: 'Mira lo que tienes y lo que debes junto con tus ingresos y gastos.' },
+        currencies: { who: '«¿Cómo sumo los saldos de cuentas en distintas monedas?»', lesson: 'Gestionar el dinero en varias monedas' },
+        loans: { who: '«¿Qué préstamo cuesta menos en total?»', lesson: 'Cómo comparar las condiciones de un préstamo' },
       },
     },
     /** The lessons section: the ways in, one line each. */
     lessons: {
-      heading: 'Entiende la idea, con lecciones gratuitas',
-      body: 'Lecciones breves, para cualquier país. La ruta 1 no da nada por sabido.',
-      finderLink: '¿No lo tienes claro? Encuentra lecciones para lo que necesitas',
+      heading: 'Lecciones gratuitas',
+      body: 'Elige una pregunta para empezar. La ruta 1 cubre lo básico.',
+      finderLink: 'Ayúdame a encontrar una lección',
       routeN: 'Ruta {n}: ',
       foot: 'Ver todas las lecciones',
       /** A route whose lessons are still scheduled: shown, not linked. */
@@ -1228,43 +1251,46 @@ export const es: Dict = {
       doorRead: 'Has leído la ruta. ',
       doorPath: 'Sigue en la ruta de aprendizaje',
       inclusiveGo: 'Explorar',
+      inclusive: 'Guías opcionales sobre cómo repartir gastos, los ingresos irregulares y las mudanzas al extranjero.',
+      inclusiveAt: 'Guías opcionales sobre cómo repartir gastos, los ingresos irregulares y las mudanzas al extranjero. Cada una sigue a una lección de {levels}.',
     },
     tools: {
-      heading: 'Pruébalo con tus propias cifras, con herramientas gratuitas',
-      body: 'Sin cuenta. Las herramientas funcionan en tu navegador: lo que escribes se queda en tu dispositivo.',
+      heading: 'Calculadoras gratuitas',
+      body: 'No necesitas una cuenta. Los cálculos se hacen en tu navegador. Si compartes un enlace, puede incluir tus cifras.',
       privacyLink: 'Qué hacen las herramientas con tus cifras',
     },
     planner: {
-      badge: 'Beta en el primer trimestre de\u00a02027',
-      heading: 'Míralo todo junto, en el planificador',
-      body: "Cada herramienta responde a una pregunta. El planificador mantiene la situación completa en un solo lugar: lo que tienes, lo que debes, lo que ganas y lo que gastas, con los supuestos a la vista.",
+      badge: 'Beta gratuita prevista para el primer trimestre de 2027',
+      timing: 'La beta se abrirá primero en inglés y solo por invitación. El acceso podría empezar antes, por etapas. Anotarte en la lista de espera no garantiza que recibas una invitación. Aún no hay fecha de lanzamiento del planificador.',
+      heading: 'El planificador de nidhi',
+      body: 'La calculadora gratuita de patrimonio neto resta lo que debes de lo que tienes hoy, incluso en distintas monedas. El planificador incorporará tus ingresos y gastos. Podrás probar con un sueldo menor y ver cómo cambiarían tus planes, con los supuestos a la vista.',
       questions: {
-        loan: '«¿Cómo cambiaría un préstamo nuevo lo que puedo ahorrar?»',
-        currencies: '«¿Cuánto suman mis cuentas en distintas monedas?»',
+        loan: '«¿Cómo afectarían las cuotas a lo que puedo ahorrar?»',
+        currencies: '«¿Qué parte de mi patrimonio neto tengo en cada moneda?»',
       },
     },
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
-      label: '¿Por qué nidhi? Una nota de quien lo fundó',
-      quote: '«Muchos consejos sobre dinero acaban invitándote a comprar una inversión. En nidhi, nada acaba así. Creo que la educación financiera es un derecho de todas las personas. Las lecciones, gratuitas para siempre, explican con palabras sencillas cómo funciona cada idea y dónde falla. Así, tus decisiones son elecciones informadas, no conjeturas.»',
+      label: 'Por qué creé nidhi',
+      quote: '«Creo que todo el mundo debería poder aprender sobre dinero gratis. Cuando explico una idea, te muestro cómo funciona, dónde puede fallar y cómo comprobar las cifras por tu cuenta. No te diré qué comprar».',
       signOff: 'Con cariño, desde Praga',
-      trustLine: 'Sin anuncios. Sin venta de datos. Con fuentes citadas.',
+      trustLine: 'Cito mis fuentes. No hay anuncios y no vendo tus datos.',
     },
     helpCard: {
-      heading: 'Ayuda a traducir nidhi',
-      body: 'La interfaz está en cinco idiomas, traducida con ayuda de IA. Revisa una traducción o ayuda a traducir las lecciones que solo están en inglés.',
-      link: 'Más información',
+      heading: '¿Podrías revisar una traducción?',
+      body: 'Los menús y las herramientas están disponibles en cinco idiomas con ayuda de la IA. Las lecciones están en inglés. Puedes señalar frases que suenen raras o ayudar a traducir una lección.',
+      link: 'Cómo colaborar',
     },
     faq: {
       heading: 'Preguntas frecuentes',
       items: [
         {
           q: '¿Cuánto cuesta nidhi?',
-          a: 'Las lecciones y las herramientas gratuitas no cuestan nada y no necesitan cuenta. Las lecciones seguirán siendo gratuitas, sin muro de pago. La beta del planificador también es gratuita. Tras el lanzamiento, el planificador tendrá un plan gratuito y funciones de pago, y quienes prueben la beta reciben las funciones de pago gratis durante 12 meses.',
+          a: 'Las lecciones y las calculadoras son gratuitas y no requieren una cuenta. Las lecciones siempre serán gratuitas. La beta del planificador también es gratuita. Tras el lanzamiento habrá un plan gratuito y funciones de pago. Quienes prueben la beta tendrán esas funciones gratis durante los 12 meses siguientes al lanzamiento.',
         },
         {
           q: '¿Esto es asesoramiento financiero?',
-          a: 'No. nidhi es educativo: explica cómo funciona el dinero y te permite modelar tu propia situación. No es un servicio de asesoría financiera con licencia. Para las decisiones importantes, consulta a un profesional acreditado.',
+          a: 'No. nidhi explica conceptos financieros y te permite explorar ejemplos con tus propias cifras. No es un asesor financiero autorizado. Para tomar decisiones importantes, consulta con un profesional cualificado.',
         },
       ],
     },
@@ -1278,31 +1304,31 @@ export const es: Dict = {
     startingPoints: {
       basics: {
         audience: 'Desde cero',
-        situation: 'Empiezo desde el principio.',
+        situation: '¿Por dónde empiezo a entender mis finanzas?',
         detail: 'Sabes que te convendría entender mejor tu dinero, pero no por dónde empezar. Empieza por las ideas sobre las que se construye todo lo demás.',
       },
       'no-plan': {
         audience: 'Algo de experiencia',
-        situation: 'Tengo algunos ahorros, pero ningún plan.',
+        situation: 'Ya tengo algo ahorrado. ¿Y ahora qué?',
         detail: 'El dinero se va acumulando y no tienes claro qué debería estar haciendo ese dinero. Aprende para qué sirve cada cosa: el ahorro, la inversión y los objetivos.',
       },
       habits: {
         audience: 'Conoces la teoría',
-        situation: 'Sé lo que tengo que hacer, pero no siempre lo hago.',
+        situation: '¿Por qué gasto más de lo previsto?',
         detail: 'La mayoría de los errores con el dinero no tienen que ver con el conocimiento. Mira cómo la atención, los hábitos y las emociones moldean las decisiones que tomas.',
       },
       complex: {
         audience: 'Con experiencia',
-        situation: 'Mis finanzas se han complicado.',
+        situation: '¿Cómo planifico varios objetivos a la vez?',
         detail: 'Proyecciones, escenarios hipotéticos, flujo de efectivo, comisiones e impuestos: las mismas ideas, con más piezas en juego.',
       },
     },
     toolCards: {
-      netWorth: { question: '«¿Dónde estoy, sumando todas mis monedas?»', name: 'Calculadora de patrimonio neto', desc: 'Una moneda o varias.' },
-      loanComparison: { question: '«¿Qué préstamo me sale más barato?»', name: 'Comparador de préstamos', desc: 'Ofertas de préstamo, una al lado de otra.' },
-      monteCarlo: { question: '«¿Qué abanico de resultados podría tener mi plan?»', name: 'Simulador Monte Carlo', desc: 'Un abanico de resultados, no una sola línea.' },
-      inflation: { question: '«¿Mi dinero sigue el ritmo de los precios?»', name: 'Calculadora de inflación', desc: 'Pasado, futuro y tu subida salarial, descontada la inflación.' },
-      investOrPayOff: { question: '«¿Invierto o pago primero mi deuda?»', name: 'Invertir o pagar deuda', desc: 'Dos caminos, la misma fecha, descontada la inflación.' },
+      netWorth: { question: '«¿Cuál es mi patrimonio neto?»', name: 'Calculadora de patrimonio neto', desc: 'Resta lo que debes de lo que tienes, incluso en distintas monedas.' },
+      loanComparison: { question: '«¿Qué préstamo me saldrá más barato?»', name: 'Comparador de préstamos', desc: 'Compara las cuotas, las comisiones y el costo total de cada oferta.' },
+      monteCarlo: { question: '«¿Cuánto podrían durarme los ahorros?»', name: 'Simulador Monte Carlo', desc: 'Mira cómo puede afectar a tus ahorros el orden en que se dan las rentabilidades del mercado.' },
+      inflation: { question: '«¿Me subieron el sueldo tanto como subieron los precios?»', name: 'Calculadora de inflación', desc: 'Mira cómo cambia con la inflación lo que puedes comprar con tu sueldo.' },
+      investOrPayOff: { question: '«¿Y si invirtiera el dinero que me sobra en vez de reducir mi deuda?»', name: 'Invertir o pagar deuda', desc: 'Compara ambas opciones en la misma fecha futura, descontando la inflación.' },
     },
   },
 

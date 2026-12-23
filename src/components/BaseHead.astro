@@ -42,10 +42,8 @@ interface Props {
   /** Pixel height of the OG image. Defaults to 630. See `imageWidth`. */
   imageHeight?: number;
   /**
-   * Twitter card alt text. Defaults to a generic site-level description.
-   * Per-page overrides are encouraged for richer accessibility on
-   * social previews and so that future per-post OG images (PR16) can
-   * carry post-specific alt text without another props change.
+   * Open Graph and Twitter share the image description. Custom cards supply
+   * their own alt text in place of the default brand tagline.
    */
   imageAlt?: string;
   article?: {
@@ -103,8 +101,6 @@ const strings = dict(locale);
 // the English feed under the English feed's own name, which is what arrives in
 // the reader once they subscribe.
 const feedTitle = dict(DEFAULT_LOCALE).rss.linkTitle;
-// Every page but the home page takes this default, and it opens with the brand
-// tagline, so it is read from the catalog rather than written into this file.
 const imageAlt = Astro.props.imageAlt ?? strings.meta.defaultImageAlt;
 
 // Which font files a page asks for before its stylesheet is read. The

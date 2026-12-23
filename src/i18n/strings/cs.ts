@@ -26,7 +26,7 @@ export const cs: Dict = {
    * keys under `home`.
    */
   meta: {
-    defaultImageAlt: 'nidhi: peníze srozumitelně. Nástroje pro osobní finance a finanční gramotnost.',
+    defaultImageAlt: 'nidhi: peníze srozumitelně.',
   },
 
   languagePicker: {
@@ -510,12 +510,12 @@ export const cs: Dict = {
     title: "Beta plánovače",
     lead: "Plánovač spojuje to, co vlastníte, co dlužíte, co vyděláváte a\u00A0co čekáte, že utratíte. Uvidíte, jak by se vaše čisté jmění mohlo v\u00A0čase měnit a\u00A0s\u00A0jakými předpoklady plánovač počítá.",
     opens: "Beta je zdarma. Otevřít se má v\u00a0prvním čtvrtletí\u00a02027. Přístup se může otevírat i\u00a0dřív, postupně. Datum spuštění plánovače zatím není stanovené.",
-    inHeading: "Co plánovač umí",
+    inHeading: 'Co si budete moct vyzkoušet',
     in: {
-      netWorth: "Vaše čisté jmění dnes, v měnách, které si zvolíte, a kolik z něj je v každé měně, kterou držíte. Pak výhled na roky dopředu, s předpoklady na očích.",
-      stop: "Rok, kdy by úspory mohly pokrýt vaše výdaje při předpokladech, které zadáte.",
-      whatIf: "Co když budete spořit víc, dostanete nižší plat, inflace vzroste nebo výnosy klesnou. A velké plány: co se vším ostatním udělá vlastní bydlení za pět let, školné nebo svatba.",
-      not: "Co plánovač není: aplikace na rozpočet ani poradce. Čísla zadáváte vy; nepřipojuje se k vaší bance, nesleduje vaše výdaje a nevybírá investice.",
+      netWorth: 'Podívejte se na své dnešní čisté jmění ve zvolených měnách, jak se mezi ně dělí a jak by se mohlo časem měnit.',
+      stop: 'Podle zadaných předpokladů odhadněte, od kterého roku by vaše úspory mohly pokrýt výdaje.',
+      whatIf: 'Zkuste zadat nižší plat, vyšší inflaci nebo nižší výnosy. Podívejte se, co by se změnilo při vyšších úsporách, platbě školného nebo plánování svatby.',
+      not: 'Zadáváte vlastní čísla a u každého odhadu vidíte jeho předpoklady. Plánovač není aplikace na vedení rozpočtu ani finanční poradce. Nepřipojuje se k vaší bance, nesleduje vaše výdaje ani nevybírá investice.',
     },
     language: "Beta se nejdřív otevře v\u00a0angličtině. Další jazyky přibudou postupně, jeden po druhém.",
     getHeading: "Co vám přinese účast v\u00a0betě",
@@ -1103,7 +1103,7 @@ export const cs: Dict = {
     privacyAfter: '.',
     successTitle: 'Jste na seznamu',
     successBody: 'Až se přístup otevře, přijde vám pozvánka e-mailem. Jiný e-mail čekací listina neposílá.',
-    rememberedBody: 'Z tohoto prohlížeče už zápis proběhl. Až se přístup otevře, přijde vám pozvánka e-mailem, takže se v jiném zařízení znovu zapisovat nemusíte.',
+    rememberedBody: 'Zápis z tohoto prohlížeče už máme. Znovu se zapisovat nemusíte. Pokud dostanete pozvánku, přijde vám e-mailem.',
     confirmPrompt: 'Je tato adresa správná?',
     confirmYes: 'Ano, zapsat',
     confirmChange: 'Změnit',
@@ -1121,16 +1121,14 @@ export const cs: Dict = {
   },
   home: {
     meta: {
-      title: 'nidhi | Porozumějte svým penězům a plánujte, co přijde dál',
+      title: 'nidhi | Kolik peněz máte celkem?',
       description:
-        'Lekce osobních financí zdarma a soukromé nástroje, které pomáhají porozumět penězům a plánovat budoucnost, od základů po finance ve více měnách.',
-      imageAlt:
-        'nidhi: peníze srozumitelně. Lekce osobních financí zdarma a soukromé nástroje, které pomáhají porozumět penězům a plánovat budoucnost.',
+        'Spočítejte si čisté jmění ve více měnách, projděte si bezplatné lekce v angličtině nebo se zapište na čekací listinu bety plánovače nidhi.',
     },
     schema: {
       slogan: 'Peníze srozumitelně',
       organization:
-        'nidhi pomáhá obyčejným lidem porozumět jejich penězům: strukturované lekce osobních financí zdarma, soukromé nástroje běžící v prohlížeči a plánovač finanční budoucnosti. Začíná u základů a funguje dál, i když se finance komplikují, včetně peněz rozložených mezi měny a země.',
+        'nidhi nabízí bezplatné lekce osobních financí a praktické návody v angličtině. Kalkulačky fungují přímo v prohlížeči. Plánovač pro více měn se připravuje.',
       knowsAbout: [
         'Osobní finance',
         'Finanční gramotnost',
@@ -1142,40 +1140,67 @@ export const cs: Dict = {
         'Behaviorální finance',
         'Finance ve více měnách',
       ],
-      site: 'Peníze srozumitelně. Učte se osobní finance, porozumějte vlastním penězům a plánujte budoucnost, od základů po finance rozložené mezi měny a země.',
+      site:
+        'Už teď si můžete spočítat čisté jmění ve více měnách. V plánovači nidhi si budete moct vyzkoušet, jak by vaše plány ovlivnily vyšší úspory, nižší příjem nebo růst cen.',
     },
     /**
      * The bar under the header that points to /volunteers/ while the call
      * runs. The whole bar is one link; `link` is drawn as a pill after `text`,
      * and the page adds the arrow.
      */
-    volunteers: { text: 'Ovládáte dobře jiný jazyk?', link: 'Pomozte s překladem nidhi' },
+    volunteers: { text: 'Mluvíte více jazyky?', link: 'Pomozte s překladem nidhi' },
+    waitlist: {
+      heading: 'Zapište se na čekací listinu bety plánovače',
+      privacyBefore: 'Pokud vás pozveme, přijde vám jeden e-mail s pozvánkou. ',
+      successBody: 'Pokud vás pozveme, dostanete pozvánku e-mailem. Žádné jiné zprávy z čekací listiny neposíláme.',
+    },
     hero: {
-      heading: 'Porozumějte svým penězům, krok za krokem.',
-      lead: 'Přečtěte si krátkou lekci. Vyzkoušejte si ji na vlastních číslech v nástroji zdarma. Brzy uvidíte celý obraz v plánovači.',
-      /** Jumps to the planner section; the page adds the arrow. */
-      plannerLink: 'Zobrazit plánovač',
+      promise: 'Připravovaný plánovač nidhi spojí vaše úspory, investice a dluhy v různých měnách do jednoho plánu.',
+      stories: [
+        {
+          heading: 'Kolik peněz máte celkem?',
+          text: 'Uvidíte, kolik vám zbývá po odečtení dluhů od majetku. Pak si můžete vyzkoušet, jak by se vaše plány změnily při vyšších měsíčních úsporách.',
+          caption: 'Vyšší měsíční úspory',
+        },
+        {
+          heading: 'Co když budete vydělávat méně?',
+          text: 'Budete si moct zadat nižší plat a zjistit, kolik by vám po zaplacení výdajů zbývalo na spoření.',
+          caption: 'Nižší plat',
+        },
+        {
+          heading: 'Co kdyby ceny rostly rychleji?',
+          text: 'Budete si moct zadat vyšší inflaci a zjistit, jestli by vaše úspory pokryly výdaje a od kdy.',
+          caption: 'Vyšší životní náklady',
+        },
+      ],
+      example: 'Názorný příklad',
+      previous: 'Předchozí příklad',
+      next: 'Další příklad',
+      pause: 'Pozastavit',
+      start: 'Spustit',
+      resume: 'Pokračovat',
+      replay: 'Přehrát znovu',
     },
     /** "Which sounds like you?": see the English catalog. */
     situations: {
-      heading: 'Co z toho se týká vás?',
+      heading: 'Tři otázky na začátek',
       read: 'Čtěte',
       try: 'Zkuste',
-      plan: 'Plánujte',
-      soon: 'v plánovači, brzy',
-      more: 'Mnohem víc podobných otázek najdete mezi {lessons} lekcemi a {tools} nástroji.',
-      moreLink: 'Najděte tu svou',
+      plan: 'Plánovač',
+      soon: 'Ve vývoji',
+      more: 'Projděte si {lessons} lekcí a {tools} nástrojů zdarma.',
+      moreLink: 'Najít lekci',
       items: {
-        basics: { who: '„S\u00a0penězi teprve začínám a\u00a0hledám, kde začít.“', lesson: 'Co je čisté jmění?', plan: 'Co vlastníte, dlužíte, vyděláváte a\u00a0utrácíte, pohromadě' },
-        currencies: { who: '„Mám peníze ve více než jedné zemi.“', lesson: 'Peníze ve více měnách' },
-        loans: { who: '„Porovnávám nabídky úvěrů.“', lesson: 'Jak porovnat podmínky úvěrů' },
+        basics: { who: '„Kolik mi zbude po odečtení dluhů?“', lesson: 'Co je čisté jmění?', plan: 'Podívejte se na svůj majetek a dluhy vedle příjmů a výdajů.' },
+        currencies: { who: '„Jak sečtu zůstatky na účtech v různých měnách?“', lesson: 'Peníze ve více měnách' },
+        loans: { who: '„Který úvěr mě celkem vyjde levněji?“', lesson: 'Jak porovnat podmínky úvěrů' },
       },
     },
     /** The lessons section: the ways in, one line each. */
     lessons: {
-      heading: 'Pochopte myšlenku, s lekcemi zdarma',
-      body: 'Krátké lekce pro jakoukoli zemi. Cesta 1 nepředpokládá žádné předchozí znalosti.',
-      finderLink: 'Nevíte? Najděte lekce k tomu, co potřebujete',
+      heading: 'Lekce zdarma',
+      body: 'Vyberte si otázku, kterou chcete začít. Cesta 1 vás provede základy.',
+      finderLink: 'Pomozte mi najít lekci',
       routeN: 'Cesta {n}: ',
       foot: 'Zobrazit všechny lekce',
       /** A route whose lessons are still scheduled: shown, not linked. */
@@ -1190,43 +1215,46 @@ export const cs: Dict = {
       doorRead: 'Cesta dokončena. ',
       doorPath: 'Pokračovat na vzdělávací cestě',
       inclusiveGo: 'Prozkoumat',
+      inclusive: 'Doplňující návody o dělení společných výdajů, nepravidelném příjmu a stěhování do zahraničí.',
+      inclusiveAt: 'Doplňující návody o dělení společných výdajů, nepravidelném příjmu a stěhování do zahraničí. Každý navazuje na lekci v části {levels}.',
     },
     tools: {
-      heading: 'Vyzkoušejte si to na vlastních číslech, s nástroji zdarma',
-      body: 'Bez účtu. Nástroje běží ve vašem prohlížeči: co napíšete, zůstane ve vašem zařízení.',
+      heading: 'Kalkulačky zdarma',
+      body: 'Účet nepotřebujete. Výpočty probíhají v prohlížeči. Pokud se rozhodnete sdílet odkaz, může obsahovat vaše čísla.',
       privacyLink: 'Jak nástroje zacházejí s vašimi čísly',
     },
     planner: {
-      badge: 'Beta v\u00a0prvním čtvrtletí\u00a02027',
-      heading: 'Všechno pohromadě, v plánovači',
-      body: "Každý nástroj odpovídá na jednu otázku. Plánovač drží celý obraz pohromadě: co vlastníte, dlužíte, vyděláváte a utrácíte, s předpoklady na očích.",
+      badge: 'Bezplatnou betu plánujeme na první čtvrtletí 2027',
+      timing: 'Beta bude zpočátku v angličtině a jen na pozvánku. Přístup můžeme začít otevírat postupně už dřív. Zápis na čekací listinu nezaručuje pozvánku. Datum spuštění plánovače ještě není stanovené.',
+      heading: 'Plánovač nidhi',
+      body: 'Bezplatná kalkulačka čistého jmění od vašeho dnešního majetku odečte dluhy, i když jsou v různých měnách. Plánovač zohlední i příjmy a výdaje. Budete si moct zadat nižší plat a sledovat, jak se vaše plány změní. Uvidíte přitom i všechny předpoklady.',
       questions: {
-        loan: '„Jak by nový úvěr změnil, kolik můžu ušetřit?“',
-        currencies: '„Kolik dohromady dělají moje účty v různých měnách?“',
+        loan: '„Jak splátky ovlivní, kolik můžu ušetřit?“',
+        currencies: '„Jaká část mého čistého jmění připadá na každou měnu?“',
       },
     },
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
-      label: 'Proč nidhi? Pár slov od člověka, který za projektem stojí',
-      quote: '„Spousta rad o penězích končí investicí, kterou si máte koupit. V nidhi to tak není. Věřím, že finanční gramotnost je právem každého. Lekce, navždy zdarma, jednoduchými slovy vysvětlují, jak která myšlenka funguje a kde selhává. Rozhodujete se tak informovaně, ne podle odhadů.“',
+      label: 'Proč vzniklo nidhi',
+      quote: '„Věřím, že každý by měl mít možnost učit se o penězích zdarma. Když něco vysvětluji, ukazuji, jak to funguje, kde to má své meze a jak si můžete čísla ověřit. Nebudu vám říkat, co si máte koupit.“',
       signOff: 'S láskou z Prahy',
-      trustLine: 'Bez reklam. Bez prodeje dat. Se zdroji.',
+      trustLine: 'Uvádím své zdroje. Reklamy tu nejsou a vaše údaje neprodávám.',
     },
     helpCard: {
-      heading: 'Pomozte s překladem nidhi',
-      body: 'Rozhraní je přeložené do pěti jazyků s pomocí AI. Zkontrolujte překlad nebo pomozte přeložit lekce, které jsou zatím jen v angličtině.',
-      link: 'Zjistit více',
+      heading: 'Můžete zkontrolovat překlad?',
+      body: 'Nabídky a nástroje webu jsou s pomocí AI dostupné v pěti jazycích. Lekce jsou v angličtině. Můžete upozornit na neobratné formulace nebo pomoct s překladem lekce.',
+      link: 'Jak se zapojit',
     },
     faq: {
       heading: 'Časté otázky',
       items: [
         {
           q: 'Kolik nidhi stojí?',
-          a: 'Lekce a nástroje zdarma nestojí nic a nepotřebují účet. Lekce zůstanou zdarma, bez placeného přístupu. Beta plánovače je také zdarma. Po spuštění bude mít plánovač bezplatný tarif a placené funkce. Kdo se zapojí do bety, má placené funkce 12 měsíců zdarma.',
+          a: 'Lekce a kalkulačky jsou zdarma a nepotřebujete účet. Lekce budou zdarma vždy. I beta plánovače je zdarma. Po spuštění bude k dispozici bezplatná verze a placené funkce. Kdo betu testuje, má placené funkce 12 měsíců po spuštění zdarma.',
         },
         {
           q: 'Je to finanční poradenství?',
-          a: 'Ne. nidhi je vzdělávací: vysvětluje, jak peníze fungují, a umožňuje vymodelovat vlastní situaci. Není finančním poradcem s příslušným oprávněním. U rozhodnutí, na kterých záleží, se poraďte s kvalifikovaným odborníkem.',
+          a: 'Ne. nidhi vysvětluje finanční pojmy a umožňuje vám vyzkoušet si příklady s vlastními čísly. Není licencovaným finančním poradcem. U důležitých rozhodnutí se poraďte s kvalifikovaným odborníkem.',
         },
       ],
     },
@@ -1240,31 +1268,31 @@ export const cs: Dict = {
     startingPoints: {
       basics: {
         audience: 'Úplný začátek',
-        situation: 'Začínám úplně od začátku.',
+        situation: 'Jak se začít orientovat v penězích?',
         detail: 'Víte, že by bylo dobré svým penězům rozumět lépe, ale ne, kde začít. Začněte myšlenkami, na kterých stojí všechno ostatní.',
       },
       'no-plan': {
         audience: 'Nějaké zkušenosti',
-        situation: 'Mám nějaké úspory, ale žádný plán.',
+        situation: 'Už mám něco naspořeno. Co dál?',
         detail: 'Peníze přibývají a nevíte jistě, co by měly dělat. Zjistěte, k čemu slouží spoření, investování a cíle.',
       },
       habits: {
         audience: 'Teorii znáte',
-        situation: 'Vím, co dělat, ale ne vždy to dělám.',
+        situation: 'Proč utrácím víc, než mám v plánu?',
         detail: 'Většina chyb s penězi není o znalostech. Podívejte se, jak pozornost, zvyk a emoce utvářejí vaše rozhodnutí.',
       },
       complex: {
         audience: 'Hodně zkušeností',
-        situation: 'Moje finance se zkomplikovaly.',
+        situation: 'Jak plánovat několik cílů najednou?',
         detail: 'Projekce, scénáře „co kdyby“, peněžní tok, poplatky a daně: stejné myšlenky, ale více proměnných.',
       },
     },
     toolCards: {
-      netWorth: { question: '„Jaké je moje čisté jmění napříč měnami?“', name: 'Kalkulačka čistého jmění', desc: 'Jedna měna i více.' },
-      loanComparison: { question: '„Který úvěr mě vyjde levněji?“', name: 'Srovnání úvěrů', desc: 'Nabídky úvěrů vedle sebe.' },
-      monteCarlo: { question: '„Jaké rozpětí výsledků může můj plán mít?“', name: 'Simulátor Monte Carlo', desc: 'Rozpětí výsledků, ne jedna čára.' },
-      inflation: { question: '„Drží moje peníze krok s cenami?“', name: 'Inflační kalkulačka', desc: 'Minulost, budoucnost a vaše zvýšení platu, očištěno o inflaci.' },
-      investOrPayOff: { question: '„Mám nejdřív investovat, nebo splatit dluh?“', name: 'Investovat, nebo splatit dluh', desc: 'Dvě cesty, stejné datum, očištěno o inflaci.' },
+      netWorth: { question: '„Jaké je moje čisté jmění?“', name: 'Kalkulačka čistého jmění', desc: 'Od majetku odečtěte dluhy, i když jsou v různých měnách.' },
+      loanComparison: { question: '„Který úvěr mě vyjde levněji?“', name: 'Srovnání úvěrů', desc: 'Porovnejte splátky, poplatky a celkové náklady u každé nabídky.' },
+      monteCarlo: { question: '„Jak dlouho by mi mohly vydržet úspory?“', name: 'Simulátor Monte Carlo', desc: 'Podívejte se, jak by vaše úspory mohlo ovlivnit pořadí, v jakém se na trhu střídají různé výnosy.' },
+      inflation: { question: '„Zvýšil se mi plat stejně jako ceny?“', name: 'Inflační kalkulačka', desc: 'Zjistěte, jak inflace mění to, co si za svůj plat můžete koupit.' },
+      investOrPayOff: { question: '„Co když volné peníze investuji místo splacení části dluhu?“', name: 'Investovat, nebo splatit dluh', desc: 'Porovnejte obě možnosti ke stejnému datu v budoucnu po zohlednění inflace.' },
     },
   },
 

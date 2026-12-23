@@ -484,10 +484,13 @@ describe('Hindi counted strings carry their count', () => {
 describe('the brand tagline', () => {
   // The header shows nav.tagline and structured data carries home.schema.slogan.
   // They are one line per language (docs/color-palette.md, "Tagline").
-  it('reads the same in the header and the slogan, in every language', () => {
+  it('keeps the header, social image and structured slogan in sync in every language', () => {
     for (const locale of LOCALES) {
       const d = dict(locale);
       assert.equal(d.nav.tagline, d.home.schema.slogan, locale);
+      // Spanish and Czech start the tagline in lower case after the brand.
+      const alt = 'nidhi: ' + d.nav.tagline + d.fullStop;
+      assert.equal(d.meta.defaultImageAlt.toLocaleLowerCase(locale), alt.toLocaleLowerCase(locale), locale);
     }
   });
 });
