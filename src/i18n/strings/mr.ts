@@ -540,8 +540,6 @@ export const mr: Dict = {
     title: 'काय बदलले',
     intro:
       'साइटवरील बदल, सगळ्यात नवीन आधी. नवीन धडे तुम्हाला शिकण्याच्या मार्गावर मिळतील.',
-    feedTitle: 'nidhi वर काय बदलले',
-    followRss: 'हे बदल RSS द्वारे फॉलो करा',
     countOne: '{count} बदल',
     countFew: '{count} बदल',
     countOther: '{count} बदल',

@@ -334,8 +334,8 @@ describe('the loan comparison: the currency, the reset and the tabs', () => {
     chooseCurrency('INR');
     assert.equal(currencySelect().value, 'INR');
     assert.equal(one('.lc-fieldPreviewValue').textContent, '₹1,23,45,678.90');
-    // Another currency is a change: the offers are no longer the example.
-    assert.equal(has('.lc-example'), false);
+    assert.equal(has('.lc-example'), true);
+    assert.deepEqual(cards().map((card) => box(card, c.principal).value), ['5000000', '5000000']);
 
     type(0, c.name, 'Zephyr Bank');
     fireEvent.click(addCard()!);
@@ -367,6 +367,42 @@ describe('the loan comparison: the currency, the reset and the tabs', () => {
     assert.equal(events.length, 4);
     assert.ok(!sentText().includes('Zephyr'));
     assert.ok(addressUntouched());
+  });
+
+  it('keeps the example when browsing tabs and locks the amounts after a scenario edit', () => {
+    mount();
+    fireEvent.click(tab(island.tabs.horizon.label));
+    chooseCurrency('INR');
+    const amounts = () => cards().map((card) => box(card, c.principal).value);
+    assert.deepEqual(amounts(), ['5000000', '5000000']);
+    fireEvent.change(one('.lc-horizonInput'), { target: { value: '72' } });
+    chooseCurrency('JPY');
+    assert.deepEqual(amounts(), ['5000000', '5000000']);
+    assert.equal(has('.lc-example'), false);
+  });
+
+  it('changes only the starting example and restores it through Reset and Undo', () => {
+    mount({ defaultCurrency: 'CZK' });
+    const amounts = () => cards().map((card) => box(card, c.principal).value);
+    assert.deepEqual(amounts(), ['5000000', '5000000']);
+    chooseCurrency('JPY');
+    assert.deepEqual(amounts(), ['30000000', '30000000']);
+    fireEvent.click(button('lc-reset'));
+    assert.deepEqual(amounts(), ['5000000', '5000000']);
+    fireEvent.click(button('lc-reset-undo'));
+    chooseCurrency('EUR');
+    assert.deepEqual(amounts(), ['250000', '250000']);
+    type(0, c.principal, '87');
+    type(0, c.principal, '250000');
+    chooseCurrency('INR');
+    assert.deepEqual(amounts(), ['250000', '250000']);
+    assert.equal(has('.lc-example'), false);
+    type(0, c.principal, '');
+    type(1, c.principal, '99x');
+    chooseCurrency('JPY');
+    assert.deepEqual(amounts(), ['', '99x']);
+    fireEvent.click(addCard()!);
+    assert.deepEqual(amounts(), ['', '99x', '30000000']);
   });
 
   it('with the example untouched, the reset clears nothing and offers no Undo', () => {

@@ -1,7 +1,6 @@
 import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   CURRENCIES,
-  DEFAULT_CURRENCY,
   equityAtMonth,
   amountNumberLocale,
   formatApr,
@@ -20,12 +19,11 @@ import {
   MAX_TERM_MONTHS,
 } from '../utils/loan/math.ts';
 import {
-  DEFAULT_VENDORS,
   MAX_VENDORS,
   MIN_VENDORS,
   VENDOR_LABELS,
   defaultGlobalState,
-  decodeFromQueryString,
+  exampleVendors,
   encodeSharedState,
   isPristineState,
   makeAddedVendor,
@@ -1268,7 +1266,7 @@ const offerCard = (index: number) => document.getElementById(`lc-vendor-card-${i
 export default function LoanCompare({
   strings,
   exportStrings,
-  defaultCurrency,
+  defaultCurrency: pageCurrency,
   numberLocale,
   amountLocale,
 }: {
@@ -1283,8 +1281,12 @@ export default function LoanCompare({
   // A slot can acquire a different offer even when its amounts are identical.
   // Discard the fields' split term and pending payment undo on replacement.
   const [fieldVersion, setFieldVersion] = useState(0);
-  const [vendors, setVendors] = useState<VendorInput[]>(DEFAULT_VENDORS);
+  const defaultCurrency = getCurrency(pageCurrency).code;
   const [globalState, setGlobalState] = useState<GlobalState>(() => defaultGlobalState(defaultCurrency));
+  // Only a fresh example follows the currency selector. Even an exact
+  // match from a link or an edit belongs to the reader until Reset.
+  const [custom, setCustom] = useState<VendorInput[] | null>(null);
+  const vendors = useMemo(() => custom ?? exampleVendors(globalState.currency), [custom, globalState.currency]);
   const [hydrated, setHydrated] = useState(false);
   // A link written with a check that did not arrive whole (#820): its state as
   // it arrived, which is shown to nobody and used for nothing. While it is
@@ -1344,21 +1346,17 @@ export default function LoanCompare({
     // is sent, since no comparison was opened. Behind the notice the tool is
     // what it is with no link at all, unseen until the reader asks for a new
     // comparison.
-    if (!read) setDamagedLink(arrived);
-    const shared = read ? arrived : '';
-    const { vendors: decoded, global: decodedGlobal } = read ?? decodeFromQueryString('');
-    setFieldVersion((n) => n + 1);
-    setVendors(decoded);
-    // No shared state: start in this page's currency. A shared state keeps
-    // the codec's reading (no `c` means EUR), so links mean the same anywhere.
-    if (!shared) decodedGlobal.currency = defaultCurrency;
-    // Validate the currency we got back; an unknown code falls back to
-    // the default rather than putting the dropdown into a broken state.
-    if (!CURRENCIES.some((c) => c.code === decodedGlobal.currency)) {
-      decodedGlobal.currency = DEFAULT_CURRENCY;
-    }
-    setGlobalState(decodedGlobal);
     setHydrated(true);
+    if (!read) {
+      setDamagedLink(arrived);
+      return;
+    }
+    if (!arrived) return;
+    // A shared state keeps the codec's reading (no c means EUR).
+    setFieldVersion((n) => n + 1);
+    const { vendors: decoded, global: decodedGlobal } = read;
+    setCustom(decoded);
+    setGlobalState(decodedGlobal);
 
     // Mirrors `free_multi_currency_net_worth_shared_view_opened` on the analyzer.
     // We fire only when the link actually carried encoded state, so a plain
@@ -1367,7 +1365,7 @@ export default function LoanCompare({
     // funnels can split direct shares (utm_source=share) from organic landings.
     // A language switch carries the state too, but that view was already
     // counted on the page it came from.
-    if (shared && !arrivedByLanguageSwitch()) {
+    if (!arrivedByLanguageSwitch()) {
       track('free_loan_comparison_shared_view_opened', {
         vendors: decoded.length,
         utm_source: new URLSearchParams(window.location.search).get('utm_source') ?? null,
@@ -1388,8 +1386,9 @@ export default function LoanCompare({
     // starting currency; anything changed carries as encoded. A link that did
     // not arrive whole is carried as it arrived, so the other language shows
     // the same notice and never a link made valid again from the examples.
-    publishToolState(SHARED_STATE_GLOBAL, damagedLink ?? publishableState(vendors, globalState, defaultCurrency));
-  }, [hydrated, damagedLink, vendors, globalState, defaultCurrency]);
+    const state = custom ? encodeSharedState(custom, globalState) : publishableState(vendors, globalState, defaultCurrency);
+    publishToolState(SHARED_STATE_GLOBAL, damagedLink ?? state);
+  }, [hydrated, damagedLink, custom, vendors, globalState, defaultCurrency]);
 
   // "Start a new comparison": the notice goes and the tool opens as it does
   // with no link at all. The button goes with the notice, so the keyboard is
@@ -1406,32 +1405,28 @@ export default function LoanCompare({
   }, [damagedLink]);
 
   const updateVendor = useCallback((index: number, patch: Partial<VendorInput>) => {
-    setVendors((prev) => {
-      const next = prev.slice();
+    setCustom((prev) => {
+      const next = (prev ?? vendors).slice();
       next[index] = { ...next[index], ...patch };
       return next;
     });
-  }, []);
+  }, [vendors]);
 
   const focusOffer = (index: number) => {
     const card = offerCard(index);
     focusEntry(card?.querySelector<HTMLElement>('h3'), card?.querySelector<HTMLElement>('input'));
   };
 
-  // track() is intentionally outside the setState updater. React 18
-  // StrictMode double-invokes updaters in dev, which would double-fire
-  // any analytics call inside them. Computing the post-add length from
-  // the closure (`vendors.length + 1`) is safe because the enclosing
-  // callback is *not* double-invoked.
+  // Keep track() in the click handler so repeated renders never double count.
   const addVendor = useCallback(() => {
     if (vendors.length >= MAX_VENDORS) return;
-    setVendors((prev) => [...prev, makeAddedVendor(prev.length)]);
+    setCustom([...vendors, makeAddedVendor(vendors.length, currency)]);
     // On phones, show the card just added.
     setActiveVendor(vendors.length);
     setRemoved(null);
     afterDraw(() => focusOffer(vendors.length));
     track('free_loan_comparison_vendor_added', { count: vendors.length + 1 });
-  }, [vendors.length, afterDraw]);
+  }, [vendors, currency, afterDraw]);
 
   const putBack = useRetype();
   useLetGoOnLeave(() => setRemoved(null));
@@ -1444,7 +1439,7 @@ export default function LoanCompare({
     putBack(offerCard, typed.filter((_, i) => i !== index));
     setRemoved((last) => ({ entry: vendors[index], typed: typed[index], index, slot, n: (last?.n ?? 0) + 1 }));
     setFieldVersion((n) => n + 1);
-    setVendors((prev) => prev.filter((_, i) => i !== index));
+    setCustom(vendors.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
     track('free_loan_comparison_vendor_removed', {
@@ -1460,7 +1455,7 @@ export default function LoanCompare({
   // Puts the offer back where it was; what was changed in the others since stays.
   const undoRemove = ({ entry, typed, index }: Removed<VendorInput>) => {
     setFieldVersion((n) => n + 1);
-    setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
+    setCustom([...vendors.slice(0, index), entry, ...vendors.slice(index)]);
     setActiveVendor(index);
     setRemoved(null);
     const others = vendors.map((_, i) => typedIn(offerCard(i)));
@@ -1606,11 +1601,11 @@ export default function LoanCompare({
   // one is typed in: a name grows its tab, the note goes at the first key (#827).
   const tabsRow = useSteadyAbove<HTMLDivElement>();
   const exampleRow = useSteadyAbove<HTMLDivElement>();
-  const pristine = isPristineState(vendors, globalState, defaultCurrency);
-  const resetUndo = useResetUndo<{ vendors: VendorInput[]; globalState: GlobalState; activeVendor: number }>(
-    [vendors, globalState],
+  const pristine = custom === null && isPristineState(vendors, globalState, defaultCurrency);
+  const resetUndo = useResetUndo<{ custom: VendorInput[] | null; globalState: GlobalState; activeVendor: number }>(
+    [custom, globalState],
     { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'lc-reset-undo' },
-    (was) => { setFieldVersion((n) => n + 1); setVendors(was.vendors); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
+    (was) => { setFieldVersion((n) => n + 1); setCustom(was.custom); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
   );
   const reset = () => {
     track('free_loan_comparison_reset');
@@ -1621,8 +1616,8 @@ export default function LoanCompare({
     // Nothing to clear: Undo after an earlier Reset stays.
     if (pristine) return;
     const blank = defaultGlobalState(defaultCurrency);
-    resetUndo.keep({ vendors, globalState, activeVendor }, [DEFAULT_VENDORS, blank]);
-    setVendors(DEFAULT_VENDORS);
+    resetUndo.keep({ custom, globalState, activeVendor }, [null, blank]);
+    setCustom(null);
     setGlobalState(blank);
   };
   // In the removed card's own place, so the cards after it stay where they are
@@ -1671,11 +1666,6 @@ export default function LoanCompare({
               <option key={c.code} value={c.code}>{strings.currencies[c.code] ?? c.label}</option>
             ))}
           </select>
-          {/* The currency selector controls *display formatting only*: symbol,
-              decimal places, and digit grouping. The amortization math is
-              identical across currencies, and all vendors in a single
-              comparison share one currency, so we surface that scope
-              explicitly to avoid implying any FX conversion is happening. */}
           <p id={`${currencySelectId}-hint`} className="lc-fieldHelp">
             {strings.toolbar.currencyHelp}
           </p>
@@ -1752,7 +1742,7 @@ export default function LoanCompare({
       {/* The note goes at the first key; its row keeps the note's height while
           the reader is in the box that key was typed in (#827). */}
       <div className="lc-exampleRow" ref={exampleRow}>
-        {resetUndo.line ?? (pristine && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>)}
+        {resetUndo.line ?? (custom === null && <p className="lc-example" ref={exampleRef} tabIndex={-1}>{strings.example}</p>)}
         {/* Beside the example line, where starting again means something
             (owner, Nov 29 2026), rather than in the currency panel. */}
         <button
@@ -1891,7 +1881,12 @@ export default function LoanCompare({
         splitVendorIdx={splitVendorIdx}
         onSplitVendorChange={setSplitVendorIdx}
         globalState={globalState}
-        onGlobalChange={(patch) => setGlobalState((g) => ({ ...g, ...patch }))}
+        onGlobalChange={(patch) => {
+          // Looking at a different tab leaves the example alone. Once the
+          // reader sets up a scenario, keep the loans it was based on.
+          if (!patch.activeTab) setCustom(vendors);
+          setGlobalState((g) => ({ ...g, ...patch }));
+        }}
         onRefiSaid={setRefiSaid}
         strings={strings}
       />

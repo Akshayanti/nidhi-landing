@@ -2441,7 +2441,7 @@ summary:focus-visible {
   .crumbs a, .blog-index-subtitle a, .learn-topics, .subscribe-rss, .subscribe-dismiss-link,
   .level-page-scope a, .lp-levelAction, .post-series, .post-byline a, .post-covers-list a, .post-tag,
   .post-glossary-chip, .post-glossary-all, .changelog-section .changelog-permalink a, .changelog-section .changelog-archive a, .suggested-reading-list a, .chain-go, .plog-back a, .plog-yearLink,
-  .changes-feed, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
+  .toolp-relatedAll, .toolp-relatedAllSecondary, .section-foot a,
   .note-links a, .help-link, .jump, .if-situations a, .glossary-source, .lp-topicGroupHead a, a.lp-cardTitle, .lp-cardTitle a
 ) {
   min-height: 44px;
@@ -2451,7 +2451,7 @@ summary:focus-visible {
    or hidden. */
 :where(
   .crumbs a, .learn-topics, .post-byline a, .post-tag, .suggested-reading-list a, .changelog-archive a,
-  .plog-back a, .plog-yearLink, .changes-feed a, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
+  .plog-back a, .plog-yearLink, .toolp-relatedAll, .toolp-relatedAllSecondary, .post-glossary-all, .section-foot a, .if-situations a
 ) { display: inline-block; }
 :root .crumbs a { min-width: 44px; text-align: start; justify-content: flex-start; }
 

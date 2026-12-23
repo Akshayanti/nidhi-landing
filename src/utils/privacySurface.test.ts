@@ -54,7 +54,7 @@ const EXPECTED_LABELS: string[] = [
   'about', 'about-cta-email', 'about-cta-instagram', 'beliefs', 'beliefs-cta-email', 'beliefs-cta-instagram', 'blog',
   'blog-glossary', 'blog-index-any-country', 'blog-index-browse-topics', 'blog-index-glossary',
   'blog-index-inclusive-hub', 'blog-lesson-finder', 'blog-search-result', 'blog-search-show-all',
-  'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes', 'changes-rss', 'contact',
+  'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes', 'contact',
   'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
   'footer-accessibility', 'footer-all-tools', 'footer-beliefs', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
   'footer-changes', 'footer-cookie-settings', 'footer-editorial-policy', 'footer-email',

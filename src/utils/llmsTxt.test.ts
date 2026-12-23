@@ -41,6 +41,11 @@ function input(overrides: Partial<LlmsInput> = {}): LlmsInput {
 }
 
 describe('llms.txt', () => {
+  it('lists only the lesson and how-to feeds', () => {
+    const urls = buildLlmsTxt(input()).match(/https:\/\/nidhi\.today\/[^)\s]*rss\.xml/g);
+    assert.deepEqual(urls, ['https://nidhi.today/rss.xml', 'https://nidhi.today/how-to/rss.xml']);
+  });
+
   it('gives every level with a lesson its section, in path order, with absolute links', () => {
     const text = buildLlmsTxt(input());
     const headings = text.split('\n').filter((l) => l.startsWith('## Learn: '));

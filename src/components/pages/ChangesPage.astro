@@ -38,8 +38,6 @@ const pieces = (text: string, item: ChangeItem) =>
 
 const siteUrl = 'https://nidhi.today';
 const pageUrl = new URL(localizedPath(locale, '/changes/'), siteUrl).href;
-// Each language has its own feed of these lines, at /changes/rss.xml under the language's prefix.
-const feedPath = localizedPath(locale, '/changes/rss.xml');
 
 // Dates are days, written in UTC so the day never shifts with the build machine.
 const asDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
@@ -83,13 +81,11 @@ const webPageSchema = {
   description={changes.meta.description}
   jsonLd={[webPageSchema]}
 >
-  <link slot="head" rel="alternate" type="application/rss+xml" title={changes.feedTitle} href={feedPath} />
   <section class="changes-page">
     <div class="changes-container">
       <header class="changes-header">
         <h1 class="changes-title">{changes.title}</h1>
         <p class="changes-intro">{changes.intro}</p>
-        <p class="changes-feed"><a href={feedPath} data-attr="changes-rss">{changes.followRss}</a></p>
       </header>
 
       {months.map((m, i) => {
@@ -155,18 +151,6 @@ const webPageSchema = {
     font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: 1.6;
-  }
-
-  .changes-feed {
-    margin: var(--space-3) 0 0;
-    font-size: var(--text-ui);
-  }
-
-  .changes-feed a {
-    color: var(--color-deep-blue);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .changes-month h2 {

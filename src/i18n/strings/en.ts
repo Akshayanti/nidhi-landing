@@ -692,8 +692,6 @@ export const en = {
     title: "What's changed",
     intro:
       'Site updates, newest first. You’ll find new lessons on the learning path.',
-    feedTitle: "What's changed on nidhi",
-    followRss: 'Follow these changes by RSS',
     // The count beside a folded month, picked by `plural()`.
     countOne: '{count} change',
     countFew: '{count} changes',

@@ -31,8 +31,7 @@
 }
 
 /* Toolbar */
-/* One slim row above the offers: the currency on the left with its note
-   and sample beside it, Reset on the right. */
+/* Equal space for the currency picker and its explanation. */
 .lc-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -47,7 +46,7 @@
 
 .lc-currencyField {
   display: grid;
-  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-4);
   row-gap: 2px;
   align-items: center;
@@ -56,9 +55,9 @@
 }
 .lc-currencyField > .lc-fieldLabel { grid-column: 1; grid-row: 1; }
 .lc-currencyField > .lc-select { grid-column: 1; grid-row: 2 / span 2; align-self: start; }
-.lc-currencyField > .lc-fieldHelp { grid-column: 2; grid-row: 2; margin: 0; max-width: none; }
+.lc-currencyField > .lc-fieldHelp { grid-column: 2; grid-row: 2; margin: 0; }
 .lc-currencyField > .lc-fieldPreview { grid-column: 2; grid-row: 3; margin: 0; }
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-width: 45em) {
   .lc-currencyField {
     display: flex;
     flex-direction: column;
@@ -207,9 +206,7 @@
   font-size: max(0.95em, 0.8125rem);
 }
 
-/* Small help text below a control; used under the Display currency
-   select to make explicit that the picker is locale formatting, not
-   per-vendor or FX. Margin-top:4px matches the field gap above. */
+/* Help text below a control. */
 .lc-fieldHelp {
   margin: 4px 0 0;
   font-size: var(--text-small);

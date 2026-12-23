@@ -302,7 +302,7 @@ export const loanComparisonEn = {
     toolbar: {
       aria: 'Loan comparison actions',
       currencyLabel: 'Display currency',
-      currencyHelp: 'All loans in this comparison use this format.',
+      currencyHelp: 'Changing currency only updates the starting example. Figures you enter or open from a link are never converted.',
       sample: 'Sample:',
       share: 'Copy a link to this comparison',
       shareCopied: 'Link copied',
@@ -1095,7 +1095,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     toolbar: {
       aria: 'लोन की तुलना के काम',
       currencyLabel: 'किस मुद्रा में दिखाना है',
-      currencyHelp: 'इस तुलना के सारे लोन इसी तरीक़े में लिखे जाएँगे।',
+      currencyHelp: 'मुद्रा बदलने से सिर्फ़ शुरुआती उदाहरण की रकमें बदलती हैं। आपके भरे हुए या लिंक से खुले आँकड़े वही रहते हैं।',
       sample: 'नमूना:',
       share: 'इस तुलना का लिंक कॉपी करें',
       shareCopied: 'लिंक कॉपी हो गया',
@@ -1797,7 +1797,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     toolbar: {
       aria: 'Acciones del comparador de préstamos',
       currencyLabel: 'Moneda en pantalla',
-      currencyHelp: 'Todos los préstamos de esta comparación usan este formato.',
+      currencyHelp: 'Al cambiar de moneda, solo se ajustan las cantidades del ejemplo inicial. Las cifras que introduzcas o abras desde un enlace no se convierten.',
       sample: 'Ejemplo:',
       share: 'Copiar un enlace a esta comparación',
       shareCopied: 'Enlace copiado',
@@ -2498,7 +2498,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     toolbar: {
       aria: 'Akce srovnání úvěrů',
       currencyLabel: 'Měna zobrazení',
-      currencyHelp: 'Všechny úvěry v tomto srovnání používají tento formát.',
+      currencyHelp: 'Změna měny upraví jen částky ve výchozím příkladu. Částky, které zadáte nebo otevřete z odkazu, se nepřepočítávají.',
       sample: 'Ukázka:',
       share: 'Kopírovat odkaz na toto porovnání',
       shareCopied: 'Odkaz zkopírován',
@@ -3181,7 +3181,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
     toolbar: {
       aria: 'कर्जांच्या तुलनेच्या क्रिया',
       currencyLabel: 'दाखवायचे चलन',
-      currencyHelp: 'या तुलनेतील सर्व कर्जे हे स्वरूप वापरतात.',
+      currencyHelp: 'चलन बदलल्यावर फक्त सुरुवातीच्या उदाहरणातील रकमा बदलतात. तुम्ही भरलेल्या किंवा लिंकवरून उघडलेल्या रकमा तशाच राहतात.',
       sample: 'नमुना:',
       share: 'या तुलनेची लिंक कॉपी करा',
       shareCopied: 'लिंक कॉपी झाली',

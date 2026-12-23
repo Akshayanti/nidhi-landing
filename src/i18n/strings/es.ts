@@ -591,8 +591,6 @@ export const es: Dict = {
     title: 'Qué ha cambiado',
     intro:
       'Novedades del sitio, lo más reciente primero. Encontrarás las lecciones nuevas en la ruta de aprendizaje.',
-    feedTitle: 'Qué ha cambiado en nidhi',
-    followRss: 'Sigue estos cambios por RSS',
     countOne: '{count} cambio',
     countFew: '{count} cambios',
     countOther: '{count} cambios',
