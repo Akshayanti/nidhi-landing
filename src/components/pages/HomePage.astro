@@ -9,10 +9,8 @@
  *
  * The page shows, for one reader at a time, how the three parts of nidhi work
  * together: read a lesson, try it on your own numbers with a free tool, and
- * (soon) see the whole picture in the planner. The hero leads with lesson 1
- * and shows three readers' situations (#400; owner and council, Nov 21 2026); the sections below are the lessons, the tools and the planner,
- * then who is behind it and two common questions. The design and the
- * decisions behind it are in docs/plans/homepage-variant-c.md.
+ * explore the impact of a decision in the upcoming planner. The waitlist
+ * and the first or next lesson are both available from the opening section.
  *
  * Every word is in the `home` catalog namespace. Every
  * lesson and tool link is chosen in src/utils/home/startingPoints.ts, which
@@ -32,6 +30,7 @@ import {
   resolveStartingPoints,
 } from '../../utils/home/startingPoints.ts';
 import { assertInclusiveGroups, INCLUSIVE_HUB, inclusiveHostLevels, inclusiveLine, liveInclusive } from '../../utils/inclusiveGuides.ts';
+import { markLanguages } from '../../utils/markLanguages.ts';
 import { getPathPosts } from '../../utils/learnPosts';
 import { getCollection } from 'astro:content';
 
@@ -40,7 +39,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { home, learn, blogIndex, footer, fullStop, howTo, beta } = dict(locale);
+const { home, learn, blogIndex, footer, fullStop, howTo, beta, waitlist } = dict(locale);
 
 /** This page's own address for a root-relative path. */
 const href = (path: string) => localizedPath(locale, path);
@@ -72,7 +71,7 @@ const counts = levelCounts(allPosts, now);
 // reader who is new to money, on what the planner brings together: no planner
 // question is invented for them (council, Nov 21 2026).
 const planQuestion = { basics: home.situations.items.basics.plan, currencies: home.planner.questions.currencies, loans: home.planner.questions.loan };
-// The hero's button opens lesson 1, the lesson the learning path's "Read
+// The lesson button opens lesson 1, the lesson the learning path's "Read
 // lesson 1" opens for a new reader, which is also the first situation's lesson.
 const lessonOne = situations.find((s) => s.id === 'basics')!.lesson;
 // Click labels: the beginner situation's links carry none (council, Nov 21 2026).
@@ -88,8 +87,17 @@ const levelLabel = (level: string | null) => (level ? (home.levels as Record<str
 // Inclusive Finances joins the routes once a guide in it is live.
 assertInclusiveGroups(allPosts);
 const inclusive = liveInclusive(allPosts, now);
-// Its line on the routes, in the same words as on /blog/.
-const inclusiveText = inclusiveLine(learn.collections, inclusiveHostLevels(await getPathPosts()).map((id) => learn.levels[id]), LOCALE_META[locale].htmlLang);
+// Use the shorter homepage introduction for this route.
+const inclusiveText = inclusiveLine(home.lessons, inclusiveHostLevels(await getPathPosts()).map((id) => learn.levels[id]), LOCALE_META[locale].htmlLang);
+
+// Each decorative drawing follows its example. The two paths are illustrative.
+const { hero } = home;
+const curves = [
+  { primary: 'M221 108 C291 108 295 41 404 41', secondary: 'M221 108 C310 108 324 148 404 148', end: 41, otherEnd: 148 },
+  { primary: 'M221 108 C308 108 325 173 404 173', secondary: 'M221 108 C302 108 337 87 404 87', end: 173, otherEnd: 87 },
+  { primary: 'M221 108 C308 108 325 136 404 136', secondary: 'M221 108 C302 108 337 51 404 51', end: 136, otherEnd: 51 },
+];
+if (hero.stories.length !== curves.length) throw new Error('Each homepage story needs a drawing');
 
 // The hero's counts. Lessons only: Inclusive Finances guides are a collection
 // beside the ladder (docs/plans/blog-content-plan.md, "Lessons, levels and
@@ -161,7 +169,6 @@ const faqSchema = {
   alternates={LOCALES}
   title={home.meta.title}
   description={home.meta.description}
-  imageAlt={home.meta.imageAlt}
   jsonLd={[organizationSchema, webSiteSchema, faqSchema]}
   mainClass="landing-shell"
   bodyData={{ 'data-page': 'landing' }}
@@ -171,19 +178,77 @@ const faqSchema = {
        ============================================================= */}
   <section class="lp-section" id="hero" aria-labelledby="hero-heading">
     <div class="lp-section-inner hero-grid">
-      <div class="hero-copy">
-        <h1 id="hero-heading">{home.hero.heading}</h1>
-        {/* Lesson 1 first and filled (#400), the planner the outline button
-            after it. Both come before the lead, so a long translated lead
-            never pushes them down the first screen. */}
-        <p class="hero-actions">
-          <a class="btn btn--primary btn--hero hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" data-hero-start data-continue={blogIndex.island.continueReading} data-continue-href={localizedPath(locale, '/blog/')} {...lessonLang}>{blogIndex.island.readLesson1}</a>
-          <a class="btn btn--outline hero-planner" href="#signup" data-attr="home-hero-planner">{home.hero.plannerLink}&nbsp;<span aria-hidden="true">&darr;</span></a>
-        </p>
-        <p class="hero-lead">{home.hero.lead}</p>
-        {/* Outside English, said here too and not only in the lessons section:
-            the situations' first links open English lessons. */}
-        {locale !== DEFAULT_LOCALE && <div class="hero-lang"><LessonsInEnglish locale={locale} /></div>}
+      <div class="plan-opening">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="story-stack">
+            {hero.stories.map((story, i) => <span class="story-part" aria-hidden={i !== 0}>{story.heading}</span>)}
+          </h1>
+          <p class="hero-lead">
+            <span class="story-promise">{hero.promise}</span>
+            <span class="story-stack">
+              {hero.stories.map((story, i) => <span class="story-part" aria-hidden={i !== 0}>{story.text}</span>)}
+            </span>
+          </p>
+          <span class="sr-only story-announcement" aria-live="polite" aria-atomic="true"></span>
+          <p class="hero-actions">
+            <a class="btn btn--primary btn--hero hero-planner" href="#signup" data-attr="home-hero-planner">{home.waitlist.heading}&nbsp;<span aria-hidden="true">&darr;</span></a>
+            <a class="btn btn--outline hero-start" href={lessonOne.href} data-attr="home-hero-lesson-1" data-hero-start data-continue={blogIndex.island.continueReading} data-continue-href={localizedPath(locale, '/blog/')} {...lessonLang}>{blogIndex.island.readLesson1}</a>
+          </p>
+          <p class="beta-reward">{waitlist.beta.before}</p>
+          {/* Outside English, said here too and not only in the lessons section:
+              the situations' first links open English lessons. */}
+          {locale !== DEFAULT_LOCALE && <div class="hero-lang"><LessonsInEnglish locale={locale} /></div>}
+        </div>
+        <div class="plan-illustration">
+          <div class="story-example">{hero.example}</div>
+          <div class="story-stack">
+            {curves.map((curve, i) => (
+              <div class="story-part" aria-hidden={i !== 0}>
+                <svg class="plan-paths" viewBox="0 0 460 216" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="currentColor" opacity=".14" stroke-width="1.3">
+                    <circle cx="221" cy="108" r="95" stroke-dasharray="2 7"/>
+                    <circle cx="221" cy="108" r="71"/>
+                    <circle cx="221" cy="108" r="47"/>
+                  </g>
+                  <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                    <path d="M75 41 C146 41 132 108 210 108"/>
+                    <path d="M107 108 H216"/>
+                    <path d="M75 175 C146 175 132 108 210 108"/>
+                  </g>
+                  <g stroke="currentColor" stroke-width="2.2">
+                    <circle cx="50" cy="41" r="25" fill="currentColor" fill-opacity=".08"/>
+                    <circle cx="82" cy="108" r="25" fill="currentColor" fill-opacity=".08"/>
+                    <circle cx="50" cy="175" r="25" fill="currentColor" fill-opacity=".08"/>
+                  </g>
+                  <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M58 31 C43 23 38 59 58 51 M39 38 H52 M39 44 H51"/>
+                    <path d="M89 99 C77 92 70 106 82 108 C96 110 88 124 74 117 M82 94 V122"/>
+                    <path d="M42 164 H58 M42 170 H58 M45 164 C58 164 58 177 44 177 L54 187"/>
+                  </g>
+                  <g stroke-linecap="round">
+                    <path d={curve.primary} stroke="var(--color-teal-text)" stroke-width="3.5" stroke-dasharray="6 8"/>
+                    <path d={curve.secondary} stroke="currentColor" stroke-width="3" stroke-dasharray="4 9"/>
+                  </g>
+                  <circle cx="221" cy="108" r="26" fill="currentColor" opacity=".13"/>
+                  <circle cx="221" cy="108" r="15" fill="currentColor"/>
+                  <circle cx="221" cy="108" r="6" fill="white"/>
+                  <g class="path-marker" fill="var(--color-teal-text)">
+                    <circle cx="413" cy={curve.end} r="19" opacity=".13"/>
+                    <circle cx="413" cy={curve.end} r="9"/>
+                  </g>
+                  <circle cx="413" cy={curve.otherEnd} r="8" stroke="currentColor" stroke-width="3"/>
+                </svg>
+                <p class="story-caption">{hero.stories[i].caption}</p>
+              </div>
+            ))}
+          </div>
+          <div class="story-controls" role="group" aria-label={hero.example} hidden>
+            <button type="button" class="story-motion" data-pause={hero.pause} data-start={hero.start} data-resume={hero.resume} data-replay={hero.replay}>{hero.pause}</button>
+            <button type="button" class="story-prev" aria-label={hero.previous}>&larr;</button>
+            <output aria-live="off">1 / 3</output>
+            <button type="button" class="story-next" aria-label={hero.next}>&rarr;</button>
+          </div>
+        </div>
       </div>
 
       {/* Each situation is one reader's chain: a lesson, a tool, the planner.
@@ -354,24 +419,29 @@ const faqSchema = {
        ============================================================= */}
   <section class="lp-section lp-section--alt" id="signup" aria-labelledby="planner-heading" tabindex="-1">
     <div class="lp-section-inner planner-grid">
-      <div class="planner-copy">
+      <div class="planner-intro">
         {/* Drawn above the heading, read as part of it: someone jumping by
             heading still hears the date. */}
         <p class="planner-badge" aria-hidden="true">{home.planner.badge}</p>
         <h2 id="planner-heading"><a class="hlink" href={href('/beta/')} data-attr="home-planner-head">{home.planner.heading}<span class="sr-only">{fullStop} {home.planner.badge}</span>&nbsp;<span aria-hidden="true">&rarr;</span></a></h2>
+        <p class="cap-body">{home.planner.timing}</p>
+      </div>
+      <div class="planner-signup">
+        <WaitlistSection locale={locale} homepage />
+      </div>
+      <div class="planner-copy">
         <p class="cap-body">{home.planner.body}</p>
         {/* What the planner does, in the beta page's words: one promise, one
             wording (owner, Nov 29 2026). */}
         <h3 id="planner-in-lead" class="planner-qs-lead">{beta.inHeading}</h3>
         <ul class="planner-qs" role="list" aria-labelledby="planner-in-lead">
-          <li>{beta.in.netWorth}</li>
+          <li>{markLanguages(beta.in.netWorth, [{ lang: 'en', words: ['net worth'] }]).map(
+            (part) => part.lang ? <span lang={part.lang}>{part.text}</span> : part.text
+          )}</li>
           <li>{beta.in.stop}</li>
           <li>{beta.in.whatIf}</li>
         </ul>
         <p class="planner-not">{beta.in.not}</p>
-      </div>
-      <div class="planner-signup">
-        <WaitlistSection locale={locale} rememberedNote />
       </div>
     </div>
   </section>
@@ -436,11 +506,16 @@ const faqSchema = {
 </BaseLayout>
 
 <script>
+  import { initStories } from '../../utils/home/stories.ts';
+
   // Reading progress on the homepage, which reads the same in any language
   // because it works in slugs. It reads the existing nidhi-reading-progress
   // key, which never leaves the browser, and only changes where the route
   // lines point.
   import { routeNext, type LessonLink } from '../../utils/home/startingPoints.ts';
+
+  const opening = document.querySelector<HTMLElement>('.plan-opening');
+  if (opening && 'IntersectionObserver' in window) initStories(opening);
 
   function readSlugs(): string[] {
     try {
@@ -454,7 +529,7 @@ const faqSchema = {
   // Each route line leads to the first lesson on its route this browser has
   // not read yet, from the same local key.
   const read = readSlugs();
-  // Someone who has read a lesson is not told to read the first one: the main
+  // Someone who has read a lesson is not told to read the first one: the lesson
   // button leads to the learning path, which opens at their next lesson.
   const start = document.querySelector<HTMLAnchorElement>('[data-hero-start]');
   if (start && read.length > 0) {
@@ -537,13 +612,16 @@ const faqSchema = {
   }
 
   /* Read by screen readers, not drawn: "Route 1" before each route line,
-     the beta date in the planner heading, the pause before "soon". */
+     the beta date in the planner heading, the pause before the planner status. */
 
   /* ----------------------------------------------------------------
      Section frame
      ---------------------------------------------------------------- */
   .lp-section { padding: 72px 24px; }
-  .lp-section:focus { outline: none; }
+  #signup:focus-visible #planner-heading {
+    outline: 3px solid var(--color-deep-blue);
+    outline-offset: 4px;
+  }
   .lp-section--alt {
     background: var(--color-bg-white);
     border-block: 1px solid var(--color-border);
@@ -623,9 +701,98 @@ const faqSchema = {
     gap: var(--space-6);
   }
 
-  /* One column: the promise, then the three situations side by side under
-     it. Two columns left the heading's side half empty beside the taller
-     situations (owner, Nov 29 2026). */
+  .plan-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .plan-illustration {
+    min-width: 0;
+    color: var(--color-deep-blue);
+    font-family: var(--font-heading);
+    text-align: center;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    width: min(100%, 28rem);
+    justify-self: center;
+  }
+
+  .plan-paths { display: block; width: 100%; height: auto; }
+
+  /* All stories reserve the same space so the links stay put. */
+  .story-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .story-part { grid-area: 1 / 1; min-width: 0; }
+  .story-part[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-part { transition: opacity .2s ease-out; }
+  }
+  .story-promise { display: block; margin-bottom: .65em; }
+  .story-example { font-size: .94rem; font-weight: 600; color: var(--color-teal-text); margin-bottom: .55rem; }
+  .story-caption {
+    font-size: clamp(1.05rem, 1.52vw, 1.35rem);
+    font-weight: 600;
+    margin: .65rem auto 0;
+    max-width: 29ch;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+  .story-controls:not([hidden]) {
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: .8rem auto 0;
+  }
+  .story-controls button {
+    background: transparent;
+    color: var(--color-deep-blue);
+    border: 1px solid var(--color-control-edge);
+    border-radius: 50%;
+    font: 600 1.15rem/1.3 var(--font-body);
+    min-width: min(100%, 44px);
+    min-height: 44px;
+    max-width: 100%;
+    padding: .4rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .story-controls button.story-motion { font-size: 1rem; border-radius: .65rem; padding-inline: .85rem; }
+  .story-controls output {
+    font: 500 1rem/1.5 var(--font-body);
+    color: var(--color-text-secondary);
+    min-width: 3em;
+    font-variant-numeric: tabular-nums;
+  }
+  .story-controls button:active { box-shadow: inset 0 0 0 3.5px currentColor; }
+  @media (forced-colors: active) {
+    .story-controls button:active { border-color: Highlight; }
+  }
+  .story-controls button:hover:not(:active) { border-color: currentColor; }
+  .story-controls button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (width < 56em) {
+    .plan-illustration { margin-block: 1.25rem; }
+    .plan-paths { max-width: 22rem; margin: auto; }
+    .plan-opening > .story-controls:not([hidden]) { margin: 0; justify-content: flex-start; }
+  }
+
+  .beta-reward {
+    color: var(--color-text-secondary);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    max-inline-size: var(--measure);
+    margin: var(--space-3) 0 0;
+  }
+
+  @media (min-width: 56em) {
+    .plan-opening { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-6); }
+  }
   .hero-copy { max-width: 46rem; }
 
   .hero-copy h1 {
@@ -650,13 +817,13 @@ const faqSchema = {
   }
 
   /* The two buttons side by side while they fit, one under the other when
-     they do not, directly under the heading. */
+     they do not, after the example. */
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
     gap: var(--space-2) var(--space-3);
-    margin: 0 0 var(--space-4);
+    margin: var(--space-4) 0 0;
   }
   /* A long translation wraps inside the button rather than widening the page. */
   .hero-start,
@@ -672,7 +839,7 @@ const faqSchema = {
   .hero-lang { margin-top: 8px; max-width: 54ch; }
   .hero-lang :global(.lessons-note) { margin: 0; }
 
-  /* Which sounds like you? */
+  /* Reader questions */
   .sits-heading {
     font-size: var(--text-lg);
     color: var(--color-text-primary);
@@ -937,18 +1104,30 @@ const faqSchema = {
   .planner-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
+    gap: var(--space-4);
   }
 
+  /* Put the form just after the timing on phones and alongside both
+     parts of the description on wider screens. Keep one reading order. */
   @media (min-width: 56.25em) {
-    .planner-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+    .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+    .planner-signup { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
   }
 
-  /* A browser that has already joined the waitlist hides the box
-     (WaitlistSection, nidhi-waitlist-signedup); the text then takes the row. */
-  .planner-grid:has(.waitlist[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .planner-grid:has(.waitlist[hidden]) .planner-signup { display: none; }
+  .planner-signup :global(.waitlist-post:focus) {
+    outline: 3px solid var(--neutral-white);
+    outline-offset: 4px;
+  }
+
+  .planner-signup :global(.waitlist-post) { text-align: start; }
+  .planner-signup :global(.waitlist-success-icon) { margin-inline: 0; }
+  .planner-signup :global(.waitlist-text),
+  .planner-signup :global(.waitlist-confirm-text),
+  .planner-signup :global(.waitlist-success-body) {
+    font-size: var(--text-base);
+    line-height: 1.6;
+    text-align: start;
+  }
 
   .planner-badge {
     display: inline-block;
@@ -986,7 +1165,8 @@ const faqSchema = {
   .planner-qs li {
     padding: 10px 0;
     border-top: 1px solid var(--color-border);
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
+    line-height: 1.6;
     color: var(--color-text-primary);
   }
 
@@ -994,7 +1174,8 @@ const faqSchema = {
     margin: 4px 0 0;
     padding-top: 10px;
     border-top: 1px solid var(--color-border);
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
+    line-height: 1.6;
     color: var(--color-text-secondary);
   }
 

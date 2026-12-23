@@ -85,6 +85,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Small changes take 120 ms, ordinary ones 150 ms, large surfaces 200 ms to arrive and 150 ms to leave, all easing out.
 - With reduced motion nothing moves and nothing is lost.
 - Only opacity and position change. Motion starts from what was pressed, happens once, and never delays the next press.
+- On the public homepage, the three planner examples can advance once while in view. Each gets eight visible seconds. They finish on the first question. Focus pauses playback, the reader can take over, and reduced motion leaves every change to the reader.
 - Nothing moves while someone types.
 - Done is a tick that stays beside the words. The tick may swell once, and only when the thing really is done. It never celebrates a decision about money.
 - Not used: blur, content wiped in from behind an edge, lists arriving row by row, anything that loops, a stretch at the end of a scroll beyond the phone's own.

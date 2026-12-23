@@ -65,6 +65,23 @@ export const CHANGE_DAYS: ChangeDay[] = [
     date: '2026-12-23',
     items: [
       {
+        id: 'planner-examples',
+        lead: {
+          en: 'Planning across currencies',
+          hi: 'कई मुद्राओं में योजना बनाना',
+          es: 'Planificar en varias monedas',
+          cs: 'Plánování ve více měnách',
+          mr: 'वेगवेगळ्या चलनांत नियोजन',
+        },
+        text: {
+          en: 'The homepage shows how the upcoming planner could help you explore a pay cut or higher prices. You can pause the examples, step through them or join the beta waitlist.',
+          hi: 'होम पेज पर देखें कि आने वाले प्लानर में आप कम तनख़्वाह या बढ़ती क़ीमतों का असर कैसे जाँच पाएँगे। आप उदाहरण रोक सकते हैं, एक-एक करके देख सकते हैं या बीटा की वेटलिस्ट से जुड़ सकते हैं।',
+          es: 'En la página de inicio puedes ver cómo el futuro planificador te ayudará a explorar qué pasaría si ganaras menos o subieran los precios. Puedes pausar los ejemplos, pasar de uno a otro o anotarte en la lista de espera para la beta.',
+          cs: 'Na úvodní stránce uvidíte, jak si v připravovaném plánovači vyzkoušíte dopad nižšího platu nebo vyšších cen. Příklady můžete pozastavit, procházet je po jednom nebo se zapsat na čekací listinu bety.',
+          mr: 'मुखपृष्ठावर आता पाहता येईल की आगामी प्लॅनरमध्ये कमी पगार किंवा वाढत्या किमतींचा परिणाम कसा तपासता येईल. तुम्ही उदाहरणे थांबवू शकता, एकेक करून पाहू शकता किंवा बीटा प्रतीक्षा यादीत नाव नोंदवू शकता.',
+        },
+      },
+      {
         id: 'site-cookie-choice',
         lead: {
           en: 'Your cookie choice',

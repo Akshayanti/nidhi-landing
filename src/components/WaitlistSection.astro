@@ -20,12 +20,12 @@ interface Props {
   /** The beta reward line under the heading; off on /beta/ itself, which it links to. */
   showBeta?: boolean;
   /**
-   * For a browser that has already joined: show a short "you're on the list"
+   * Use the homepage invitation wording. For a returning signup, show a short
    * note in place of the form, instead of hiding the box. Only the home page
    * asks for it, where the box has a column of its own; everywhere else the
    * box simply disappears, as before.
    */
-  rememberedNote?: boolean;
+  homepage?: boolean;
   /**
    * The level of the box's headings. A free tool's page has no h2 above the
    * box, so it asks for h2 there (#597); elsewhere the box sits in a section
@@ -34,9 +34,9 @@ interface Props {
   headingLevel?: 2 | 3;
 }
 
-const { locale, showBeta = true, rememberedNote = false, headingLevel = 3 } = Astro.props;
+const { locale, showBeta = true, homepage = false, headingLevel = 3 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
-const { waitlist } = dict(locale);
+const { waitlist, home } = dict(locale);
 // "20+ people are waiting for a beta invite.": absent below 20, then rounded down (see waitlistCount).
 // The dev server shows the exact count instead, ungated, for the founder only.
 const signups = await waitlistCount();
@@ -54,11 +54,11 @@ const confirmSpelledId = `${idPrefix}-confirm-spelled`;
 const confirmTextId = `${idPrefix}-confirm-text`;
 ---
 
-<section class="waitlist" id="waitlist" aria-label={waitlist.region} data-remembered-note={rememberedNote ? '' : undefined}>
+<section class="waitlist" id="waitlist" aria-label={waitlist.region} data-remembered-note={homepage ? '' : undefined}>
   <div class="waitlist-box">
     <!-- Pre-submit: form -->
     <div class="waitlist-pre" data-waitlist-state="pre">
-      <Heading class="waitlist-title">{waitlist.heading}</Heading>
+      <Heading class="waitlist-title">{homepage ? home.waitlist.heading : waitlist.heading}</Heading>
       {import.meta.env.DEV ? (
         <p class="waitlist-text waitlist-devCount">
           {signups === null
@@ -114,7 +114,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
         </div>
         <p id={statusId} class="waitlist-status" role="status" aria-live="polite"></p>
         <p class="waitlist-privacy">
-          {waitlist.privacyBefore}<a href={localizedPath(locale, '/privacy/')}>{waitlist.privacyLink}</a>{waitlist.privacyAfter}
+          {homepage ? home.waitlist.privacyBefore : waitlist.privacyBefore}<a href={localizedPath(locale, '/privacy/')}>{waitlist.privacyLink}</a>{waitlist.privacyAfter}
         </p>
       </form>
 
@@ -127,7 +127,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     </div>
 
     {/* A browser that joined on an earlier visit (nidhi-waitlist-signedup). */}
-    {rememberedNote && (
+    {homepage && (
       <div class="waitlist-post" data-waitlist-state="remembered" hidden>
         <div class="waitlist-success-icon" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -148,7 +148,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
       </div>
       <Heading class="waitlist-success-title">{waitlist.successTitle}</Heading>
       <p class="waitlist-success-body">
-        {waitlist.successBody}
+        {homepage ? home.waitlist.successBody : waitlist.successBody}
       </p>
     </div>
   </div>
