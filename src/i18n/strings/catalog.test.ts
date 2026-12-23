@@ -192,6 +192,8 @@ describe('the Hindi catalog is translated, not copied', () => {
  * with a reason, on top of the shared `IDENTICAL_OK`.
  */
 const IDENTICAL_OK_ES = new Set<string>([
+  // The neutral Spanish pair is «No» / «Sí». Only «No» matches English.
+  'cookie.decline',
   // "Error" is the Spanish word too.
   'tools.export.fieldError',
   // "Euro" is the currency's name in Spanish too, and the code is the same.

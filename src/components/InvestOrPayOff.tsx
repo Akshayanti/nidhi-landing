@@ -44,7 +44,8 @@ import { downloadWorkbook, isoDate, printResults } from '../utils/shared/exportF
 import { investOrPayOffSheets, type ShownComparison } from '../utils/invest-or-pay-off/export.ts';
 import { investOrPayOffReport } from '../utils/invest-or-pay-off/report.ts';
 import type { CountryOption } from './InflationCalculator.tsx';
-import { ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { checkedScenario, damagedScenario } from '../utils/shared/checkedLink.ts';
+import { DamagedScenario, useScenarioRestart, useInputPause, ErrorLeadContext, ErrorText, heldUntilReady, markerSelect, ResultAnnouncement, ShareUrlBar, UnreadableContext, useShareLink, useResetUndo, useToolReady, useResultGate, useSteadyAbove, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 // ===========================================================================
 // Copy
@@ -183,12 +184,18 @@ export default function InvestOrPayOff({
   // Shared links carry the state after the #. ToolStateGuard, in the page
   // head, moved it out of the address bar into a window property before
   // analytics started; it is read from there, never from window.location.
+  const [broken, setBroken] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   // The form a shared link opened, while it is still untouched: its result
   // can arrive after the page opens, when the link's history loads.
   const [linkForm, setLinkForm] = useState<typeof form | null>(null);
   useEffect(() => {
     const raw = (window as unknown as Record<string, unknown>)[SHARED_STATE_GLOBAL];
+    if (typeof raw === 'string' && damagedScenario(raw)) {
+      setBroken(raw);
+      setHydrated(true);
+      return;
+    }
     const decoded = typeof raw === 'string' ? decodeState(raw) : null;
     setHydrated(true);
     if (!decoded) return;
@@ -215,8 +222,8 @@ export default function InvestOrPayOff({
   // (after the #, at click time). Never the address.
   useEffect(() => {
     if (!hydrated) return;
-    publishToolState(SHARED_STATE_GLOBAL, publishableForm(form, numberLocale, defaultCurrency, defaultCountry));
-  }, [hydrated, form, numberLocale, defaultCurrency, defaultCountry]);
+    publishToolState(SHARED_STATE_GLOBAL, broken ?? publishableForm(form, numberLocale, defaultCurrency, defaultCountry));
+  }, [hydrated, broken, form, numberLocale, defaultCurrency, defaultCountry]);
 
   // A country's history, from the site's own origin, the first time one is
   // picked that the page did not arrive with.
@@ -328,7 +335,7 @@ export default function InvestOrPayOff({
 
   function copyShareLink() {
     if (waiting) return;
-    const state = publishableForm(form, numberLocale, defaultCurrency, defaultCountry);
+    const state = checkedScenario(publishableForm(form, numberLocale, defaultCurrency, defaultCountry));
     const utm = 'utm_source=share&utm_medium=referral&utm_campaign=free_tools&utm_content=invest_or_pay_off';
     const url = `${window.location.origin}${window.location.pathname}?${utm}${state ? `#${state}` : ''}`;
     const answer = share.start();
@@ -451,12 +458,14 @@ export default function InvestOrPayOff({
   // when a box inside it is wrong: the box being typed in stays put (#827).
   const exampleRow = useSteadyAbove<HTMLDivElement>();
   const moreRow = useSteadyAbove<HTMLElement>();
+  const { form: restoredForm, restart } = useScenarioRestart(broken, () => setBroken(null));
+  if (broken !== null) return <DamagedScenario words={exportStrings} restart={restart} />;
   return (
     <AmountLocaleContext.Provider value={amountLocale}>
     <ErrorLeadContext.Provider value={exportStrings.fieldError}>
     <UnreadableContext.Provider value={exportStrings.fieldUnreadable}>
     <div className="ifc-root iop-root" data-tool-root {...heldUntilReady(toolReady)}>
-      <form className="ifc-form ph-no-capture" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
+      <form ref={restoredForm} tabIndex={-1} className="ifc-form ph-no-capture" onSubmit={(e) => e.preventDefault()} aria-label={strings.formLabel}>
         <div className="iop-formHead" ref={exampleRow}>
           {resetUndo.line ?? <p className="iop-example">{pristine ? strings.example : ''}</p>}
           <button type="button" className="btn btn--quiet iop-reset" onClick={reset} {...resetUndo.button}>
@@ -902,11 +911,13 @@ function Field(props: {
   alsoDescribedBy?: string;
 }) {
   const unreadable = useContext(UnreadableContext);
+  const pause = useInputPause();
+  const error = pause.typing ? null : props.error;
   const hintId = `${props.id}-hint`;
   const errorId = `${props.id}-error`;
-  const describedBy = [props.error ? errorId : null, props.hint ? hintId : null, props.alsoDescribedBy ?? null].filter(Boolean).join(' ') || undefined;
+  const describedBy = [error ? errorId : null, props.hint ? hintId : null, props.alsoDescribedBy ?? null].filter(Boolean).join(' ') || undefined;
   return (
-    <div className="ifc-field">
+    <div className="ifc-field" {...pause.events}>
       <label className="ifc-label" htmlFor={props.id}>{props.label}</label>
       <div className={`ifc-inputWrap${props.unit ? ' ifc-inputWrap--unit' : ''}`}>
         <input
@@ -920,7 +931,7 @@ function Field(props: {
           value={props.value}
           placeholder={props.placeholder}
           onChange={props.onChange}
-          aria-invalid={props.error ? true : undefined}
+          aria-invalid={error ? true : undefined}
           // The error is named once, through aria-describedby: given there and
           // as aria-errormessage too, some screen readers read it twice (#899).
           aria-describedby={describedBy}
@@ -928,7 +939,7 @@ function Field(props: {
         {props.unit && <span className="ifc-unit" aria-hidden="true">{props.unit}</span>}
       </div>
       <div className="ifc-fieldNote">
-        {props.error && <span className="ifc-error" id={errorId}><ErrorText>{props.value.trim() === '?' ? unreadable : props.error}</ErrorText></span>}
+        {error && <span className="ifc-error" id={errorId}><ErrorText>{props.value.trim() === '?' ? unreadable : error}</ErrorText></span>}
         {props.hint && <span className="ifc-hint" id={hintId}>{props.hint}</span>}
       </div>
     </div>

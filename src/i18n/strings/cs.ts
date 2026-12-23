@@ -112,15 +112,15 @@ export const cs: Dict = {
   },
 
   cookie: {
+    currentYes: 'Vaše současná volba: Ano.',
+    currentNo: 'Vaše současná volba: Ne.',
     title: 'Volby cookies',
-    textBefore: 'Zobrazení stránek počítáme v každém případě, abychom viděli, co pomáhá. Můžeme zaznamenávat také ',
+    textBefore: 'Web počítá zobrazení stránek v\u00A0každém případě, aby bylo vidět, co pomáhá. Může také zaznamenávat ',
     textEmphasis: 'kliknutí',
-    textAfter: ' a uložit ve vašem prohlížeči ID návštěvníka, které propojí vaše návštěvy, abychom našli nefunkční odkazy a matoucí rozvržení? Žádné reklamy, žádný prodej dat.',
-    planner:
-      'Vaše odpověď platí i v plánovači na app.nidhi.today, pokud váš prohlížeč neblokuje cookies. Tam souhlas propojí události používání s vaším účtem, abychom viděli, kde se lidé zasekávají. Vaši obrazovku nikdy nenahráváme.',
-    privacyLink: 'Podívejte se, co skutečně sbíráme →',
-    decline: 'Ne, děkuji',
-    accept: 'Ano, souhlasím',
+    textAfter: ' a\u00A0uchovávat ve vašem prohlížeči ID návštěvníka, které propojí vaše návštěvy, aby šlo odhalit nefunkční odkazy a\u00A0matoucí rozvržení? Žádné reklamy, žádný prodej dat.',
+    privacyLink: 'Podívejte se, co web sbírá →',
+    decline: 'Ne',
+    accept: 'Ano',
   },
 
   theme: {
@@ -148,16 +148,16 @@ export const cs: Dict = {
 
   about: {
     meta: {
-      title: 'O nidhi: kdo to píše a proč tomu můžete věřit | nidhi',
+      title: 'O\u00A0nidhi: osobní finance srozumitelně | nidhi',
       description:
-        'Kdo píše nidhi, jaká kvalifikace stojí za texty a jak se každá lekce o osobních financích zkoumá a dokládá zdroji.',
+        'nidhi se věnuje osobním financím, od prvního rozhodnutí v\u00A0bance po to, na co myslet při plánování pozůstalosti. Kdo web píše a\u00A0jak se lekce dokládají zdroji.',
     },
     schema: {
       name: 'O nidhi',
       description:
-        'Kdo píše nidhi, proč lze textům věřit a jak se každá lekce zkoumá a dokládá zdroji.',
+        'nidhi se věnuje osobním financím, od prvního rozhodnutí v\u00A0bance po to, na co myslet při plánování pozůstalosti. Kdo web píše a\u00A0jak se lekce dokládají zdroji.',
       organization:
-        'Vzdělávání v osobních financích na nidhi.today, založené na praxi a výzkumu, se věnuje čistému jmění, správě peněz ve více měnách a finanční nezávislosti. nidhi staví nástroje, o kterých lekce píší, a\u00a0v každé lekci uvádí zdroje.',
+        'nidhi.today je vzdělávání v\u00A0osobních financích pro celý pracovní život: lekce se zdroji, krátcí průvodci a\u00A0kalkulačky zdarma o\u00A0každodenních penězích, spoření, půjčování, investování, riziku, daních a\u00A0důchodu.',
       knowsAbout: {
         personalFinance: 'Osobní finance',
         financialLiteracy: 'Finanční gramotnost',
@@ -165,26 +165,26 @@ export const cs: Dict = {
         multiCurrencyFinance: 'Finance ve více měnách',
         financialIndependence: 'Finanční nezávislost',
         moneyManagement: 'Správa peněz',
+        saving: 'Spoření',
+        debt: 'Dluh',
+        investing: 'Investování',
+        retirementPlanning: 'Plánování důchodu',
       },
       breadcrumbHome: 'Domů',
       breadcrumbAbout: 'O nidhi',
     },
     title: 'O nidhi',
     intro:
-      'nidhi je jméno pod těmito texty i projekt, ke kterému patří. Stojím za ním já, jméno se ujalo, a když čtete lekce, čtete mě.',
+      'nidhi se věnuje osobním financím, od porozumění první nabídce z\u00A0banky po promyšlení plánování pozůstalosti před odchodem do důchodu i\u00A0po něm.',
     sections: {
-      whoIsWriting: 'Kdo píše',
-      whyYouCanTrustIt: 'Proč tomu můžete věřit',
-      howPostsAreMade: 'Jak lekce vznikají',
-      whatNidhiKnowsAbout: 'Čemu nidhi rozumí',
+      whyIStarted: 'Proč nidhi vzniklo',
+      howLessonIsMade: 'Jak vzniká lekce',
+      checkMyWork: 'Ověřte si mou práci',
+      whereItStops: 'Kde nidhi končí',
     },
     body: {
-      whoIsWriting:
-        'nidhi vzniklo, protože žádný finanční nástroj nezvládal obyčejný život s penězi ve více než jedné měně, dluhy v jiné a budoucností, která překračuje hranice. Lekce vycházejí ze stejného místa: ze skutečných otázek, na které musím odpovídat i já, a vysvětluji je tak, jak by mi je kdysi měl někdo vysvětlit.',
-      whyYouCanTrustIt1:
-        'Důvěryhodnost tu vychází z praxe a výzkumu, ne z množství titulů za jménem. nidhi staví nástroje, o kterých lekce píší, takže texty stojí na skutečném počítání, ne na opakování frází. Pokud lekce vychází ze studie nebo datového souboru, uvádí jejich název. Knihy, referenční stránky a\u00a0primární materiály, ze kterých čerpá, jsou u každé lekce uvedeny v\u00a0části „Suggested reading“ (k dalšímu čtení).',
       sourcesCount:
-        'Seznamy doporučené četby u zveřejněných lekcí (počet lekcí: {lessons}) odkazují na různé knihy, studie a referenční stránky. Počet různých zdrojů: {sources}. Zdroje citované jen v textu lekce tu započítané nejsou.',
+        'V\u00A0seznamech další četby u\u00A0{lessons} zveřejněných lekcí najdete celkem {sources} různých knih, studií a\u00A0referenčních stránek. Počítám jen zdroje z\u00A0části „Suggested reading“.',
       correctionsCount: {
         one: 'Každá zveřejněná oprava lekce se tři měsíce ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
         few: 'Každá zveřejněná oprava lekce se tři měsíce ukazuje přímo v lekci a seznam oprav (počet: {count}) najdete v ',
@@ -192,45 +192,54 @@ export const cs: Dict = {
         link: 'redakčních zásadách',
         after: '.',
       },
-      whyYouCanTrustIt2:
-        'Co to není: finanční poradenství s příslušným oprávněním. nidhi vysvětluje, jak peníze fungují, aby rozhodnutí zůstalo na vás. Neřekne vám, který fond koupit, a nikdy to dělat nebude. U rozhodnutí, která závisí na vaší daňové rezidenci, právní situaci nebo toleranci k riziku, je správnou volbou kvalifikovaný odborník. Tato hranice je záměrná a je stejná jako ta, kterou uvádí zápatí každé stránky.',
-      howPostsAreMade: {
+      whyIStarted: {
         before:
-          'Každá lekce začíná konkrétní otázkou, kterou rozebírá pomocí skutečných čísel a propočítaných příkladů, a před zveřejněním se ověřuje podle citovaných zdrojů. Nástroje AI pomáhají lekce zkoumat, psát, upravovat a kontrolovat, včetně zpochybňování jejich finančních úvah, a pomáhají stavět web a jeho nástroje zdarma. Výstup AI je koncept, nikdy zdroj: člověk je zapojený v každé fázi a každou lekci před zveřejněním čte a schvaluje. Celý postup, pravidla pro zdroje a způsob oprav najdete na stránce ',
-        link: 'redakčních zásad',
-        after: '.',
-      },
-      whatNidhiKnowsAbout: {
-        before:
-          'Texty se soustředí na čisté jmění a jeho měření, správu peněz ve více měnách, peněžní tok a spoření, dluhy a cestu k finanční nezávislosti. Pokud vás zajímá pohled na svět, který za tím vším stojí, přečtěte si, ',
+          "Chyběl mi nástroj na správu peněz ve více měnách a\u00A0plánování života přes hranice. Žádný se mi nepodařilo najít, a\u00A0tak vzniklo nidhi. Lekce vyrostly z\u00A0mých vlastních otázek. Přečtěte si, ",
         link: 'čemu věřím',
         after: '.',
       },
+      howLessonIsMade: {
+        before:
+          'Každá lekce začíná konkrétní otázkou, rozebírá ji na skutečných číslech a\u00A0ověřuje se podle zdrojů. Nástroje umělé inteligence pomáhají s\u00A0rešerší, psaním, úpravami a\u00A0kontrolou lekcí i\u00A0s\u00A0tvorbou webu a\u00A0jeho nástrojů. Výstup AI je koncept, nikdy zdroj. Účastním se každé fáze a\u00A0každou lekci před zveřejněním čtu a\u00A0schvaluji. Celý postup popisuje ',
+        link: 'stránka redakčních zásad',
+        after: '.',
+      },
+      checkMyWork:
+        'Nástroje popsané v\u00A0lekcích vytvářím, aby si výpočty šlo vyzkoušet v\u00A0praxi. Lekce, která se opírá o\u00A0studii, ji jmenuje a\u00A0uvádí své zdroje v\u00A0části „Suggested reading“ (doporučená četba).',
+      whereItStops:
+        'nidhi vysvětluje, jak fungují peníze; nikdy vám neřekne, který fond koupit. Nejde o\u00A0finanční poradenství s\u00A0příslušným oprávněním. Pokud vaše rozhodnutí závisí na daňové rezidenci, právní situaci nebo toleranci k\u00A0riziku, obraťte se na kvalifikovaného odborníka.',
     },
     cta: {
       text: 'Otázky, opravy nebo jen chcete pozdravit?',
       email: 'Napište na hello@nidhi.today',
       instagram: 'Instagram @nidhi.today',
     },
+    introWho: 'nidhi je projekt jednoho člověka.',
   },
 
   beliefs: {
     meta: {
-      title: 'Čemu věřím: poctivé nástroje pro osobní finance | nidhi',
+      title: 'Čemu věřím v\u00A0osobních financích | nidhi',
       description:
-        'Čemu při tvorbě nidhi věřím: poctivé nástroje pro osobní finance, vzdělávání ve finanční gramotnosti zdarma, žádné reklamy, žádný prodej dat a lekce zdarma navždy.',
+        'Čemu při tvorbě nidhi věřím: osobní finance srozumitelné každému, důvod za každým pravidlem, lekce zdarma, žádné reklamy a\u00A0žádný prodej vašich dat.',
     },
     schema: {
       name: 'Čemu věřím',
       description:
-        'Čemu při tvorbě nidhi věřím: poctivé nástroje pro osobní finance, vzdělávání ve finanční gramotnosti zdarma, žádné reklamy, žádný prodej dat.',
-      organization: 'Nástroje pro osobní finance a vzdělávání ve finanční gramotnosti.',
+        'Čemu při tvorbě nidhi věřím: osobní finance srozumitelné každému, důvod za každým pravidlem, lekce zdarma, žádné reklamy a\u00A0žádný prodej vašich dat.',
+      organization: 'nidhi se věnuje osobním financím, od porozumění první nabídce z\u00A0banky po promyšlení plánování pozůstalosti před odchodem do důchodu i\u00A0po něm.',
       foundingLocation: 'Praha',
       knowsAbout: {
         personalFinance: 'Osobní finance',
         financialLiteracy: 'Finanční gramotnost',
         moneyManagement: 'Správa peněz',
         multiCurrencyFinance: 'Finance ve více měnách',
+        saving: 'Spoření',
+        debt: 'Dluh',
+        investing: 'Investování',
+        retirementPlanning: 'Plánování důchodu',
+        financialIndependence: 'Finanční nezávislost',
+        netWorthTracking: 'Sledování čistého jmění',
       },
       breadcrumbHome: 'Domů',
       breadcrumbAbout: 'Čemu věřím',
@@ -238,60 +247,53 @@ export const cs: Dict = {
     title: 'Čemu věřím',
     items: {
       frustration: {
-        heading: 'Celé to začalo z frustrace',
-        body: 'Chybělo mi něco, co obyčejnému člověku pomůže naplánovat peníze, vidět, kam odcházejí, a rozhodovat se o nich lépe. Nic takového neexistovalo. Tak to stavím.',
+        heading: 'Správa peněz by měla být jednodušší',
+        body: 'I\u00A0bez finančního vzdělání má být snadné zjistit, kam vaše peníze jdou, vyznat se ve svých možnostech a\u00A0plánovat dopředu.',
       },
       noPlanner: {
-        heading: 'Plánování financí by nemělo vyžadovat finančního plánovače',
-        body: 'Ať začínáte v první práci, nebo vám do důchodu zbývá pět let, zasloužíte si nástroje a vysvětlení, které dávají smysl. Žádný žargon. Žádné nabídky k dokoupení. Jen přímé odpovědi.',
+        heading: 'Najmout si finančního plánovače by mělo být volbou',
+        body: 'Ať nastupujete do první práce, nebo se blíží váš důchod, mělo by jít porozumět vlastním financím, aniž by se vám někdo snažil něco prodat.',
       },
       accessibility: {
-        heading: 'Pro všechny, na které technologie zapomínají',
-        body: 'Spousta aplikací pohodlně zapomíná, že nástroje na peníze by měly fungovat, ať máte poruchu barvocitu, používáte čtečku obrazovky, nebo informace vnímáte jinak, třeba kvůli ADHD nebo dyslexii. Jsem queer, neurodivergentní člověk jiné barvy pleti než bílé, takže tenhle luxus mi nikdy nebyl dopřán. Bránit komukoli v porozumění vlastním penězům je prostě laciné.',
+        heading: 'Každý by měl mít možnost spravovat své vlastní peníze',
+        body: 'Jsem queer, neurodivergentní člověk jiné barvy pleti než bílé. Na přístupnosti mi osobně záleží. Nástroje na peníze by měly fungovat, ať máte poruchu barvocitu, používáte čtečku obrazovky, nebo máte ADHD či dyslexii.',
       },
       freeForever: {
         heading: 'Lekce jsou zdarma, navždy',
-        body: 'Žádný placený přístup, žádné „předplaťte si to nejlepší“. Pokud vám něco z mých textů pomohlo se lépe rozhodnout, i když můj produkt nikdy nepoužijete, přesně o to jde. Napište mi o tom. Takové zprávy mě drží v chodu.',
+        body: 'Pokud vám lekce pomůže k\u00A0lepšímu finančnímu rozhodnutí, splnila svůj účel, i\u00A0když plánovač nikdy nepoužijete.',
       },
       rulesOfThumb: {
-        heading: 'Nejen orientační pravidla',
-        body: 'Orientační pravidlo je výchozí bod, ne odpověď. Kde ho lekce uvádí, vysvětluje také, proč existuje, kde přestává platit a co závisí na vás: na zemi, příjmu, dluzích a na tom, jak daleko dopředu plánujete. Důležitější je porozumět úvaze než se řídit pravidlem, které nikdy nebylo napsané pro váš život.',
+        heading: 'Každé orientační pravidlo potřebuje své „proč“',
+        body: 'Orientační pravidlo je výchozí bod, ne odpověď.',
       },
       noAds: {
-        heading: 'Žádné reklamy, žádný prodej dat, žádné hvězdičky',
-        body: 'Nezobrazuji reklamy. Neprodávám vaše data. Nedělám tu děsivou věc, kdy si vyhledáte „rizikové životní pojištění“ a pak na něj týden vidíte reklamy všude. Vaše finance jsou vaše věc. Doslova.',
+        heading: 'Žádné reklamy, žádný prodej vašich dat',
       },
       madeInPrague: {
-        heading: 'Vytvořeno v Praze, šířeno doporučením',
-        body: 'Žádné peníze od investorů. Žádný růstový tým. Žádný billboard u dálnice. Pokud je pro vás nidhi užitečné, řekněte o něm někomu. To je moje hlavní marketingová strategie.',
+        heading: 'Vytvořeno v\u00A0Praze, šíří se doporučením',
+        body: 'nidhi tvořím nezávisle v\u00A0Praze, bez rizikového kapitálu a\u00A0marketingového týmu. Pokud vám přijde užitečné, řekněte o\u00A0něm někomu, komu by se mohlo hodit také.',
       },
     },
-    /**
-     * "In practice" notes under the beliefs that make a promise a reader can
-     * check: one fixed label, at most two short sentences, then one link to the
-     * page that holds the record. They state what is done and its limits, never a
-     * guarantee, and carry no date.
-     */
+    /** Each supporting note links to where the reader can check the commitment. */
     inPractice: {
-      label: 'V praxi:',
       noPlanner: {
         text: 'Každá lekce má označenou úroveň, takže můžete začít tam, kde právě jste, a slovníček vysvětluje pojmy, které lekce používají.',
         link: 'Vyhledejte pojem ve slovníčku',
       },
       accessibility: {
-        text: 'Při stavbě webu počítám s ovládáním klávesnicí, velikostí textu ve vašem prohlížeči, omezeným pohybem a oběma motivy. Překážky, o kterých vím, ale zůstávají.',
-        link: 'Podívejte se, co funguje a co je ještě otevřené',
+        text: 'Při tvorbě webu počítám s\u00A0ovládáním klávesnicí, velikostí textu ve vašem prohlížeči, omezením pohybu a\u00A0oběma motivy. Na zlepšování přístupnosti dál pracuji.',
+        link: 'Podívejte se, co prošlo mou kontrolou a\u00A0jak nahlásit problém',
       },
       freeForever: {
-        text: 'Dnes se každá lekce otevře bez účtu a bez platby. Slib je, že to tak zůstane.',
+        text: 'Každá lekce je dostupná bez účtu a\u00A0bez platby. To se nezmění.',
         link: 'Otevřete vzdělávací cestu',
       },
       rulesOfThumb: {
-        text: 'Od každé lekce chci, aby řekla, proč pravidlo existuje, o jaké doklady se opírá, kde přestává platit a co závisí na vás.',
+        text: 'Vysvětluji, proč pravidlo existuje, jaké doklady ho podporují, kde nestačí a\u00A0jakou roli hrají vaše okolnosti.',
         link: 'Přečtěte si, jak lekce vznikají a jak se opravují',
       },
       noAds: {
-        text: 'Analytika, která by mohla propojit vaše návštěvy, čeká na váš souhlas, a co napíšete do nástroje, zůstává ve vašem prohlížeči.',
+        text: 'Vaše návštěvy se propojují jen s\u00A0vaším svolením. Čísla zadaná do kalkulačky zůstávají ve vašem prohlížeči.',
         link: 'Přečtěte si zásady ochrany soukromí a jejich datované změny',
       },
     },
@@ -312,43 +314,43 @@ export const cs: Dict = {
    */
   accessibility: {
     meta: {
-      title: 'Přístupnost: co funguje a co zatím ne | nidhi',
+      title: 'Přístupnost a\u00A0jak nahlásit překážku | nidhi',
       description:
-        'Co nidhi nabízí lidem s klávesnicí, čtečkou obrazovky nebo slabším zrakem, jak se web kontroloval, které překážky zůstávají a jak na další upozornit.',
+        'Zjistěte, jak nidhi podporuje ovládání klávesnicí, větší text a\u00A0čtečky obrazovky, co prošlo mým testováním a\u00A0jak nahlásit překážku.',
     },
     schema: {
       name: 'Přístupnost',
       description:
-        'Co nidhi nabízí lidem s klávesnicí, čtečkou obrazovky nebo slabším zrakem, jak se web kontroloval, které překážky zůstávají a jak na další upozornit.',
+        'Zjistěte, jak nidhi podporuje ovládání klávesnicí, větší text a\u00A0čtečky obrazovky, co prošlo mým testováním a\u00A0jak nahlásit překážku.',
       breadcrumbHome: 'Domů',
       breadcrumbThis: 'Přístupnost',
     },
     title: 'Přístupnost',
     intro:
-      'Chci, aby vám nidhi fungovalo, ať stránku čtete, vidíte, slyšíte nebo ovládáte jakkoli. Zatím to tak úplně není. Tahle stránka říká, co dnes funguje, o čem vím, že je rozbité, a jak mi dát vědět o čemkoli, co vám stojí v cestě.',
+      'Chci, aby šlo nidhi používat, ať stránku čtete nebo se po ní pohybujete jakkoli. Tady najdete, co prošlo mou kontrolou, co mi mohlo uniknout a\u00A0jak mi dát vědět, když vám něco stojí v\u00A0cestě.',
     sections: {
       works: 'Co dnes funguje',
-      reviewed: 'Jak se web kontroloval',
+      reviewed: 'Jak kontroluji přístupnost',
       barriers: 'Překážky, o kterých vím',
       report: 'Dejte mi vědět o překážce',
     },
     works: {
       textSize: 'Text se zvětšuje s velikostí textu nastavenou v prohlížeči a se zvětšením stránky.',
-      keyboard: 'Odkazy, tlačítka a pole formulářů jsou navržené tak, aby byly dostupné klávesnicí, prvek, na kterém právě jste, je orámovaný a každá stránka začíná odkazem, který přeskočí na hlavní obsah. Každou výjimku, o\u00a0které vím, uvádí seznam překážek níže.',
+      keyboard: 'Mezi odkazy, tlačítky a\u00A0poli formulářů se můžete pohybovat klávesnicí. Obrys ukazuje, kde právě jste. Odkaz na začátku každé stránky umožňuje přeskočit na hlavní obsah.',
       motion: 'Pokud vaše zařízení žádá omezený pohyb, animace a plynulé posouvání se vypnou.',
       theme: 'Web má světlý a tmavý motiv; vyberete ho přepínačem nahoře na stránce, nebo se převezme z vašeho zařízení.',
       charts: 'V nástrojích zdarma se čáry grafu liší vzorem i barvou a grafy se dají číst klávesnicí. Graf zbývající jistiny ve srovnání úvěrů má pod sebou navíc posuvník a\u00a0tlačítka, kterými se dá procházet po letech, aniž byste na graf ukazovali.',
-      screenReader: 'V\u00a0nástrojích zdarma uslyší čtečka obrazovky výsledek v\u00a0jedné krátké větě, jakmile přestanete psát, a\u00a0při přechodu na pole i\u00a0nápovědu pod ním.',
+      screenReader: 'Nástroje zdarma jsou navržené tak, aby čtečky obrazovky po dopsání oznámily výsledek jednou krátkou větou a\u00A0při přechodu na pole přečetly nápovědu.',
       lessons: 'Každá lekce začíná krátkým shrnutím, říká, jak dlouho trvá ji přečíst, a má označenou úroveň, takže se ještě před čtením můžete rozhodnout, co číst.',
       languages: 'Vlastní stránky webu jsou v pěti jazycích. Lekce jsou jen v angličtině.',
     },
     reviewed: {
-      scope: 'Poslední úplná kontrola proběhla 10. listopadu 2026. Pokryla 62 stránek v pěti šířkách obrazovky, ve světlém i tmavém motivu a ve všech pěti jazycích, automatickým nástrojem i ručně, v prohlížeči na počítači. Druhé kolo se zaměřilo na dotykové ovládání, pomalé připojení, tisk, režim vysokého kontrastu a e-maily, vždy napodobené v tomto prohlížeči.',
-      limits: 'Je to kontrola, ne záruka. Nezahrnovala testování s lidmi s postižením, se čtečkou obrazovky, na skutečném telefonu ani v režimu Windows High Contrast, takže nemůže doložit, že web funguje všem.',
+      scope: 'Před zveřejněním změn hledají automatické kontroly příliš malý text, ovládací prvky, na které se těžko klepá, a\u00A0obsah, který přesahuje obrazovku. Kontrolují každou stránku v\u00A0šířce telefonu. Nástroje zdarma navíc procházejí kontrolami přístupnosti ve všech jazycích, ve světlém i\u00A0tmavém motivu.',
+      limits: 'Tyto kontroly mohou problémy přehlédnout. Nenahradí vaši zpětnou vazbu ani testování se čtečkou obrazovky, na skutečném telefonu nebo v\u00A0režimu Windows High Contrast. Nemohu zaručit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Tento seznam je aktuální k\u00a03. prosinci 2026. Položka ze seznamu zmizí, když je opravená, a nová přibude, když se o ní dozvím.',
-      none: 'Dnes na seznamu žádná není. To znamená, že o\u00a0žádné nevím, ne že web žádnou nemá: pokud vám něco překáží, dejte mi prosím vědět níže.',
+      intro: 'Poslední kontrola tohoto seznamu: 23. prosince 2026. Překážky přidávám, když se o\u00A0nich dozvím, a\u00A0odstraňuji je, když jsou opravené.',
+      none: 'V\u00A0této verzi nevím o\u00A0žádných zbývajících překážkách, ale některé mi mohly uniknout.',
     },
     report: {
       before: 'Napište na ',
@@ -363,85 +365,98 @@ export const cs: Dict = {
 
   editorialPolicy: {
     meta: {
-      title: 'Redakční zásady: jak nidhi píše své lekce | nidhi',
+      title: 'Redakční zásady: jak vznikají lekce | nidhi',
       description:
-        'Jak nidhi tvoří a ověřuje lekce, jak vybírá zdroje, proč píše pro kteroukoli zemi, jak používá AI, odděluje vzdělávání od poradenství a opravuje chyby.',
+        'Jak vzniká každá lekce osobních financí na webu nidhi, z\u00A0čeho čerpá, jak se ověřuje a\u00A0opravuje, jak se používá AI a\u00A0kde končí vzdělávání a\u00A0začíná poradenství.',
     },
     schema: {
       name: 'Redakční zásady',
       description:
-        'Jak nidhi tvoří a ověřuje každou lekci, jaká má pravidla pro zdroje, proč jsou lekce psané pro kteroukoli zemi, jak používá nástroje AI, kde je hranice poradenství a jak se řeší opravy.',
+        'Jak vzniká každá lekce osobních financí na webu nidhi, z\u00A0čeho čerpá, jak se ověřuje a\u00A0opravuje, jak se používá AI a\u00A0kde končí vzdělávání a\u00A0začíná poradenství.',
       breadcrumbHome: 'Domů',
       breadcrumbThis: 'Redakční zásady',
     },
-    title: 'Redakční zásady',
+    title: 'Jak lekce vznikají',
     intro:
-      'Texty o penězích by se měly dát snadno ověřit a měly by otevřeně přiznávat své meze. Tato stránka vysvětluje, jak každá lekce na webu nidhi vzniká, z jakých zdrojů čerpá, jak se ověřuje a opravuje, jak se při tom používají nástroje AI a kde vede hranice mezi vzděláváním a poradenstvím.',
+      {
+      before: 'Texty o\u00A0penězích by mělo být snadné ověřit a\u00A0měly by poctivě přiznávat své meze. Takto každou lekci tvořím, dokládám zdroji, ověřuji a\u00A0opravuji. Přečtěte si ',
+      aboutLink: 'o\u00A0nidhi',
+      middle: ' a\u00A0o\u00A0tom, ',
+      beliefsLink: 'čemu věřím',
+      after: '.',
+    },
     sections: {
-      howALessonIsBuilt: 'Jak lekce vzniká',
-      anyCountry: 'Psáno pro kteroukoli zemi',
-      sourcesAndFigures: 'Zdroje a čísla',
-      ai: 'Jak se používá AI',
-      advice: 'Vzdělávání, ne poradenství',
+      howALessonIsBuilt: 'Pět kroků pro každou myšlenku',
+      anyCountry: 'Co se liší podle toho, kde žijete',
+      sourcesAndFigures: 'Odkud se berou čísla',
+      ai: 'Jak používám AI',
+      advice: 'Kde končí vzdělávání',
       corrections: 'Opravy',
-      whoIsBehind: 'Kdo za tím stojí',
     },
     body: {
       builtIntro:
-        'Každá lekce začíná otázkou, kterou by položil skutečný člověk, a prochází ji se skutečnými čísly. Mnoho čtenářů s penězi teprve začíná a sebejistá věta může znít jako pokyn, proto lekce vysvětlují, místo aby říkaly, co dělat. Každá myšlenka, orientační pravidlo nebo běžná praxe prochází stejnými pěti kroky:',
+        'Každá lekce začíná otázkou, kterou by položil skutečný člověk, a\u00A0prochází ji se skutečnými čísly. Každá myšlenka, orientační pravidlo nebo běžná praxe prochází pěti kroky.',
       builtSteps: {
         idea: {
-          lead: 'Myšlenka',
-          rest: ': jednoduchými slovy, s odbornými výrazy vysvětlenými při prvním výskytu.',
+          lead: 'Myšlenka.',
+          rest: ' Jednoduchými slovy, s\u00A0odbornými výrazy vysvětlenými při prvním výskytu.',
         },
         why: {
-          lead: 'Proč ji lidé používají',
-          rest: ': jaký problém řeší a proč se ujala.',
+          lead: 'Proč ji lidé používají.',
+          rest: ' Jaký problém řeší a\u00A0proč se ujala.',
         },
         evidence: {
-          lead: 'Doklady',
-          rest: ', citované, i s jejich mezemi: data z které země, z kterých let a co vynechávají.',
+          lead: 'Doklady.',
+          rest: ' S\u00A0uvedením zdroje a\u00A0jeho mezí: data z\u00A0které země, z\u00A0kterých let a\u00A0co vynechávají.',
         },
         breaks: {
-          lead: 'Kde přestává platit',
-          rest: ': situace, pro které nevznikla.',
+          lead: 'Kde přestává platit.',
+          rest: ' Situace, pro které nevznikla.',
         },
         depends: {
-          lead: 'Co závisí na vás',
-          rest: ': země, jak stálý je váš příjem, kolik máte času, dluhy a daně.',
+          lead: 'Co závisí na vás.',
+          rest: ' Země, stabilita vašeho příjmu, kolik máte času, dluhy a\u00A0daně.',
         },
       },
       builtOutro:
-        'Orientační pravidlo je výchozí bod, ne odpověď, proto lekce popisují, co dělá mnoho lidí, a vyhýbají se slovům „vždy“ a „nikdy“, pokud je doklady neunesou. Před zveřejněním se každá lekce čte znovu kvůli dvěma věcem: zda jsou její tvrzení podložená a zda ji bez slovníku pochopí i někdo, kdo začíná. Pokud něco proklouzne, podívejte se níže do části Opravy.',
+        'Orientační pravidlo je výchozí bod, ne odpověď. Lekce popisují, co dělá mnoho lidí, aniž by to předepisovaly, a\u00A0vyhýbají se slovům „vždy“ a\u00A0„nikdy“, pokud je doklady neunesou.',
       anyCountry:
-        'Lekce jsou psané pro čtenáře kdekoli, ne pro jednu zemi. Myšlenky, které učí, například čisté jmění, diverzifikace nebo to, jak inflace ukrajuje z úspor, fungují všude stejně. Pravidla kolem nich ne: daně, důchodové a daňově zvýhodněné účty, státní důchody a dávky, úvěrové skóre, pojištění vkladů a spotřebitelské právo se liší země od země a někdy i uvnitř jedné země. Lekce vysvětlují obecnou myšlenku záměrně. Kde něco na takových pravidlech závisí, řeknou to, a poznámka „Where to check locally“ (kde si to ověřit u vás) na konci lekce jmenuje obvyklá místa, kde si je ověřit tam, kde žijete, například finanční úřad, regulátora finančního trhu nebo kvalifikovaného místního poradce. Příklady bývají v eurech; je to volba měny, ne znamení, že jde o evropské pravidlo. Kde doklady pocházejí z dat jedné země, například z historie amerického akciového trhu, lekce to také řekne, spolu s tím, co vám tato data nemusejí říct o jiných trzích.',
-      sourcesAndFigures:
-        'Tvrzení stojí na primárních a důvěryhodných sekundárních zdrojích: na uznávaných knihách, referenčních materiálech a veřejných datech. Kde lekce čerpá z konkrétních zdrojů, jsou uvedené přímo u ní v části „Suggested reading“ (k dalšímu čtení), aby šlo stopu sledovat, místo věřit mi na slovo. U\u00a0čísel, podle kterých by se čtenář mohl rozhodovat, je uvedeno, odkud pocházejí a\u00a0co zahrnují, a\u00a0lekce se porovnávají mezi sebou, aby stejná veličina měla všude stejnou hodnotu. Orientační pravidla, která nemají jeden konkrétní zdroj, jsou označená jako orientační pravidla. Pokud najdete číslo bez zdroje i\u00a0bez takového označení nebo dvě lekce, které si odporují, podívejte se níže do části „Opravy“. Propočítané příklady používají realistická čísla, a kde je číslo ukázkové, ne prognóza, lekce to řekne. Směnné kurzy v nástrojích zdarma jsou referenční kurzy centrálních bank a dalších oficiálních zdrojů, s datem na obrazovce.',
-      aiUsed1:
-        'nidhi při své práci používá nástroje AI, včetně Claude od společnosti Anthropic a dalších agentů AI. Pomáhají zkoumat, psát a upravovat lekce; kontrolovat lekce podle této stránky; zpochybňovat finanční úvahy v lekci nebo nástroji z pohledu zkušeného poradce; a stavět web a jeho nástroje zdarma. Jednotliví agenti AI jsou záměrně nasazeni na kontrolu práce ostatních, aby zachytili to, co některý z nich přehlédne.',
-      aiUsed2: {
-        before:
-          'Výstup AI je koncept, nikdy zdroj. Člověk je zapojený v každé fázi a každou lekci před zveřejněním čte a schvaluje. Model AI, který má uvažovat jako finanční poradce, je kontrolou úvahy, ne radou od odborníka s příslušným oprávněním. Web sám neposílá nic z toho, co napíšete nebo uděláte, žádné službě AI; co web sbírá, popisují ',
-        link: 'zásady ochrany soukromí',
-        after: '.',
+        {
+        rules: 'Myšlenky fungují všude stejně, pravidla kolem nich ne. Daně, důchodové účty, státní důchody a\u00A0dávky, úvěrové skóre, ochrana vkladů a\u00A0spotřebitelské právo se liší podle země a\u00A0někdy i\u00A0v\u00A0rámci jedné.',
+        note: 'Pokud lekce na takových pravidlech závisí, řekne to a\u00A0poznámka „Where to check locally“ (kde si to ověřit ve vaší zemi) za lekcí uvádí obvyklá místa, kde je ověřit.',
+        evidence: "Příklady jsou často v\u00A0eurech: jde o\u00A0volbu měny, ne o\u00A0znamení, že pravidlo je evropské. Doklady z\u00A0dat jedné země, například historie amerického akciového trhu, jsou tak označeny, spolu s\u00A0tím, co vám o\u00A0jiných trzích nemusí říct.",
       },
       advice:
-        'nidhi není finanční poradce s příslušným oprávněním a nic na tomto webu není osobní finanční, investiční ani daňové poradenství. Lekce nedoporučují konkrétní produkty, fondy ani cenné papíry. Minulá výkonnost žádné investice nezaručuje budoucí výsledky. U rozhodnutí, která závisí na vaší daňové rezidenci, právní situaci nebo toleranci k riziku, může tyto myšlenky na vaši situaci uplatnit kvalifikovaný odborník.',
+        {
+        not: 'nidhi není finanční poradce s\u00A0příslušným oprávněním a\u00A0nic na tomto webu není osobním finančním, investičním ani daňovým poradenstvím. Lekce nedoporučují konkrétní produkty, fondy ani cenné papíry.',
+        past: 'Minulá výkonnost jakékoli investice není ukazatelem budoucích výsledků.',
+        professional: 'U\u00A0rozhodnutí, které závisí na vaší daňové rezidenci, právní situaci nebo toleranci k\u00A0riziku, může tyto myšlenky na vaše poměry uplatnit kvalifikovaný odborník.',
+      },
       corrections: {
         before:
-          'Pokud je něco špatně, chci to opravit. Když narazíte na chybu, zastaralé číslo nebo tvrzení, které už neplatí, napište na ',
+          'Vidíte chybu, zastaralé číslo, tvrzení, které už neplatí, číslo bez zdroje či označení nebo dvě lekce, které si odporují? Napište na ',
         after:
-          '. Podstatné opravy se provádějí přímo v lekci a promítnou se do jejího data „Updated“ (aktualizováno), aby byla změna vidět, místo aby se tiše vyměnila. Drobnosti, jako jsou překlepy, se opravují bez změny data.',
+          '.',
       },
-      correctionsList:
-        'Když opravuji něco, co by mohlo změnit, jak věcem rozumíte nebo jak se rozhodnete, poznamenám to na tři měsíce v lekci a natrvalo to uvedu i tady. Překlepy opravuji potichu.',
-      whoIsBehind: {
-        before: 'Kdo nidhi píše a jaká zkušenost za texty stojí, najdete na ',
-        aboutLink: 'stránce O nidhi',
-        middle: '. Pohled na svět, který určuje, co se rozhoduji stavět a zveřejňovat, popisuje stránka ',
-        beliefsLink: 'Čemu věřím',
-        after: '.',
+      builtReadBack: 'Před zveřejněním si každou lekci znovu čtu kvůli dvěma věcem: zda jsou její tvrzení podložená a\u00A0zda by ji bez slovníčku pochopil i\u00A0ten, kdo začíná.',
+      sources: {
+        where: 'Tvrzení se opírají o\u00A0primární a\u00A0důvěryhodné sekundární zdroje: zavedené knihy, uznávané referenční materiály a\u00A0veřejná data. Každá lekce uvádí své konkrétní zdroje v\u00A0části „Suggested reading“ (doporučená četba).',
+        figures: 'U\u00A0čísel, podle kterých se můžete rozhodovat, uvádím zdroj i\u00A0to, čeho se týkají. Stejná veličina má ve všech lekcích stejnou hodnotu.',
+        labels: 'Řešené příklady používají realistická čísla. Orientační pravidlo bez jediného zdroje je tak označeno a\u00A0ukázkové číslo se označuje jako ukázkové, ne jako prognóza.',
+        rates: 'Směnné kurzy v\u00A0nástrojích zdarma jsou referenční kurzy centrálních bank a\u00A0dalších oficiálních zdrojů, s\u00A0datem uvedeným na obrazovce.',
       },
+      ai: {
+        uses: "K\u00A0rešerším, psaní konceptů a\u00A0úpravám lekcí, k\u00A0jejich kontrole podle této stránky a\u00A0k\u00A0tvorbě webu a\u00A0jeho nástrojů zdarma používám model Claude od společnosti Anthropic a\u00A0další AI agenty.",
+        checks: "Samostatní AI agenti si navzájem kontrolují práci a\u00A0prověřují finanční úvahy v\u00A0lekcích a\u00A0nástrojích. Tyto kontroly nemohou nahradit odborné poradenství.",
+        person: 'Výstup AI beru jako koncept. Nikdy ho necituji jako zdroj. Účastním se každé fáze a\u00A0každou lekci před zveřejněním čtu a\u00A0schvaluji.',
+        privacy: {
+          before: 'Web neposílá žádné službě AI nic z\u00A0toho, co napíšete nebo uděláte. Stránka ',
+          link: 'Zásady ochrany soukromí',
+          after: ' uvádí, co web shromažďuje.',
+        },
+      },
+      correctionsHow: 'Oprava, která by mohla změnit vaše porozumění nebo rozhodnutí, se provede v\u00A0lekci a\u00A0ukáže se v\u00A0jejím datu „Updated“ (aktualizováno). V\u00A0lekci na ni tři měsíce upozorňuji a\u00A0uvádím ji také zde, kde zůstává.',
+      correctionsTypos: 'Překlepy opravuji beze změny data „Updated“ (aktualizováno).',
     },
   },
 
@@ -452,20 +467,20 @@ export const cs: Dict = {
    */
   volunteers: {
     meta: {
-      title: 'Pomozte s překladem nidhi: dobrovolná pomoc | nidhi',
+      title: 'Pomozte přeložit nidhi: hledají se dobrovolníci | nidhi',
       description:
-        'Ovládáte španělštinu, češtinu, maráthštinu nebo připravovaný jazyk jako rodný nebo skoro stejně dobře? Pomozte zpřesnit slova nidhi a přeložit lekce.',
+        'Ovládáte španělštinu, češtinu, maráthštinu nebo další jazyk jako svůj mateřský či skoro stejně dobře? Pomozte s\u00A0revizí webu a\u00A0překladem lekcí.',
     },
     title: 'Pomozte s překladem nidhi',
     lead:
-      'nidhi si můžete přečíst v pěti jazycích a překlady vznikly s pomocí AI. Hledám lidi, kteří daný jazyk ovládají jako rodný nebo skoro stejně dobře, aby slova zněla jasně, přirozeně a přesně, a kteří pomohou s překladem lekcí, které jsou zatím jen v angličtině. Znalost financí je velké plus.',
+      'Koncepty překladů stránek a\u00A0nástrojů nidhi připravuji pomocí AI. Hledám lidi, kteří španělštinu, češtinu nebo maráthštinu ovládají jako rodný jazyk či téměř tak dobře, aby překlady zkontrolovali a\u00A0pomohli přeložit lekce, které jsou zatím jen v\u00A0angličtině. Zkušenosti z\u00A0oblasti financí vítány.',
     nowHeading: 'Pomoc potřebuji teď',
     nowNote: 'Pro hindštinu pomoc už mám.',
     cta: 'Otevřít formulář',
     note: { before: 'Formulář je v angličtině a otevře se v Google Forms. Co sbírá a jak dlouho se to uchovává: ', link: 'zásady ochrany soukromí', after: '.' },
     nextHeading: 'Připravované jazyky',
     nextNote:
-      'Ovládáte některý z nich? Nechte na stejném formuláři kontakt a ozvu se, až práce na vašem jazyce začne.',
+      'Nechte ve formuláři kontakt a\u00A0ozvu se, až začne práce na vašem jazyce.',
     doHeading: 'S čím pomůžete',
     do: {
       review: 'Projdete stránky a nástroje webu ve svém jazyce.',
@@ -485,16 +500,15 @@ export const cs: Dict = {
         link: "Jak beta funguje",
         after: ".",
       },
-      brag: { lead: 'Důvod k hrdosti:', rest: ' někdo si díky vám může číst o penězích ve svém jazyce.' },
     },
   },
   beta: {
     meta: {
-      title: "Beta osobního finančního plánovače zdarma | nidhi",
-      description: "Beta plánovače nidhi je zdarma a\u00a0jen na pozvánku z\u00a0čekací listiny. Účastníci bety mají placené funkce zdarma 12 měsíců po spuštění plánovače.",
+      title: "Beta plánovače osobních financí zdarma | nidhi",
+      description: "Zapište se na čekací listinu bety plánovače nidhi, která je zdarma a\u00A0jen na pozvánku. Kdo betu testuje, má placené funkce 12 měsíců po spuštění zdarma.",
     },
     title: "Beta plánovače",
-    lead: "Stavím plánovač pro každodenní život. Na jednom místě ukazuje, co vlastníte, dlužíte, vyděláváte a\u00a0očekáváte, že utratíte, a\u00a0promítá to do budoucnosti s\u00a0viditelnými předpoklady.",
+    lead: "Plánovač spojuje to, co vlastníte, co dlužíte, co vyděláváte a\u00A0co čekáte, že utratíte. Uvidíte, jak by se vaše čisté jmění mohlo v\u00A0čase měnit a\u00A0s\u00A0jakými předpoklady plánovač počítá.",
     opens: "Beta je zdarma. Otevřít se má v\u00a0prvním čtvrtletí\u00a02027. Přístup se může otevírat i\u00a0dřív, postupně. Datum spuštění plánovače zatím není stanovené.",
     inHeading: "Co plánovač umí",
     in: {
@@ -509,7 +523,7 @@ export const cs: Dict = {
       during: { heading: "Během bety", text: "Placené funkce jsou zdarma." },
       freeYear: { heading: "Prvních 12 měsíců po spuštění plánovače", text: "Placené funkce zůstanou zdarma. To je váš rok zdarma." },
       after: { heading: "Po vašem roce zdarma", text: "Volba je na vás: ponechat si placené funkce za zakladatelskou cenu, nebo přejít na bezplatný tarif." },
-      noCard: "Během bety ani ve vašem roce zdarma se karta nevyžaduje. Nic se neúčtuje, dokud si nezvolíte předplatné.",
+      noCard: "Během bety ani během roku zdarma nebudete potřebovat kartu. Platit budete jen tehdy, pokud se rozhodnete pro předplatné.",
     },
     doesHeading: "Co plánovač umí",
     currencies: "Můžete používat jednu měnu i\u00a0více měn.",
@@ -526,8 +540,8 @@ export const cs: Dict = {
     end: {
       remind: "Jakmile budete mít účet, připomenu vám to 30 dní, 14 dní a\u00a01 den před koncem vašeho roku zdarma, v\u00a0plánovači i\u00a0e-mailem. Pak máte dvě možnosti.",
       keepHeading: "Ponechat si placené funkce",
-      keep: "Díky účasti v\u00a0betě si můžete pořídit předplatné za zakladatelskou cenu. Účtuje se ročně. Zvolit si ji můžete až do 30 dnů po skončení vašeho roku zdarma. Zůstane stejná po celou dobu, kdy budete mít předplatné.",
-      cancel: "Pokud předplatné později zrušíte, zakladatelská cena končí. Návrat je za běžnou cenu.",
+      keep: "Na předplatné za zakladatelskou cenu máte čas do 30 dnů po skončení svého roku zdarma. Platí se ročně a\u00A0cena zůstává stejná, dokud předplatné trvá.",
+      cancel: "Pokud předplatné zrušíte a\u00A0později se vrátíte, zaplatíte běžnou cenu.",
       freeHeading: "Přejít na bezplatný tarif",
       free: "Vaše data zůstanou a\u00a0můžete je kdykoli exportovat.",
     },
@@ -537,7 +551,7 @@ export const cs: Dict = {
     why: {
       early: "Uvidíte plánovač dřív, než se otevře všem.",
       shape: "To, co mi řeknete, ovlivní, čím se stane.",
-      whole: "Nástroje zdarma odpovídají vždy na jednu otázku. Plánovač vzniká proto, aby držel celý obraz pohromadě a\u00a0šlo rozhodnutí porovnat dřív, než je uděláte.",
+      whole: "Nástroje zdarma odpovídají vždy jen na jednu otázku. Plánovač stavím, abyste viděli celý obraz a\u00A0mohli rozhodnutí porovnat dřív, než je uděláte.",
     },
     howHeading: "Jak se do bety dostat",
     invite: "Beta je jen na pozvánku. Pozvánky se rozesílají postupně, takže si účet nemůže hned založit každý.",
@@ -556,7 +570,7 @@ export const cs: Dict = {
     },
     title: 'Co se změnilo',
     intro:
-      'Drobné změny, které na tomto webu dělám, tak jak vycházejí, od nejnovějších. Žádný plán ani odpočet, jen to, co se opravdu změnilo. Nové lekce najdete na vzdělávací cestě; tahle stránka je pro všechno kolem nich.',
+      'Novinky na webu, od nejnovějších. Nové lekce najdete na vzdělávací cestě.',
     feedTitle: 'Co se změnilo na nidhi',
     followRss: 'Sledujte tyto změny přes RSS',
     countOne: '{count} změna',
@@ -583,7 +597,7 @@ export const cs: Dict = {
     },
     title: 'Nástroje pro osobní finance zdarma, které běží ve vašem prohlížeči.',
     lead: 'Nepotřebujete registraci ani účet. Každá kalkulačka níže běží celá ve vašem prohlížeči, takže co napíšete, zůstává ve vašem zařízení. Kde je potřeba převod měn, používají nástroje nejnovější oficiální směnné kurzy.',
-    planner: { text: "Každý nástroj odpovídá na jednu otázku. Plánovač vzniká proto, aby držel celý obraz pohromadě. Kdo se zapojí do bety, má jeho placené funkce 12 měsíců po spuštění zdarma.", link: "Jak funguje beta plánovače" },
+    planner: { text: "Každý nástroj odpovídá na jednu otázku. Plánovač stavím, aby držel celý obraz pohromadě. Kdo betu testuje, má jeho placené funkce 12 měsíců po spuštění zdarma.", link: "Jak funguje beta plánovače" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'Jedna měna i více',
@@ -598,7 +612,7 @@ export const cs: Dict = {
       monteCarlo: {
         kicker: 'Projekce a důchod',
         title: 'Simulátor Monte Carlo',
-        desc: 'Promítněte své úspory do budoucnosti v tisících simulací s výnosy z dlouhodobé historie světových trhů. Uvidíte nízký, mediánový a vysoký výsledek a jak často peníze vydrží, až z nich budete žít.',
+        desc: 'Nasimulujte tisíce možných výsledků pro své úspory s\u00A0historickými výnosy světových trhů. Uvidíte nízký, mediánový a\u00A0vysoký výsledek a\u00A0jak často peníze vydrží, když z\u00A0nich už žijete.',
       },
       inflation: {
         kicker: 'Ceny v čase',
@@ -627,15 +641,11 @@ export const cs: Dict = {
         strong: 'Bez registrace, bez účtu, bez e-mailu.',
         rest: ' Nástroje můžete používat přímo na stránce. Při práci s nástrojem se do adresy stránky nic nezapisuje. Volitelný odkaz ke sdílení nese vaše údaje za znakem #, v části adresy, kterou prohlížeče nikdy neposílají na server, takže je na vás, zda a s kým sdílet.',
       },
-      education: {
-        strong: 'Vzdělávání, ne poradenství.',
-        rest: ' Každý nástroj ukazuje výpočet za odpovědí i předpoklady, se kterými pracuje, aby šlo stejnou logiku použít na vaši situaci. U rozhodnutí, na kterých záleží, se poraďte s kvalifikovaným odborníkem.',
-      },
     },
     footer: {
-      before: 'Chcete delší úvahy, ze kterých tyto nástroje vycházejí? Přečtěte si ',
-      blogLink: 'vzdělávací cestu nidhi',
-      middle: ', osnovu, ze které vycházejí, nebo zjistěte, ',
+      before: 'Zajímají vás úvahy, ze kterých tyto nástroje vycházejí? Projděte si ',
+      blogLink: 'vzdělávací cestu',
+      middle: ', osnovu, o\u00A0kterou se opírají, nebo si přečtěte, ',
       beliefsLink: 'čemu věřím v otázkách peněz a plánování',
       after: '.',
     },
@@ -654,7 +664,7 @@ export const cs: Dict = {
       breadcrumbHome: 'Domů',
       breadcrumbThis: 'Soukromí',
     },
-    title: 'Soukromí, upřímně',
+    title: 'Zásady ochrany soukromí',
     intro:
       'Krátce: sbíráme co nejméně, nic neprodáváme a to, co o vás máme, si můžete nechat kdykoli smazat. Plánovač ještě neběží. To, co tyto zásady říkají o tom, jak nakládá s údaji, bude platit, až poběží.',
     updatedLabel: 'Naposledy upraveno: ',
@@ -674,7 +684,7 @@ export const cs: Dict = {
 
     lead: {
       always: 'Vždy, aby web fungoval a zlepšoval se:',
-      withConsent: 'Jen pokud na cookie liště kliknete na „Ano, souhlasím“:',
+      withConsent: 'Jen pokud na cookie liště kliknete na „Ano“:',
       newsletter: 'Pokud se přihlásíte k odběru newsletteru blogu:',
       waitlist: 'Pokud se zapíšete na čekací listinu plánovače:',
       volunteers: 'Pokud nám nabídnete pomoc s překladem webu:',
@@ -734,16 +744,18 @@ export const cs: Dict = {
         'Náhodné ID návštěvníka, které PostHog ukládá ve vašem prohlížeči (localStorage), aby propojil vaše návštěvy. Neobsahuje jméno ani e-mail, ale protože propojuje vaše návštěvy v čase, odliší váš prohlížeč od ostatních. Proto je pseudonymní, ne anonymní, a čeká na váš souhlas. Když později souhlas odmítnete, smaže se; potom ID platí jen pro stránku, na které právě jste, takže pozdější události se s dřívějšími nepropojí.',
       planner: {
         anonymous:
-          'Dokud na cookie liště nedáte souhlas: zobrazení stránek a události používání, například kterou obrazovku otevřete nebo že přidáte účet, spustíte projekci nebo uložíte scénář „co kdyby“. Tyto události zaznamenávají částky jen jako hrubá rozpětí. Neobsahují jméno, e-mail ani ID účtu a každé ID účtu nebo položky v adrese stránky se před odesláním nahradí. Kvůli nim se ve vašem prohlížeči nic neukládá.',
+          'Pokud na vlastní otázku plánovače ohledně cookies neodpovíte ano: zobrazení stránek a\u00A0události používání, například kterou obrazovku otevřete nebo že přidáte účet, spustíte projekci či uložíte scénář „co kdyby“. Tyto události zaznamenávají částky jen jako hrubá rozpětí. Neobsahují jméno, e-mail ani ID účtu a\u00A0každé ID účtu nebo položky v\u00A0adrese stránky se před odesláním nahradí. Kvůli nim se ve vašem prohlížeči nic neukládá.',
         consented:
-          'Jen pokud souhlasíte: tytéž události, propojené s kódem vytvořeným z vašeho účtu, abychom viděli, kde se jeden člověk napříč návštěvami zasekává. Kód neobsahuje vaše jméno, e-mail ani ID účtu a nedá se na ně převést zpět, ale když nás požádáte o dohledání nebo smazání vašich událostí, dokážeme ho s vaším účtem spárovat. PostHog pak ve vašem prohlížeči ukládá náhodné ID návštěvníka, aby propojil vaše návštěvy.',
+          'Jen pokud tam odpovíte ano: tytéž události, propojené s\u00A0kódem vytvořeným z\u00A0vašeho účtu, abychom viděli, kde se jeden člověk napříč návštěvami zasekává. Kód neobsahuje vaše jméno, e-mail ani ID účtu a\u00A0nedá se na ně převést zpět, ale když nás požádáte o\u00A0dohledání nebo smazání vašich událostí, dokážeme ho s\u00A0vaším účtem spárovat. PostHog pak ve vašem prohlížeči ukládá náhodné ID návštěvníka, aby propojil vaše návštěvy.',
       },
       consentChoice: {
-        before: 'Od 6. listopadu 2026 se ukládá do cookie (',
+        before: 'Uchovává se v\u00A0localStorage vašeho prohlížeče, jen pro tento web: odpověď pod klíčem ',
+        middle: ' a\u00A0pod klíčem ',
         after:
-          ') pro nidhi.today a jeho subdomény, mezi které patří i plánovač, na jeden rok, takže jedna odpověď platí pro oba weby. Obsahuje jen „accepted“ nebo „declined“ a váš prohlížeč ji posílá s každým požadavkem na oba weby.',
+          ' datum, podle kterého se určuje, kdy se zeptat znovu. Obsahuje jen „accepted“ nebo „declined“ a\u00A0toto datum a\u00A0nikam se neodesílá. Lišta se za rok zeptá znovu. Odpověď můžete kdykoli změnit v\u00A0„Nastavení cookies“.',
         older:
-          'Volba provedená před tímto datem zůstává v localStorage vašeho prohlížeče pod stejným názvem a platí jen na tomto webu; plánovač se zeptá sám. Jakmile tento web uvidí sdílenou odpověď, starší kopie se smaže, takže se sem nemůže vrátit. Pokud váš prohlížeč blokuje cookies, uloží se vaše odpověď místo toho do localStorage tohoto webu, platí jen na tomto webu a vydrží, dokud nesmažete data prohlížeče.',
+          'Od 6. listopadu do 23. prosince 2026 se odpověď uchovávala v\u00A0cookie pro nidhi.today a\u00A0jeho subdomény, pokud váš prohlížeč cookies povoloval. Při vaší příští návštěvě se tento web pokusí odpověď přesunout do localStorage a\u00A0cookie smazat. Pokud prohlížeč webu nedovolí odpověď uložit, lišta se zeptá znovu při každé návštěvě.',
+        planner: 'Vaše odpověď zde neplatí pro plánovač. Po spuštění se plánovač zeptá sám.',
       },
     },
 
@@ -1035,10 +1047,10 @@ export const cs: Dict = {
     meta: {
       title: 'Stránka nenalezena (404) | nidhi',
       description:
-        'Tato stránka na webu nidhi neexistuje. Mohla být přesunutá, adresa URL může obsahovat překlep nebo je odkaz zastaralý. Pokračujte na úvodní stránce.',
+        'Tato stránka na webu nidhi neexistuje. Mohla být přesunuta, nebo je v\u00A0adrese překlep.',
     },
     heading: '404',
-    body: 'Stránka, kterou hledáte, neexistuje.',
+    body: 'Tato stránka neexistuje.',
     cta: 'Na úvodní stránku',
     lessons: 'Lekce',
     tools: 'Nástroje zdarma',
@@ -1046,34 +1058,30 @@ export const cs: Dict = {
 
   subscribe: {
     region: 'Odběr newsletteru',
-    title: 'Nové lekce přímo do vaší schránky',
-    text: 'Jeden e-mail, když vyjde něco nového. Žádný spam, odhlásit se jde kdykoli.',
+    title: 'Nové lekce e-mailem',
+    text: 'Po potvrzení vám přijde e-mail, když vyjde nová lekce nebo nový průvodce z\u00A0Inkluzivních financí. Odběr můžete kdykoli odhlásit.',
     inEnglish: 'Lekce i e-maily jsou v angličtině.',
     readers: 'Nové lekce už e-mailem dostává {n}+ lidí.',
     emailLabel: 'E-mailová adresa',
     button: 'Odebírat',
-    privacyBefore: 'Dvojí potvrzení. ',
+    privacyBefore: 'Potvrzení e-mailem. ',
     privacyLink: 'Zásady ochrany soukromí',
     privacyAfter: '.',
-    rssFollow: 'Sledovat přes RSS',
     alreadySubscribed: 'Už odebírám',
     notNow: 'Teď ne',
     successTitle: 'Zkontrolujte svou schránku',
-    successBefore: 'Potvrzovací odkaz je na cestě na adresu ',
-    successAfter: '. Odběr dokončíte kliknutím na tlačítko v tom e-mailu. Zabere to vteřinu.',
+    successBefore: 'Pokud adresa ',
+    successAfter: ' ještě není přihlášená k\u00A0odběru, míří na ni potvrzovací odkaz. Přihlášení dokončíte kliknutím na tlačítko v\u00A0tom e-mailu.',
     yourEmail: 'váš e-mail',
     hintBefore: 'Ani po minutě nepřišel žádný e-mail? Pokud tato adresa už odběr má, nic se nemění a nový e-mail nepřijde. Jinak zkontrolujte spam, nebo ',
     hintRetry: 'zkuste jinou adresu',
     hintAfter: '.',
-    compactSentBefore: 'Potvrzovací odkaz odeslán na ',
-    compactSentAfter: '.',
-    compactRetry: 'Použít jiný e-mail',
     confirmPrompt: 'Je tato adresa správná?',
     confirmYes: 'Ano, odebírat',
     confirmChange: 'Změnit',
     noScript: 'K přihlášení je potřeba JavaScript, který je v tomto prohlížeči vypnutý nebo blokovaný. Můžete také napsat na hello@nidhi.today.',
     undo: 'Vrátit zpět',
-    dismissedPermanent: 'Díky za odběr! Na tomto zařízení se už tento banner nezobrazí.',
+    dismissedPermanent: 'Díky za přihlášení k\u00A0odběru. Na tomto zařízení se už tento banner nezobrazí.',
     dismissedLater: 'Tento banner se později zase zobrazí.',
     sending: 'Odesílání…',
     notConfigured: 'Odběr zatím není nastavený. Zkuste to brzy znovu, nebo použijte kanál RSS.',

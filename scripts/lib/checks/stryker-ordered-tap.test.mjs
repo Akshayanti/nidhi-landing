@@ -84,7 +84,7 @@ describe('the runner Stryker is given', () => {
     // An upgrade that changes any of this is read again before it is let in:
     // what the class is handed, and the three lines the order rests on.
     for (const pkg of ['core', 'tap-runner', 'api']) {
-      assert.equal(JSON.parse(read(`node_modules/@stryker-mutator/${pkg}/package.json`)).version, '10.1.1', pkg);
+      assert.equal(JSON.parse(read(`node_modules/@stryker-mutator/${pkg}/package.json`)).version, '10.2.0', pkg);
     }
     assert.equal(Object.getPrototypeOf(OrderedTapTestRunner), TapTestRunner);
     assert.deepEqual(TapTestRunner.inject, ['options', 'logger', 'globalNamespace']);

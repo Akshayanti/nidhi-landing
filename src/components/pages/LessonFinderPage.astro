@@ -71,6 +71,15 @@ const shelves = shelvesFor(liveLessons, liveGuideIds).map((shelf) => ({
   guides: shelf.guides.map((id) => guideById.get(id)!),
 }));
 
+// Keep one native radio group. Each heading gives a shorter list to scan.
+const needGroups = [
+  { title: t.everydayGroup, needs: ['own', 'money', 'debt', 'cushion'] },
+  { title: t.futureGroup, needs: ['invest', 'risk', 'goal', 'fees'] },
+  { title: t.lifeGroup, needs: ['habits', 'plan', 'sharing', 'borders', 'fit'] },
+  { title: t.unsureGroup, needs: ['unsure'] },
+].map(({ title, needs }) => ({ title, choices: shelves.filter(({ need }) => needs.includes(need)) }));
+if (needGroups.flatMap((group) => group.choices).length !== shelves.length) throw new Error('Unassigned lesson finder choice');
+
 const pill = (level: string) => (level === 'inclusive-finances' ? s.inclusivePill : learn.levels[level] ?? level);
 
 const FINDER_PATH = '/blog/find/';
@@ -146,14 +155,19 @@ const steps = [
         <form class="learn-card" data-finder-form novalidate>
           <fieldset class="learn-toolQuestion" data-step="need" aria-describedby="finder-error">
             <legend tabindex="-1"><span class="finder-progress" data-progress></span>{t.question}</legend>
-            <div class="learn-checks">
-              {shelves.map((shelf) => (
-                <label class="learn-check">
-                  <input type="radio" name="need" value={shelf.need} />
-                  <span>{t.needs[shelf.need]}</span>
-                </label>
-              ))}
-            </div>
+            {needGroups.map(({ title, choices }, index) => choices.length > 0 && (
+              <div role="group" aria-labelledby={'need-group-' + index}>
+                <h2 class="finder-groupHeading" id={'need-group-' + index}>{title}</h2>
+                <div class="learn-checks">
+                  {choices.map((shelf) => (
+                    <label class="learn-check">
+                      <input type="radio" name="need" value={shelf.need} />
+                      <span>{t.needs[shelf.need]}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
           </fieldset>
           {shelves.filter((shelf) => shelf.questions.length > 0).map((shelf) => (
             <fieldset class="learn-toolQuestion" data-step="question" data-for={shelf.need} hidden>

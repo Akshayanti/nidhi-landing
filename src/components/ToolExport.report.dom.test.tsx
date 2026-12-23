@@ -72,20 +72,34 @@ describe('the printed report', () => {
 
   it('gives the answer as the page words it, the first line leading, then what it means', () => {
     const { article } = mount();
-    const [answer, meaning, last, ...rest] = [...article.querySelectorAll('section.tool-reportBlock')];
+    const [answer, meaning, ...rest] = [...article.querySelectorAll('section.tool-reportBlock')];
     assert.equal(rest.length, 0);
     assert.equal(answer.querySelector('h2')!.textContent, r.answer);
     assert.deepEqual(texts(answer, 'p'), REPORT.answer);
     assert.deepEqual([...answer.querySelectorAll('p')].map((p) => p.getAttribute('class')), ['tool-reportLead', null]);
     assert.equal(meaning.querySelector('h2')!.textContent, r.meaning);
     assert.deepEqual(texts(meaning, 'p'), [REPORT.meaning]);
-    assert.equal(last.querySelector('h2')!.textContent, r.assumptions);
   });
 
   it('leaves out what a report does not carry', () => {
     const { article } = mount();
-    assert.deepEqual(texts(article, 'h2'), [r.answer, r.meaning, r.assumptions]);
+    // Nothing assumed: no "Assumptions" heading over an empty block.
+    assert.deepEqual(texts(article, 'h2'), [r.answer, r.meaning]);
     assert.equal(article.querySelectorAll('table, figure, ul').length, 0);
+  });
+
+  it('prints the assumptions block for a list alone and for a table alone', () => {
+    const listed = mount({ assumptions: ['Prices are national averages.'] }).article;
+    assert.deepEqual(texts(listed, 'h2'), [r.answer, r.meaning, r.assumptions]);
+    const block = [...listed.querySelectorAll('section.tool-reportBlock')].at(-1)!;
+    assert.deepEqual(texts(block, 'ul > li'), ['Prices are national averages.']);
+    assert.equal(block.querySelectorAll('table').length, 0);
+    cleanup();
+    const tabled = mount({ assumptionTable: { caption: 'assumed', head: ['Item', 'Value'], rows: [['Rate', 2]] } }).article;
+    assert.deepEqual(texts(tabled, 'h2'), [r.answer, r.meaning, r.assumptions]);
+    const last = [...tabled.querySelectorAll('section.tool-reportBlock')].at(-1)!;
+    assert.deepEqual(texts(last, 'caption'), ['assumed']);
+    assert.equal(last.querySelectorAll('ul').length, 0);
   });
 
   it('prints what was entered, the tables and the assumptions, in that order', () => {

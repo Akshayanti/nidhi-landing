@@ -67,6 +67,7 @@ const KEY = {
   updates: 'updates@nidhi.today',
   rates: 'api.frankfurter.dev',
   cookieConsent: 'nidhi-cookie-consent',
+  cookieConsentDate: 'nidhi-cookie-consent-date',
   themeMode: 'nidhi-theme-mode',
   internal: 'nidhi-internal',
   readingProgress: 'nidhi-reading-progress',
@@ -334,8 +335,9 @@ const archiveRange = earliest && first
       </ul>
       <p><strong>{lead.consentChoice}</strong></p>
       <ul>
-        <li>{collect.consentChoice.before}<code>{KEY.cookieConsent}</code>{collect.consentChoice.after}</li>
+        <li>{collect.consentChoice.before}<code>{KEY.cookieConsent}</code>{collect.consentChoice.middle}<code>{KEY.cookieConsentDate}</code>{collect.consentChoice.after}</li>
         <li>{collect.consentChoice.older}</li>
+        <li>{collect.consentChoice.planner}</li>
       </ul>
       <p><strong>{lead.browserOnly}</strong></p>
       <ul>
@@ -523,7 +525,7 @@ const archiveRange = earliest && first
   .privacy-intro {
     font-size: var(--text-prose);
     color: var(--color-text-primary);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 
@@ -531,9 +533,9 @@ const archiveRange = earliest && first
      changelog's language. Both are set apart from the copy they qualify:
      a reader who skims the intro or the log should still not miss them. */
   .privacy-note {
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     color: var(--color-deep-blue);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
     padding: var(--space-2) var(--space-3);
     background: var(--color-border-light);
@@ -560,14 +562,10 @@ const archiveRange = earliest && first
     scroll-margin-top: 80px;
   }
 
-  .privacy-container h2:first-of-type {
-    margin-top: var(--space-2);
-  }
-
   .privacy-container p {
     font-size: var(--text-base);
     color: var(--color-text-secondary);
-    line-height: 1.7;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 
@@ -576,7 +574,7 @@ const archiveRange = earliest && first
     padding-left: var(--space-5);
     color: var(--color-text-secondary);
     font-size: var(--text-base);
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
   .privacy-container li {
@@ -626,9 +624,12 @@ const archiveRange = earliest && first
      A visually-distinct block that signals "this is meta/audit content,
      not policy text". Card background + an eyebrow label, plus entries
      rendered in a timeline style with a left rail and date markers. */
+  /* A box of text: no wider than the measure plus its padding, centred. */
   .changelog-section {
-    margin-top: var(--space-10);
-    padding: var(--space-6) var(--space-6) var(--space-5);
+    box-sizing: border-box;
+    max-inline-size: calc(var(--measure) + 2 * var(--space-6));
+    margin: var(--space-10) auto 0;
+    padding: var(--space-10) var(--space-6) var(--space-5);
     background: var(--color-border-light);
     border-radius: var(--radius-lg);
   }
@@ -647,13 +648,13 @@ const archiveRange = earliest && first
      section, not a primary policy chapter, so dial the visual weight back. */
   .changelog-section h2 {
     font-size: var(--text-lead);
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-4);
   }
 
   .changelog-section .changelog-intro {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 
@@ -748,7 +749,7 @@ const archiveRange = earliest && first
   /* Scope the changelog summary/details typography so they don't inherit
      the default .privacy-container p/ul styles. */
   .changelog-section .changelog-summary {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-primary);
     line-height: var(--leading-body);
     margin: 0;
@@ -759,7 +760,7 @@ const archiveRange = earliest && first
     margin: var(--space-2) 0 0;
     padding-left: var(--space-4);
     list-style: disc;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: var(--leading-body);
   }
@@ -875,7 +876,7 @@ const archiveRange = earliest && first
     .privacy-container h2 { font-size: var(--text-lead); }
 
     .changelog-section {
-      padding: var(--space-5) var(--space-4);
+      padding-inline: var(--space-4);
     }
     .changelog-section h2 { font-size: var(--text-base); }
     .changelog-entry { padding-left: var(--space-4); }

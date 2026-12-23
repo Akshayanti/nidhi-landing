@@ -201,7 +201,7 @@ describe('what the page head and the site read from here', () => {
   it('the guard’s pattern matches each state key and no other name', () => {
     const one = new RegExp(`^${STATE_KEY_PATTERN}$`);
     for (const key of STATE_KEYS) assert.match(key, one);
-    const keys: readonly string[] = STATE_KEYS;
+    const keys = [...STATE_KEYS, 'v', 'z'];
     for (let code = 32; code < 127; code++) {
       const name = String.fromCharCode(code);
       assert.equal(one.test(name), keys.includes(name), JSON.stringify(name));

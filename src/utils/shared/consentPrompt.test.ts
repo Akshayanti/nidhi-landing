@@ -150,7 +150,7 @@ describe('consentPrompt.js', () => {
     assert.doesNotMatch(SOURCE, /\.inert\s*=|trapFocus/);
   });
 
-  it('puts "No thanks" first, before "Sure" and the privacy link', () => {
+  it('puts "No" first, before "Yes" and the privacy link', () => {
     const decline = COMPONENT.indexOf('id="cookie-decline"');
     const accept = COMPONENT.indexOf('id="cookie-accept"');
     const link = COMPONENT.indexOf('data-attr="cookie-privacy-link"');
@@ -292,7 +292,7 @@ describe('consentPrompt.js', () => {
     assert.deepEqual(p.calls, ['save accepted', 'apply']);
   });
 
-  it('the "Cookie choices" link moves focus to "No thanks"; an answer gives it back to the page', () => {
+  it('the "Cookie choices" link moves focus to "No"; an answer gives it back to the page', () => {
     const p = page(null);
     p.field.focus();
     p.skip.focus();
@@ -329,7 +329,7 @@ describe('consentPrompt.js', () => {
     assert.deepEqual(p.calls, ['save declined', 'apply']);
   });
 
-  it('reopens from "Cookie settings", and only from there, with focus on "No thanks" and back on close', () => {
+  it('reopens from "Cookie settings", and only from there, with focus on "No" and back on close', () => {
     const p = page('declined');
     p.main.click();
     assert.ok(!p.open());

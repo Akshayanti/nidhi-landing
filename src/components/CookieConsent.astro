@@ -5,7 +5,7 @@
  * "Cookie choices" link that leads to it sits right after "Skip to content"
  * (BaseLayout.astro), and the sheet itself comes after the footer, so the
  * page reads in its usual order. The text and the two answers are the same
- * as when it was a dialog; "No thanks" comes first, and the two buttons look
+ * as when it was a dialog; "No" comes first, and the two buttons look
  * the same.
  */
 import { DEFAULT_LOCALE, dict, localizedPath, type Locale } from '../i18n';
@@ -25,10 +25,10 @@ const strings = dict(locale);
   <p id="cookie-text" class="cookie-text">
     {strings.cookie.textBefore}<em>{strings.cookie.textEmphasis}</em>{strings.cookie.textAfter}
   </p>
-  <p id="cookie-planner" class="cookie-text">{strings.cookie.planner}</p>
+  <p id="cookie-current" class="cookie-text" hidden data-yes={strings.cookie.currentYes} data-no={strings.cookie.currentNo}></p>
   <div class="cookie-actions">
-    <button type="button" id="cookie-decline" class="btn btn--outline" data-attr="cookie-decline">{strings.cookie.decline}</button>
-    <button type="button" id="cookie-accept" class="btn btn--outline" data-attr="cookie-accept">{strings.cookie.accept}</button>
+    <button type="button" id="cookie-decline" class="btn btn--outline" aria-describedby="cookie-text cookie-current" data-attr="cookie-decline">{strings.cookie.decline}</button>
+    <button type="button" id="cookie-accept" class="btn btn--outline" aria-describedby="cookie-text cookie-current" data-attr="cookie-accept">{strings.cookie.accept}</button>
   </div>
   <p class="cookie-sub">
     <a href={localizedPath(locale, '/privacy/')} data-attr="cookie-privacy-link">{strings.cookie.privacyLink}</a>
@@ -160,7 +160,7 @@ const strings = dict(locale);
      after the title, before the explanation (owner, Nov 27, 2026, #769):
      the sheet opens on them, and neither has to be found thousands of pixels
      down a scroll area. Only the drawing order changes: a screen reader and
-     the Tab key still meet the explanation, then "No thanks", "Sure", the
+     the Tab key still meet the explanation, then "No", "Yes", the
      link. */
   @media (height < 30rem) {
     .cookie-sheet:not([hidden]) {
@@ -182,7 +182,7 @@ const strings = dict(locale);
     flex: 1 1 8rem;
     min-width: 0;
     /* The top and bottom padding stops at 10px: growing with the text, it
-       made "No thanks" taller than the sheet on a small phone at 400%, with
+       made the "No" button taller than the sheet on a small phone at 400%, with
        its focus ring cut off. */
     padding-block: min(0.625rem, 10px);
     font-weight: 700;

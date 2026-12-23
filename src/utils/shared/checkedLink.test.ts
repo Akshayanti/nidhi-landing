@@ -11,7 +11,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { crc32 } from 'node:zlib';
-import { CHECK_KEY, FORMAT_KEY, checkOf, openState, pairsOf, sealState, type Pair } from './checkedLink.ts';
+import { checkedScenario, damagedScenario, CHECK_KEY, FORMAT_KEY, checkOf, openState, pairsOf, sealState, type Pair } from './checkedLink.ts';
 
 /** The check of a text as it is defined: CRC-32 of its UTF-8 bytes, eight lower-case hex digits. */
 const sum = (text: string): string => crc32(Buffer.from(text, 'utf8')).toString(16).padStart(8, '0');
@@ -200,5 +200,18 @@ describe('opening a state that arrived', () => {
   it('damaged when any other key is there twice, though the check is right for both', () => {
     assert.equal(openState(written(checked([['f', '2'], ['n', '3'], ['n', '3']])), '2'), 'damaged');
     assert.equal(openState(written(checked([['f', '2'], ['v1', 'a'], ['c', 'INR'], ['v1', 'b']])), '2'), 'damaged');
+  });
+});
+
+describe('scenario links preserve the input named f', () => {
+  it('accepts empty and legacy states, rejects a truncated or edited checked state', () => {
+    assert.equal(checkedScenario(''), '');
+    for (const raw of ['f=3&a=54321', 's=100&f=0.5', 'f=1&b=123']) {
+      const sealed = checkedScenario(raw);
+      assert.equal(damagedScenario(raw), false);
+      assert.equal(damagedScenario(sealed), false);
+      assert.equal(damagedScenario(sealed.replace('f=', 'f=8')), true);
+      for (let i = 1; i < sealed.length; ++i) assert.equal(damagedScenario(sealed.slice(0, i)), true);
+    }
   });
 });

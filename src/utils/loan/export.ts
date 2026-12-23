@@ -163,7 +163,7 @@ export function loanSheets({ island, common, currency, vendors, results, names, 
     field(c.principal, (v) => major(v.principal)),
     field(c.rate, (v) => rate(v.annualRatePct)),
     field(c.solveFor, (v) => (v.modeKind === 'term' ? c.modeTerm : c.modePayment)),
-    field(c.term, (v) => (v.modeKind === 'term' ? whole(v.termMonths) : null)),
+    field(c.termInMonths, (v) => (v.modeKind === 'term' ? whole(v.termMonths) : null)),
     field(c.monthly, (v) => (v.modeKind === 'payment' ? major(v.monthlyPayment) : null)),
     field(c.rateStructure.title, (v) => (v.rateKind === 'hybrid' ? c.hybrid : c.fixed)),
   ];

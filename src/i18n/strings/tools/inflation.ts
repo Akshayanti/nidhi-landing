@@ -55,7 +55,7 @@ export const inflationEn = {
       'What a price costs after years of inflation',
       "What a past amount is worth today, at a rate you choose or with a country's actual yearly inflation",
       'Whether a raise or a savings return keeps up with inflation, with the exact real rate',
-      'Every result also shown one percentage point lower and higher',
+      'Compare nearby rates when you choose the inflation rate',
       'Yearly inflation history for {countries} countries and the euro area, from the World Bank',
       'For {joinedAll} countries, answers up to the latest month, with a monthly consumer price index from the BIS or the World Bank',
       'Rates from {minRate} to {maxRate}% a year, so hyperinflation can be shown',
@@ -68,7 +68,7 @@ export const inflationEn = {
     useCases: [
       "Seeing what a salary from a few years ago would need to be today to buy the same, using a country's recorded inflation, before a conversation about a raise.",
       "Seeing what an amount from years ago is worth today, such as an old rent or a first salary.",
-      "Putting a price on a goal years away, such as tuition, at a rate you choose: costs like tuition can rise faster or slower than prices in general.",
+      "Pricing a goal years away at a rate you choose. Tuition, for example, can rise faster or slower than prices in general.",
     ],
     plannerPoints: [
       "It will show what higher inflation than you assumed does to your whole plan.",
@@ -86,7 +86,7 @@ export const inflationEn = {
      */
     lead: {
       before: 'See what inflation does to an amount over the years',
-      wide: ", forwards or backwards, at a rate you choose or with a country's actual history. Every answer comes with the same sum one point lower and higher, because it is a scenario, not a forecast",
+      wide: ", forwards or backwards, at a rate you choose or with a country’s actual history. For a rate you choose, you can compare the result with nearby rates up to one percentage point away. These scenarios can’t predict future prices",
       after: '. Everything runs in your browser; nothing you type is sent anywhere.',
     },
     /** Three short notes, each a `<strong>` lead and the explanation after it, in this order. */
@@ -95,7 +95,7 @@ export const inflationEn = {
       items: {
         steady: {
           lead: 'One rate, every year.',
-          rest: ' The tool applies the rate you type once a year, the same every year. Real prices rise unevenly: some years jump, a few fall, and an average over a decade hides both.',
+          rest: ' The tool applies the rate you type once a year. Real prices rise unevenly: some years jump, a few fall, and an average over a decade hides both.',
         },
         personal: {
           lead: 'National inflation is an average.',
@@ -146,11 +146,11 @@ export const inflationEn = {
       items: [
         {
           q: 'What does the answer mean?',
-          a: 'It works out one scenario: if prices rise at the rate you typed, every year, for the years you chose, what does an amount correspond to? “What will it buy later?” shows what an amount could buy in the future, in today\'s money. “What will it cost later?” carries a price forward. “What is an old amount worth today?” brings an old amount up to date. “Does it keep up?” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
+          a: 'It works out one scenario: prices rise at the rate you typed, every year, for the years you chose. “What will it buy later?” shows what an amount could buy in the future, in today\'s money. “What will it cost later?” carries a price forward. “What is an old amount worth today?” brings an old amount up to date. “Does it keep up?” compares a raise or a savings return with inflation. Answers are rounded and say “about”, because the rate is an assumption, not a measurement.',
         },
         {
-          q: 'Why does every answer come with two more?',
-          a: 'Nobody knows what inflation will average over the next ten years. The line under each answer repeats the sum one percentage point lower and one higher (never below 0%), so you can see how much the answer depends on the rate. Over long periods a single point makes a large difference, which is why one figure on its own can read as more certain than it is.',
+          q: 'Why compare nearby inflation rates?',
+          a: 'Nobody knows what inflation will average over the next ten years. When you choose a rate, the calculator also shows what happens at nearby rates, up to one percentage point away. It stops at 0% and at the highest rate you can enter. Over long periods a single point makes a large difference, so one figure can look more certain than it is.',
         },
         {
           q: 'Is national inflation the same as my inflation?',
@@ -396,8 +396,8 @@ export const inflationEn = {
       about: 'about {amount}',
       moreThan: 'more than {amount}',
       lessThan: 'less than {amount}',
-      /** The line under an answer: the same sum one point either side, as two short sentences after the label. */
-      bandLabel: 'With one point less or more inflation:',
+      /** Nearby rates for a chosen rate, up to one percentage point away. */
+      bandLabel: 'What if inflation changes by up to one percentage point?',
       bandItem: 'At {rate} a year, {result}.',
       bandKeep: 'At {rate} inflation, {real} a year.',
       method: 'Compounded once a year, at the same rate every year. A scenario, not a forecast.',
@@ -472,7 +472,7 @@ export const inflationHi: typeof inflationEn = {
       'सालों की महँगाई के बाद किसी चीज़ की क़ीमत',
       'पुरानी रकम आज कितनी के बराबर है, आपकी चुनी दर पर या किसी देश की दर्ज हुई सालाना महँगाई के साथ',
       'वेतन वृद्धि या बचत पर रिटर्न महँगाई के बराबर चलता है या नहीं, सटीक असली दर के साथ',
-      'हर नतीजा एक प्रतिशत अंक कम और ज़्यादा पर भी',
+      'महँगाई दर खुद चुनने पर आस-पास की दरों से तुलना करें',
       'World Bank से {countries} देशों और यूरो क्षेत्र की सालाना महँगाई का इतिहास',
       '{joinedAll} देशों के लिए सबसे नए महीने तक के जवाब, BIS या World Bank के मासिक उपभोक्ता मूल्य सूचकांक से',
       '{minRate} से {maxRate}% सालाना तक की दरें, ताकि हाइपरइन्फ़्लेशन भी दिखाया जा सके',
@@ -484,7 +484,7 @@ export const inflationHi: typeof inflationEn = {
     useCases: [
       "कुछ साल पुरानी तनख़्वाह से आज उतना ही ख़रीदने के लिए आज वह कितनी होनी चाहिए, यह किसी देश की दर्ज महँगाई से देखना, वेतन बढ़ाने की बात से पहले।",
       "यह देखना कि सालों पुरानी कोई रकम आज कितनी है, जैसे पुराना किराया या पहली तनख़्वाह।",
-      "सालों बाद के किसी लक्ष्य, जैसे पढ़ाई की फ़ीस, की क़ीमत अपनी चुनी दर पर आँकना: फ़ीस जैसे खर्च आम महँगाई से तेज़ या धीमे बढ़ सकते हैं।",
+      "सालों दूर के किसी लक्ष्य की क़ीमत अपनी चुनी दर पर आँकना। उदाहरण के लिए, पढ़ाई की फ़ीस आम क़ीमतों से तेज़ या धीमे बढ़ सकती है।",
     ],
     plannerPoints: [
       "यह दिखाएगा कि मानी हुई से ज़्यादा महँगाई आपकी पूरी योजना पर क्या असर डालती है।",
@@ -498,7 +498,7 @@ export const inflationHi: typeof inflationEn = {
     title: 'महँगाई कैलकुलेटर: समय के साथ पैसे से कितना ख़रीदा जा सकता है',
     lead: {
       before: 'देखें कि सालों में महँगाई किसी रकम पर क्या असर डालती है',
-      wide: ', आगे की ओर या पीछे की ओर, आपकी चुनी दर पर या किसी देश के दर्ज इतिहास के साथ। हर जवाब के साथ वही हिसाब एक अंक कम और एक अंक ज़्यादा पर भी दिखता है, क्योंकि यह एक परिदृश्य (scenario) है, पूर्वानुमान नहीं',
+      wide: ', आगे की ओर या पीछे की ओर, आपकी चुनी दर पर या किसी देश के दर्ज इतिहास के साथ। दर खुद चुनने पर आप नतीजे की तुलना एक प्रतिशत अंक (percentage\u00A0point) तक दूर की दरों से कर सकते हैं। ये परिदृश्य (scenario) आगे की क़ीमतों का पूर्वानुमान नहीं दे सकते',
       after: '। सब कुछ आपके ब्राउज़र में चलता है; आपका टाइप किया कुछ भी कहीं नहीं भेजा जाता।',
     },
     notes: {
@@ -506,7 +506,7 @@ export const inflationHi: typeof inflationEn = {
       items: {
         steady: {
           lead: 'एक दर, हर साल।',
-          rest: ' टूल आपकी टाइप की गई दर साल में एक बार लगाता है, हर साल वही। क़ीमतें असल में एक जैसी नहीं बढ़तीं: किसी साल तेज़ी से बढ़ती हैं, कभी-कभी घटती भी हैं, और दस साल का औसत दोनों को छिपा देता है।',
+          rest: ' टूल आपकी टाइप की गई दर साल में एक बार लगाता है। असल में क़ीमतें एक जैसी नहीं बढ़तीं: कुछ साल उछाल आता है, कुछ में क़ीमतें घटती हैं, और दस साल का औसत दोनों को छिपा देता है।',
         },
         personal: {
           lead: 'देश की महँगाई एक औसत है।',
@@ -545,11 +545,11 @@ export const inflationHi: typeof inflationEn = {
       items: [
         {
           q: 'जवाब का मतलब क्या है?',
-          a: 'यह एक परिदृश्य का हिसाब लगाता है: अगर क़ीमतें आपकी टाइप की गई दर से, हर साल, आपके चुने सालों तक बढ़ें, तो कोई रकम किसके बराबर बैठती है? “आगे इससे कितना ख़रीदा जा सकेगा?” दिखाता है कि भविष्य में कोई रकम आज के पैसे में कितना ख़रीद सकती है। “आगे यह कितने का हो सकता है?” आज की क़ीमत को आगे ले जाता है। “पुरानी रकम आज कितनी है?” पुरानी रकम को आज तक लाता है। “क्या यह महँगाई के बराबर चलता है?” वेतन वृद्धि या बचत पर रिटर्न की तुलना महँगाई से करता है। जवाब गोल करके “लगभग” के साथ दिखते हैं, क्योंकि दर एक मान्यता है, माप नहीं।',
+          a: 'यह एक परिदृश्य का हिसाब लगाता है: क़ीमतें आपकी टाइप की गई दर से, हर साल, आपके चुने सालों तक बढ़ती हैं। “आगे इससे कितना ख़रीदा जा सकेगा?” दिखाता है कि कोई रकम भविष्य में कितना ख़रीद सकती है, आज के पैसे में। “आगे यह कितने का हो सकता है?” किसी क़ीमत को आगे ले जाता है। “पुरानी रकम आज कितनी है?” पुरानी रकम को आज तक लाता है। “क्या यह महँगाई के बराबर चलता है?” वेतन वृद्धि या बचत के रिटर्न की तुलना महँगाई से करता है। जवाब गोल किए जाते हैं और “लगभग” के साथ दिखते हैं, क्योंकि दर एक मान्यता है, माप नहीं।',
         },
         {
-          q: 'हर जवाब के साथ दो और जवाब क्यों दिखते हैं?',
-          a: 'कोई नहीं जानता कि अगले दस साल में महँगाई का औसत क्या रहेगा। हर जवाब के नीचे की पंक्ति वही हिसाब एक प्रतिशत अंक (percentage\u00A0point) कम और एक ज़्यादा पर दोहराती है (कभी 0% से नीचे नहीं), ताकि आप देख सकें कि जवाब दर पर कितना निर्भर है। लंबे समय में एक अंक का भी बड़ा फ़र्क पड़ता है, इसलिए अकेला एक आँकड़ा जितना पक्का लगता है, उतना होता नहीं।',
+          q: 'आस-पास की महँगाई दरों से तुलना क्यों करें?',
+          a: 'कोई नहीं जानता कि अगले दस साल में महँगाई का औसत क्या रहेगा। दर खुद चुनने पर कैलकुलेटर यह भी दिखाता है कि एक प्रतिशत अंक तक दूर की आस-पास की दरों पर क्या होता है। यह 0% और भरी जा सकने वाली सबसे ऊँची दर पर रुक जाता है। लंबे समय में एक अंक से भी बड़ा फ़र्क पड़ता है, इसलिए अकेला एक आँकड़ा असल से ज़्यादा पक्का लग सकता है।',
         },
         {
           q: 'क्या देश की महँगाई और मेरी महँगाई एक ही है?',
@@ -758,7 +758,7 @@ export const inflationHi: typeof inflationEn = {
       about: 'लगभग {amount}',
       moreThan: '{amount} से ज़्यादा रकम',
       lessThan: '{amount} से कम रकम',
-      bandLabel: 'महँगाई एक अंक कम या ज़्यादा हो तो:',
+      bandLabel: 'महँगाई एक प्रतिशत अंक तक बदले तो?',
       bandItem: '{rate} सालाना पर, {result}।',
       bandKeep: '{rate} महँगाई पर, {real} सालाना।',
       method: 'साल में एक बार चक्रवृद्धि, हर साल एक ही दर पर। यह एक परिदृश्य है, पूर्वानुमान नहीं।',
@@ -824,7 +824,7 @@ export const inflationEs: typeof inflationEn = {
       'Cuánto cuesta algo tras años de inflación',
       'Cuánto vale hoy una cantidad del pasado, a la tasa que elijas o con la inflación anual real de un país',
       'Si una subida salarial o la rentabilidad de tus ahorros siguen el ritmo de la inflación, con la tasa real exacta',
-      'Cada resultado, también un punto porcentual por debajo y por encima',
+      'Comparación con tasas cercanas cuando eliges la tasa de inflación',
       'Historia de la inflación anual de {countries} países y la zona del euro, del Banco Mundial',
       'Para {joinedAll} países, respuestas hasta el último mes, con un índice mensual de precios de consumo del BIS o del Banco Mundial',
       'Tasas de {minRate} a {maxRate} % anual, para poder mostrar la hiperinflación',
@@ -836,7 +836,7 @@ export const inflationEs: typeof inflationEn = {
     useCases: [
       "Ver cuánto tendría que ser hoy un sueldo de hace unos años para comprar lo mismo, con la inflación registrada de un país, antes de hablar de un aumento.",
       "Ver cuánto vale hoy una cantidad de hace años, como un alquiler antiguo o un primer sueldo.",
-      "Poner precio a una meta lejana, como unos estudios, a la tasa que elijas: gastos como la matrícula pueden subir más rápido o más despacio que los precios en general.",
+      "Poner precio a un objetivo para el que faltan años, a la tasa que elijas. La matrícula, por ejemplo, puede subir más rápido o más despacio que los precios en general.",
     ],
     plannerPoints: [
       "Mostrará qué hace con todo tu plan una inflación más alta de la que suponías.",
@@ -850,7 +850,7 @@ export const inflationEs: typeof inflationEn = {
     title: 'Calculadora de inflación: qué compra el dinero con el tiempo',
     lead: {
       before: 'Mira qué le hace la inflación a una cantidad con los años',
-      wide: ', hacia el futuro o hacia el pasado, a la tasa que elijas o con la historia real de un país. Cada respuesta llega con el mismo cálculo un punto por debajo y por encima, porque es un escenario, no una previsión',
+      wide: ', hacia el futuro o hacia el pasado, a la tasa que elijas o con la historia real de un país. Si eliges una tasa, puedes comparar el resultado con tasas cercanas, hasta un punto porcentual de distancia. Estos escenarios no pueden predecir los precios futuros',
       after: '. Todo se ejecuta en tu navegador; nada de lo que escribes se envía a ninguna parte.',
     },
     notes: {
@@ -858,7 +858,7 @@ export const inflationEs: typeof inflationEn = {
       items: {
         steady: {
           lead: 'Una tasa, cada año.',
-          rest: ' La herramienta aplica la tasa que escribes una vez al año, la misma cada año. Los precios reales suben de forma desigual: algunos años se disparan, unos pocos bajan, y la media de una década oculta ambas cosas.',
+          rest: ' La herramienta aplica la tasa que escribes una vez al año. Los precios reales suben de forma desigual: algunos años se disparan, unos pocos bajan, y la media de una década oculta ambas cosas.',
         },
         personal: {
           lead: 'La inflación nacional es una media.',
@@ -897,11 +897,11 @@ export const inflationEs: typeof inflationEn = {
       items: [
         {
           q: '¿Qué significa la respuesta?',
-          a: 'Calcula un escenario: si los precios suben a la tasa que escribiste, cada año, durante los años que elegiste, ¿a qué equivale una cantidad? «¿Qué comprará más adelante?» muestra lo que una cantidad podría comprar en el futuro, en dinero de hoy. «¿Cuánto costará más adelante?» lleva un precio hacia el futuro. «¿Cuánto vale hoy una cantidad antigua?» trae una cantidad antigua al presente. «¿Sigue el ritmo?» compara una subida salarial o la rentabilidad de tus ahorros con la inflación. Las respuestas se redondean y dicen «unos», porque la tasa es un supuesto, no una medición.',
+          a: 'Calcula un escenario: los precios suben a la tasa que escribiste, cada año, durante los años que elegiste. «¿Qué comprará más adelante?» muestra lo que una cantidad podría comprar en el futuro, en dinero de hoy. «¿Cuánto costará más adelante?» lleva un precio hacia el futuro. «¿Cuánto vale hoy una cantidad antigua?» trae una cantidad antigua al presente. «¿Sigue el ritmo?» compara una subida salarial o la rentabilidad del ahorro con la inflación. Las respuestas se redondean y dicen «unos», porque la tasa es un supuesto, no una medición.',
         },
         {
-          q: '¿Por qué cada respuesta viene con dos más?',
-          a: 'Nadie sabe cuál será la inflación media de los próximos diez años. La línea bajo cada respuesta repite el cálculo un punto porcentual por debajo y otro por encima (nunca por debajo del 0 %), para que veas cuánto depende la respuesta de la tasa. En periodos largos, un solo punto marca una gran diferencia, y por eso una cifra sola puede parecer más segura de lo que es.',
+          q: '¿Por qué comparar tasas de inflación cercanas?',
+          a: 'Nadie sabe cuál será la inflación media de los próximos diez años. Cuando eliges una tasa, la calculadora muestra también qué ocurre con tasas cercanas, hasta un punto porcentual de distancia. El límite inferior es el 0\u00A0% y el superior, la tasa más alta que se puede escribir. En periodos largos, un solo punto marca una gran diferencia, así que una sola cifra puede parecer más segura de lo que es.',
         },
         {
           q: '¿La inflación nacional es la misma que la mía?',
@@ -1110,7 +1110,7 @@ export const inflationEs: typeof inflationEn = {
       about: 'unos {amount}',
       moreThan: 'más de {amount}',
       lessThan: 'menos de {amount}',
-      bandLabel: 'Con un punto menos o más de inflación:',
+      bandLabel: '¿Y si la inflación cambia hasta un punto porcentual?',
       bandItem: 'Al {rate} anual, {result}.',
       bandKeep: 'Con inflación del {rate}, {real} al año.',
       method: 'Capitalización una vez al año, a la misma tasa cada año. Un escenario, no una previsión.',
@@ -1179,7 +1179,7 @@ export const inflationCs: typeof inflationEn = {
       'Kolik může něco stát po letech inflace',
       'Jakou hodnotu má dnes částka z minulosti při vámi zvolené sazbě nebo při skutečné roční inflaci dané země',
       'Zda zvýšení platu nebo výnos z úspor drží krok s inflací, s přesnou reálnou sazbou',
-      'Každý výsledek je uveden také pro sazbu o jeden procentní bod nižší a vyšší',
+      'Porovnání s\u00A0blízkými sazbami, když míru inflace volíte sami',
       'Roční historie inflace pro každou zahrnutou zemi a eurozónu, od Světové banky; počet zemí: {countries}',
       'U {joinedAll} zemí odpovědi až do posledního měsíce, podle měsíčního indexu spotřebitelských cen BIS nebo Světové banky',
       'Sazby od {minRate} do {maxRate} % ročně, aby šla ukázat i hyperinflace',
@@ -1191,7 +1191,7 @@ export const inflationCs: typeof inflationEn = {
     useCases: [
       "Zjistit, kolik by dnes musel činit plat z doby před několika lety, aby se za něj koupilo totéž, podle zaznamenané inflace dané země, ještě před rozhovorem o přidání.",
       "Zjistit, kolik je dnes částka z doby před lety, třeba dřívější nájem nebo první plat.",
-      "Ocenit cíl za mnoho let, třeba školné, při sazbě, kterou zvolíte: výdaje jako školné mohou růst rychleji i pomaleji než ceny obecně.",
+      "Ocenění cíle vzdáleného mnoho let při sazbě, kterou zvolíte. Například školné může růst rychleji i\u00A0pomaleji než ceny obecně.",
     ],
     plannerPoints: [
       "Ukáže, co s celým vaším plánem udělá vyšší inflace, než se předpokládalo.",
@@ -1205,7 +1205,7 @@ export const inflationCs: typeof inflationEn = {
     title: 'Inflační kalkulačka: co si za peníze koupíte v průběhu času',
     lead: {
       before: 'Podívejte se, co inflace s částkou udělá v průběhu let',
-      wide: ', dopředu i dozadu, při vámi zvolené sazbě nebo podle skutečné historie dané země. Každá odpověď obsahuje také výpočet se sazbou o bod nižší a vyšší, protože jde o scénář, ne o prognózu',
+      wide: ', do budoucna i\u00A0zpětně. Můžete zadat vlastní míru inflace nebo použít historické údaje pro vybranou zemi. Vlastní sazbu můžete porovnat se sazbami, které se od ní liší až o\u00A0jeden procentní bod. Z\u00A0těchto scénářů nelze určit, jaké budou ceny v\u00A0budoucnu',
       after: '. Vše běží ve vašem prohlížeči; nic, co zadáte, se nikam neposílá.',
     },
     notes: {
@@ -1213,7 +1213,7 @@ export const inflationCs: typeof inflationEn = {
       items: {
         steady: {
           lead: 'Jedna sazba, každý rok.',
-          rest: ' Nástroj uplatní zadanou sazbu jednou ročně, každý rok stejnou. Skutečné ceny rostou nerovnoměrně: některé roky vyskočí, pár jich klesne a průměr za desetiletí obojí skryje.',
+          rest: ' Nástroj uplatní zadanou sazbu jednou ročně. Skutečné ceny rostou nerovnoměrně: některé roky vyskočí, v\u00A0několika klesnou a\u00A0průměr za desetiletí obojí skryje.',
         },
         personal: {
           lead: 'Celostátní inflace je průměr.',
@@ -1252,11 +1252,11 @@ export const inflationCs: typeof inflationEn = {
       items: [
         {
           q: 'Co odpověď znamená?',
-          a: 'Počítá jeden scénář: pokud ceny rostou zadanou sazbou, každý rok, po zvolený počet let, čemu částka odpovídá? „Co se za to koupí později?“ ukazuje, co by si za částku šlo koupit v budoucnu, v dnešních penězích. „Kolik to bude stát později?“ posouvá cenu dopředu. „Kolik je dnes stará částka?“ převádí starou částku na dnešní hodnotu. „Drží krok?“ porovnává zvýšení platu nebo výnos z úspor s inflací. Odpovědi jsou zaokrouhlené a říkají „zhruba“, protože sazba je předpoklad, ne měření.',
+          a: 'Počítá jeden scénář: ceny rostou zadanou sazbou každý rok po zvolený počet let. „Co se za to koupí později?“ ukazuje, co by se za danou částku dalo koupit v\u00A0budoucnu, v\u00A0dnešních penězích. „Kolik to bude stát později?“ posouvá cenu dopředu. „Kolik je dnes stará částka?“ převádí starou částku na dnešní hodnotu. „Drží krok?“ porovnává zvýšení platu nebo výnos z\u00A0úspor s\u00A0inflací. Odpovědi jsou zaokrouhlené a\u00A0uvádějí „zhruba“, protože sazba je předpoklad, ne měření.',
         },
         {
-          q: 'Proč ke každé odpovědi patří další dvě?',
-          a: 'Nikdo neví, jaká bude průměrná inflace v příštích deseti letech. Řádek pod každou odpovědí zopakuje výpočet o jeden procentní bod níž a o jeden výš (nikdy pod 0 %), takže je vidět, jak moc odpověď na sazbě závisí. Za dlouhá období dělá jediný bod velký rozdíl, a proto může jedno číslo samo o sobě působit jistěji, než je.',
+          q: 'Proč porovnávat blízké míry inflace?',
+          a: 'Nikdo neví, jaká bude průměrná inflace v\u00A0příštích deseti letech. Když zvolíte sazbu, kalkulačka ukáže také, co se stane při blízkých sazbách vzdálených nejvýše o\u00A0jeden procentní bod. Zastaví se na 0\u00A0% a\u00A0na nejvyšší sazbě, kterou lze zadat. Za dlouhá období dělá jediný bod velký rozdíl, takže jedno číslo může působit jistěji, než je.',
         },
         {
           q: 'Je celostátní inflace totéž co moje inflace?',
@@ -1465,7 +1465,7 @@ export const inflationCs: typeof inflationEn = {
       about: 'zhruba {amount}',
       moreThan: 'více než {amount}',
       lessThan: 'méně než {amount}',
-      bandLabel: 'S inflací o bod nižší nebo vyšší:',
+      bandLabel: 'Co když se inflace změní až o\u00A0jeden procentní bod?',
       bandItem: 'Při {rate} ročně {result}.',
       bandKeep: 'Při inflaci {rate} vychází {real} ročně.',
       method: 'Počítáno složeně jednou ročně, každý rok stejnou sazbou. Scénář, ne prognóza.',
@@ -1526,7 +1526,7 @@ export const inflationMr: typeof inflationEn = {
       'अनेक वर्षांच्या महागाईनंतर एखादी किंमत किती होते',
       'भूतकाळातील रकमेचे आजचे मूल्य, तुम्ही निवडलेल्या दराने किंवा देशाच्या प्रत्यक्ष वार्षिक महागाईनुसार',
       'पगारवाढ किंवा बचतीवरील परतावा महागाईच्या बरोबरीने जातो का, नेमक्या वास्तविक दरासह',
-      'प्रत्येक निकाल एक टक्के बिंदू कमी आणि जास्त दरानेही दाखवला जातो',
+      'महागाईचा दर तुम्ही निवडता तेव्हा जवळच्या दरांशी तुलना करा',
       '{countries} देश आणि युरो क्षेत्र यांचा वार्षिक महागाईचा इतिहास, World Bank कडून',
       '{joinedAll} देशांसाठी सर्वात अलीकडच्या महिन्यापर्यंतची उत्तरे, BIS किंवा World Bank च्या मासिक ग्राहक किंमत निर्देशांकावरून',
       'दरवर्षी {minRate} ते {maxRate}% पर्यंतचे दर, म्हणजे अतिमहागाईही दाखवता येते',
@@ -1538,7 +1538,7 @@ export const inflationMr: typeof inflationEn = {
     useCases: [
       "काही वर्षांपूर्वीच्या पगारातून आज तेवढेच विकत घेण्यासाठी तो आज किती असायला हवा, हे एखाद्या देशाच्या नोंदलेल्या महागाईवरून पाहणे, पगारवाढीबद्दल बोलण्याआधी.",
       "वर्षांपूर्वीची एखादी रक्कम आज किती आहे हे पाहणे, जसे जुने भाडे किंवा पहिला पगार.",
-      "अनेक वर्षांनंतरच्या ध्येयाची, जसे शिक्षणाचे शुल्क, किंमत तुम्ही निवडलेल्या दराने काढणे: शुल्कासारखे खर्च सर्वसाधारण महागाईपेक्षा जलद किंवा हळू वाढू शकतात.",
+      "अनेक वर्षांनंतरच्या उद्दिष्टाची किंमत तुम्ही निवडलेल्या दराने काढणे. उदाहरणार्थ, शिक्षणाचे शुल्क सर्वसाधारण किमतींपेक्षा जलद किंवा हळू वाढू शकते.",
     ],
     plannerPoints: [
       "गृहीत धरलेल्यापेक्षा जास्त महागाईचा तुमच्या संपूर्ण योजनेवर काय परिणाम होतो, ते तो दाखवेल.",
@@ -1552,7 +1552,7 @@ export const inflationMr: typeof inflationEn = {
     title: 'महागाई कॅल्क्युलेटर (Inflation Calculator): काळानुसार पैशात काय मिळते',
     lead: {
       before: 'वर्षानुवर्षे महागाई एखाद्या रकमेचे काय करते ते पाहा',
-      wide: ', पुढच्या किंवा मागच्या काळासाठी, तुम्ही निवडलेल्या दराने किंवा देशाच्या प्रत्यक्ष इतिहासानुसार. प्रत्येक उत्तरासोबत तोच हिशेब एक बिंदू कमी आणि जास्त दरानेही दिसतो, कारण ते एक परिदृश्य (scenario) आहे, भाकीत नाही',
+      wide: ', पुढच्या किंवा मागच्या काळासाठी, तुम्ही निवडलेल्या दराने किंवा देशाच्या प्रत्यक्ष इतिहासानुसार. तुम्ही निवडलेल्या दरासाठी, निकालाची तुलना जास्तीत जास्त एक टक्के बिंदू (percentage\u00A0point) अंतरावरील जवळच्या दरांशी करता येते. ही परिदृश्ये (scenarios) भविष्यातील किमतींचे भाकीत करू शकत नाहीत',
       after: '. सगळे तुमच्या ब्राउझरमध्ये चालते; तुम्ही लिहिलेले काहीही कुठेही पाठवले जात नाही.',
     },
     notes: {
@@ -1560,7 +1560,7 @@ export const inflationMr: typeof inflationEn = {
       items: {
         steady: {
           lead: 'एकच दर, प्रत्येक वर्षी.',
-          rest: ' तुम्ही लिहिलेला दर साधन वर्षातून एकदा, प्रत्येक वर्षी तसाच लावते. प्रत्यक्ष किमती असमानपणे वाढतात: काही वर्षी उसळी घेतात, काही वर्षी घसरतात, आणि दशकाची सरासरी हे दोन्ही लपवते.',
+          rest: ' तुम्ही लिहिलेला दर साधन वर्षातून एकदा लावते. प्रत्यक्ष किमती असमानपणे वाढतात: काही वर्षी उसळी घेतात, काही वर्षी घसरतात, आणि दशकाची सरासरी हे दोन्ही लपवते.',
         },
         personal: {
           lead: 'राष्ट्रीय महागाई ही सरासरी असते.',
@@ -1598,11 +1598,11 @@ export const inflationMr: typeof inflationEn = {
       items: [
         {
           q: 'उत्तराचा अर्थ काय?',
-          a: 'ते एक परिदृश्य मांडते: तुम्ही निवडलेल्या वर्षांसाठी, प्रत्येक वर्षी तुम्ही लिहिलेल्या दराने किमती वाढल्या, तर एखादी रक्कम कशाच्या बरोबरीची होते? “पुढे यात काय मिळेल?” भविष्यात एखाद्या रकमेत आजच्या पैशांच्या हिशेबात काय मिळेल ते दाखवते. “पुढे याची किंमत किती होईल?” एखादी किंमत पुढे नेते. “जुनी रक्कम आज किती?” जुनी रक्कम आजच्या पातळीवर आणते. “महागाईच्या बरोबरीने जाते का?” पगारवाढ किंवा बचतीवरील परतावा महागाईशी ताडून पाहते. उत्तरे पूर्णांकित असतात आणि “सुमारे” म्हणतात, कारण दर हे गृहीतक आहे, मोजमाप नाही.',
+          a: 'ते एक परिदृश्य मांडते: तुम्ही निवडलेल्या वर्षांत, दरवर्षी तुम्ही लिहिलेल्या दराने किमती वाढतात. “पुढे यात काय मिळेल?” एखाद्या रकमेत भविष्यात काय मिळू शकेल ते आजच्या पैशांच्या हिशेबात दाखवते. “पुढे याची किंमत किती होईल?” एखादी किंमत पुढे नेते. “जुनी रक्कम आज किती?” जुनी रक्कम आजच्या पातळीवर आणते. “महागाईच्या बरोबरीने जाते का?” पगारवाढ किंवा बचतीवरील परताव्याची महागाईशी तुलना करते. उत्तरे पूर्णांकित असतात आणि “सुमारे” म्हणतात, कारण दर हे गृहीतक आहे, मोजमाप नाही.',
         },
         {
-          q: 'प्रत्येक उत्तरासोबत आणखी दोन उत्तरे का येतात?',
-          a: 'पुढच्या दहा वर्षांत महागाईची सरासरी किती असेल हे कोणालाच माहीत नसते. प्रत्येक उत्तराखालची ओळ तोच हिशेब एक टक्के बिंदू (percentage point) कमी आणि एक जास्त दराने पुन्हा दाखवते (कधीही 0% च्या खाली नाही), म्हणजे उत्तर दरावर किती अवलंबून आहे हे तुम्हाला दिसते. दीर्घ काळात एक बिंदूही मोठा फरक करतो, म्हणूनच एकटा आकडा प्रत्यक्षापेक्षा जास्त निश्चित वाटू शकतो.',
+          q: 'जवळच्या महागाई दरांशी तुलना का करावी?',
+          a: 'पुढच्या दहा वर्षांत महागाईची सरासरी किती असेल हे कोणालाच माहीत नसते. तुम्ही दर निवडता तेव्हा कॅल्क्युलेटर जास्तीत जास्त एक टक्के बिंदू अंतरावरील जवळच्या दरांवर काय होते तेही दाखवतो. हे दर 0%\u00A0च्या खाली किंवा भरता येणाऱ्या सर्वोच्च दराच्या वर जात नाहीत. दीर्घ काळात एक बिंदूही मोठा फरक करतो, त्यामुळे एकच आकडा प्रत्यक्षापेक्षा जास्त निश्चित वाटू शकतो.',
         },
         {
           q: 'राष्ट्रीय महागाई आणि माझी महागाई एकच असते का?',
@@ -1812,7 +1812,7 @@ export const inflationMr: typeof inflationEn = {
       about: 'सुमारे {amount}',
       moreThan: '{amount} पेक्षा जास्त',
       lessThan: '{amount} पेक्षा कमी',
-      bandLabel: 'महागाई एक बिंदूने कमी किंवा जास्त असल्यास:',
+      bandLabel: 'महागाई एक टक्के बिंदूपर्यंत बदलली तर?',
       bandItem: 'दरवर्षी {rate} ने, {result}.',
       bandKeep: '{rate} महागाईवर, दरवर्षी {real}.',
       method: 'वर्षातून एकदा, प्रत्येक वर्षी त्याच दराने चक्रवाढ. एक परिदृश्य, भाकीत नाही.',

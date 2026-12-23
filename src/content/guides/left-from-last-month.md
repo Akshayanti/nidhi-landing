@@ -44,7 +44,7 @@ visual:
     - ["Check: change in all balances", "€280", "€180 + €100"]
 stopHere: "You know what last month's income left, where that money is now, and that the figure agrees with your balances."
 template:
-  title: "What a month left"
+  title: "Money left each month"
   columns: ["Month", "Income", "Bills, spending, debt payments", "Left", "Where it is now"]
   rows: 6
 leftToYou: "What to make of the figure, and what happens to money that's left, is your decision. It usually depends on:"

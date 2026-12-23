@@ -165,7 +165,7 @@ const LABELS = {
   name: c.name,
   principal: `${c.principal}* (EUR)`,
   rate: `${c.rate}*`,
-  term: `${c.term}*`,
+  term: c.termMonths,
   monthly: `${c.monthly}* (EUR)`,
   // The two boxes of a rate that changes are required while they are shown.
   initialFixed: `${c.initialFixed}*`,
@@ -180,7 +180,7 @@ const OPTIONAL: { key: keyof VendorInput; label: string; hybrid?: boolean; bad?:
   { key: 'pointsCostMajor', label: `${c.pointsCost} (EUR)` },
   { key: 'pointsRateReductionPct', label: c.pointsReduction },
   { key: 'extraMonthly', label: `${c.extra} (EUR)` },
-  { key: 'lumpSumsEncoded', label: c.lumps, bad: '12-5000' },
+  { key: 'lumpSumsEncoded', label: c.paymentMonth, bad: '12-5000' },
   { key: 'prepayPenaltyPct', label: c.penaltyPct },
   { key: 'prepayPenaltyUntilMonth', label: c.penaltyUntil },
 ];
@@ -242,13 +242,13 @@ describe('the offer card: its heading, name and remove button', () => {
 
   it('has no remove button when the page gives it nothing to remove with', () => {
     const { card } = show(loan());
-    assert.equal(card.querySelectorAll('button').length, 0);
+    assert.equal(card.querySelectorAll('[data-attr="lc-vendor-remove"]').length, 0);
   });
 
   it('names its remove button by the offer letter, never by the typed name, and removes on a click', () => {
     let removed = 0;
     const { card } = show(loan({ name: 'Zed Bank 9000' }), { label: 'B', onRemove: () => { removed += 1; } });
-    const buttons = card.querySelectorAll('button');
+    const buttons = card.querySelectorAll('[data-attr="lc-vendor-remove"]');
     assert.equal(buttons.length, 1);
     const remove = buttons[0];
     assert.equal(remove.getAttribute('aria-label'), 'Remove offer B from comparison');
@@ -289,7 +289,7 @@ describe('the offer card: the required boxes', () => {
       const cut = text.lastIndexOf(' ') + 1;
       return `${text.slice(0, cut)}[${text.slice(cut)}*]`;
     };
-    assert.equal(unit(c.term), 'Term [(months)*]');
+    assert.equal(unit(c.term), 'Loan [term*]');
     assert.deepEqual(marked(show(loan({ ...HYBRID })).card), [c.principal, c.rate, c.solveFor, c.term, c.initialFixed, c.subsequentRate].map(unit));
     assert.deepEqual(marked(show(loan({ modeKind: 'payment', monthlyPayment: '100' })).card), [c.principal, c.rate, c.solveFor, c.monthly].map(unit));
     // No other label is a box of its own: only the seven that hold a unit.
@@ -306,9 +306,11 @@ describe('the offer card: the required boxes', () => {
     assert.equal(principal.value, '1200');
     assert.equal(rate.value, '4.5');
     assert.equal(term.value, '24');
+    assert.equal(box(card, c.termYears).value, '');
+    assert.deepEqual(wiring(card, term), UNMARKED);
     assert.equal(principal.getAttribute('inputmode'), 'decimal');
     assert.equal(term.getAttribute('inputmode'), 'numeric');
-    for (const input of [principal, rate, term]) {
+    for (const input of [principal, rate]) {
       assert.equal(input.getAttribute('aria-required'), 'true');
       assert.deepEqual(wiring(card, input), UNMARKED);
       assert.ok(!input.hasAttribute('aria-describedby'));
@@ -889,7 +891,8 @@ describe('the offer card: the optional boxes', () => {
     const { card } = show(vendor);
     for (const field of OPTIONAL) {
       const input = box(card, field.label);
-      assert.equal(input.value, vendor[field.key], field.key);
+      assert.equal(input.value, field.key === 'lumpSumsEncoded' ? '3' : vendor[field.key], field.key);
+      if (field.key === 'lumpSumsEncoded') assert.equal(box(card, c.paymentAmount + ' (EUR)').value, '100');
       assert.deepEqual(wiring(card, input), UNMARKED, field.key);
       // A box with help below it is described by that help, and only by it while it can be read.
       const described = (input.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean);
@@ -906,20 +909,19 @@ describe('the offer card: the optional boxes', () => {
       assert.equal(mark?.getAttribute('title'), c.requiredTitle, label);
     }
     const text = card.textContent ?? '';
-    const lumps = c.lumpsHelp;
     for (const help of [
       c.rateStructure.hint, c.costs.hint, c.prepayments.hint, c.penalty.hint,
       c.initialFixedHelp, c.subsequentRateHelp, c.pointsCostHelp, c.pointsReductionHelp, c.penaltyUntilHelp,
-      `${lumps.before}${lumps.format}${lumps.mid}12:5000;36:3000${lumps.after}`,
+      c.lumpsHelp,
     ]) assert.ok(text.includes(help), help);
-    assert.equal(box(card, c.lumps).getAttribute('placeholder'), '12:5000;36:3000');
-    assert.equal(box(card, c.lumps).getAttribute('spellcheck'), 'false');
+    assert.equal(box(card, c.paymentMonth).inputMode, 'numeric');
+    assert.equal(box(card, c.paymentAmount + ' (EUR)').inputMode, 'decimal');
   });
 
   it('marks the one box that cannot be read and points it at the message, and leaves the required boxes alone', () => {
     for (const field of OPTIONAL) {
       const { card, unmount } = show(loan({ ...(field.hybrid ? HYBRID : {}), [field.key]: field.bad ?? 'abc' }));
-      assert.equal(errorOf(card)?.textContent, `Error: ${s.engine.errors.optionalUnreadable}`, field.key);
+      assert.equal(errorOf(card)?.textContent, `Error: ${field.key === 'lumpSumsEncoded' ? c.paymentMonthError : s.engine.errors.optionalUnreadable}`, field.key);
       for (const other of OPTIONAL) {
         if (other.hybrid && !field.hybrid) continue;
         assert.deepEqual(wiring(card, box(card, other.label)), other === field ? MARKED : UNMARKED, `${other.key} when ${field.key} is unreadable`);
@@ -934,19 +936,19 @@ describe('the offer card: the optional boxes', () => {
   it('marks the lump-sum box for part of a month or a month past 1,200, where the lump sum used to be moved or dropped (issue 796)', () => {
     for (const lumpSumsEncoded of ['3.5:100', '1300:100']) {
       const { card, unmount } = show(loan({ lumpSumsEncoded }));
-      assert.equal(errorOf(card)?.textContent, `Error: ${s.engine.errors.lumpMonth}`, lumpSumsEncoded);
-      assert.deepEqual(wiring(card, box(card, c.lumps)), MARKED, lumpSumsEncoded);
+      assert.equal(errorOf(card)?.textContent, `Error: ${c.paymentMonthError}`, lumpSumsEncoded);
+      assert.deepEqual(wiring(card, box(card, c.paymentMonth)), MARKED, lumpSumsEncoded);
       assert.deepEqual(wiring(card, box(card, LABELS.principal)), UNMARKED, lumpSumsEncoded);
       assert.deepEqual(rows(card), [], lumpSumsEncoded);
       unmount();
     }
-    // Text that does not read keeps the other message, also beside such a month.
+    // Each invalid row has its own message.
     const mixed = show(loan({ lumpSumsEncoded: '3.5:100;12-5000' }));
-    assert.equal(errorOf(mixed.card)?.textContent, `Error: ${s.engine.errors.optionalUnreadable}`);
+    assert.equal(mixed.card.querySelectorAll('.lc-paymentRow .lc-error').length, 3);
     mixed.unmount();
     const { card } = show(loan({ lumpSumsEncoded: '3:100' }));
     assert.ok(errorOf(card) === null);
-    assert.deepEqual(wiring(card, box(card, c.lumps)), UNMARKED);
+    assert.deepEqual(wiring(card, box(card, c.paymentMonth)), UNMARKED);
   });
 
   it('marks the points cost, not the fee, when the points cost is more than the fee they are part of', () => {
@@ -1021,7 +1023,7 @@ describe('the offer card: the optional boxes', () => {
     // 1,200 at 0% over 12 months is paid off in month 12.
     const { card } = show(loan({ lumpSumsEncoded: '13:50' }));
     assert.ok(errorOf(card) === null);
-    assert.deepEqual(wiring(card, box(card, c.lumps)), UNMARKED);
+    assert.deepEqual(wiring(card, box(card, c.paymentMonth)), UNMARKED);
     assert.deepEqual([...card.querySelectorAll('.lc-warning')].map((n) => n.textContent), ['This loan is paid off in month 12, before the lump sum in month 13 would be paid, so it is not used.']);
     cleanup();
     const several = show(loan({ lumpSumsEncoded: '20:50;13:50' }));
@@ -1036,7 +1038,7 @@ describe('the offer card: the optional boxes', () => {
     // 1,200 at 0% over 12 months: 100 is owed after month 11.
     const { card } = show(loan({ lumpSumsEncoded: '11:500' }));
     assert.ok(errorOf(card) === null);
-    assert.deepEqual(wiring(card, box(card, c.lumps)), UNMARKED);
+    assert.deepEqual(wiring(card, box(card, c.paymentMonth)), UNMARKED);
     assert.deepEqual([...card.querySelectorAll('.lc-warning')].map((n) => n.textContent), ['The lump sum in month 11 is more than is owed then, so only part of it is used.']);
     cleanup();
     const both = show(loan({ lumpSumsEncoded: '20:50;11:500' }));
@@ -1057,15 +1059,16 @@ describe('the offer card: the optional boxes', () => {
     for (const field of OPTIONAL) {
       patches = [];
       const lumps = field.key === 'lumpSumsEncoded';
-      fireEvent.change(box(card, field.label), { target: { value: lumps ? '12:5.000,5;36:3000' : '1.234,5' } });
-      assert.deepEqual(patches, [{ [field.key]: lumps ? '12:5000.5;36:3000' : '1234.5' }], field.key);
+      fireEvent.change(box(card, field.label), { target: { value: lumps ? '12' : '1.234,5' } });
+      assert.deepEqual(patches, [{ [field.key]: lumps ? '12:' : '1234.5' }], field.key);
     }
     assert.deepEqual(sent, []);
   });
 
   it('writes lump sums the way the page writes numbers', () => {
     const { card } = show(loan({ lumpSumsEncoded: '12:5000.5;36:3000' }), { locale: 'es' });
-    assert.equal(box(card, c.lumps).value, '12:5000,5;36:3000');
+    assert.deepEqual(labelled(card, c.paymentMonth, 'text').map((el) => el.value), ['12', '36']);
+    assert.deepEqual(labelled(card, c.paymentAmount + ' (EUR)', 'text').map((el) => el.value), ['5000,5', '3000']);
   });
 });
 
@@ -1191,5 +1194,73 @@ describe('the offer card: a rate that changes', () => {
     assert.ok(ids.length >= 16);
     assert.equal(new Set(ids).size, ids.length);
     assert.ok(ids.every((id) => id !== ''));
+  });
+});
+
+describe('the outer options row', () => {
+  function options(card: HTMLElement) {
+    return card.querySelector<HTMLDetailsElement>('details.lc-moreOptions')!;
+  }
+
+  function toggle(row: HTMLDetailsElement, open: boolean) {
+    row.open = open;
+    fireEvent(row, new window.Event('toggle'));
+  }
+
+  it('shows the changed group even when only one optional setting differs', () => {
+    const changes: Partial<VendorInput>[] = [
+      { rateKind: 'hybrid' }, { rateChangeKeeps: 'payment' },
+      { feeMajor: '30' }, { pointsCostMajor: '' }, { pointsRateReductionPct: '0.5' },
+      { extraMonthly: '25' }, { lumpSumsEncoded: '3:40' },
+      { prepayPenaltyPct: '1' }, { prepayPenaltyUntilMonth: '2' },
+    ];
+    for (const patch of changes) {
+      const { card, unmount } = show(loan(patch));
+      const row = options(card);
+      assert.equal(row.open, true, JSON.stringify(patch));
+      assert.equal(row.querySelector('summary .lc-fieldGroupState')?.textContent, c.foldSet);
+      unmount();
+    }
+  });
+
+  it('keeps an explicit choice through edits, except when a folded field needs attention', () => {
+    const { card, update } = show(loan());
+    const row = options(card);
+    assert.equal(row.open, false);
+    assert.equal(row.querySelector('summary .lc-fieldGroupState')?.textContent, c.moreOptionsContents);
+    toggle(row, true);
+    update(loan({ annualRatePct: '3' }));
+    assert.equal(row.open, true);
+    toggle(row, false);
+    update(loan({ feeMajor: '10' }));
+    assert.equal(row.open, false);
+    update(loan({ feeMajor: 'invalid' }));
+    assert.equal(row.open, true);
+    assert.equal(fold(card, c.costs.title).open, true);
+    assert.deepEqual(wiring(card, box(card, c.fee + ' (EUR)')), MARKED);
+  });
+
+  it('opens the penalty group and identifies a fractional last month, even after both rows were closed', () => {
+    const { card, update } = show(loan({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '5' }));
+    fold(card, c.penalty.title).toggle(false);
+    toggle(options(card), false);
+    update(loan({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '5.5' }));
+    assert.equal(options(card).open, true);
+    assert.equal(fold(card, c.penalty.title).open, true);
+    assert.deepEqual(wiring(card, box(card, c.penaltyUntil)), MARKED);
+    assert.deepEqual(wiring(card, box(card, c.penaltyPct)), UNMARKED);
+  });
+
+  it('defers visible errors while typing but never shows a result for a bad offer', () => {
+    const { card, update } = show(loan());
+    const input = box(card, LABELS.principal);
+    input.focus();
+    fireEvent.input(input, { target: { value: 'bad' } });
+    update(loan({ principal: 'bad' }));
+    assert.ok(!errorOf(card));
+    assert.deepEqual(wiring(card, input), UNMARKED);
+    assert.deepEqual(rows(card), []);
+    fireEvent.blur(input);
+    assert.deepEqual(wiring(card, input), MARKED);
   });
 });

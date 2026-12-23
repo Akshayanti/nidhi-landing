@@ -10,9 +10,7 @@
  * What is not here. The `data-attr` labels, which analytics reads and the
  * privacy notice's changelog names; the lesson slugs, which have to match real
  * entries in `src/content/blog`; the FAQ group ids, which are anchors in the
- * page; the lump-sum example (`12:5000;36:3000`), which is what a reader types
- * in any language (the format's name, `island.card.lumpsHelp.format`, is copy);
- * the formula, which is notation; and the tool's `SHARED_STATE_GLOBAL`,
+ * page; the formula, which is notation; and the tool's `SHARED_STATE_GLOBAL`,
  * which the island, the head guard and the layout all have to agree on. All of
  * those live in the two components, and the two lists that pair them with copy
  * (the FAQ groups, the related cards) are the same length and the same order as
@@ -97,7 +95,7 @@ export const loanComparisonEn = {
     /** Three parts, for the same phone-only span. The spaces are the markup's. */
     lead: {
       before:
-        'Plug in two to five lenders. See the monthly payment, payoff time, total amount paid, and APR: the one-number cost that folds the fee into the rate.',
+        'Enter two to five loan offers. See the monthly payment, payoff time, total amount paid, and APR: the one-number cost that folds the fee into the rate.',
       wide: 'Watch where each payment splits between interest and principal.',
       after: 'Everything runs in your browser; nothing you type is sent anywhere.',
     },
@@ -110,7 +108,7 @@ export const loanComparisonEn = {
           items: [
             {
               q: 'How does this loan comparison work?',
-              a: 'Enter the loan amount, annual interest rate, and either the term in months or the monthly payment for each lender you want to compare. You can compare two to five loan offers side by side. The calculator builds a full amortization schedule for each loan and shows the monthly payment, total months to payoff, total interest, APR (which folds the fee into the rate), and total amount paid.',
+              a: 'To compare two to five offers side by side, enter each lender’s loan amount, annual interest rate, and either the term in years and months or the monthly payment. The calculator builds a full amortization schedule for each loan and shows the monthly payment, total months to payoff, total interest, APR (which folds the fee into the rate), and total amount paid.',
             },
             {
               q: 'What kinds of loans can I compare?',
@@ -118,15 +116,15 @@ export const loanComparisonEn = {
             },
             {
               q: 'How many loans can I compare at once?',
-              a: 'Two to five. The page starts with two side-by-side cards and an obvious “Add an offer” tile that lets you grow the comparison up to a maximum of five loan offers. Each card has a remove button so you can drop an offer that no longer fits.',
+              a: 'Two to five. You start with two cards side by side. Add more with the “Add an offer” tile. Each card has a remove button.',
             },
             {
               q: 'Can I compare loans with different terms or rates?',
-              a: 'Yes. You can mix and match terms, rates, fees, and even monthly payments across all of the loans you compare. Each offer card lets you choose whether to solve for monthly payment (fixed term) or for payoff time (fixed monthly payment).',
+              a: 'Yes. Each offer can have different terms, rates, fees, and monthly payments. Each card lets you solve for monthly payment (fixed term) or payoff time (fixed monthly payment).',
             },
             {
               q: 'Which fields are required?',
-              a: 'Loan amount, annual interest rate, and either the term in months or the monthly payment (depending on which you want to solve for). These are marked with a red asterisk. If you choose “Fixed, then variable”, the initial fixed period and the subsequent rate are needed too. Every other field on the card (origination fee, extra principal, points, lump sums, prepayment penalty) is optional and you can leave it at its default.',
+              a: 'Loan amount, annual interest rate, and either the term in years and months or the monthly payment (depending on which you want to solve for). These are marked with a red asterisk. If you choose “Fixed, then variable”, the initial fixed period and the subsequent rate are needed too. Every other field on the card (origination fee, extra principal, points, lump sums, prepayment penalty) is optional and you can leave it at its default.',
             },
             {
               q: 'Is my data sent anywhere?',
@@ -155,7 +153,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'Does the calculator handle origination fees and closing costs?',
-              a: 'Yes. Enter them in the “Origination / closing fee” field under “Costs and fees” on each offer card. Fees are added to the total amount paid, so the side-by-side comparison reflects the true cost of the loan, and they are folded into the displayed APR.',
+              a: 'Yes. Enter them in the “Origination / closing fee” field under “Costs and fees” on each offer card. Each offer’s total amount paid and APR both include the fees.',
             },
           ],
         },
@@ -168,7 +166,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'How are lump-sum prepayments entered?',
-              a: 'Use the format month:amount, separated by semicolons. For example, 12:5000;36:3000;60:10000 means a 5,000 prepayment in month 12, 3,000 in month 36, and 10,000 in month 60. Each lump is applied to principal after the regular monthly payment for that month, so it does not earn interest the same month. The loan typically pays off earlier than the contractual term and the total interest drops accordingly.',
+              a: 'Enter each payment on its own row. For example, for a 5,000 prepayment at the end of the first year, enter 12 as the month and 5000 as the amount. Payments in the same month are added together. Each extra payment reduces the principal after that month’s regular payment. The interest for that month stays the same. The loan typically pays off earlier than the contractual term and the total interest drops accordingly.',
             },
             {
               q: 'How does the points break-even work?',
@@ -176,7 +174,7 @@ export const loanComparisonEn = {
             },
             {
               q: 'How does the prepayment penalty work?',
-              a: 'Some loans charge a penalty if you pay them off early. Enter the penalty as a percent of the remaining balance and the last month at which it applies. The penalty is charged only when the loan is fully paid off (via lumps, extra principal, or a refinance) on or before that month. Penalties are added to the total amount paid, so the side-by-side comparison reflects the cost of an early payoff under this penalty. Some contracts also charge for paying off part of a loan early, often above a yearly allowance; that is not modelled.',
+              a: 'Some loans charge a penalty if you pay them off early. Enter the penalty as a percent of the remaining balance and the last month at which it applies. The penalty is charged only when the loan is fully paid off (via lumps, extra principal, or a refinance) on or before that month. The calculator adds the penalty to that offer’s total amount paid. Some contracts also charge for paying off part of a loan early, often above a yearly allowance; that is not modelled.',
             },
           ],
         },
@@ -185,11 +183,11 @@ export const loanComparisonEn = {
           items: [
             {
               q: 'How does the calculator handle a loan whose rate is fixed at first and then changes (a hybrid or ARM loan in the US)?',
-              a: 'Switch the rate type to “Fixed, then variable” in the “Rate structure” group, then enter the initial fixed period (e.g. 60 months for a rate fixed for five years) and the rate that takes effect after the fixed window. The amortization schedule is built at the initial rate up to the transition month and then recast: the remaining balance is re-amortized over the remaining contractual months at the subsequent rate, so the loan still pays off in the original term. The APR uses this schedule, with the rate you entered. When the rate changes, this calculator recalculates the payment so the loan still ends on its original term. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest. A real variable rate can also change many times; this shows one change.',
+              a: 'Switch the rate type to “Fixed, then variable” in the “Rate structure” group, then enter the initial fixed period (e.g. 60 months for a rate fixed for five years) and the rate that takes effect after the fixed window. The amortization schedule uses the initial rate until the transition month. By default, the calculator uses the new rate and remaining balance to recalculate the payment. The loan term stays the same. The APR uses this schedule, with the rate you entered. Some lenders, often on floating-rate home loans in India, keep the payment the same and change the term instead. This changes the total interest. To see how, choose “Keep the payment and change the term” under “When the rate changes”. A real variable rate can also change many times; this shows one change.',
             },
             {
               q: 'Why is the “Fixed, then variable” option disabled when I picked “Months to pay off”?',
-              a: 'Fixed-then-variable loans need a fixed contractual term so the calculator can recast the payment at the rate transition. When you work out “Months to pay off” you are not providing a contractual term (you are providing a fixed monthly payment instead), so the recast is undefined. Switch “Work out” to “Monthly payment” to enable the option.',
+              a: 'The calculator needs a fixed contractual term to recalculate the payment when the rate changes. With “Months to pay off”, you supply a fixed monthly payment instead. Switch “Work out” to “Monthly payment” to enable the option.',
             },
           ],
         },
@@ -353,7 +351,8 @@ export const loanComparisonEn = {
       solveFor: 'Work out',
       modeTerm: 'Monthly payment',
       modePayment: 'Months to pay off',
-      term: 'Term (months)',
+      term: 'Loan term',
+      termInMonths: 'Term (months)',
       monthly: 'Monthly payment',
       requiredTitle: 'Required',
       foldSet: 'Filled in',
@@ -409,14 +408,21 @@ export const loanComparisonEn = {
       },
       extra: 'Extra principal per month',
       lumps: 'Lump-sum prepayments',
-      /** Split around the two `<code>`s, which hold the entry format itself. */
-      lumpsHelp: {
-        before: 'Format: ',
-        /** The format's name as a reader sees it; what is typed is the digits. */
-        format: 'month:amount',
-        mid: ', semicolon-separated. e.g. ',
-        after: ' means 5,000 in month 12 and 3,000 in month 36.',
-      },
+      termYears: 'Years',
+      termMonths: 'Months',
+      termHelp: 'Years and months are added together. For 7 years, enter 7 in Years or 84 in Months. Clear the other box.',
+      wholeYears: 'Enter whole years. Use the months box for part of a year.',
+      totalMonths: 'Total months',
+      paymentMonth: 'Month number',
+      paymentAmount: 'Payment amount',
+      paymentNumber: 'Extra payment',
+      paymentYear: 'Year',
+      paymentMonthError: 'Enter a whole month from 1 to 1,200.',
+      paymentAmountError: 'Enter an amount above zero.',
+      addPayment: 'Add a payment',
+      removePayment: 'Remove payment',
+      undoPayment: 'Undo removal of payment',
+      lumpsHelp: 'Enter the month number from the start of the loan and the amount. Payments in the same month are added together.',
       penalty: {
         title: 'Prepayment penalty',
         hint: 'Some loans charge a fee for paying off early',
@@ -701,8 +707,20 @@ export const loanComparisonEn = {
       breakEvenBalanceNever: 'The payments saved never outweigh the extra owed on the new loan',
     },
     disclaimer: {
-      summary: 'Assumptions and disclaimers',
-      body: 'Calculations assume monthly compounding and on-time payments. APR is quoted on the same basis as the rate you enter (the monthly rate × 12) and is computed against the contractual schedule (without voluntary extras), folding the origination/closing fee into the effective cost of borrowing; jurisdictions differ on which other costs (mandatory insurance, account products, taxes) must be included in their official APR/APRC disclosure. A one-off cost can be added to the fee field; a cost paid every month is not modelled, and adding its lifetime total as a fee overstates the APR. Canadian fixed-rate mortgages are usually stated with half-yearly compounding (Canada\'s Interest Act allows yearly or half-yearly) and Brazilian and some UK products use other compounding conventions; on those products the monthly-compounding figures here will be slightly off. Real adjustable-rate loans track an index plus a margin and may have rate caps that this calculator does not enforce; the subsequent rate you enter is your own what-if rate. When the rate changes, this calculator recalculates the payment so the loan still ends on its original term. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest. A real variable rate can also change many times; this shows one change. Property taxes, building or community service charges, home insurance, and the tax treatment of loan interest in your jurisdiction are not modelled. Educational comparison only; not financial advice. For a binding loan comparison or personalized advice, consult a licensed mortgage broker or financial adviser.',
+      summary: 'What this assumes and leaves out',
+      /** One assumption an item: the page draws a list, and the printed report one line each. */
+      items: [
+        'Calculations assume monthly compounding and on-time payments.',
+        'APR is quoted on the same basis as the rate you enter (the monthly rate × 12) and is computed against the contractual schedule (without voluntary extras), folding the origination/closing fee into the effective cost of borrowing.',
+        'Jurisdictions differ on which other costs (mandatory insurance, account products, taxes) must be included in their official APR/APRC disclosure.',
+        'A one-off cost can be added to the fee field. A cost paid every month is not modelled, and adding its lifetime total as a fee overstates the APR.',
+        'Canadian fixed-rate mortgages are usually stated with half-yearly compounding (Canada’s Interest Act allows yearly or half-yearly) and Brazilian and some UK products use other compounding conventions. On those products the monthly-compounding figures here will be slightly off.',
+        'Real adjustable-rate loans track an index plus a margin and may have rate caps that this calculator does not enforce. The subsequent rate you enter is your own what-if rate.',
+        'When the rate changes, this calculator recalculates the payment so the loan still ends on its original term, unless you choose “Keep the payment and change the term”. Some lenders, often with floating-rate home loans in India, keep the payment the same and change the number of months instead, which changes the total interest.',
+        'A real variable rate can also change many times. This shows one change.',
+        'Property taxes, building or community service charges, home insurance, and the tax treatment of loan interest in your jurisdiction are not modelled.',
+        'These figures are estimates from the numbers you entered. The figures in a lender’s own offer document are the ones that count.',
+      ],
     },
     /**
      * A count of months, as this tool writes it. The engine's own
@@ -763,7 +781,7 @@ export const loanComparisonEn = {
         /** A rate that changes, with the month of the change or the later rate left out. Names the two boxes and the other choice by their labels. */
         rateChangeIncomplete: 'This offer’s rate is fixed, then variable, so it needs an initial fixed period of at least one month and a subsequent rate. Fill in what is missing, or choose “Fixed” under “Rate structure”.',
         /** A lump sum whose month is not a whole one from 1 to 1,200. Never quotes what was typed. */
-        lumpMonth: 'A lump sum is written as month:amount, with a whole month from 1 to 1,200. Correct it, or clear the box.',
+        lumpMonth: 'Enter a whole month from 1 to 1,200 for each extra payment.',
         /** A term that is part of a month. Never quotes what was typed. */
         termWhole: 'The term is a whole number of months, such as 360. Correct it.',
         /** A month the prepayment penalty applies through that is part of a month. Echoes the box's label; never quotes what was typed. */
@@ -878,7 +896,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
     },
     lead: {
       before:
-        'दो से पाँच लोन ऑफ़र भर दें। मासिक किस्त, चुकाने का समय, कुल चुकाई जाने वाली राशि और APR देखें: वह एक आँकड़ा जो शुल्क को भी दर में जोड़ देता है।',
+        'दो से पाँच लोन ऑफ़र भरें। मासिक किस्त, चुकाने का समय, कुल चुकाई गई राशि और APR देखें: लागत का वह एक आँकड़ा जो शुल्क को दर में जोड़ देता है।',
       wide: 'देखें कि हर किस्त ब्याज और मूलधन में कैसे बँटती है।',
       after: 'सब कुछ आपके ब्राउज़र में चलता है; आपका टाइप किया कुछ भी कहीं नहीं भेजा जाता।',
     },
@@ -890,7 +908,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
           items: [
             {
               q: 'लोन की तुलना का यह टूल कैसे काम करता है?',
-              a: 'जिन लोन ऑफ़र की तुलना करनी है, उनमें से हर एक के लिए लोन राशि, सालाना ब्याज दर, और अवधि महीनों में या मासिक किस्त भर दें। आप दो से पाँच लोन ऑफ़र की साथ-साथ तुलना कर सकते हैं। कैलकुलेटर हर लोन का पूरा किस्तों का शेड्यूल बनाता है और मासिक किस्त, चुकाने के महीने, कुल ब्याज, APR (जो शुल्क को दर में जोड़ देता है) और कुल चुकाई जाने वाली राशि दिखाता है।',
+              a: 'दो से पाँच लोन ऑफ़र की साथ-साथ तुलना के लिए हर लोन देने वाले की लोन राशि, सालाना ब्याज दर, और साल व महीनों में अवधि या मासिक किस्त भरें। कैलकुलेटर हर लोन का पूरा किस्तों का शेड्यूल बनाता है और मासिक किस्त, चुकाने के कुल महीने, कुल ब्याज, APR (जो शुल्क को दर में जोड़ देता है) और कुल चुकाई गई राशि दिखाता है।',
             },
             {
               q: 'किस तरह के लोन की तुलना की जा सकती है?',
@@ -898,15 +916,15 @@ export const loanComparisonHi: typeof loanComparisonEn = {
             },
             {
               q: 'एक बार में कितने लोन की तुलना हो सकती है?',
-              a: 'दो से पाँच। पेज दो कार्ड से शुरू होता है और उनके बगल में “लोन ऑफ़र जोड़ें” वाला साफ़ बटन रहता है, जिससे तुलना पाँच लोन ऑफ़र तक बढ़ाई जा सकती है। हर कार्ड पर हटाने का बटन है, ताकि जो लोन ऑफ़र अब काम का न हो उसे हटाया जा सके।',
+              a: 'दो से पाँच। शुरुआत साथ-साथ रखे दो कार्ड से होती है। “लोन ऑफ़र जोड़ें” वाली टाइल से और जोड़ें। हर कार्ड पर हटाने का बटन है।',
             },
             {
               q: 'अलग-अलग अवधि या दर वाले लोन की तुलना हो सकती है?',
-              a: 'हाँ। तुलना किए जाने वाले सभी लोन में अवधि, दर, शुल्क और मासिक किस्त तक अलग-अलग रखी जा सकती है। हर लोन ऑफ़र के कार्ड पर चुना जा सकता है कि मासिक किस्त निकालनी है (तय अवधि से) या चुकाने का समय (तय मासिक किस्त से)।',
+              a: 'हाँ। हर लोन ऑफ़र की अवधि, दर, शुल्क और मासिक किस्त अलग-अलग हो सकती है। हर कार्ड पर आप मासिक किस्त (तय अवधि से) या चुकाने का समय (तय मासिक किस्त से) निकाल सकते हैं।',
             },
             {
               q: 'कौन-से फ़ील्ड ज़रूरी हैं?',
-              a: 'लोन राशि, सालाना ब्याज दर, और अवधि महीनों में या मासिक किस्त (इस पर निर्भर कि क्या निकालना है)। इनके आगे लाल तारा लगा है। अगर दर “पहले तय, फिर बदलती” चुनी जाए, तो शुरुआत की तय अवधि और बाद की दर भी चाहिए। कार्ड के बाकी सारे फ़ील्ड (लोन शुल्क, अतिरिक्त मूलधन, डिस्काउंट पॉइंट्स, एकमुश्त राशि, समय से पहले भुगतान पर जुर्माना) वैकल्पिक हैं और उन्हें जैसा है वैसा छोड़ा जा सकता है।',
+              a: 'लोन राशि, सालाना ब्याज दर, और साल व महीनों में अवधि या मासिक किस्त (इस पर निर्भर कि आप क्या निकालना चाहते हैं)। इन पर लाल तारे का निशान है। अगर आप “पहले तय, फिर बदलती” चुनते हैं, तो शुरुआत की तय अवधि और बाद की दर भी चाहिए। कार्ड का बाकी हर फ़ील्ड (लोन शुल्क, अतिरिक्त मूलधन, पॉइंट्स, एकमुश्त राशि, समय से पहले भुगतान पर जुर्माना) वैकल्पिक है और उसे शुरुआती मान पर छोड़ा जा सकता है।',
             },
             {
               q: 'क्या मेरा डेटा कहीं भेजा जाता है?',
@@ -935,7 +953,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
             },
             {
               q: 'क्या कैलकुलेटर लोन शुल्क और कागज़ी खर्च संभालता है?',
-              a: 'हाँ। हर लोन ऑफ़र के कार्ड पर “लागत और शुल्क” के नीचे “लोन शुल्क और कागज़ी खर्च” वाले फ़ील्ड में इन्हें भर दें। ये शुल्क कुल चुकाई जाने वाली राशि में जुड़ जाते हैं, इसलिए साथ-साथ वाली तुलना लोन की असली लागत दिखाती है, और ये दिखाए गए APR में भी जुड़ जाते हैं।',
+              a: 'हाँ। इन्हें हर लोन ऑफ़र के कार्ड पर “लागत और शुल्क” के नीचे “लोन शुल्क और कागज़ी खर्च” वाले फ़ील्ड में भरें। हर लोन ऑफ़र की कुल चुकाई गई राशि और APR, दोनों में ये शुल्क शामिल होते हैं।',
             },
           ],
         },
@@ -948,7 +966,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
             },
             {
               q: 'एकमुश्त राशि कैसे भरी जाती है?',
-              a: 'महीना:राशि (month:amount) के रूप में, अर्धविराम से अलग करके। उदाहरण के लिए, 12:5000;36:3000;60:10000 का मतलब है महीने 12 में 5,000, महीने 36 में 3,000 और महीने 60 में 10,000 का भुगतान। हर एकमुश्त राशि उस महीने की आम मासिक किस्त के बाद सीधे मूलधन घटाती है, इसलिए उसी महीने उस पर ब्याज नहीं बनता। लोन आम तौर पर अनुबंध की अवधि से पहले चुक जाता है और कुल ब्याज उसी हिसाब से घट जाता है।',
+              a: 'हर भुगतान अलग पंक्ति में भरें। जैसे, पहले साल के अंत में 5,000 का अतिरिक्त भुगतान करना हो तो महीने के नंबर में 12 और राशि में 5000 भरें। एक ही महीने के भुगतान जोड़ दिए जाते हैं। उस महीने की नियमित किस्त के बाद एकमुश्त भुगतान से मूलधन घटता है। इससे उस महीने का ब्याज नहीं बदलता। आम तौर पर लोन तय समय से पहले चुक जाता है और कुल ब्याज कम हो जाता है।',
             },
             {
               q: 'डिस्काउंट पॉइंट्स की बराबरी कैसे काम करती है?',
@@ -956,7 +974,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
             },
             {
               q: 'समय से पहले भुगतान पर जुर्माना कैसे काम करता है?',
-              a: 'कुछ लोन जल्दी चुका देने पर जुर्माना लगाते हैं। जुर्माना बची हुई रकम का प्रतिशत बताकर भरें, और यह भी कि वह किस महीने तक लागू है। जुर्माना तभी लगता है जब लोन उस महीने या उससे पहले पूरी तरह चुक जाए (एकमुश्त राशि, अतिरिक्त मूलधन या रीफ़ाइनेंस से)। जुर्माना कुल चुकाई जाने वाली राशि में जुड़ जाता है, इसलिए साथ-साथ वाली तुलना इस जुर्माने के साथ जल्दी चुकाने की लागत दिखाती है। कुछ अनुबंध लोन का एक हिस्सा जल्दी चुकाने पर भी शुल्क लेते हैं, अक्सर सालाना छूट की सीमा के ऊपर; वह यहाँ शामिल नहीं है।',
+              a: 'कुछ लोन समय से पहले चुकाने पर जुर्माना लगाते हैं। जुर्माना बची हुई रकम के प्रतिशत के रूप में भरें, साथ में वह आख़िरी महीना जिस तक यह लागू है। जुर्माना तभी लगता है जब लोन उस महीने में या उससे पहले पूरी तरह चुक जाए (एकमुश्त राशि, अतिरिक्त मूलधन या रीफ़ाइनेंस से)। कैलकुलेटर जुर्माने को उस लोन ऑफ़र की कुल चुकाई गई राशि में जोड़ देता है। कुछ अनुबंध लोन का हिस्सा समय से पहले चुकाने पर भी शुल्क लेते हैं, अक्सर सालाना छूट की सीमा से ऊपर; वह इस हिसाब में शामिल नहीं है।',
             },
           ],
         },
@@ -965,11 +983,11 @@ export const loanComparisonHi: typeof loanComparisonEn = {
           items: [
             {
               q: 'कैलकुलेटर ऐसे लोन को कैसे संभालता है जिसकी दर पहले तय रहती है और फिर बदलती है (अमेरिका में हाइब्रिड या ARM लोन)?',
-              a: '“दर का ढाँचा” वाले हिस्से में दर का प्रकार “पहले तय, फिर बदलती” पर बदल दें, फिर शुरुआत की तय अवधि (जैसे पाँच साल की तय दर के लिए 60 महीने) और उसके बाद लागू होने वाली दर भर दें। किस्तों का शेड्यूल पहले शुरुआती दर पर, दर बदलने वाले महीने तक बनता है, और उसके बाद किस्त नए सिरे से निकाली जाती है: बची हुई रकम बाद की दर पर, अनुबंध की बाकी अवधि में बाँट दी जाती है, इसलिए लोन फिर भी तय की गई अवधि में चुक जाता है। APR इसी शेड्यूल पर बनता है, आपकी भरी हुई दर के साथ। दर बदलने पर यह कैलकुलेटर किस्त दोबारा निकालता है, ताकि लोन अपनी मूल अवधि में ही ख़त्म हो। कुछ लोन देने वाले, अक्सर भारत में बदलती दर वाले होम लोन में, किस्त वही रखते हैं और उसकी जगह महीनों की संख्या बदलते हैं, जिससे कुल ब्याज बदल जाता है। असली बदलती दर कई बार भी बदल सकती है; यहाँ एक ही बदलाव दिखता है।',
+              a: '“दर का ढाँचा” वाले हिस्से में दर का प्रकार “पहले तय, फिर बदलती” करें, फिर शुरुआत की तय अवधि (जैसे पाँच साल की तय दर के लिए 60 महीने) और उसके बाद लागू होने वाली दर भरें। किस्तों का शेड्यूल बदलाव वाले महीने तक शुरुआती दर इस्तेमाल करता है। शुरू से तय सेटिंग में कैलकुलेटर नई दर और बची हुई रकम से किस्त नए सिरे से निकालता है। लोन की अवधि वही रहती है। APR आपकी भरी हुई दर के साथ इसी शेड्यूल पर बनता है। कुछ लोन देने वाले, अक्सर भारत में बदलती दर वाले होम लोन में, किस्त वही रखते हैं और उसकी जगह अवधि बदलते हैं। इससे कुल ब्याज बदल जाता है। इसका असर देखने के लिए “दर बदलने पर” के नीचे “किस्त वही रहे, अवधि बदले” चुनें। असली बदलती दर कई बार भी बदल सकती है; यहाँ एक ही बदलाव दिखता है।',
             },
             {
               q: '“चुकाने के महीने” चुनने पर “पहले तय, फिर बदलती” विकल्प बंद क्यों हो जाता है?',
-              a: 'पहले तय, फिर बदलती दर वाले लोन में तय अनुबंध अवधि होनी चाहिए, तभी कैलकुलेटर दर बदलने पर किस्त नए सिरे से निकाल सकता है। “चुकाने के महीने” चुनने पर अनुबंध अवधि नहीं दी जाती (उसके बदले तय मासिक किस्त दी जाती है), इसलिए किस्त नए सिरे से निकालना संभव नहीं रहता। यह विकल्प चालू करने के लिए “क्या निकालना है” को “मासिक किस्त” पर बदल दें।',
+              a: 'दर बदलने पर किस्त नए सिरे से निकालने के लिए कैलकुलेटर को तय अनुबंध अवधि चाहिए। “चुकाने के महीने” में इसकी जगह आप तय मासिक किस्त देते हैं। यह विकल्प चालू करने के लिए “क्या निकालना है” को “मासिक किस्त” पर बदलें।',
             },
           ],
         },
@@ -1115,7 +1133,8 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       solveFor: 'क्या निकालना है',
       modeTerm: 'मासिक किस्त',
       modePayment: 'चुकाने के महीने',
-      term: 'अवधि (महीने)',
+      term: 'लोन की अवधि',
+      termInMonths: 'अवधि (महीने)',
       monthly: 'मासिक किस्त',
       requiredTitle: 'ज़रूरी',
       foldSet: 'भरा हुआ',
@@ -1168,12 +1187,21 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       },
       extra: 'हर महीने अतिरिक्त मूलधन',
       lumps: 'एकमुश्त राशि',
-      lumpsHelp: {
-        before: 'ढाँचा: ',
-        format: 'महीना:राशि',
-        mid: ', अर्धविराम से अलग। जैसे ',
-        after: ' का मतलब है महीने 12 में 5,000 और महीने 36 में 3,000।',
-      },
+      termYears: 'साल',
+      termMonths: 'महीने',
+      termHelp: 'साल और महीने आपस में जोड़े जाते हैं। 7 साल के लिए साल में 7 या महीने में 84 भरें। दूसरा खाना खाली करें।',
+      wholeYears: 'पूरे साल भरें। साल के हिस्से के लिए महीने वाला खाना इस्तेमाल करें।',
+      totalMonths: 'कुल महीने',
+      paymentMonth: 'महीने का नंबर',
+      paymentAmount: 'भुगतान राशि',
+      paymentNumber: 'अतिरिक्त भुगतान',
+      paymentYear: 'साल',
+      paymentMonthError: '1 से 1,200 तक का पूरा महीना भरें।',
+      paymentAmountError: 'शून्य से ज़्यादा राशि भरें।',
+      addPayment: 'भुगतान जोड़ें',
+      removePayment: 'भुगतान हटाएँ',
+      undoPayment: 'हटाया गया भुगतान वापस लाएँ',
+      lumpsHelp: 'लोन शुरू होने से गिनकर महीने का नंबर और भुगतान की राशि भरें। एक ही महीने के भुगतान जोड़ दिए जाते हैं।',
       penalty: {
         title: 'समय से पहले भुगतान पर जुर्माना',
         hint: 'कुछ लोन जल्दी चुका देने पर शुल्क लगाते हैं',
@@ -1422,8 +1450,19 @@ export const loanComparisonHi: typeof loanComparisonEn = {
       breakEvenBalanceNever: 'किस्तों में हुई बचत नए लोन पर बचे अतिरिक्त बकाए से कभी ज़्यादा नहीं होती',
     },
     disclaimer: {
-      summary: 'मान्यताएँ और ज़रूरी बातें',
-      body: 'गणना में यह माना गया है कि ब्याज हर महीने जुड़ता है और किस्तें समय पर दी जाती हैं। APR आपकी भरी हुई दर के ही आधार पर दिखाया जाता है (मासिक दर × 12), जो अनुबंध वाले शेड्यूल पर बनती है (बिना अपनी मर्ज़ी के अतिरिक्त भुगतान के) और लोन शुल्क तथा कागज़ी खर्च को उधार की असली लागत में जोड़ देती है; यह हर देश में अलग है कि लोन के काग़ज़ों में बताए गए आधिकारिक APR/APRC में और कौन-सी लागतें (ज़रूरी बीमा, खाते से जुड़े प्रोडक्ट, कर) शामिल करनी होंगी। एक बार की लागत शुल्क वाले फ़ील्ड में जोड़ी जा सकती है; हर महीने चुकाई जाने वाली लागत यहाँ शामिल नहीं है, और उसकी पूरी अवधि की रकम शुल्क में जोड़ने पर APR असल से ज़्यादा दिखता है। कनाडा के तय दर वाले मॉर्गेज की दर आम तौर पर छमाही ब्याज जुड़ने के हिसाब से बताई जाती है (कनाडा का Interest Act सालाना या छमाही, दोनों की इजाज़त देता है), और ब्राज़ील के तथा ब्रिटेन के कुछ प्रोडक्ट ब्याज जोड़ने के दूसरे तरीक़े अपनाते हैं; ऐसे प्रोडक्ट पर यहाँ की महीने-दर-महीने वाली गणना थोड़ी अलग पड़ेगी। असली बदलती दर वाले लोन किसी इंडेक्स और मार्जिन से चलते हैं और उन पर दर की ऊपरी सीमाएँ भी हो सकती हैं, जो यह कैलकुलेटर लागू नहीं करता; बाद की दर के लिए भरा गया आँकड़ा आपका अपना माना हुआ आँकड़ा है। दर बदलने पर यह कैलकुलेटर किस्त दोबारा निकालता है, ताकि लोन अपनी मूल अवधि में ही ख़त्म हो। कुछ लोन देने वाले, अक्सर भारत में बदलती दर वाले होम लोन में, किस्त वही रखते हैं और उसकी जगह महीनों की संख्या बदलते हैं, जिससे कुल ब्याज बदल जाता है। असली बदलती दर कई बार भी बदल सकती है; यहाँ एक ही बदलाव दिखता है। संपत्ति कर, इमारत या सोसाइटी का खर्च, घर का बीमा, और आपके देश में लोन के ब्याज पर कर का क्या असर होता है: ये सब इसमें शामिल नहीं हैं। यह केवल सीखने के लिए तुलना है; वित्तीय सलाह नहीं। किसी बाध्यकारी तुलना या अपनी स्थिति के हिसाब से सलाह के लिए किसी लाइसेंस प्राप्त मॉर्गेज ब्रोकर या वित्तीय सलाहकार से बात करें।',
+      summary: 'क्या माना गया है और क्या शामिल नहीं',
+      items: [
+        'गणना में ब्याज का हर महीने जुड़ना (चक्रवृद्धि) और भुगतान समय पर होना माना गया है।',
+        'APR आपकी भरी हुई दर वाले आधार पर ही बताया जाता है (मासिक दर × 12) और अनुबंध वाले शेड्यूल पर निकाला जाता है (अपनी मर्ज़ी के अतिरिक्त भुगतान के बिना)। इसमें लोन शुल्क और कागज़ी खर्च को उधार की असली लागत में जोड़ा जाता है।',
+        'लोन के काग़ज़ों में बताए जाने वाले आधिकारिक APR/APRC में और कौन-सी लागतें (अनिवार्य बीमा, खाते से जुड़े प्रोडक्ट, कर) शामिल करनी होंगी, यह हर अधिकार क्षेत्र में अलग है।',
+        'एक बार की लागत शुल्क वाले फ़ील्ड में जोड़ी जा सकती है। हर महीने चुकाई जाने वाली लागत इस हिसाब में शामिल नहीं है, और उसका पूरी अवधि का कुल शुल्क के रूप में जोड़ने पर APR असल से ज़्यादा दिखता है।',
+        'कनाडा के तय दर वाले मॉर्गेज आम तौर पर छमाही चक्रवृद्धि के साथ बताए जाते हैं (कनाडा का Interest Act सालाना या छमाही की इजाज़त देता है), और ब्राज़ील के तथा ब्रिटेन के कुछ प्रोडक्ट चक्रवृद्धि के दूसरे तरीक़े अपनाते हैं। ऐसे प्रोडक्ट पर यहाँ के मासिक चक्रवृद्धि वाले आँकड़े थोड़े अलग होंगे।',
+        'असली बदलती दर वाले लोन किसी इंडेक्स और मार्जिन के हिसाब से चलते हैं और उनमें दर की ऊपरी सीमाएँ हो सकती हैं, जिन्हें यह कैलकुलेटर लागू नहीं करता। आपकी भरी हुई बाद की दर आपका अपना “अगर ऐसा हो” वाला आँकड़ा है।',
+        'दर बदलने पर यह कैलकुलेटर किस्त नए सिरे से निकालता है ताकि लोन अपनी मूल अवधि पर ही ख़त्म हो, जब तक आप “किस्त वही रहे, अवधि बदले” न चुनें। कुछ लोन देने वाले, अक्सर भारत में बदलती दर वाले होम लोन में, किस्त वही रखते हैं और उसकी जगह महीनों की संख्या बदलते हैं, जिससे कुल ब्याज बदल जाता है।',
+        'असली बदलती दर कई बार भी बदल सकती है। यहाँ एक ही बदलाव दिखता है।',
+        'संपत्ति कर, इमारत या सोसाइटी के सेवा शुल्क, घर का बीमा, और आपके अधिकार क्षेत्र में लोन के ब्याज पर कर के नियम इस हिसाब में शामिल नहीं हैं।',
+        'ये आँकड़े आपकी भरी हुई संख्याओं से निकले अनुमान हैं। लोन देने वाले के अपने ऑफ़र दस्तावेज़ में दिए आँकड़े ही मान्य होते हैं।',
+      ],
     },
     months: {
       na: 'लागू नहीं',
@@ -1460,7 +1499,7 @@ export const loanComparisonHi: typeof loanComparisonEn = {
         /** The points cost is larger than the fee it is part of. Never quotes what was typed. */
         pointsAboveFee: 'पॉइंट्स की लागत ऊपर के शुल्क से ज़्यादा है। शुल्क में पॉइंट्स शामिल होते हैं, इसलिए वह इससे कम नहीं हो सकता। बड़ा शुल्क या पॉइंट्स की कम लागत भरें।',
         rateChangeIncomplete: 'इस लोन ऑफ़र की दर पहले तय, फिर बदलती है, इसलिए इसमें शुरुआत की तय अवधि (कम से कम एक महीना) और बाद की दर, दोनों चाहिए। जो छूटा है उसे भरें, या “दर का ढाँचा” में “तय” चुनें।',
-        lumpMonth: 'एकमुश्त राशि महीना:राशि के रूप में लिखी जाती है, और महीना 1 से 1,200 तक का पूरा अंक होना चाहिए। इसे ठीक करें, या बॉक्स खाली कर दें।',
+        lumpMonth: 'हर अतिरिक्त भुगतान के लिए 1 से 1,200 तक का पूरा महीना भरें।',
         termWhole: 'अवधि पूरे महीनों में होती है, जैसे 360। इसे ठीक करें।',
         penaltyMonth: 'जुर्माना जिस महीने तक लागू है, वह पूरा महीना होता है, जैसे 36। इसे ठीक करें, या बॉक्स खाली कर दें।',
         refiMonth: 'रीफ़ाइनेंस का महीना कम से कम 1 होना चाहिए।',
@@ -1559,7 +1598,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
     },
     lead: {
       before:
-        'Añade de dos a cinco entidades financieras. Verás la cuota mensual, el tiempo hasta liquidar el préstamo, el total pagado y el APR: la cifra única de costo que incorpora la comisión a la tasa.',
+        'Escribe de dos a cinco ofertas de préstamo. Consulta la cuota mensual, el tiempo hasta liquidar, el total pagado y el APR: la cifra única de costo que incorpora la comisión a la tasa.',
       wide: 'Observa cómo se reparte cada cuota entre intereses y capital.',
       after: 'Todo funciona en tu navegador; nada de lo que escribes se envía a ninguna parte.',
     },
@@ -1571,7 +1610,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
           items: [
             {
               q: '¿Cómo funciona este comparador de préstamos?',
-              a: 'Escribe la cantidad del préstamo, la tasa de interés anual y el plazo en meses o la cuota mensual de cada entidad financiera que quieras comparar. Puedes comparar de dos a cinco ofertas de préstamo lado a lado. La calculadora construye la tabla de amortización completa de cada préstamo y muestra la cuota mensual, el total de meses hasta liquidarlo, los intereses totales, el APR (que incorpora la comisión a la tasa) y el total pagado.',
+              a: 'Para comparar de dos a cinco ofertas lado a lado, escribe la cantidad del préstamo de cada entidad financiera, la tasa de interés anual y el plazo en años y meses o la cuota mensual. La calculadora construye la tabla de amortización completa de cada préstamo y muestra la cuota mensual, el total de meses hasta liquidar, los intereses totales, el APR (que incorpora la comisión a la tasa) y el total pagado.',
             },
             {
               q: '¿Qué tipos de préstamos puedo comparar?',
@@ -1579,15 +1618,15 @@ export const loanComparisonEs: typeof loanComparisonEn = {
             },
             {
               q: '¿Cuántos préstamos puedo comparar a la vez?',
-              a: 'De dos a cinco. La página empieza con dos tarjetas lado a lado y un recuadro bien visible de «Añadir oferta» que permite ampliar la comparación hasta un máximo de cinco ofertas de préstamo. Cada tarjeta tiene un botón para quitarla, por si una oferta deja de encajar.',
+              a: 'De dos a cinco. Empiezas con dos tarjetas lado a lado. Puedes añadir más con el recuadro «Añadir oferta». Cada tarjeta tiene un botón para quitarla.',
             },
             {
               q: '¿Puedo comparar préstamos con plazos o tasas distintos?',
-              a: 'Sí. Puedes combinar plazos, tasas, comisiones e incluso cuotas mensuales distintas entre todos los préstamos que compares. En la tarjeta de cada oferta eliges si calcular la cuota mensual (con plazo fijo) o el tiempo hasta liquidar el préstamo (con cuota mensual fija).',
+              a: 'Sí. Cada oferta puede tener plazos, tasas, comisiones y cuotas mensuales distintos. En cada tarjeta puedes calcular la cuota mensual (con plazo fijo) o el tiempo hasta liquidar (con cuota mensual fija).',
             },
             {
               q: '¿Qué campos son obligatorios?',
-              a: 'La cantidad del préstamo, la tasa de interés anual y el plazo en meses o la cuota mensual (según lo que quieras calcular). Están marcados con un asterisco rojo. Si eliges una tasa «Fija y luego variable», también hacen falta el periodo fijo inicial y la tasa posterior. Todos los demás campos de la tarjeta (comisión de apertura, capital extra, puntos, pagos extraordinarios, penalización por pago anticipado) son opcionales y puedes dejarlos con su valor predeterminado.',
+              a: 'La cantidad del préstamo, la tasa de interés anual y el plazo en años y meses o la cuota mensual (según lo que quieras calcular). Están marcados con un asterisco rojo. Si eliges «Fija y luego variable», también hacen falta el periodo fijo inicial y la tasa posterior. Todos los demás campos de la tarjeta (comisión de apertura, capital extra, puntos, pagos extraordinarios, penalización por pago anticipado) son opcionales y puedes dejarlos con su valor predeterminado.',
             },
             {
               q: '¿Se envían mis datos a algún sitio?',
@@ -1616,7 +1655,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
             },
             {
               q: '¿La calculadora tiene en cuenta la comisión de apertura y los gastos iniciales?',
-              a: 'Sí. Escríbelos en el campo «Comisión de apertura y gastos iniciales», dentro de «Costos y comisiones», en la tarjeta de cada oferta. Las comisiones se suman al total pagado, así que la comparación lado a lado refleja el costo real del préstamo, y se incorporan al APR mostrado.',
+              a: 'Sí. Escríbelas en el campo «Comisión de apertura y gastos iniciales», dentro de «Costos y comisiones», en la tarjeta de cada oferta. El total pagado y el APR de cada oferta incluyen las comisiones.',
             },
           ],
         },
@@ -1629,7 +1668,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
             },
             {
               q: '¿Cómo se escriben los pagos extraordinarios?',
-              a: 'Con el formato mes:cantidad, separados por punto y coma. Por ejemplo, 12:5000;36:3000;60:10000 significa un pago anticipado de 5000 en el mes 12, de 3000 en el mes 36 y de 10.000 en el mes 60. Cada pago extraordinario se aplica al capital después de la cuota mensual ordinaria de ese mes, así que no genera intereses ese mismo mes. Normalmente el préstamo se liquida antes del plazo contractual y los intereses totales bajan en consecuencia.',
+              a: 'Escribe cada pago en su propia fila. Por ejemplo, para un pago anticipado de 5000 al final del primer año, escribe 12 como mes y 5000 como cantidad. Los pagos del mismo mes se suman. El pago extraordinario reduce el capital después de la cuota ordinaria de ese mes. Los intereses de ese mes no cambian. Normalmente el préstamo se liquida antes del plazo contractual y los intereses totales bajan en consecuencia.',
             },
             {
               q: '¿Cómo funciona el punto de equilibrio de los puntos de descuento?',
@@ -1637,7 +1676,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
             },
             {
               q: '¿Cómo funciona la penalización por pago anticipado?',
-              a: 'Algunos préstamos cobran una penalización si los liquidas antes de tiempo. Escribe la penalización como porcentaje del saldo pendiente y el último mes en que se aplica. La penalización solo se cobra cuando el préstamo se liquida por completo (con pagos extraordinarios, capital extra o una refinanciación) en ese mes o antes. Las penalizaciones se suman al total pagado, así que la comparación lado a lado refleja el costo de liquidar antes de tiempo con esta penalización. Algunos contratos también cobran por pagar antes de tiempo solo una parte del préstamo, a menudo por encima de un margen anual; eso no se incluye en el cálculo.',
+              a: 'Algunos préstamos cobran una penalización si los liquidas antes de tiempo. Escribe la penalización como porcentaje del saldo pendiente y el último mes en que se aplica. Solo se cobra cuando el préstamo se liquida por completo (con pagos extraordinarios, capital extra o una refinanciación) en ese mes o antes. La calculadora suma la penalización al total pagado de esa oferta. Algunos contratos también cobran por liquidar antes de tiempo una parte del préstamo, a menudo por encima de un margen anual; eso no se incluye en el cálculo.',
             },
           ],
         },
@@ -1646,11 +1685,11 @@ export const loanComparisonEs: typeof loanComparisonEn = {
           items: [
             {
               q: '¿Cómo trata la calculadora un préstamo con una tasa fija al principio que después cambia (en EE. UU., híbrido o ARM)?',
-              a: 'Cambia el tipo de tasa a «Fija y luego variable» en el grupo «Estructura de la tasa» y escribe el periodo fijo inicial (por ejemplo, 60 meses para una tasa fija durante cinco años) y la tasa que se aplica cuando termina ese periodo fijo. La tabla de amortización se construye con la tasa inicial hasta el mes de transición y después se recalcula la cuota: el saldo pendiente se vuelve a amortizar durante los meses contractuales que quedan a la tasa posterior, de modo que el préstamo se sigue liquidando en el plazo original. El APR usa esta tabla, con la tasa que escribiste. Cuando la tasa cambia, esta calculadora recalcula la cuota para que el préstamo siga terminando en su plazo original. Algunas entidades, a menudo en préstamos hipotecarios de tasa variable en la India, mantienen la cuota y cambian el número de meses, lo que cambia el total de intereses. Una tasa variable real también puede cambiar muchas veces; aquí se muestra un solo cambio.',
+              a: 'Cambia el tipo de tasa a «Fija y luego variable» en el grupo «Estructura de la tasa» y escribe el periodo fijo inicial (por ejemplo, 60 meses para una tasa fija durante cinco años) y la tasa que se aplica después del periodo fijo. La tabla de amortización usa la tasa inicial hasta el mes de transición. De forma predeterminada, la calculadora usa la nueva tasa y el saldo pendiente para recalcular la cuota. El plazo del préstamo no cambia. El APR usa esta tabla, con la tasa que escribiste. Algunas entidades, a menudo en préstamos hipotecarios de tasa variable en la India, mantienen la cuota y cambian el plazo. Esto modifica el total de intereses. Para ver cómo, elige «Se mantiene la cuota y cambia el plazo» en «Cuando cambia la tasa». Una tasa variable real también puede cambiar muchas veces; aquí se muestra un solo cambio.',
             },
             {
               q: '¿Por qué la opción «Fija y luego variable» está desactivada cuando elijo «Meses hasta liquidar»?',
-              a: 'Los préstamos de tasa fija y luego variable necesitan un plazo contractual fijo para que la calculadora pueda recalcular la cuota en el cambio de tasa. Cuando calculas «Meses hasta liquidar» no indicas un plazo contractual (indicas una cuota mensual fija), así que el recálculo no está definido. Cambia «Calcular» a «Cuota mensual» para activar la opción.',
+              a: 'La calculadora necesita un plazo contractual fijo para recalcular la cuota cuando cambia la tasa. Con «Meses hasta liquidar», indicas en su lugar una cuota mensual fija. Cambia «Calcular» a «Cuota mensual» para activar la opción.',
             },
           ],
         },
@@ -1796,7 +1835,8 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       solveFor: 'Calcular',
       modeTerm: 'Cuota mensual',
       modePayment: 'Meses hasta liquidar',
-      term: 'Plazo (meses)',
+      term: 'Plazo del préstamo',
+      termInMonths: 'Plazo (meses)',
       monthly: 'Cuota mensual',
       requiredTitle: 'Obligatorio',
       foldSet: 'Con datos',
@@ -1849,12 +1889,21 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       },
       extra: 'Capital extra al mes',
       lumps: 'Pagos extraordinarios',
-      lumpsHelp: {
-        before: 'Formato: ',
-        format: 'mes:cantidad',
-        mid: ', separados por punto y coma. Por ejemplo, ',
-        after: ' significa 5000 en el mes 12 y 3000 en el mes 36.',
-      },
+      termYears: 'Años',
+      termMonths: 'Meses',
+      termHelp: 'Los años y los meses se suman. Para 7 años, escribe 7 en Años o 84 en Meses. Deja vacía la otra casilla.',
+      wholeYears: 'Escribe años enteros. Usa la casilla de meses para una fracción de año.',
+      totalMonths: 'Meses en total',
+      paymentMonth: 'Número de mes',
+      paymentAmount: 'Cantidad del pago',
+      paymentNumber: 'Pago extraordinario',
+      paymentYear: 'Año',
+      paymentMonthError: 'Escribe un mes entero del 1 al 1200.',
+      paymentAmountError: 'Escribe una cantidad mayor que cero.',
+      addPayment: 'Añadir un pago',
+      removePayment: 'Quitar pago',
+      undoPayment: 'Deshacer la eliminación del pago',
+      lumpsHelp: 'Escribe el número de mes contado desde el inicio del préstamo y la cantidad. Los pagos del mismo mes se suman.',
       penalty: {
         title: 'Penalización por pago anticipado',
         hint: 'Algunos préstamos cobran una comisión por liquidarlos antes de tiempo',
@@ -2103,8 +2152,19 @@ export const loanComparisonEs: typeof loanComparisonEn = {
       breakEvenBalanceNever: 'Lo ahorrado en cuotas nunca supera lo que se debe de más en el préstamo nuevo',
     },
     disclaimer: {
-      summary: 'Supuestos y advertencias',
-      body: 'Los cálculos suponen capitalización mensual y pagos en su fecha. El APR se muestra con la misma base que la tasa que escribes (la tasa mensual × 12) y se calcula sobre la tabla contractual (sin pagos extra voluntarios), e incorpora la comisión de apertura y los gastos iniciales al costo efectivo del préstamo; cada jurisdicción decide qué otros costos (seguros obligatorios, cuentas vinculadas, impuestos) deben incluirse en su cifra oficial de APR/TAE. Un costo único puede sumarse al campo de la comisión; un costo que se paga cada mes no se incluye en el cálculo, y sumar su total como comisión infla el APR. Las hipotecas canadienses de tasa fija suelen expresarse con capitalización semestral (la Interest Act de Canadá permite la anual o la semestral), y los productos brasileños y algunos británicos usan otras convenciones de capitalización; en esos productos, las cifras con capitalización mensual de esta calculadora se desviarán ligeramente. Los préstamos a tasa variable reales siguen un índice más un margen y pueden tener topes de tasa que esta calculadora no aplica; la tasa posterior que escribes es tu propia hipótesis. Cuando la tasa cambia, esta calculadora recalcula la cuota para que el préstamo siga terminando en su plazo original. Algunas entidades, a menudo en préstamos hipotecarios de tasa variable en la India, mantienen la cuota y cambian el número de meses, lo que cambia el total de intereses. Una tasa variable real también puede cambiar muchas veces; aquí se muestra un solo cambio. No se modelan los impuestos sobre la propiedad, las cuotas de mantenimiento del edificio o de las zonas comunes, el seguro del hogar ni el tratamiento fiscal de los intereses del préstamo en tu jurisdicción. Es una comparación solo educativa; no es asesoramiento financiero. Para una comparación vinculante o asesoramiento personalizado, consulta a un intermediario hipotecario o a un asesor financiero con licencia.',
+      summary: 'Qué se supone y qué queda fuera',
+      items: [
+        'Los cálculos suponen capitalización mensual y pagos puntuales.',
+        'El APR se expresa con la misma base que la tasa que escribes (la tasa mensual × 12) y se calcula sobre la tabla contractual (sin pagos extra voluntarios), incorporando la comisión de apertura y los gastos iniciales al costo efectivo del préstamo.',
+        'Las jurisdicciones difieren en qué otros costos (seguros obligatorios, productos vinculados a cuentas, impuestos) deben incluirse en su cifra oficial de APR/TAE.',
+        'Un costo único puede sumarse al campo de la comisión. Un costo que se paga cada mes no se incluye en el cálculo, y sumar como comisión su total durante todo el préstamo infla el APR.',
+        'Las hipotecas canadienses de tasa fija suelen expresarse con capitalización semestral (la Interest Act de Canadá permite la anual o la semestral), y los productos brasileños y algunos británicos usan otras convenciones de capitalización. En esos productos, las cifras con capitalización mensual de esta calculadora se desviarán ligeramente.',
+        'Los préstamos de tasa variable reales siguen un índice más un margen y pueden tener topes de tasa que esta calculadora no aplica. La tasa posterior que escribes es tu propia hipótesis.',
+        'Cuando la tasa cambia, esta calculadora recalcula la cuota para que el préstamo siga terminando en su plazo original, salvo que elijas «Se mantiene la cuota y cambia el plazo». Algunas entidades, a menudo en préstamos hipotecarios de tasa variable en la India, mantienen la cuota y cambian el número de meses, lo que modifica el total de intereses.',
+        'Una tasa variable real también puede cambiar muchas veces. Aquí se muestra un solo cambio.',
+        'No se modelan los impuestos sobre la propiedad, las cuotas del edificio o de servicios comunitarios, el seguro del hogar ni el tratamiento fiscal de los intereses del préstamo en tu jurisdicción.',
+        'Estas cifras son estimaciones basadas en los números que escribiste. Las que cuentan son las del documento de oferta de la propia entidad financiera.',
+      ],
     },
     months: {
       na: 'n. d.',
@@ -2141,7 +2201,7 @@ export const loanComparisonEs: typeof loanComparisonEn = {
         /** The points cost is larger than the fee it is part of. Never quotes what was typed. */
         pointsAboveFee: 'El costo de los puntos es mayor que la comisión de arriba. La comisión incluye los puntos, así que no puede ser menor. Escribe una comisión mayor o un costo de puntos menor.',
         rateChangeIncomplete: 'La tasa de esta oferta es fija y luego variable, así que necesita un periodo fijo inicial de al menos un mes y una tasa posterior. Completa lo que falta, o elige «Fija» en «Estructura de la tasa».',
-        lumpMonth: 'Un pago extraordinario se escribe como mes:cantidad, con un mes entero del 1 al 1200. Corrígelo o deja la casilla vacía.',
+        lumpMonth: 'Escribe un mes entero del 1 al 1200 para cada pago extraordinario.',
         termWhole: 'El plazo es un número entero de meses, por ejemplo 360. Corrígelo.',
         penaltyMonth: 'El mes hasta el que se aplica la penalización es un mes entero, por ejemplo 36. Corrígelo o deja la casilla vacía.',
         refiMonth: 'El mes de refinanciación debe ser al menos 1.',
@@ -2239,7 +2299,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
     },
     lead: {
       before:
-        'Zadejte dva až pět poskytovatelů. Uvidíte měsíční splátku, dobu splácení, celkem zaplacenou částku a APR, tedy jedno číslo nákladů, které zahrnuje poplatek do sazby.',
+        'Zadejte dvě až pět nabídek úvěru. Uvidíte měsíční splátku, dobu splácení, celkem zaplacenou částku a\u00A0APR: náklady v\u00A0jednom čísle, které zahrnuje poplatek do sazby.',
       wide: 'Podívejte se, jak se každá splátka dělí mezi úrok a jistinu.',
       after: 'Vše běží ve vašem prohlížeči; nic, co zadáte, se nikam neposílá.',
     },
@@ -2251,7 +2311,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
           items: [
             {
               q: 'Jak tato kalkulačka pro srovnání úvěrů funguje?',
-              a: 'U každého poskytovatele, kterého chcete porovnat, zadejte výši úvěru, roční úrokovou sazbu a buď dobu splatnosti v měsících, nebo měsíční splátku. Vedle sebe můžete porovnat dvě až pět nabídek. Kalkulačka pro každý úvěr sestaví celý splátkový kalendář a ukáže měsíční splátku, počet měsíců do splacení, úroky celkem, APR (které zahrnuje poplatek do sazby) a celkem zaplacenou částku.',
+              a: 'Chcete-li porovnat dvě až pět nabídek vedle sebe, zadejte u\u00A0každého poskytovatele výši úvěru, roční úrokovou sazbu a\u00A0buď dobu splatnosti v\u00A0letech a\u00A0měsících, nebo měsíční splátku. Kalkulačka pro každý úvěr sestaví celý splátkový kalendář a\u00A0ukáže měsíční splátku, počet měsíců do splacení, úroky celkem, APR (které zahrnuje poplatek do sazby) a\u00A0celkem zaplacenou částku.',
             },
             {
               q: 'Jaké úvěry můžu porovnat?',
@@ -2259,15 +2319,15 @@ export const loanComparisonCs: typeof loanComparisonEn = {
             },
             {
               q: 'Kolik úvěrů můžu porovnat najednou?',
-              a: 'Dva až pět. Stránka začíná dvěma kartami vedle sebe a jasně viditelnou dlaždicí „Přidat nabídku“, kterou můžete srovnání rozšířit až na pět nabídek. Každá karta má tlačítko pro odebrání, takže nabídku, která už nesedí, můžete vyřadit.',
+              a: 'Dvě až pět. Na začátku jsou dvě karty vedle sebe. Další přidáte dlaždicí „Přidat nabídku“. Každá karta má tlačítko pro odebrání.',
             },
             {
               q: 'Můžu porovnat úvěry s různou dobou splatnosti nebo sazbou?',
-              a: 'Ano. U všech porovnávaných úvěrů můžete libovolně kombinovat doby splatnosti, sazby, poplatky i měsíční splátky. Na každé kartě nabídky si zvolíte, zda se počítá měsíční splátka (pevná doba splatnosti), nebo doba splácení (pevná měsíční splátka).',
+              a: 'Ano. Každá nabídka může mít jinou dobu splatnosti, sazbu, poplatky i\u00A0měsíční splátku. Na každé kartě si zvolíte, zda se počítá měsíční splátka (pevná doba splatnosti), nebo doba splácení (pevná měsíční splátka).',
             },
             {
               q: 'Která pole jsou povinná?',
-              a: 'Výše úvěru, roční úroková sazba a buď doba splatnosti v měsících, nebo měsíční splátka (podle toho, co chcete spočítat). Jsou označené červenou hvězdičkou. Pokud zvolíte sazbu „Pevná, pak pohyblivá“, je potřeba vyplnit i počáteční období fixace a následnou sazbu. Všechna ostatní pole na kartě (poplatek za sjednání, mimořádná splátka jistiny, body, jednorázové splátky, poplatek za předčasné splacení) jsou volitelná a mohou zůstat na výchozí hodnotě.',
+              a: 'Výše úvěru, roční úroková sazba a\u00A0buď doba splatnosti v\u00A0letech a\u00A0měsících, nebo měsíční splátka (podle toho, co chcete spočítat). Tato pole jsou označená červenou hvězdičkou. Při volbě „Pevná, pak pohyblivá“ je potřeba vyplnit také počáteční období fixace a\u00A0následnou sazbu. Všechna ostatní pole na kartě (poplatek za sjednání, mimořádná splátka jistiny, body, jednorázové splátky, poplatek za předčasné splacení) jsou volitelná a\u00A0mohou zůstat na výchozí hodnotě.',
             },
             {
               q: 'Posílají se moje data někam?',
@@ -2296,7 +2356,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
             },
             {
               q: 'Zvládá kalkulačka poplatek za sjednání a náklady na uzavření?',
-              a: 'Ano. Zadejte je do pole „Poplatek za sjednání a uzavření“ ve skupině „Náklady a poplatky“ na každé kartě nabídky. Poplatky se přičítají k celkové zaplacené částce, takže srovnání vedle sebe odráží skutečné náklady úvěru, a jsou zahrnuty do zobrazeného APR.',
+              a: 'Ano. Zadejte je na každé kartě nabídky do pole „Poplatek za sjednání a\u00A0uzavření“ v\u00A0části „Náklady a\u00A0poplatky“. Celkem zaplacená částka i\u00A0APR každé nabídky tyto poplatky zahrnují.',
             },
           ],
         },
@@ -2309,7 +2369,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
             },
             {
               q: 'Jak se zadávají jednorázové mimořádné splátky?',
-              a: 'Formát je měsíc:částka, položky oddělujte středníky. Například 12:5000;36:3000;60:10000 znamená mimořádnou splátku 5 000 v 12. měsíci, 3 000 v 36. měsíci a 10 000 v 60. měsíci. Každá jednorázová splátka se použije na jistinu až po běžné měsíční splátce za daný měsíc, takže ve stejném měsíci nenese úrok. Úvěr se obvykle splatí dřív než za smluvní dobu a úroky celkem odpovídajícím způsobem klesnou.',
+              a: 'Každou splátku zadejte na samostatný řádek. Například pro mimořádnou splátku 5\u00A0000 na konci prvního roku zadejte 12 jako měsíc a\u00A05000 jako částku. Splátky ve stejném měsíci se sčítají. Jednorázová splátka sníží jistinu až po běžné měsíční splátce. Úrok za daný měsíc se tím nezmění. Úvěr se tak obvykle splatí dříve, než stanoví smlouva, a\u00A0celkem zaplatíte méně na úrocích.',
             },
             {
               q: 'Jak funguje doba návratnosti bodů?',
@@ -2317,7 +2377,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
             },
             {
               q: 'Jak funguje poplatek za předčasné splacení?',
-              a: 'Některé úvěry účtují poplatek, pokud je splatíte předčasně. Zadejte poplatek jako procento ze zbývající jistiny a poslední měsíc, kdy platí. Poplatek se účtuje jen tehdy, když je úvěr celý splacen (jednorázovými splátkami, mimořádnými splátkami jistiny nebo refinancováním) v daném měsíci nebo dřív. Poplatky se přičítají k celkové zaplacené částce, takže srovnání vedle sebe odráží náklady předčasného splacení s tímto poplatkem. Některé smlouvy účtují poplatek i za předčasné splacení části úvěru, často nad roční limit; to výpočet nezahrnuje.',
+              a: 'Některé úvěry účtují poplatek, pokud je splatíte předčasně. Zadejte poplatek jako procento ze zbývající jistiny a\u00A0poslední měsíc, kdy platí. Poplatek se účtuje jen tehdy, když je úvěr zcela splacen (jednorázovými splátkami, mimořádnými splátkami jistiny nebo refinancováním) v\u00A0daném měsíci nebo dřív. Kalkulačka poplatek přičte k\u00A0celkem zaplacené částce dané nabídky. Některé smlouvy účtují poplatek i\u00A0za předčasné splacení části úvěru, často nad roční limit; to výpočet nezahrnuje.',
             },
           ],
         },
@@ -2326,11 +2386,11 @@ export const loanComparisonCs: typeof loanComparisonEn = {
           items: [
             {
               q: 'Jak kalkulačka zvládá úvěr, jehož sazba je nejdřív pevná a potom se změní (v USA hybridní úvěr nebo ARM)?',
-              a: 'Ve skupině „Struktura sazby“ přepněte typ sazby na „Pevná, pak pohyblivá“ a zadejte počáteční období fixace (například 60 měsíců u pětileté fixace) a sazbu, která platí po jeho skončení. Splátkový kalendář se až do měsíce změny počítá s počáteční sazbou a potom se splátka přepočítá: zbývající jistina se rozloží do zbývajících smluvních měsíců při následné sazbě, takže se úvěr i tak splatí v původní době. APR vychází z tohoto kalendáře, se zadanou sazbou. Když se sazba změní, kalkulačka přepočítá splátku tak, aby úvěr skončil v původní době. Někteří poskytovatelé, často u hypoték s pohyblivou sazbou v Indii, nechávají splátku stejnou a místo toho mění počet měsíců, což mění celkový úrok. Skutečná pohyblivá sazba se také může změnit mnohokrát; tady je vidět jedna změna.',
+              a: 'Ve skupině „Struktura sazby“ přepněte typ sazby na „Pevná, pak pohyblivá“ a\u00A0zadejte počáteční období fixace (např. 60 měsíců u\u00A0sazby fixované na pět let) a\u00A0sazbu, která platí po jeho skončení. Splátkový kalendář používá počáteční sazbu do měsíce, kdy se sazba mění. Ve výchozím nastavení kalkulačka z\u00A0nové sazby a\u00A0zbývající jistiny přepočítá splátku. Doba splatnosti zůstává stejná. APR vychází z\u00A0tohoto kalendáře se sazbou, kterou zadáte. Někteří poskytovatelé, často u\u00A0hypoték s\u00A0pohyblivou sazbou v\u00A0Indii, nechávají splátku stejnou a\u00A0místo toho mění dobu splatnosti. Tím se mění celkový úrok. Jak to vypadá, ukáže volba „Splátka zůstane, změní se doba splatnosti“ v\u00A0části „Když se změní sazba“. Skutečná pohyblivá sazba se také může změnit mnohokrát; tady je vidět jedna změna.',
             },
             {
               q: 'Proč je možnost „Pevná, pak pohyblivá“ nedostupná, když je zvoleno „Měsíce do splacení“?',
-              a: 'Úvěry s pevnou a pak pohyblivou sazbou potřebují pevnou smluvní dobu, aby kalkulačka mohla při změně sazby splátku přepočítat. Při výpočtu „Měsíce do splacení“ smluvní dobu nezadáváte (zadáváte místo ní pevnou měsíční splátku), takže přepočet není definovaný. Přepněte „Počítat“ na „Měsíční splátka“ a volba bude dostupná.',
+              a: 'Aby kalkulačka mohla při změně sazby přepočítat splátku, potřebuje pevnou smluvní dobu. Při volbě „Měsíce do splacení“ místo ní zadáváte pevnou měsíční splátku. Chcete-li tuto možnost zpřístupnit, přepněte „Počítat“ na „Měsíční splátka“.',
             },
           ],
         },
@@ -2476,7 +2536,8 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       solveFor: 'Počítat',
       modeTerm: 'Měsíční splátka',
       modePayment: 'Měsíce do splacení',
-      term: 'Doba splatnosti (měsíce)',
+      term: 'Doba splatnosti',
+      termInMonths: 'Doba splatnosti (měsíce)',
       monthly: 'Měsíční splátka',
       requiredTitle: 'Povinné',
       foldSet: 'Vyplněno',
@@ -2529,12 +2590,21 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       },
       extra: 'Mimořádná splátka jistiny měsíčně',
       lumps: 'Jednorázové mimořádné splátky',
-      lumpsHelp: {
-        before: 'Formát: ',
-        format: 'měsíc:částka',
-        mid: ', oddělené středníkem. Např. ',
-        after: ' znamená 5 000 ve 12. měsíci a 3 000 ve 36. měsíci.',
-      },
+      termYears: 'Roky',
+      termMonths: 'Měsíce',
+      termHelp: 'Roky a\u00A0měsíce se sčítají. Pro 7 let zadejte 7 do pole „Roky“, nebo 84 do pole „Měsíce“. Druhé pole vymažte.',
+      wholeYears: 'Zadejte celé roky. Pro část roku použijte pole pro měsíce.',
+      totalMonths: 'Celkem měsíců',
+      paymentMonth: 'Číslo měsíce',
+      paymentAmount: 'Výše splátky',
+      paymentNumber: 'Mimořádná splátka',
+      paymentYear: 'Rok',
+      paymentMonthError: 'Zadejte celý měsíc od 1 do 1 200.',
+      paymentAmountError: 'Zadejte částku větší než nula.',
+      addPayment: 'Přidat splátku',
+      removePayment: 'Odebrat splátku',
+      undoPayment: 'Vrátit odebranou splátku',
+      lumpsHelp: 'Zadejte číslo měsíce od začátku úvěru a\u00A0částku. Splátky ve stejném měsíci se sčítají.',
       penalty: {
         title: 'Poplatek za předčasné splacení',
         hint: 'Některé úvěry účtují poplatek za splacení před koncem',
@@ -2783,8 +2853,19 @@ export const loanComparisonCs: typeof loanComparisonEn = {
       breakEvenBalanceNever: 'Ušetřené splátky nikdy nepřeváží to, co u nového úvěru dlužíte navíc',
     },
     disclaimer: {
-      summary: 'Předpoklady a upozornění',
-      body: 'Výpočty předpokládají měsíční úročení a včasné splátky. APR se zobrazuje na stejném základě jako sazba, kterou zadáváte (měsíční sazba × 12) a počítá se ze smluvního kalendáře (bez dobrovolných splátek navíc) a zahrnuje poplatek za sjednání a uzavření do efektivních nákladů úvěru; země se liší v tom, které další náklady (povinné pojištění, účty, daně) se musí započítat do oficiálně uváděné sazby (v EU RPSN). Jednorázový náklad lze přičíst do pole poplatku; náklad placený každý měsíc výpočet nezahrnuje a po přičtení jeho celkové výše k poplatku vychází APR vyšší, než je. Kanadské hypotéky s pevnou sazbou se obvykle uvádějí s pololetním úročením (kanadský zákon Interest Act připouští roční nebo pololetní) a brazilské a některé britské produkty používají jiné zvyklosti úročení; u takových produktů budou zdejší čísla s měsíčním úročením mírně odlišná. Skutečné úvěry s pohyblivou sazbou sledují referenční sazbu plus marži a mohou mít stropy sazby, které tato kalkulačka neuplatňuje; zadaná následná sazba je váš vlastní předpoklad. Když se sazba změní, kalkulačka přepočítá splátku tak, aby úvěr skončil v původní době. Někteří poskytovatelé, často u hypoték s pohyblivou sazbou v Indii, nechávají splátku stejnou a místo toho mění počet měsíců, což mění celkový úrok. Skutečná pohyblivá sazba se také může změnit mnohokrát; tady je vidět jedna změna. Daň z nemovitostí, poplatky za správu domu, pojištění nemovitosti a daňové zacházení s úroky z úvěru ve vaší zemi se nemodelují. Jen vzdělávací srovnání; nejde o finanční poradenství. Pro závazné srovnání úvěrů nebo osobní radu se obraťte na hypotečního zprostředkovatele s příslušným oprávněním nebo finančního poradce s příslušným oprávněním.',
+      summary: 'Co výpočet předpokládá a\u00A0co vynechává',
+      items: [
+        'Výpočty předpokládají měsíční úročení a včasné splátky.',
+        'APR se uvádí na stejném základě jako sazba, kterou zadáváte (měsíční sazba × 12), a\u00A0počítá se ze smluvního splátkového kalendáře (bez dobrovolných splátek navíc). Poplatek za sjednání a\u00A0uzavření zahrnuje do efektivních nákladů úvěru.',
+        'Jurisdikce se liší v\u00A0tom, které další náklady (povinné pojištění, účty, daně) se musí započítat do jejich oficiálně uváděné sazby APR/RPSN.',
+        'Jednorázový náklad lze přičíst do pole poplatku. Náklad placený každý měsíc výpočet nezahrnuje a\u00A0po přičtení jeho součtu za celou dobu jako poplatku vychází APR vyšší, než ve skutečnosti je.',
+        'Kanadské hypotéky s\u00A0pevnou sazbou se obvykle uvádějí s\u00A0pololetním úročením (kanadský zákon Interest Act připouští roční nebo pololetní) a\u00A0brazilské a\u00A0některé britské produkty používají jiné zvyklosti úročení. U\u00A0těchto produktů budou zdejší čísla s\u00A0měsíčním úročením mírně nepřesná.',
+        'Skutečné úvěry s\u00A0pohyblivou sazbou sledují referenční sazbu plus marži a\u00A0mohou mít stropy sazby, které tato kalkulačka neuplatňuje. Následná sazba, kterou zadáte, je váš vlastní předpoklad pro případ „co kdyby“.',
+        'Když se sazba změní, kalkulačka přepočítá splátku tak, aby úvěr i\u00A0tak skončil v\u00A0původní době splatnosti, pokud nezvolíte „Splátka zůstane, změní se doba splatnosti“. Někteří poskytovatelé, často u\u00A0hypoték s\u00A0pohyblivou sazbou v\u00A0Indii, nechávají splátku stejnou a\u00A0místo toho mění počet měsíců, což mění celkový úrok.',
+        'Skutečná pohyblivá sazba se také může změnit mnohokrát. Tady je vidět jedna změna.',
+        'Výpočet nezahrnuje daň z\u00A0nemovitosti, poplatky za správu domu či společných prostor, pojištění domu ani to, jak se u\u00A0vás daňově posuzují úroky z\u00A0úvěru.',
+        'Tato čísla jsou odhady ze zadaných údajů. Rozhodující jsou čísla v\u00A0nabídkovém dokumentu samotného poskytovatele úvěru.',
+      ],
     },
     months: {
       na: 'není k dispozici',
@@ -2820,7 +2901,7 @@ export const loanComparisonCs: typeof loanComparisonEn = {
         /** The points cost is larger than the fee it is part of. Never quotes what was typed. */
         pointsAboveFee: 'Cena bodů je vyšší než poplatek výše. Poplatek body zahrnuje, takže nemůže být nižší. Zadejte vyšší poplatek nebo nižší cenu bodů.',
         rateChangeIncomplete: 'Sazba této nabídky je pevná, pak pohyblivá, takže potřebuje počáteční období fixace v\u00a0délce alespoň jednoho měsíce a\u00a0následnou sazbu. Doplňte, co chybí, nebo v\u00a0části „Struktura sazby“ vyberte „Pevná“.',
-        lumpMonth: 'Jednorázová splátka se zapisuje jako měsíc:částka, s\u00a0celým měsícem od 1 do 1\u00a0200. Opravte ji, nebo pole vymažte.',
+        lumpMonth: 'U\u00A0každé mimořádné splátky zadejte celý měsíc od 1 do 1 200.',
         termWhole: 'Doba splatnosti je celý počet měsíců, například 360. Opravte ji.',
         penaltyMonth: 'Měsíc, do kterého poplatek platí, je celý měsíc, například 36. Opravte ho, nebo pole vymažte.',
         refiMonth: 'Měsíc refinancování musí být alespoň 1.',
@@ -2901,7 +2982,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       wide: ': कर्जाच्या ऑफरची शेजारी शेजारी तुलना करा',
     },
     lead: {
-      before: 'दोन ते पाच कर्जदात्यांची माहिती भरा. मासिक हप्ता, परतफेडीचा काळ, भरलेली एकूण रक्कम आणि APR पाहा; APR म्हणजे शुल्क व्याजदरात सामावून घेणारा एकाच आकड्यातील खर्च.',
+      before: 'कर्जाच्या दोन ते पाच ऑफर भरा. मासिक हप्ता, परतफेडीचा काळ, भरलेली एकूण रक्कम आणि APR पाहा; APR म्हणजे शुल्क व्याजदरात सामावून घेणारा एकाच आकड्यातील खर्च.',
       wide: 'प्रत्येक हप्ता व्याज आणि मुद्दल यांच्यात कसा विभागला जातो ते पाहा.',
       after: 'सगळे तुमच्या ब्राउझरमध्ये चालते; तुम्ही लिहिलेले काहीही कुठेही पाठवले जात नाही.',
     },
@@ -2913,7 +2994,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
           items: [
             {
               q: 'कर्जांच्या तुलनेचे हे साधन कसे काम करते?',
-              a: 'तुम्हाला ज्या प्रत्येक कर्जदात्याची तुलना करायची आहे त्याच्यासाठी कर्जाची रक्कम, वार्षिक व्याजदर, आणि महिन्यांतील मुदत किंवा मासिक हप्ता यांपैकी एक भरा. कर्जाच्या दोन ते पाच ऑफरची शेजारी शेजारी तुलना करता येते. कॅल्क्युलेटर प्रत्येक कर्जासाठी कर्जफेडीचे संपूर्ण वेळापत्रक तयार करतो आणि मासिक हप्ता, परतफेडीपर्यंतचे एकूण महिने, एकूण व्याज, APR (जो शुल्क व्याजदरात सामावून घेतो) आणि भरलेली एकूण रक्कम दाखवतो.',
+              a: 'दोन ते पाच ऑफरची शेजारी शेजारी तुलना करण्यासाठी प्रत्येक कर्जदात्याची कर्जाची रक्कम, वार्षिक व्याजदर, आणि वर्षे व महिन्यांतील मुदत किंवा मासिक हप्ता यांपैकी एक भरा. कॅल्क्युलेटर प्रत्येक कर्जासाठी कर्जफेडीचे संपूर्ण वेळापत्रक तयार करतो आणि मासिक हप्ता, परतफेडीपर्यंतचे एकूण महिने, एकूण व्याज, APR (जो शुल्क व्याजदरात सामावून घेतो) आणि भरलेली एकूण रक्कम दाखवतो.',
             },
             {
               q: 'कोणत्या प्रकारच्या कर्जांची तुलना करता येते?',
@@ -2921,15 +3002,15 @@ export const loanComparisonMr: typeof loanComparisonEn = {
             },
             {
               q: 'एका वेळी किती कर्जांची तुलना करता येते?',
-              a: 'दोन ते पाच. पान दोन शेजारी शेजारी कार्डांनी सुरू होते, आणि स्पष्ट दिसणाऱ्या “ऑफर जोडा” या टाइलने तुलना जास्तीत जास्त पाच ऑफरपर्यंत वाढवता येते. प्रत्येक कार्डवर काढून टाकण्याचे बटण असते, त्यामुळे तुलनेत नको असलेली ऑफर तुम्ही वगळू शकता.',
+              a: 'दोन ते पाच. सुरुवातीला दोन कार्डे शेजारी शेजारी असतात. “ऑफर जोडा” या टाइलने आणखी ऑफर जोडा. प्रत्येक कार्डवर काढून टाकण्याचे बटण असते.',
             },
             {
               q: 'वेगवेगळ्या मुदती किंवा दरांच्या कर्जांची तुलना करता येते का?',
-              a: 'हो. तुम्ही तुलना करत असलेल्या प्रत्येक कर्जासाठी वेगवेगळ्या मुदती, दर, शुल्क आणि मासिक हप्ते वापरू शकता. प्रत्येक ऑफरच्या कार्डवर मासिक हप्ता (ठरावीक मुदत) काढायचा की परतफेडीचा काळ (ठरावीक मासिक हप्ता), हे निवडता येते.',
+              a: 'हो. प्रत्येक ऑफरची मुदत, दर, शुल्क आणि मासिक हप्ता वेगवेगळे असू शकतात. प्रत्येक कार्डवर मासिक हप्ता (ठरावीक मुदत) किंवा परतफेडीचा काळ (ठरावीक मासिक हप्ता) काढता येतो.',
             },
             {
               q: 'कोणते रकाने आवश्यक आहेत?',
-              a: 'कर्जाची रक्कम, वार्षिक व्याजदर, आणि महिन्यांतील मुदत किंवा मासिक हप्ता (तुम्हाला काय काढायचे आहे त्यानुसार). यांच्यावर लाल तारका असते. दर “आधी ठरावीक, मग बदलता” निवडल्यास सुरुवातीचा ठरावीक कालावधी आणि नंतरचा दर हेही भरावे लागतात. कार्डवरील इतर प्रत्येक रकाना (कर्जप्रक्रिया शुल्क, अतिरिक्त मुद्दल, पॉइंट्स, एकरकमी रकमा, मुदतपूर्व परतफेडीवरील दंड) ऐच्छिक आहे आणि तो पूर्वनिश्चित मूल्यावर ठेवता येतो.',
+              a: 'कर्जाची रक्कम, वार्षिक व्याजदर, आणि वर्षे व महिन्यांतील मुदत किंवा मासिक हप्ता (तुम्हाला काय काढायचे आहे त्यानुसार). यांच्यावर लाल तारका असते. “आधी ठरावीक, मग बदलता” निवडल्यास सुरुवातीचा ठरावीक कालावधी आणि नंतरचा दर हेही भरावे लागतात. कार्डवरील इतर प्रत्येक रकाना (कर्जप्रक्रिया शुल्क, अतिरिक्त मुद्दल, पॉइंट्स, एकरकमी रकमा, मुदतपूर्व परतफेडीवरील दंड) ऐच्छिक आहे आणि तो पूर्वनिश्चित मूल्यावर ठेवता येतो.',
             },
             {
               q: 'माझा डेटा कुठे पाठवला जातो का?',
@@ -2958,7 +3039,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
             },
             {
               q: 'कॅल्क्युलेटर कर्जप्रक्रिया शुल्क आणि व्यवहार खर्च हाताळतो का?',
-              a: 'हो. प्रत्येक ऑफरच्या कार्डवर “खर्च आणि शुल्क” खाली “कर्जप्रक्रिया / व्यवहार शुल्क” या रकान्यात ते भरा. शुल्क भरलेल्या एकूण रकमेत जोडले जाते, त्यामुळे शेजारी शेजारी तुलना कर्जाचा खरा खर्च दाखवते, आणि ते दाखवलेल्या APR मध्ये सामावलेले असते.',
+              a: 'हो. प्रत्येक ऑफरच्या कार्डवर “खर्च आणि शुल्क” खाली “कर्जप्रक्रिया / व्यवहार शुल्क” या रकान्यात ते भरा. प्रत्येक ऑफरची भरलेली एकूण रक्कम आणि APR या दोन्हींत शुल्काचा समावेश असतो.',
             },
           ],
         },
@@ -2971,7 +3052,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
             },
             {
               q: 'एकरकमी मुदतपूर्व परतफेड कशी भरायची?',
-              a: 'महिना:रक्कम असे स्वरूप वापरा, अर्धविरामाने वेगळे करून. उदाहरणार्थ, 12:5000;36:3000;60:10000 म्हणजे 12 व्या महिन्यात 5,000, 36 व्या महिन्यात 3,000 आणि 60 व्या महिन्यात 10,000 ची मुदतपूर्व परतफेड. प्रत्येक एकरकमी रक्कम त्या महिन्याच्या नेहमीच्या हप्त्यानंतर मुद्दलात जमा होते, त्यामुळे त्याच महिन्यात तिच्यावर व्याज लागत नाही. कर्ज सहसा कराराच्या मुदतीपेक्षा लवकर फिटते आणि एकूण व्याज त्या प्रमाणात कमी होते.',
+              a: 'प्रत्येक भरणा स्वतंत्र ओळीत भरा. उदाहरणार्थ, पहिल्या वर्षाच्या शेवटी 5,000\u00A0च्या मुदतपूर्व परतफेडीसाठी महिना म्हणून 12 आणि रक्कम म्हणून 5000 भरा. एकाच महिन्यातील भरणे एकत्र जोडले जातात. त्या महिन्याचा नेहमीचा हप्ता भरल्यानंतर एकरकमी भरण्याने बाकी मुद्दल कमी होते. त्यामुळे त्या महिन्याचे व्याज बदलत नाही. कर्ज सहसा कराराच्या मुदतीपेक्षा लवकर फिटते आणि एकूण व्याज त्या प्रमाणात कमी होते.',
             },
             {
               q: 'पॉइंट्सचा खर्च वसूल होण्याचा टप्पा कसा काम करतो?',
@@ -2979,7 +3060,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
             },
             {
               q: 'मुदतपूर्व परतफेडीवरील दंड कसा काम करतो?',
-              a: 'काही कर्जांवर लवकर फेड केल्यास दंड आकारला जातो. दंड बाकी कर्जाची टक्केवारी म्हणून आणि तो लागू असलेला शेवटचा महिना भरा. कर्ज (एकरकमी रकमा, अतिरिक्त मुद्दल किंवा पुनर्वित्तामुळे) त्या महिन्यात किंवा त्याआधी पूर्ण फिटले तरच दंड आकारला जातो. दंड भरलेल्या एकूण रकमेत जोडला जातो, त्यामुळे शेजारी शेजारी तुलना या दंडासह लवकर फेडीचा खर्च दाखवते. काही करारांत कर्जाचा काही भाग लवकर फेडल्यावरही शुल्क लागते, बहुधा वार्षिक सवलतीच्या मर्यादेपलीकडे; ते इथे धरलेले नाही.',
+              a: 'काही कर्जांवर लवकर फेड केल्यास दंड आकारला जातो. दंड बाकी कर्जाची टक्केवारी म्हणून आणि तो लागू असलेला शेवटचा महिना भरा. कर्ज (एकरकमी रकमा, अतिरिक्त मुद्दल किंवा पुनर्वित्तामुळे) त्या महिन्यात किंवा त्याआधी पूर्ण फिटले तरच दंड आकारला जातो. कॅल्क्युलेटर तो दंड त्या ऑफरच्या भरलेल्या एकूण रकमेत जोडतो. काही करारांत कर्जाचा काही भाग लवकर फेडल्यावरही शुल्क लागते, बहुधा वार्षिक सवलतीच्या मर्यादेपलीकडे; ते इथे धरलेले नाही.',
             },
           ],
         },
@@ -2988,11 +3069,11 @@ export const loanComparisonMr: typeof loanComparisonEn = {
           items: [
             {
               q: 'ज्या कर्जाचा दर आधी ठरावीक असतो आणि मग बदलतो (अमेरिकेत हायब्रिड किंवा ARM कर्ज), ते कॅल्क्युलेटर कसे हाताळतो?',
-              a: '“व्याजदराची रचना” या गटात दराचा प्रकार “आधी ठरावीक, मग बदलता” करा, मग सुरुवातीचा ठरावीक कालावधी (उदा. पाच वर्षे ठरावीक दरासाठी 60 महिने) आणि ठरावीक कालावधीनंतर लागू होणारा दर भरा. कर्जफेडीचे वेळापत्रक बदलाच्या महिन्यापर्यंत सुरुवातीच्या दराने तयार होते आणि मग हप्त्यांची पुनर्गणना (recast) होते: बाकी कर्ज कराराच्या उरलेल्या महिन्यांवर पुढच्या दराने पुन्हा विभागले जाते, त्यामुळे कर्ज मूळ मुदतीतच फिटते. APR याच वेळापत्रकावरून काढला जातो, तुम्ही भरलेल्या दरासह. दर बदलल्यावर हा कॅल्क्युलेटर हप्ता पुन्हा काढतो, जेणेकरून कर्ज मूळ मुदतीतच संपेल. काही कर्जदाते, बहुतेकदा भारतातील बदलत्या दराच्या गृहकर्जांत, हप्ता तोच ठेवतात आणि त्याऐवजी महिन्यांची संख्या बदलतात, त्यामुळे एकूण व्याज बदलते. प्रत्यक्ष बदलता दर अनेक वेळा बदलू शकतो; इथे एकच बदल दिसतो.',
+              a: '“व्याजदराची रचना” या गटात दराचा प्रकार “आधी ठरावीक, मग बदलता” करा, मग सुरुवातीचा ठरावीक कालावधी (उदा. पाच वर्षे ठरावीक दरासाठी 60 महिने) आणि ठरावीक कालावधीनंतर लागू होणारा दर भरा. कर्जफेडीचे वेळापत्रक बदलाच्या महिन्यापर्यंत सुरुवातीचा दर वापरते. पूर्वनिश्चितपणे, कॅल्क्युलेटर नवा दर आणि बाकी कर्ज वापरून हप्ता पुन्हा काढतो. कर्जाची मुदत तीच राहते. APR हे वेळापत्रक आणि तुम्ही भरलेला दर वापरून काढला जातो. काही कर्जदाते, बहुतेकदा भारतातील बदलत्या दराच्या गृहकर्जांत, हप्ता तोच ठेवतात आणि त्याऐवजी मुदत बदलतात. यामुळे एकूण व्याज बदलते. हे कसे होते ते पाहण्यासाठी “दर बदलल्यावर” खाली “हप्ता तोच राहतो, मुदत बदलते” निवडा. प्रत्यक्ष बदलता दर अनेक वेळा बदलू शकतो; इथे एकच बदल दिसतो.',
             },
             {
               q: 'मी “परतफेडीचे महिने” निवडल्यावर “आधी ठरावीक, मग बदलता” हा पर्याय बंद का होतो?',
-              a: 'आधी ठरावीक, मग बदलत्या दराच्या कर्जांसाठी कराराची ठरावीक मुदत लागते, म्हणजे दर बदलताना कॅल्क्युलेटर हप्त्यांची पुनर्गणना करू शकतो. तुम्ही “परतफेडीचे महिने” काढता तेव्हा तुम्ही कराराची मुदत देत नाही (त्याऐवजी ठरावीक मासिक हप्ता देता), त्यामुळे पुनर्गणना ठरत नाही. तो सुरू करण्यासाठी “काय काढायचे” हा पर्याय “मासिक हप्ता” वर बदला.',
+              a: 'दर बदलल्यावर हप्ता पुन्हा काढण्यासाठी कॅल्क्युलेटरला कराराची ठरावीक मुदत लागते. “परतफेडीचे महिने” निवडल्यास तुम्ही त्याऐवजी ठरावीक मासिक हप्ता देता. हा पर्याय सुरू करण्यासाठी “काय काढायचे” मध्ये “मासिक हप्ता” निवडा.',
             },
           ],
         },
@@ -3138,7 +3219,8 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       solveFor: 'काय काढायचे',
       modeTerm: 'मासिक हप्ता',
       modePayment: 'परतफेडीचे महिने',
-      term: 'मुदत (महिने)',
+      term: 'कर्जाची मुदत',
+      termInMonths: 'मुदत (महिने)',
       monthly: 'मासिक हप्ता',
       requiredTitle: 'आवश्यक',
       foldSet: 'भरलेले',
@@ -3189,12 +3271,21 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       },
       extra: 'दरमहा अतिरिक्त मुद्दल',
       lumps: 'एकरकमी मुदतपूर्व परतफेड',
-      lumpsHelp: {
-        before: 'स्वरूप: ',
-        format: 'महिना:रक्कम',
-        mid: ', अर्धविरामाने वेगळे. उदा. ',
-        after: ' म्हणजे 12 व्या महिन्यात 5,000 आणि 36 व्या महिन्यात 3,000.',
-      },
+      termYears: 'वर्षे',
+      termMonths: 'महिने',
+      termHelp: 'वर्षे आणि महिने एकत्र जोडले जातात. 7 वर्षांसाठी, वर्षांच्या चौकटीत 7 किंवा महिन्यांच्या चौकटीत 84 भरा. दुसरी चौकट रिकामी करा.',
+      wholeYears: 'पूर्ण वर्षे भरा. वर्षाच्या काही भागासाठी महिन्यांची चौकट वापरा.',
+      totalMonths: 'एकूण महिने',
+      paymentMonth: 'महिन्याचा क्रमांक',
+      paymentAmount: 'भरण्याची रक्कम',
+      paymentNumber: 'अतिरिक्त भरणा',
+      paymentYear: 'वर्ष',
+      paymentMonthError: '1 ते 1,200\u00A0मधील पूर्ण महिना भरा.',
+      paymentAmountError: 'शून्यापेक्षा जास्त रक्कम भरा.',
+      addPayment: 'भरणा जोडा',
+      removePayment: 'भरणा काढून टाका',
+      undoPayment: 'काढलेला भरणा परत आणा',
+      lumpsHelp: 'कर्जाच्या सुरुवातीपासूनचा महिन्याचा क्रमांक आणि रक्कम भरा. एकाच महिन्यातील भरणे एकत्र जोडले जातात.',
       penalty: {
         title: 'मुदतपूर्व परतफेडीवरील दंड',
         hint: 'काही कर्जांवर लवकर फेड केल्यास शुल्क लागते',
@@ -3436,8 +3527,19 @@ export const loanComparisonMr: typeof loanComparisonEn = {
       breakEvenBalanceNever: 'हप्त्यांतील बचत नवीन कर्जावरील जास्तीच्या बाकीपेक्षा कधीच जास्त होत नाही',
     },
     disclaimer: {
-      summary: 'गृहीतके आणि अस्वीकरण',
-      body: 'हिशेब मासिक चक्रवाढ आणि वेळेवर हप्ते गृहीत धरतात. APR तुम्ही भरलेल्या दराच्याच आधारावर (मासिक दर × 12) कराराच्या वेळापत्रकावर (स्वेच्छेने केलेल्या अतिरिक्त भरण्यांशिवाय) काढला जातो, आणि त्यात कर्जप्रक्रिया/व्यवहार शुल्क कर्जाच्या परिणामकारक खर्चात सामावलेले असते; अधिकृत APR/APRC मध्ये इतर कोणते खर्च (सक्तीचा विमा, खात्याशी जोडलेली उत्पादने, कर) धरावेत याचे नियम देशानुसार वेगळे आहेत. एकदाच भरला जाणारा खर्च शुल्काच्या रकान्यात जोडता येतो; दर महिन्याला भरला जाणारा खर्च इथे धरलेला नाही, आणि त्याची संपूर्ण काळातील रक्कम शुल्कात जोडल्यास APR प्रत्यक्षापेक्षा जास्त दिसतो. कॅनडातील ठरावीक दराच्या गहाण कर्जांचा दर सहसा सहामाही चक्रवाढीने सांगितला जातो (कॅनडाचा Interest Act वार्षिक किंवा सहामाही चक्रवाढीला परवानगी देतो), आणि ब्राझीलमधील व काही UK मधील उत्पादने चक्रवाढीच्या इतर पद्धती वापरतात; अशा उत्पादनांवर इथले मासिक चक्रवाढीचे आकडे थोडे वेगळे येतील. प्रत्यक्ष बदलत्या दराची कर्जे एखाद्या निर्देशांकाचा दर अधिक वाढीव दर (margin) यानुसार चालतात आणि त्यांच्या दरावर मर्यादा असू शकतात, ज्या हा कॅल्क्युलेटर लागू करत नाही; तुम्ही भरलेला नंतरचा दर हा तुमचा स्वतःचा गृहीत दर आहे. दर बदलल्यावर हा कॅल्क्युलेटर हप्ता पुन्हा काढतो, जेणेकरून कर्ज मूळ मुदतीतच संपेल. काही कर्जदाते, बहुतेकदा भारतातील बदलत्या दराच्या गृहकर्जांत, हप्ता तोच ठेवतात आणि त्याऐवजी महिन्यांची संख्या बदलतात, त्यामुळे एकूण व्याज बदलते. प्रत्यक्ष बदलता दर अनेक वेळा बदलू शकतो; इथे एकच बदल दिसतो. मालमत्ता कर, इमारत किंवा सोसायटीचे शुल्क, घराचा विमा, आणि तुमच्या देशात कर्जावरील व्याजाची कर आकारणी यांचे गणित यात नाही. केवळ शैक्षणिक तुलना; आर्थिक सल्ला नाही. बंधनकारक तुलना किंवा वैयक्तिक सल्ल्यासाठी परवानाधारक गहाण कर्ज ब्रोकर किंवा आर्थिक सल्लागाराशी बोला.',
+      summary: 'यात काय गृहीत धरले आहे आणि काय वगळले आहे',
+      items: [
+        'हिशेबात मासिक चक्रवाढ आणि वेळेवर हप्ते गृहीत धरले आहेत.',
+        'APR तुम्ही भरलेल्या दराच्याच आधारावर (मासिक दर × 12) सांगितला जातो आणि कराराच्या वेळापत्रकावरून (स्वेच्छेने केलेल्या अतिरिक्त भरण्यांशिवाय) काढला जातो. त्यात कर्जप्रक्रिया/व्यवहार शुल्क कर्ज घेण्याच्या परिणामकारक खर्चात सामावलेले असते.',
+        'अधिकृत APR/APRC\u00A0मध्ये इतर कोणते खर्च (सक्तीचा विमा, खात्याशी जोडलेली उत्पादने, कर) धरावेत याचे नियम देश किंवा प्रदेशानुसार वेगळे आहेत.',
+        'एकदाच भरला जाणारा खर्च शुल्काच्या रकान्यात जोडता येतो. दर महिन्याला भरला जाणारा खर्च इथे धरलेला नाही, आणि त्याची संपूर्ण काळातील रक्कम शुल्कात जोडल्यास APR प्रत्यक्षापेक्षा जास्त दिसतो.',
+        'कॅनडातील ठरावीक दराच्या गहाण कर्जांचा दर सहसा सहामाही चक्रवाढीने सांगितला जातो (कॅनडाचा Interest Act वार्षिक किंवा सहामाही चक्रवाढीला परवानगी देतो), आणि ब्राझीलमधील व काही यूकेमधील उत्पादने चक्रवाढीच्या इतर पद्धती वापरतात. अशा उत्पादनांसाठी इथले मासिक चक्रवाढीचे आकडे थोडे वेगळे येतील.',
+        'प्रत्यक्ष बदलत्या दराची कर्जे निर्देशांकाचा दर अधिक वाढीव दर (margin) यानुसार चालतात आणि त्यांच्या दरावर कमाल मर्यादा असू शकतात, ज्या हा कॅल्क्युलेटर लागू करत नाही. तुम्ही भरलेला नंतरचा दर हा तुमचा स्वतःचा जर-तर दर आहे.',
+        'दर बदलल्यावर हा कॅल्क्युलेटर हप्ता पुन्हा काढतो, जेणेकरून कर्ज मूळ मुदतीतच संपेल; मात्र तुम्ही “हप्ता तोच राहतो, मुदत बदलते” निवडल्यास असे होत नाही. काही कर्जदाते, बहुतेकदा भारतातील बदलत्या दराच्या गृहकर्जांत, हप्ता तोच ठेवतात आणि त्याऐवजी महिन्यांची संख्या बदलतात, त्यामुळे एकूण व्याज बदलते.',
+        'प्रत्यक्ष बदलता दर अनेक वेळा बदलू शकतो. इथे एकच बदल दिसतो.',
+        'मालमत्ता कर, इमारत किंवा सोसायटीचे सेवा शुल्क, घराचा विमा, आणि तुमच्या देशात किंवा प्रदेशात कर्जावरील व्याजाची कर आकारणी यांचे गणित यात नाही.',
+        'हे आकडे तुम्ही भरलेल्या संख्यांवरून काढलेले अंदाज आहेत. कर्जदात्याच्या स्वतःच्या ऑफर दस्तऐवजातील आकडेच ग्राह्य धरले जातात.',
+      ],
     },
     months: {
       na: 'लागू नाही',
@@ -3472,7 +3574,7 @@ export const loanComparisonMr: typeof loanComparisonEn = {
         /** The points cost is larger than the fee it is part of. Never quotes what was typed. */
         pointsAboveFee: 'पॉइंट्सचा खर्च वरील शुल्कापेक्षा जास्त आहे. शुल्कात पॉइंट्स धरलेले असतात, त्यामुळे ते यापेक्षा कमी असू शकत नाही. जास्त शुल्क किंवा कमी पॉइंट्स खर्च भरा.',
         rateChangeIncomplete: 'या ऑफरचा दर आधी ठरावीक, मग बदलता आहे, त्यामुळे सुरुवातीचा ठरावीक कालावधी (किमान एक महिना) आणि नंतरचा दर, दोन्ही लागतात. जे राहिले आहे ते भरा, किंवा “व्याजदराची रचना” मध्ये “ठरावीक” निवडा.',
-        lumpMonth: 'एकरकमी रक्कम महिना:रक्कम अशी लिहितात, आणि महिना 1 ते 1,200 मधला पूर्ण अंक असावा. ती दुरुस्त करा, किंवा चौकट रिकामी करा.',
+        lumpMonth: 'प्रत्येक अतिरिक्त भरण्यासाठी 1 ते 1,200\u00A0मधील पूर्ण महिना भरा.',
         termWhole: 'मुदत पूर्ण महिन्यांची असते, उदा. 360. ती दुरुस्त करा.',
         penaltyMonth: 'दंड ज्या महिन्यापर्यंत लागू असतो, तो पूर्ण महिना असतो, उदा. 36. तो दुरुस्त करा, किंवा चौकट रिकामी करा.',
         refiMonth: 'पुनर्वित्ताचा महिना किमान 1 असायला हवा.',

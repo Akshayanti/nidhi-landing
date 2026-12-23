@@ -15,13 +15,13 @@ export const howToEn = {
     /** The section's name: breadcrumbs, search result labels. */
     name: 'How-to',
     meta: {
-      title: 'How-to: short answers to everyday money questions | nidhi',
+      title: 'How-to: Short Answers to Everyday Money Questions | nidhi',
       description: 'Short guides that answer one money question each, in plain words: what the answer is, what to check, and where to read more. Free, no sign-up.',
     },
     crumbHome: 'Home',
     h1: 'What do you need help with?',
-    lede: 'Each guide answers one money question in a few minutes, in plain words. It starts with the answer, then shows what to check, and, where there is one, links to a longer lesson.',
-    scope: 'The guides explain how to work something out or check it. They do not decide for you: what to do next depends on your country, your income and your contracts.',
+    lede: 'Each guide answers one money question in a few minutes. You’ll see what to check and, when there’s a longer lesson, a link to it.',
+    scope: 'What you do next depends on your country, income and contracts.',
     /** Hub groups, in the reader's words. Ids match `group` in src/content.config.ts. */
     groups: {
       month: 'Getting through the month',
@@ -46,7 +46,7 @@ export const howToEn = {
     faqQ: 'Can I get help with just one money question?',
     faqA: 'Yes. Each short how-to guide answers one question: the answer first, then a few steps or a worked example. You can stop when you have your answer.',
     faqLink: 'Browse how-to guides',
-    /** The hub's search (guides only; what is typed stays in the browser), its common questions, the group links, and the layers built switched off (src/utils/guideLayers.ts). */
+    /** The hub's search (guides only; what is typed stays in the browser), the topic links, and the layers built switched off (src/utils/guideLayers.ts). */
     searchLabel: 'Search the guides',
     searchPlaceholder: 'For example: credit card bill',
     searchClear: 'Clear',
@@ -56,7 +56,6 @@ export const howToEn = {
     countOne: '1 guide matches.',
     countOther: '{n} guides match.',
     lessonsFallback: 'Lessons that may help',
-    commonHeading: 'Common questions',
     groupAll: 'All {count} guides in this group',
     /** A group page's introduction, also its meta description. Ids match `group`. */
     groupIntros: {
@@ -89,8 +88,8 @@ export const howToHi: typeof howToEn = {
     },
     crumbHome: 'होम',
     h1: 'आपको किस बात में मदद चाहिए?',
-    lede: 'हर गाइड पैसों से जुड़े एक सवाल का जवाब कुछ ही मिनटों में, आसान शब्दों में देती है। पहले जवाब आता है, फिर यह कि क्या जाँचना है, और जहाँ उस विषय पर लंबा पाठ है, वहाँ उसका लिंक।',
-    scope: 'गाइडें बताती हैं कि कोई हिसाब कैसे लगाया जाए या कोई बात कैसे जाँची जाए। वे आपके लिए फ़ैसला नहीं करतीं: आगे क्या करना है, यह आपके देश, आपकी आमदनी और आपके अनुबंधों पर निर्भर करता है।',
+    lede: 'हर गाइड में कुछ मिनटों में पैसों से जुड़े एक सवाल का जवाब मिलता है। आप देख सकेंगे कि क्या जाँचना है। अगर इस विषय पर कोई लंबा पाठ है, तो उसका लिंक भी मिलेगा।',
+    scope: 'आगे क्या करना है, यह आपके देश, आपकी आय और आपके अनुबंधों पर निर्भर करता है।',
     groups: {
       month: 'महीना कैसे निकले',
       owe: 'मुझ पर कर्ज़ है',
@@ -119,7 +118,6 @@ export const howToHi: typeof howToEn = {
     countOne: '{n} गाइड मिली।',
     countOther: '{n} गाइडें मिलीं।',
     lessonsFallback: 'ये पाठ मदद कर सकते हैं',
-    commonHeading: 'आम सवाल',
     groupAll: 'इस समूह की सभी {count} गाइडें',
     groupIntros: {
       month: 'तनख़्वाह से पहले के हफ़्तों के लिए छोटी गाइडें: महीने का खर्च कितना है, कितना बचता है, और क्या कब चुकाना है।',
@@ -148,8 +146,8 @@ export const howToEs: typeof howToEn = {
     },
     crumbHome: 'Inicio',
     h1: '¿Con qué necesitas ayuda?',
-    lede: 'Cada guía responde a una pregunta de dinero en pocos minutos, con palabras sencillas. Empieza por la respuesta, luego muestra qué comprobar y enlaza con una lección más larga cuando la hay.',
-    scope: 'Las guías explican cómo calcular o comprobar algo. No deciden por ti: qué hacer después depende de tu país, tus ingresos y tus contratos.',
+    lede: 'Cada guía responde a una pregunta de dinero en pocos minutos. Verás qué comprobar y, cuando haya una lección más larga, un enlace a ella.',
+    scope: 'Lo que hagas después depende de tu país, tus ingresos y tus contratos.',
     groups: {
       month: 'Llegar a fin de mes',
       owe: 'Tengo deudas',
@@ -178,7 +176,6 @@ export const howToEs: typeof howToEn = {
     countOne: '1 guía coincide.',
     countOther: '{n} guías coinciden.',
     lessonsFallback: 'Lecciones que pueden ayudar',
-    commonHeading: 'Preguntas frecuentes',
     groupAll: 'Las {count} guías de este grupo',
     groupIntros: {
       month: 'Guías breves para las semanas antes de cobrar: cuánto gastas al mes, cuánto queda y qué hay que pagar y cuándo.',
@@ -207,8 +204,8 @@ export const howToCs: typeof howToEn = {
     },
     crumbHome: 'Úvod',
     h1: 'S čím potřebujete pomoct?',
-    lede: 'Každý návod odpoví na jednu otázku o penězích za pár minut, jednoduchými slovy. Začíná odpovědí, pak ukáže, co si ověřit, a pokud je k tématu delší lekce, odkáže na ni.',
-    scope: 'Návody vysvětlují, jak něco spočítat nebo ověřit. Nerozhodují za vás: co dál, záleží na vaší zemi, vašich příjmech a vašich smlouvách.',
+    lede: 'Každý návod odpoví za pár minut na jednu otázku o\u00A0penězích. Uvidíte, co si ověřit, a\u00A0pokud existuje delší lekce, najdete i\u00A0odkaz na ni.',
+    scope: 'Další postup závisí na vaší zemi, příjmech a\u00A0smlouvách.',
     groups: {
       month: 'Jak vyjít do výplaty',
       owe: 'Mám dluhy',
@@ -237,7 +234,6 @@ export const howToCs: typeof howToEn = {
     countOne: 'Počet nalezených návodů: 1.',
     countOther: 'Počet nalezených návodů: {n}.',
     lessonsFallback: 'Lekce, které mohou pomoct',
-    commonHeading: 'Časté otázky',
     groupAll: 'Všechny návody v této skupině ({count})',
     groupIntros: {
       month: 'Krátké návody na týdny před výplatou: jaké jsou vaše měsíční výdaje, kolik zbývá a co je třeba kdy zaplatit.',
@@ -266,8 +262,8 @@ export const howToMr: typeof howToEn = {
     },
     crumbHome: 'मुख्यपृष्ठ',
     h1: 'तुम्हाला कशात मदत हवी आहे?',
-    lede: 'प्रत्येक मार्गदर्शिका पैशांशी संबंधित एका प्रश्नाचे उत्तर काही मिनिटांत, सोप्या शब्दांत देते. आधी उत्तर येते, मग काय तपासायचे ते, आणि जिथे मोठा धडा आहे तिथे त्याची लिंक.',
-    scope: 'मार्गदर्शिका एखादा हिशेब कसा करायचा किंवा एखादी गोष्ट कशी तपासायची हे सांगतात. त्या तुमच्यासाठी निर्णय घेत नाहीत: पुढे काय करायचे हे तुमच्या देशावर, तुमच्या उत्पन्नावर आणि तुमच्या करारांवर अवलंबून असते.',
+    lede: 'प्रत्येक मार्गदर्शिका पैशांच्या एका प्रश्नाचे उत्तर काही मिनिटांत देते. काय तपासायचे ते तुम्हाला दिसेल. या विषयावर मोठा धडा असल्यास त्याची लिंकही मिळेल.',
+    scope: 'तुम्ही पुढे काय करता हे तुमच्या देशावर, उत्पन्नावर आणि करारांवर अवलंबून असते.',
     groups: {
       month: 'महिना कसा निभवायचा',
       owe: 'माझ्यावर कर्ज आहे',
@@ -296,7 +292,6 @@ export const howToMr: typeof howToEn = {
     countOne: '1 मार्गदर्शिका जुळते.',
     countOther: '{n} मार्गदर्शिका जुळतात.',
     lessonsFallback: 'हे धडे मदत करू शकतात',
-    commonHeading: 'नेहमीचे प्रश्न',
     groupAll: 'या गटातील सर्व {count} मार्गदर्शिका',
     groupIntros: {
       month: 'पगाराआधीच्या आठवड्यांसाठी छोट्या मार्गदर्शिका: महिन्याचा खर्च किती आहे, किती उरते, आणि काय कधी भरायचे.',

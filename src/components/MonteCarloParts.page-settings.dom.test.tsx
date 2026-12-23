@@ -84,6 +84,9 @@ describe('the form: the jump and the folded settings', () => {
       const fee = screen.getByLabelText(island.settings.feeLabel);
       await user.clear(fee);
       await user.type(fee, '5.5');
+      assert.equal(fee.getAttribute('aria-invalid'), null);
+      assert.deepEqual(describedBy(fee), ["Fund and platform fees, taken off every year's return. 0 to 5."]);
+      await user.tab();
       assert.equal(fee.getAttribute('aria-invalid'), 'true');
       assert.deepEqual(describedBy(fee), ['Error: Enter a percentage from 0 to 5.', "Fund and platform fees, taken off every year's return. 0 to 5."]);
       assert.equal(one('.mcs-settingsValue').textContent, '?% fees · 10,000 paths');

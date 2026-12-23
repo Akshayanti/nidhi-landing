@@ -47,7 +47,7 @@ function diff(what: string, actual: string[], expected: string[]): string {
 const EXPECTED_LABEL_PREFIXES = [
   'blog-card-', 'blog-level-', 'free-inflation-tab-', 'home-cta-', 'home-sit-', 'home-start-', 'lang-switch-',
   'lc-tab-', 'level-page-covered-', 'lp-mark-level-read-', 'lp-mark-level-unread-', 'nav-', 'nav-menu-', 'post-tool-',
-  'related-', 'subscribe-', 'tag-hub-', 'topic-level-',
+  'related-', 'tag-hub-', 'topic-level-',
 ];
 
 const EXPECTED_LABELS: string[] = [
@@ -84,7 +84,8 @@ const EXPECTED_LABELS: string[] = [
   'related-invest-or-pay-off-debt', 'related-liabilities', 'related-loan-terms', 'related-multi-currency',
   'related-net-worth', 'related-purchasing-power', 'related-purchasing-power-cross-country',
   'related-saving-vs-investing', 'related-tag-currency', 'related-tag-debt', 'related-understanding-risk',
-  'related-what-if-scenarios', 'related-why-your-euro-buys-more', 'tag-browse-all', 'tag-search-all', 'theme-dark',
+  'related-what-if-scenarios', 'related-why-your-euro-buys-more', 'subscribe-full-confirm-change', 'subscribe-full-confirm-yes',
+  'tag-browse-all', 'tag-search-all', 'theme-dark',
   'theme-light', 'theme-system', 'tool-all', 'tool-inflation-calculator', 'tool-invest-or-pay-off',
   'tool-loan-comparison', 'tool-monte-carlo-simulator', 'tool-multi-currency-net-worth', 'volunteers-form',
   'volunteers-privacy', 'waitlist-confirm-change', 'waitlist-confirm-yes',
@@ -169,6 +170,7 @@ const EXPECTED_EVENTS: Record<string, string[]> = {
 
 const EXPECTED_STORAGE_KEYS = [
   'nidhi-cookie-consent',
+  'nidhi-cookie-consent-date',
   'nidhi-internal',
   'nidhi-newsletter-dismissed',
   'nidhi-newsletter-subscription',
@@ -281,7 +283,7 @@ const EXPECTED_MENTIONS = [
   'components/BaseHead.astro: getItem x1',
   'components/BaseHead.astro: localStorage x1',
   'components/BaseHead.astro: setAttribute x1',
-  'components/CookieConsent.astro: cookie x51',
+  'components/CookieConsent.astro: cookie x56',
   'components/Footer.astro: cookie x6',
   'components/Header.astro: setAttribute x4',
   'components/InflationCalculator.tsx: capture x1',
@@ -331,7 +333,7 @@ const EXPECTED_MENTIONS = [
   'components/SubscribeSection.astro: removeItem x3',
   'components/SubscribeSection.astro: setAttribute x5',
   'components/SubscribeSection.astro: setItem x2',
-  'components/SubscribeSection.astro: submit x11',
+  'components/SubscribeSection.astro: submit x10',
   'components/ToolExport.tsx: location x2',
   'components/ToolExport.tsx: navigator x1',
   'components/WaitlistSection.astro: capture x2',
@@ -344,6 +346,8 @@ const EXPECTED_MENTIONS = [
   'components/WaitlistSection.astro: setItem x1',
   'components/WaitlistSection.astro: submit x6',
   'components/pages/ChangesPage.astro: location x1',
+  'components/pages/GlossaryPage.astro: capture x1',
+  'components/pages/GlossaryPage.astro: location x1',
   'components/pages/HomePage.astro: getItem x1',
   'components/pages/HomePage.astro: localStorage x1',
   'components/pages/HowToHubPage.astro: capture x1',
@@ -405,16 +409,16 @@ const EXPECTED_MENTIONS = [
   'utils/listCount.ts: fetch x1',
   'utils/multi-currency-net-worth/math.ts: fetch x1',
   'utils/shared/cleanUrls.js: location x2',
-  'utils/shared/consentPrompt.js: cookie x14',
+  'utils/shared/consentPrompt.js: cookie x15',
   'utils/shared/consentPrompt.js: setAttribute x1',
-  'utils/shared/consentRuntime.js: cookie x8',
-  'utils/shared/consentRuntime.js: getItem x1',
-  'utils/shared/consentRuntime.js: localStorage x7',
+  'utils/shared/consentRuntime.js: cookie x19',
+  'utils/shared/consentRuntime.js: getItem x6',
+  'utils/shared/consentRuntime.js: localStorage x5',
   'utils/shared/consentRuntime.js: location x2',
   'utils/shared/consentRuntime.js: posthog x2',
   'utils/shared/consentRuntime.js: removeItem x3',
   'utils/shared/consentRuntime.js: sessionStorage x1',
-  'utils/shared/consentRuntime.js: setItem x1',
+  'utils/shared/consentRuntime.js: setItem x2',
   'utils/shared/exportFile.ts: createElement x1',
   'utils/shared/formReply.js: fetch x1',
   'utils/shared/langSwitch.js: .open( x1',
@@ -453,7 +457,7 @@ const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/
 const EXPECTED_WHOLE_FILES = [
   'components/Analytics.astro: sha256 5843462b9eec0f40',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
-  'utils/shared/consentRuntime.js: sha256 5108ae8eca7ad0ff',
+  'utils/shared/consentRuntime.js: sha256 534647616d28d7e3',
 ];
 
 describe('privacy surface: click labels', () => {

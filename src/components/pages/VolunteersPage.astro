@@ -90,7 +90,6 @@ const webPageSchema = {
         <li><strong>{v.get.say.lead}</strong>{v.get.say.rest}</li>
         <li><strong>{v.get.credit.lead}</strong>{v.get.credit.rest}</li>
         <li><strong>{v.get.beta.lead}</strong>{v.get.beta.rest}<a href={localizedPath(locale, '/beta/')}>{v.get.beta.link}</a>{v.get.beta.after}</li>
-        <li><strong>{v.get.brag.lead}</strong>{v.get.brag.rest}</li>
       </ul>
 
       {/* The note comes before the button and describes it, so a reader
@@ -129,7 +128,7 @@ const webPageSchema = {
 
   .vol-lead {
     font-size: var(--text-prose);
-    line-height: 1.7;
+    line-height: 1.6;
     color: var(--color-text-secondary);
     max-width: var(--measure);
   }
@@ -162,10 +161,6 @@ const webPageSchema = {
     line-height: 1.6;
   }
 
-  .vol-small {
-    font-size: var(--text-small);
-  }
-
   /* The form note sits above the button it describes: the wider gap is
      above the note, and the button follows it closely. */
   #vol-form-note {
@@ -179,7 +174,7 @@ const webPageSchema = {
   /* The home page's primary button, which is scoped to that page. */
   .vol-list {
     padding-left: 1.2rem;
-    line-height: 1.7;
+    line-height: 1.6;
     color: var(--color-text-primary);
     max-width: var(--measure);
   }

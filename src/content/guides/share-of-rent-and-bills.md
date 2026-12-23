@@ -24,7 +24,7 @@ steps:
     why: "A bill that comes every quarter or once a year is turned into months first, so the cost is spread over the months it covers. This gives a monthly cost, not necessarily the payment due this month. If a bill varies, such as heating, agree whether you use each actual bill or an average."
     example: "Water at €90 a quarter is €30 a month."
   - action: "Apply the agreed split to each bill."
-    why: "Multiply the bill by each person's part. One split need not cover everything: some households split rent by room size and the other bills equally. On the sheet below, add a column for each person beyond two."
+    why: "Multiply the bill by each person's part. One split need not cover everything: some households split rent by room size and the other bills equally. If more than two people share the bills, draw a table on paper with a column for each person."
     example: "Rent of €900 split 60/40 is €540 and €360. Energy of €90 split equally is €45 each."
   - action: "Add up each person's share, and check the shares come to the whole."
     why: "Together the shares should equal the total of the bills. If rounding leaves a cent or two over, agree who takes it."
@@ -44,7 +44,7 @@ visual:
 stopHere: "You have an amount for each person, bill by bill, that follows the split you agreed, and a note of who is named on each contract."
 template:
   title: "Our shared bills"
-  columns: ["Bill", "A month", "Agreed split", "Person 1", "Person 2", "Named on the contract"]
+  columns: ["Bill", "A month", "Agreed split", "Person 1", "Person 2", "Name on contract"]
   rows: 8
 leftToYou: "Which split to use is for the people sharing to agree. It usually depends on:"
 dependsOn:

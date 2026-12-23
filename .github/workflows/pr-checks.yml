@@ -305,6 +305,18 @@ jobs:
         id: build
         run: npm run build
 
+      # Browser print output is tested against this job's build. Puppeteer
+      # installs Chrome at npm ci and pins the matching Firefox version.
+      - name: Install worksheet PDF readers and Firefox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils zbar-tools
+          node_modules/.bin/puppeteer browsers install firefox
+
+      - name: Check printed worksheets
+        timeout-minutes: 5
+        run: node scripts/check-worksheet-pdfs.mjs
+
       # Canonical and hreflang links, the sitemap, internal links, leftover
       # template text and the feeds, read from dist/ (scripts/lib/checks/check-dist.mjs).
       - name: Check the built site

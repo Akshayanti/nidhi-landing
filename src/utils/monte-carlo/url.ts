@@ -55,7 +55,7 @@ export const STATE_KEYS = ['c', 's', 'm', 'y', 'k', 'w', 'r', 'e', 'f', 'n', 'o'
 export const SHARED_STATE_GLOBAL = '__nidhiMonteCarloShared';
 
 /** Matches one state parameter name, for ToolStateGuard. */
-export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}]`;
+export const STATE_KEY_PATTERN = `[${STATE_KEYS.join('')}vz]`;
 
 export function encodeState(state: ToolState): string {
   const p = new URLSearchParams();

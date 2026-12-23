@@ -68,6 +68,6 @@ export function loanReport(e: Omit<LoanExport, 'date' | 'page'> & { answer: stri
     entered: tableOf(inputs, { keep: (row) => !isEmptyRow(row), stack: true }),
     chart: series.length > 0 ? { kind: 'lines', title: `${island.charts.balanceHeading} (${currency})`, xLabel: island.balance.axisYears, series } : null,
     tables,
-    assumptions: [island.disclaimer.body],
+    assumptions: [...island.disclaimer.items],
   };
 }

@@ -157,6 +157,8 @@ export const en = {
   },
 
   cookie: {
+    currentYes: 'Your current choice is Yes.',
+    currentNo: 'Your current choice is No.',
     /** The sheet's heading and name, and the link after "Skip to content" that leads to it. */
     title: 'Cookie choices',
     /**
@@ -164,14 +166,12 @@ export const en = {
      * has to carry markup. Keep the space at the end of `textBefore` and the
      * one at the start of `textAfter`.
      */
-    textBefore: 'We count pageviews either way, to see what’s helping. Can we also record ',
+    textBefore: 'This site counts pageviews either way, to see what’s helping. Can the site also record ',
     textEmphasis: 'clicks',
-    textAfter: ' and keep a visitor ID in your browser that links your visits, so we can spot broken links and layouts that confuse people? No ads, no data sold.',
-    /** One answer covers this site and the planner: the choice is shared between them. */
-    planner: 'Your answer also applies in the planner at app.nidhi.today, unless your browser blocks cookies. There, a yes links usage events to your account, so we can see where people get stuck. We never record your screen.',
-    privacyLink: 'See what we actually collect →',
-    decline: 'No thanks',
-    accept: 'Sure, that’s fine',
+    textAfter: ' and keep a visitor ID in your browser that links your visits, to spot broken links and layouts that confuse people? No ads, no data sold.',
+    privacyLink: 'See what the site collects →',
+    decline: 'No',
+    accept: 'Yes',
   },
 
   theme: {
@@ -217,49 +217,82 @@ export const en = {
 
   about: {
     meta: {
-      title: 'About nidhi: Who Writes This and Why You Can Trust It | nidhi',
+      title: 'About nidhi: Personal Finance Explained | nidhi',
       description:
-        'Who writes nidhi, the qualifications behind the writing, and how every personal finance lesson is researched and sourced.',
+        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
     },
     schema: {
       name: 'About nidhi',
       description:
-        'Who writes nidhi, why the writing can be trusted, and how each lesson is researched and sourced.',
+        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
       organization:
-        'Practitioner and research-led personal finance education on nidhi.today, covering net worth, multi-currency money management, and financial independence. Builds the tools the lessons describe and cites its sources in each lesson.',
+        'nidhi.today is personal finance education for a whole working life: sourced lessons, short guides and free calculators covering everyday money, saving, borrowing, investing, risk, taxes and retirement.',
       /**
        * Read in this order into the JSON-LD `knowsAbout` array, so reordering
        * here reorders the structured data. Named keys rather than an array so
-       * a translator sees what each entry is.
+       * a translator sees what each entry is. The whole subject comes first:
+       * the site is about personal finance, not one part of it.
        */
       knowsAbout: {
         personalFinance: 'Personal Finance',
         financialLiteracy: 'Financial Literacy',
+        moneyManagement: 'Money Management',
+        saving: 'Saving',
+        debt: 'Debt',
+        investing: 'Investing',
+        retirementPlanning: 'Retirement Planning',
+        financialIndependence: 'Financial Independence',
         netWorthTracking: 'Net Worth Tracking',
         multiCurrencyFinance: 'Multi-Currency Finance',
-        financialIndependence: 'Financial Independence',
-        moneyManagement: 'Money Management',
       },
       breadcrumbHome: 'Home',
       breadcrumbAbout: 'About',
     },
     title: 'About nidhi',
+    /**
+     * The subject in one sentence, by its two ends (owner, Dec 18 2026: no
+     * list of fields, no example questions; shortened by the council at the
+     * owner's request), then who writes.
+     */
     intro:
-      "nidhi is the name on this writing and the project it belongs to. I started it, the name stuck, and when you read the lessons, you're reading me.",
+      'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
+    introWho: 'nidhi is a one-person project.',
+    /** In the order the page shows them: the founder, the method, the proof, the limit. */
     sections: {
-      whoIsWriting: 'Who is writing',
-      whyYouCanTrustIt: 'Why you can trust it',
-      howPostsAreMade: 'How lessons are made',
-      whatNidhiKnowsAbout: 'What nidhi knows about',
+      whyIStarted: 'Why I started nidhi',
+      howLessonIsMade: 'How a lesson is made',
+      checkMyWork: 'Check my work',
+      whereItStops: 'Where nidhi stops',
     },
     body: {
-      whoIsWriting:
-        "I started nidhi because I couldn't find a finance tool for an ordinary life with money in more than one currency, debts in another, and a future that crossed borders. The lessons come from the same place: real questions I have had to answer, explained the way I wish someone had explained them to me.",
-      whyYouCanTrustIt1:
-        'The authority here is practitioner and research-led, not a wall of letters after a name. nidhi builds the tools that the lessons describe, which means the writing is grounded in working through the numbers, not in repeating talking points. Where a lesson rests on a study or a dataset, it names it, and the books, reference pages and primary material behind it are listed on each lesson under “Suggested reading.”',
+      /**
+       * Sentences with a link inside them are split into three parts, so a
+       * translation can put the link where its own clause order wants it. The
+       * two languages do not have to agree: Hindi writes "... पढ़नी हो तो
+       * हमारे सिद्धांत पढ़ें।" where English writes "... read our beliefs.",
+       * with the verb landed after the link rather than before it. A single
+       * format string with a placeholder could not move a link across a verb,
+       * nor put the closing punctuation on the side the target language wants
+       * it. `before` ends with a space; `after` starts with whatever the link
+       * needs, which for the editorial-policy sentence is a leading space.
+       */
+      whyIStarted: {
+        before:
+          "I wanted a tool to manage money in multiple currencies and plan for life across borders. I couldn't find one, so I started nidhi. The lessons grew from my own questions. Read ",
+        link: 'what I believe',
+        after: '.',
+      },
+      howLessonIsMade: {
+        before:
+          'Each lesson starts from a concrete question, works through it with real numbers, and is checked against its sources. AI tools help research, draft, edit and check the lessons, and help build the site and its tools. AI output is a draft, never a source. I\'m involved at every stage and read and approve every lesson before publication. The full process is on the ',
+        link: 'editorial policy page',
+        after: '.',
+      },
+      checkMyWork:
+        'I build the tools described in the lessons so you can try the calculations yourself. A lesson that rests on a study names it and lists its sources under “Suggested reading”.',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
-        "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. Sources cited only inside a lesson's text are not counted here.",
+        "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. This count covers only the sources listed under “Suggested reading”.",
       /**
        * After the sources sentence, once a correction is published: how many, each
        * shown in its lesson for three months and listed on the editorial policy
@@ -272,31 +305,8 @@ export const en = {
         link: 'the editorial policy',
         after: '.',
       },
-      whyYouCanTrustIt2:
-        'What this is not: licensed financial advice. nidhi explains how money works so you can make your own decisions. It does not tell you which fund to buy, and it never will. For decisions that turn on your specific tax residency, legal situation, or risk tolerance, a qualified professional is the right call. That boundary is deliberate, and it is the same one stated in the footer of every page.',
-      /**
-       * Sentences with a link inside them are split into three parts, so a
-       * translation can put the link where its own clause order wants it. The
-       * two languages do not have to agree: Hindi writes "... पढ़नी हो तो
-       * हमारे सिद्धांत पढ़ें।" where English writes "... read our beliefs.",
-       * with the verb landed after the link rather than before it. A single
-       * format string with a placeholder could not move a link across a verb,
-       * nor put the closing punctuation on the side the target language wants
-       * it. `before` ends with a space; `after` starts with whatever the link
-       * needs, which for the editorial-policy sentence is a leading space.
-       */
-      howPostsAreMade: {
-        before:
-          'Each lesson starts from a concrete question, gets worked through with real numbers and worked examples, and is checked against cited references before it goes out. AI tools help research, draft, edit and check lessons, including questioning their financial reasoning, and help build the site and its free tools. AI output is a draft, never a source: a person is involved at every stage, and reads and approves every lesson before it is published. The full process, sourcing standards, and how corrections are handled live on the ',
-        link: 'editorial policy page',
-        after: '.',
-      },
-      whatNidhiKnowsAbout: {
-        before:
-          'The writing concentrates on net worth and how to measure it, managing money across currencies, cash flow and saving, debt, and the path to financial independence. If you want the worldview behind all of it, read ',
-        link: 'my beliefs',
-        after: '.',
-      },
+      whereItStops:
+        'nidhi explains how money works; it will never tell you which fund to buy. This is not licensed financial advice. If your decision depends on your tax residency, legal situation or risk tolerance, speak to a qualified professional.',
     },
     cta: {
       text: 'Questions, corrections, or just want to say hello?',
@@ -313,20 +323,27 @@ export const en = {
    */
   beliefs: {
     meta: {
-      title: 'What I Believe: Honest Personal Finance Tools | nidhi',
+      title: 'What I Believe About Personal Finance | nidhi',
       description:
-        'What I believe, building nidhi: honest personal finance tools, free financial literacy education, no ads, no data selling, and lessons that are free forever.',
+        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
     },
     schema: {
       name: 'What I Believe',
       description:
-        'What I believe, building nidhi: honest personal finance tools, free financial literacy education, no ads, no data selling.',
-      organization: 'Personal finance tools and financial literacy education.',
+        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
+      organization:
+        'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
       foundingLocation: 'Prague',
       knowsAbout: {
         personalFinance: 'Personal Finance',
         financialLiteracy: 'Financial Literacy',
         moneyManagement: 'Money Management',
+        saving: 'Saving',
+        debt: 'Debt',
+        investing: 'Investing',
+        retirementPlanning: 'Retirement Planning',
+        financialIndependence: 'Financial Independence',
+        netWorthTracking: 'Net Worth Tracking',
         multiCurrencyFinance: 'Multi-Currency Finance',
       },
       breadcrumbHome: 'Home',
@@ -335,60 +352,53 @@ export const en = {
     title: 'What I believe',
     items: {
       frustration: {
-        heading: 'This whole thing started out of frustration',
-        body: "I wanted something that could help a regular person plan their money, see where it's going, and make better decisions about it. Nothing like that existed. So here I am, building it myself.",
+        heading: 'Managing money should be simpler',
+        body: 'You should be able to see where your money goes, understand your options and plan ahead without needing a background in finance.',
       },
       noPlanner: {
-        heading: "Financial planning shouldn't require a financial planner",
-        body: "Whether you just landed your first job or you're five years from retirement, you deserve tools and guidance that actually make sense. Not jargon. Not upsells. Just straight answers.",
+        heading: 'Hiring a financial planner should be a choice',
+        body: "Whether you're starting your first job or approaching retirement, you should be able to understand your finances without someone trying to sell you something.",
       },
       accessibility: {
-        heading: 'Built for everyone tech keeps forgetting',
-        body: "A lot of apps conveniently forget that money tools should work whether you're colour blind, use a screen reader, or take in information differently, for example through ADHD or dyslexia. I'm queer, neurodivergent, and a person of colour, so I never had that luxury. Leaving anyone out of their own money just feels cheap.",
+        heading: 'Everyone should be able to manage their own money',
+        body: "I'm queer, neurodivergent and a person of colour. Accessibility matters to me personally. Money tools should work whether you're colour blind, use a screen reader, or have ADHD or dyslexia.",
       },
       freeForever: {
         heading: 'The lessons are free, forever',
-        body: 'No paywalls, no “subscribe for the good stuff” nonsense. If something I wrote helped you make a better decision, even if you never touch my product, that\'s the whole point. Tell me about it. That kind of thing keeps me going.',
+        body: 'If a lesson helps you make a better financial decision, it has served its purpose, even if you never use the planner.',
       },
       rulesOfThumb: {
-        heading: 'Not just the rules of thumb',
-        body: 'A rule of thumb is a starting point, not an answer. Where a lesson gives one, it also explains why it exists, where it breaks, and what depends on you: your country, your income, your debts, how far ahead you are planning. I would rather you understand the reasoning than follow a rule that was never written for your life.',
+        heading: 'Every rule of thumb needs a “why”',
+        body: 'A rule of thumb is a starting point, not an answer.',
       },
       noAds: {
-        heading: 'No ads, no data selling, no asterisks',
-        body: 'I don\'t run ads. I don\'t sell your data. I don\'t do that creepy thing where you search “term insurance” and then see ads for it everywhere for a week. Your finances are your business. Literally.',
+        heading: 'No ads, no selling your data',
       },
       madeInPrague: {
-        heading: 'Made in Prague, powered by word of mouth',
-        body: "No VC money. No growth team. No billboard on the highway. If you think nidhi is useful, tell someone. That's my main marketing strategy.",
+        heading: 'Made in Prague, spread by word of mouth',
+        body: 'I build nidhi independently in Prague, without venture capital or a marketing team. If you find it useful, tell someone who might too.',
       },
     },
-    /**
-     * "In practice" notes under the beliefs that make a promise a reader can
-     * check: one fixed label, at most two short sentences, then one link to the
-     * page that holds the record. They state what is done and its limits, never a
-     * guarantee, and carry no date.
-     */
+    /** Each supporting note links to where the reader can check the commitment. */
     inPractice: {
-      label: 'In practice:',
       noPlanner: {
         text: 'Every lesson is marked with a level, so you can start where you are, and the glossary explains the terms the lessons use.',
         link: 'Look up a term in the glossary',
       },
       accessibility: {
-        text: 'I build for keyboard use, your browser’s text size, reduced motion and both themes. Barriers I know about remain.',
-        link: 'See what works and what is still open',
+        text: "I build for keyboard use, your browser’s text size, reduced motion and both themes. I’m still working to improve accessibility.",
+        link: 'See what I’ve checked and how to report a problem',
       },
       freeForever: {
-        text: 'Today every lesson opens without an account or a payment. Keeping it that way is the promise.',
+        text: "Every lesson is available without an account or payment. That won't change.",
         link: 'Open the learning path',
       },
       rulesOfThumb: {
-        text: 'I ask each lesson to say why a rule exists, what evidence it rests on, where it breaks and what depends on you.',
+        text: 'I explain why a rule exists, what evidence supports it, when it falls short and how your circumstances matter.',
         link: 'Read how lessons are written and corrected',
       },
       noAds: {
-        text: 'Analytics that could link your visits wait for your yes, and what you type into a tool stays in your browser.',
+        text: 'Your visits are linked only with your permission. The numbers you enter into a calculator stay in your browser.',
         link: 'Read the privacy notice and its dated changes',
       },
     },
@@ -410,43 +420,43 @@ export const en = {
    */
   accessibility: {
     meta: {
-      title: 'Accessibility: What Works and What Does Not Yet | nidhi',
+      title: 'Accessibility and How to Report a Barrier | nidhi',
       description:
-        'What nidhi supports for keyboard, screen reader and low-vision readers, how the site was reviewed, the barriers still open, and how to report one.',
+        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what I’ve tested and how to report a barrier.',
     },
     schema: {
       name: 'Accessibility',
       description:
-        'What nidhi supports for keyboard, screen reader and low-vision readers, how the site was reviewed, the barriers still open, and how to report one.',
+        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what I’ve tested and how to report a barrier.',
       breadcrumbHome: 'Home',
       breadcrumbThis: 'Accessibility',
     },
     title: 'Accessibility',
     intro:
-      'I want nidhi to work for you however you read, see, hear or move through a page. It does not fully do that yet. This page says what works today, what I know is broken, and how to tell me about anything that gets in your way.',
+      'I want you to be able to use nidhi however you read or move through a page. Here’s what I’ve checked, what I may have missed and how to tell me if something gets in your way.',
     sections: {
       works: 'What works today',
-      reviewed: 'How it was reviewed',
+      reviewed: 'How I check accessibility',
       barriers: 'Barriers I know about',
       report: 'Tell me about a barrier',
     },
     works: {
       textSize: 'Text grows with your browser’s text size and with zoom.',
-      keyboard: 'Links, buttons and form fields are designed to be reached with a keyboard; the one you are on is outlined, and every page starts with a link that skips to the main content. Any exception I know of is listed under the barriers below.',
+      keyboard: 'You can use the keyboard to move between links, buttons and form fields. An outline shows where you are. A link at the start of each page lets you skip to the main content.',
       motion: 'If your device asks for reduced motion, animations and smooth scrolling are switched off.',
       theme: 'There is a light and a dark theme, chosen with the switch at the top of the page or taken from your device.',
       charts: 'In the free tools, the lines of a chart differ by pattern as well as colour, and the charts can be read with a keyboard. The loan comparison’s balance chart also has a slider and buttons under it, for moving along the years without pointing at the chart.',
-      screenReader: 'In the free tools, a screen reader hears a result in one short sentence once you stop typing, and the help under a box when you reach it.',
+      screenReader: 'The free tools are designed to have screen readers announce the result in one short sentence when you stop typing and read the help text when you reach a field.',
       lessons: 'Every lesson opens with a short summary, says how long it takes to read, and is marked with a level, so you can decide what to read before you start.',
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
     },
     reviewed: {
-      scope: 'The last full review was on November 10, 2026. It covered 62 pages at five screen widths, in the light and the dark theme and in all five languages, with an automated checker and checks by hand, in a browser on a computer. A second pass looked at touch, slow connections, printing, high-contrast mode and the emails, by imitating each one in that browser.',
-      limits: 'That is a review, not a guarantee. It did not include testing with disabled readers, with a screen reader, on a real phone or in Windows High Contrast, so it cannot show that the site works for everyone.',
+      scope: 'Before I publish changes, automated checks look for text that’s too small, controls that are hard to tap and content that runs off the screen. They check every page at phone width. The free tools also get accessibility checks in every language, in both light and dark themes.',
+      limits: 'These checks can miss problems. They can’t replace your feedback or testing with a screen reader, on a real phone or in Windows High Contrast. I can’t guarantee that the site works for everyone.',
     },
     barriers: {
-      intro: 'This list is up to date as of 3 December 2026. An item leaves this list when it is fixed, and a new one joins when I learn of it.',
-      none: 'There is none on the list today. That means none I know of, not that the site has none: if something gets in your way, please tell me below.',
+      intro: 'I last checked this list on December 23, 2026. I add barriers when I learn about them and remove them when they’re fixed.',
+      none: 'I know of no remaining barriers in this version, but I may have missed some.',
     },
     report: {
       before: 'Write to ',
@@ -476,98 +486,89 @@ export const en = {
    */
   editorialPolicy: {
     meta: {
-      title: 'Editorial Policy: How nidhi Writes Its Lessons | nidhi',
-      description:
-        'How each nidhi lesson is written and checked: where its figures come from, why it suits any country, how AI tools are used, and the line between education and advice.',
+      title: 'Editorial Policy: How Lessons Are Written | nidhi',
+      description: 'How every personal finance lesson on nidhi is built, sourced, checked and corrected, how AI is used, and where education stops and advice begins.',
     },
     schema: {
       name: 'Editorial Policy',
-      description:
-        'How nidhi builds and checks each lesson, its sourcing standards, why lessons are written for any country, how AI tools are used, the boundary on advice, and how corrections are handled.',
+      description: 'How every personal finance lesson on nidhi is built, sourced, checked and corrected, how AI is used, and where education stops and advice begins.',
       breadcrumbHome: 'Home',
-      // Its own key rather than reuse of `name`, as on the other two prose
-      // pages: a breadcrumb label wants to be short, and in some languages a
-      // page title and a trail label genuinely differ.
       breadcrumbThis: 'Editorial policy',
     },
-    title: 'Editorial policy',
-    intro:
-      'Money writing should be easy to check and honest about its limits. This page explains how every lesson on nidhi is built, sourced, checked and corrected, how AI tools are used along the way, and where the line sits between education and advice.',
+    title: 'How lessons are written',
+    intro: {
+      before: 'Money writing should be easy to check and honest about its limits. This is how I build, source, check and correct every lesson. Read ',
+      aboutLink: 'about nidhi',
+      middle: ' and ',
+      beliefsLink: 'what I believe',
+      after: '.',
+    },
     sections: {
-      howALessonIsBuilt: 'How a lesson is built',
-      anyCountry: 'Written for any country',
-      sourcesAndFigures: 'Sources and figures',
-      ai: 'How AI is used',
-      advice: 'Education, not advice',
+      howALessonIsBuilt: 'Five steps for every idea',
+      sourcesAndFigures: 'Where the numbers come from',
+      anyCountry: 'What changes where you live',
+      ai: 'How I use AI',
+      advice: 'Where education stops',
       corrections: 'Corrections',
-      whoIsBehind: 'Who is behind this',
     },
     body: {
-      builtIntro:
-        'Each lesson starts from a question a real person would ask and works through it with actual numbers. Many readers are new to money, and a confident sentence can read like an instruction, so lessons explain rather than tell you what to do. Every idea, rule of thumb or common practice goes through the same five steps:',
+      builtIntro: 'Each lesson starts from a question a real person would ask and works through it with actual numbers. Every idea, rule of thumb or common practice goes through five steps.',
       builtSteps: {
         idea: {
-          lead: 'The idea',
-          rest: ', in plain words, with jargon defined the first time it appears.',
+          lead: 'The idea.',
+          rest: ' Plain words, with jargon defined the first time it appears.',
         },
         why: {
-          lead: 'Why people use it',
-          rest: ': the problem it solves and why it caught on.',
+          lead: 'Why people use it.',
+          rest: ' The problem it solves and why it caught on.',
         },
         evidence: {
-          lead: 'The evidence',
-          rest: ", cited, with its limits: which country's data, which years, and what it leaves out.",
+          lead: 'The evidence.',
+          rest: " Cited, with its limits: which country's data, which years, and what it leaves out.",
         },
         breaks: {
-          lead: 'Where it breaks',
-          rest: ': the situations it was not built for.',
+          lead: 'Where it breaks.',
+          rest: ' The situations it was not built for.',
         },
         depends: {
-          lead: 'What depends on you',
-          rest: ': country, how steady your income is, how long you have, debts and tax.',
+          lead: 'What depends on you.',
+          rest: ' Country, how steady your income is, how long you have, debts and tax.',
         },
       },
-      builtOutro:
-        'A rule of thumb is a starting point, not an answer, so lessons describe what many people do and avoid “always” and “never” unless the evidence can carry them. Before a lesson is published, it is read back for two things: whether its claims are supported, and whether a beginner would follow it without a glossary. If one slips through, see Corrections below.',
-      anyCountry:
-        'The lessons are written for readers anywhere, not for one country. The ideas they teach, such as net worth, diversification or how inflation shrinks savings, work the same way everywhere. The rules around those ideas do not: tax, retirement and tax-advantaged accounts, state pensions and benefits, credit scoring, deposit protection and consumer law differ from country to country, and sometimes within one. Lessons explain the general idea on purpose. Where one depends on rules like these, it says so, and a “Where to check locally” note after the lesson names the usual places to check them where you live, such as your tax authority, your financial regulator or a qualified local adviser. Examples are often in euros; that is a choice of currency, not a sign that a rule is European. Where evidence comes from one country\'s data, such as US stock market history, the lesson says that too, along with what it may not tell you about other markets.',
-      sourcesAndFigures:
-        'Claims rest on primary and reputable secondary sources: established books, recognized reference material and public data. Where a lesson draws on specific sources, they are listed on the lesson itself under “Suggested reading,” so you can follow the trail rather than take my word for it. Figures a reader could act on are given with their source and what they cover, and lessons are checked against each other so that the same quantity carries the same value. Rules of thumb with no single source are labelled as rules of thumb. If you find a figure that is neither sourced nor labelled, or two lessons that disagree, see Corrections below. Worked examples use realistic numbers, and where a number is illustrative rather than a forecast, the lesson says so. Exchange rates in the free tools are reference rates from central banks and other official sources, dated on screen.',
-      aiUsed1:
-        "nidhi uses AI tools, including Anthropic's Claude and other AI agents, in its work. They help research, draft and edit lessons; check lessons against this page; question the financial reasoning in a lesson or a tool from the point of view of an experienced adviser; and build the site and its free tools. Separate AI agents are set against each other's work on purpose, to catch what one of them misses.",
-      aiUsed2: {
-        // No space before the link, and not by oversight: the original markup
-        // broke the line after "the", and Astro drops the newline, so the
-        // English page has always rendered "described in theprivacy notice".
-        // The two halves are split here exactly as the markup split them, so
-        // that a change of shape does not quietly change a character of the
-        // English page. The missing space is a bug, and fixing it is its own
-        // small change rather than a side effect of this one. Hindi keeps the
-        // space, because its sentence is being written now, not moved.
-        before:
-          'AI output is a draft, never a source. A person is involved at every stage, and reads and approves every lesson before it is published. An AI model asked to think like a financial adviser is a check on reasoning, not advice from a licensed professional. The site itself sends nothing you type or do to an AI service; what the site collects is described in the ',
-        link: 'privacy notice',
-        after: '.',
+      builtOutro: 'A rule of thumb is a starting point, not an answer. Lessons describe what many people do without prescribing it, and avoid “always” and “never” unless the evidence can carry them.',
+      builtReadBack: 'Before a lesson is published, I read it back for two things: whether its claims are supported, and whether a beginner would follow it without a glossary.',
+      sources: {
+        where: 'Claims rest on primary and reputable secondary sources: established books, recognized reference material and public data. Each lesson lists its specific sources under “Suggested reading”.',
+        figures: 'Figures you could act on come with their source and what they cover, and the same quantity carries the same value in every lesson.',
+        labels: 'Worked examples use realistic numbers. A rule of thumb with no single source is labelled as one, and an illustrative number is called illustrative, not a forecast.',
+        rates: 'Exchange rates in the free tools are reference rates from central banks and other official sources, dated on screen.',
       },
-      advice:
-        'nidhi is not a licensed financial adviser, and nothing on the site is personal financial, investment or tax advice. Lessons do not recommend specific products, funds or securities. Past performance of any investment is not indicative of future results. For decisions that depend on your tax residency, legal situation or risk tolerance, a qualified professional can apply these ideas to your circumstances.',
+      anyCountry: {
+        rules: 'The ideas work the same everywhere; the rules around them do not. Tax, retirement accounts, state pensions and benefits, credit scoring, deposit protection and consumer law differ by country, and sometimes within one.',
+        note: 'Where a lesson depends on rules like these, it says so, and a “Where to check locally” note after the lesson names the usual places to check them.',
+        evidence: "Examples are often in euros: a choice of currency, not a sign that a rule is European. Evidence from one country's data, such as US stock market history, is named as that, with what it may not tell you about other markets.",
+      },
+      ai: {
+        uses: "I use Anthropic's Claude and other AI agents to research, draft and edit lessons, check them against this page, and build the site and its free tools.",
+        checks: "Separate AI agents check each other’s work and question the financial reasoning in lessons and tools. These checks can’t replace professional advice.",
+        person: 'I treat AI output as a draft. I never cite it as a source. I’m involved at every stage and read and approve every lesson before publication.',
+        privacy: {
+          before: 'The site sends nothing you type or do to an AI service. The ',
+          link: 'privacy notice',
+          after: ' says what the site collects.',
+        },
+      },
+      advice: {
+        not: 'nidhi is not a licensed financial adviser, and nothing on the site is personal financial, investment or tax advice. Lessons do not recommend specific products, funds or securities.',
+        past: 'Past performance of any investment is not indicative of future results.',
+        professional: 'For a decision that depends on your tax residency, legal situation or risk tolerance, a qualified professional can apply these ideas to your circumstances.',
+      },
       corrections: {
-        before:
-          'If something is wrong, I want to fix it. Spot an error, an out-of-date figure or a claim that no longer holds, and email ',
-        after:
-          '. Substantive corrections are made in the lesson and reflected in its “Updated” date, so the change is visible rather than quietly swapped in. Minor fixes such as typos are made without a date change.',
-      },
-      /** Above the list of corrections, which appears once there is one. */
-      correctionsList:
-        'When I correct something that could change your understanding or decision, I note it in the lesson for three months and list it here, where it stays. Typos get fixed quietly.',
-      // Two links in one sentence, so five parts rather than three.
-      whoIsBehind: {
-        before: 'For who writes nidhi and the experience behind the writing, see the ',
-        aboutLink: 'about page',
-        middle: '. For the worldview that shapes what I choose to build and publish, read ',
-        beliefsLink: 'my beliefs',
+        before: 'Found an error, an out-of-date figure, a claim that no longer holds, a figure with no source or label, or two lessons that disagree? Email ',
         after: '.',
       },
+      correctionsHow: 'A correction that could change your understanding or decision is made in the lesson and shown in its “Updated” date. I note it in the lesson for three months and list it here, where it stays.',
+      correctionsTypos: 'I fix typos without changing the “Updated” date.',
     },
   },
 
@@ -582,20 +583,20 @@ export const en = {
    */
   volunteers: {
     meta: {
-      title: 'Help translate nidhi: volunteers wanted | nidhi',
+      title: 'Help Translate nidhi: Volunteers Wanted | nidhi',
       description:
-        'Native or near native speakers of Spanish, Czech, Marathi or the next languages: help make nidhi’s words clear and accurate, and help translate the lessons.',
+        'Native or near native speaker of Spanish, Czech, Marathi or the next languages? Help make nidhi’s words clear and accurate, and help translate the lessons.',
     },
     title: 'Help translate nidhi',
     lead:
-      'nidhi reads in five languages, with translations drafted using AI. I’m looking for native or near native speakers to make the words clear, natural and accurate, and to help translate the lessons, which are English only for now. A financial background is more than welcome.',
+      'I use AI to draft translations of nidhi’s pages and tools. I’m looking for native or near-native speakers of Spanish, Czech and Marathi to review them and help translate the lessons, which are currently only in English. Experience in finance is welcome.',
     nowHeading: 'Help needed now',
     nowNote: 'Hindi is already covered.',
     cta: 'Open the volunteer form',
     note: { before: 'The form is in English and opens in Google Forms. What it collects and how long it is kept: ', link: 'privacy notice', after: '.' },
     nextHeading: 'Coming next',
     nextNote:
-      'Speak one of these? Leave your contact on the same form, and I’ll get in touch when work on your language begins.',
+      'Leave your contact details on the form and I’ll get in touch when work on your language begins.',
     doHeading: 'What you’d do',
     do: {
       review: 'Review the site’s pages and tools in your language.',
@@ -615,7 +616,6 @@ export const en = {
         link: "How the beta works",
         after: ".",
       },
-      brag: { lead: 'Bragging rights:', rest: ' someone can read about money in their language, thanks to you.' },
     },
   },
   /**
@@ -626,11 +626,11 @@ export const en = {
    */
   beta: {
     meta: {
-      title: "Free personal finance planner beta | nidhi",
-      description: "The nidhi planner beta is free and invite-only, through the waitlist. Beta testers get the paid features free for 12 months after the planner launches.",
+      title: "Free Personal Finance Planner Beta | nidhi",
+      description: "Join the waitlist for the free, invite-only nidhi planner beta. Beta testers get the paid features free for 12 months after launch.",
     },
     title: "The planner beta",
-    lead: "I'm building a planner for real lives. It shows what you own, owe, earn and expect to spend in one place, projected forward with the assumptions shown.",
+    lead: "The planner brings together what you own, what you owe, what you earn and what you expect to spend. You can see how your net worth could change over time and which assumptions the planner uses.",
     opens: "The beta is free. It's planned to open in the first quarter of 2027. Access may open earlier, in stages. The planner's launch date isn't set yet.",
     /** The next two are the home page's; this page says the same, in `does`, one thing at a time. */
     inHeading: "What's in the planner",
@@ -649,7 +649,7 @@ export const en = {
       during: { heading: "During the beta", text: "The paid features are free." },
       freeYear: { heading: "For 12 months after the planner launches", text: "The paid features stay free. This is your free year." },
       after: { heading: "After your free year", text: "You choose: keep the paid features at a founding price, or move to the free plan." },
-      noCard: "No card is asked for during the beta or your free year. Nothing is charged unless you choose to subscribe.",
+      noCard: "You won’t need a card during the beta or your free year. You’ll only be charged if you choose to subscribe.",
     },
     doesHeading: "What the planner does",
     currencies: "You can use one currency or several.",
@@ -666,8 +666,8 @@ export const en = {
     end: {
       remind: "Once you have an account, I'll remind you 30 days, 14 days and 1 day before your free year ends, in the planner and by email. Then you have two choices.",
       keepHeading: "Keep the paid features",
-      keep: "As a beta tester, you can subscribe at the founding price. It's billed yearly. You can take it up to 30 days after your free year ends. It stays the same for as long as you stay subscribed.",
-      cancel: "If you cancel later, the founding price ends. Coming back is at the normal price.",
+      keep: "You have until 30 days after your free year ends to subscribe at the founding price. You pay yearly, and the price stays the same as long as you stay subscribed.",
+      cancel: "If you cancel and come back later, you’ll pay the regular price.",
       freeHeading: "Move to the free plan",
       free: "Your data stays, and you can export it any time.",
     },
@@ -677,7 +677,7 @@ export const en = {
     why: {
       early: "You see the planner before it opens to everyone.",
       shape: "What you tell me shapes what it becomes.",
-      whole: "The free tools answer one question at a time. The planner is being built to keep the whole picture together, so you can compare decisions before you make them.",
+      whole: "The free tools answer one question at a time. I'm building the planner so you can see the whole picture and compare decisions before you make them.",
     },
     howHeading: "How to become a beta tester",
     invite: "The beta is by invite only. Invites go out in stages, so not everyone can create an account straight away.",
@@ -696,7 +696,7 @@ export const en = {
     },
     title: "What's changed",
     intro:
-      'The small changes I make to this site, as they ship, newest first. No roadmap and no countdown, just what actually changed. New lessons are on the learning path; this page is for everything around them.',
+      'Site updates, newest first. You’ll find new lessons on the learning path.',
     feedTitle: "What's changed on nidhi",
     followRss: 'Follow these changes by RSS',
     // The count beside a folded month, picked by `plural()`.
@@ -736,7 +736,7 @@ export const en = {
     title: 'Free personal finance tools that run in your browser',
     lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
     /** Under the tool cards: the planner, with a link to /beta/. */
-    planner: { text: "Each tool answers one question. The planner is being built to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
+    planner: { text: "Each tool answers one question. I’m building the planner to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'One currency or several',
@@ -751,7 +751,7 @@ export const en = {
       monteCarlo: {
         kicker: 'Projections and retirement',
         title: 'Monte Carlo simulator',
-        desc: 'Play your savings forward thousands of times with returns from the long-run record of world markets. See a low, median and high outcome, and how often the money lasts once you live off it.',
+        desc: 'Simulate thousands of possible outcomes for your savings using historical returns from world markets. See a low, median and high outcome, and how often the money lasts once you live off it.',
       },
       inflation: {
         kicker: 'Prices over time',
@@ -768,7 +768,7 @@ export const en = {
     how: {
       title: 'How these tools work',
       browser: {
-        strong: 'All calculation runs in your browser.',
+        strong: 'All calculations run in your browser.',
         rest: ' The numbers you type, the values you upload, and any results are kept on your device. They are not sent to nidhi or to any third party.',
       },
       // The link in this bullet is a product name, so it stays in the component
@@ -783,16 +783,12 @@ export const en = {
         strong: 'No signup, no account, no email needed.',
         rest: ' The tools are usable straight from the page. Nothing goes into the page address while you use a tool. An optional share link carries your inputs after the # sign, a part of the address browsers never send to a server, so you control whether to share, and with whom.',
       },
-      education: {
-        strong: 'Educational, not advice.',
-        rest: ' Each tool shows you the maths behind the answer and the assumptions it makes, so you can apply the same logic to your own situation. For decisions that matter, talk to a qualified professional.',
-      },
     },
     footer: {
-      before: 'Want the longer reasoning behind these tools? Read the ',
-      blogLink: 'nidhi learning path',
-      middle: ', the curriculum that informs them, or learn what I ',
-      beliefsLink: 'believe about money and planning',
+      before: 'Want the reasoning behind these tools? Read the ',
+      blogLink: 'learning path',
+      middle: ', the curriculum that informs them, or ',
+      beliefsLink: 'what I believe about money and planning',
       after: '.',
     },
   },
@@ -838,7 +834,7 @@ export const en = {
       breadcrumbHome: 'Home',
       breadcrumbThis: 'Privacy',
     },
-    title: 'Privacy, honestly',
+    title: 'Privacy notice',
     intro:
       'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want. The planner is not running yet. What this notice says about how the planner handles data applies once it is running.',
     /** The label before the date. The trailing space is the one before `<time>`. */
@@ -866,7 +862,7 @@ export const en = {
     /** The bold line that opens a list. The component supplies the `<strong>`. */
     lead: {
       always: 'Always, to keep the site working and improving:',
-      withConsent: 'Only if you click “Sure, that’s fine” on the cookie banner:',
+      withConsent: 'Only if you click “Yes” on the cookie banner:',
       newsletter: 'If you subscribe to the blog newsletter:',
       waitlist: 'If you join the planner waitlist:',
       volunteers: 'If you volunteer to help translate the site:',
@@ -930,16 +926,18 @@ export const en = {
         'A random visitor ID that PostHog keeps in your browser (localStorage), so your visits are linked to each other. It holds no name or email, but because it links your visits over time, it tells your browser apart from others. That makes it pseudonymous, not anonymous, which is why it waits for your yes. Saying no later removes it; after that, the ID lasts only for the page you’re on, so later events aren’t linked to earlier ones.',
       planner: {
         anonymous:
-          'Unless you say yes on the cookie banner: pageviews and usage events, such as which screen you opened, or that you added an account, ran a projection or saved a what-if. Those events record amounts only as rough ranges. They carry no name, email or account ID, and every account or item ID in a page address is replaced before anything is sent. Nothing is stored in your browser for them.',
+          'Unless you say yes to the planner’s own cookie question: pageviews and usage events, such as which screen you opened, or that you added an account, ran a projection or saved a what-if. Those events record amounts only as rough ranges. They carry no name, email or account ID, and every account or item ID in a page address is replaced before anything is sent. Nothing is stored in your browser for them.',
         consented:
-          'Only if you say yes: the same events, linked to a code made from your account, so we can see where one person gets stuck across visits. The code doesn’t contain your name, email or account ID and can’t be turned back into them, but we can match it to your account when you ask us to find or delete your events. PostHog then keeps a random visitor ID in your browser to join your visits.',
+          'Only if you say yes there: the same events, linked to a code made from your account, so we can see where one person gets stuck across visits. The code doesn’t contain your name, email or account ID and can’t be turned back into them, but we can match it to your account when you ask us to find or delete your events. PostHog then keeps a random visitor ID in your browser to join your visits.',
       },
       consentChoice: {
-        before: 'Since November 6, 2026, it is kept in a cookie (',
+        before: 'It is kept in your browser’s localStorage, for this site only: the answer under ',
+        middle: ' and, under ',
         after:
-          ') for nidhi.today and its subdomains, which include the planner, for a year, so one answer covers both. It holds only “accepted” or “declined”, and your browser sends it with each request to both sites.',
+          ', the date used to decide when to ask again. It holds only “accepted” or “declined” and that date, and is never sent anywhere. The banner asks again after a year. You can change your answer at any time under “Cookie settings”.',
         older:
-          'A choice made before that date stays in your browser’s localStorage under the same name and applies on this site only; the planner asks for itself. Once this site sees a shared answer, that older copy is removed, so it can’t come back here. If your browser blocks cookies, your answer is kept in this site’s localStorage instead, applies on this site only, and lasts until you clear your browser data.',
+          'From November 6 to December 23, 2026, the answer was kept in a cookie for nidhi.today and its subdomains, where your browser allowed cookies. The next time you visit, this site tries to move that answer into localStorage and delete the cookie. If your browser doesn’t let the site save your answer, the banner asks again on each visit.',
+        planner: 'Your answer here does not apply to the planner. When the planner launches, it will ask for itself.',
       },
     },
 
@@ -1267,57 +1265,52 @@ export const en = {
     meta: {
       title: 'Page not found (404) | nidhi',
       description:
-        "That page doesn't exist on nidhi. It may have been moved, the URL might be mistyped, or the link may be out of date. Head back home to continue.",
+        "That page doesn’t exist on nidhi. It may have moved, or the address may be mistyped.",
     },
     heading: '404',
-    body: "The page you're looking for doesn't exist.",
+    body: "That page doesn’t exist.",
     cta: 'Go home',
     lessons: 'Lessons',
     tools: 'Free tools',
   },
 
   /**
-   * The newsletter box: compact on the learning path, full under a lesson. It
+   * The newsletter box ends both the learning path and each lesson. It
    * posts to the same endpoint in every language and the emails it leads to
    * are English, like the lessons they announce, so a page in another language
    * says so (`inEnglish`, shown only outside English).
    */
   subscribe: {
     region: 'Newsletter subscription',
-    title: 'Receive new lessons directly in your inbox',
-    text: 'One email when something new goes up. No spam, unsubscribe anytime.',
+    title: 'Get new lessons by email',
+    text: 'Once you confirm, you’ll get an email when a new lesson or Inclusive Finances guide is published. Unsubscribe any time.',
     inEnglish: 'The lessons and the emails are in English.',
     /** Under the text once 20 people have confirmed, rounded down to a multiple of 20 (src/utils/newsletterCount.ts). */
     readers: '{n}+ readers get new lessons by email.',
     emailLabel: 'Email address',
-    /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     button: 'Subscribe',
     /** Split around the link, so a translation can move it inside the sentence. */
-    privacyBefore: 'Double opt-in. ',
+    privacyBefore: 'Confirm by email. ',
     privacyLink: 'Privacy notice',
     privacyAfter: '.',
-    rssFollow: 'Follow by RSS',
     alreadySubscribed: 'I already subscribed',
     notNow: 'Not now',
     successTitle: 'Check your inbox',
-    successBefore: 'A confirmation link is on its way to ',
-    successAfter: '. Click the button in that email to finish subscribing. Takes a second.',
+    successBefore: 'If ',
+    successAfter: ' isn’t already subscribed, a confirmation link is on its way. Click the button in that email to finish subscribing.',
     /** Stands in for the address until the script fills in the one typed. */
     yourEmail: 'your email',
     /** Covers an address that was already subscribed, which gets no new email: the form never says which case it is. */
     hintBefore: 'No email after a minute? If this address was already subscribed, nothing changes and no new email comes. Otherwise check spam, or ',
     hintRetry: 'try a different address',
     hintAfter: '.',
-    compactSentBefore: 'Confirmation link sent to ',
-    compactSentAfter: '.',
-    compactRetry: 'Use a different email',
     /** The check shown before anything is sent, with the typed address after it. */
     confirmPrompt: 'Is this the right address?',
     confirmYes: 'Yes, subscribe',
     confirmChange: 'Change it',
     noScript: 'Signing up needs JavaScript, which is off or blocked in this browser. You can also write to hello@nidhi.today.',
     undo: 'Undo',
-    dismissedPermanent: 'Thanks for subscribing! This banner won’t show on this device again.',
+    dismissedPermanent: 'Thanks for subscribing. This banner won’t show on this device again.',
     dismissedLater: 'This banner will be back later.',
     sending: 'Sending…',
     notConfigured: 'Subscriptions are not configured yet. Check back soon, or grab the RSS feed.',

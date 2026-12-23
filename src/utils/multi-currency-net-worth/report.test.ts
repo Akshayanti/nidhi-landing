@@ -135,8 +135,12 @@ describe('net worth report: the reader’s own list, every rate known', () => {
     });
   });
 
-  it('says where the rates come from, and that this is not advice', () => {
+  it('says where the rates come from, then what the shares do not account for, each once', () => {
     assert.deepEqual(report.assumptions, [x.ratesText, island.results.disclaimer]);
+    assert.equal(island.results.disclaimer, 'The shares show where your net worth sits today. They do not account for your plans, where you pay tax or how much risk suits you.');
+    // The page's sentence about rates is not printed beside the report's own, and the footer alone says it is not advice.
+    assert.ok(!report.assumptions.includes(island.results.ratesNote));
+    assert.ok(!report.assumptions.join(' ').includes('advice'));
   });
 
   it('names currencies on the bars in the page’s language', () => {
@@ -172,8 +176,9 @@ describe('net worth report: everything in the spending currency', () => {
   it('has no bars, no rates and no word about conversion, with what is owned and owed in the table', () => {
     const report = own(rows, RATES);
     assert.ok(report.chart === null);
-    assert.equal(report.meaning, `${MEANING} ${SHARES}`);
-    assert.deepEqual(report.assumptions, [island.results.disclaimer]);
+    // One currency alone: no share is stated, so none is explained and nothing is assumed.
+    assert.equal(report.meaning, MEANING);
+    assert.deepEqual(report.assumptions, []);
     assert.equal(report.tables.length, 1);
     assert.deepEqual(report.tables[0].rows, [
       [EURO, 'EUR', eur(800.25), eur(800.25), pct(100), pct(100), 'band:functional'],
@@ -216,7 +221,8 @@ describe('net worth report: a rate is missing (#795)', () => {
         rows: [[DOLLAR, 'USD', { n: 2, fmt: 'general' }], [KORUNA, 'CZK', NO_RATE]],
       },
     ]);
-    assert.deepEqual(report.assumptions, [x.ratesText, island.results.disclaimer]);
+    // A subtotal states no shares: where the rates come from, and no more.
+    assert.deepEqual(report.assumptions, [x.ratesText]);
   });
 
   it('every other currency’s: nothing was converted, and the report does not say it was', () => {
@@ -225,8 +231,31 @@ describe('net worth report: a rate is missing (#795)', () => {
       assert.ok(report.chart === null);
       assert.equal(report.meaning, MEANING);
     }
-    assert.deepEqual(own(rows.slice(0, 2), null).assumptions, [island.results.disclaimer]);
+    assert.deepEqual(own(rows.slice(0, 2), null).assumptions, []);
     assert.equal(own(rows.slice(0, 2), null).tables.length, 1);
+  });
+});
+
+describe('net worth report: a net worth of zero or less', () => {
+  it('states no shares: the sentence about them and what they leave out are not printed, the rates still are', () => {
+    // 5,000 euros owed, 2,000 dollars (1,000 euros) held: minus 4,000. Then 1,000 owed: nothing in all.
+    for (const owed of ['5000', '1000']) {
+      const report = own([
+        { name: 'Loan', value: owed, currency: 'EUR', type: 'liability' },
+        { name: 'Shares', value: '2000', currency: 'USD', type: 'asset' },
+      ], RATES);
+      assert.equal(report.meaning, `${MEANING} ${CONVERTED}`);
+      assert.deepEqual(report.assumptions, [x.ratesText]);
+    }
+  });
+
+  it('one euro above nothing states them again', () => {
+    const report = own([
+      { name: 'Loan', value: '999', currency: 'EUR', type: 'liability' },
+      { name: 'Shares', value: '2000', currency: 'USD', type: 'asset' },
+    ], RATES);
+    assert.equal(report.meaning, `${MEANING} ${SHARES} ${CONVERTED}`);
+    assert.deepEqual(report.assumptions, [x.ratesText, island.results.disclaimer]);
   });
 });
 
@@ -236,7 +265,7 @@ describe('net worth report: nothing entered', () => {
       tool: 'Net worth calculator',
       currency: 'EUR',
       answer: ANSWER,
-      meaning: `${MEANING} ${SHARES} ${CONVERTED}`,
+      meaning: MEANING,
       entered: null,
       chart: null,
       tables: [],
@@ -244,8 +273,9 @@ describe('net worth report: nothing entered', () => {
     });
   });
 
-  it('with no rates loaded it does not say amounts were converted', () => {
-    assert.equal(own([], null).meaning, `${MEANING} ${SHARES}`);
+  it('explains no shares and no conversion, with rates or without', () => {
+    assert.equal(own([], RATES).meaning, MEANING);
+    assert.equal(own([], null).meaning, MEANING);
   });
 });
 

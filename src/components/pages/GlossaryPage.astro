@@ -56,7 +56,12 @@ for (const post of posts) {
   }
 }
 const terms = [...byTerm.values()].sort((a, b) => a.term.localeCompare(b.term, 'en'));
-const letters = [...new Set(terms.map((x) => x.term[0].toUpperCase()))];
+// One index link for all numeric terms. Keep the old digit fragments for bookmarks.
+const initials = [...new Set(terms.map((x) => x.term[0].toUpperCase()))];
+const digits = initials.filter((first) => /^\d$/.test(first));
+const groupFor = (first: string) => digits.includes(first) ? '#' : first;
+const letters = [...new Set(initials.map(groupFor))];
+const groupId = (letter: string) => letter === '#' ? 'letter-numbers' : 'letter-' + letter.toLowerCase();
 
 const siteUrl = 'https://nidhi.today';
 const GLOSSARY_PATH = '/blog/glossary/';
@@ -97,19 +102,29 @@ const jsonLd = [{
     <p class="glossary-intro">{t.intro}</p>
     {locale !== DEFAULT_LOCALE && <p class="glossary-note" role="note">{t.inEnglish}</p>}
 
+    <div class="glossary-search ph-no-capture" role="search" hidden>
+      <label for="glossary-search">{t.searchTerms}</label>
+      <div>
+        <input type="search" id="glossary-search" autocomplete="off" spellcheck="false" />
+        <button type="button" class="btn btn--quiet" hidden>{t.clearSearch}</button>
+      </div>
+      <p role="status" data-matches={t.matches} data-empty={t.noMatches}></p>
+    </div>
     {letters.length > 1 && (
-      <nav class="glossary-letters" aria-label={t.jumpToLetter}>
-        {letters.map((l) => <a href={`#letter-${l.toLowerCase()}`}>{l}</a>)}
+      <nav id="letters" tabindex="-1" class="glossary-letters" aria-label={t.jumpToLetter}>
+        {letters.map((l) => <a href={'#' + groupId(l)}>{l === '#' ? t.numbers : l}</a>)}
       </nav>
     )}
 
     {terms.length === 0 && <p>{t.empty}</p>}
 
     {letters.map((l) => (
-      <section class="glossary-group" aria-labelledby={`letter-${l.toLowerCase()}`}>
-        <h2 id={`letter-${l.toLowerCase()}`}>{l}</h2>
+      <section class="glossary-group" aria-labelledby={groupId(l)}>
+        <h2 id={groupId(l)} aria-label={l === '#' ? t.numbers : undefined}>
+          {l === '#' && digits.map((digit) => <span class="glossary-alias" id={'letter-' + digit}></span>)}{l}
+        </h2>
         <dl>
-          {terms.filter((x) => x.term[0].toUpperCase() === l).map((x) => (
+          {terms.filter((x) => groupFor(x.term[0].toUpperCase()) === l).map((x) => (
             <div class="glossary-entry" id={x.id}>
               <dt lang="en">{x.oldId && <span id={x.oldId}></span>}{x.term}</dt>
               {x.sources.map((s) => (
@@ -128,12 +143,61 @@ const jsonLd = [{
             </div>
           ))}
         </dl>
+        {letters.length > 1 && <a class="glossary-back" href="#letters">{t.backToLetters}</a>}
       </section>
     ))}
   </div>
 </BaseLayout>
 
+<script>
+  const search = document.querySelector<HTMLElement>('.glossary-search')!;
+  const input = search.querySelector('input')!;
+  const clear = search.querySelector('button')!;
+  const status = search.querySelector<HTMLElement>('[role="status"]')!;
+  const normalise = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const groups = [...document.querySelectorAll<HTMLElement>('.glossary-group')].map((section) => ({
+    section,
+    letter: document.querySelector<HTMLAnchorElement>('.glossary-letters a[href="#' + section.querySelector('h2')!.id + '"]'),
+    terms: [...section.querySelectorAll<HTMLElement>('.glossary-entry')].map((entry) => ({
+      entry, term: normalise(entry.querySelector('dt')!.textContent ?? ''),
+    })),
+  }));
+  function filterTerms() {
+    const query = normalise(input.value);
+    let count = 0;
+    for (const { section, letter, terms } of groups) {
+      const before = count;
+      for (const { entry, term } of terms) {
+        entry.hidden = !term.includes(query);
+        if (!entry.hidden) count++;
+      }
+      section.hidden = count === before;
+      if (letter) letter.hidden = section.hidden;
+    }
+    clear.hidden = input.value === '';
+    status.textContent = !query ? '' : count ? status.dataset.matches + ' · ' + count : status.dataset.empty!;
+  }
+  input.addEventListener('input', filterTerms);
+  clear.addEventListener('click', () => { input.value = ''; filterTerms(); input.focus(); });
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.glossary-entry[hidden], .glossary-group[hidden]')) {
+      input.value = '';
+      filterTerms();
+      target.scrollIntoView();
+    }
+  });
+  search.hidden = false;
+  filterTerms();
+</script>
+
 <style>
+  .glossary-page [hidden] { display: none; }
+  .glossary-search label { font-weight: 600; }
+  .glossary-search > div { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2); }
+  .glossary-search input { font: inherit; flex: 1 1 18rem; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--color-control-edge); border-radius: var(--radius-md); background: var(--color-bg-white); color: var(--color-text-primary); }
+  .glossary-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-3); }
+  .glossary-letters { scroll-margin-top: 90px; }
   .glossary-page {
     max-width: var(--layout-reading);
     padding-top: var(--space-6);
@@ -143,16 +207,11 @@ const jsonLd = [{
   .glossary-page h1 { font-size: var(--title-hub); }
 
   .glossary-crumb { margin-bottom: var(--space-3); }
-  /* The one link above the heading is a target of its own: 24px tall for a
-     pointer, 44px for a thumb (#405). */
-  .glossary-crumb a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
-  @media (width < 640px) {
-    .glossary-crumb a { min-height: 44px; min-width: 44px; }
-  }
+  .glossary-crumb a { display: inline-flex; align-items: center; }
 
   .glossary-note {
     color: var(--color-text-secondary);
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     margin: calc(-1 * var(--space-3)) 0 var(--space-5);
   }
 
@@ -175,6 +234,9 @@ const jsonLd = [{
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
+    max-width: 100%;
+    padding-inline: var(--space-2);
+    overflow-wrap: anywhere;
     border: 1px solid var(--color-link-edge);
     border-radius: var(--radius-md);
     font-family: var(--font-heading);
@@ -182,6 +244,8 @@ const jsonLd = [{
     color: var(--color-deep-blue);
     text-decoration: none;
   }
+
+  .glossary-alias { display: block; scroll-margin-top: 80px; }
 
   .glossary-group h2 {
     font-size: var(--text-lg);

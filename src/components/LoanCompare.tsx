@@ -24,8 +24,6 @@ import {
   MAX_VENDORS,
   MIN_VENDORS,
   VENDOR_LABELS,
-  canonicalLumpSums,
-  displayLumpSums,
   defaultGlobalState,
   decodeFromQueryString,
   encodeSharedState,
@@ -78,7 +76,8 @@ import { loanSheets } from '../utils/loan/export.ts';
 import { engineNote } from '../utils/loan/notes.ts';
 import { loanReport } from '../utils/loan/report.ts';
 import { typedIn } from './typedText.ts';
-import { ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, onPhone, UndoLine, type Removed, useLetGoOnLeave, useRetype, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
+import { ExtraPayments, LoanTerm } from './LoanFields.tsx';
+import { useInputPause, ErrorLeadContext, ErrorText, focusEntry, heldUntilReady, ignoreRepeat, LinkField, onPhone, UndoLine, type Removed, useLetGoOnLeave, useRetype, ResultAnnouncement, type Notice, UnreadableContext, useAfterDraw, useResetUndo, useSteadyAbove, useToolReady, Withheld, WITHHELD_SAID_AFTER } from './toolShared.tsx';
 
 /**
  * The tool's words, for one locale.
@@ -1281,6 +1280,9 @@ export default function LoanCompare({
   /** How the page writes amounts (`TOOL_AMOUNT_LOCALE`), or null for each currency's own style. */
   amountLocale: string | null;
 }) {
+  // A slot can acquire a different offer even when its amounts are identical.
+  // Discard the fields' split term and pending payment undo on replacement.
+  const [fieldVersion, setFieldVersion] = useState(0);
   const [vendors, setVendors] = useState<VendorInput[]>(DEFAULT_VENDORS);
   const [globalState, setGlobalState] = useState<GlobalState>(() => defaultGlobalState(defaultCurrency));
   const [hydrated, setHydrated] = useState(false);
@@ -1345,6 +1347,7 @@ export default function LoanCompare({
     if (!read) setDamagedLink(arrived);
     const shared = read ? arrived : '';
     const { vendors: decoded, global: decodedGlobal } = read ?? decodeFromQueryString('');
+    setFieldVersion((n) => n + 1);
     setVendors(decoded);
     // No shared state: start in this page's currency. A shared state keeps
     // the codec's reading (no `c` means EUR), so links mean the same anywhere.
@@ -1440,6 +1443,7 @@ export default function LoanCompare({
     const typed = vendors.map((_, i) => typedIn(offerCard(i)));
     putBack(offerCard, typed.filter((_, i) => i !== index));
     setRemoved((last) => ({ entry: vendors[index], typed: typed[index], index, slot, n: (last?.n ?? 0) + 1 }));
+    setFieldVersion((n) => n + 1);
     setVendors((prev) => prev.filter((_, i) => i !== index));
     // On phones, keep showing a neighbouring card.
     setActiveVendor((a) => (a > index || a === vendors.length - 1 ? Math.max(0, a - 1) : a));
@@ -1455,6 +1459,7 @@ export default function LoanCompare({
 
   // Puts the offer back where it was; what was changed in the others since stays.
   const undoRemove = ({ entry, typed, index }: Removed<VendorInput>) => {
+    setFieldVersion((n) => n + 1);
     setVendors((prev) => [...prev.slice(0, index), entry, ...prev.slice(index)]);
     setActiveVendor(index);
     setRemoved(null);
@@ -1605,13 +1610,14 @@ export default function LoanCompare({
   const resetUndo = useResetUndo<{ vendors: VendorInput[]; globalState: GlobalState; activeVendor: number }>(
     [vendors, globalState],
     { said: strings.toolbar.resetSaid, undo: exportStrings.undo, undone: exportStrings.undone, dataAttr: 'lc-reset-undo' },
-    (was) => { setVendors(was.vendors); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
+    (was) => { setFieldVersion((n) => n + 1); setVendors(was.vendors); setGlobalState(was.globalState); setActiveVendor(was.activeVendor); },
   );
   const reset = () => {
     track('free_loan_comparison_reset');
     // A removed offer goes with everything else, also when the rest is the example.
     setRemoved(null);
     setActiveVendor(0);
+    setFieldVersion((n) => n + 1);
     // Nothing to clear: Undo after an earlier Reset stays.
     if (pristine) return;
     const blank = defaultGlobalState(defaultCurrency);
@@ -1771,6 +1777,7 @@ export default function LoanCompare({
           <Fragment key={i}>
           {removed?.slot === i && undoCard(removed)}
           <VendorCard
+            fieldVersion={fieldVersion}
             domId={`lc-vendor-card-${i}`}
             active={i === activeVendor}
             label={VENDOR_LABELS[i]}
@@ -1890,12 +1897,17 @@ export default function LoanCompare({
       />
       </Withheld>
 
-      <details className="lc-disclaimerWrap">
-        <summary className="lc-disclaimerSummary disclosure">{strings.disclaimer.summary}</summary>
-        <p className="lc-disclaimer">
-          {strings.disclaimer.body}
-        </p>
-      </details>
+      {/* The site's fold (global.css, .fold): the title is a heading outside
+          the summary, so it is in the page's list of headings (#951). */}
+      <div className="lc-disclaimerWrap fold">
+        <h2 id="lc-assumptions-h" className="toolp-sectionTitle fold-title disclosure">{strings.disclaimer.summary}</h2>
+        <details>
+          <summary aria-labelledby="lc-assumptions-h" />
+          <ul className="lc-disclaimer">
+            {strings.disclaimer.items.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </details>
+      </div>
 
       {!withheld && <PrintedReport strings={strings} exportStrings={exportStrings} currency={currency} vendors={vendors} results={results} />}
       </>
@@ -1938,6 +1950,7 @@ function PrintedReport({ strings, exportStrings, currency, vendors, results }: {
 // ---- Vendor card -----------------------------------------------------------
 
 interface VendorCardProps {
+  fieldVersion?: number;
   /** Element id, so the phone vendor buttons can point at their card. */
   domId: string;
   /** The card showing on phones; ignored on wider screens. */
@@ -1969,6 +1982,7 @@ interface VendorCardProps {
 // below the cards still shows the differences in money terms, which lets
 // the user see which is cheapest without the calculator declaring it.
 function VendorCard({
+  fieldVersion,
   domId,
   active,
   label,
@@ -1992,6 +2006,7 @@ function VendorCard({
   // A field's help is always part of its description, and its error joins it
   // while the field holds one (#916 review): a screen reader hears both.
   const describedBy = (field: string, bad: boolean) => (bad ? `${id(`${field}-help`)} ${errorId}` : id(`${field}-help`));
+  const pause = useInputPause();
   const hasError = Boolean(result.error);
   // The results sit above the optional boxes, and change as those are typed
   // in (an error in their place, a note more or less): the box stays put (#827).
@@ -2016,7 +2031,7 @@ function VendorCard({
   // at a message about another box (#930 review). Its own message comes
   // once the first is put right.
   const badOptional = new Set<OptionalField>(
-    errorKey === 'optionalUnreadable' || errorKey === 'lumpMonth' ? unreadableOptionalFields(vendor)
+    pause.typing ? [] : errorKey === 'optionalUnreadable' || errorKey === 'lumpMonth' ? unreadableOptionalFields(vendor)
       // A last month of the penalty that is part of a month (#930).
       : errorKey === 'penaltyMonth' ? (penaltyMonthFault(vendor) ? ['prepayPenaltyUntilMonth'] : [])
       // A box of a changing rate that is left out: both are needed.
@@ -2032,13 +2047,13 @@ function VendorCard({
   // boxes should not hear it on the one they just typed in (#825 review).
   const atFault = errorKey ? REQUIRED_AT_FAULT[errorKey] : undefined;
   const marked = (field: RequiredField) =>
-    arrived ? !edited.has(field) && valueHoldsMarker(vendor[field]) : Boolean(atFault?.includes(field));
+    !pause.typing && (arrived ? !edited.has(field) && valueHoldsMarker(vendor[field]) : Boolean(atFault?.includes(field)));
   const shownRequired: RequiredField[] = ['principal', 'annualRatePct', vendor.modeKind === 'term' ? 'termMonths' : 'monthlyPayment'];
   const wrong: (RequiredField | OptionalField)[] = [...shownRequired.filter(marked), ...badOptional];
   // One wrong box has the message under it. A message about several boxes, or
   // about none of them, stands where the results would be.
   const errorAt = wrong.length === 1 ? wrong[0] : null;
-  const errorText = hasError && (
+  const errorText = hasError && !pause.typing && (
     <p className="lc-error" id={errorId}>
       <ErrorText>{arrived ? unreadableText : engineError(result.error ?? '', strings)}</ErrorText>
     </p>
@@ -2103,6 +2118,7 @@ function VendorCard({
   return (
     <article
       id={domId}
+      {...pause.events}
       className={`lc-card ${active ? 'lc-cardActive' : ''}`}
       style={{ '--lc-color': color } as React.CSSProperties}
       aria-labelledby={headingId}
@@ -2237,21 +2253,10 @@ function VendorCard({
 
       {vendor.modeKind === 'term' ? (
         <div className="lc-field">
-          <label className="lc-fieldLabel lc-fieldLabel--required" htmlFor={id('term')}>
+          <LoanTerm key={fieldVersion} error={errorUnder('termMonths')} words={strings.card} value={vendor.termMonths} duration={(total) => months(total, strings.months)}
+            onChange={(v) => onChange({ termMonths: v })} invalid={marked('termMonths')} errorId={errorId}>
             <RequiredLabel title={strings.card.requiredTitle}>{strings.card.term}</RequiredLabel>
-          </label>
-          <LocaleNumberInput
-            id={id('term')}
-            inputMode="numeric"
-            className="lc-input"
-            value={vendor.termMonths}
-            onValueChange={(v) => onChange({ termMonths: v })}
-            aria-invalid={marked('termMonths') || undefined}
-            aria-required="true"
-            aria-describedby={marked('termMonths') ? errorId : undefined}
-            autoComplete="off"
-          />
-          {errorUnder('termMonths')}
+          </LoanTerm>
         </div>
       ) : (
         <div className="lc-field">
@@ -2650,30 +2655,9 @@ function VendorCard({
           {errorUnder('extraMonthly')}
         </div>
         <div className="lc-field">
-          <label className="lc-fieldLabel" htmlFor={id('lumpSums')}>
-            {strings.card.lumps}
-          </label>
-          <LocaleNumberInput
-            toCanonical={canonicalLumpSums}
-            toDisplay={displayLumpSums}
-            id={id('lumpSums')}
-            className="lc-input"
-            value={vendor.lumpSumsEncoded}
-            onValueChange={(v) => onChange({ lumpSumsEncoded: v })}
-            aria-invalid={badOptional.has('lumpSumsEncoded') || undefined}
-            aria-describedby={describedBy('lumpSums', badOptional.has('lumpSumsEncoded'))}
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="12:5000;36:3000"
-          />
-          {errorUnder('lumpSumsEncoded')}
-          <p id={id('lumpSums-help')} className="lc-fieldHelp">
-            {strings.card.lumpsHelp.before}
-            <code>{strings.card.lumpsHelp.format}</code>
-            {strings.card.lumpsHelp.mid}
-            <code>12:5000;36:3000</code>
-            {strings.card.lumpsHelp.after}
-          </p>
+          <ExtraPayments key={fieldVersion} words={strings.card} value={vendor.lumpSumsEncoded} currency={currency}
+            invalid={badOptional.has('lumpSumsEncoded')} errorId={errorId}
+            onChange={(v) => onChange({ lumpSumsEncoded: v })} />
         </div>
       </FieldGroup>
 
@@ -3594,6 +3578,7 @@ function HorizonSection({
   // that cannot be read does: it used to show results at 60 months while
   // the box was blank (#823, owner, Nov 27, 2026).
   const emptyHorizon = horizonMonths.trim() === '';
+  const pause = useInputPause();
   const badHorizon = isUnreadable(horizonMonths) || emptyHorizon;
   const horizonFault = emptyHorizon ? strings.horizon.required : null;
   // Debounced engagement signal. We don't want to fire one event per
@@ -3651,7 +3636,7 @@ function HorizonSection({
         </p>
       </header>
 
-      <div className="lc-horizonControls">
+      <div className="lc-horizonControls" {...pause.events}>
         <label className="lc-fieldLabel" htmlFor={horizonId}>
           {strings.horizon.label}{!badHorizon && <strong>{months(horizon, strings.months)}</strong>}
         </label>
@@ -3674,13 +3659,13 @@ function HorizonSection({
           value={horizonMonths}
           onValueChange={(v) => handleHorizonChange(v)}
           aria-label={strings.horizon.inputAria}
-          aria-invalid={badHorizon || undefined}
-          aria-describedby={badHorizon ? horizonErrorId : undefined}
+          aria-invalid={(!pause.typing && (badHorizon)) || undefined}
+          aria-describedby={!pause.typing && (badHorizon) ? horizonErrorId : undefined}
         />
       </div>
 
       {badHorizon ? (
-        <p className="lc-error" id={horizonErrorId} role="alert"><ErrorText>{horizonFault ?? (typed ? engineError(OPTIONAL_UNREADABLE, strings) : unreadableText)}</ErrorText></p>
+        !pause.typing && <p className="lc-error" id={horizonErrorId} role="alert"><ErrorText>{horizonFault ?? (typed ? engineError(OPTIONAL_UNREADABLE, strings) : unreadableText)}</ErrorText></p>
       ) : validRows.length === 0 ? (
         <p className="lc-deltaEmpty">{strings.horizon.empty}</p>
       ) : (
@@ -3869,6 +3854,7 @@ function RefinanceSection({
   const newTerm = Math.round(parseNumber(state.refiNewTermMonths));
   const newFeeMinor = toMinor(parseNumber(state.refiNewFeeMajor) || 0, currency);
   // An empty fee is none paid. One that cannot be read is not: it gives no result.
+  const pause = useInputPause();
   const refiErrorId = useId();
   const badAtMonth = isUnreadable(state.refiAtMonth);
   const badRate = isUnreadable(state.refiNewRatePct);
@@ -3909,7 +3895,7 @@ function RefinanceSection({
         </p>
       </header>
 
-      <div className="lc-refiInputs">
+      <div className="lc-refiInputs" {...pause.events}>
         <div className="lc-field">
           <label className="lc-fieldLabel" htmlFor={vendorSelectId}>{strings.refi.whichLoan}</label>
           <select
@@ -3937,8 +3923,8 @@ function RefinanceSection({
             id={atMonthId}
             inputMode="numeric"
             className="lc-input"
-            aria-invalid={badAtMonth || emptyAt || undefined}
-            aria-describedby={badAtMonth || emptyAt ? refiErrorId : undefined}
+            aria-invalid={(!pause.typing && (badAtMonth || emptyAt)) || undefined}
+            aria-describedby={!pause.typing && (badAtMonth || emptyAt) ? refiErrorId : undefined}
             value={state.refiAtMonth}
             onValueChange={(v) => {
               onChange({ refiAtMonth: v });
@@ -3953,8 +3939,8 @@ function RefinanceSection({
             id={newRateId}
             inputMode="decimal"
             className="lc-input"
-            aria-invalid={badRate || emptyRate || undefined}
-            aria-describedby={badRate || emptyRate ? refiErrorId : undefined}
+            aria-invalid={(!pause.typing && (badRate || emptyRate)) || undefined}
+            aria-describedby={!pause.typing && (badRate || emptyRate) ? refiErrorId : undefined}
             value={state.refiNewRatePct}
             onValueChange={(v) => {
               onChange({ refiNewRatePct: v });
@@ -3969,8 +3955,8 @@ function RefinanceSection({
             id={newTermId}
             inputMode="numeric"
             className="lc-input"
-            aria-invalid={badTerm || emptyTerm || undefined}
-            aria-describedby={badTerm || emptyTerm ? refiErrorId : undefined}
+            aria-invalid={(!pause.typing && (badTerm || emptyTerm)) || undefined}
+            aria-describedby={!pause.typing && (badTerm || emptyTerm) ? refiErrorId : undefined}
             value={state.refiNewTermMonths}
             onValueChange={(v) => {
               onChange({ refiNewTermMonths: v });
@@ -3987,8 +3973,8 @@ function RefinanceSection({
             id={newFeeId}
             inputMode="decimal"
             className="lc-input"
-            aria-invalid={badFee || undefined}
-            aria-describedby={badFee ? refiErrorId : undefined}
+            aria-invalid={(!pause.typing && (badFee)) || undefined}
+            aria-describedby={!pause.typing && (badFee) ? refiErrorId : undefined}
             value={state.refiNewFeeMajor}
             onValueChange={(v) => {
               onChange({ refiNewFeeMajor: v });
@@ -4014,13 +4000,13 @@ function RefinanceSection({
       </div>
 
       {badRefi ? (
-        <p className="lc-error" id={refiErrorId} role="alert"><ErrorText>{unreadableRefi ? (typed ? engineError(OPTIONAL_UNREADABLE, strings) : unreadableText) : emptyMessage}</ErrorText></p>
+        !pause.typing && <p className="lc-error" id={refiErrorId} role="alert"><ErrorText>{unreadableRefi ? (typed ? engineError(OPTIONAL_UNREADABLE, strings) : unreadableText) : emptyMessage}</ErrorText></p>
       ) : !cmp ? (
         <p className="lc-deltaEmpty">
           {strings.refi.empty}
         </p>
       ) : 'error' in cmp ? (
-        <p className="lc-error" role="alert"><ErrorText>{engineError(cmp.error, strings)}</ErrorText></p>
+        !pause.typing && <p className="lc-error" role="alert"><ErrorText>{engineError(cmp.error, strings)}</ErrorText></p>
       ) : (
         <div className="lc-refiResults">
           <dl className="lc-resultList">

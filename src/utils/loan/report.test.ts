@@ -43,8 +43,17 @@ describe('loan printed report: its heading and words', () => {
     assert.equal(r.meaning, x.meaning);
   });
 
-  it('carries the disclaimer as its one assumption', () => {
-    assert.deepEqual(report([['Bank A', FIXED]]).assumptions, [island.disclaimer.body]);
+  it('carries what the tool assumes and leaves out, one assumption a line, as the page lists them', () => {
+    const { assumptions } = report([['Bank A', FIXED]]);
+    assert.deepEqual(assumptions, [...island.disclaimer.items]);
+    assert.equal(assumptions.length, 10);
+    assert.equal(assumptions[0], 'Calculations assume monthly compounding and on-time payments.');
+    assert.equal(assumptions[9], 'These figures are estimates from the numbers you entered. The figures in a lender’s own offer document are the ones that count.');
+    // The rate-change line names the other choice by the control's own label, so the two cannot drift.
+    assert.equal(island.card.atChange.payment, 'Keep the payment and change the term');
+    assert.ok(assumptions[6].includes(`unless you choose “${island.card.atChange.payment}”.`), assumptions[6]);
+    // Each is a whole sentence or two: none ends on the semicolon that used to join them.
+    for (const line of assumptions) assert.match(line, /^[A-Z].*\.$/, line);
   });
 });
 
@@ -57,7 +66,7 @@ describe('loan printed report: what was entered', () => {
       [c.principal, amount(1200), amount(1200)],
       [c.rate, pct(12), pct(12)],
       [c.solveFor, c.modeTerm, c.modePayment],
-      [c.term, whole(3), null],
+      [c.termInMonths, whole(3), null],
       [c.monthly, null, amount(408.03)],
       [c.rateStructure.title, c.fixed, c.fixed],
       [c.fee, amount(12), amount(0)],
@@ -68,7 +77,7 @@ describe('loan printed report: what was entered', () => {
     const { entered } = report([['Bank A', offer({ lumpSumsEncoded: '1:500', prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '3' })], ['Bank B', FIXED]]);
     assert.ok(entered !== null);
     // Both offers are worked out from their term, so the payment row is left out as well.
-    assert.deepEqual(entered.rows.map((row) => row[0]), [c.principal, c.rate, c.solveFor, c.term, c.rateStructure.title, c.fee, c.lumps, c.penaltyPct, c.penaltyUntil]);
+    assert.deepEqual(entered.rows.map((row) => row[0]), [c.principal, c.rate, c.solveFor, c.termInMonths, c.rateStructure.title, c.fee, c.lumps, c.penaltyPct, c.penaltyUntil]);
     assert.deepEqual(entered.rows.slice(5), [
       [c.fee, amount(0), amount(12)],
       [c.lumps, 'Month 1: 500.00', null],

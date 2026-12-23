@@ -35,11 +35,15 @@ export function netWorthReport(e: Omit<NetWorthExport, 'date' | 'page'> & { answ
   const converted = e.showAmounts && gap !== 'all' && !isSingleCurrency(result, functionalCurrency) && result.hasRates !== 'none';
   // With no rates at all there is no share to explain or draw: the table says so in words (#887).
   const unknown = sharesUnknown(result, functionalCurrency);
-  const meaning = [x.meaning, ...(gap || unknown ? [] : [x.meaningShares]), ...(converted ? [x.meaningRates] : [])].join(' ');
+  // Shares are stated only where there are any: not for one currency alone, a
+  // subtotal, unknown shares, or a net worth of zero or less.
+  const shares = !isSingleCurrency(result, functionalCurrency) && !gap && !unknown && !result.noShares;
+  const meaning = [x.meaning, ...(shares ? [x.meaningShares] : []), ...(converted ? [x.meaningRates] : [])].join(' ');
 
-  // Nothing entered yet: the answer says so, and there is nothing to tabulate.
+  // Nothing entered yet: the answer says so, and there is nothing to tabulate,
+  // no share to explain and no amount that was converted.
   if (result.positions.length === 0) {
-    return { tool: x.tool, currency: functionalCurrency, answer, meaning, entered: null, chart: null, tables: [], assumptions: [] };
+    return { tool: x.tool, currency: functionalCurrency, answer, meaning: x.meaning, entered: null, chart: null, tables: [], assumptions: [] };
   }
 
   return {
@@ -51,6 +55,8 @@ export function netWorthReport(e: Omit<NetWorthExport, 'date' | 'page'> & { answ
     // No bars of a subtotal: they would be read as shares of the whole (#795).
     chart: !isSingleCurrency(result, functionalCurrency) && !gap && !unknown && bars.length > 0 ? { kind: 'bars', title: island.chart.heading, bars } : null,
     tables: [tableOf(byCurrency, { caption: x.sheets.byCurrency, stack: true }), ...(rates ? [rates] : [])],
-    assumptions: [...(rates ? [x.ratesText] : []), island.results.disclaimer],
+    // Where the rates come from, when their table prints; what the shares do
+    // not account for, when shares are stated. One currency alone assumes neither.
+    assumptions: [...(rates ? [x.ratesText] : []), ...(shares ? [island.results.disclaimer] : [])],
   };
 }

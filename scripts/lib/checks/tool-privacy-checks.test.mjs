@@ -71,6 +71,14 @@ describe('tool privacy checks: every box gets a value the check knows', () => {
     }
   });
 
+  it('types both parts of the term and of an extra payment in every loan offer', () => {
+    const fields = boxes['loan-comparison'].filter(box => box.all);
+    for (const [suffix, expected] of [['years', '17'], ['term', '347'], ['month', '23'], ['amount', checks.AMOUNTS[4]]]) {
+      assert.equal(fields.find(field => field.selector.endsWith('id$="-' + suffix + '"]'))?.value, expected);
+    }
+    assert.deepEqual(checks.shortInBody('termMonths=551'), ['551']);
+  });
+
   for (const value of ['4.37', '47', '347']) {
     it(`finds ${value} in an event`, () => {
       const { problems } = judge([...cleanEvents(), ev('free_loan_comparison_x', { sent: Number(value) })]);

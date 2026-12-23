@@ -70,8 +70,8 @@ export function checkOf(pairs: readonly Pair[]): string {
  * `state` (a tool's encoded state, possibly empty) inside the envelope. The
  * state itself is not rewritten. `format` is a plain token such as "2".
  */
-export function sealState(state: string, format: string): string {
-  const body = [`${FORMAT_KEY}=${format}`, ...(state === '' ? [] : [state])].join('&');
+export function sealState(state: string, format: string, formatKey: 'f' | 'v' = FORMAT_KEY): string {
+  const body = [`${formatKey}=${format}`, ...(state === '' ? [] : [state])].join('&');
   return `${body}&${CHECK_KEY}=${checkOf(pairsOf(body))}`;
 }
 
@@ -84,18 +84,29 @@ export function sealState(state: string, format: string): string {
  *     there twice or not the check of the rest, or any other key is there
  *     twice. Nothing of such a link is to be used.
  */
-export function openState(state: string, format: string): 'plain' | 'whole' | 'damaged' {
+export function openState(state: string, format: string, formatKey: 'f' | 'v' = FORMAT_KEY): 'plain' | 'whole' | 'damaged' {
   const pairs = pairsOf(state);
   const keys = pairs.map(([key]) => key);
-  if (!keys.includes(FORMAT_KEY)) return 'plain';
+  if (!keys.includes(formatKey)) return 'plain';
   const first = pairs[0];
   const last = pairs[pairs.length - 1];
   const whole =
-    first[0] === FORMAT_KEY &&
+    first[0] === formatKey &&
     first[1] === format &&
     last[0] === CHECK_KEY &&
     new Set(keys).size === keys.length &&
     // Every pair but the check: with `z` last and no key twice, that is every pair before it.
     last[1] === checkOf(pairs.slice(0, -1));
   return whole ? 'whole' : 'damaged';
+}
+
+/** The three scenario tools already use f for an input. An untouched page
+ * still needs no fragment. The language switch carries the local form as
+ * before, including drafts. Only completed share links get a check. */
+export function checkedScenario(state: string): string {
+  return state ? sealState(state, '1', 'v') : '';
+}
+
+export function damagedScenario(state: string): boolean {
+  return openState(state, '1', 'v') === 'damaged';
 }

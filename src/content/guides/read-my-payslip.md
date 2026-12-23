@@ -53,7 +53,7 @@ visual:
 stopHere: "You have compared the figures, grouped the deductions you can identify, and noted any difference or line you still want explained."
 template:
   title: "My payslip, line by line"
-  columns: ["Line on the payslip", "Amount", "Kind: tax, public scheme, my saving, other", "My question"]
+  columns: ["Payslip item", "Amount", "Kind: tax, public scheme, my saving, other", "My question"]
   rows: 8
 leftToYou: "What to do about a line you question, and which pay figure to use for a plan, is your decision. It usually depends on:"
 dependsOn:

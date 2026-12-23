@@ -194,7 +194,8 @@ const webPageSchema = {
   }
 
   .plog-container {
-    max-width: 640px;
+    /* Text only: the column is the measure. */
+    max-inline-size: var(--measure);
     width: 100%;
     /* Event names and paths (free_multi_currency_net_worth_shared_view_opened)
        have no break points; let them wrap so a phone never scrolls sideways. */
@@ -241,7 +242,7 @@ const webPageSchema = {
   .plog-intro {
     font-size: var(--text-base);
     color: var(--color-text-primary);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 
@@ -250,7 +251,7 @@ const webPageSchema = {
   .plog-note {
     font-size: var(--text-base);
     color: var(--color-deep-blue);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
     padding: var(--space-2) var(--space-3);
     background: var(--color-border-light);
@@ -395,7 +396,7 @@ const webPageSchema = {
   }
 
   .plog-summary {
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     color: var(--color-text-primary);
     line-height: 1.6;
     margin: 0;
@@ -406,7 +407,7 @@ const webPageSchema = {
     margin: var(--space-2) 0 0;
     padding-left: var(--space-6);
     list-style: disc;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: 1.6;
   }

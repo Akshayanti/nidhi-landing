@@ -16,6 +16,7 @@ lines, and its tests are the test files beside it or importing it.
 | `check-dist.mjs` | Checks the built site in dist/ (#361): canonical and hreflang links, the sitemap, internal links, leftover template text and the feeds. | `npm run check:dist`, workflow "PR Checks" | none |
 | `check-gs-versions.mjs` | Compares each deployed Apps Script with main (#443): asks its health action for the VERSION it runs and checks it against the hash of the file here. | workflow "Apps Script versions" | `gs-version.test.mjs` |
 | `check-mutation-deps.mjs` | Checks the static dependency analysis of the mutation cache against what the tests really do (#891, condition 1: static analysis and run-time tracing together). | workflow "Free tools suite" | `lib/checks/mutation-fingerprint.test.mjs`, `lib/checks/mutation-trace.test.mjs` |
+| `check-worksheet-pdfs.mjs` | Prints each published how-to worksheet in Chrome and Firefox and checks the actual PDFs. | workflow "PR Checks" | none |
 | `deploy-trigger.gs` | Nidhi daily deploy trigger: Google Apps Script (no Web App). | pasted into Google Apps Script | `deploy-trigger.test.mjs` |
 | `fetch-inflation-monthly.mjs` | Refreshes a monthly consumer price index the inflation calculator joins to a country's yearly history. | workflow "Inflation data refresh" | `fetch-inflation-monthly.test.mjs` |
 | `fetch-inflation.mjs` | Refreshes the inflation calculator's history: World Bank indicator FP.CPI.TOTL.ZG (consumer price inflation, annual %) for every country. | workflow "Inflation data refresh" | `fetch-inflation.test.mjs` |

@@ -2,6 +2,7 @@ import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, u
 import { CURRENCIES } from '../utils/shared/money.ts';
 import {
   aggregate,
+  anyConverted,
   decodeCsv,
   getCurrencyLabel,
   isSingleCurrency,
@@ -425,6 +426,11 @@ export default function MultiCurrencyNetWorth({
     afterDraw(() => focusRow(index));
   };
 
+  // A file can finish loading after the reader has started a new row.
+  const filledRows = rows.filter((r) => r.name.trim() !== '' || r.value.trim() !== '').length;
+  const hasDraft = useRef(false);
+  useLayoutEffect(() => { hasDraft.current = filledRows > 0; }, [filledRows]);
+
   // ---- CSV upload ----
 
   const handleCsvFile = useCallback(
@@ -464,7 +470,7 @@ export default function MultiCurrencyNetWorth({
           });
         }
         if (parsed.length > 0) {
-          if (rows.some((r) => r.value.trim() !== '')) {
+          if (hasDraft.current) {
             // Existing data: confirm before overwriting.
             setCsvConfirmPending(parsed);
           } else {
@@ -474,7 +480,7 @@ export default function MultiCurrencyNetWorth({
       };
       reader.readAsArrayBuffer(file);
     },
-    [rows, strings.row.asset, strings.row.liability],
+    [strings.row.asset, strings.row.liability],
   );
 
   const applyCsvRows = useCallback((newRows: AssetRow[]) => {
@@ -893,7 +899,7 @@ export default function MultiCurrencyNetWorth({
         {/* CSV confirm dialog */}
         {csvConfirmPending && (
           <CSVConfirmDialog
-            currentCount={filledCount}
+            currentCount={filledRows}
             pendingCount={csvConfirmPending.length}
             strings={strings}
             onConfirm={confirmCsvOverwrite}
@@ -1004,19 +1010,6 @@ export default function MultiCurrencyNetWorth({
           />
         }
       />
-
-      {/* ---- Disclaimer ---- */}
-      {/*
-        The disclaimer mirrors the global template defined in the app
-        repo's docs/strategy/regulatory-advisory-classification.md, scoped
-        to what this calculator can and can't tell you. The deliberate
-        callouts are: (a) reference rates differ from retail rates;
-        (b) future spending plans / tax residency / hedging are not modelled;
-        (c) consult a licensed advisor for personalized advice.
-      */}
-      <p className="mcnw-disclaimer">
-        {strings.results.disclaimer}
-      </p>
 
       {!withheld && !pendingRates && <PrintedReport
         strings={strings}
@@ -1387,7 +1380,7 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
                   // The spending currency's own rate is 1: what is not known is its share (#922).
                   !pendingRates && <> · <span className="mcnw-riskHidden">{pos.isFunctional ? strings.results.shareUnknown : strings.results.rateUnavailable}</span></>
                 ) : gap === 'all' ? null : hidePct || partial ? (
-                  <> · <span className="mcnw-riskHidden">{strings.results.hidden}</span></>
+                  <> · <span className="mcnw-riskHidden">{hidePct ? strings.results.hidden : strings.results.shareUnavailable}</span></>
                 ) : (
                   // Exposure, named as what it is: with a debt in another currency it can pass 100%.
                   pos.pctOfTotal !== 0 && !noShares && <> · {Math.abs(pos.pctOfTotal) > 999 ? strings.results.overOfNetWorth : format(strings.results.ofNetWorth, { pct: formatPercent(pos.pctOfTotal, functionalCurrency).replace('-', '\u2212') })}</>
@@ -1413,6 +1406,16 @@ function ResultsPanel({ withheld = null, result, functionalCurrency, pendingRate
           </div>
         ))}
       </div>
+      {/* The last line of the results, and only when an amount was converted:
+          (a) reference rates differ from the rates a bank or broker gives;
+          (b) the shares say where net worth sits today, and do not account
+          for plans, tax residency or how much risk suits the reader. (b) is
+          said only beside a share or a band: not over a subtotal, nor when
+          net worth is zero or less. A view that hides the percentages still
+          shows the bands, so it keeps (b). */}
+      {anyConverted(result) && (
+        <p className="mcnw-disclaimer">{[strings.results.ratesNote, ...(!gap && !noShares ? [strings.results.disclaimer] : [])].join(' ')}</p>
+      )}
       </Withheld>
     </section>
   );

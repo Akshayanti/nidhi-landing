@@ -82,7 +82,15 @@ function measure(CHECK_FILL) {
   // A currency symbol against a figure, on either side.
   const RAW = /\p{Sc}[\u00a0\u202f]?\d[\d.,'\u00a0\u202f]*|\d[\d.,'\u00a0\u202f]*[\u00a0\u202f]?(?:\p{Sc}|K\u010d)/u;
   const vw = document.documentElement.clientWidth;
-  const out = { scroll: 0, culprits: [], spill: [], cut: [], overlap: [], split: [], amount: [], chart: [], forcedNumbers: 0, forcedWords: 0, forcedSamples: [] };
+  const out = { scroll: 0, culprits: [], spill: [], cut: [], overlap: [], split: [], amount: [], chart: [], surface: [], forcedNumbers: 0, forcedWords: 0, forcedSamples: [] };
+  // Compare rendered colours, including inherited text and backgrounds on
+  // ancestors, so both themes and custom property aliases are covered (#1021).
+  const probe = document.createElement('span');
+  probe.style.cssText = 'color: var(--color-danger-ink); background: var(--color-border-light)';
+  document.body.append(probe);
+  const danger = getComputedStyle(probe).color;
+  const second = getComputedStyle(probe).backgroundColor;
+  probe.remove();
   const name = (el) => {
     const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
     return el.tagName.toLowerCase() + cls;
@@ -203,6 +211,14 @@ function measure(CHECK_FILL) {
     const rects = all.filter((r) => inView(el, r));
     if (!rects.length) continue;
     pieces.push({ n, el, rects });
+    if (getComputedStyle(el).color === danger) {
+      for (let parent = el; parent; parent = parent.parentElement) {
+        const bg = getComputedStyle(parent).backgroundColor;
+        if (bg === 'rgba(0, 0, 0, 0)') continue;
+        if (bg === second) out.surface.push(name(el) + ' on ' + name(parent));
+        break;
+      }
+    }
 
     // Spill: the text reaches past the nearest box with an edge of its own.
     let box = el;
@@ -575,7 +591,7 @@ const run = async (size) => {
             if (state.startsWith('undo') && await page.$('.tool-undo')) await settleOnUndo(page, `${path} ${width}px ${size}% [${state}]`);
             const m = await page.evaluate(measure, !noFonts);
             taken.push({ tool, locale, width, size, state, ...m });
-            const bad = m.scroll || m.spill.length || m.cut.length || m.overlap.length || m.split.length || m.amount.length || m.chart.length;
+            const bad = m.scroll || m.spill.length || m.cut.length || m.overlap.length || m.split.length || m.amount.length || m.chart.length || m.surface.length;
             if (shots && bad) await page.screenshot({ path: join(shots, `${tool.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}-${locale}-${width}-${size}-${state.replace(/\s+/g, '-')}.png`), fullPage: true });
           }
           results.push(...taken);
@@ -605,6 +621,7 @@ for (const r of results) {
   if (r.overlap.length) lines.push(`OVERLAP ${r.overlap.join('; ')}`);
   if (r.split.length) lines.push(`SPLIT ${r.split.join('; ')}`);
   if (r.amount.length) lines.push(`AMOUNT ${r.amount.join('; ')}`);
+  if (r.surface.length) lines.push('ERROR COLOUR ON SECOND SURFACE ' + r.surface.join(', '));
   if (r.chart.length) lines.push(`CHART ${r.chart.join('; ')}`);
   if (!lines.length) continue;
   failing += 1;

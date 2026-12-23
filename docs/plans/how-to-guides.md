@@ -62,7 +62,7 @@ Designed by the council on Nov 10, 2026 (three stages, unanimous), after the own
 
 **Live now**
 - A "Search the guides" box at the top of `/how-to/` in every language: guides only, in the page's memory (no field name, no form action, nothing in the address, nothing sent). Each language adds its own everyday phrases for the guides (`src/i18n/strings/howToAliases.ts`, council-reviewed; coverage reviewed at about 25 guides). The search keeps letters of any script, and drops common filler words in all five languages. With no guide match, up to three "Lessons that may help".
-- "Common questions" under the box (`COMMON_GUIDES` in `src/utils/guides.ts`), and links to each group.
+- Under the search box, “Browse by topic” lists every group with published guides. Each link shows the live guide count and jumps to that group on the same page. Clearing the search brings back the list.
 - "Related questions" on every guide: two or three chosen by hand in the guide's `related` field (any group; the build fails on an unknown slug or the guide itself). It replaced the old automatic "Other short guides".
 
 **Built and switched off** (`src/utils/guideLayers.ts`, three flags, all false)

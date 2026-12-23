@@ -24,7 +24,7 @@ const PARTS = {
   tools: {
     sheet: 'styles/tools.css',
     files: [
-      /^components\/(LoanCompare|MultiCurrencyNetWorth|MonteCarloSimulator|InflationCalculator|InvestOrPayOff|ToolExport|toolShared|LocaleNumberInput|ChartAmounts)\.tsx$/,
+      /^components\/(LoanCompare|LoanFields|MultiCurrencyNetWorth|MonteCarloSimulator|InflationCalculator|InvestOrPayOff|ToolExport|toolShared|LocaleNumberInput|ChartAmounts)\.tsx$/,
       /^components\/chart\//,
       /^components\/pages\/(LoanComparison|MultiCurrencyNetWorth|MonteCarlo|InflationCalculator|InvestOrPayOff)Page\.astro$/,
       /^components\/ToolPageShell\.astro$/,

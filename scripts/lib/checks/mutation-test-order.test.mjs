@@ -63,10 +63,12 @@ describe('the order of a mutation run’s test files', () => {
 
   it('is what stryker.config.mjs lists: no whole-tool test before a cheaper one, every tool’s component known', async () => {
     process.env.STRYKER_SCOPE ??= 'inflation';
-    const { default: config, SCOPES } = await import('../../../stryker.config.mjs');
-    const tools = Object.entries(SCOPES).filter(([scope]) => scope !== 'shared')
-      .flatMap(([, patterns]) => patterns.filter((p) => p.startsWith('src/components/')).map((p) => p.split('/').pop().replace(/\.tsx$/, '')));
-    assert.equal(tools.length, 5);
+    const { default: config, SCOPES, WHOLE_TOOLS: tools, scopeFiles } = await import('../../../stryker.config.mjs');
+    assert.deepEqual([...tools].sort(), ['InflationCalculator', 'InvestOrPayOff', 'LoanCompare', 'MonteCarloSimulator', 'MultiCurrencyNetWorth']);
+    assert.equal(tools.length, Object.keys(SCOPES).filter(scope => scope !== 'shared').length);
+    assert.ok(scopeFiles('loan').includes('src/components/LoanFields.tsx'));
+    assert.equal(testCost('src/components/LoanFields.dom.test.tsx', tools), 1);
+    assert.equal(testCost('src/components/LoanCompare.dom.test.tsx', tools), 3);
     const costs = config.tap.testFiles.map((f) => testCost(f, tools));
     assert.deepEqual(costs, [...costs].sort((a, b) => a - b));
     assert.ok(costs.includes(0) && costs.includes(1) && costs.includes(2));

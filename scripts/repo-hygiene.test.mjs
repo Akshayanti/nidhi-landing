@@ -161,6 +161,15 @@ describe('the required checks run on every pull request, in one workflow, in ord
     for (const name of REQUIRED) assert.equal(names.filter((n) => n === name).length, 1, name);
   });
 
+  it('checks worksheet PDFs against the build before a PR can merge', () => {
+    const build = job('build');
+    const steps = build.split(/^      - name: /m);
+    const check = steps.findIndex(step => step.includes('run: node scripts/check-worksheet-pdfs.mjs\n'));
+    const compile = steps.findIndex(step => step.includes('run: npm run build\n'));
+    assert.ok(compile > 0 && check > compile);
+    assert.doesNotMatch(steps[check], /if:|continue-on-error/);
+  });
+
   it('is the only workflow a pull request starts, with no branch or path selection', () => {
     for (const name of readdirSync(join(ROOT, '.github/workflows')).filter((n) => /\.ya?ml$/.test(n))) {
       const triggers = triggersOf(read(join('.github/workflows', name)));
@@ -729,8 +738,17 @@ describe('a sign-up form whose script has not run does not put the email into th
   const emailForms = components.flatMap(([name, source]) =>
     [...source.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/g)].filter((m) => /type="email"/.test(m[0])).map((m) => [name, m[0], source]));
 
-  it('finds the waitlist form and both newsletter forms', () => {
-    assert.deepEqual(emailForms.map(([name]) => name).sort(), ['SubscribeSection.astro', 'SubscribeSection.astro', 'WaitlistSection.astro']);
+  it('finds the waitlist form and the shared newsletter form', () => {
+    assert.deepEqual(emailForms.map(([name]) => name).sort(), ['SubscribeSection.astro', 'WaitlistSection.astro']);
+  });
+
+  it('the Learning path and each lesson use the same newsletter form once', () => {
+    for (const layout of ['BlogIndex', 'BlogPost']) {
+      const source = read('src/layouts/' + layout + '.astro');
+      assert.equal(source.match(/<SubscribeSection\b/g)?.length, 1, layout);
+      assert.doesNotMatch(source, /<SubscribeSection[^>]*\bvariant=/, layout);
+    }
+    assert.match(read('src/layouts/BlogIndex.astro'), /<SubscribeSection[^>]*locale=\{locale\}/);
   });
 
   it('each one posts, and its component says that signing up needs JavaScript', () => {
@@ -739,7 +757,7 @@ describe('a sign-up form whose script has not run does not put the email into th
       assert.match(source, /<noscript><p [^>]*>\{(t|waitlist)\.noScript\}<\/p><\/noscript>/, name);
     }
     const subscribe = components.find(([name]) => name === 'SubscribeSection.astro')[1];
-    assert.equal(subscribe.match(/<noscript>/g).length, 2, 'one line for each variant of the newsletter form');
+    assert.equal(subscribe.match(/<noscript>/g).length, 1, 'one fallback for the shared newsletter form');
   });
 });
 

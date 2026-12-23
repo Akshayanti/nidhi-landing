@@ -7,7 +7,7 @@ import { draw, none, t } from '../../test/monteCarloParts.results.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { useState } from 'react';
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NumberField } from './MonteCarloSimulator.tsx';
 
@@ -92,12 +92,18 @@ describe('a number box', () => {
     assert.equal(box().getAttribute('aria-describedby'), 'f-hint');
   });
 
-  it('a value that arrived unreadable says so, until something is typed: then it names the range', async () => {
+  it('a value that arrived unreadable says so, then names the range after a pause in typing', (ctx) => {
+    ctx.mock.timers.enable({ apis: ['setTimeout'] });
     draw(<Held start="NaN" invalid={(v) => v === 'NaN' || Number(v) > 10} />);
     assert.deepEqual(describedBy(), [`Error: ${t.export.fieldUnreadable}`]);
-    const user = userEvent.setup({ delay: null });
-    // Letters typed here are not a number either, but they did not arrive: the range is what helps.
-    await user.type(box(), 'x');
+    // Use a focused input event so the fake clock controls only the validation pause.
+    act(() => box().focus());
+    fireEvent.input(box(), { target: { value: 'x' } });
+    act(() => { ctx.mock.timers.tick(599); });
+    assert.equal(box().hasAttribute('aria-invalid'), false);
+    assert.equal(box().hasAttribute('aria-describedby'), false);
+    act(() => { ctx.mock.timers.tick(1); });
+    assert.equal(box().getAttribute('aria-invalid'), 'true');
     assert.deepEqual(describedBy(), [`Error: ${RANGE}`]);
   });
 
@@ -111,6 +117,9 @@ describe('a number box', () => {
     assert.deepEqual(describedBy(), [`Error: ${t.export.fieldUnreadable}`]);
     const user = userEvent.setup({ delay: null });
     await user.type(box(), '9');
+    none('.ifc-error');
+    await user.tab();
+    assert.equal(box().getAttribute('aria-invalid'), 'true');
     assert.deepEqual(describedBy(), [`Error: ${t.export.fieldUnreadable}`]);
   });
 });

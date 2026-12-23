@@ -84,14 +84,14 @@ export const monteCarloEn = {
       freeTools: 'Free tools',
       this: 'Monte Carlo simulator',
     },
-    title: 'Monte Carlo simulator: the spread, not the single line',
+    title: 'Monte Carlo simulator. How might your savings change over time?',
     /**
      * Three parts, because phones show the first and the last and hide the
      * middle (`toolp-wideOnly`): what the tool does, and that nothing leaves the
      * browser. The spaces at the ends of the outer two are the markup's.
      */
     lead: {
-      before: 'Play your savings forward thousands of times',
+      before: 'Simulate thousands of possible outcomes for your savings',
       wide: ' with returns drawn from the long-run record of world markets. See a low, median and high outcome, and how often the money lasts once you live off it',
       after: '. Everything runs in your browser; nothing you type is sent anywhere.',
     },
@@ -109,7 +109,7 @@ export const monteCarloEn = {
         },
         steady: {
           lead: 'Steady saving and spending.',
-          rest: ' Real lives have a career break, a house, tuition, an inheritance. Each changes the result, sometimes more than markets do.',
+          rest: ' A career break, a house, tuition or an inheritance changes the result, sometimes more than markets do.',
         },
         taxes: {
           lead: 'No taxes, and simple fees.',
@@ -124,7 +124,7 @@ export const monteCarloEn = {
     },
     /** Above the planner waitlist box: why the planner matters for this tool. */
     useCases: [
-      "Seeing how wide the range is for a savings plan, rather than a single line.",
+      "Seeing the range of outcomes for a savings plan.",
       "Testing how long savings might last once you start living off them.",
       "Comparing a cautious and an optimistic return setting for the same plan.",
     ],
@@ -144,7 +144,7 @@ export const monteCarloEn = {
         flows:
           'Your monthly saving goes in at the start of each month. If you switch on withdrawals, a twelfth of the yearly amount comes out each month after the saving years end. A path that hits zero stays at zero.',
         runs:
-          'This repeats as many times as you choose, {defaultPaths} by default. The chart shows where the paths fall each year: the shaded bands hold the middle 8 in 10 and the middle half of them.',
+          'You choose how many paths to run ({defaultPaths} by default). Each year, the chart’s shaded bands show the middle 8 in 10 paths and the middle half.',
         deterministic:
           'The same inputs always give the same result, so a shared link shows exactly what you saw.',
       },
@@ -170,15 +170,15 @@ export const monteCarloEn = {
       items: [
         {
           q: 'What is a Monte Carlo simulation?',
-          a: 'Instead of assuming one fixed return every year, it plays your plan forward thousands of times ({defaultPaths} by default), each time with a different random sequence of good and bad years. The result is a spread: what a low, a median and a high outcome might look like. It shows how much the outcome can vary, which a single line hides.',
+          a: 'Instead of assuming one fixed return every year, it plays your plan forward thousands of times ({defaultPaths} by default), each time with a different random sequence of good and bad years. The low, median and high outcomes show the spread a single line hides.',
         },
         {
           q: 'Where do the return assumptions come from?',
-          a: 'From the long-run record of world stock and bond markets, 1900 to 2025, compiled by Dimson, Marsh and Staunton and reprinted in Exponential Wealth (CFA Institute Research Foundation, 2026). After inflation, world equities averaged {stocksMean} a year with a standard deviation of {stocksSd}, and world bonds {bondsMean} with {bondsSd}. The “{historical}” setting draws yearly returns from a distribution with those averages and swings. “{cautious}” and “{optimistic}” keep the same swings but set the compound yearly return to a cautious and an optimistic rate either side of that record\'s compound return (about 5.3% a year for stocks and 1.7% for bonds): stocks 4% or 6% a year after inflation, bonds 1% or 3%. No historical series is copied into the tool.',
+          a: 'From the long-run record of world stock and bond markets, 1900 to 2025, compiled by Dimson, Marsh and Staunton and reprinted in Exponential Wealth (CFA Institute Research Foundation, 2026). After inflation, world equities averaged {stocksMean} a year with a standard deviation of {stocksSd}, and world bonds {bondsMean} with {bondsSd}. The “{historical}” setting draws yearly returns from a distribution with those averages and swings. “{cautious}” and “{optimistic}” keep the same swings but set the compound yearly return either side of that record\'s compound return (about 5.3% a year for stocks and 1.7% for bonds): stocks 4% or 6% a year after inflation, bonds 1% or 3%. No historical series is copied into the tool.',
         },
         {
           q: 'How many paths should I run?',
-          a: '{defaultPaths} is plenty: going up to {maxPaths} usually moves the low, median and high figures by a few percent at most, and takes noticeably longer, especially on a phone. Fewer paths show how far a small sample can drift: with {minPaths}, the figures can be several percent away from what thousands of paths give.',
+          a: '{defaultPaths} is plenty. Going up to {maxPaths} usually moves the low, median and high figures by a few percent at most, and takes noticeably longer, especially on a phone. With {minPaths}, the figures can be several percent away from what thousands of paths give.',
         },
         {
           q: 'How are fees handled?',
@@ -194,7 +194,7 @@ export const monteCarloEn = {
         },
         {
           q: 'Why does the single line sit above most paths?',
-          a: 'Volatility costs compounding: a 20% loss needs a 25% gain to get back to where you were. So a plan that averages a given return with ups and downs usually ends below the same plan with that return every year. The single line is that second plan: the average return every year, with no ups and downs. More than half the paths usually end below it.',
+          a: 'Volatility costs compounding: a 20% loss needs a 25% gain to get back to where you were. So a plan that averages a given return with ups and downs usually ends below the same plan with that return every year. The single line is that second plan. More than half the paths usually end below it.',
         },
         {
           q: 'Is my data sent anywhere?',
@@ -506,9 +506,9 @@ export const monteCarloHi: typeof monteCarloEn = {
       freeTools: 'मुफ़्त टूल',
       this: 'मोंटे कार्लो सिम्युलेटर',
     },
-    title: 'मोंटे कार्लो सिम्युलेटर: एक सीधी लकीर नहीं, पूरा फैलाव',
+    title: 'मोंटे कार्लो सिम्युलेटर। समय के साथ आपकी बचत कैसे बदल सकती है?',
     lead: {
-      before: 'अपनी बचत को हज़ारों बार आगे चलाकर देखें',
+      before: 'अपनी बचत के हज़ारों संभावित नतीजों का सिम्युलेशन करें',
       wide: ', हर बार दुनिया के बाज़ारों के लंबे रिकॉर्ड से लिए गए रिटर्न के साथ। कम, बीच का और ज़्यादा वाला नतीजा देखें, और यह भी कि उस पैसे से गुज़ारा करने पर वह कितनी बार टिकता है',
       after: '। सब कुछ आपके ब्राउज़र में चलता है; आपका टाइप किया कुछ भी कहीं नहीं भेजा जाता।',
     },
@@ -521,7 +521,7 @@ export const monteCarloHi: typeof monteCarloEn = {
         },
         steady: {
           lead: 'बचत और खर्च, हर साल एक बराबर।',
-          rest: ' असली ज़िंदगी में करियर में ब्रेक, घर, पढ़ाई का खर्च, विरासत: सब आते हैं। हर एक नतीजा बदल देता है, कभी-कभी बाज़ारों से भी ज़्यादा।',
+          rest: ' करियर में ब्रेक, घर, पढ़ाई की फ़ीस या विरासत से नतीजा बदल जाता है, कभी-कभी बाज़ारों से भी ज़्यादा।',
         },
         taxes: {
           lead: 'कर शामिल नहीं, और शुल्क सरल।',
@@ -535,7 +535,7 @@ export const monteCarloHi: typeof monteCarloEn = {
       more: 'हर एक क्यों मायने रखता है',
     },
     useCases: [
-      "किसी बचत योजना के नतीजे कितने अलग-अलग हो सकते हैं, यह एक रेखा की जगह पूरी रेंज में देखना।",
+      "किसी बचत योजना के नतीजों का दायरा देखना।",
       "यह परखना कि बचत पर गुज़ारा शुरू करने के बाद वह कितने समय चल सकती है।",
       "एक ही योजना के लिए सतर्क और आशावादी रिटर्न सेटिंग की तुलना करना।",
     ],
@@ -554,7 +554,7 @@ export const monteCarloHi: typeof monteCarloEn = {
         flows:
           'आपकी मासिक बचत हर महीने की शुरुआत में जमा होती है। निकासी चालू करें, तो बचत के साल ख़त्म होने के बाद हर महीने सालाना रकम का बारहवाँ हिस्सा निकलता है। जो रास्ता शून्य पर पहुँच जाए, वह शून्य पर ही रहता है।',
         runs:
-          'यह उतनी बार दोहराया जाता है जितनी बार आप चुनें, पहले से तय {defaultPaths} बार। चार्ट दिखाता है कि हर साल रास्ते कहाँ पड़ते हैं: छायादार पट्टियों में बीच वाले 10 में से 8 रास्ते हैं, और बीच के आधे रास्ते।',
+          'कितने रास्ते चलाने हैं, यह आपकी पसंद है (पहले से तय: {defaultPaths})। हर साल के लिए चार्ट की छायादार पट्टियाँ बीच के 10 में से 8 रास्ते और बीच के आधे रास्ते दिखाती हैं।',
         deterministic:
           'एक ही इनपुट से हमेशा एक ही नतीजा आता है, इसलिए शेयर किया हुआ लिंक ठीक वही दिखाता है जो आपने देखा था।',
       },
@@ -569,15 +569,15 @@ export const monteCarloHi: typeof monteCarloEn = {
       items: [
         {
           q: 'मोंटे कार्लो सिम्युलेशन क्या है?',
-          a: 'हर साल एक तय रिटर्न मानने के बजाय यह आपकी योजना को हज़ारों बार आगे चलाता है ({defaultPaths} बार, पहले से तय), हर बार अच्छे और बुरे सालों का एक अलग क्रम लेकर। नतीजा एक फैलाव है: कम, बीच का और ज़्यादा वाला नतीजा कैसा हो सकता है। यह दिखाता है कि नतीजा कितना बदल सकता है, जो एक सीधी लकीर छिपा देती है।',
+          a: 'हर साल एक ही तय रिटर्न मानने के बजाय यह आपकी योजना को हज़ारों बार आगे चलाता है (पहले से तय {defaultPaths} बार), हर बार अच्छे और बुरे सालों के अलग बेतरतीब क्रम के साथ। कम, बीच का और ज़्यादा वाला नतीजा वह फैलाव दिखाते हैं जो एक अकेली लकीर छिपा देती है।',
         },
         {
           q: 'रिटर्न की मान्यताएँ कहाँ से आती हैं?',
-          a: 'दुनिया के शेयर और बॉन्ड बाज़ारों के 1900 से 2025 तक के लंबे रिकॉर्ड से, जिसे Dimson, Marsh और Staunton ने संकलित किया और जो Exponential Wealth (CFA Institute Research Foundation, 2026) में दोबारा छपा। महँगाई के बाद दुनिया के शेयरों ने औसतन सालाना {stocksMean} दिया, मानक विचलन {stocksSd}, और दुनिया के बॉन्ड ने {bondsMean}, मानक विचलन {bondsSd}। “{historical}” सेटिंग उन्हीं औसतों और उतार-चढ़ावों वाले वितरण से हर साल का रिटर्न निकालती है। “{cautious}” और “{optimistic}” वही उतार-चढ़ाव रखते हैं, पर चक्रवृद्धि सालाना रिटर्न को एक सतर्क और एक आशावादी दर पर रख देते हैं, जो उसी रिकॉर्ड के चक्रवृद्धि रिटर्न (शेयरों में सालाना लगभग 5.3% और बॉन्ड में 1.7%) के दोनों ओर हैं: शेयर महँगाई के बाद सालाना 4% या 6%, बॉन्ड 1% या 3%। इस टूल में इतिहास की कोई साल-दर-साल श्रृंखला शामिल नहीं है।',
+          a: 'दुनिया के शेयर और बॉन्ड बाज़ारों के 1900 से 2025 तक के लंबे रिकॉर्ड से, जिसे Dimson, Marsh और Staunton ने संकलित किया और जो Exponential Wealth (CFA Institute Research Foundation, 2026) में दोबारा छपा। महँगाई के बाद दुनिया के शेयरों ने औसतन सालाना {stocksMean} दिया, मानक विचलन {stocksSd}, और दुनिया के बॉन्ड ने {bondsMean}, मानक विचलन {bondsSd}। “{historical}” सेटिंग उन्हीं औसतों और उतार-चढ़ावों वाले वितरण से हर साल का रिटर्न निकालती है। “{cautious}” और “{optimistic}” वही उतार-चढ़ाव रखती हैं, पर चक्रवृद्धि सालाना रिटर्न को उसी रिकॉर्ड के चक्रवृद्धि रिटर्न (शेयरों में सालाना लगभग 5.3% और बॉन्ड में 1.7%) के दोनों ओर रखती हैं: शेयर महँगाई के बाद सालाना 4% या 6%, बॉन्ड 1% या 3%। इस टूल में कोई ऐतिहासिक श्रृंखला कॉपी नहीं की गई है।',
         },
         {
           q: 'कितने रास्ते चलाने चाहिए?',
-          a: '{defaultPaths} काफ़ी हैं: {maxPaths} तक जाने पर कम, बीच के और ज़्यादा वाले आँकड़े आमतौर पर ज़्यादा से ज़्यादा कुछ प्रतिशत ही बदलते हैं, और समय काफ़ी ज़्यादा लगता है, ख़ासकर फ़ोन पर। कम रास्ते दिखाते हैं कि छोटा नमूना कितना भटक सकता है: {minPaths} रास्तों पर आँकड़े हज़ारों रास्तों से कई प्रतिशत दूर हो सकते हैं।',
+          a: '{defaultPaths} काफ़ी हैं। {maxPaths} तक जाने पर कम, बीच के और ज़्यादा वाले आँकड़े आमतौर पर अधिकतम कुछ प्रतिशत ही बदलते हैं, और समय काफ़ी ज़्यादा लगता है, ख़ासकर फ़ोन पर। {minPaths} रास्तों पर आँकड़े हज़ारों रास्तों से मिलने वाले आँकड़ों से कई प्रतिशत दूर हो सकते हैं।',
         },
         {
           q: 'शुल्क का हिसाब कैसे लगता है?',
@@ -593,7 +593,7 @@ export const monteCarloHi: typeof monteCarloEn = {
         },
         {
           q: 'एक सीधी लकीर ज़्यादातर रास्तों के ऊपर क्यों रहती है?',
-          a: 'उतार-चढ़ाव चक्रवृद्धि पर महँगा पड़ता है: 20% का नुक़सान भरपाई के लिए 25% का फ़ायदा माँगता है। इसलिए जो योजना औसतन एक तय रिटर्न देती है, उतार-चढ़ाव के साथ, वह आमतौर पर हर साल वही रिटर्न देने वाली योजना से नीचे ख़त्म होती है। सीधी लकीर वही दूसरी योजना है: हर साल औसत रिटर्न, बिना उतार-चढ़ाव के। आमतौर पर आधे से ज़्यादा रास्ते उसके नीचे ख़त्म होते हैं।',
+          a: 'उतार-चढ़ाव की वजह से चक्रवृद्धि को नुक़सान होता है: 20% के घाटे के बाद पहले वाली जगह लौटने के लिए 25% का फ़ायदा चाहिए। इसलिए उतार-चढ़ाव के साथ औसतन कोई रिटर्न देने वाली योजना आमतौर पर हर साल ठीक वही रिटर्न देने वाली योजना से नीचे ख़त्म होती है। अकेली लकीर वही दूसरी योजना है। आमतौर पर आधे से ज़्यादा रास्ते उसके नीचे ख़त्म होते हैं।',
         },
         {
           q: 'क्या मेरा डेटा कहीं भेजा जाता है?',
@@ -853,9 +853,9 @@ export const monteCarloEs: typeof monteCarloEn = {
       freeTools: 'Herramientas gratuitas',
       this: 'Simulador Monte Carlo',
     },
-    title: 'Simulador Monte Carlo: el abanico, no una sola línea',
+    title: 'Simulador Monte Carlo. ¿Cómo podrían cambiar tus ahorros con el tiempo?',
     lead: {
-      before: 'Proyecta tus ahorros hacia el futuro miles de veces',
+      before: 'Simula miles de resultados posibles para tus ahorros',
       wide: ', con rentabilidades tomadas del historial a largo plazo de los mercados mundiales. Mira un resultado bajo, la mediana y uno alto, y con qué frecuencia el dinero alcanza una vez que empiezas a vivir de él',
       after: '. Todo se ejecuta en tu navegador; nada de lo que escribes se envía a ninguna parte.',
     },
@@ -868,7 +868,7 @@ export const monteCarloEs: typeof monteCarloEn = {
         },
         steady: {
           lead: 'Ahorro y gasto constantes.',
-          rest: ' La vida real trae una pausa en la carrera, una vivienda, estudios, una herencia. Cada una cambia el resultado, a veces más que los mercados.',
+          rest: ' Una pausa en la carrera, una vivienda, unos estudios o una herencia cambian el resultado, a veces más que los mercados.',
         },
         taxes: {
           lead: 'Sin impuestos, y comisiones simplificadas.',
@@ -882,7 +882,7 @@ export const monteCarloEs: typeof monteCarloEn = {
       more: 'Por qué importa cada una',
     },
     useCases: [
-      "Ver lo amplio que es el abanico de resultados de un plan de ahorro, en lugar de una sola línea.",
+      "Ver el abanico de resultados de un plan de ahorro.",
       "Probar cuánto podrían durar los ahorros una vez que empiezas a vivir de ellos.",
       "Comparar un ajuste de rentabilidad prudente y uno optimista para el mismo plan.",
     ],
@@ -901,7 +901,7 @@ export const monteCarloEs: typeof monteCarloEn = {
         flows:
           'Tu ahorro mensual entra al principio de cada mes. Si activas los retiros, cuando terminan los años de ahorro sale cada mes una doceava parte de la cantidad anual. Una trayectoria que llega a cero se queda en cero.',
         runs:
-          'Esto se repite tantas veces como elijas, {defaultPaths} de forma predeterminada. El gráfico muestra dónde caen las trayectorias cada año: las bandas sombreadas abarcan el 80 % central y el 50 % central de las trayectorias.',
+          'Tú eliges cuántas trayectorias simular ({defaultPaths} de forma predeterminada). Cada año, las bandas sombreadas del gráfico muestran 8 de cada 10 trayectorias, las centrales, y la mitad central.',
         deterministic:
           'Los mismos datos dan siempre el mismo resultado, así que un enlace compartido muestra exactamente lo que viste.',
       },
@@ -916,15 +916,15 @@ export const monteCarloEs: typeof monteCarloEn = {
       items: [
         {
           q: '¿Qué es una simulación Monte Carlo?',
-          a: 'En lugar de suponer una única rentabilidad fija cada año, proyecta tu plan miles de veces ({defaultPaths} de forma predeterminada), cada vez con una secuencia aleatoria distinta de años buenos y malos. El resultado es un abanico: cómo podrían ser un resultado bajo, la mediana y uno alto. Muestra cuánto puede variar el resultado, algo que una sola línea oculta.',
+          a: 'En lugar de suponer una rentabilidad fija cada año, proyecta tu plan hacia el futuro miles de veces ({defaultPaths} de forma predeterminada), cada vez con una secuencia aleatoria distinta de años buenos y malos. Los resultados bajo, mediano y alto muestran la dispersión que una sola línea oculta.',
         },
         {
           q: '¿De dónde salen los supuestos de rentabilidad?',
-          a: 'Del historial a largo plazo de los mercados mundiales de acciones y bonos, de 1900 a 2025, recopilado por Dimson, Marsh y Staunton y reproducido en Exponential Wealth (CFA Institute Research Foundation, 2026). Descontada la inflación, la renta variable mundial obtuvo de media un {stocksMean} anual con una desviación estándar de {stocksSd}, y los bonos mundiales un {bondsMean} con {bondsSd}. La opción «{historical}» extrae las rentabilidades anuales de una distribución con esas medias y oscilaciones. «{cautious}» y «{optimistic}» mantienen las mismas oscilaciones, pero sitúan la rentabilidad anual compuesta en una tasa prudente y otra optimista, a uno y otro lado de la rentabilidad compuesta de ese historial (alrededor del 5,3 % anual en acciones y del 1,7 % en bonos): acciones al 4 % o al 6 % anual descontada la inflación, bonos al 1 % o al 3 %. La herramienta no copia ninguna serie histórica.',
+          a: 'Del historial a largo plazo de los mercados mundiales de acciones y bonos, de 1900 a 2025, recopilado por Dimson, Marsh y Staunton y reproducido en Exponential Wealth (CFA Institute Research Foundation, 2026). Descontada la inflación, la renta variable mundial obtuvo de media un {stocksMean} anual con una desviación estándar de {stocksSd}, y los bonos mundiales un {bondsMean} con {bondsSd}. La opción «{historical}» extrae las rentabilidades anuales de una distribución con esas medias y oscilaciones. «{cautious}» y «{optimistic}» mantienen las mismas oscilaciones, pero sitúan la rentabilidad anual compuesta a uno y otro lado de la rentabilidad compuesta de ese historial (alrededor del 5,3\u00A0% anual en acciones y del 1,7\u00A0% en bonos): acciones al 4\u00A0% o al 6\u00A0% anual descontada la inflación, bonos al 1\u00A0% o al 3\u00A0%. La herramienta no copia ninguna serie histórica.',
         },
         {
           q: '¿Cuántas trayectorias conviene simular?',
-          a: 'Con {defaultPaths} hay de sobra: subir a {maxPaths} suele cambiar las cifras baja, mediana y alta en un pequeño porcentaje como máximo, y tarda bastante más, sobre todo en un teléfono. Con menos trayectorias se ve cuánto puede desviarse una muestra pequeña: con {minPaths}, las cifras pueden variar varios por ciento respecto a las obtenidas con miles de trayectorias.',
+          a: 'Con {defaultPaths} hay de sobra. Subir hasta {maxPaths} suele mover las cifras baja, mediana y alta en un pequeño porcentaje como máximo, y tarda bastante más, sobre todo en un teléfono. Con {minPaths}, las cifras pueden alejarse varios por ciento de las que dan miles de trayectorias.',
         },
         {
           q: '¿Cómo se tienen en cuenta las comisiones?',
@@ -940,7 +940,7 @@ export const monteCarloEs: typeof monteCarloEn = {
         },
         {
           q: '¿Por qué la línea única queda por encima de la mayoría de las trayectorias?',
-          a: 'La volatilidad le resta al efecto del interés compuesto: una pérdida del 20 % necesita una ganancia del 25 % para volver al punto de partida. Por eso, un plan que obtiene de media cierta rentabilidad con altibajos suele terminar por debajo del mismo plan con esa rentabilidad todos los años. La línea única es ese segundo plan: la rentabilidad media todos los años, sin altibajos. Por lo general, más de la mitad de las trayectorias terminan por debajo de ella.',
+          a: 'La volatilidad le resta al efecto del interés compuesto: una pérdida del 20\u00A0% necesita una ganancia del 25\u00A0% para volver al punto de partida. Por eso, un plan que obtiene de media cierta rentabilidad con altibajos suele terminar por debajo del mismo plan con esa rentabilidad todos los años. La línea única es ese segundo plan. Más de la mitad de las trayectorias suelen terminar por debajo de ella.',
         },
         {
           q: '¿Se envían mis datos a algún sitio?',
@@ -1202,9 +1202,9 @@ export const monteCarloCs: typeof monteCarloEn = {
       freeTools: 'Nástroje zdarma',
       this: 'Simulátor Monte Carlo',
     },
-    title: 'Simulátor Monte Carlo: rozpětí, ne jedna čára',
+    title: 'Simulátor Monte Carlo. Jak se mohou vaše úspory časem měnit?',
     lead: {
-      before: 'Nasimulujte budoucí vývoj svých úspor v tisících variant',
+      before: 'Nasimulujte tisíce možných výsledků svých úspor',
       wide: ' s výnosy vybíranými z dlouhodobé historie světových trhů. Uvidíte nízký, mediánový a vysoký výsledek a jak často peníze vydrží, až z nich budete žít',
       after: '. Vše běží ve vašem prohlížeči; nic, co zadáte, se nikam neposílá.',
     },
@@ -1217,7 +1217,7 @@ export const monteCarloCs: typeof monteCarloEn = {
         },
         steady: {
           lead: 'Stálé spoření a utrácení.',
-          rest: ' Ve skutečném životě přichází přestávka v kariéře, dům, školné nebo dědictví. Každá taková věc výsledek změní, někdy víc než trhy.',
+          rest: ' Přestávka v\u00A0kariéře, dům, školné nebo dědictví výsledek změní, někdy víc než trhy.',
         },
         taxes: {
           lead: 'Žádné daně a jednoduché poplatky.',
@@ -1231,7 +1231,7 @@ export const monteCarloCs: typeof monteCarloEn = {
       more: 'Proč na každém z nich záleží',
     },
     useCases: [
-      "Vidět, jak široké je rozpětí výsledků plánu spoření, místo jedné čáry.",
+      "Zobrazení rozpětí výsledků plánu spoření.",
       "Vyzkoušet, jak dlouho by úspory mohly vydržet, až z nich začnete žít.",
       "Porovnat opatrné a optimistické nastavení výnosu pro tentýž plán.",
     ],
@@ -1250,7 +1250,7 @@ export const monteCarloCs: typeof monteCarloEn = {
         flows:
           'Měsíční vklad se přidává na začátku každého měsíce. Pokud zapnete výběry, po skončení let spoření se každý měsíc vybere dvanáctina roční částky. Trajektorie, která klesne na nulu, na nule zůstane.',
         runs:
-          'Simulace se opakuje tolikrát, kolikrát zvolíte; výchozí počet opakování je {defaultPaths}. Graf ukazuje, kde se trajektorie v jednotlivých letech nacházejí: stínované pásy zahrnují prostředních 8 z 10 trajektorií a jejich prostřední polovinu.',
+          'Počet simulovaných trajektorií si volíte (výchozí je {defaultPaths}). Stínovaná pásma v\u00A0grafu ukazují pro každý rok prostředních 8 z\u00A010 trajektorií a\u00A0prostřední polovinu.',
         deterministic:
           'Stejné vstupy vždy dají stejný výsledek, takže sdílený odkaz ukáže přesně stejný výsledek.',
       },
@@ -1265,15 +1265,15 @@ export const monteCarloCs: typeof monteCarloEn = {
       items: [
         {
           q: 'Co je simulace Monte Carlo?',
-          a: 'Místo předpokladu jednoho pevného výnosu každý rok model nasimuluje budoucí vývoj vašeho plánu v tisících variant (ve výchozím nastavení {defaultPaths}), pokaždé s jiným náhodným sledem dobrých a špatných let. Výsledkem je rozpětí: jak by mohl vypadat nízký, mediánový a vysoký výsledek. Ukazuje, jak moc se výsledek může lišit, což jedna čára skryje.',
+          a: 'Místo jednoho pevného výnosu každý rok model přehraje váš plán dopředu v\u00A0tisících variant (ve výchozím nastavení {defaultPaths}), pokaždé s\u00A0jiným náhodným sledem dobrých a\u00A0špatných let. Nízký, mediánový a\u00A0vysoký výsledek ukazují rozpětí, které jedna čára skryje.',
         },
         {
           q: 'Odkud pocházejí předpoklady výnosů?',
-          a: 'Z dlouhodobé historie světových akciových a dluhopisových trhů v letech 1900 až 2025, kterou sestavili Dimson, Marsh a Staunton a která vyšla v publikaci Exponential Wealth (CFA Institute Research Foundation, 2026). Po očištění o inflaci měly světové akcie průměrný výnos {stocksMean} ročně se směrodatnou odchylkou {stocksSd} a světové dluhopisy {bondsMean} s {bondsSd}. Nastavení „{historical}“ losuje roční výnosy z rozdělení s těmito průměry a výkyvy. „{cautious}“ a „{optimistic}“ ponechávají stejné výkyvy, ale nastavují složený roční výnos na opatrnou hodnotu pod složeným výnosem z této historie a na optimistickou nad ním (zhruba 5,3 % ročně u akcií a 1,7 % u dluhopisů): akcie 4 % nebo 6 % ročně po očištění o inflaci, dluhopisy 1 % nebo 3 %. Žádná historická řada se do nástroje nekopíruje.',
+          a: 'Z\u00A0dlouhodobých záznamů o\u00A0světových akciových a\u00A0dluhopisových trzích za roky 1900 až 2025, které sestavili Dimson, Marsh a\u00A0Staunton a\u00A0které přetiskuje publikace Exponential Wealth (CFA Institute Research Foundation, 2026). Po očištění o\u00A0inflaci měly světové akcie průměrný výnos {stocksMean} ročně se směrodatnou odchylkou {stocksSd} a\u00A0světové dluhopisy {bondsMean} s\u00A0odchylkou {bondsSd}. Nastavení „{historical}“ losuje roční výnosy z\u00A0rozdělení s\u00A0těmito průměry a\u00A0výkyvy. „{cautious}“ a\u00A0„{optimistic}“ ponechávají stejné výkyvy, ale nastavují složený roční výnos pod a\u00A0nad složený výnos z\u00A0těchto záznamů (zhruba 5,3\u00A0% ročně u\u00A0akcií a\u00A01,7\u00A0% u\u00A0dluhopisů): akcie 4\u00A0% nebo 6\u00A0% ročně po očištění o\u00A0inflaci, dluhopisy 1\u00A0% nebo 3\u00A0%. Žádná historická řada se do nástroje nekopíruje.',
         },
         {
           q: 'Kolik trajektorií spustit?',
-          a: 'Výchozí počet {defaultPaths} bohatě stačí: zvýšení počtu na {maxPaths} obvykle posune nízký, mediánový a vysoký výsledek nanejvýš o pár procent a trvá znatelně déle, zvlášť na telefonu. Menší počet trajektorií ukazuje, jak daleko se může malý vzorek odchýlit: při počtu {minPaths} mohou být výsledky o několik procent jinde než u tisíců trajektorií.',
+          a: 'Počet {defaultPaths} bohatě stačí. Zvýšení na {maxPaths} obvykle posune nízký, mediánový a\u00A0vysoký výsledek nanejvýš o\u00A0pár procent a\u00A0trvá znatelně déle, zvlášť na telefonu. Při počtu {minPaths} mohou být výsledky o\u00A0několik procent jinde než u\u00A0tisíců trajektorií.',
         },
         {
           q: 'Jak se počítají poplatky?',
@@ -1289,7 +1289,7 @@ export const monteCarloCs: typeof monteCarloEn = {
         },
         {
           q: 'Proč jedna čára leží nad většinou trajektorií?',
-          a: 'Kolísání ubírá ze složeného úročení: po ztrátě 20 % je potřeba zisk 25 %, aby se hodnota vrátila na původní úroveň. Plán, který má daný průměrný výnos se vzestupy a poklesy, proto obvykle skončí níž než stejný plán s tímto výnosem každý rok. Jedna čára je ten druhý plán: průměrný výnos každý rok, bez vzestupů a poklesů. Obvykle pod ní skončí více než polovina trajektorií.',
+          a: 'Kolísání ubírá ze složeného úročení: po ztrátě 20\u00A0% je potřeba zisk 25\u00A0%, aby se hodnota vrátila na původní úroveň. Plán, který má daný průměrný výnos se vzestupy a\u00A0poklesy, proto obvykle skončí níž než stejný plán s\u00A0tímto výnosem každý rok. Jedna čára je právě ten druhý plán. Obvykle pod ní skončí více než polovina trajektorií.',
         },
         {
           q: 'Posílají se moje data někam?',
@@ -1543,9 +1543,9 @@ export const monteCarloMr: typeof monteCarloEn = {
       freeTools: 'मोफत साधने',
       this: 'मॉन्टे कार्लो सिम्युलेटर',
     },
-    title: 'मॉन्टे कार्लो सिम्युलेटर: एका रेषेऐवजी संपूर्ण पल्ला',
+    title: 'मॉन्टे कार्लो सिम्युलेटर. काळानुसार तुमची बचत कशी बदलू शकते?',
     lead: {
-      before: 'तुमची बचत हजारो वेळा पुढे नेऊन पाहा',
+      before: 'तुमच्या बचतीच्या हजारो संभाव्य निकालांचे सिम्युलेशन करा',
       wide: ', जगभरातील बाजारांच्या दीर्घकालीन नोंदींमधून घेतलेल्या परताव्यांसह. कमी, मध्यक आणि जास्त निकाल पाहा, आणि तुम्ही त्या पैशांवर जगू लागल्यावर पैसा किती वेळा पुरतो तेही',
       after: '. सगळे तुमच्या ब्राउझरमध्ये चालते; तुम्ही लिहिलेले काहीही कुठेही पाठवले जात नाही.',
     },
@@ -1558,7 +1558,7 @@ export const monteCarloMr: typeof monteCarloEn = {
         },
         steady: {
           lead: 'स्थिर बचत आणि खर्च.',
-          rest: ' प्रत्यक्ष आयुष्यात करिअरमधील खंड, घर, शिक्षणाची फी, वारसा अशा गोष्टी येतात. प्रत्येक गोष्ट निकाल बदलते, कधी कधी बाजारांपेक्षाही जास्त.',
+          rest: ' करिअरमधील खंड, घर, शिक्षणाची फी किंवा वारसा यांमुळे निकाल बदलतो, कधी कधी बाजारांपेक्षाही जास्त.',
         },
         taxes: {
           lead: 'कर नाहीत, आणि शुल्क साधे.',
@@ -1572,7 +1572,7 @@ export const monteCarloMr: typeof monteCarloEn = {
       more: 'प्रत्येक गोष्ट का महत्त्वाची आहे',
     },
     useCases: [
-      "बचत योजनेचे निकाल किती वेगवेगळे असू शकतात हे एका रेषेऐवजी पूर्ण पट्ट्यात पाहणे.",
+      "बचत योजनेच्या निकालांचा पल्ला पाहणे.",
       "बचतीवर जगायला सुरुवात केल्यावर ती किती काळ पुरू शकेल हे तपासणे.",
       "एकाच योजनेसाठी सावध आणि आशावादी परताव्याच्या सेटिंगची तुलना करणे.",
     ],
@@ -1587,7 +1587,7 @@ export const monteCarloMr: typeof monteCarloEn = {
         draws: 'प्रत्येक संभाव्य वर्षात, महागाईनंतर, शेअरचा एक परतावा आणि रोख्यांचा एक परतावा निवडला जातो. त्यांच्या सरासरी आणि चढ-उतार (volatility) 1900 ते 2025 मधील जागतिक बाजारांशी जुळतात: शेअर सरासरी दरवर्षी {stocksMean}, प्रमाण विचलन {stocksSd}; रोखे {bondsMean}, प्रमाण विचलन {bondsSd}. दोन्ही थोड्याशा प्रमाणात एकमेकांशी जोडलेले आहेत (सुमारे {correlation} सहसंबंध). इतिहासात हा संबंध सकारात्मक आणि नकारात्मक दोन्ही बाजूंनी खूप बदलला आहे, त्यामुळे हे सोपे केलेले रूप आहे. “{cautious}” आणि “{optimistic}” हेच चढ-उतार ठेवतात, आणि चक्रवाढ (compounding) परतावा शेअरसाठी दरवर्षी 4% किंवा 6% आणि रोख्यांसाठी 1% किंवा 3% वर नेतात.',
         blend: 'तुम्ही निवडलेल्या मिश्रणानुसार तुमच्या पोर्टफोलिओला दोन्हींचा एकत्रित परतावा मिळतो; या मिश्रणाचे वर्षातून एकदा पुनर्संतुलन केले जाते आणि त्यातून तुमचे वार्षिक शुल्क वजा होते. वर्षाचा परतावा बारा महिन्यांमध्ये समान पसरवला जातो.',
         flows: 'तुमची मासिक बचत प्रत्येक महिन्याच्या सुरुवातीला जमा होते. तुम्ही पैसे काढणे चालू केले, तर बचतीची वर्षे संपल्यावर दर महिन्याला वार्षिक रकमेचा बारावा भाग काढला जातो. शून्याला पोहोचलेला मार्ग शून्यावरच राहतो.',
-        runs: 'हे तुम्ही निवडाल तितक्या वेळा पुन्हा होते, पूर्वनिश्चित सेटिंगमध्ये {defaultPaths} वेळा. आलेख प्रत्येक वर्षी मार्ग कुठे पडतात ते दाखवतो: छायांकित पट्टे मधल्या 10 पैकी 8 आणि मधल्या अर्ध्या मार्गांना धरतात.',
+        runs: 'किती संभाव्य मार्ग चालवायचे ते तुम्ही निवडता (पूर्वनिश्चित मूल्य {defaultPaths}). प्रत्येक वर्षासाठी, आलेखातील छायांकित पट्टे मधले 10\u00A0पैकी 8 मार्ग आणि मधले निम्मे मार्ग दाखवतात.',
         deterministic: 'तीच माहिती नेहमी तोच निकाल देते, त्यामुळे शेअर केलेली लिंक तुम्ही जे पाहिले तेच नेमके दाखवते.',
       },
       source: {
@@ -1600,15 +1600,15 @@ export const monteCarloMr: typeof monteCarloEn = {
       items: [
         {
           q: 'मॉन्टे कार्लो सिम्युलेशन म्हणजे काय?',
-          a: 'दरवर्षी एकच ठरावीक परतावा गृहीत धरण्याऐवजी, ते तुमची योजना हजारो वेळा (पूर्वनिश्चित सेटिंगमध्ये {defaultPaths} वेळा) पुढे नेऊन पाहते, प्रत्येक वेळी चांगल्या आणि वाईट वर्षांच्या वेगळ्या यादृच्छिक क्रमाने. निकाल म्हणजे एक पल्ला: कमी, मध्यक आणि जास्त निकाल कसे दिसू शकतात. एकच रेषा जे लपवते ते हे दाखवते: निकाल किती बदलू शकतो.',
+          a: 'दरवर्षी एकच ठरावीक परतावा गृहीत धरण्याऐवजी, ते तुमची योजना हजारो वेळा (पूर्वनिश्चित मूल्य {defaultPaths}) पुढे नेऊन पाहते, प्रत्येक वेळी चांगल्या आणि वाईट वर्षांच्या वेगळ्या यादृच्छिक क्रमाने. कमी, मध्यक आणि जास्त निकाल तो पल्ला दाखवतात जो एकच रेषा लपवते.',
         },
         {
           q: 'परताव्याची गृहीतके कुठून येतात?',
-          a: '1900 ते 2025 मधील जागतिक शेअर आणि रोखे बाजारांच्या दीर्घकालीन नोंदींमधून; या नोंदी Dimson, Marsh आणि Staunton यांनी संकलित केल्या आणि Exponential Wealth (CFA Institute Research Foundation, 2026) मध्ये पुन्हा प्रसिद्ध केल्या. महागाईनंतर, जागतिक इक्विटीचा सरासरी परतावा दरवर्षी {stocksMean} होता, प्रमाण विचलन {stocksSd}, आणि जागतिक रोख्यांचा {bondsMean}, प्रमाण विचलन {bondsSd}. “{historical}” सेटिंग याच सरासरी आणि चढ-उतार असलेल्या वितरणातून वार्षिक परतावे निवडते. “{cautious}” आणि “{optimistic}” तेच चढ-उतार ठेवतात, पण चक्रवाढ वार्षिक परतावा एका सावध आणि एका आशावादी दरावर ठेवतात, जे त्याच नोंदींतील चक्रवाढ परताव्याच्या (शेअरसाठी दरवर्षी सुमारे 5.3% आणि रोख्यांसाठी 1.7%) दोन्ही बाजूंना आहेत: महागाईनंतर शेअर दरवर्षी 4% किंवा 6%, रोखे 1% किंवा 3%. कोणतीही ऐतिहासिक आकडेमालिका साधनात कॉपी केलेली नाही.',
+          a: '1900 ते 2025 या काळातील जागतिक शेअर आणि रोखे बाजारांच्या दीर्घकालीन नोंदींमधून; या नोंदी Dimson, Marsh आणि Staunton यांनी संकलित केल्या आणि Exponential Wealth (CFA Institute Research Foundation, 2026)\u00A0मध्ये पुन्हा प्रसिद्ध केल्या. महागाईनंतर, जागतिक इक्विटीचा सरासरी परतावा दरवर्षी {stocksMean} होता, प्रमाण विचलन {stocksSd}, आणि जागतिक रोख्यांचा {bondsMean}, प्रमाण विचलन {bondsSd}. “{historical}” सेटिंग याच सरासरी आणि चढ-उतार असलेल्या वितरणातून वार्षिक परतावे निवडते. “{cautious}” आणि “{optimistic}” तेच चढ-उतार ठेवतात, पण चक्रवाढ वार्षिक परतावा त्या नोंदींतील चक्रवाढ परताव्याच्या (शेअरसाठी दरवर्षी सुमारे 5.3% आणि रोख्यांसाठी 1.7%) खाली किंवा वर ठेवतात: महागाईनंतर शेअर दरवर्षी 4% किंवा 6%, रोखे 1% किंवा 3%. कोणतीही ऐतिहासिक आकडेमालिका साधनात कॉपी केलेली नाही.',
         },
         {
           q: 'किती मार्ग चालवायचे?',
-          a: '{defaultPaths} पुरेसे आहेत: {maxPaths} पर्यंत गेल्याने कमी, मध्यक आणि जास्त आकडे सहसा जास्तीत जास्त काही टक्क्यांनी बदलतात, आणि लक्षात येईल इतका जास्त वेळ लागतो, विशेषतः फोनवर. कमी मार्ग लहान नमुना किती भरकटू शकतो ते दाखवतात: {minPaths} मार्गांवर आकडे हजारो मार्गांच्या आकड्यांपासून अनेक टक्के दूर असू शकतात.',
+          a: '{defaultPaths} पुरेसे आहेत. {maxPaths}\u00A0पर्यंत गेल्याने कमी, मध्यक आणि जास्त आकडे सहसा फार तर काही टक्क्यांनी बदलतात, आणि लक्षात येण्याइतका जास्त वेळ लागतो, विशेषतः फोनवर. {minPaths} मार्गांवर आकडे हजारो मार्गांनी मिळणाऱ्या आकड्यांपासून अनेक टक्के दूर असू शकतात.',
         },
         {
           q: 'शुल्क कसे धरले जाते?',
@@ -1624,7 +1624,7 @@ export const monteCarloMr: typeof monteCarloEn = {
         },
         {
           q: 'एकच रेषा बहुतेक मार्गांच्या वर का असते?',
-          a: 'चढ-उतारांमुळे चक्रवाढीला फटका बसतो: 20% तोटा भरून काढायला 25% वाढ लागते. त्यामुळे चढ-उतारांसह ठरावीक सरासरी परतावा मिळवणारी योजना सहसा दरवर्षी तोच परतावा मिळवणाऱ्या योजनेपेक्षा खाली संपते. एकच रेषा म्हणजे ती दुसरी योजना: दरवर्षी सरासरी परतावा, चढ-उतारांशिवाय. सहसा अर्ध्याहून अधिक मार्ग तिच्या खाली संपतात.',
+          a: 'चढ-उतारांमुळे चक्रवाढीला फटका बसतो: 20% तोट्यानंतर पूर्वीच्या जागी परत येण्यासाठी 25% वाढ लागते. त्यामुळे चढ-उतारांसह ठरावीक सरासरी परतावा मिळवणारी योजना सहसा दरवर्षी तोच परतावा मिळवणाऱ्या त्याच योजनेपेक्षा खाली संपते. एकच रेषा म्हणजे ती दुसरी योजना. सहसा अर्ध्याहून अधिक मार्ग तिच्या खाली संपतात.',
         },
         {
           q: 'माझा डेटा कुठे पाठवला जातो का?',

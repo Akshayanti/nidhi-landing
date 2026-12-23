@@ -86,14 +86,26 @@ const breadcrumbSchema = {
       <div class="about-hero">
         <h1 class="about-title">{about.title}</h1>
         <p class="about-intro">{about.intro}</p>
+        <p class="about-intro">{about.introWho}</p>
       </div>
 
       <div class="about-body">
-        <h2>{about.sections.whoIsWriting}</h2>
-        <p>{about.body.whoIsWriting}</p>
+        <h2>{about.sections.whyIStarted}</h2>
+        <p>
+          {about.body.whyIStarted.before}
+          <a href={localizedPath(locale, '/beliefs/')}>{about.body.whyIStarted.link}</a>
+          {about.body.whyIStarted.after}
+        </p>
 
-        <h2>{about.sections.whyYouCanTrustIt}</h2>
-        <p>{about.body.whyYouCanTrustIt1}</p>
+        <h2>{about.sections.howLessonIsMade}</h2>
+        <p>
+          {about.body.howLessonIsMade.before}
+          <a href={localizedPath(locale, '/editorial-policy/')}>{about.body.howLessonIsMade.link}</a>
+          {about.body.howLessonIsMade.after}
+        </p>
+
+        <h2>{about.sections.checkMyWork}</h2>
+        <p>{about.body.checkMyWork}</p>
         <p>{format(about.body.sourcesCount, { lessons: sources.lessons, sources: sources.distinct })}</p>
         {correctionCount > 0 && (
           <p>
@@ -101,21 +113,9 @@ const breadcrumbSchema = {
               href={`${localizedPath(locale, '/editorial-policy/')}#corrections`}>{corrections.link}</a>{corrections.after}
           </p>
         )}
-        <p>{about.body.whyYouCanTrustIt2}</p>
 
-        <h2>{about.sections.howPostsAreMade}</h2>
-        <p>
-          {about.body.howPostsAreMade.before}
-          <a href={localizedPath(locale, '/editorial-policy/')}>{about.body.howPostsAreMade.link}</a>
-          {about.body.howPostsAreMade.after}
-        </p>
-
-        <h2>{about.sections.whatNidhiKnowsAbout}</h2>
-        <p>
-          {about.body.whatNidhiKnowsAbout.before}
-          <a href={localizedPath(locale, '/beliefs/')}>{about.body.whatNidhiKnowsAbout.link}</a>
-          {about.body.whatNidhiKnowsAbout.after}
-        </p>
+        <h2>{about.sections.whereItStops}</h2>
+        <p>{about.body.whereItStops}</p>
       </div>
 
       <div class="about-cta">
@@ -164,7 +164,7 @@ const breadcrumbSchema = {
   }
 
   .about-intro {
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: 1.6;
   }
@@ -178,9 +178,9 @@ const breadcrumbSchema = {
   }
 
   .about-body p {
-    font-size: var(--text-ui);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
-    line-height: 1.7;
+    line-height: 1.6;
     margin: 0 0 var(--space-3);
   }
 

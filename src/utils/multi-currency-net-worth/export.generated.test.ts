@@ -201,6 +201,9 @@ describe('the printed report', () => {
       const anything = result.positions.some((p) => p.netAmountFunctional !== 0);
       assert.ok(Math.abs(shares.reduce((s, v) => s + v, 0) - (anything ? 100 : 0)) <= 1e-6, about(shares));
     }
-    assert.ok(report.assumptions.includes(island.results.disclaimer));
+    // What the shares leave out is printed where shares are stated, and only there.
+    const stated = drawn && result.noShares !== true;
+    assert.equal(report.assumptions.includes(island.results.disclaimer), stated, about(result));
+    assert.equal(report.meaning.includes(x.meaningShares), stated, about(result));
   });
 });

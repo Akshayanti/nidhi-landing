@@ -125,16 +125,10 @@ const languages = LOCALES.map((locale) => ({
     </main>
 
     <script>
-      import { makeMatrix, versionOf } from '../../utils/qr/encode.ts';
-      import { toSvgWithLogo } from '../../utils/qr/logo.ts';
+      import { makeStudioQr } from '../../utils/qr/logo.ts';
       import { MIN_CAMPAIGN_LENGTH, buildLink, fileName, normaliseUtm } from '../../utils/qr/destinations.ts';
       import { downloadBlob } from '../../utils/shared/exportFile.ts';
 
-      // Always the highest level, H (about 30% can be rebuilt): the logo in
-      // the centre uses part of it, the rest is left for smudges and glare.
-      const ECC = 'H';
-
-      const BORDER = 4; // the standard's minimum quiet zone, in modules
       const PNG_TARGET = 1024;
       // The PNG waits until typing pauses, so each keystroke does not
       // rasterise and encode a 1,000-pixel image only to throw it away.
@@ -179,8 +173,7 @@ const languages = LOCALES.map((locale) => ({
       // exportable. The SVG is given its pixel size first: one with only a
       // viewBox has no natural size, which some browsers refuse to draw or
       // rasterise small and stretch.
-      async function pngFrom(svg: string, modules: number): Promise<Blob | null> {
-        const full = modules + 2 * BORDER;
+      async function pngFrom(svg: string, full: number): Promise<Blob | null> {
         const px = full * Math.ceil(PNG_TARGET / full);
         const sized = svg.replace('<svg ', `<svg width="${px}" height="${px}" `);
         const href = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));
@@ -234,14 +227,13 @@ const languages = LOCALES.map((locale) => ({
           content: value('content'),
         });
         if (!url) return clear('');
-        const dark = darkColour();
-        let matrix: boolean[][];
+        let code;
         try {
-          matrix = makeMatrix(url, ECC);
+          code = makeStudioQr(url, { dark: darkColour() });
         } catch {
           return clear('That link is too long for a QR code.');
         }
-        const svg = toSvgWithLogo(matrix, BORDER, dark);
+        const { svg, version, modules, level, fullSize } = code;
         const campaign = value('campaign');
         const locale = localeOf();
         current = {
@@ -253,7 +245,7 @@ const languages = LOCALES.map((locale) => ({
         };
         preview.innerHTML = svg;
         preview.setAttribute('aria-label', `QR code for ${url}`);
-        meta.textContent = `Version ${versionOf(matrix)}, ${matrix.length} by ${matrix.length} modules, level ${ECC}, with logo`;
+        meta.textContent = `Version ${version}, ${modules} by ${modules} modules, level ${level}, with logo`;
         urlOut.textContent = url;
         say('');
         setEnabled(true);
@@ -261,7 +253,7 @@ const languages = LOCALES.map((locale) => ({
         // browsers only allow it straight from the tap.
         await new Promise((resolve) => setTimeout(resolve, PNG_DELAY_MS));
         if (mine !== generation || !current) return;
-        const png = await pngFrom(svg, matrix.length);
+        const png = await pngFrom(svg, fullSize);
         if (mine !== generation || !current) return;
         current.png = png;
         current.pngFailed = !png;

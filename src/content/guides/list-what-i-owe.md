@@ -43,8 +43,8 @@ visual:
   total: ["Total", "€25,700", "", "€470", "€208"]
 stopHere: "You have one page with everything you owe, what each debt costs and what it asks for each month. It's a list, not a verdict: nothing on it has to be decided today."
 template:
-  title: "What I owe: a sheet to fill in"
-  columns: ["Who I owe", "Balance", "Rate a year", "Minimum a month", "Due date", "Notes"]
+  title: "What I owe"
+  columns: ["Who I owe", "Balance", "Annual rate", "Monthly minimum", "Due date", "Notes"]
   rows: 8
 leftToYou: "Which debt to pay first, and whether to pay extra at all, is a decision this page leaves to you. It usually depends on:"
 dependsOn:

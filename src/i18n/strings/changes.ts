@@ -62,6 +62,266 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-23',
+    items: [
+      {
+        id: 'site-cookie-choice',
+        lead: {
+          en: 'Your cookie choice',
+          hi: 'आपकी कुकी पसंद',
+          es: 'Tu elección sobre las cookies',
+          cs: 'Vaše volba cookies',
+          mr: 'तुमची कुकी निवड',
+        },
+        text: {
+          en: 'Choose No or Yes for this site. Cookie settings shows your answer. Your browser keeps it for a year, then the site asks again. The planner will ask separately when it opens.',
+          hi: 'इस साइट के लिए “नहीं” या “हाँ” चुनें। कुकी सेटिंग में आपका जवाब दिखता है। आपका ब्राउज़र इसे एक साल तक रखता है, फिर साइट दोबारा पूछती है। प्लानर खुलने पर अलग से पूछेगा।',
+          es: 'Elige «No» o «Sí» para este sitio. «Configuración de cookies» muestra tu respuesta. Tu navegador la conserva un año y después el sitio vuelve a preguntar. El planificador preguntará por separado cuando abra.',
+          cs: 'Pro tento web zvolte „Ne“, nebo „Ano“. Vaši odpověď ukazuje „Nastavení cookies“. Prohlížeč ji uchová rok, potom se web zeptá znovu. Plánovač se po spuštění zeptá zvlášť.',
+          mr: 'या साइटसाठी “नाही” किंवा “होय” निवडा. “कुकी सेटिंग्ज” मध्ये तुमचे उत्तर दिसते. ब्राउझर ते एक वर्ष जतन करतो, त्यानंतर साइट पुन्हा विचारते. प्लॅनर सुरू झाल्यावर वेगळे विचारले जाईल.',
+        },
+      },
+      {
+        id: 'shorter-pages',
+        lead: {
+          en: 'Shorter pages',
+          hi: 'छोटे पेज',
+          es: 'Páginas más cortas',
+          cs: 'Kratší stránky',
+          mr: 'आटोपशीर पाने',
+        },
+        text: {
+          en: 'I’ve cut repeated explanations and given the text more room. Below each calculator, the notes and questions now line up in one column.',
+          hi: 'मैंने दोहराई गई व्याख्याएँ हटाई हैं और टेक्स्ट को ज़्यादा जगह दी है। हर कैलकुलेटर के नीचे नोट और सवाल अब एक ही कॉलम में हैं।',
+          es: 'He recortado explicaciones repetidas y he dado más espacio al texto. Debajo de cada calculadora, las notas y preguntas ahora se alinean en una sola columna.',
+          cs: 'Opakovaná vysvětlení jsou pryč a\u00A0text má víc místa. Pod každou kalkulačkou jsou teď poznámky a\u00A0otázky seřazené v\u00A0jednom sloupci.',
+          mr: 'पुन्हा पुन्हा येणारी स्पष्टीकरणे मी काढली आहेत आणि मजकुराला अधिक जागा दिली आहे. प्रत्येक कॅल्क्युलेटरखालील टिपा आणि प्रश्न आता एका स्तंभात येतात.',
+        },
+      },
+      {
+        id: 'calculator-notes',
+        lead: {
+          en: 'What the figures mean',
+          hi: 'आँकड़ों का मतलब',
+          es: 'Qué significan las cifras',
+          cs: 'Co znamenají čísla',
+          mr: 'आकड्यांचा अर्थ',
+        },
+        text: {
+          en: 'The loan comparison lists its assumptions one by one. The net worth calculator explains when a missing exchange rate leaves you with a subtotal.',
+          hi: 'लोन की तुलना में उसकी मान्यताएँ एक-एक करके दी गई हैं। शुद्ध संपत्ति कैलकुलेटर समझाता है कि कब कोई विनिमय दर न मिलने पर सिर्फ़ आंशिक जोड़ दिखता है।',
+          es: 'El comparador de préstamos enumera sus supuestos uno por uno. La calculadora de patrimonio neto explica cuándo la falta de un tipo de cambio te deja con un subtotal.',
+          cs: 'Srovnání úvěrů uvádí své předpoklady jeden po druhém. Kalkulačka čistého jmění vysvětluje, kdy kvůli chybějícímu směnnému kurzu vidíte jen mezisoučet.',
+          mr: 'कर्जांच्या तुलनेत त्यामागील गृहीतके एकेक करून दिली आहेत. विनिमय दर उपलब्ध नसल्यामुळे कधी फक्त उपबेरीज मिळते, हे निव्वळ संपत्ती कॅल्क्युलेटर समजावतो.',
+        },
+      },
+      {
+        id: 'lesson-email-signup',
+        lead: {
+          en: 'Lesson emails',
+          hi: 'पाठ वाले ईमेल',
+          es: 'Correos de lecciones',
+          cs: 'E-maily s\u00A0lekcemi',
+          mr: 'धड्यांचे ईमेल',
+        },
+        text: {
+          en: 'The Learning path and each lesson now end with the same signup form. Both explain what to do if the confirmation email doesn’t arrive.',
+          hi: 'सीखने के रास्ते और हर पाठ के आख़िर में अब एक जैसा साइनअप फ़ॉर्म है। दोनों जगह बताया गया है कि कन्फ़र्मेशन ईमेल न आने पर क्या करें।',
+          es: 'La ruta de aprendizaje y cada lección ahora terminan con el mismo formulario de suscripción. En ambos casos se explica qué hacer si no llega el correo de confirmación.',
+          cs: 'Vzdělávací cesta i\u00A0každá lekce teď končí stejným přihlašovacím formulářem. U\u00A0obou je vysvětleno, co dělat, když potvrzovací e-mail nedorazí.',
+          mr: 'शिकण्याचा मार्ग आणि प्रत्येक धडा यांच्या शेवटी आता एकच नोंदणी फॉर्म आहे. पुष्टीचा ईमेल आला नाही तर काय करावे, हे दोन्हीकडे सांगितले आहे.',
+        },
+      },
+      {
+        id: 'how-to-topic-index',
+        lead: {
+          en: 'Browse by topic',
+          hi: 'विषय से देखें',
+          es: 'Explorar por tema',
+          cs: 'Procházení podle tématu',
+          mr: 'विषयानुसार पाहा',
+        },
+        text: {
+          en: 'Pick a topic to jump to its how-to guides. The number beside it tells you how many there are.',
+          hi: 'कोई विषय चुनकर सीधे उसकी “कैसे करें” गाइड पर पहुँचें। विषय के पास लिखी संख्या बताती है कि कितनी गाइड हैं।',
+          es: 'Elige un tema para ir a sus guías prácticas. El número que aparece al lado indica cuántas hay.',
+          cs: 'Výběrem tématu přejdete na příslušné návody. Číslo vedle ukazuje, kolik jich je.',
+          mr: 'विषय निवडून त्यातील ‘कसे करायचे’ लेखांकडे थेट जा. विषयाशेजारचा आकडा असे किती लेख आहेत ते सांगतो.',
+        },
+      },
+      {
+        id: 'loan-term-entry',
+        lead: {
+          en: 'Loan terms and extra payments',
+          hi: 'लोन की अवधि और अतिरिक्त भुगतान',
+          es: 'Plazos de préstamos y pagos extraordinarios',
+          cs: 'Doba splatnosti a\u00A0mimořádné splátky',
+          mr: 'कर्जाची मुदत आणि अतिरिक्त परतफेड',
+        },
+        text: {
+          en: 'Enter a loan term in years, months or both. You can see the total in months. Give each extra payment its own row and undo a removal if you need to.',
+          hi: 'लोन की अवधि सालों, महीनों या दोनों में भरें। कुल महीने भी देखे जा सकते हैं। हर अतिरिक्त भुगतान को अलग पंक्ति दें और ज़रूरत हो तो हटाई गई पंक्ति वापस लाएँ।',
+          es: 'Escribe el plazo de un préstamo en años, meses o ambos. Puedes ver el total en meses. Pon cada pago extraordinario en su propia fila y deshaz una eliminación si lo necesitas.',
+          cs: 'Dobu splatnosti úvěru zadejte v\u00A0letech, měsících nebo obojím. Uvidíte i\u00A0celkový počet měsíců. Každé mimořádné splátce dejte vlastní řádek a\u00A0v\u00A0případě potřeby vraťte odebrání zpět.',
+          mr: 'कर्जाची मुदत वर्षांत, महिन्यांत किंवा दोन्हींमध्ये भरा. एकूण महिने पाहता येतात. प्रत्येक अतिरिक्त परतफेडीसाठी स्वतंत्र ओळ द्या आणि गरज पडल्यास काढून टाकलेली ओळ परत आणा.',
+        },
+      },
+      {
+        id: 'calculator-result-spacing',
+        lead: {
+          en: 'More space around results',
+          hi: 'नतीजों के आसपास ज़्यादा जगह',
+          es: 'Más espacio alrededor de los resultados',
+          cs: 'Více místa kolem výsledků',
+          mr: 'निकालांभोवती अधिक जागा',
+        },
+        text: {
+          en: 'In the inflation calculator, each alternative rate has its own line. The other calculators also give figures and notes more room.',
+          hi: 'महँगाई कैलकुलेटर में हर वैकल्पिक दर की अपनी लाइन है। बाकी कैलकुलेटर भी आँकड़ों और नोट को ज़्यादा जगह देते हैं।',
+          es: 'En la calculadora de inflación, cada tasa alternativa tiene su propia línea. Las demás calculadoras también dan más espacio a las cifras y notas.',
+          cs: 'V\u00A0inflační kalkulačce má každá alternativní sazba vlastní řádek. Také ostatní kalkulačky dávají číslům a\u00A0poznámkám víc místa.',
+          mr: 'महागाई कॅल्क्युलेटरमध्ये प्रत्येक पर्यायी दर स्वतंत्र ओळीवर आहे. इतर कॅल्क्युलेटरमध्येही आकडे आणि टिपांना अधिक जागा आहे.',
+        },
+      },
+      {
+        id: 'shared-calculator-check',
+        lead: {
+          en: 'Incomplete calculator links',
+          hi: 'कैलकुलेटर के अधूरे लिंक',
+          es: 'Enlaces de calculadoras incompletos',
+          cs: 'Neúplné odkazy na kalkulačky',
+          mr: 'अपूर्ण कॅल्क्युलेटर लिंक',
+        },
+        text: {
+          en: 'The inflation calculator, Monte Carlo simulator and Invest or pay off tool now warn you if a new share link arrives incomplete. You can start again or ask the sender for the full link.',
+          hi: 'कोई नया शेयर लिंक अधूरा पहुँचे तो महँगाई कैलकुलेटर, मोंटे कार्लो सिम्युलेटर और निवेश या कर्ज़ चुकाना टूल अब चेतावनी देते हैं। फिर से शुरू करें या भेजने वाले से पूरा लिंक माँगें।',
+          es: 'La calculadora de inflación, el simulador Monte Carlo y la herramienta para invertir o pagar deuda ahora te avisan si un nuevo enlace para compartir llega incompleto. Puedes empezar de nuevo o pedir el enlace completo a quien te lo envió.',
+          cs: 'Inflační kalkulačka, simulátor Monte Carlo a\u00A0nástroj „Investovat, nebo splatit dluh“ teď upozorní, když nový odkaz ke sdílení dorazí neúplný. Můžete začít znovu, nebo si od odesílající osoby vyžádat celý odkaz.',
+          mr: 'नवीन शेअर लिंक अपूर्ण आली तर महागाई कॅल्क्युलेटर, मॉन्टे कार्लो सिम्युलेटर आणि गुंतवणूक की कर्जफेड साधन आता तुम्हाला सूचना देतात. तुम्ही पुन्हा सुरुवात करू शकता किंवा पाठवणाऱ्याकडे पूर्ण लिंक मागू शकता.',
+        },
+      },
+      {
+        id: 'calculator-input-pause',
+        lead: {
+          en: 'Time to finish a number',
+          hi: 'संख्या पूरी करने का समय',
+          es: 'Tiempo para terminar de escribir un número',
+          cs: 'Čas na dopsání čísla',
+          mr: 'आकडा पूर्ण करायला वेळ',
+        },
+        text: {
+          en: 'The calculators wait until you pause or leave a box before showing a new error.',
+          hi: 'कैलकुलेटर कोई नई गड़बड़ी दिखाने से पहले आपके रुकने या खाने से बाहर जाने का इंतज़ार करते हैं।',
+          es: 'Las calculadoras esperan a que hagas una pausa o salgas de un campo antes de mostrar un error nuevo.',
+          cs: 'Než kalkulačky zobrazí novou chybu, počkají, až se zastavíte nebo opustíte pole.',
+          mr: 'नवीन त्रुटी दाखवण्याआधी कॅल्क्युलेटर तुम्ही थांबेपर्यंत किंवा रकान्यातून बाहेर पडेपर्यंत वाट पाहतात.',
+        },
+      },
+      {
+        id: 'net-worth-file-confirm',
+        lead: {
+          en: 'Replacing net worth rows',
+          hi: 'शुद्ध संपत्ति की पंक्तियाँ बदलना',
+          es: 'Sustituir filas del patrimonio neto',
+          cs: 'Nahrazení položek čistého jmění',
+          mr: 'निव्वळ संपत्तीच्या ओळी बदलणे',
+        },
+        text: {
+          en: 'Before a file replaces your entries, the calculator asks you to confirm, even if you’ve entered only a name or an amount.',
+          hi: 'किसी फ़ाइल से आपकी प्रविष्टियाँ बदलने से पहले कैलकुलेटर पुष्टि माँगता है, चाहे सिर्फ़ एक नाम या रकम ही भरी गई हो।',
+          es: 'Antes de que un archivo sustituya tus datos, la calculadora te pide confirmación, aunque solo hayas escrito un nombre o una cantidad.',
+          cs: 'Než soubor nahradí vaše údaje, kalkulačka požádá o\u00A0potvrzení, i\u00A0když máte zadaný jen název nebo částku.',
+          mr: 'फाइलमधील माहिती तुमच्या नोंदींची जागा घेण्याआधी कॅल्क्युलेटर पुष्टी विचारतो, तुम्ही फक्त एखादे नाव किंवा रक्कम भरली असली तरीही.',
+        },
+      },
+      {
+        id: 'glossary-term-search',
+        lead: {
+          en: 'Find a term',
+          hi: 'कोई शब्द खोजें',
+          es: 'Encontrar un término',
+          cs: 'Vyhledání pojmu',
+          mr: 'संज्ञा शोधा',
+        },
+        text: {
+          en: 'Choose Numbers for terms that start with a digit, or type part of a term to narrow the glossary. Each group links back to the index.',
+          hi: 'अंक से शुरू होने वाले शब्दों के लिए “संख्याएँ” चुनें, या शब्दावली को छोटा करने के लिए किसी शब्द का हिस्सा लिखें। हर समूह में इंडेक्स पर लौटने का लिंक है।',
+          es: 'Elige «Números» para ver los términos que empiezan por un dígito, o escribe parte de un término para filtrar el glosario. Cada grupo tiene un enlace de vuelta al índice.',
+          cs: 'Volbou „Čísla“ zobrazíte pojmy začínající číslicí, nebo napsáním části pojmu zúžíte slovník. Každá skupina odkazuje zpět na rejstřík.',
+          mr: 'अंकाने सुरू होणाऱ्या संज्ञांसाठी ‘अंक’ निवडा, किंवा शब्दसूची मर्यादित करण्यासाठी संज्ञेचा काही भाग टाइप करा. प्रत्येक गटातून अनुक्रमणिकेकडे परत जाता येते.',
+        },
+      },
+      {
+        id: 'lesson-finder-groups',
+        lead: {
+          en: 'Choosing a lesson',
+          hi: 'पाठ चुनना',
+          es: 'Elegir una lección',
+          cs: 'Výběr lekce',
+          mr: 'धडा निवडणे',
+        },
+        text: {
+          en: 'The lesson finder groups the first set of choices by topic. Each level lists lessons in one column, in reading order.',
+          hi: 'पाठ खोजक विकल्पों के पहले सेट को विषय के हिसाब से समूहों में रखता है। हर स्तर में पाठ एक कॉलम में, पढ़ने के क्रम में हैं।',
+          es: 'El buscador de lecciones agrupa por tema el primer conjunto de opciones. Cada nivel muestra las lecciones en una columna, en orden de lectura.',
+          cs: 'Hledání lekcí seskupuje první sadu možností podle tématu. Každá úroveň uvádí lekce v\u00A0jednom sloupci v\u00A0pořadí čtení.',
+          mr: 'धडा शोधक पहिल्या टप्प्यातील पर्याय विषयानुसार गटांत मांडतो. प्रत्येक पातळीतील धडे एका स्तंभात, वाचण्याच्या क्रमाने दिले आहेत.',
+        },
+      },
+      {
+        id: 'print-blank-template',
+        lead: {
+          en: 'Print a blank template',
+          hi: 'खाली टेम्पलेट प्रिंट करें',
+          es: 'Imprimir una plantilla en blanco',
+          cs: 'Tisk prázdné šablony',
+          mr: 'कोरा साचा छापा',
+        },
+        text: {
+          en: 'Print a full page of blank rows in colour or black and white. Scan the QR code or type the address at the bottom to reopen the guide. Use your browser’s print menu for the whole guide.',
+          hi: 'खाली पंक्तियों वाला पूरा पेज रंगीन या ब्लैक ऐंड व्हाइट में प्रिंट करें। गाइड दोबारा खोलने के लिए नीचे दिया QR कोड स्कैन करें या पता टाइप करें। पूरी गाइड के लिए अपने ब्राउज़र का प्रिंट मेन्यू इस्तेमाल करें।',
+          es: 'Imprime una página completa de filas en blanco, en color o en blanco y negro. Escanea el código QR o escribe la dirección que aparece abajo para volver a abrir la guía. Usa el menú de impresión de tu navegador para la guía completa.',
+          cs: 'Vytiskněte si celou stránku prázdných řádků barevně nebo černobíle. Návod znovu otevřete naskenováním QR kódu nebo zadáním adresy dole. Celý návod vytisknete přes nabídku tisku v\u00A0prohlížeči.',
+          mr: 'कोऱ्या ओळींचे पूर्ण पान रंगीत किंवा कृष्णधवल छापा. लेख पुन्हा उघडण्यासाठी तळाशी असलेला QR कोड स्कॅन करा किंवा पत्ता टाइप करा. संपूर्ण लेख छापण्यासाठी तुमच्या ब्राउझरचा प्रिंट मेनू वापरा.',
+        },
+      },
+      {
+        id: 'lesson-table-headings',
+        lead: {
+          en: 'Tables on small screens',
+          hi: 'छोटी स्क्रीन पर तालिकाएँ',
+          es: 'Tablas en pantallas pequeñas',
+          cs: 'Tabulky na malých obrazovkách',
+          mr: 'लहान स्क्रीनवरील सारण्या',
+        },
+        text: {
+          en: 'In lesson tables with two or three columns, the columns stay side by side when there’s room. If the columns don’t fit, each value appears with its heading.',
+          hi: 'पाठ की तालिका में दो या तीन कॉलम हों, तो जगह होने पर वे अगल-बगल दिखते हैं। कॉलम न समाएँ तो हर मान अपने शीर्षक के साथ दिखता है।',
+          es: 'En las tablas de las lecciones con dos o tres columnas, las columnas aparecen una al lado de otra si hay espacio. Si no caben, cada valor aparece con su encabezado.',
+          cs: 'Pokud je dost místa, zůstávají dva nebo tři sloupce tabulky v\u00A0lekci vedle sebe. Pokud se sloupce nevejdou, každá hodnota se zobrazí se svým záhlavím.',
+          mr: 'धड्यांमधील दोन किंवा तीन स्तंभांच्या सारण्यांमध्ये जागा असल्यास स्तंभ शेजारी शेजारी राहतात. स्तंभ मावले नाहीत तर प्रत्येक मूल्य त्याच्या शीर्षकासह दिसते.',
+        },
+      },
+      {
+        id: 'reading-controls',
+        lead: {
+          en: 'Larger targets and text',
+          hi: 'बड़े टैप हिस्से और टेक्स्ट',
+          es: 'Zonas táctiles y texto más grandes',
+          cs: 'Větší ovládací prvky a\u00A0text',
+          mr: 'टॅप करायच्या जागा आणि मजकूर मोठे',
+        },
+        text: {
+          en: 'Breadcrumb links and the buttons to mark lessons as read are easier to tap. Enlarged text fits better on lesson cards and in the net worth chart.',
+          hi: 'ब्रेडक्रंब लिंक और पाठ को पढ़ा हुआ मार्क करने वाले बटन अब टैप करने में आसान हैं। बड़ा किया गया टेक्स्ट पाठ के कार्ड और शुद्ध संपत्ति के चार्ट में बेहतर बैठता है।',
+          es: 'Los enlaces de la ruta de navegación y los botones para marcar lecciones como leídas son más fáciles de tocar. El texto ampliado se ajusta mejor en las tarjetas de lecciones y en el gráfico de patrimonio neto.',
+          cs: 'Na odkazy v\u00A0drobečkové navigaci a\u00A0tlačítka pro označení lekcí jako přečtených se snáz klepne. Zvětšený text se lépe vejde na karty lekcí a\u00A0do grafu čistého jmění.',
+          mr: 'पानाच्या मार्गातील लिंक आणि धडे वाचले म्हणून खूण करण्याची बटणे आता टॅप करायला सोपी आहेत. मोठा केलेला मजकूर धड्यांच्या कार्डांवर आणि निव्वळ संपत्तीच्या आलेखात अधिक नीट बसतो.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-18',
     items: [
       {

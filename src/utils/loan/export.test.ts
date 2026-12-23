@@ -182,7 +182,7 @@ describe('loan spreadsheet: the Inputs sheet', () => {
       [c.principal, amount(1200), amount(1200)],
       [c.rate, pct(12), pct(12)],
       [c.solveFor, c.modeTerm, c.modePayment],
-      [c.term, whole(3), null],
+      [c.termInMonths, whole(3), null],
       [c.monthly, null, amount(408.03)],
       [c.rateStructure.title, c.fixed, c.fixed],
       [c.fee, amount(12), amount(0)],
@@ -238,7 +238,7 @@ describe('loan spreadsheet: the Inputs sheet', () => {
     const byTerm = offer({ monthlyPayment: '500' });
     const byPayment = offer({ modeKind: 'payment', monthlyPayment: '408.03', termMonths: '36' });
     const { rows } = inputs(['Bank A', byTerm], ['Bank B', byPayment]);
-    assert.deepEqual(inputRow(rows, c.term), [whole(3), null]);
+    assert.deepEqual(inputRow(rows, c.termInMonths), [whole(3), null]);
     assert.deepEqual(inputRow(rows, c.monthly), [null, amount(408.03)]);
   });
 
@@ -270,7 +270,7 @@ describe('loan spreadsheet: the Inputs sheet', () => {
 
   it('writes months as whole numbers, and part of a month as typed, never rounded to one nobody typed (#930)', () => {
     const { rows } = inputs(['Bank A', offer({ termMonths: '36.6', prepayPenaltyUntilMonth: '11.5' })], ['Bank B', offer({ rateKind: 'hybrid', initialFixedMonths: '12.4', subsequentRatePct: '24' })]);
-    assert.deepEqual(inputRow(rows, c.term), [typed(36.6), whole(3)]);
+    assert.deepEqual(inputRow(rows, c.termInMonths), [typed(36.6), whole(3)]);
     assert.deepEqual(inputRow(rows, c.penaltyUntil), [typed(11.5), whole(0)]);
     assert.deepEqual(inputRow(rows, c.initialFixed), [null, typed(12.4)]);
   });
@@ -281,7 +281,7 @@ describe('loan spreadsheet: the Inputs sheet', () => {
       prepayPenaltyPct: 'x', prepayPenaltyUntilMonth: 'x', rateKind: 'hybrid', initialFixedMonths: '', subsequentRatePct: '',
     });
     const { rows } = inputs(['Bank A', unread], ['Bank B', offer({ modeKind: 'payment', monthlyPayment: '' })]);
-    for (const label of [c.principal, c.rate, c.term, c.initialFixed, c.subsequentRate, c.fee, c.pointsCost, c.pointsReduction, c.extra, c.penaltyPct, c.penaltyUntil]) {
+    for (const label of [c.principal, c.rate, c.termInMonths, c.initialFixed, c.subsequentRate, c.fee, c.pointsCost, c.pointsReduction, c.extra, c.penaltyPct, c.penaltyUntil]) {
       assert.equal(inputRow(rows, label)[0], null, label);
     }
     assert.deepEqual(inputRow(rows, c.monthly), [null, null]);
@@ -612,6 +612,6 @@ describe('loan spreadsheet: currencies', () => {
   it('keeps rates and months in their own formats whatever the currency', () => {
     const sheets = loanSheets(exportOf([['Bank A', offer()]], { currency: 'JPY' }));
     assert.deepEqual(inputRow(sheets[2].rows, c.rate), [pct(12)]);
-    assert.deepEqual(inputRow(sheets[2].rows, c.term), [whole(3)]);
+    assert.deepEqual(inputRow(sheets[2].rows, c.termInMonths), [whole(3)]);
   });
 });

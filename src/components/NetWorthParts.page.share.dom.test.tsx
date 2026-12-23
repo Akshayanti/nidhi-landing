@@ -266,8 +266,6 @@ describe('the net worth calculator on its page: links, files, sharing and export
 
   it('a CSV into an empty form: loaded at once, the file box emptied for the next, and only the count sent', async () => {
     mount();
-    // A name with no amount is nothing to lose: no question is asked.
-    fillRow(1, { name: 'Draft' });
     await upload('Name,Value,Currency,Type\nCash Gamma,500,USD,Asset\nCard Delta,80,EUR,Liability\n');
     assert.deepEqual(formRows(), [['Cash Gamma', '500', 'USD', 'asset'], ['Card Delta', '80', 'EUR', 'liability']]);
     none('.mcnw-csvConfirm');
@@ -285,6 +283,17 @@ describe('the net worth calculator on its page: links, files, sharing and export
     for (let i = 0; i < 6; i++) await turn();
     assert.deepEqual(formRows(), [['Draft', '', 'EUR', 'asset']]);
     assert.equal(events.length, sentSoFar);
+  });
+
+  it('asks before overwriting a name alone or a value still being corrected', async () => {
+    mount();
+    for (const [name, value] of [['Draft', ''], ['', 'abc']]) {
+      fillRow(1, { name, value });
+      await upload('Cash Gamma,500,USD,Asset\n');
+      assert.equal(button('mcnw-csv-overwrite-confirm').textContent, 'Replace rows');
+      fireEvent.click(button('mcnw-csv-overwrite-cancel'));
+      assert.deepEqual(formRows(), [[name, value, 'EUR', 'asset']]);
+    }
   });
 
   it('a CSV over rows with amounts: asked first, then replaced or kept', async () => {

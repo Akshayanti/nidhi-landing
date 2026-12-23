@@ -24,7 +24,7 @@ export const SCOPES = {
   // the loan engine it came from: its kills were measured as loan's, and
   // loan's floor was set with them in (moved to shared, loan logic would
   // drop from 72.6% to 69.4%, below its floor of 72).
-  loan: ['src/utils/loan/*.ts', 'src/components/LoanCompare.tsx', 'src/utils/shared/money.ts'],
+  loan: ['src/utils/loan/*.ts', 'src/components/LoanCompare.tsx', 'src/components/LoanFields.tsx', 'src/utils/shared/money.ts'],
   'net-worth': ['src/utils/multi-currency-net-worth/*.ts', 'src/components/MultiCurrencyNetWorth.tsx'],
   // What the tools share: the helpers, and the components every tool draws with.
   shared: [
@@ -45,10 +45,12 @@ export function scopeFiles(name) {
   return globSync(SCOPES[name]).filter((f) => !/\.test\.tsx?$/.test(f) && !elsewhere.includes(f)).sort();
 }
 
-// The components that are a whole tool's page: their tests mount the whole
-// tool, the dearest tests there are.
-const WHOLE_TOOLS = Object.entries(SCOPES).filter(([scope]) => scope !== 'shared')
-  .flatMap(([, patterns]) => patterns.filter((p) => p.startsWith('src/components/')).map((p) => p.split('/').pop().replace(/\.tsx$/, '')));
+// A tool's scope also mutates its individual parts. Only the page components
+// belong in the most expensive group of tests, which mount a whole calculator.
+const PARTS = new Set(['src/components/LoanFields.tsx']);
+export const WHOLE_TOOLS = Object.entries(SCOPES).filter(([scope]) => scope !== 'shared')
+  .flatMap(([, patterns]) => patterns.filter((path) => path.startsWith('src/components/') && !PARTS.has(path)))
+  .map((path) => path.split('/').pop().replace(/\.tsx$/, ''));
 
 // Every test but the ones that read the source as text (SOURCE_READERS in
 // scripts/lib/checks/mutation-fingerprint.mjs, which also leaves exactly

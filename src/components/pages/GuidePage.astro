@@ -12,6 +12,9 @@
  * changelog records it under Nov 10, 2026. Links carry no data-attr on purpose.
  */
 import { shareCard } from '../../utils/shareCard.ts';
+import LogoMark from '../LogoMark.astro';
+import { buildLink } from '../../utils/qr/destinations';
+import { makeStudioQr } from '../../utils/qr/logo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideVisual from '../../components/GuideVisual.astro';
 import AmountText from '../../components/AmountText.astro';
@@ -28,10 +31,15 @@ interface Props {
 
 const { guide, lessons, related } = Astro.props;
 const g = guide.data;
-const { howTo } = dict(DEFAULT_LOCALE);
+const { howTo, nav } = dict(DEFAULT_LOCALE);
 const minutes = guideReadingMinutes(g);
 const siteUrl = 'https://nidhi.today';
 const url = `${siteUrl}${guidePath(g.slug)}`;
+// Only scans carry print attribution. The PDF's text link stays canonical.
+const worksheetLink = g.template && buildLink({
+  prefix: '', path: guidePath(g.slug),
+  source: 'worksheet', medium: 'print', campaign: 'how_to', content: 'qr',
+});
 const groupName = howTo.groups[g.group];
 // The guide's own share image, or the site's default card (#420).
 const card = shareCard('how-to', g.slug, g.title, 'A short guide from nidhi.');
@@ -153,8 +161,18 @@ const breadcrumbSchema = {
 
       {g.template && (
         <section class="guide-template" aria-labelledby="guide-template-h">
-          <h2 id="guide-template-h">{g.template.title}</h2>
-          <p class="guide-template-note no-print">A blank copy to fill in on paper. Nothing you write here is sent anywhere. <button type="button" class="guide-print" data-guide-print>Print this page</button></p>
+          <h2 id="guide-template-h">
+            {g.template.title}
+            <span class="worksheet-brand" aria-hidden="true">
+              <LogoMark size={40} />
+              <span>nidhi<span class="worksheet-tagline">{nav.tagline}</span></span>
+            </span>
+          </h2>
+          <p class="guide-template-note no-print">This is a preview. Print the table to fill it in by hand.</p>
+          <div class="worksheet-controls no-print">
+            <label><input type="checkbox" class="worksheet-mono" autocomplete="off" /> Black and white</label>
+            <button type="button" class="guide-print" data-guide-print>Print the blank template</button>
+          </div>
           <div class="guide-template-wrap" role="group" aria-labelledby="guide-template-h" data-scroll-box>
             <table class="guide-template-table">
               <thead><tr>{g.template.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
@@ -211,6 +229,12 @@ const breadcrumbSchema = {
 
       <p class="guide-note">This guide explains how to work something out or check it. It is not personal advice: rules, costs and protections differ by country and by provider.</p>
 
+      {worksheetLink && (
+        <div class="worksheet-foot">
+          <span class="worksheet-qr" aria-hidden="true" set:html={makeStudioQr(worksheetLink, { logo: false, dark: '#0A3D8F' }).svg} />
+          <div>Scan or type this address to open the guide<br /><a href={url}>{url}</a></div>
+        </div>
+      )}
       <p class="guide-print-foot">{g.title} From nidhi.today{guidePath(g.slug)}. Last checked {formatEnglishDate(g.lastChecked)}. Guides can change: the latest version is at this address.</p>
     </div>
   </article>
@@ -218,7 +242,22 @@ const breadcrumbSchema = {
 
 <script is:inline>
   document.querySelectorAll('[data-guide-print]').forEach(function (b) {
-    b.addEventListener('click', function () { window.print(); });
+    b.addEventListener('click', function () {
+      var guide = b.closest('.guide-wrap');
+      // The paper size is chosen in the print dialog. Provide enough blank
+      // rows for the print grid to fill the sheet at the original row height.
+      var body = guide.querySelector('.guide-template-table tbody');
+      var originalRows = body.rows.length;
+      while (body.rows.length < 48) body.appendChild(body.rows[0].cloneNode(true));
+      function restore() {
+        while (body.rows.length > originalRows) body.deleteRow(-1);
+        guide.classList.remove('printing-template');
+        window.removeEventListener('afterprint', restore);
+      }
+      window.addEventListener('afterprint', restore);
+      guide.classList.add('printing-template');
+      try { window.print(); } catch (error) { restore(); throw error; }
+    });
   });
   // A table wider than the screen scrolls inside its box. While it does, the
   // box takes keyboard focus so the arrow keys can scroll it (#633); a box
@@ -325,12 +364,15 @@ const breadcrumbSchema = {
   .guide-stop p { margin: 0; }
 
   .guide-template-note { font-size: var(--text-small); color: var(--color-text-secondary); }
-  .guide-print { margin-inline-start: var(--space-2); font: inherit; font-size: var(--text-ui); min-height: 44px; padding: 2px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
+  .worksheet-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); }
+  .worksheet-controls label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-size: var(--text-ui); }
+  .worksheet-mono { width: 1.2em; height: 1.2em; margin: 0; }
+  .guide-print { font: inherit; font-size: var(--text-ui); min-height: 44px; padding: 2px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-bg-white); color: var(--color-text-primary); cursor: pointer; }
   .guide-template-wrap { overflow-x: auto; }
-  .guide-template-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+  .guide-template-table { --row-height: 2.2rem; width: 100%; border-collapse: collapse; font-size: var(--text-small); }
   /* A header word stays whole at large text; the sheet's box scrolls instead (as .gv-table does). */
   .guide-template-table th { text-align: start; padding: var(--space-2); border: 1px solid var(--color-border); background: var(--color-border-light); overflow-wrap: break-word; }
-  .guide-template-table td { height: 2.2rem; border: 1px solid var(--color-border); }
+  .guide-template-table td { height: var(--row-height); border: 1px solid var(--color-border); }
 
   .guide-depends ul { padding-inline-start: 1.2em; display: grid; gap: var(--space-2); }
   /* After the stop: all still here, in order, but smaller and without boxes. */
@@ -350,10 +392,128 @@ const breadcrumbSchema = {
   .guide-others { margin-top: var(--space-10); }
   .guide-others ul { padding-inline-start: 1.2em; margin: var(--space-2) 0; }
   .guide-others a { display: inline-flex; align-items: center; min-height: 44px; }
-  .guide-print-foot { display: none; }
+  .guide-print-foot, .worksheet-brand, .worksheet-foot { display: none; }
   .guide-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media print {
+    /* Leave no page margin for the browser's URL, time or page number.
+       Keep the safe printing area inside the sheet instead. */
+    @page worksheet { margin: 0; }
+    :global(html:has(.printing-template)) { page: worksheet; }
+    .guide-wrap.printing-template > :global(:not(.guide-template, .worksheet-foot)) { display: none; }
+    /* Only the template button uses the full printable page. The browser's
+       Print command still lays the sheet out within the guide. */
+    .guide:has(.printing-template) { padding: 0; }
+    .guide-wrap.printing-template {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      position: fixed;
+      inset: 12mm 14mm 10mm;
+      --color-deep-blue: var(--sheet-ink, #0a3d8f);
+      --color-teal-text: var(--sheet-ink, #005b4f);
+      --color-logo-stroke: #fff;
+      --color-logo-accent: var(--sheet-dot, #80cbc4);
+      max-width: none;
+      padding: 0;
+      color: #111;
+    }
+    /* Some print dialogs do not report the printer's colour mode. The
+       checkbox gives readers the same choice before they open the dialog. */
+    .printing-template:has(.worksheet-mono:checked) {
+      --sheet-ink: #000;
+      --sheet-dot: #fff;
+    }
+    .printing-template .guide-template {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .printing-template .guide-template h2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5mm;
+      margin: 0 0 3mm;
+      font-size: 17pt;
+      line-height: 1.2;
+      color: var(--color-deep-blue);
+    }
+    .printing-template .worksheet-brand {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      color: var(--color-deep-blue);
+      font: 700 16pt/1 var(--font-heading);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .worksheet-tagline {
+      display: block;
+      margin-top: 1mm;
+      font: 400 10pt/1.15 var(--font-body);
+      letter-spacing: normal;
+      color: var(--color-teal-text);
+    }
+    .printing-template .guide-template-wrap { min-width: 0; }
+    .printing-template .guide-template-table {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100%;
+      color: #111;
+      font-size: 10pt;
+      line-height: 1.25;
+    }
+    /* Only whole rows fit. Surplus rows have zero height, so the last
+       writing line always ends above the source, even on a shorter sheet. */
+    .printing-template .guide-template-table tbody {
+      display: grid;
+      grid-template-rows: repeat(auto-fill, var(--row-height));
+      grid-auto-rows: 0;
+      align-content: start;
+      overflow: hidden;
+    }
+    .printing-template .guide-template-table tr {
+      display: grid;
+      grid-template-columns: 28%;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .printing-template .guide-template-table :is(th, td) {
+      border: solid #777;
+      border-width: 0 1px 1px 0;
+    }
+    .printing-template .guide-template-table :is(th, td):first-child {
+      border-left-width: 1px;
+      width: auto;
+    }
+    .printing-template .guide-template-table th {
+      border-top-width: 1px;
+      border-bottom: 2px solid var(--color-deep-blue);
+      display: flex;
+      align-items: center;
+      padding: 2mm 1.5mm;
+      font-weight: 700;
+      color: var(--sheet-ink, #142d50);
+      background: transparent;
+    }
+    .printing-template .guide-template-table td { height: auto; }
+    .printing-template .worksheet-foot {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      margin-top: 1mm;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #333;
+    }
+    .worksheet-foot a { overflow-wrap: anywhere; }
+    .worksheet-qr :global(path) { fill: var(--color-deep-blue); }
+    .worksheet-qr :global(svg) {
+      display: block;
+      width: 30mm;
+      height: 30mm;
+    }
+    .guide-template-wrap { overflow: visible; }
     .guide-others, .no-print, .guide-crumbs { display: none; }
     .guide-print-foot { display: block; margin-top: var(--space-6); font-size: var(--text-small); border-top: 1px solid #999; padding-top: var(--space-2); }
     .guide-step, .guide-stop, .guide-protect, .guide-template { break-inside: avoid; }
@@ -361,6 +521,12 @@ const breadcrumbSchema = {
     /* On paper the columns are for handwriting: the first, a name, gets room; the rest share evenly. */
     .guide-template-table { table-layout: fixed; }
     .guide-template-table th:first-child { width: 28%; }
+  }
+  @media print and (monochrome), print and (color: 0) {
+    .guide:has(.printing-template) {
+      --sheet-ink: #000;
+      --sheet-dot: #fff;
+    }
   }
   :global([data-theme="dark"]) .guide-answer { background: var(--color-bg-white); border: 1px solid var(--color-teal); }
   :global([data-theme="dark"]) .guide-step-n { background: var(--color-teal-text); color: var(--color-bg); }

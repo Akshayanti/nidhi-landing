@@ -90,6 +90,8 @@ describe('the choices: returns, the mix, runs and fees', () => {
       await user.type(box, '9');
       assert.equal(screen.getByRole('button', { name: island.settings.toggle }).getAttribute('aria-expanded'), 'true');
       assert.ok(one('.mcs-grid--assumptions').classList.contains('mcs-settings--open'));
+      assert.equal(screen.queryByText('Error: Enter a percentage from 0 to 5.'), null);
+      fireEvent.blur(box);
       assert.ok(screen.getByText('Error: Enter a percentage from 0 to 5.'));
       assert.equal(one('.mcs-settingsValue').textContent, '?% fees · 10,000 paths');
     }

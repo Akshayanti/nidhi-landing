@@ -347,8 +347,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
       <script is:inline>
         (function () {
           // A column that is mostly figures stands at the right, its heading with it. A
-          // table of four columns or more becomes one block per row on a phone,
-          // each figure beside its column's name, so no amount is scrolled out
+          // short table keeps its columns whenever they fit. In a stacked row
+          // each figure keeps its column's name, so no amount is scrolled out
           // of view. The roles keep it a table for a screen reader, which
           // stacked rows would otherwise lose.
           function shape(table) {
@@ -358,23 +358,23 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             var cols = head.cells.length;
             for (var r = 0; r < rows.length; r++) if (rows[r].cells.length !== cols) return;
             for (var c = 0; c < cols; c++) {
-              var figures = 0, filled = 0;
+              var figures = 0, filled = 0, absent = 0;
               for (r = 0; r < rows.length; r++) {
                 var words = rows[r].cells[c].textContent.trim();
                 if (!words) continue;
+                // “none” in a column of amounts means no allocation (#1020).
+                if (/^none$/i.test(words)) { absent++; continue; }
                 filled++;
                 if (/\d/.test(words) && /^(?:(?:about|around|roughly|over|under|up to) )?[-+\u2212~\u2248(]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3}\)?(?:\s?(?:to|[-\u2013])\s?[-+\u2212~\u2248]*[^\d\s]{0,3}\s?\d[\d.,\s\u00a0]*[^\d\s]{0,3})?$/.test(words)) figures++;
               }
-              // Rows named by a figure ("10" years) keep their column's name on a phone.
-              if (c === 0 && figures > filled / 2) table.classList.add('stacks--figures');
-              if (c > 0 && !filled) for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-blank');
-              if (c > 0 && figures > filled / 2) {
+              if (c > 0 && !filled && !absent) for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-blank');
+              if (c > 0 && figures && figures >= filled / 2) {
                 head.cells[c].classList.add('is-num');
                 for (r = 0; r < rows.length; r++) rows[r].cells[c].classList.add('is-num');
               }
             }
-            if (cols < 4) return;
-            table.classList.add('stacks');
+            if (cols < 2) return;
+            table.classList.add(cols < 4 ? 'short-table' : 'stacks');
             table.setAttribute('role', 'table');
             table.tHead.setAttribute('role', 'rowgroup');
             table.tBodies[0].setAttribute('role', 'rowgroup');
@@ -391,6 +391,12 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                   var val = document.createElement('span');
                   val.className = 'stacks-value' + (head.cells[c].classList.contains('is-num') ? ' is-figure' : '');
                   while (rows[r].cells[c].firstChild) val.appendChild(rows[r].cells[c].firstChild);
+                  // Keep a standalone amount whole in either column at large text.
+                  var amount = val.textContent.trim();
+                  if (/^[-+\u2212]?\p{Sc}\s?\d[\d.,]*$/u.test(amount)) {
+                    val.classList.add('stacks-money');
+                    val.style.setProperty('--figure-length', String(amount.replace(/[,.]/g, '').length + (amount.match(/[,.]/g) || []).length * 0.5));
+                  }
                   rows[r].cells[c].appendChild(val);
                 }
               }
@@ -431,7 +437,18 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           }
           // A table's box is a Tab stop only while it has something to scroll.
           var boxes = document.querySelectorAll('#post-content .table-scroll');
+          var shortTables = document.querySelectorAll('#post-content .short-table');
           function markScrollers() {
+            // Measure the native table first, even if it was stacked before a resize.
+            // Batch reads and writes so a wider window restores the columns in one pass.
+            shortTables.forEach(function (table) { table.classList.remove('stacks', 'tight'); });
+            function tooWide(table) {
+              var box = table.parentElement;
+              return box.scrollWidth > box.clientWidth + 1;
+            }
+            var tight = Array.from(shortTables).filter(tooWide);
+            tight.forEach(function (table) { table.classList.add('tight'); });
+            tight.filter(tooWide).forEach(function (table) { table.classList.add('stacks'); });
             for (var k = 0; k < boxes.length; k++) {
               if (boxes[k].scrollWidth > boxes[k].clientWidth + 1) boxes[k].tabIndex = 0;
               else boxes[k].removeAttribute('tabindex');
@@ -445,6 +462,22 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           }
           markScrollers();
           window.addEventListener('load', markScrollers);
+          document.fonts.ready.then(markScrollers);
+          // Remeasure when a hidden table is revealed or the reading column
+          // changes width. A height change from stacking needs no second pass.
+          if (shortTables.length && 'ResizeObserver' in window) {
+            var widths = new WeakMap();
+            var observer = new ResizeObserver(function (entries) {
+              var changed = false;
+              entries.forEach(function (entry) {
+                var width = entry.contentRect.width;
+                if (widths.get(entry.target) !== width) changed = true;
+                widths.set(entry.target, width);
+              });
+              if (changed) markScrollers();
+            });
+            shortTables.forEach(function (table) { observer.observe(table.parentElement); });
+          }
           window.addEventListener('resize', markScrollers);
         })();
       </script>
@@ -593,7 +626,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           </p>
         )}
 
-        <SubscribeSection variant="full" />
+        <SubscribeSection />
       </div>
     </div>
   </article>
@@ -715,7 +748,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   .post-corrections p {
-    max-width: var(--measure);
+    /* The lessons' own line length, as the lesson body's (global.css). */
+    max-width: 65ch;
     margin: 0 0 var(--space-2);
   }
 

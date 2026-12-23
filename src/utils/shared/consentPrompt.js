@@ -6,18 +6,18 @@
  * page alone (#399, the owner's decision and the council's design): no dark
  * overlay, nothing made inert, no focus trap, and the page scrolls and reads
  * as usual while it is open. Until an answer, pageviews are counted as always
- * and click recording stays off (Analytics.astro); only "Sure" turns it on.
+ * and click recording stays off (Analytics.astro); only "Yes" turns it on.
  *
  * - It opens when no answer is saved, without moving focus: a reader who has
  *   just arrived keeps their place. Keyboard and screen-reader readers find it
  *   by the "Cookie choices" link right after "Skip to content" (shown only
- *   while the sheet is open, it moves focus to "No thanks"), by its landmark
+ *   while the sheet is open, it moves focus to "No"), by its landmark
  *   and by its heading.
  * - Its height is capped by CSS and by the room below the header, measured
  *   here (--cookie-room), so it never covers the header. While it is open the
  *   page keeps room for it at the bottom (--cookie-space), so the page's end
  *   scrolls into view above it and a focused element is not hidden behind it.
- * - "Cookie settings" in the footer reopens it and moves focus to "No thanks".
+ * - "Cookie settings" in the footer reopens it and moves focus to "No".
  * - An answer is saved through window.nidhiConsent and applied to the running
  *   analytics at once; the sheet and its link go away. Focus that was inside
  *   the sheet goes back to where it came from; focus elsewhere is left alone.
@@ -76,6 +76,12 @@
 
   // `byReader`: the reader asked for the sheet; `from`: the control they used.
   function openConsent(byReader, from) {
+    var current = document.getElementById('cookie-current');
+    if (current) {
+      var answer = byReader ? window.nidhiConsent.read() : null;
+      current.textContent = answer === 'accepted' ? current.dataset.yes : answer === 'declined' ? current.dataset.no : '';
+      current.hidden = !current.textContent;
+    }
     var wasOpen = !sheet.hidden;
     if (!wasOpen) {
       sheet.hidden = false;
@@ -109,7 +115,7 @@
     root.style.removeProperty('--cookie-room');
     watch(false);
     // Apply the choice to the running SDK straight away, both ways
-    // (Analytics.astro): a "No thanks" after an earlier "Sure" switches click
+    // (Analytics.astro): a "No" after an earlier "Yes" switches click
     // recording off and stops storing the visitor ID for the rest of this
     // visit too.
     window.nidhiConsent.apply();

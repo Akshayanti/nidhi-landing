@@ -142,10 +142,10 @@ describe('the net worth calculator on its page', () => {
       assert.equal(picked, 1);
     }
     {
-      // nothing entered: the empty state offers the example, and the disclaimer is there
+      // nothing entered: the empty state offers the example, and nothing is said of rates or shares
       assert.equal(one('.mcnw-emptyLead').textContent, rb.empty);
       assert.equal(exampleButton()?.textContent, island.example.show);
-      assert.equal(one('.mcnw-root > p.mcnw-disclaimer').textContent, rb.disclaimer);
+      none('.mcnw-disclaimer');
       none('.mcnw-exampleNote');
       none('.mcnw-csvErrors');
       none('.mcnw-csvConfirm');
@@ -299,6 +299,8 @@ describe('the net worth calculator on its page', () => {
     // Before the rates there is no total, and the loading notice stays.
     assert.equal(total(), null);
     assert.deepEqual(banners(), [['mcnw-banner mcnw-bannerInfo', 'status', island.rates.loading]]);
+    // Nothing is converted yet, so nothing is said of rates and shares.
+    none('.mcnw-disclaimer');
     await answer([
       ...EUR_RATES,
       { quote: 'JPY', rate: 0 },
@@ -312,6 +314,9 @@ describe('the net worth calculator on its page', () => {
     // 1,000 EUR + 1,000 USD / 2 - 200 GBP / 0.5 = 1,000 + 500 - 400 = 1,100 EUR.
     assert.equal(total(), '€1,100.00');
     assert.deepEqual(banners(), []);
+    // Once an amount is converted, the results end on the note about rates and shares.
+    assert.equal(one('.mcnw-results p.mcnw-disclaimer').textContent, `${rb.ratesNote} ${rb.disclaimer}`);
+    none('.mcnw-root > .mcnw-disclaimer');
     // A currency whose rate was zero, negative or not a number has no rate.
     for (const code of ['JPY', 'CHF', 'CAD']) {
       fillRow(3, { currency: code });
