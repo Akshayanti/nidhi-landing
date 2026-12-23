@@ -1196,3 +1196,71 @@ describe('the offer card: a rate that changes', () => {
     assert.ok(ids.every((id) => id !== ''));
   });
 });
+
+describe('the outer options row', () => {
+  function options(card: HTMLElement) {
+    return card.querySelector<HTMLDetailsElement>('details.lc-moreOptions')!;
+  }
+
+  function toggle(row: HTMLDetailsElement, open: boolean) {
+    row.open = open;
+    fireEvent(row, new window.Event('toggle'));
+  }
+
+  it('shows the changed group even when only one optional setting differs', () => {
+    const changes: Partial<VendorInput>[] = [
+      { rateKind: 'hybrid' }, { rateChangeKeeps: 'payment' },
+      { feeMajor: '30' }, { pointsCostMajor: '' }, { pointsRateReductionPct: '0.5' },
+      { extraMonthly: '25' }, { lumpSumsEncoded: '3:40' },
+      { prepayPenaltyPct: '1' }, { prepayPenaltyUntilMonth: '2' },
+    ];
+    for (const patch of changes) {
+      const { card, unmount } = show(loan(patch));
+      const row = options(card);
+      assert.equal(row.open, true, JSON.stringify(patch));
+      assert.equal(row.querySelector('summary .lc-fieldGroupState')?.textContent, c.foldSet);
+      unmount();
+    }
+  });
+
+  it('keeps an explicit choice through edits, except when a folded field needs attention', () => {
+    const { card, update } = show(loan());
+    const row = options(card);
+    assert.equal(row.open, false);
+    assert.equal(row.querySelector('summary .lc-fieldGroupState')?.textContent, c.moreOptionsContents);
+    toggle(row, true);
+    update(loan({ annualRatePct: '3' }));
+    assert.equal(row.open, true);
+    toggle(row, false);
+    update(loan({ feeMajor: '10' }));
+    assert.equal(row.open, false);
+    update(loan({ feeMajor: 'invalid' }));
+    assert.equal(row.open, true);
+    assert.equal(fold(card, c.costs.title).open, true);
+    assert.deepEqual(wiring(card, box(card, c.fee + ' (EUR)')), MARKED);
+  });
+
+  it('opens the penalty group and identifies a fractional last month, even after both rows were closed', () => {
+    const { card, update } = show(loan({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '5' }));
+    fold(card, c.penalty.title).toggle(false);
+    toggle(options(card), false);
+    update(loan({ prepayPenaltyPct: '2', prepayPenaltyUntilMonth: '5.5' }));
+    assert.equal(options(card).open, true);
+    assert.equal(fold(card, c.penalty.title).open, true);
+    assert.deepEqual(wiring(card, box(card, c.penaltyUntil)), MARKED);
+    assert.deepEqual(wiring(card, box(card, c.penaltyPct)), UNMARKED);
+  });
+
+  it('defers visible errors while typing but never shows a result for a bad offer', () => {
+    const { card, update } = show(loan());
+    const input = box(card, LABELS.principal);
+    input.focus();
+    fireEvent.input(input, { target: { value: 'bad' } });
+    update(loan({ principal: 'bad' }));
+    assert.ok(!errorOf(card));
+    assert.deepEqual(wiring(card, input), UNMARKED);
+    assert.deepEqual(rows(card), []);
+    fireEvent.blur(input);
+    assert.deepEqual(wiring(card, input), MARKED);
+  });
+});

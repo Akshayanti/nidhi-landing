@@ -349,7 +349,7 @@ export const cs: Dict = {
       limits: 'Tyto kontroly mohou problémy přehlédnout. Nenahradí vaši zpětnou vazbu ani testování se čtečkou obrazovky, na skutečném telefonu nebo v\u00A0režimu Windows High Contrast. Nemohu zaručit, že web funguje všem.',
     },
     barriers: {
-      intro: 'Poslední kontrola tohoto seznamu: 22. prosince 2026. Překážky přidávám, když se o\u00A0nich dozvím, a\u00A0odstraňuji je, když jsou opravené.',
+      intro: 'Poslední kontrola tohoto seznamu: 23. prosince 2026. Překážky přidávám, když se o\u00A0nich dozvím, a\u00A0odstraňuji je, když jsou opravené.',
       none: 'V\u00A0této verzi nevím o\u00A0žádných zbývajících překážkách, ale některé mi mohly uniknout.',
     },
     report: {
@@ -754,7 +754,7 @@ export const cs: Dict = {
         after:
           ' datum, podle kterého se určuje, kdy se zeptat znovu. Obsahuje jen „accepted“ nebo „declined“ a\u00A0toto datum a\u00A0nikam se neodesílá. Lišta se za rok zeptá znovu. Odpověď můžete kdykoli změnit v\u00A0„Nastavení cookies“.',
         older:
-          'Od 6. listopadu do 22. prosince 2026 se odpověď uchovávala v\u00A0cookie pro nidhi.today a\u00A0jeho subdomény, pokud váš prohlížeč cookies povoloval. Při vaší příští návštěvě se tento web pokusí odpověď přesunout do localStorage a\u00A0cookie smazat. Pokud prohlížeč webu nedovolí odpověď uložit, lišta se zeptá znovu při každé návštěvě.',
+          'Od 6. listopadu do 23. prosince 2026 se odpověď uchovávala v\u00A0cookie pro nidhi.today a\u00A0jeho subdomény, pokud váš prohlížeč cookies povoloval. Při vaší příští návštěvě se tento web pokusí odpověď přesunout do localStorage a\u00A0cookie smazat. Pokud prohlížeč webu nedovolí odpověď uložit, lišta se zeptá znovu při každé návštěvě.',
         planner: 'Vaše odpověď zde neplatí pro plánovač. Po spuštění se plánovač zeptá sám.',
       },
     },

@@ -62,7 +62,7 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
-    date: '2026-12-22',
+    date: '2026-12-23',
     items: [
       {
         id: 'site-cookie-choice',

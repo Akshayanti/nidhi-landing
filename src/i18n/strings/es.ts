@@ -362,7 +362,7 @@ export const es: Dict = {
       limits: 'Estas comprobaciones pueden pasar por alto problemas. No sustituyen tus comentarios ni las pruebas con un lector de pantalla, en un teléfono real o en Windows High Contrast. No puedo garantizar que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Revisé esta lista por última vez el 22 de diciembre de 2026. Añado barreras cuando me entero de ellas y las quito cuando se arreglan.',
+      intro: 'Revisé esta lista por última vez el 23 de diciembre de 2026. Añado barreras cuando me entero de ellas y las quito cuando se arreglan.',
       none: 'No conozco ninguna barrera pendiente en esta versión, pero puede que se me haya escapado alguna.',
     },
     report: {
@@ -783,7 +783,7 @@ export const es: Dict = {
         after:
           ', la fecha que se usa para decidir cuándo volver a preguntar. Solo contiene «accepted» o «declined» y esa fecha, y nunca se envía a ningún sitio. El aviso vuelve a preguntar pasado un año. Puedes cambiar tu respuesta en cualquier momento en «Configuración de cookies».',
         older:
-          'Del 6 de noviembre al 22 de diciembre de 2026, la respuesta se guardaba en una cookie para nidhi.today y sus subdominios, cuando tu navegador permitía cookies. La próxima vez que visites el sitio, este intentará pasar esa respuesta a localStorage y borrar la cookie. Si tu navegador no permite que el sitio guarde tu respuesta, el aviso vuelve a preguntar en cada visita.',
+          'Del 6 de noviembre al 23 de diciembre de 2026, la respuesta se guardaba en una cookie para nidhi.today y sus subdominios, cuando tu navegador permitía cookies. La próxima vez que visites el sitio, este intentará pasar esa respuesta a localStorage y borrar la cookie. Si tu navegador no permite que el sitio guarde tu respuesta, el aviso vuelve a preguntar en cada visita.',
         planner: 'Tu respuesta aquí no se aplica al planificador. Cuando el planificador se lance, preguntará por su cuenta.',
       },
     },

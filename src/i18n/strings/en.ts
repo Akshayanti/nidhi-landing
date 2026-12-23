@@ -455,7 +455,7 @@ export const en = {
       limits: 'These checks can miss problems. They can’t replace your feedback or testing with a screen reader, on a real phone or in Windows High Contrast. I can’t guarantee that the site works for everyone.',
     },
     barriers: {
-      intro: 'I last checked this list on December 22, 2026. I add barriers when I learn about them and remove them when they’re fixed.',
+      intro: 'I last checked this list on December 23, 2026. I add barriers when I learn about them and remove them when they’re fixed.',
       none: 'I know of no remaining barriers in this version, but I may have missed some.',
     },
     report: {
@@ -936,7 +936,7 @@ export const en = {
         after:
           ', the date used to decide when to ask again. It holds only “accepted” or “declined” and that date, and is never sent anywhere. The banner asks again after a year. You can change your answer at any time under “Cookie settings”.',
         older:
-          'From November 6 to December 22, 2026, the answer was kept in a cookie for nidhi.today and its subdomains, where your browser allowed cookies. The next time you visit, this site tries to move that answer into localStorage and delete the cookie. If your browser doesn’t let the site save your answer, the banner asks again on each visit.',
+          'From November 6 to December 23, 2026, the answer was kept in a cookie for nidhi.today and its subdomains, where your browser allowed cookies. The next time you visit, this site tries to move that answer into localStorage and delete the cookie. If your browser doesn’t let the site save your answer, the banner asks again on each visit.',
         planner: 'Your answer here does not apply to the planner. When the planner launches, it will ask for itself.',
       },
     },

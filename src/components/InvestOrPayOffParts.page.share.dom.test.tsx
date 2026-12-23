@@ -16,7 +16,8 @@ import {
 } from '../../test/investOrPayOffParts.page.tsx';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
+import { checkedScenario } from '../utils/shared/checkedLink.ts';
 import { formatAmount } from '../utils/shared/formatAmount.ts';
 import { compare, type Inputs } from '../utils/invest-or-pay-off/math.ts';
 import { DEFAULTS, decodeState } from '../utils/invest-or-pay-off/url.ts';
@@ -169,5 +170,53 @@ describe('the invest or pay off calculator: links, sharing and saving', () => {
     // Every value kept was the form's, never the address.
     assert.ok(addressUntouched());
     nothingTypedSent('2500');
+  });
+});
+
+describe('the invest or pay off calculator: recovering a comparison', () => {
+  it('holds back a truncated link until Start again and returns focus to the example', () => {
+    const short = checkedScenario(LINK).slice(0, -1);
+    arriveWith(short);
+    mount();
+    assert.equal(one('.lc-linkDamaged h2').textContent, t.export.damagedHeading);
+    assert.equal(one('[role="alert"]').textContent, t.export.damagedLink);
+    assert.ok(!document.querySelector('.iop-root'));
+    assert.equal(headline(), null);
+    assert.equal(shared(), short);
+    assert.deepEqual(events, []);
+    const start = one('.lc-linkDamaged button');
+    assert.equal(start.textContent, t.export.startAgain);
+    fireEvent.click(start);
+    const form = one('form.ifc-form');
+    assert.equal(form.tabIndex, -1);
+    assert.ok(document.activeElement === form);
+    assert.ok(!document.querySelector('.lc-linkDamaged'));
+    assert.equal(shared(), '');
+    assert.equal(boxes.balance().value, String(DEFAULTS.balance));
+    assert.ok(headline());
+    assert.deepEqual(events, []);
+    assert.ok(addressUntouched());
+  });
+
+  it('restores a settled comparison immediately, even after pressing Reset twice', () => {
+    arriveWith(LINK);
+    mount();
+    const previous = headline();
+    assert.ok(previous);
+    const reset = one('.iop-reset');
+    fireEvent.click(reset);
+    assert.ok(headline() !== previous);
+    const undo = one('.tool-undo button');
+    fireEvent.click(reset);
+    assert.ok(one('.tool-undo button') === undo);
+    fireEvent.click(undo);
+    assert.equal(headline(), previous);
+    assert.equal(currencySelect().value, 'USD');
+    assert.equal(ariaDisabled(xlsxButton()), false);
+    assert.equal(ariaDisabled(shareButton()), false);
+    assert.ok(!document.querySelector('.tool-undo'));
+    clock.pass(600);
+    assert.equal(headline(), previous);
+    assert.ok(addressUntouched());
   });
 });

@@ -26,8 +26,8 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
-    date: 'Dec 22, 2026',
-    iso: '2026-12-22',
+    date: 'Dec 23, 2026',
+    iso: '2026-12-23',
     material: true,
     summary: 'Your answer on the cookie banner now covers this site only. It stays in your browser for a year, then the site asks again. The buttons now say “No” and “Yes”, and Cookie settings shows your current answer. The Learning path uses the same newsletter form and analytics labels as lessons.',
     details: [
