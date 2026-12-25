@@ -59,38 +59,48 @@ const webPageSchema = {
 
 <BaseLayout locale={locale} alternates={LOCALES} title={v.meta.title} description={v.meta.description} jsonLd={[webPageSchema]}>
   <section class="vol-page">
-    <div class="vol-container">
+    <div class="info-page vol-container">
       <header>
         <h1 class="vol-title">{v.title}</h1>
         <p class="vol-lead">{v.lead}</p>
         {hasGuides && <p class="vol-howto">{howTo.volunteerLine} <a href={localizedPath(locale, GUIDE_HUB)}>{howTo.volunteerLink}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>}
       </header>
 
-      <h2>{v.nowHeading}</h2>
-      <ul class="names" role="list">
-        {OPEN.map((l) => <li lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].label}</li>)}
-      </ul>
-      <p class="vol-note">{v.nowNote}</p>
+      <div class="info-pair">
+        <div>
+          <h2>{v.nowHeading}</h2>
+          <ul class="names" role="list">
+            {OPEN.map((l) => <li lang={LOCALE_META[l].htmlLang}>{LOCALE_META[l].label}</li>)}
+          </ul>
+          <p class="vol-note">{v.nowNote}</p>
+        </div>
+        <div>
+          <h2>{v.nextHeading}</h2>
+          <ul class="names" role="list">
+            {UPCOMING.map((u) => <li lang={u.lang} dir={u.dir}>{u.name}</li>)}
+          </ul>
+          <p class="vol-note">{v.nextNote}</p>
+        </div>
+      </div>
 
-      <h2>{v.nextHeading}</h2>
-      <ul class="names" role="list">
-        {UPCOMING.map((u) => <li lang={u.lang} dir={u.dir}>{u.name}</li>)}
-      </ul>
-      <p class="vol-note">{v.nextNote}</p>
-
-      <h2>{v.doHeading}</h2>
-      <ul class="vol-list">
-        <li>{v.do.review}</li>
-        <li>{v.do.words}</li>
-        <li>{v.do.lessons}</li>
-      </ul>
-
-      <h2>{v.getHeading}</h2>
-      <ul class="vol-list">
-        <li><strong>{v.get.say.lead}</strong>{v.get.say.rest}</li>
-        <li><strong>{v.get.credit.lead}</strong>{v.get.credit.rest}</li>
-        <li><strong>{v.get.beta.lead}</strong>{v.get.beta.rest}<a href={localizedPath(locale, '/beta/')}>{v.get.beta.link}</a>{v.get.beta.after}</li>
-      </ul>
+      <div class="info-pair">
+        <div>
+          <h2>{v.doHeading}</h2>
+          <ul class="vol-list">
+            <li>{v.do.review}</li>
+            <li>{v.do.words}</li>
+            <li>{v.do.lessons}</li>
+          </ul>
+        </div>
+        <div>
+          <h2>{v.getHeading}</h2>
+          <ul class="vol-list">
+            <li><strong>{v.get.say.lead}</strong>{v.get.say.rest}</li>
+            <li><strong>{v.get.credit.lead}</strong>{v.get.credit.rest}</li>
+            <li><strong>{v.get.beta.lead}</strong>{v.get.beta.rest}<a href={localizedPath(locale, '/beta/')}>{v.get.beta.link}</a>{v.get.beta.after}</li>
+          </ul>
+        </div>
+      </div>
 
       {/* The note comes before the button and describes it, so a reader
           knows the form is in English and on another site before opening it,
@@ -108,14 +118,7 @@ const webPageSchema = {
 <style>
   .vol-howto { font-size: var(--text-small); color: var(--color-text-secondary); margin-top: 0.5rem; }
   .vol-page {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-10) var(--space-4);
-  }
-
-  .vol-container {
-    max-width: calc(var(--layout-reading) - 2 * var(--layout-gutter));
-    width: 100%;
+    padding: var(--space-10) var(--page-inset);
   }
 
   .vol-title {
@@ -130,7 +133,6 @@ const webPageSchema = {
     font-size: var(--text-prose);
     line-height: 1.6;
     color: var(--color-text-secondary);
-    max-width: var(--measure);
   }
 
   h2 {
@@ -147,7 +149,7 @@ const webPageSchema = {
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-6);
     list-style: none;
-    padding: 0;
+    padding-inline-start: 0;
     margin: 0;
     color: var(--color-text-primary);
     font-weight: 600;
@@ -155,7 +157,6 @@ const webPageSchema = {
 
   .vol-note,
   .vol-small {
-    max-width: var(--measure);
     margin-top: var(--space-2);
     color: var(--color-text-secondary);
     line-height: 1.6;
@@ -176,7 +177,6 @@ const webPageSchema = {
     padding-left: 1.2rem;
     line-height: 1.6;
     color: var(--color-text-primary);
-    max-width: var(--measure);
   }
 
   .vol-list li + li {

@@ -21,10 +21,9 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Labels and buttons are in sentence case, with no extra letter spacing. No capitals by style; currency codes and acronyms keep theirs.
 - Headings and main buttons are 700, labels and other buttons 600, text 400.
 - Headings have a line height of 1.25, or 1.4 in Devanagari, and break into even lines, except the home page's main title, which wraps as it comes.
-- Running text is body size (1rem) at every screen width, with a line height of 1.6, left-aligned in a text colour, in one shared measure of 35rem set on its container. Tables, charts and panels of figures are not held to the measure.
-- A box that holds only text is no wider than the measure plus its padding: the box is narrowed, never the text left to fill part of a wide box. Ordinary prose needs no box, only a heading.
-- On a page with a wide tool or figure, the prose below it is one centred reading column. A note about a result sits directly under that result and shares its left edge. A hint tied to a control may be 0.875rem and is no wider than the control.
-- Lessons and guides keep their own larger reading size.
+- Running text is body size (1rem) at every screen width, with a line height of 1.6 and left alignment. Lessons and guides keep their larger reading size.
+- On the public site, use the homepage hero’s margins throughout. The content area is up to 78rem wide, with 24px minimum gutters or 16px below 640px. Paragraphs, lists, dated entries and tool explanations fill the width of their section. Set the width once on the page or grid. Keep headings above their content and pair only complete groups. The homepage hero keeps its own internal layout.
+- Ordinary prose needs no box. Allow space for list markers and padding inside cards. A note about a result sits directly under that result and shares its left edge. A hint tied to a control may be 0.875rem and is no wider than the control.
 - Short headings take no full stop. A heading that is a whole sentence, such as a result, may keep it.
 - Italics are for titles of works and unfamiliar foreign words, never for emphasis, and never in Devanagari.
 - Tighter letter spacing only on titles over 32 px, and never in Devanagari.
@@ -85,7 +84,7 @@ What the owner has agreed for the site and the planner alike, so a reader who mo
 - Small changes take 120 ms, ordinary ones 150 ms, large surfaces 200 ms to arrive and 150 ms to leave, all easing out.
 - With reduced motion nothing moves and nothing is lost.
 - Only opacity and position change. Motion starts from what was pressed, happens once, and never delays the next press.
-- On the public homepage, the three planner examples can advance once while in view. Each gets eight visible seconds. They finish on the first question. Focus pauses playback, the reader can take over, and reduced motion leaves every change to the reader.
+- On the public homepage, three planner examples alternate with introductions to the lessons and calculators. Each gets six visible seconds. After one pass the first question stays in view. Focus, interaction or Escape stops playback. The arrows stay available and reduced motion leaves every change to the reader.
 - Nothing moves while someone types.
 - Done is a tick that stays beside the words. The tick may swell once, and only when the thing really is done. It never celebrates a decision about money.
 - Not used: blur, content wiped in from behind an edge, lists arriving row by row, anything that loops, a stretch at the end of a scroll beyond the phone's own.

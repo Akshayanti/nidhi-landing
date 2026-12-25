@@ -92,7 +92,7 @@ export const en = {
       investOrPayOff: 'Invest or pay off',
       allTools: 'All free tools',
       about: 'About nidhi',
-      beliefs: 'What I believe',
+      beliefs: 'Principles',
       editorialPolicy: 'Editorial policy',
       changes: "What's changed",
       contact: 'Contact',
@@ -134,7 +134,7 @@ export const en = {
       investOrPayOff: 'Invest or pay off',
       allTools: 'All free tools',
       about: 'About nidhi',
-      beliefs: 'What I believe',
+      beliefs: 'Principles',
       volunteers: 'Volunteer',
       beta: "Planner beta",
       editorialPolicy: 'How lessons are written',
@@ -214,12 +214,12 @@ export const en = {
     meta: {
       title: 'About nidhi: Personal Finance Explained | nidhi',
       description:
-        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
+        'Meet the founder of nidhi, read the principles behind the free lessons and tools, and see how lessons are researched, checked and corrected.',
     },
     schema: {
       name: 'About nidhi',
       description:
-        'nidhi is about personal finance, from your first decision at a bank to what to keep in mind for estate planning. Who writes it, and how lessons are sourced.',
+        'Meet the founder of nidhi, read the principles behind the free lessons and tools, and see how lessons are researched, checked and corrected.',
       organization:
         'nidhi.today is personal finance education for a whole working life: sourced lessons, short guides and free calculators covering everyday money, saving, borrowing, investing, risk, taxes and retirement.',
       /**
@@ -251,12 +251,12 @@ export const en = {
      */
     intro:
       'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
-    introWho: 'nidhi is a one-person project.',
+    introWho: 'I’m nidhi’s founder. I run the site on my own from Prague.',
     /** In the order the page shows them: the founder, the method, the proof, the limit. */
     sections: {
       whyIStarted: 'Why I started nidhi',
       howLessonIsMade: 'How a lesson is made',
-      checkMyWork: 'Check my work',
+      checkMyWork: 'Sources and corrections',
       whereItStops: 'Where nidhi stops',
     },
     body: {
@@ -274,7 +274,7 @@ export const en = {
       whyIStarted: {
         before:
           "I wanted a tool to manage money in multiple currencies and plan for life across borders. I couldn't find one, so I started nidhi. The lessons grew from my own questions. Read ",
-        link: 'what I believe',
+        link: 'the principles behind nidhi',
         after: '.',
       },
       howLessonIsMade: {
@@ -284,7 +284,7 @@ export const en = {
         after: '.',
       },
       checkMyWork:
-        'I build the tools described in the lessons so you can try the calculations yourself. A lesson that rests on a study names it and lists its sources under “Suggested reading”.',
+        'The free tools let you try the calculations in the lessons yourself. A lesson that rests on a study names it and lists its sources under “Suggested reading”.',
       /** Counted at build (src/utils/sourceCounts.ts); says what it does not count. */
       sourcesCount:
         "Across {lessons} published lessons, the further-reading lists point to {sources} distinct books, papers and reference pages. This count covers only the sources listed under “Suggested reading”.",
@@ -294,9 +294,9 @@ export const en = {
        * page. Absent at zero.
        */
       correctionsCount: {
-        one: "I've also published 1 correction to a lesson, shown in the lesson itself for three months and listed in ",
-        few: "I've also published {count} corrections to lessons, each shown in the lesson itself for three months and listed in ",
-        other: "I've also published {count} corrections to lessons, each shown in the lesson itself for three months and listed in ",
+        one: "There has been 1 correction to a lesson. It appears in that lesson for three months and stays listed in ",
+        few: "There have been {count} corrections to lessons. Each appears in the lesson for three months and stays listed in ",
+        other: "There have been {count} corrections to lessons. Each appears in the lesson for three months and stays listed in ",
         link: 'the editorial policy',
         after: '.',
       },
@@ -311,21 +311,21 @@ export const en = {
   },
 
   /**
-   * The beliefs page. Prose-heavy like `about`, plus a list of beliefs whose
-   * order and accent colours are hand-picked, so the list lives in the
+   * The principles on About. The principles have a specific
+   * order and hand-picked accent colours, so the list lives in the
    * component and this catalog holds only what a reader reads, keyed by the
    * name the component looks up.
    */
   beliefs: {
     meta: {
-      title: 'What I Believe About Personal Finance | nidhi',
+      title: 'The principles behind nidhi | nidhi',
       description:
-        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
+        'The principles behind nidhi include free lessons, evidence for rules of thumb, no ads and no selling your data.',
     },
     schema: {
-      name: 'What I Believe',
+      name: 'The principles behind nidhi',
       description:
-        'What I believe, building nidhi: personal finance anyone can follow, a reason behind every rule, free lessons, no ads and no selling your data.',
+        'The principles behind nidhi include free lessons, evidence for rules of thumb, no ads and no selling your data.',
       organization:
         'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
       foundingLocation: 'Prague',
@@ -342,9 +342,9 @@ export const en = {
         multiCurrencyFinance: 'Multi-Currency Finance',
       },
       breadcrumbHome: 'Home',
-      breadcrumbAbout: 'What I believe',
+      breadcrumbAbout: 'Principles',
     },
-    title: 'What I believe',
+    title: 'The principles behind nidhi',
     items: {
       frustration: {
         heading: 'Managing money should be simpler',
@@ -356,7 +356,7 @@ export const en = {
       },
       accessibility: {
         heading: 'Everyone should be able to manage their own money',
-        body: "I'm queer, neurodivergent and a person of colour. Accessibility matters to me personally. Money tools should work whether you're colour blind, use a screen reader, or have ADHD or dyslexia.",
+        body: "I’m nidhi’s founder, and accessibility is personal for me. I’m queer, neurodivergent and a person of colour. Money tools should work whether you're colour blind, use a screen reader, or have ADHD or dyslexia.",
       },
       freeForever: {
         heading: 'The lessons are free, forever',
@@ -371,7 +371,7 @@ export const en = {
       },
       madeInPrague: {
         heading: 'Made in Prague, spread by word of mouth',
-        body: 'I build nidhi independently in Prague, without venture capital or a marketing team. If you find it useful, tell someone who might too.',
+        body: 'I founded nidhi in Prague and build it without venture capital or a marketing team. If you find it useful, tell someone who might too.',
       },
     },
     /** Each supporting note links to where the reader can check the commitment. */
@@ -381,15 +381,15 @@ export const en = {
         link: 'Look up a term in the glossary',
       },
       accessibility: {
-        text: "I build for keyboard use, your browser’s text size, reduced motion and both themes. I’m still working to improve accessibility.",
-        link: 'See what I’ve checked and how to report a problem',
+        text: "nidhi supports keyboard navigation, your browser’s text size, reduced motion and both light and dark themes. Work on accessibility continues.",
+        link: 'See the accessibility checks and report a problem',
       },
       freeForever: {
         text: "Every lesson is available without an account or payment. That won't change.",
         link: 'Open the learning path',
       },
       rulesOfThumb: {
-        text: 'I explain why a rule exists, what evidence supports it, when it falls short and how your circumstances matter.',
+        text: 'The lessons explain why a rule exists, what evidence supports it, when it falls short and how your circumstances matter.',
         link: 'Read how lessons are written and corrected',
       },
       noAds: {
@@ -417,23 +417,23 @@ export const en = {
     meta: {
       title: 'Accessibility and How to Report a Barrier | nidhi',
       description:
-        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what I’ve tested and how to report a barrier.',
+        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what the accessibility checks cover and how to report a barrier.',
     },
     schema: {
       name: 'Accessibility',
       description:
-        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what I’ve tested and how to report a barrier.',
+        'Find out how nidhi supports keyboard navigation, larger text and screen readers, what the accessibility checks cover and how to report a barrier.',
       breadcrumbHome: 'Home',
       breadcrumbThis: 'Accessibility',
     },
     title: 'Accessibility',
     intro:
-      'I want you to be able to use nidhi however you read or move through a page. Here’s what I’ve checked, what I may have missed and how to tell me if something gets in your way.',
+      'Here’s how to use nidhi with the keyboard, larger text or a screen reader, what the checks cover and how to report anything that gets in your way.',
     sections: {
       works: 'What works today',
-      reviewed: 'How I check accessibility',
-      barriers: 'Barriers I know about',
-      report: 'Tell me about a barrier',
+      reviewed: 'Accessibility checks',
+      barriers: 'Known barriers',
+      report: 'Report a barrier',
     },
     works: {
       textSize: 'Text grows with your browser’s text size and with zoom.',
@@ -446,21 +446,21 @@ export const en = {
       languages: 'The site’s own pages are in five languages. The lessons are in English only.',
     },
     reviewed: {
-      scope: 'Before I publish changes, automated checks look for text that’s too small, controls that are hard to tap and content that runs off the screen. They check every page at phone width. The free tools also get accessibility checks in every language, in both light and dark themes.',
-      limits: 'These checks can miss problems. They can’t replace your feedback or testing with a screen reader, on a real phone or in Windows High Contrast. I can’t guarantee that the site works for everyone.',
+      scope: 'Before changes go live, automated checks look for text that’s too small, controls that are hard to tap and content that runs off the screen. They check every page at phone width. The free tools also get accessibility checks in every language, in both light and dark themes.',
+      limits: 'These checks can miss problems. They can’t replace your feedback or testing with a screen reader, on a real phone or in Windows High Contrast. Passing the checks doesn’t guarantee the site works for everyone.',
     },
     barriers: {
-      intro: 'I last checked this list on December 23, 2026. I add barriers when I learn about them and remove them when they’re fixed.',
-      none: 'I know of no remaining barriers in this version, but I may have missed some.',
+      intro: 'This list was last checked on December 23, 2026. New barriers are added as they come to light and removed once fixed.',
+      none: 'There are no known barriers in this version. Some may have been missed.',
     },
     report: {
-      before: 'Write to ',
+      before: 'Email the founder of nidhi at ',
       between: ', message ',
       afterInstagram: ' on Instagram, or ',
       githubLink: 'open an issue on GitHub',
       after: ', with the page and what you were trying to do.',
       diagnosis: 'You do not need to share a diagnosis.',
-      setting: 'If a setting on the page would help you, tell me which.',
+      setting: 'If a setting on the page would help, please say which one.',
     },
   },
 
@@ -492,17 +492,17 @@ export const en = {
     },
     title: 'How lessons are written',
     intro: {
-      before: 'Money writing should be easy to check and honest about its limits. This is how I build, source, check and correct every lesson. Read ',
+      before: 'As nidhi’s founder, I’m responsible for every lesson published here. Here’s how lessons are researched, written, checked and corrected. Read ',
       aboutLink: 'about nidhi',
       middle: ' and ',
-      beliefsLink: 'what I believe',
+      beliefsLink: 'the principles behind nidhi',
       after: '.',
     },
     sections: {
       howALessonIsBuilt: 'Five steps for every idea',
       sourcesAndFigures: 'Where the numbers come from',
       anyCountry: 'What changes where you live',
-      ai: 'How I use AI',
+      ai: 'How AI is used',
       advice: 'Where education stops',
       corrections: 'Corrections',
     },
@@ -562,8 +562,8 @@ export const en = {
         before: 'Found an error, an out-of-date figure, a claim that no longer holds, a figure with no source or label, or two lessons that disagree? Email ',
         after: '.',
       },
-      correctionsHow: 'A correction that could change your understanding or decision is made in the lesson and shown in its “Updated” date. I note it in the lesson for three months and list it here, where it stays.',
-      correctionsTypos: 'I fix typos without changing the “Updated” date.',
+      correctionsHow: 'When a correction could change how you understand something or what you decide, the lesson’s “Updated” date changes. A note appears in the lesson for three months. The correction stays listed here.',
+      correctionsTypos: 'Typo fixes leave the “Updated” date unchanged.',
     },
   },
 
@@ -584,14 +584,14 @@ export const en = {
     },
     title: 'Help translate nidhi',
     lead:
-      'I use AI to draft translations of nidhi’s pages and tools. I’m looking for native or near-native speakers of Spanish, Czech and Marathi to review them and help translate the lessons, which are currently only in English. Experience in finance is welcome.',
+      'nidhi uses AI for first drafts of translations. Volunteer reviewers help make them sound natural. If you speak Spanish, Czech or Marathi at a native or near-native level, you can review pages and tools or help translate the lessons, which are currently only in English. Experience in finance is welcome.',
     nowHeading: 'Help needed now',
     nowNote: 'Hindi is already covered.',
     cta: 'Open the volunteer form',
     note: { before: 'The form is in English and opens in Google Forms. What it collects and how long it is kept: ', link: 'privacy notice', after: '.' },
     nextHeading: 'Coming next',
     nextNote:
-      'Leave your contact details on the form and I’ll get in touch when work on your language begins.',
+      'Leave your contact details on the form and nidhi’s founder will get in touch when work on your language begins.',
     doHeading: 'What you’d do',
     do: {
       review: 'Review the site’s pages and tools in your language.',
@@ -626,7 +626,7 @@ export const en = {
     },
     title: "The planner beta",
     lead: "The planner brings together what you own, what you owe, what you earn and what you expect to spend. You can see how your net worth could change over time and which assumptions the planner uses.",
-    opens: "The beta is free. It's planned to open in the first quarter of 2027. Access may open earlier, in stages. The planner's launch date isn't set yet.",
+    opens: "The beta is free. It's planned to open in the first quarter of 2027.",
     /** The next two are the home page's; this page says the same, in `does`, one thing at a time. */
     inHeading: "What you’ll be able to explore",
     /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
@@ -643,7 +643,7 @@ export const en = {
     get: {
       during: { heading: "During the beta", text: "The paid features are free." },
       freeYear: { heading: "For 12 months after the planner launches", text: "The paid features stay free. This is your free year." },
-      after: { heading: "After your free year", text: "You choose: keep the paid features at a founding price, or move to the free plan." },
+      after: { heading: "After your free year", text: "You choose: keep the paid features at a discounted price, or move to the free plan." },
       noCard: "You won’t need a card during the beta or your free year. You’ll only be charged if you choose to subscribe.",
     },
     doesHeading: "What the planner does",
@@ -659,28 +659,28 @@ export const en = {
     not: "It isn't a budgeting app or an adviser. You enter your own numbers. It doesn't connect to your bank, track your spending or pick investments.",
     endHeading: "When your free year ends",
     end: {
-      remind: "Once you have an account, I'll remind you 30 days, 14 days and 1 day before your free year ends, in the planner and by email. Then you have two choices.",
+      remind: "Once you have an account, you’ll get reminders in the planner and by email 30 days, 14 days and 1 day before your free year ends. Then you have two choices.",
       keepHeading: "Keep the paid features",
-      keep: "You have until 30 days after your free year ends to subscribe at the founding price. You pay yearly, and the price stays the same as long as you stay subscribed.",
+      keep: "You have until 30 days after your free year ends to subscribe at the discounted price. You pay yearly, and the price stays the same as long as you stay subscribed.",
       cancel: "If you cancel and come back later, you’ll pay the regular price.",
       freeHeading: "Move to the free plan",
       free: "Your data stays, and you can export it any time.",
     },
     undecidedHeading: "Not decided yet",
-    undecided: "The prices and the launch date aren't set. I'll announce them before the planner launches.",
+    undecided: "The prices and the launch date aren't set. Both will be announced before the planner launches.",
     whyHeading: "Why join",
     why: {
       early: "You see the planner before it opens to everyone.",
-      shape: "What you tell me shapes what it becomes.",
-      whole: "The free tools answer one question at a time. I'm building the planner so you can see the whole picture and compare decisions before you make them.",
+      shape: "Your feedback helps shape the planner.",
+      whole: "The free tools answer one question at a time. The upcoming planner will bring those questions together so you can compare decisions before you make them.",
     },
     howHeading: "How to become a beta tester",
     invite: "The beta is by invite only. Invites go out in stages, so not everyone can create an account straight away.",
     how: {
-      join: "Join the waitlist below.",
+      join: "Join the waitlist.",
       email: "While you're on the waitlist, you get one email when your access opens. That email is your invite.",
       account: "Create your account while the beta is open. Anyone who does is a beta tester.",
-      use: "Use the planner, and tell me what's missing.",
+      use: "Try the planner and share what’s missing.",
     },
   },
   changes: {
@@ -729,7 +729,7 @@ export const en = {
     title: 'Free personal finance tools that run in your browser',
     lead: 'No signup or account needed. Every calculator below runs entirely in your browser, so what you type stays on your device. Where a currency needs converting, the tools use the latest official exchange rates.',
     /** Under the tool cards: the planner, with a link to /beta/. */
-    planner: { text: "Each tool answers one question. I’m building the planner to keep the whole picture together. Beta testers get its paid features free for 12 months after launch.", link: "How the planner beta works" },
+    planner: { text: "Each tool answers one question. The upcoming planner will bring those questions together. The beta is by invitation. Beta testers get the paid features free for 12 months after launch.", link: "How the planner beta works" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'One currency or several',
@@ -781,7 +781,7 @@ export const en = {
       before: 'Want the reasoning behind these tools? Read the ',
       blogLink: 'learning path',
       middle: ', the curriculum that informs them, or ',
-      beliefsLink: 'what I believe about money and planning',
+      beliefsLink: 'the principles behind nidhi',
       after: '.',
     },
   },
@@ -828,8 +828,39 @@ export const en = {
       breadcrumbThis: 'Privacy',
     },
     title: 'Privacy notice',
-    intro:
-      'The short version: we collect as little as we can, we don’t sell anything, and you can get rid of what we have whenever you want. The planner is not running yet. What this notice says about how the planner handles data applies once it is running.',
+    intro: 'This notice covers nidhi.today. The planner hasn’t launched yet. The sections about the planner apply once it launches.',
+    quick: {
+      title: 'Quick Version',
+      tools: {
+        question: 'Can nidhi see the numbers I enter?',
+        before: 'No. The ',
+        link: 'free tools',
+        after: ' do the maths in your browser. If you share a link, spreadsheet or PDF, others may see your numbers.',
+      },
+      consent: {
+        question: 'What happens if I say “No” to cookies?',
+        answer: 'PostHog EU still receives basic visit details and some tool choices, such as currency. “Yes” adds click tracking, heatmaps and a browser ID that links visits. Choosing “No” in Cookie settings at the bottom of the page removes that ID and stops click tracking. It doesn’t erase earlier events.',
+      },
+      sale: {
+        question: 'Does nidhi sell my data or record my screen?',
+        answer: 'No. There are no ads, and nidhi doesn’t sell your data or record your screen.',
+      },
+      signup: {
+        question: 'What happens to my email if I sign up?',
+        before: 'For the newsletter or planner waitlist, nidhi ',
+        link: 'stores your email, signup page and time in Google Workspace',
+        after: '. Whatever you choose on the cookie banner, nidhi records newsletter signups, confirmations and unsubscribes under a code based on your email. Only a “Yes” on the banner links your page visits to that code.',
+      },
+      rights: {
+        question: 'How can I see or delete my data?',
+        email: 'Email nidhi',
+        before: ' to ',
+        request: 'request a copy or deletion',
+        middle: '. Analytics events ',
+        retention: 'expire after 12 months',
+        after: '. Only events linked to your newsletter code can be traced back to you on this site.',
+      },
+    },
     /** The label before the date. The trailing space is the one before `<time>`. */
     updatedLabel: 'Last updated: ',
     updatedLink: 'see what changed',
@@ -1006,7 +1037,7 @@ export const en = {
       reading: {
         before: 'Which lessons you’ve read (',
         after:
-          '), so we can show a subtle “read” indicator next time and suggest your next lesson on the homepage and the learning path, including the next step on each route under “Which sounds like you?”.',
+          '), so the site can mark lessons you’ve read and suggest your next lesson on the learning path.',
       },
       subscription: {
         before: 'Whether you’ve confirmed your newsletter subscription (',
@@ -1138,7 +1169,7 @@ export const en = {
         rest: ' until you clear your browser data, or until you say no on the cookie banner, which removes it.',
       },
       consentCookie: {
-        lead: 'Your cookie-banner cookie:',
+        lead: 'Your answer on the cookie banner:',
         rest: ' a year from your choice, or until you clear your browser data. A new choice starts the year again.',
       },
       localStorage: {
@@ -1401,59 +1432,68 @@ export const en = {
       successBody: "If you’re invited, your invitation will arrive by email. That’s the only email the waitlist sends.",
     },
     hero: {
-      promise: 'The upcoming nidhi planner will bring your savings, investments and debts across currencies into one plan.',
+      join: 'Join planner waitlist',
+      calculators: 'Try free calculators',
+      lessons: 'Read free lessons',
+      currencies: 'across currencies',
+      savings: 'Savings in euros',
+      investments: 'Investments in US dollars',
+      debts: 'Debts in rupees',
+      plan: 'One plan',
       stories: [
         {
           heading: 'What does all your money add up to?',
-          text: 'You’ll be able to see what you own minus what you owe, then explore how saving more each month could change your plans.',
-          caption: 'Saving more each month',
+          text: 'The upcoming nidhi planner will show what you own minus what you owe {highlight}. See how saving more could change your plans.',
+          caption: 'Your savings over time',
+          upper: 'Saving more each month',
+          lower: 'Saving as usual',
+          effect: 'Saving more each month could grow your balance faster.',
+        },
+        {
+          heading: 'Where can you learn about money?',
+          text: 'nidhi brings {highlight} and practical guides together in one place.',
+          highlight: 'free lessons',
+          caption: 'A path through the lessons',
+          learning: ['Cash flow', 'Budgeting', 'Saving vs. investing'],
+          effect: 'Your reading progress is saved in this browser.',
         },
         {
           heading: 'What if you earned less?',
-          text: 'You’ll be able to try a lower salary and see what you could still save after expenses.',
-          caption: 'A lower salary',
+          text: 'The upcoming nidhi planner will show what you could save after a pay cut, even if you earn and spend {highlight}.',
+          caption: 'Money left after expenses',
+          upper: 'Current salary',
+          lower: 'Lower salary',
+          effect: 'If spending stays the same, a pay cut leaves less to save.',
+        },
+        {
+          heading: 'Can you use a calculator without signing up?',
+          text: 'Yes. Try any of nidhi’s {highlight} without an account. Your browser does the maths.',
+          highlight: 'five free calculators',
+          caption: 'Example loan of {amount} at {rate} a year',
+          loan: {
+            assumptions: 'Fixed rate, no fees. Rounded to whole euros.',
+            monthly: 'Monthly payment',
+            interest: 'Total interest',
+            short: '3 years',
+            long: '5 years',
+          },
+          effect: 'With five years instead of three, you pay {less} less a month but {more} more in interest.',
         },
         {
           heading: 'What if prices rose faster?',
-          text: 'You’ll be able to try a higher inflation rate and see whether and when your savings could cover your spending.',
-          caption: 'Higher living costs',
+          text: 'In the upcoming nidhi planner, you’ll see whether and when your savings {highlight} could cover your spending if inflation rose.',
+          caption: 'What your savings can buy',
+          upper: 'Prices rise as expected',
+          lower: 'Prices rise faster',
+          effect: 'If prices rise faster, the same savings buy less.',
         },
       ],
       example: 'Illustrative example',
       previous: 'Previous example',
       next: 'Next example',
-      pause: 'Pause',
-      start: 'Start',
-      resume: 'Resume',
-      replay: 'Replay',
-    },
-    /**
-     * "Which sounds like you?", beside the hero: three readers' situations, each
-     * followed through a lesson (Read), a free tool (Try) and the planner
-     * (Plan). Keyed by `SITUATIONS` in src/utils/home/startingPoints.ts. Each
-     * `who` is a reader speaking, so it carries its own quotation marks;
-     * `lesson` is a short form of the lesson's title (the lesson itself is in
-     * English), and the Plan row is the planner question in `planner.questions`.
-     * The reader who is new to money (`basics`, first) gets no invented planner
-     * question: its `plan` says what the planner brings together, in the
-     * planner section's own words, without quotation marks.
-     */
-    situations: {
-      heading: "Three questions to start with",
-      read: 'Read',
-      try: 'Try',
-      plan: "Planner",
-      /** Under a planner question, on its own line with a clock mark: the planner is not open yet. */
-      soon: "In development",
-      /** Counts filled in at build: live ladder lessons and released tools. */
-      more: "Explore {lessons} lessons and {tools} free tools.",
-      /** Jumps to the lessons section; the page adds the arrow. */
-      moreLink: "Find a lesson",
-      items: {
-        basics: { who: "“How much do I have once I subtract my debts?”", lesson: 'What is net worth?', plan: "See what you own and owe alongside your income and spending." },
-        currencies: { who: "“How do I add up accounts in different currencies?”", lesson: 'Managing money across currencies' },
-        loans: { who: "“Which loan costs less overall?”", lesson: 'How to compare loan terms' },
-      },
+      count: '{n} of {total}',
+      position: 'Example {n} of {total}.',
+      controlsHint: 'Use the left and right arrow keys to change slides. Choosing a slide stops automatic changes.',
     },
     /** The lessons section: the ways in, one line each. */
     lessons: {
@@ -1494,18 +1534,14 @@ export const en = {
       /** A link to /beta/; the page adds the arrow. */
       heading: "The nidhi planner",
       body: "The free net worth calculator shows what you own minus what you owe today, even across currencies. The planner will add your income and spending. Try a lower salary and see how your plans could change, with the assumptions in view.",
-      questions: {
-        loan: "“How would the payments affect what I can save?”",
-        currencies: "“How much of my net worth is in each currency?”",
-      },
     },
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
-      label: "Why I started nidhi",
+      label: "A note from nidhi’s founder",
       /** The founder's own words. The founder is never given a gender in any language. */
-      quote: "“I believe everyone should be able to learn about money for free. When I explain an idea, I show you how it works, where it can fall short and how to check the numbers yourself. I won’t tell you what to buy.”",
+      quote: "“I started nidhi because I wanted to plan a life across borders and couldn’t find a tool that brought my money in different currencies together. The lessons grew out of my own questions. I want anyone to be able to learn about money for free.”",
       signOff: 'With love, from Prague',
-      trustLine: "I cite my sources. There are no ads, and I don’t sell your data.",
+      trustLine: "Lessons cite their sources. nidhi has no ads and doesn’t sell your data.",
     },
     /** The card beside the founder's note, while the call for translators runs. */
     helpCard: {

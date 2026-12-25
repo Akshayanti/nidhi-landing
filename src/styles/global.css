@@ -327,8 +327,8 @@ html:is([lang="hi"], [lang="mr"]) {
   --text-caption: 0.8125rem; /* 13px: labels, badges, fine print, crumbs */
   --text-small:   0.875rem;  /* 14px: help text, card body, meta lines */
   --text-ui:      0.9375rem; /* 15px: controls, card titles, lists */
-  --text-base:    1rem;      /* 16px: body text */
-  --text-prose:   1.05rem;   /* 16.8px: lesson body (1rem on phones) */
+  --text-base:    1rem;      /* 16px: navigation and controls */
+  --text-prose:   1.05rem;   /* Compact surfaces and print */
   --text-lead:    1.125rem;  /* 18px: lead paragraphs, small headings */
   --text-lg:      1.25rem;   /* 20px: h3 */
   --text-xl:      1.5rem;    /* 24px: section headings on tool and info pages */
@@ -341,7 +341,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --title-page:   2rem;
   --title-hub:    2.4rem;
   --tracking-hub: -0.02em;   /* only titles over 32px are set tighter */
-  --title-hero:   clamp(2.25rem, 0.6rem + 4.2vw, 3.6rem);
+  --title-hero:   clamp(2.125rem, 4.65vw, 3.75rem);
   --leading-tight: 1.25;     /* headings (1.4 for Devanagari) */
   --leading-snug:  1.4;
   --leading-body:  1.6;
@@ -375,23 +375,13 @@ html:is([lang="hi"], [lang="mr"]) {
   --shadow-md: 0 1px 2px rgba(24, 36, 49, 0.06), 0 4px 12px rgba(24, 36, 49, 0.07);
   --shadow-lg: 0 2px 4px rgba(24, 36, 49, 0.08), 0 8px 24px rgba(24, 36, 49, 0.12);
 
-  /* Layout (#415, three-model council, Nov 21 2026). Three widths, each
-     including the side gutter, and one gutter at every screen width:
-     wide for the header, footer, home, tools hub, tools, level and topic
-     pages, so their content edge is the logo's; index for the blog and how-to
-     hubs; reading for lessons, guides, the glossary and the information
-     pages. Reading and index columns are centred.
-     Breakpoints, which custom properties cannot hold: 480px (phones),
-     640px (small tablets: a pair is written `width < 640px` and
-     `width >= 640px`, so 640 itself matches one side only) and 900px.
-     The header and some charts keep queries tuned to their own content. */
-  --layout-wide: 1080px;
-  --layout-index: 832px;
-  --layout-reading: 720px;
-  /* The one line length of running text (docs/interface-rules.md): set on a
-     container, in rem so it follows the reader's text size, fluid below it. */
+  /* Page widths include both gutters. Prose fills its allotted space. */
+  --layout-gutter: 24px;
+  --layout-inner: 78rem;
+  --layout-wide: calc(var(--layout-inner) + 2 * var(--layout-gutter));
+  --page-inset: max(var(--layout-gutter), (100% - var(--layout-inner)) / 2);
+  /* Only the opening slide copy uses this limit. */
   --measure: 35rem;
-  --layout-gutter: 16px;
 
   /* Stacking order (#415). Every layer above the page is one of these, in
      this order; a value inside one component's own stacking context (a
@@ -642,14 +632,16 @@ h1, h2, h3, h4, h5, h6 {
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
-/* The reading measure. Lessons keep their own larger reading size, and the
-   line length that goes with it (#1017): figures and tables there keep the
-   full width. */
-:where(.prose) > :where(p, ul, ol, blockquote, dl) { max-width: 65ch; }
-/* The reading pages: running text is body size in the one shared measure
-   (--measure). The blocks are held, not each list item, so a paragraph and
-   the list under it end on one right edge. */
-:where(.about-container, .policy-container, .a11y-container, .privacy-container, .changes-container, .beta-container, .beliefs-container, .plog-container, .vol-container) :where(p, ul, ol, dl, blockquote) { max-inline-size: var(--measure); }
+/* Pair whole sections only. A heading always precedes its own text. */
+.info-page { container-type: inline-size; }
+@container (min-width: 54rem) {
+  .info-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+    align-items: start;
+  }
+}
 
 /* Czech heading words can be wider than a narrow phone's line at a larger text
    size ("Porozumějte"): there, and only there, they hyphenate rather than
@@ -1185,20 +1177,38 @@ details[open] > .disclosure::after,
   .skip-link { transition: none; }
 }
 
-/* Utility */
+@media (width < 640px) {
+  :root { --layout-gutter: 16px; }
+}
+
 .container {
-  max-width: var(--layout-reading);
-  margin: 0 auto;
+  max-width: var(--layout-wide);
+  margin-inline: auto;
   padding: 0 var(--layout-gutter);
 }
 
-.container--wide {
-  max-width: var(--layout-wide);
+/* Give reading text a larger scale without resizing the root, header,
+   consent controls or calculator fields and results. Tool introductions,
+   FAQs and related reading use the same scale as the rest of the site. */
+@media screen {
+  main > :where(:not(.toolp-page)),
+  .toolp-page > :where(.toolp-header, .toolp-faq, .toolp-related) {
+    --text-caption: .875rem;
+    --text-small: .9375rem;
+    --text-ui: 1rem;
+    --text-base: 1.0625rem;
+    --text-prose: 1.125rem;
+    --text-lead: 1.25rem;
+    font-size: var(--text-base);
+  }
+
+  main :where(button, input, select, textarea, .btn) {
+    --text-base: 1rem;
+  }
 }
 
 /* Prose for blog content */
 .prose {
-  max-width: var(--layout-reading);
   margin: 0 auto;
   font-size: var(--text-prose);
   line-height: 1.75;

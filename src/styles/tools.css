@@ -852,7 +852,6 @@ legend.lc-fieldLabel--required {
 
 /* How-it-works panel: prose. */
 .lc-howPanel {
-  max-width: 760px;
   font-size: var(--text-ui);
   line-height: 1.6;
 }
@@ -900,18 +899,11 @@ legend.lc-fieldLabel--required {
    Disclaimer collapse
    --------------------------------------------------------------------------- */
 
-/* What the tool assumes and leaves out: prose, so it sits in the page's
-   centred reading column (as .toolp-panel does), a fold with no box. Its
-   title is a heading (.fold, global.css) in the type of the page's other
-   fold titles. The tool's root is a flex column, where a box with a largest
-   width and auto margins shrinks to its contents: the full width is asked
-   for, so the fold has the column's edges closed and open. */
+/* Keep this fold as wide as the other panels, open or closed. */
 .lc-disclaimerWrap {
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-3));
   margin: var(--space-8) auto 0;
-  padding-inline: var(--space-3);
   color: var(--color-text-secondary);
   font-size: var(--text-base);
   line-height: 1.6;
@@ -929,7 +921,6 @@ legend.lc-fieldLabel--required {
 @media (width < 640px) {
   .lc-disclaimerWrap {
     margin-top: var(--space-5);
-    padding-inline: 0;
   }
 }
 
@@ -2389,7 +2380,6 @@ legend.lc-fieldLabel--required {
 }
 .mcnw-emptyState p {
   margin: 0;
-  max-width: 52ch;
 }
 .mcnw-emptyLead {
   font-family: var(--font-heading);
@@ -2561,7 +2551,6 @@ legend.lc-fieldLabel--required {
 }
 
 .mcnw-singleNote {
-  max-width: 56ch;
   margin: 0 auto;
   text-align: center;
   font-size: var(--text-small);
@@ -2672,9 +2661,7 @@ legend.lc-fieldLabel--required {
 .mcnw-riskCard {
   /* An amount is sized by the card it is in, or it runs past it at large text. */
   container-type: inline-size;
-  /* A box of text: the measure plus its padding and edge, never wider. */
   box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-4) + 2px);
   padding: var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-light);
@@ -3017,7 +3004,6 @@ legend.lc-fieldLabel--required {
   gap: var(--space-4);
   padding: var(--space-4);
   box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--space-4));
   background: var(--color-bg);
   border-radius: var(--radius-sm);
 }
@@ -4649,7 +4635,6 @@ button.mcnw-legendItem:focus-visible {
   gap: var(--space-4);
   --answer-inset: clamp(var(--space-4), 3vw, var(--space-6));
   box-sizing: border-box;
-  max-inline-size: calc(var(--measure) + 2 * var(--answer-inset));
   padding: var(--answer-inset);
   background: var(--color-bg);
   border-radius: var(--radius-sm);
@@ -5849,26 +5834,6 @@ button.mcnw-legendItem > .mcnw-legendAmount {
 /* At a large text size "Undo" breaks with a hyphen, not bare. */
 .tool-undo .btn { hyphens: auto; }
 
-/* Running text in the tools: one measure, one size.
-   A paragraph, a list item or a hint (some are spans) anywhere in a tool is
-   no wider than the measure
-   (--measure, set once in global.css), so a note sits under the figure, chart
-   or group it explains, on its left edge, and never runs the width of a wide
-   card. Not what is laid out rather than read: a table, a chart and its key,
-   a headline amount, a row with its own button. :where() keeps this weaker
-   than any class's own width. Screen only: the printed report is laid out by
-   its own sheet. Notes are body size (1rem, line height 1.6) in their own
-   rules above; a hint tied to a control is 0.875rem and takes its control's
-   width (below). */
-@media screen {
-  :where(.lc-root, .mcnw-root, .mcs-root, .ifc-root, .iop-root) :where(p, li, .ifc-hint, .mcs-hint):not(:where(table *, svg *, figure li, figcaption, .tool-report *, .ifc-headline:not(.iop-headline), .iop-pathRange, .iop-chartRow, .mcnw-exampleNote, .lc-fieldPreview)) {
-    max-inline-size: var(--measure);
-  }
-  /* A field hint uses smaller type than the paragraph below the form. */
-  .mcs-root span.mcs-hint {
-    max-inline-size: 30rem;
-  }
-}
 /* Notes, though they carry a hint's class: a sentence or more about a result
    or a whole form, not a line or two tied to one control. Body size. The tax
    relief note under its field runs to five lines on a phone. */

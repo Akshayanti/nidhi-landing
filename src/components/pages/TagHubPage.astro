@@ -35,10 +35,8 @@ const hubUrl = new URL(localizedPath(locale, '/blog/tag/'), siteUrl).href;
 
 const posts = await getPathPosts();
 
-// Count lessons per tag from the language's own corpus, then sort by count
-// (descending), tie-break by tag name (ascending). The most populous tag
-// surfaces first, which is also the tag a curious reader is most likely to
-// be looking for.
+// Sort by the name readers see, including the fallback for an unfamiliar tag.
+const names = new Intl.Collator(LOCALE_META[locale].htmlLang);
 const tagCounts = new Map<string, number>();
 for (const post of posts) {
   for (const tag of post.tags) {
@@ -63,10 +61,7 @@ const tags: TagRow[] = [...tagCounts.entries()]
     const description = entry?.card ?? format(topics.fallbackCard, { tag: formatted.toLowerCase() });
     return { slug, formatted, count, description };
   })
-  .sort((a, b) => {
-    if (b.count !== a.count) return b.count - a.count;
-    return a.slug.localeCompare(b.slug);
-  });
+  .sort((a, b) => names.compare(a.formatted, b.formatted) || a.slug.localeCompare(b.slug));
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -178,7 +173,6 @@ const collectionPageSchema = {
 
   .tagHub-subtitle {
     color: var(--color-text-secondary);
-    max-width: var(--measure);
     margin: 0;
     font-size: var(--text-prose);
     line-height: 1.6;
@@ -189,7 +183,7 @@ const collectionPageSchema = {
     color: var(--color-text-muted);
   }
 
-  /* Auto-fitting grid: cards are at least 260px wide and stretch to fill,
+  /* Cards aim for at least 17rem and stretch to fill,
      wrapping naturally as the viewport narrows. Avoids a fixed column
      count that would either crowd small screens or under-fill wide ones. */
   .tagHub-list {
@@ -197,7 +191,7 @@ const collectionPageSchema = {
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: var(--space-3);
   }
 
@@ -257,12 +251,12 @@ const collectionPageSchema = {
     font-size: var(--text-caption);
     font-weight: 600;
     color: var(--color-text-muted);
-    flex-shrink: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 
   .tagHub-cardDesc {
     margin: 0;
-    max-inline-size: var(--measure);
     font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: 1.6;

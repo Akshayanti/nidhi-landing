@@ -52,11 +52,10 @@ export async function GET(context: APIContext) {
     pages: [
       { title: 'Home', description: t.home.meta.description, href: '/' },
       { title: 'Learning path', description: 'Every published lesson in reading order, grouped by level, each with a line on what it covers.', href: '/blog/' },
-      { title: 'Lesson finder', description: t.lessonFinder.meta.description, href: '/blog/find/' },
+      { title: t.lessonFinder.h1, description: t.lessonFinder.meta.description, href: '/blog/find/' },
       { title: 'Glossary', description: t.glossaryPage.description, href: '/blog/glossary/' },
       { title: 'How-to guides', description: t.howTo.meta.description, href: GUIDE_HUB },
       { title: 'Free tools', description: 'The free calculators listed below, on one page.', href: '/free/' },
-      { title: 'Beliefs', description: t.beliefs.meta.description, href: '/beliefs/' },
       { title: 'Editorial policy', description: t.editorialPolicy.meta.description, href: '/editorial-policy/' },
       { title: 'About', description: t.about.meta.description, href: '/about/' },
       { title: 'Accessibility', description: t.accessibility.meta.description, href: '/accessibility/' },

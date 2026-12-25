@@ -4,7 +4,7 @@ import LangPicker from './LangPicker.astro';
 import LogoMark from './LogoMark.astro';
 import { DEFAULT_LOCALE, LOCALES, dict, localePrefix, stripLocale, type Locale } from '../i18n';
 import langSwitchScript from '../utils/shared/langSwitch.js?raw';
-import { DESKTOP_DROPDOWNS, navGroups, navHref, navLabel, type NavGroup, type NavLink } from './nav.ts';
+import { navGroups, navHref, navLabel, type NavGroup, type NavLink } from './nav.ts';
 
 interface Props {
   locale?: Locale;
@@ -31,10 +31,8 @@ const strings = dict(locale);
 const currentPath = Astro.url.pathname;
 const groups = navGroups();
 
-// The desktop nav's two dropdowns, in the desktop nav's order.
-const dropdowns = DESKTOP_DROPDOWNS.map((key) => groups.find((group) => group.key === key)).filter(
-  // Each of them opens from a button.
-  (group): group is NavGroup & { button: NonNullable<NavGroup['button']> } => group?.button !== undefined,
+const dropdowns = groups.filter(
+  (group): group is NavGroup & { button: NonNullable<NavGroup['button']> } => group.button !== undefined,
 );
 
 // Usually one; more if a third language ever lands.
@@ -66,7 +64,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 ---
 
 <header class="site-header">
-  <nav class="site-nav container container--wide" aria-label={strings.nav.primaryLabel}>
+  <nav class="site-nav container" aria-label={strings.nav.primaryLabel}>
     <a href={href('/')} class="logo" data-attr="nav-logo" aria-label={`nidhi ${strings.nav.tagline}: ${strings.nav.homeLabel}`}>
       <LogoMark size={32} />
       <span class="logo-words">
@@ -75,6 +73,13 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       </span>
     </a>
     <div class="nav-right">
+      {/* The planner stays in the row at tablet widths. The sheet starts with the same link. */}
+      <a
+        href={href('/beta/')}
+        class:list={['nav-link', { active: barePath === '/beta/' }]}
+        aria-current={barePath === '/beta/' ? 'page' : undefined}
+        data-attr="nav-beta"
+      >{navLabel(strings, 'beta', 'menu')}</a>
       {dropdowns.map((group) => (
         <div class="nav-dropdown">
           <button
@@ -109,16 +114,16 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
           </ul>
         </div>
       ))}
-      {/* The planner beta: a plain link like the dropdowns, not a button, so the
-          lessons and tools stay what the header leads with. It stays in the
-          row from 720px, after the dropdowns have moved into the sheet; below
-          that the sheet's first entry carries it. */}
       <a
-        href={href('/beta/')}
-        class:list={['nav-link', { active: barePath === '/beta/' }]}
-        aria-current={barePath === '/beta/' ? 'page' : undefined}
-        data-attr="nav-beta"
-      >{navLabel(strings, 'beta', 'menu')}</a>
+        href={href('/volunteers/')}
+        class:list={['nav-link', 'nav-volunteer', { active: barePath === '/volunteers/' }]}
+        aria-current={barePath === '/volunteers/' ? 'page' : undefined}
+      >{strings.footer.links.volunteers}</a>
+      <a
+        href={href('/about/')}
+        class:list={['nav-link', 'nav-about', { active: barePath === '/about/' }]}
+        aria-current={barePath === '/about/' ? 'page' : undefined}
+      >{strings.nav.groups.about}</a>
       {otherLocales.length > 0 && (
         <LangPicker locale={locale} alternates={alternates} variant="header" />
       )}
@@ -139,12 +144,10 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     </div>
   </nav>
 
-  {/* Phones and tablets (up to 1023px): the site's links in one panel under
+  {/* Phones and tablets: the site's links in one panel under
       the header, in place of the dropdowns and the footer's link columns. */}
   <div class="nav-sheet" id="nav-sheet" hidden>
-    <nav class="container container--wide nav-sheetInner" aria-label={strings.nav.menuLabel}>
-      {/* The planner beta, first and on its own: the header's one link outside
-          a group. Styled like every other entry. */}
+    <nav class="container nav-sheetInner" aria-label={strings.nav.menuLabel}>
       <div class="nav-sheetGroup">
         <a
           href={href('/beta/')}
@@ -152,6 +155,11 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
           aria-current={isSheetActive('/beta/') ? 'page' : undefined}
           data-attr="nav-menu-beta"
         >{navLabel(strings, 'beta')}</a>
+        <a
+          href={href('/volunteers/')}
+          class:list={[{ active: isSheetActive('/volunteers/') }]}
+          aria-current={isSheetActive('/volunteers/') ? 'page' : undefined}
+        >{strings.footer.links.volunteers}</a>
       </div>
       {groups.map((group) => (
         <div class="nav-sheetGroup">
@@ -385,7 +393,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     padding: 10px 16px;
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     text-decoration: none;
     transition: background var(--motion-quick) var(--motion-ease), color var(--motion-quick) var(--motion-ease);
@@ -419,7 +427,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   .nav-link {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     color: var(--color-text-secondary);
     text-decoration: none;
     transition: color var(--motion-standard) var(--motion-ease);
@@ -453,7 +461,6 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 
   @media (max-width: 480px) {
     .nav-right { gap: var(--space-3); }
-    .nav-link { font-size: var(--text-caption); }
     .nav-dropdownMenu { right: -40px; min-width: 200px; }
   }
 
@@ -467,11 +474,8 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
     .nav-right { gap: 4px; }
   }
 
-  /* The menu sheet: hidden on desktop, where the two dropdowns and the footer
-     columns do the job. Up to 1023px the dropdowns move into it: their labels
-     run long in some languages (Spanish "Herramientas gratuitas"), and with
-     the beta link beside them the row overflowed below about 900px. One
-     breakpoint for every language rather than per-language tuning. */
+  /* Match the phone sheet's JS breakpoint. Allow room for the longest
+     translated row and switch to the sheet when text is enlarged. */
   .nav-menuToggle,
   .nav-sheet { display: none; }
 
@@ -481,14 +485,13 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
   :global(html:not(.js)) .nav-dropdown,
   :global(html:not(.js) .theme-toggle) { display: none; }
 
-  /* The beta link stays in the row while it fits beside the language pill,
-     the theme toggle and the menu button in every language: Spanish, the
-     longest, needs about 680px. */
-  @media (max-width: 719px) {
+  @media (width < 46em) {
     .nav-right > .nav-link { display: none; }
   }
 
-  @media (max-width: 1023px) {
+  @media (width < 75em) {
+    .nav-right > .nav-volunteer,
+    .nav-right > .nav-about,
     .nav-dropdown { display: none; }
 
     .nav-menuToggle {
@@ -531,6 +534,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
 
     .nav-sheetInner {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-5);
       padding-top: var(--space-4);
       padding-bottom: var(--space-6);
@@ -859,7 +863,7 @@ for (const l of LOCALES) prefixes[l] = localePrefix(l);
       link.addEventListener('click', function() { setOpen(false); });
     });
     // Widening the window to the desktop layout hides the button; close the panel too.
-    var wide = window.matchMedia('(min-width: 1024px)');
+    var wide = window.matchMedia('(min-width: 75em)');
     if (wide.addEventListener) wide.addEventListener('change', function(e) { if (e.matches) setOpen(false); });
   })();
 </script>

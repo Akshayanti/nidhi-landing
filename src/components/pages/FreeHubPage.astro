@@ -84,7 +84,7 @@ const description = hub.meta.description;
 const hubUrl = new URL(localizedPath(locale, '/free/'), siteUrl).href;
 const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
 const blogUrl = localizedPath(locale, '/blog/');
-const beliefsUrl = localizedPath(locale, '/beliefs/');
+const beliefsUrl = localizedPath(locale, '/about/') + '#principles';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -312,7 +312,6 @@ const collectionPageSchema = {
     font-size: var(--text-base);
     line-height: var(--leading-body);
     color: var(--color-text-secondary);
-    max-inline-size: var(--measure);
     margin: 0;
     text-wrap: pretty;
   }
@@ -387,9 +386,7 @@ const collectionPageSchema = {
     line-height: 1.3;
   }
 
-  /* A sentence or more, so body size, and never past the measure. */
   .ft-desc {
-    max-inline-size: var(--measure);
     font-size: var(--text-base);
     color: var(--color-text-secondary);
     line-height: 1.6;
@@ -414,14 +411,9 @@ const collectionPageSchema = {
     transform: translateX(2px);
   }
 
-  /* Below the tools, one centred reading column: the planner line, "How
-     these tools work" as a plain heading and list, and the closing line.
-     Text only, so no box: the column is the measure. Every card would
-     otherwise repeat the same privacy stance; it is said here once. */
   .ft-planner,
   .ft-howItWorks,
   .ft-pageFooter {
-    max-inline-size: var(--measure);
     margin-inline: auto;
     color: var(--color-text-secondary);
     font-size: var(--text-base);

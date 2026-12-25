@@ -1,0 +1,185 @@
+---
+import { dict, localizedPath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const strings = dict(locale);
+const { beliefs } = strings;
+const { inPractice } = beliefs;
+// Each link leads to the record for that belief.
+const practiceHref = {
+  noPlanner: localizedPath(locale, '/blog/glossary/'),
+  accessibility: localizedPath(locale, '/accessibility/'),
+  freeForever: localizedPath(locale, '/blog/'),
+  rulesOfThumb: localizedPath(locale, '/editorial-policy/'),
+  noAds: localizedPath(locale, '/privacy/'),
+};
+---
+
+<div class="beliefs-list">
+  <div class="belief" style="--accent: var(--color-teal);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-frustration">{beliefs.items.frustration.heading}</h3>
+      <p>{beliefs.items.frustration.body}</p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-deep-blue);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-no-planner">{beliefs.items.noPlanner.heading}</h3>
+      <p>{beliefs.items.noPlanner.body}</p>
+      <p class="belief-practice">{inPractice.noPlanner.text}{' '}<a href={practiceHref.noPlanner}>{inPractice.noPlanner.link}</a></p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-teal);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-rules-of-thumb">{beliefs.items.rulesOfThumb.heading}</h3>
+      <p>{beliefs.items.rulesOfThumb.body}</p>
+      <p class="belief-practice">{inPractice.rulesOfThumb.text}{' '}<a href={practiceHref.rulesOfThumb}>{inPractice.rulesOfThumb.link}</a></p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-deep-blue);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-accessibility">{beliefs.items.accessibility.heading}</h3>
+      <p>{beliefs.items.accessibility.body}</p>
+      <p class="belief-practice">{inPractice.accessibility.text}{' '}<a href={practiceHref.accessibility}>{inPractice.accessibility.link}</a></p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-teal);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-free-forever">{beliefs.items.freeForever.heading}</h3>
+      <p>{beliefs.items.freeForever.body}</p>
+      <p class="belief-practice">{inPractice.freeForever.text}{' '}<a href={practiceHref.freeForever}>{inPractice.freeForever.link}</a></p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-deep-blue);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-no-ads">{beliefs.items.noAds.heading}</h3>
+      <p class="belief-practice">{inPractice.noAds.text}{' '}<a href={practiceHref.noAds}>{inPractice.noAds.link}</a></p>
+    </div>
+  </div>
+
+  <div class="belief" style="--accent: var(--color-teal);">
+    <div class="belief-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+    </div>
+    <div class="belief-body">
+      <h3 id="principle-made-in-prague">{beliefs.items.madeInPrague.heading}</h3>
+      <p>{beliefs.items.madeInPrague.body}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .beliefs-list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @container (min-width: 54rem) {
+    .beliefs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* A callout, not a card: nothing here is tappable but the links in the text,
+     so no raised box and no hover lift. */
+  .belief {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .belief-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  .belief-body {
+    flex: 1;
+  }
+
+  .belief h3 {
+    scroll-margin-top: var(--space-4);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--text-prose);
+    color: var(--color-deep-blue);
+    margin: 0 0 var(--space-1);
+  }
+
+  /* Body size, not smaller: the page is all reading. */
+  .belief p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Devanagari needs the taller line the site gives Hindi and Marathi body
+     text; the scoped rule above would otherwise win. */
+  :global(html:is([lang="hi"], [lang="mr"])) .belief p {
+    line-height: 1.75;
+  }
+
+  /* Separate the note only when it follows another paragraph. */
+  .belief p + .belief-practice {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .belief a {
+    color: var(--color-teal-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .belief a:hover {
+    color: var(--color-teal-text);
+  }
+
+  /* Dark theme: the usual dark teal is 4.8:1 on the callout's raised surface.
+     The paler teal of the same pair is 7.8:1 there, and the underline, not
+     the colour, is what marks the link. */
+  :global([data-theme="dark"]) .belief a,
+  :global([data-theme="dark"]) .belief a:hover {
+    color: var(--color-teal-text);
+  }
+
+  @media (max-width: 480px) {
+    .belief { flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+    .belief-icon { width: 36px; height: 36px; }
+  }
+</style>

@@ -250,9 +250,8 @@ export function gitLastmod(repoPaths: readonly string[]): string | null {
  */
 export const STATIC_PAGE_SOURCE: Readonly<Record<string, readonly string[]>> = {
   '': ['src/components/pages/HomePage.astro'],
-  'about': ['src/components/pages/AboutPage.astro'],
+  'about': ['src/components/pages/AboutPage.astro', 'src/components/Principles.astro'],
   'accessibility': ['src/components/pages/AccessibilityPage.astro'],
-  'beliefs': ['src/components/pages/BeliefsPage.astro'],
   'beta': ['src/components/pages/BetaPage.astro'],
   'changes': ['src/components/pages/ChangesPage.astro'],
   'volunteers': ['src/components/pages/VolunteersPage.astro'],
@@ -331,6 +330,7 @@ export function sitemapFilter(page: string, content: ContentMaps, guides: GuideM
   // URL, so a lesson slug that happens to contain one of these words is still
   // listed.
   if (TRANSACTIONAL.includes(first)) return false;
+  if (path === 'beliefs') return false; // Now a redirect to the principles on About.
   // The owner's tools under /studio/ (the QR maker) are unlisted: noindex,
   // linked from nowhere and kept out of the sitemap. Not named in robots.txt,
   // which would advertise them.

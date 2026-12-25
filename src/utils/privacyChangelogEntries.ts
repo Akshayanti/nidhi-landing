@@ -26,6 +26,19 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 25, 2026',
+    iso: '2026-12-25',
+    material: true,
+    summary: 'If you allow click recording, the site can tell when you use the new homepage links to free tools and lessons or open the lesson finder from the menu. The privacy notice now opens with a Quick Version about your data.',
+    details: [
+      'The Quick Version explains how free tools and email signups use your data, what the cookie choice changes and how to ask for a copy or deletion. It also explains that other people may see your numbers if you share a link, spreadsheet or PDF. The notice corrects the description of reading progress on the learning path and calls the answer saved in your browser a banner choice instead of a cookie. These wording changes do not change what the site collects, stores or shares.',
+      'The homepage buttons use home-hero-tools and home-hero-lessons. The planner waitlist button keeps home-hero-planner. The old lesson shortcut, lesson finder link and three question cards have left the top of the page, along with their click labels.',
+      'The homepage no longer lists individual calculators or lesson routes, so their click labels are gone. It no longer reads your saved reading progress to find the next lesson on each route. The learning path still uses the progress saved in your browser.',
+      'The two calls for volunteer translators on the homepage have been replaced by a link in the header. Their home-volunteers and home-help-volunteer click labels have been removed. The new link has no click label.',
+      'The lesson finder uses nav-lesson-picker in the dropdown and nav-menu-lesson-picker in the phone menu. These labels describe the link you followed. They do not include your answers in the finder.',
+    ],
+  },
+  {
     date: 'Dec 23, 2026',
     iso: '2026-12-23',
     material: true,

@@ -160,6 +160,13 @@ describe('sitemapFilter', () => {
     }
   });
 
+  it('lists About in each language and leaves out its old beliefs redirect', () => {
+    for (const prefix of ['', '/hi', '/es', '/cs', '/mr']) {
+      assert.equal(listed(`${prefix}/about/`), true);
+      assert.equal(listed(`${prefix}/beliefs/`), false);
+    }
+  });
+
   it('keeps the newsletter pages and the studio out, in every edition, by first segment only', () => {
     for (const first of ['confirm', 'subscription-confirmed', 'subscription-invalid', 'unsubscribe', 'unsubscribed', 'studio']) {
       assert.equal(listed(`/${first}/`), false, first);

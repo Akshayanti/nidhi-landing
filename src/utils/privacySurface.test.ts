@@ -45,18 +45,18 @@ function diff(what: string, actual: string[], expected: string[]): string {
 // -----------------------------------------------------------------------------
 
 const EXPECTED_LABEL_PREFIXES = [
-  'blog-card-', 'blog-level-', 'free-inflation-tab-', 'home-cta-', 'home-sit-', 'home-start-', 'lang-switch-',
+  'blog-card-', 'blog-level-', 'free-inflation-tab-', 'lang-switch-',
   'lc-tab-', 'level-page-covered-', 'lp-mark-level-read-', 'lp-mark-level-unread-', 'nav-', 'nav-menu-', 'post-tool-',
   'related-', 'tag-hub-', 'topic-level-',
 ];
 
 const EXPECTED_LABELS: string[] = [
-  'about', 'about-cta-email', 'about-cta-instagram', 'beliefs', 'beliefs-cta-email', 'beliefs-cta-instagram', 'blog',
+  'about', 'about-cta-email', 'about-cta-instagram', 'blog',
   'blog-glossary', 'blog-index-any-country', 'blog-index-browse-topics', 'blog-index-glossary',
   'blog-index-inclusive-hub', 'blog-lesson-finder', 'blog-search-result', 'blog-search-show-all',
   'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes', 'contact',
   'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
-  'footer-accessibility', 'footer-all-tools', 'footer-beliefs', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
+  'footer-accessibility', 'footer-all-tools', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
   'footer-changes', 'footer-cookie-settings', 'footer-editorial-policy', 'footer-email',
   'footer-inflation-calculator', 'footer-instagram', 'footer-invest-or-pay-off', 'footer-loan-comparison',
   'footer-monte-carlo-simulator', 'footer-multi-currency-net-worth', 'footer-privacy', 'footer-volunteers',
@@ -66,11 +66,10 @@ const EXPECTED_LABELS: string[] = [
   'free-inflation-use-average', 'free-invest-or-pay-off-chart', 'free-invest-or-pay-off-export-pdf',
   'free-invest-or-pay-off-export-xlsx', 'free-invest-or-pay-off-lesson-link', 'free-invest-or-pay-off-share',
   'free-monte-carlo-export-pdf', 'free-monte-carlo-export-xlsx', 'free-monte-carlo-net-worth-link',
-  'free-monte-carlo-reset', 'free-monte-carlo-reset-undo', 'free-monte-carlo-share', 'home-cta-about', 'home-cta-beliefs', 'home-cta-blog',
-  'home-editorial-policy', 'home-help-volunteer', 'home-hero-find', 'home-hero-lesson-1', 'home-hero-planner', 'home-inclusive-finances',
-  'home-lesson-finder', 'home-lessons-head', 'home-planner-head', 'home-privacy', 'home-tools-head',
-  'home-tools-privacy', 'home-volunteers', 'instagram', 'lc-export-pdf', 'lc-export-xlsx', 'lc-reset', 'lc-reset-undo',
-  'lc-share-copy', 'lc-vendor-add', 'lc-vendor-remove', 'lc-vendor-undo', 'learn-editorial', 'lesson-copy-link', 'lesson-save-pdf',
+  'free-monte-carlo-reset', 'free-monte-carlo-reset-undo', 'free-monte-carlo-share', 'home-cta-about',
+  'home-editorial-policy', 'home-hero-lessons', 'home-hero-planner', 'home-hero-tools',
+  'home-planner-head', 'home-privacy', 'instagram', 'lc-export-pdf', 'lc-export-xlsx', 'lc-reset', 'lc-reset-undo',
+  'lc-share-copy', 'lc-vendor-add', 'lc-vendor-remove', 'lc-vendor-undo', 'learn-editorial', 'lesson-copy-link', 'lesson-picker', 'lesson-save-pdf',
   'lesson-share-email', 'lesson-share-native', 'lesson-share-whatsapp', 'level-page-all', 'level-page-any-country',
   'level-page-crumb', 'level-page-inclusive', 'level-page-next', 'level-page-prev', 'mcnw-asset-add',
   'mcnw-asset-remove', 'mcnw-asset-undo', 'mcnw-csv-download', 'mcnw-csv-overwrite-cancel', 'mcnw-csv-overwrite-confirm',
@@ -348,8 +347,6 @@ const EXPECTED_MENTIONS = [
   'components/pages/ChangesPage.astro: location x1',
   'components/pages/GlossaryPage.astro: capture x1',
   'components/pages/GlossaryPage.astro: location x1',
-  'components/pages/HomePage.astro: getItem x1',
-  'components/pages/HomePage.astro: localStorage x1',
   'components/pages/HowToHubPage.astro: capture x1',
   'components/pages/HowToHubPage.astro: createElement x4',
   'components/pages/HowToHubPage.astro: setAttribute x1',

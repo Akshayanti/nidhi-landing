@@ -37,6 +37,7 @@ const { locale } = Astro.props;
 const strings = dict(locale);
 const { privacy } = strings;
 const {
+  quick,
   collect,
   newsletter,
   waitlist: waitlistNotice,
@@ -167,7 +168,7 @@ const siteUrl = 'https://nidhi.today';
 // page has always advertised.
 const noticeUrl = new URL(localizedPath(locale, '/privacy/'), siteUrl).href;
 const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
-const beliefsUrl = localizedPath(locale, '/beliefs/');
+const beliefsUrl = localizedPath(locale, '/about/') + '#principles';
 
 const privacyWebPageSchema = {
   '@context': 'https://schema.org',
@@ -222,7 +223,7 @@ const archiveRange = earliest && first
   robots="index,follow"
 >
   <section class="privacy">
-    <div class="privacy-container">
+    <div class="info-page privacy-container">
 
       <header class="privacy-hero">
         <h1 class="privacy-title">{privacy.title}</h1>
@@ -233,6 +234,26 @@ const archiveRange = earliest && first
           <a href="#changelog">{privacy.updatedLink}</a>
         </p>
       </header>
+
+      {quick && (
+        <section class="privacy-quick" aria-labelledby="quick-version">
+          <h2 id="quick-version">{quick.title}</h2>
+          <dl>
+            <dt>{quick.tools.question}</dt>
+            <dd>{quick.tools.before}<a href="#free-tools">{quick.tools.link}</a>{quick.tools.after}</dd>
+            <dt>{quick.sale.question}</dt>
+            <dd>{quick.sale.answer}</dd>
+            <dt>{quick.signup.question}</dt>
+            <dd>{quick.signup.before}<a href="#where-it-lives">{quick.signup.link}</a>{quick.signup.after}</dd>
+            <dt>{quick.consent.question}</dt>
+            <dd>{quick.consent.answer}</dd>
+            <dt>{quick.rights.question}</dt>
+            <dd>
+              <a href={`mailto:${KEY.hello}?subject=${KEY.privacyWord}`}>{quick.rights.email}</a>{quick.rights.before}<a href="#your-rights">{quick.rights.request}</a>{quick.rights.middle}<a href="#retention">{quick.rights.retention}</a>{quick.rights.after}
+            </dd>
+          </dl>
+        </section>
+      )}
 
       <PageSections
         title={strings.longPage.sections}
@@ -497,14 +518,7 @@ const archiveRange = earliest && first
 
 <style>
   .privacy {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-10) var(--layout-gutter);
-  }
-
-  .privacy-container {
-    max-width: calc(var(--layout-reading) - 2 * var(--layout-gutter));
-    width: 100%;
+    padding: var(--space-10) var(--page-inset);
   }
 
   .privacy-hero {
@@ -512,6 +526,56 @@ const archiveRange = earliest && first
     padding-bottom: var(--space-6);
     border-bottom: 1px solid var(--color-border-light);
   }
+
+  /* Extend the highlight into the gutters so the answers align with the notice. */
+  .privacy-hero:has(+ .privacy-quick) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .privacy-quick {
+    margin: 0 calc(-1 * var(--layout-gutter)) var(--space-8);
+    padding: var(--space-6) var(--layout-gutter);
+    background: color-mix(in srgb, var(--color-teal) 8%, var(--color-bg));
+    border-top: 3px solid var(--color-teal);
+  }
+
+  .privacy-container .privacy-quick h2 {
+    color: var(--color-teal-text);
+    margin: 0 0 var(--space-4);
+  }
+
+  :global([data-theme='dark']) .privacy-quick {
+    border-top: 0;
+    padding-top: 0;
+    background: color-mix(in srgb, var(--color-teal) 18%, var(--color-bg));
+  }
+
+  :global([data-theme='dark']) .privacy-container .privacy-quick h2 {
+    margin-inline: calc(-1 * var(--layout-gutter));
+    padding: var(--space-2) var(--layout-gutter);
+    color: var(--color-bg);
+    background: var(--color-teal-text);
+  }
+
+  :global([data-theme='dark']) .privacy-quick a:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  .privacy-quick dl,
+  .privacy-quick dd {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .privacy-quick dt {
+    font-weight: 700;
+    color: var(--color-deep-blue);
+    margin-bottom: var(--space-1);
+  }
+
+  .privacy-quick dd + dt { margin-top: var(--space-3); }
 
   .privacy-title {
     font-family: var(--font-heading);
@@ -551,6 +615,8 @@ const archiveRange = earliest && first
     font-weight: 500;
     margin: 0;
   }
+
+  #free-tools { scroll-margin-top: 80px; }
 
   .privacy-container h2 {
     font-family: var(--font-heading);
@@ -624,11 +690,10 @@ const archiveRange = earliest && first
      A visually-distinct block that signals "this is meta/audit content,
      not policy text". Card background + an eyebrow label, plus entries
      rendered in a timeline style with a left rail and date markers. */
-  /* A box of text: no wider than the measure plus its padding, centred. */
+  /* Keep the timeline aligned with the rest of the notice. */
   .changelog-section {
     box-sizing: border-box;
-    max-inline-size: calc(var(--measure) + 2 * var(--space-6));
-    margin: var(--space-10) auto 0;
+    margin: var(--space-10) 0 0;
     padding: var(--space-10) var(--space-6) var(--space-5);
     background: var(--color-border-light);
     border-radius: var(--radius-lg);

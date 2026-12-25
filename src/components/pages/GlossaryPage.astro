@@ -199,7 +199,7 @@ const jsonLd = [{
   .glossary-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-3); }
   .glossary-letters { scroll-margin-top: 90px; }
   .glossary-page {
-    max-width: var(--layout-reading);
+    max-width: var(--layout-wide);
     padding-top: var(--space-6);
     padding-bottom: var(--space-8);
   }
@@ -256,7 +256,12 @@ const jsonLd = [{
     scroll-margin-top: 80px;
   }
 
-  .glossary-group dl { margin: 0; display: grid; gap: var(--space-5); }
+  .glossary-group dl {
+    margin: 0;
+    display: grid;
+    gap: var(--space-5) var(--space-8);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  }
 
   /* A respelled term's old id is a span in its dt (#804): it lands and is
      highlighted like the entry itself. */
@@ -280,7 +285,6 @@ const jsonLd = [{
   .glossary-entry dd {
     margin: var(--space-1) 0 0;
     line-height: 1.6;
-    max-width: var(--measure);
   }
 
   .glossary-source {
