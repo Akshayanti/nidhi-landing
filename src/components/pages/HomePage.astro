@@ -515,10 +515,11 @@ const faqSchema = {
   }
   .story-part { grid-area: 1 / 1; min-width: 0; }
   .story-part[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
-  /* The global reduced-motion duration would otherwise transition inherited
-     visibility down the diagram one frame at a time on rapid key presses. */
+  /* Even a 0.01ms transition can delay inherited visibility and colour by
+     a frame, hiding the arrow against its button during rapid clicks. */
   @media (prefers-reduced-motion: reduce) {
-    .story-part, .story-part * { transition-property: none; }
+    .story-part, .story-part *,
+    .story-controls button, .story-controls button * { transition-property: none; }
   }
   .story-controls:not([hidden]) {
     display: flex;
