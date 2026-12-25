@@ -332,6 +332,16 @@ describe('tool privacy checks: the events have to be there', () => {
     }
   });
 
+  it('rejects performance data, replay and errors even with consent', () => {
+    for (const enabled of [true, false]) {
+      assert.deepEqual(judge([...cleanEvents(), ev('$pageview', { $web_vitals_enabled_server_side: enabled })]).problems, []);
+    }
+    for (const event of [ev('$web_vitals'), ev('$performance_event'), ev('$exception'), ev('$snapshot'),
+      ev('$pageview', { $web_vitals_LCP_value: 2 }), ev('$pageleave', { $performance_raw: {} })]) {
+      says(judge([...cleanEvents(), event]).problems, 'performance, error and replay capture must stay off');
+    }
+  });
+
   it('without consent, fails when any click event was sent', () => {
     for (const name of ['$autocapture', '$rageclick', '$dead_click', '$$heatmap']) {
       const { problems } = judge([...cleanEvents('declined'), ev(name, { $elements_chain: CHAIN })], { consent: 'declined' });

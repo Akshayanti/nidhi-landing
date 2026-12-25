@@ -871,7 +871,7 @@ export const cs: Dict = {
       processors: {
         posthog: {
           name: 'PostHog Cloud EU',
-          rest: ' (Frankfurt, Německo): náš zpracovatel pro webovou analytiku. Nahrávání relací je vypnuté. Na tomto webu používáme jejich standardní produkt bez vlastních vlastností osoby, které by vás identifikovaly, ledaže se přihlásíte k odběru; pak se stav vašeho odběru stane vlastností záznamu osoby pro analýzu konverzního trychtýře. V plánovači se s vaším souhlasem události propojují s kódem účtu popsaným výše.',
+          rest: ' (Frankfurt, Německo): náš zpracovatel pro webovou analytiku. Nahrávání relací je vypnuté. Bez ohledu na vaši volbu na cookie liště zaznamenává PostHog přihlášení k odběru newsletteru, potvrzení a odhlášení pod kódem vytvořeným z vaší e-mailové adresy. Díky tomu víme, kolik lidí odběr potvrdí. V plánovači se s vaším souhlasem události propojují s kódem účtu popsaným výše.',
         },
         google: {
           name: 'Google Workspace',

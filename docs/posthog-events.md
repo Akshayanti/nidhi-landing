@@ -48,10 +48,10 @@ The Learning path and lessons use the same form. Its variant is `full` in all fi
 
 | Event | Properties | Trigger |
 |---|---|---|
-| `waitlist_submit` | `email_domain: string` — domain part of email<br>`source: string` — `window.location.pathname` | User submits the waitlist form |
+| `waitlist_submit` | `source: string` — `window.location.pathname` | User submits the waitlist form |
 | `waitlist_sent` | — | Server responds OK (signup recorded) |
 
-No `posthog.identify()` call, so these client events stay anonymous. The server sends `waitlist_signup` under a hashed-email `distinct_id` (see Server-side events), so it does not stitch to these two.
+No `posthog.identify()` call, so these client events stay anonymous. The server gives each `waitlist_signup` a fresh random ID, independent of the two browser events.
 
 ### Subscription confirmation — `src/pages/confirm.astro`
 
@@ -138,7 +138,7 @@ Each tool has a "Save or share these results" block under its result: its share 
 
 ## Server-side explicit events — `scripts/newsletter.gs` and `scripts/waitlist.gs`
 
-Sent via `POST https://eu.i.posthog.com/capture/` (function `trackPosthog_` in each script). The `distinct_id` is `SHA-256(lowercase(trim(email)))`, hex-encoded — identical to the browser's `posthog.identify(hash)` call, so PostHog stitches client + server events into a single user timeline.
+Sent via `POST https://eu.i.posthog.com/capture/` (function `trackPosthog_` in each script). Each newsletter subscriber event uses the hex-encoded `SHA-256(lowercase(trim(email)))` as its `distinct_id`. The browser links visits to that code only with consent. The list stores subscription status. The script sends events for changes in status.
 
 ### Subscription lifecycle
 
@@ -147,27 +147,27 @@ Sent via `POST https://eu.i.posthog.com/capture/` (function `trackPosthog_` in e
 | `blog_subscribe_pending` | hashed email | `source: string` — page path from subscribe form | New subscriber, confirmation email sent |
 | `blog_subscribe_confirmed` | hashed email | — | User clicks email confirmation link; welcome email sent |
 | `blog_subscribe_duplicate` | hashed email | `source: string` | Already-confirmed email tries to re-subscribe |
-| `blog_welcome_failed` | hashed email | `email_domain: string`<br>`reason`: one of `quota`, `rate_limited`, `invalid_recipient`, `auth`, `unavailable`, `other` (never the mail service's own text) | Welcome email send fails |
+| `blog_welcome_failed` | hashed email | `reason`: one of `quota`, `rate_limited`, `invalid_recipient`, `auth`, `unavailable`, `other` (never the mail service's own text) | Welcome email send fails |
 | `blog_unsubscribe` | hashed email | `method: string` — unsubscribe trigger | User unsubscribes (email link or manual) |
 | `blog_pending_reminded` | hashed email | `days_since_signup: number` — days since original signup | Pending subscriber older than 3 days gets a reminder email |
 | `blog_pending_expired` | hashed email | `days_since_signup: number` — days since original signup | Pending subscriber older than 7 days is removed from the sheet |
-| `blog_subscriber_bounced` | hashed email | `email_domain: string`<br>`via: "mailer_daemon_scan"` | Mailer-daemon bounce scanner marks a subscriber as bounced |
+| `blog_subscriber_bounced` | hashed email | `via: "mailer_daemon_scan"` | Mailer-daemon bounce scanner marks a subscriber as bounced |
 
 ### Waitlist: `scripts/waitlist.gs`
 
 | Event | distinct_id | Properties | Trigger |
 |---|---|---|---|
-| `waitlist_signup` | hashed email | `source: string` — page path of the form<br>`email_domain: string` | Signup recorded in the waitlist sheet |
+| `waitlist_signup` | random signup ID | `source: string` | Signup recorded in the waitlist sheet |
 
 ### Newsletter send operations
 
-These use `cfg.fromEmail` as the `distinct_id` (operational events, not tied to a subscriber).
+These three events share a fixed service ID. Count events or sum their totals when reviewing sends. A unique ID count would count the service.
 
 | Event | distinct_id | Properties | Trigger |
 |---|---|---|---|
-| `blog_newsletter_sent` | `cfg.fromEmail` | `guid: string` — post GUID<br>`sent: number` — successful sends<br>`failed: number` — failed sends<br>`skipped_already_sent: number` — recipients skipped because an earlier, interrupted run of the same send already reached them<br>`url: string` — the lesson the newsletter links to | Newsletter batch send completes |
-| `blog_newsletter_send_failed` | `cfg.fromEmail` | `guid: string` — post GUID<br>`email_domain: string` — recipient domain<br>`reason`: `missing_unsub_token`, or one of `quota`, `rate_limited`, `invalid_recipient`, `auth`, `unavailable`, `other` (never the mail service's own text) | Individual send fails (also for missing `unsub_token`) |
-| `blog_newsletter_quota_warning` | `cfg.fromEmail` | `subscriber_count: number`<br>`cap: number` — daily Workspace recipient cap | Confirmed subscriber count crosses 80% of daily cap |
+| `blog_newsletter_sent` | `newsletter-dispatch` | `guid: string` — post GUID<br>`sent: number` — successful sends<br>`failed: number` — failed sends<br>`skipped_already_sent: number` — recipients skipped because an earlier, interrupted run of the same send already reached them<br>`url: string` — the lesson the newsletter links to | Newsletter batch send completes |
+| `blog_newsletter_send_failed` | `newsletter-dispatch` | `guid: string` — post GUID<br>`reason`: `missing_unsub_token`, or one of `quota`, `rate_limited`, `invalid_recipient`, `auth`, `unavailable`, `other` (never the mail service's own text) | One report per failure kind in a batch |
+| `blog_newsletter_quota_warning` | `newsletter-dispatch` | `guid: string`<br>`subscriber_count: number`<br>`cap: number`<br>`utilization: number` | Batch starts at or above 80% of the daily recipient limit |
 
 ---
 
@@ -175,7 +175,7 @@ These use `cfg.fromEmail` as the `distinct_id` (operational events, not tied to 
 
 ### Blog subscription (with pending reminder)
 
-This funnel stitches across client and server via a shared `distinct_id`:
+The browser and server share an ID for this funnel only with consent.
 
 ```
 blog_subscribe_submit          (client — SubscribeSection.astro)
@@ -204,14 +204,14 @@ waitlist_submit   (client — WaitlistSection.astro)
     ▼
 waitlist_sent     (client — WaitlistSection.astro)
 
-waitlist_signup   (server — waitlist.gs, hashed-email distinct_id)
+waitlist_signup   (server, waitlist.gs, random signup ID)
 ```
 
-The client steps are anonymous and the server step uses a hashed email, so they do not join into one funnel: chart `waitlist_signup` as its own trend (breakdown by `source`).
+The client steps are anonymous and the server step uses a fresh random ID. Chart `waitlist_signup` as its own trend (breakdown by `source`).
 
 ### How the subscription funnel stitches
 
-Both the browser (`SubscribeSection.astro`, before `blog_subscribe_submit`) and the server (`distinctIdForEmail_` in `newsletter.gs`) compute `SHA-256(lowercase(trim(email)))` the same way. The browser calls `posthog.identify(hash)` to alias its anonymous `distinct_id`, and the server sends server-side events under that same hash as `distinct_id`.
+Both the browser (`SubscribeSection.astro`, before `blog_subscribe_submit`) and the server (`distinctIdForEmail_` in `newsletter.gs`) compute `SHA-256(lowercase(trim(email)))` the same way. Only a Yes allows the browser to call `posthog.identify(hash)`. The subscriber events from the script use the hash with either choice.
 
 ---
 

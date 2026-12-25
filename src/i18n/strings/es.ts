@@ -900,7 +900,7 @@ export const es: Dict = {
       processors: {
         posthog: {
           name: 'PostHog Cloud EU',
-          rest: ' (Fráncfort, Alemania): nuestro encargado del tratamiento para la analítica. La grabación de sesiones está desactivada. En este sitio usamos su producto estándar, sin propiedades personalizadas de persona que te identifiquen, salvo si te suscribes: en ese caso, el estado de tu suscripción pasa a ser una propiedad del registro de persona para el análisis del embudo. En el planificador, con tu sí, los eventos se enlazan con el código de cuenta descrito arriba.',
+          rest: ' (Fráncfort, Alemania): nuestro encargado del tratamiento para la analítica. La grabación de sesiones está desactivada. Elijas lo que elijas en el aviso de cookies, PostHog registra las altas, las confirmaciones y las bajas del boletín con un código creado a partir de tu correo electrónico. Usamos estos datos para saber cuántas personas confirman la suscripción. En el planificador, con tu sí, los eventos se enlazan con el código de cuenta descrito arriba.',
         },
         google: {
           name: 'Google Workspace',

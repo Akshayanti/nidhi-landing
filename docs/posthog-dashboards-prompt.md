@@ -57,11 +57,12 @@ DASHBOARD 3: "Free tools"
 - Lesson → tool: visitors who viewed a lesson and then a /free/ page in the same session.
 
 DASHBOARD 4: "Newsletter and waitlist"
-- Subscribe funnel (the same distinct_id across client and server; the client calls identify with a SHA-256 hash of the email): blog_subscribe_submit → blog_subscribe_pending → blog_subscribe_confirmed, conversion window 7 days. Breakdown of blog_subscribe_submit by "variant" (full = on lessons, compact = on /blog/) and by "source" (page path).
+- Subscribe funnel (the browser shares the subscriber ID with the server only after consent): blog_subscribe_submit → blog_subscribe_pending → blog_subscribe_confirmed, conversion window 7 days. Breakdown of blog_subscribe_submit by "variant" (full on lessons and /blog/) and by "source" (page path).
 - Pending health: blog_pending_reminded and blog_pending_expired per week (with days_since_signup), and blog_subscribe_duplicate.
 - Unsubscribes: blog_unsubscribe per week, breakdown by method; also blog_unsubscribe_clicked (client).
 - Deliverability: blog_newsletter_sent (sum of "sent" and "failed"), blog_newsletter_send_failed, blog_welcome_failed, blog_subscriber_bounced, blog_newsletter_quota_warning.
-- Waitlist: waitlist_submit and waitlist_sent (client, anonymous) as one funnel, and waitlist_signup (server, hashed-email distinct_id) as a separate trend broken down by "source" (homepage vs the net worth calculator). They don't share a distinct_id, so don't join them into one funnel.
+- Count blog_newsletter_* batch reports by event. Their shared newsletter-dispatch ID identifies the sending service. Count signup, confirmation and unsubscribe events separately by subscriber code.
+- Waitlist: waitlist_submit and waitlist_sent (client, anonymous) as one funnel, and waitlist_signup (server, fresh random ID) as a separate trend broken down by "source" (homepage vs the net worth calculator). They don't share a distinct_id, so don't join them into one funnel.
 - Dismissals: blog_subscribe_dismissed by "action".
 
 Keep every insight anonymous: no person-level lists, no email domains as a primary breakdown. Name dashboards and insights plainly.
@@ -111,7 +112,7 @@ COHORTS (anonymous, no personal data)
 Use them as breakdowns or filters, not to list people. The site does not set person_profiles, so anonymous visitors may have no person profile: if retention, stickiness or these cohorts need profiles this project doesn't create, tell me instead of changing any setting.
 
 DATA MANAGEMENT
-- Add descriptions to every custom event and mark them verified: the free_* tool events, blog_subscribe_*, blog_unsubscribe*, blog_pending_*, blog_newsletter_*, blog_welcome_failed, blog_subscriber_bounced, waitlist_submit, waitlist_sent, waitlist_signup, $ai_referrer. Describe each as: what the visitor did, and that it never carries amounts or email addresses (email_domain is the only email-derived property; distinct_id on server events is a SHA-256 hash).
+- Add descriptions to every custom event and mark them verified: the free_* tool events, blog_subscribe_*, blog_unsubscribe*, blog_pending_*, blog_newsletter_*, blog_welcome_failed, blog_subscriber_bounced, waitlist_submit, waitlist_sent, waitlist_signup, $ai_referrer. Describe the action, its properties and the type of identifier using the current event catalog.
 - Hide autocapture properties we never use from the property pickers if that option exists; don't delete data.
 
 ANNOTATIONS

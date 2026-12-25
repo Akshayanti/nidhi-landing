@@ -64,6 +64,23 @@ export const CHANGE_DAYS: ChangeDay[] = [
     date: '2026-12-25',
     items: [
       {
+        id: 'newsletter-analytics',
+        lead: {
+          en: 'Newsletter analytics',
+          hi: 'न्यूज़लेटर का विश्लेषण',
+          es: 'Analítica del boletín',
+          cs: 'Analytika newsletteru',
+          mr: 'न्यूजलेटरचे विश्लेषण',
+        },
+        text: {
+          en: 'The privacy notice explains how PostHog records newsletter signups, confirmations and unsubscribes under a code made from your email address. A separate service code identifies completed batches, errors sending those batches and warnings about the daily sending limit.',
+          hi: 'गोपनीयता सूचना में बताया है कि PostHog आपके ईमेल पते से बने कोड के तहत न्यूज़लेटर के लिए साइन अप करने, सदस्यता कन्फ़र्म करने और अनसब्सक्राइब करने की घटनाएँ कैसे दर्ज करता है। एक बार में ईमेल भेजने का काम पूरा होने, उन्हें भेजने में गड़बड़ी होने और रोज़ की सीमा करीब आने की सूचनाओं के लिए सेवा का अलग कोड है।',
+          es: 'El aviso de privacidad explica cómo PostHog registra las altas, las confirmaciones y las bajas del boletín con un código creado a partir de tu correo electrónico. Un código aparte, propio del servicio, identifica los lotes enviados, los errores al enviar esos lotes y los avisos sobre el límite diario de envíos.',
+          cs: 'Oznámení o ochraně soukromí vysvětluje, jak PostHog zaznamenává přihlášení k odběru newsletteru, potvrzení a odhlášení pod kódem vytvořeným z vaší e-mailové adresy. Dokončení hromadné rozesílky, chyby při této rozesílce a upozornění na denní limit se zaznamenávají pod samostatným kódem služby.',
+          mr: 'तुमच्या ईमेल पत्त्यापासून तयार केलेल्या कोडखाली PostHog न्यूजलेटरसाठी नोंदणी, सदस्यत्वाची पुष्टी आणि सदस्यत्व रद्द करण्याची नोंद कशी करते हे गोपनीयता सूचनेत स्पष्ट केले आहे. ईमेलचा संच पाठवण्याचे काम पूर्ण झाल्याची नोंद, तो संच पाठवताना आलेल्या त्रुटी आणि रोजच्या मर्यादेबद्दलच्या सूचना यांसाठी सेवेचा स्वतंत्र कोड वापरला जातो.',
+        },
+      },
+      {
         id: 'heatmaps-off',
         lead: {
           en: 'Heatmaps turned off',

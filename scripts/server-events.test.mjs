@@ -52,9 +52,9 @@ function eventsIn(path) {
 
 const EXPECTED = {
   'scripts/newsletter.gs': [
-    'blog_newsletter_quota_warning | cfg.fromEmail | cap, guid, subscriber_count, utilization',
-    'blog_newsletter_send_failed | cfg.fromEmail | guid, reason',
-    'blog_newsletter_sent | cfg.fromEmail | failed, guid, sent, skipped_already_sent, url',
+    'blog_newsletter_quota_warning | NEWSLETTER_DISPATCH_ID_ | cap, guid, subscriber_count, utilization',
+    'blog_newsletter_send_failed | NEWSLETTER_DISPATCH_ID_ | guid, reason',
+    'blog_newsletter_sent | NEWSLETTER_DISPATCH_ID_ | failed, guid, sent, skipped_already_sent, url',
     'blog_pending_expired | distinctIdForEmail_(x.email) | days_since_signup',
     'blog_pending_reminded | distinctIdForEmail_(x.email) | days_since_signup',
     'blog_subscribe_confirmed | distinctIdForEmail_(email) | ',
@@ -86,10 +86,8 @@ describe('server-side analytics events', () => {
     for (const [path] of Object.entries(EXPECTED)) {
       for (const call of eventsIn(path).calls) {
         const [, who, keys] = call.split(' | ');
-        // A subscriber's events go under a hash of the address; the sender's own
-        // send reports go under the sending address, which is the site's; a
-        // waitlist sign-up goes under a random id made from nothing.
-        assert.match(who, /^(distinctIdForEmail_\([\w.]+\)|cfg\.fromEmail|signupEventId_\(\))$/, call);
+        // Subscriber hash, service ID for send reports, or a fresh waitlist ID.
+        assert.match(who, /^(distinctIdForEmail_\([\w.]+\)|NEWSLETTER_DISPATCH_ID_|signupEventId_\(\))$/, call);
         for (const key of keys.split(', ').filter(Boolean)) assert.doesNotMatch(key, /domain/i, call);
         for (const key of keys.split(', ').filter(Boolean)) assert.doesNotMatch(key, /^(email|address|name|token|ip)$/i, call);
       }

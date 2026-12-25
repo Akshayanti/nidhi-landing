@@ -1094,7 +1094,7 @@ export const en = {
       processors: {
         posthog: {
           name: 'PostHog Cloud EU',
-          rest: ' (Frankfurt, Germany): our analytics processor. Session recording is off. On this site we use their standard product, with no custom person properties that would identify you, unless you subscribe, in which case your subscription status becomes a property on the person record for funnel analysis. In the planner, with your yes, events are linked to the account code described above.',
+          rest: ' (Frankfurt, Germany): our analytics processor. Session recording is off. Whatever you choose on the cookie banner, PostHog records newsletter signups, confirmations and unsubscribes under a code made from your email address. We use these events to count how many people confirm. In the planner, with your yes, events are linked to the account code described above.',
         },
         google: {
           name: 'Google Workspace',
