@@ -908,7 +908,8 @@ const faqSchema = {
   /* At large text sizes the names need the entire line. */
   @container (width < 16rem) {
     .sources, .outcomes { grid-template-columns: minmax(0, 1fr); gap: .5rem; grid-auto-rows: auto; }
-    .source, .outcome { flex-direction: row; text-align: start; text-wrap: wrap; gap: .5rem; }
+    .source { flex-direction: row; text-align: start; text-wrap: wrap; gap: .5rem; }
+    .outcome { padding-inline: 0; }
     .connector { height: 1.5rem; width: min(100%, 4rem); justify-self: center; }
     .source span { font-size: 1rem; }
   }

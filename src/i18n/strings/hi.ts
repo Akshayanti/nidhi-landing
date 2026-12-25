@@ -1298,7 +1298,7 @@ export const hi: Dict = {
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
       label: 'nidhi की शुरुआत करने वाले व्यक्ति की ओर से',
-      question: 'अलग-अलग देशों में बसी ज़िंदगी की योजना कैसे बनाएँ?',
+      question: 'कई देशों में बसी ज़िंदगी की योजना कैसे बनाएँ?',
       /** The founder's own words. The founder is never given a gender in any language. */
       quote: 'मुझे अपने सारे पैसे एक जगह देखने थे, भले ही वे अलग-अलग मुद्राओं में हों। ऐसा कोई टूल नहीं मिला, इसलिए मैंने nidhi की शुरुआत की। मेरे अपने सवालों से ही यहाँ के पाठ बने हैं। ये हमेशा मुफ़्त रहेंगे।',
       signOff: 'प्यार के साथ, प्राग से',
