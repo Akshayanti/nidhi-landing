@@ -55,7 +55,7 @@ const EXPECTED_LABELS: string[] = [
   'blog-glossary', 'blog-index-any-country', 'blog-index-browse-topics', 'blog-index-glossary',
   'blog-index-inclusive-hub', 'blog-lesson-finder', 'blog-search-result', 'blog-search-show-all',
   'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes', 'contact',
-  'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
+  'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
   'footer-accessibility', 'footer-all-tools', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
   'footer-changes', 'footer-cookie-settings', 'footer-editorial-policy', 'footer-email',
   'footer-inflation-calculator', 'footer-instagram', 'footer-invest-or-pay-off', 'footer-loan-comparison',
@@ -225,8 +225,6 @@ const EXPECTED_REQUESTS = [
 // PostHog methods the code calls, other than `capture` (see EXPECTED_EVENTS).
 const EXPECTED_POSTHOG_CALLS = [
   'components/Analytics.astro: init',
-  // Heatmaps are paused while a page shows what a click position could give away.
-  'components/InvestOrPayOff.tsx: set_config',
   // The subscriber's distinct id: a hash of the address, as the notice describes.
   'components/SubscribeSection.astro: identify',
   // The cookie banner's answer, applied to a running PostHog.
@@ -270,7 +268,7 @@ const EXPECTED_DYNAMIC_STORAGE = [
 const NOTICE_PAGE = /^(components\/pages\/PrivacyPage\.astro|utils\/privacyChangelogEntries\.ts)$/;
 const EXPECTED_MENTIONS = [
   'components/Analytics.astro: .src= x1',
-  'components/Analytics.astro: capture x5',
+  'components/Analytics.astro: capture x4',
   'components/Analytics.astro: cookie x1',
   'components/Analytics.astro: createElement x1',
   'components/Analytics.astro: getItem x1',
@@ -282,7 +280,8 @@ const EXPECTED_MENTIONS = [
   'components/BaseHead.astro: getItem x1',
   'components/BaseHead.astro: localStorage x1',
   'components/BaseHead.astro: setAttribute x1',
-  'components/CookieConsent.astro: cookie x56',
+  'components/CookieConsent.astro: capture x2',
+  'components/CookieConsent.astro: cookie x54',
   'components/Footer.astro: cookie x6',
   'components/Header.astro: setAttribute x4',
   'components/InflationCalculator.tsx: capture x1',
@@ -291,12 +290,11 @@ const EXPECTED_MENTIONS = [
   'components/InflationCalculator.tsx: navigator x2',
   'components/InflationCalculator.tsx: posthog x1',
   'components/InflationCalculator.tsx: track x10',
-  'components/InvestOrPayOff.tsx: capture x4',
-  'components/InvestOrPayOff.tsx: cookie x1',
+  'components/InvestOrPayOff.tsx: capture x2',
   'components/InvestOrPayOff.tsx: fetch x1',
   'components/InvestOrPayOff.tsx: location x6',
   'components/InvestOrPayOff.tsx: navigator x2',
-  'components/InvestOrPayOff.tsx: posthog x4',
+  'components/InvestOrPayOff.tsx: posthog x1',
   'components/InvestOrPayOff.tsx: track x9',
   'components/LearnHome.astro: getItem x2',
   'components/LearnHome.astro: localStorage x2',
@@ -356,7 +354,7 @@ const EXPECTED_MENTIONS = [
   // The lesson finder: "capture" is the ph-no-capture mark
   // that keeps them out of click data, "submit" their own forms, which send
   // nothing. The finder reads reading progress for its "read" ticks.
-  'components/pages/LessonFinderPage.astro: capture x3',
+  'components/pages/LessonFinderPage.astro: capture x2',
   'components/pages/LessonFinderPage.astro: getItem x1',
   'components/pages/LessonFinderPage.astro: localStorage x1',
   'components/pages/LessonFinderPage.astro: setAttribute x1',
@@ -410,9 +408,9 @@ const EXPECTED_MENTIONS = [
   'utils/shared/consentPrompt.js: setAttribute x1',
   'utils/shared/consentRuntime.js: cookie x19',
   'utils/shared/consentRuntime.js: getItem x6',
-  'utils/shared/consentRuntime.js: localStorage x5',
+  'utils/shared/consentRuntime.js: localStorage x6',
   'utils/shared/consentRuntime.js: location x2',
-  'utils/shared/consentRuntime.js: posthog x2',
+  'utils/shared/consentRuntime.js: posthog x1',
   'utils/shared/consentRuntime.js: removeItem x3',
   'utils/shared/consentRuntime.js: sessionStorage x1',
   'utils/shared/consentRuntime.js: setItem x2',
@@ -452,9 +450,9 @@ const EXPECTED_MENTIONS = [
 // quiet the test.
 const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/shared/consentRuntime.js'];
 const EXPECTED_WHOLE_FILES = [
-  'components/Analytics.astro: sha256 5843462b9eec0f40',
+  'components/Analytics.astro: sha256 dffebf73a0f1976a',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
-  'utils/shared/consentRuntime.js: sha256 534647616d28d7e3',
+  'utils/shared/consentRuntime.js: sha256 a719746093e79872',
 ];
 
 describe('privacy surface: click labels', () => {

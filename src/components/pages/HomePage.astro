@@ -13,7 +13,6 @@ import WaitlistSection from '../WaitlistSection.astro';
 import { LOCALES, LOCALE_META, dict, format, localizedPath, type Locale } from '../../i18n';
 import { computeLoan } from '../../utils/loan/math.ts';
 import { assertInclusiveGroups } from '../../utils/inclusiveGuides.ts';
-import { markLanguages } from '../../utils/markLanguages.ts';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -21,7 +20,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { home, footer, fullStop, howTo, beta } = dict(locale);
+const { home, footer, fullStop, howTo } = dict(locale);
 
 /** This page's own address for a root-relative path. */
 const href = (path: string) => localizedPath(locale, path);
@@ -60,13 +59,26 @@ const measures = [
 ] as const;
 const terms = [{ label: 'short', result: shorter }, { label: 'long', result: longer }] as const;
 
-// Shown on the page and, word for word, in the FAQPage data below. With live
-// How-to guides, a second question points to them. The two original questions
-// keep their click labels (home-faq-1 and home-faq-2, as the privacy notice
-// records); the How-to question carries none, so no label is added or reused.
-const faqs: { q: string; a: string; attr?: string; link?: { href: string; label: string } }[] =
-  home.faq.items.map((f, i) => ({ ...f, attr: `home-faq-${i + 1}` }));
-if (hasGuides) faqs.splice(1, 0, { q: howTo.faqQ, a: howTo.faqA, link: { href: guideHub, label: howTo.faqLink } });
+// Keep the two original click labels tied to cost and advice, regardless of
+// display order. New questions and optional guides have no click label.
+type Question = { q: string; a: string; attr?: string; link?: { href: string; label: string } };
+const { faq } = home;
+const [cost, advice] = faq.items.map((f, i) => ({ ...f, attr: `home-faq-${i + 1}` }));
+const faqs: Question[] = [cost];
+// The additional questions are in the English preview pending translation.
+if (faq.currencies) {
+  faqs.push(
+    { ...faq.currencies, link: { href: href('/free/multi-currency-net-worth/'), label: faq.currencies.link } },
+    faq.planner,
+    faq.bank,
+    { ...faq.tools, link: { href: href('/privacy/') + '#free-tools', label: home.tools.privacyLink } },
+    { ...faq.privacy, link: { href: href('/privacy/') + '#quick-version', label: faq.privacy.link } },
+    { ...faq.afterBeta, link: { href: href('/beta/'), label: faq.afterBeta.link } },
+    { ...faq.lessons, link: { href: href('/blog/find/'), label: faq.lessons.link } },
+  );
+}
+if (hasGuides) faqs.push({ q: howTo.faqQ, a: howTo.faqA, link: { href: guideHub, label: howTo.faqLink } });
+faqs.push(advice);
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -131,19 +143,31 @@ const faqSchema = {
        1. Hero: planner examples, lessons and tools
        ============================================================= */}
   <section class="lp-section" id="hero" aria-labelledby="hero-heading">
-    {/* Fine lines at the edges echo the engraving on a banknote. */}
-    <svg class="engraving" viewBox="0 0 1440 840" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <g class="crest">
-        {Array.from({ length: 28 }, (_, i) => (
-          <path d={`M${640 + i * 14} -20 C1100 ${-60 + i * 10} 1340 ${315 - i * 8} 1490 ${66 + i * 11}`} />
-        ))}
-      </g>
-      <g class="sweep">
-        {Array.from({ length: 32 }, (_, i) => (
-          <path d={`M-20 ${675 + i * 8} C340 ${970 - i * 7} 550 ${620 + i * 12} 920 ${785 + i * 3} S1360 ${570 + i * 9} 1500 ${515 + i * 6}`} />
-        ))}
-      </g>
-    </svg>
+    {/* One drawing for the four corners, including the note and FAQ below. */}
+    <div class="contours" aria-hidden="true">
+      <svg>
+        <defs>
+          <linearGradient id="home-tide" x1="0" x2="1" y1="0" y2=".6">
+            <stop stop-color="#4f92cd" stop-opacity=".08"/>
+            <stop offset=".45" stop-color="#31bfae" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#1973a5" stop-opacity=".25"/>
+          </linearGradient>
+          <symbol id="home-atlas" viewBox="0 0 720 300" preserveAspectRatio="none" fill="none">
+            <path d="M-32 -16 C110 136 185 -35 290 72 S372 175 500 158 S606 346 780 245 V-16Z" fill="url(#home-tide)"/>
+            {Array.from({ length: 28 }, (_, i) => (
+              <path
+                d={`M${-32+i*17} -16 C${110+i*16} ${136-i*6} ${185+i*13} ${-35-i*4} ${290+i*11} ${72-i*3} S${372+i*10} ${175-i*6} ${500+i*9} ${158-i*5} S${606+i*7} ${346-i*8} 780 ${245-i*7}`}
+                stroke={i === 11 ? '#f5f7ef' : i % 5 === 0 ? 'var(--color-deep-blue)' : 'var(--color-teal)'}
+                stroke-width={i === 11 ? 2 : i % 5 === 0 ? 1.5 : .9}
+                opacity={i === 11 ? .96 : .69}
+              />
+            ))}
+          </symbol>
+        </defs>
+        <use href="#home-atlas"/>
+      </svg>
+      <svg class="echo"><use href="#home-atlas"/></svg>
+    </div>
     <div class="lp-section-inner plan-opening">
       <div class="hero-copy">
         <h1 id="hero-heading" class="story-stack">
@@ -193,21 +217,23 @@ const faqSchema = {
                       <svg class="milestone" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         {j === 0 ? (
                           <g>
-                            <path class="wash" d="M10 28 54 14v14M10 28h55v36H10Z" />
-                            <path d="M62 43H48a6 6 0 0 0 0 12h14M49 49h1M17 35h15"/>
-                            <path class="accent" d="M7 16h20m-6-6 6 6-6 6M73 33H53m6-6-6 6 6 6"/>
+                            <path class="accent" d="M28 6v21m-7-7 7 7 7-7M52 27V6m-7 7 7-7 7 7"/>
+                            <path class="wash" d="M12 44 55 35v9M12 44h56v29H12Z"/>
+                            <path class="ink" d="M68 52H51a6 6 0 0 0 0 12h17M52 58h1M19 51h14"/>
                           </g>
                         ) : j === 1 ? (
                           <g>
                             <rect class="wash" x="15" y="12" width="49" height="56" rx="5"/>
-                            <path d="M25 8v9M38 8v9M51 8v9M24 51h31M24 59h18"/>
-                            <path d="M38 24a11 11 0 1 0 11 11H38Z"/>
-                            <path class="accent" d="M43 19v11h11a11 11 0 0 0-11-11Z"/>
+                            <path d="M25 8v4M38 8v4M51 8v4"/>
+                            <path class="ink" d="M25 12v5M38 12v5M51 12v5M24 51h31M24 59h18"/>
+                            <path class="ink" d="M38 24a11 11 0 1 0 11 11H38Z"/>
+                            <path class="accent ink" d="M43 19v11h11a11 11 0 0 0-11-11Z"/>
                           </g>
                         ) : (
                           <g>
                             <path class="accent wash" d="M38 36C25 37 16 28 16 16c14 0 22 6 22 20ZM39 31C39 15 50 9 64 9q-2 23-25 22Z"/>
-                            <path class="accent" d="M39 47V31l14-13M39 39 26 26"/>
+                            <path class="accent" d="M39 47V31M39 39 36 36"/>
+                            <path class="accent ink" d="M39 31l14-13M36 36 26 26"/>
                             <ellipse class="wash" cx="39" cy="50" rx="23" ry="5"/>
                             <path d="M16 50v13c0 7 46 7 46 0V50M16 56c0 7 46 7 46 0"/>
                           </g>
@@ -300,73 +326,56 @@ const faqSchema = {
   {/* =============================================================
        2. Who is behind nidhi
        ============================================================= */}
-  <section class="lp-section lp-section--alt" id="why">
+  <section class="lp-section" id="why">
+    <div class="contours" aria-hidden="true">
+      <svg><use href="#home-atlas"/></svg>
+    </div>
     <div class="lp-section-inner">
       <div class="note">
         <h2 class="note-label">{home.note.label}</h2>
-        <blockquote class="note-say"><p>{home.note.quote}</p></blockquote>
+        {home.note.question && <p class="note-question">{home.note.question}</p>}
+        <p class="note-say">{home.note.quote}</p>
         <p class="note-by">{home.note.signOff}</p>
-        <p class="note-links">
-          <span>{home.note.trustLine}</span>{' '}
-          <a href={href('/about/')} data-attr="home-cta-about">{footer.links.about}</a>
-          <a href={href('/editorial-policy/')} data-attr="home-editorial-policy">{footer.links.editorialPolicy}</a>
-          <a href={href('/privacy/')} data-attr="home-privacy">{footer.links.privacy}</a>
-        </p>
       </div>
+      <p class="note-links">
+        <span>{home.note.trustLine}</span>{' '}
+        <a href={href('/about/')} data-attr="home-cta-about">{footer.links.about}</a>
+        <a href={href('/editorial-policy/')} data-attr="home-editorial-policy">{footer.links.editorialPolicy}</a>
+        <a href={href('/privacy/')} data-attr="home-privacy">{footer.links.privacy}</a>
+      </p>
     </div>
   </section>
 
   {/* =============================================================
-       3. The planner, with the waitlist beside it
+       3. Planner beta and questions about nidhi
        ============================================================= */}
-  <section class="lp-section" id="signup" aria-labelledby="planner-heading" tabindex="-1">
-    <div class="lp-section-inner planner-grid">
-      <div class="planner-intro">
-        {/* Drawn above the heading, read as part of it: someone jumping by
-            heading still hears the date. */}
-        <p class="planner-badge" aria-hidden="true">{home.planner.badge}</p>
-        <h2 id="planner-heading"><a class="hlink" href={href('/beta/')} data-attr="home-planner-head">{home.planner.heading}<span class="sr-only">{fullStop} {home.planner.badge}</span>&nbsp;<span aria-hidden="true">&rarr;</span></a></h2>
-        <p class="cap-body">{home.planner.timing}</p>
-      </div>
-      <div class="planner-signup">
-        <WaitlistSection locale={locale} homepage />
-      </div>
-      <div class="planner-copy">
-        <p class="cap-body">{home.planner.body}</p>
-        {/* What the planner does, in the beta page's words: one promise, one
-            wording (owner, Nov 29 2026). */}
-        <h3 id="planner-in-lead" class="planner-qs-lead">{beta.inHeading}</h3>
-        <ul class="planner-qs" role="list" aria-labelledby="planner-in-lead">
-          <li>{markLanguages(beta.in.netWorth, [{ lang: 'en', words: ['net worth'] }]).map(
-            (part) => part.lang ? <span lang={part.lang}>{part.text}</span> : part.text
-          )}</li>
-          <li>{beta.in.stop}</li>
-          <li>{beta.in.whatIf}</li>
-        </ul>
-        <p class="planner-not">{beta.in.not}</p>
-      </div>
+  <section class="lp-section" id="faq" aria-labelledby="faq-heading" tabindex="-1">
+    <div class="contours" aria-hidden="true">
+      <svg><use href="#home-atlas"/></svg>
     </div>
-  </section>
-
-  {/* =============================================================
-       4. Two common questions (also in FAQPage data above)
-       ============================================================= */}
-  <section class="lp-section lp-section--alt" id="faq" aria-labelledby="faq-heading" tabindex="-1">
     <div class="lp-section-inner">
-      <h2 id="faq-heading" class="faq-heading">{home.faq.heading}</h2>
-      <div class="faq-list">
-        {/* Each question is a heading outside its fold's summary, so every
-            screen reader lists it (#951). */}
-        {faqs.map((f, i) => (
-          <div class="faq-item fold">
-            <h3 id={`faq-q-${i + 1}`} class="fold-title disclosure">{f.q}</h3>
-            <details data-attr={f.attr}>
-              <summary aria-labelledby={`faq-q-${i + 1}`}></summary>
-              <p>{f.a}</p>
-              {f.link && <p><a class="jump" href={f.link.href}>{f.link.label}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>}
-            </details>
-          </div>
-        ))}
+      <h2 id="faq-heading" class="faq-heading">{faq.heading}</h2>
+      <div class="planner-grid">
+        <div class="planner-signup" id="signup" tabindex="-1" role="region" aria-labelledby="planner-heading">
+          <p class="planner-badge" aria-hidden="true">{home.planner.badge}</p>
+          <h3 id="planner-heading"><a class="hlink" href={href('/beta/')} data-attr="home-planner-head">{home.planner.heading}<span class="sr-only">{fullStop} {home.planner.badge}</span>&nbsp;<span aria-hidden="true">&rarr;</span></a></h3>
+          <p class="cap-body">{home.planner.timing}</p>
+          <WaitlistSection locale={locale} homepage />
+        </div>
+        <div class="faq-list">
+          {/* Each question is a heading outside its fold's summary, so every
+              screen reader lists it (#951). */}
+          {faqs.map((f, i) => (
+            <div class="faq-item fold">
+              <h3 id={`faq-q-${i + 1}`} class="fold-title disclosure">{f.q}</h3>
+              <details data-attr={f.attr}>
+                <summary aria-labelledby={`faq-q-${i + 1}`}></summary>
+                <p>{f.a}</p>
+                {f.link && <p><a class="jump" href={f.link.href}>{f.link.label}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>}
+              </details>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -383,14 +392,19 @@ const faqSchema = {
   /* ----------------------------------------------------------------
      Section frame
      ---------------------------------------------------------------- */
-  .lp-section { padding: 72px 24px; }
+  .lp-section {
+    position: relative;
+    isolation: isolate;
+    padding: 72px 24px;
+    --sky: var(--palette-blue-dark);
+    --mint: var(--palette-teal-dark);
+    --sun: var(--palette-amber-dark);
+    --tint: 22%;
+  }
+  :global([data-theme='dark']) .lp-section { --tint: 12%; }
   #signup:focus-visible #planner-heading {
     outline: 3px solid var(--color-deep-blue);
     outline-offset: 4px;
-  }
-  .lp-section--alt {
-    background: var(--color-bg-white);
-    border-block: 1px solid var(--color-border);
   }
 
   .lp-section-inner {
@@ -433,9 +447,9 @@ const faqSchema = {
   }
 
   .jump {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
     min-height: 44px;
+    padding-block: 8px;
     font-size: var(--text-ui);
   }
 
@@ -457,13 +471,7 @@ const faqSchema = {
      1. Hero
      ---------------------------------------------------------------- */
   #hero {
-    position: relative;
-    isolation: isolate;
-    --sky: var(--palette-blue-dark);
-    --mint: var(--palette-teal-dark);
-    --sun: var(--palette-amber-dark);
     --lilac: var(--palette-indigo-dark);
-    --tint: 22%;
     background:
       radial-gradient(ellipse 52% 62% at 100% 10%, color-mix(in srgb, var(--mint) var(--tint), transparent), transparent),
       radial-gradient(ellipse 54% 46% at 0% 104%, color-mix(in srgb, var(--sun) var(--tint), transparent), transparent),
@@ -478,20 +486,51 @@ const faqSchema = {
     padding-block: clamp(32px, 6svh, 72px);
   }
 
-  :global([data-theme='dark']) #hero { --tint: 12%; }
-  .engraving {
+  /* Keep the contours at the edges as text grows and answers open. */
+  .contours {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    overflow: hidden;
     z-index: -1;
     pointer-events: none;
-    mask-image: linear-gradient(transparent 0, black 2%, transparent 28%, transparent 70%, black 97%);
   }
-  .engraving .crest { stroke: var(--color-teal); opacity: .24; }
-  .engraving .sweep { stroke: var(--color-deep-blue); opacity: .17; }
+  .contours svg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: min(48%, 760px);
+    height: 150px;
+    transform: scaleY(-1);
+    mask-image: radial-gradient(ellipse 85% 96% at 85% 0, black 30%, transparent 100%);
+    opacity: .8;
+  }
+  #faq .contours svg { height: 100px; }
+  #hero .contours {
+    mask-image: linear-gradient(black, transparent 33%, transparent 76%, black 97%);
+  }
+  #hero .contours svg {
+    inset: 0 0 auto auto;
+    width: min(58%, 980px);
+    height: min(34%, 300px);
+    transform: none;
+    mask-image: radial-gradient(ellipse 96% 95% at 92% 0, black 42%, transparent 100%);
+    opacity: 1;
+  }
+  #hero .contours .echo {
+    inset: auto auto 0 0;
+    height: min(24%, 220px);
+    transform: rotate(180deg);
+  }
   @media (width < 56em) {
-    .engraving { display: none; }
+    .contours, #hero .contours {
+      mask-image: linear-gradient(black, transparent 68px, transparent calc(100% - 60px), black);
+    }
+    #why .contours { mask-image: linear-gradient(transparent calc(100% - 40px), black); }
+    .contours svg, #faq .contours svg { width: 80%; height: 80px; }
+    #hero .contours svg, #hero .contours .echo { width: 85%; height: 90px; }
+  }
+  @media (forced-colors: active), print {
+    .contours { display: none; }
   }
 
   /* Header.astro moves the tagline onto its own line on a phone. */
@@ -632,8 +671,11 @@ const faqSchema = {
   .lesson-path li:nth-child(2), .source:nth-child(2) { --coin: var(--lilac); }
   .lesson-path li:last-child, .source:last-child { --coin: var(--mint); }
   .milestone .wash { fill: var(--coin); }
-  :global([data-theme='dark']) .milestone .wash { fill-opacity: .3; }
   .accent, .saved-tick { color: var(--color-teal-text); }
+  /* The pastel surfaces stay light in both themes. Only strokes on those
+     surfaces need dark ink. The exposed edges follow the page theme. */
+  :global([data-theme='dark']) .milestone .ink { color: var(--palette-blue); }
+  :global([data-theme='dark']) .milestone .accent.ink { color: var(--palette-teal); }
   .trail {
     position: absolute;
     top: 4rem;
@@ -952,11 +994,22 @@ const faqSchema = {
     gap: var(--space-4);
   }
 
-  /* Put the form just after the timing on phones and alongside both
-     parts of the description on wider screens. Keep one reading order. */
+  /* The signup anchor always reaches the form before the disclosures.
+     On small screens the visual order follows that same reading order. */
   @media (min-width: 56.25em) {
-    .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
-    .planner-signup { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+    .planner-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      column-gap: var(--space-10);
+      align-items: start;
+    }
+    .planner-signup { grid-area: 1 / 2; }
+    .faq-list { grid-area: 1 / 1; }
+  }
+
+  #planner-heading {
+    color: var(--color-deep-blue);
+    font-size: var(--text-xl);
+    margin-block: 0 var(--space-2);
   }
 
   .planner-signup :global(.waitlist-post:focus) {
@@ -964,8 +1017,6 @@ const faqSchema = {
     outline-offset: 4px;
   }
 
-  .planner-signup :global(.waitlist-post) { text-align: start; }
-  .planner-signup :global(.waitlist-success-icon) { margin-inline: 0; }
   .planner-signup :global(.waitlist-text),
   .planner-signup :global(.waitlist-confirm-text),
   .planner-signup :global(.waitlist-success-body) {
@@ -998,36 +1049,20 @@ const faqSchema = {
     letter-spacing: normal;
   }
 
-  .planner-qs-lead {
-    margin: 18px 0 6px;
-    font-size: var(--text-ui);
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-
-  .planner-qs { list-style: none; margin: 0; padding: 0; }
-
-  .planner-qs li {
-    padding: 10px 0;
-    border-top: 1px solid var(--color-border);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--color-text-primary);
-  }
-
-  .planner-not {
-    margin: 4px 0 0;
-    padding-top: 10px;
-    border-top: 1px solid var(--color-border);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--color-text-secondary);
-  }
-
   /* ----------------------------------------------------------------
      2. Founder's note
      ---------------------------------------------------------------- */
-  /* A person speaking, so it is set apart from the product sections. */
+  /* Mirror the hero's lower corners across the seam, then fade back to
+     the page background before the FAQ. */
+  #why {
+    border-block: 1px solid var(--color-border);
+    background:
+      radial-gradient(ellipse 54% 46% at 0% -4%, color-mix(in srgb, var(--sun) var(--tint), transparent), transparent),
+      radial-gradient(ellipse 62% 48% at 88% 0%, color-mix(in srgb, var(--sky) var(--tint), transparent), transparent),
+      radial-gradient(ellipse 44% 34% at 100% 65%, color-mix(in srgb, var(--mint) calc(var(--tint) / 2), transparent), transparent),
+      var(--color-bg);
+  }
+
   .note {
     --warm: var(--palette-amber-deep);
     margin: 0;
@@ -1046,10 +1081,15 @@ const faqSchema = {
     text-wrap: initial;
   }
 
-  .note-say { margin: 10px 0 8px; overflow-wrap: anywhere; }
+  .note-question {
+    margin: var(--space-2) 0;
+    font: 700 var(--text-3xl)/1.2 var(--font-personal);
+    color: var(--color-text-primary);
+    text-wrap: balance;
+  }
 
-  .note-say p {
-    margin: 0;
+  .note-say {
+    margin: var(--space-3) 0;
     font-family: var(--font-personal);
     font-size: var(--text-lg);
     line-height: 1.5;
@@ -1058,7 +1098,7 @@ const faqSchema = {
   }
 
   /* No faked italics or Latin serif for Devanagari, once the note is translated. */
-  .note-say:is(:lang(hi), :lang(mr)) p { font-family: var(--font-body); }
+  :is(.note-say, .note-question):is(:lang(hi), :lang(mr)) { font-family: var(--font-body); }
 
   .note-by {
     margin: 0;
@@ -1083,9 +1123,13 @@ const faqSchema = {
   .note-links a { display: inline-block; max-width: 100%; padding: 4px 0; }
 
   /* ----------------------------------------------------------------
-     4. FAQ
+     FAQ
      ---------------------------------------------------------------- */
-  .faq-heading { margin: 0 0 16px; }
+  #faq {
+    background: radial-gradient(ellipse 65% 360px at 100% 100%, color-mix(in srgb, var(--sky) var(--tint), transparent), transparent);
+  }
+
+  .faq-heading { margin: 0 0 var(--space-6); }
 
   .faq-list { border-top: 1px solid var(--color-border); }
   .faq-item { border-bottom: 1px solid var(--color-border); }
@@ -1120,8 +1164,5 @@ const faqSchema = {
     /* A one-line heading link is shorter than a tap target; padding on the
        inline link makes it taller without moving the text. */
     .hlink { padding-block: 7px; }
-    /* The waitlist box is shared; on the home page its button and links reach 44px too. */
-    .planner-signup :global(.waitlist-button) { min-height: 44px; }
-    .planner-signup :global(.waitlist-box p a) { display: inline-flex; align-items: center; min-height: 44px; }
   }
 </style>

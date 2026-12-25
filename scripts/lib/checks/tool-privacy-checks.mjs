@@ -420,6 +420,9 @@ export function checkRun({ decoded, events, consent, headless, ownEvents, mustSe
 
   // 2. Element descriptions and addresses, event by event.
   for (const e of events) {
+    if (['$$heatmap', '$heatmap', '$dead_swipe'].includes(e.event) || '$heatmap_data' in (e.properties || {})) {
+      problems.push(`${e.event}: heatmaps must stay off even with consent`);
+    }
     const short = shortLeaks(e);
     if (short.length) problems.push(`${e.event} carries what was typed: ${short.join(', ')}`);
     problems.push(...elementProblems(e), ...addressProblems(e, origin));

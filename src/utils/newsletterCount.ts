@@ -4,8 +4,7 @@
  * with the NEWSLETTER_COUNT_TOKEN secret, from the newsletter script's `count`
  * action (scripts/newsletter.gs), which answers with the number of distinct
  * confirmed subscribers and nothing else. People who have not confirmed, or
- * who unsubscribed, are not counted. Same threshold and rounding as the
- * waitlist.
+ * who unsubscribed, are not counted.
  */
 import { askListCount, shownListCount } from './listCount.ts';
 

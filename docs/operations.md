@@ -80,7 +80,7 @@ The scripts hold only the SHA-256 of each read token, so the source can be publi
 | Token | Hash in | Plain token lives in |
 |---|---|---|
 | Newsletter count | `COUNT_TOKEN_SHA256_`, `newsletter.gs` | Repository secret `NEWSLETTER_COUNT_TOKEN` (the build reads the count) |
-| Waitlist count | `COUNT_TOKEN_SHA256_`, `waitlist.gs` | Repository secret `WAITLIST_COUNT_TOKEN` |
+| Waitlist count | `COUNT_TOKEN_SHA256_`, `waitlist.gs` | The site build no longer uses `WAITLIST_COUNT_TOKEN` or requests this count. |
 | Waitlist list | `LIST_TOKEN_SHA256_`, `waitlist.gs` | The planner server's environment |
 | Volunteer list | `VOLUNTEER_LIST_TOKEN_SHA256_`, `volunteer-list.gs` | The planner server's environment |
 | Send signing key | Not hashed: `HMAC_SECRET` property | Repository secret `NEWSLETTER_HMAC_SECRET`. Change both together; `debugHmacSecret` in the editor and the newsletter workflow's preflight print a probe to compare them. |

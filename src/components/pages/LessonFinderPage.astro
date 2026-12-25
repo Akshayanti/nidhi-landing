@@ -25,8 +25,8 @@
  * Privacy (see the privacy notice):
  * - What is picked stays in the page's memory: it is not stored, and it is
  *   never written to the address, so there is no link to a shelf.
- * - The whole tool is marked ph-no-capture and the page keeps heatmaps off, so
- *   no click event or click position records which need was picked.
+ * - The whole tool is marked ph-no-capture, so no click event records
+ *   which need was picked.
  * - The "read" ticks come from the existing nidhi-reading-progress key, which
  *   never leaves the browser. Nothing new is stored.
  *
@@ -111,9 +111,6 @@ const steps = [
   description={t.meta.description}
   jsonLd={jsonLd}
 >
-  {/* Heatmaps record where a click lands and ignore ph-no-capture, so this
-      page never starts them: a click position would show which answer was picked. */}
-  <script is:inline slot="head">window.nidhiHeatmapsPaused = true;</script>
   <div class="container learn-tool">
     <nav class="crumbs" aria-label={strings.a11y.breadcrumb}><a href={localizedPath(locale, '/blog/')}>{strings.nav.items.blog}</a></nav>
     <h1>{t.h1}</h1>

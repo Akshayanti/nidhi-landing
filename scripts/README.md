@@ -12,6 +12,7 @@ lines, and its tests are the test files beside it or importing it.
 | Script | What it does | Run by | Tests |
 |---|---|---|---|
 | `audit-mobile.mjs` | Phone-width audit of every site page. | `npm run audit:mobile`, workflow "PR Checks" | none |
+| `audit-page-widths.mjs` | Run against a local Astro server. | by hand | none |
 | `audit-text-size.mjs` | Large-text audit of the free tools, run against a dev or preview server. | `npm run audit:text-size`, workflow "Free tools suite" | `lib/checks/check-inputs.test.mjs`, `lib/checks/mutation-fingerprint.test.mjs`, `repo-hygiene.test.mjs` |
 | `check-dist.mjs` | Checks the built site in dist/ (#361): canonical and hreflang links, the sitemap, internal links, leftover template text and the feeds. | `npm run check:dist`, workflow "PR Checks" | none |
 | `check-gs-versions.mjs` | Compares each deployed Apps Script with main (#443): asks its health action for the VERSION it runs and checks it against the hash of the file here. | workflow "Apps Script versions" | `gs-version.test.mjs` |

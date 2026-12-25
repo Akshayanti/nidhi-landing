@@ -10,8 +10,8 @@
 // tool (through ToolWaitlist.astro). Once someone signs up, the shared
 // browser storage key hides it on every page.
 
-import { DEFAULT_LOCALE, dict, format, localizedPath, type Locale } from '../i18n';
-import { shownWaitlistCount, waitlistCount } from '../utils/waitlistCount';
+import '../styles/signup.css';
+import { DEFAULT_LOCALE, dict, localizedPath, type Locale } from '../i18n';
 import formReplyScript from '../utils/shared/formReply.js?raw';
 
 interface Props {
@@ -37,14 +37,9 @@ interface Props {
 const { locale, showBeta = true, homepage = false, headingLevel = 3 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const { waitlist, home } = dict(locale);
-// "20+ people are waiting for a beta invite.": absent below 20, then rounded down (see waitlistCount).
-// The dev server shows the exact count instead, ungated, for the founder only.
-const signups = await waitlistCount();
-const joined = shownWaitlistCount(signups);
 const ctaLabel = waitlist.cta;
 
 const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT || '';
-const isDev = import.meta.env.DEV;
 
 const idPrefix = 'waitlist';
 const formId = `${idPrefix}-form`;
@@ -55,75 +50,62 @@ const confirmTextId = `${idPrefix}-confirm-text`;
 ---
 
 <section class="waitlist" id="waitlist" aria-label={waitlist.region} data-remembered-note={homepage ? '' : undefined}>
-  <div class="waitlist-box">
+  <div class="waitlist-box signup-panel">
     <!-- Pre-submit: form -->
-    <div class="waitlist-pre" data-waitlist-state="pre">
-      <Heading class="waitlist-title">{homepage ? home.waitlist.heading : waitlist.heading}</Heading>
-      {import.meta.env.DEV ? (
-        <p class="waitlist-text waitlist-devCount">
-          {signups === null
-            ? 'Dev only: waitlist count unavailable. Set WAITLIST_COUNT_TOKEN in .env.'
-            : `Dev only: ${signups} waiting (waitlist plus beta volunteers). The live site shows nothing below 20, then rounds down (to 5s below 50, to 10s from 50).`}
-        </p>
-      ) : (
-        joined !== null && <p class="waitlist-text">{format(waitlist.waitingAtLeast, { n: joined })}</p>
-      )}
-      {showBeta && (
-        <p class="waitlist-text waitlist-beta">
-          {waitlist.beta.before}<a href={localizedPath(locale, '/beta/')}>{waitlist.beta.link}</a>
-        </p>
-      )}
-      {/* Outside English, the box says the beta starts in English (#943), as
-          the newsletter box says its emails are English. The beta page says
-          it in its own text. */}
-      {showBeta && locale !== DEFAULT_LOCALE && <p class="waitlist-text waitlist-language" role="note">{waitlist.inEnglish}</p>}
-
-      <form
-        id={formId}
-        class="waitlist-form"
-        method="post"
-        data-endpoint={endpoint}
-      >
-        {/* Without its script the form cannot sign anyone up. method="post"
-            keeps the browser from writing the email into the page address (a
-            form's default is GET), and this line says what is going on. */}
-        <noscript><p class="waitlist-status waitlist-noscript">{waitlist.noScript}</p></noscript>
-        <div class="waitlist-input-group">
-          <label class="waitlist-label" for={inputId}>{waitlist.emailLabel}</label>
-          <input
-            id={inputId}
-            type="email"
-            enterkeyhint="send"
-            name="email"
-            required
-            autocomplete="email"
-            class="waitlist-input"
-          />
-          <button type="submit" class="btn btn--onCallout waitlist-button" data-cta={ctaLabel}>{ctaLabel}</button>
-        </div>
-        <!-- Shown before anything is sent, so a typo can be caught. -->
-        <div class="waitlist-confirm" data-confirm hidden>
-          <p class="waitlist-confirm-text"><span id={confirmTextId}>{waitlist.confirmPrompt}</span> <strong data-confirm-email></strong></p>
-          {/* For the yes button's description only: the address one character at
-              a time. The plain address above stays readable for braille and copy. */}
-          <span id={confirmSpelledId} data-confirm-spelled hidden></span>
-          <div class="waitlist-confirm-actions">
-            <button type="button" class="btn btn--onCallout waitlist-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr="waitlist-confirm-yes">{waitlist.confirmYes}</button>
-            <button type="button" class="waitlist-confirm-change" data-confirm-change data-attr="waitlist-confirm-change">{waitlist.confirmChange}</button>
+    <div class="waitlist-pre signup-layout" data-waitlist-state="pre">
+      <div class="signup-intro">
+        <Heading class="waitlist-title">{homepage ? home.waitlist.heading : waitlist.heading}</Heading>
+        {showBeta && (
+          <p class="waitlist-text waitlist-beta">
+            {waitlist.beta.before}<a href={localizedPath(locale, '/beta/')}>{waitlist.beta.link}</a>
+          </p>
+        )}
+        {/* Outside English, the box says the beta starts in English (#943), as
+            the newsletter box says its emails are English. The beta page says
+            it in its own text. */}
+        {showBeta && locale !== DEFAULT_LOCALE && <p class="waitlist-text waitlist-language" role="note">{waitlist.inEnglish}</p>}
+      </div>
+      <div>
+        <form
+          id={formId}
+          class="waitlist-form"
+          method="post"
+          data-endpoint={endpoint}
+        >
+          {/* Without its script the form cannot sign anyone up. method="post"
+              keeps the browser from writing the email into the page address (a
+              form's default is GET), and this line says what is going on. */}
+          <noscript><p class="waitlist-status waitlist-noscript">{waitlist.noScript}</p></noscript>
+          <div class="waitlist-input-group signup-fields">
+            <label class="waitlist-label" for={inputId}>{waitlist.emailLabel}</label>
+            <input
+              id={inputId}
+              type="email"
+              enterkeyhint="send"
+              name="email"
+              required
+              autocomplete="email"
+              class="waitlist-input"
+            />
+            <button type="submit" class="btn btn--onCallout waitlist-button" data-cta={ctaLabel}>{ctaLabel}</button>
           </div>
-        </div>
-        <p id={statusId} class="waitlist-status" role="status" aria-live="polite"></p>
-        <p class="waitlist-privacy">
-          {homepage ? home.waitlist.privacyBefore : waitlist.privacyBefore}<a href={localizedPath(locale, '/privacy/')}>{waitlist.privacyLink}</a>{waitlist.privacyAfter}
-        </p>
-      </form>
-
-      {isDev && !endpoint && (
-        <p class="waitlist-dev-warning">
-          ⚠ <code>PUBLIC_WAITLIST_ENDPOINT</code> is not set: the form is visible
-          but submissions will no-op. See <code>scripts/waitlist.gs</code>.
-        </p>
-      )}
+          <!-- Shown before anything is sent, so a typo can be caught. -->
+          <div class="waitlist-confirm" data-confirm hidden>
+            <p class="waitlist-confirm-text"><span id={confirmTextId}>{waitlist.confirmPrompt}</span> <strong data-confirm-email></strong></p>
+            {/* For the yes button's description only: the address one character at
+                a time. The plain address above stays readable for braille and copy. */}
+            <span id={confirmSpelledId} data-confirm-spelled hidden></span>
+            <div class="waitlist-confirm-actions">
+              <button type="button" class="btn btn--onCallout waitlist-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr="waitlist-confirm-yes">{waitlist.confirmYes}</button>
+              <button type="button" class="waitlist-confirm-change" data-confirm-change data-attr="waitlist-confirm-change">{waitlist.confirmChange}</button>
+            </div>
+          </div>
+          <p id={statusId} class="waitlist-status" role="status" aria-live="polite"></p>
+          <p class="waitlist-privacy">
+            {homepage ? home.waitlist.privacyBefore : waitlist.privacyBefore}<a href={localizedPath(locale, '/privacy/')}>{waitlist.privacyLink}</a>{waitlist.privacyAfter}
+          </p>
+        </form>
+      </div>
     </div>
 
     {/* A browser that joined on an earlier visit (nidhi-waitlist-signedup). */}
@@ -417,22 +399,8 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     color: var(--neutral-white);
   }
 
-  /* A dev-server note, never on the published site: dashed so it reads as one. */
-  .waitlist-devCount {
-    border: 1px dashed rgba(255, 255, 255, 0.6);
-    border-radius: var(--radius-sm);
-    padding: var(--space-1) var(--space-2);
-  }
-
-  /* Starts where the title and the sentence above it start: one edge. */
-  .waitlist-form {
-    max-width: 420px;
-    margin: 0;
-  }
-
   /* The field's name stays on screen once something is typed (#840). */
   .waitlist-label {
-    flex: 1 0 100%;
     margin: 0;
     /* White on the blue box, as its headings are (8.6:1). */
     color: var(--color-callout-fg);
@@ -442,16 +410,8 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     line-height: var(--leading-snug);
   }
 
-  .waitlist-input-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
-  }
 
   .waitlist-input {
-    flex: 1;
-    min-width: 0;
     padding: var(--space-3) var(--space-4);
     border: 1px solid transparent;
     border-radius: var(--radius-md);
@@ -460,13 +420,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     color: var(--color-text-primary);
   }
 
-  /* One row only while the field has room for its example: at a large text
-     size the button drops to the next line (#641). */
-  @media (min-width: 480px) {
-    .waitlist-input-group { flex-direction: row; flex-wrap: wrap; }
-    .waitlist-input { flex: 1 1 8rem; }
-    .waitlist-input-group > .waitlist-button { max-width: 100%; }
-  }
 
 
   /* Dark theme: the field is nearly as dark as the blue band (1.93:1), so it
@@ -523,7 +476,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   .waitlist-status {
     font-size: var(--text-small);
     margin: var(--space-2) 0 0;
-    min-height: 1.2em;
     color: var(--color-callout-fg);
   }
 
@@ -536,6 +488,14 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     font-size: var(--text-caption);
     color: var(--color-callout-fg);
     margin: var(--space-3) 0 0;
+  }
+
+  .waitlist-privacy a,
+  .waitlist-beta a {
+    display: inline-block;
+    max-width: 100%;
+    min-height: 44px;
+    padding-block: max(0px, (44px - 1lh) / 2);
   }
 
   .waitlist-privacy a {
@@ -564,7 +524,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   }
 
   /* Post-submit success */
-  .waitlist-post { text-align: center; }
+  .waitlist-post { text-align: start; }
   .waitlist-post:focus { outline: none; }
 
   .waitlist-pre[hidden],
@@ -575,7 +535,7 @@ const confirmTextId = `${idPrefix}-confirm-text`;
   .waitlist-success-icon {
     width: 56px;
     height: 56px;
-    margin: 0 auto var(--space-3);
+    margin: 0 0 var(--space-3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -596,26 +556,6 @@ const confirmTextId = `${idPrefix}-confirm-text`;
     line-height: 1.55;
     margin: 0;
     color: var(--color-callout-fg);
-  }
-
-  /* Dev warning */
-  .waitlist-dev-warning {
-    margin: var(--space-3) 0 0;
-    padding: var(--space-2) var(--space-3);
-    background: var(--color-warning-bg);
-    border: 1px solid var(--color-warning-border);
-    border-radius: var(--radius-sm);
-    color: var(--color-warning-text);
-    font-size: var(--text-caption);
-    line-height: var(--leading-snug);
-    text-align: left;
-  }
-
-  .waitlist-dev-warning code {
-    background: rgba(0, 0, 0, 0.06);
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 0.85em;
   }
 
   @media (max-width: 480px) {

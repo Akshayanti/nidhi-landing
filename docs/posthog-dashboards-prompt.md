@@ -8,7 +8,7 @@ A prompt to paste into PostHog AI in the nidhi.today project, so it builds the s
 
 **Things to keep in mind when reading the dashboards**
 
-- **Clicks are a sample.** `$autocapture` (clicks), heatmaps and dead clicks only come from visitors who accepted the cookie banner. Pageviews and the named tool and form events come from everyone.
+- **Clicks are a sample.** `$autocapture` (clicks) and dead clicks only come from visitors who accepted the cookie banner. Pageviews and the named tool and form events come from everyone.
 - **Lesson levels are not in the URL.** The lists in the prompt map each lesson slug to its level. New Optimizing and Inclusive Finances lessons show as "Other / new" until added.
 - **Tool URLs never carry inputs.** Only `utm_*` parameters survive on `/free/` URLs, by design (CLAUDE.md, "Free tools keep inputs out of URLs").
 
@@ -20,7 +20,7 @@ A prompt to paste into PostHog AI in the nidhi.today project, so it builds the s
 Set up dashboards for nidhi.today, a free personal finance learning site with free calculators. Data starts 2026-10-08 00:00 UTC; use that as the earliest date everywhere. All visitors are anonymous; there is no login.
 
 IMPORTANT CONTEXT
-- $pageview and $pageleave fire for every visitor. $autocapture (clicks on elements with a data-attr), heatmaps and dead clicks fire ONLY for visitors who accepted the cookie banner, so click-based insights are a consented subset: label them "(consented visitors only)".
+- $pageview and $pageleave fire for every visitor. $autocapture (clicks on elements with a data-attr) and dead clicks fire ONLY for visitors who accepted the cookie banner, so click-based insights are a consented subset: label them "(consented visitors only)".
 - URLs under /free/ never carry query parameters except utm_*. Don't build anything on other query params.
 - Lessons live at /blog/<slug>/. Learning path: /blog/. Topics: /blog/tag/ and /blog/tag/<tag>/. Inclusive Finances hub: /blog/inclusive-finances/.
 - Free tools: /free/ (index), /free/multi-currency-net-worth/ (net worth calculator), /free/loan-comparison/. The Monte Carlo simulator (/free/monte-carlo-simulator/, events free_monte_carlo_*) launches later; include it but expect no data yet.
@@ -121,8 +121,7 @@ ANNOTATIONS
 SUBSCRIPTIONS
 - Email me the "Site overview" dashboard every Monday at 08:00 (Europe/Prague), and the "Newsletter and waitlist" dashboard on the first of each month.
 
-HEATMAPS AND TOOLBAR
-- Heatmaps and clickmaps are allowed (consented visitors only). Tell me how to open the toolbar on nidhi.today to see them for the homepage and one lesson. Don't change any capture setting for this.
+Leave heatmaps disabled. Use consented click events for click analysis and leave capture settings unchanged.
 
 Finally, list what you created, anything you could not do and why, and any property name you had to guess.
 ```

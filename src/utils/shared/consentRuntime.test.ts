@@ -61,7 +61,10 @@ function page(host = 'nidhi.today', opts: Options = {}): Page {
   const session = new FakeStorage();
   let jar = opts.cookie ?? '';
   const written: string[] = [];
+  const handlers: Record<string, (event: unknown) => void> = {};
+  const listen = (name: string, handler: (event: unknown) => void) => { handlers[name] = handler; };
   const document = {
+    addEventListener: listen,
     get cookie() { return jar; },
     set cookie(v: string) {
       written.push(v);
@@ -76,6 +79,8 @@ function page(host = 'nidhi.today', opts: Options = {}): Page {
   const p: Page = { window: {}, local, session, configs: [], resets: 0, resetArgs: [], written };
   const broken = () => { throw new Error('SecurityError'); };
   p.window = {
+    addEventListener: listen,
+    handlers,
     document,
     sessionStorage: session,
     location: { hostname: host, protocol: opts.protocol ?? (host === 'localhost' ? 'http:' : 'https:') },
@@ -426,6 +431,67 @@ describe('consentRuntime: saving', () => {
 const notTheAnswer = (k: string): boolean => k !== KEY && k !== DATE_KEY;
 
 describe('consentRuntime: applying to PostHog', () => {
+  it('uses the loaded instance while the global is still a queue, including on the first withdrawal', () => {
+    const p = page();
+    const ph = p.window.posthog;
+    p.window.posthog = [];
+    p.window.nidhiConsent.save('accepted');
+    p.window.nidhiConsent.apply(ph);
+    assert.equal(p.configs.at(-1)?.persistence, 'localStorage');
+    p.window.posthog = ph;
+    p.window.nidhiConsent.save('declined');
+    p.window.nidhiConsent.apply();
+    assert.deepEqual(p.resetArgs, [[true]]);
+    assert.equal(p.configs.at(-1)?.persistence, 'memory');
+  });
+
+  it('reconciles an earlier SDK choice if the reader withdrew during startup', () => {
+    const p = page('nidhi.today', { posthog: 'stub' });
+    const sdk = page();
+    p.window.nidhiConsent.save('declined');
+    sdk.window.posthog.config = { persistence: 'localStorage' };
+    p.window.nidhiConsent.apply(sdk.window.posthog);
+    assert.equal(sdk.configs.at(-1)?.persistence, 'memory');
+    assert.deepEqual(sdk.resetArgs, [[true]]);
+  });
+
+  it('syncs open tabs and restored pages, ignoring unrelated writes and duplicate signals', () => {
+    for (const [name, event] of [['storage', { key: KEY }], ['storage', { key: DATE_KEY }], ['storage', { key: null }], ['pageshow', { persisted: true }], ['visibilitychange', {}]] as const) {
+      const p = page();
+      const { nidhiConsent: consent, handlers, document } = p.window;
+      document.visibilityState = 'visible';
+      consent.save('accepted');
+      consent.apply();
+      let updates = 0;
+      consent.refreshPrompt = () => { updates++; };
+      p.local.setItem(KEY, 'declined');
+      handlers.storage({ key: 'ph_test' });
+      assert.equal(updates, 0);
+      assert.equal(consent.allowEvent({ event: '$pageleave' }), false, 'no event under a stale identity');
+      handlers[name](event);
+      assert.equal(updates, 1);
+      assert.equal(p.configs.at(-1)?.persistence, 'memory');
+      handlers[name](event);
+      assert.deepEqual(p.resetArgs, [[true]]);
+      assert.equal(consent.allowEvent({ event: '$pageleave' }), true);
+    }
+  });
+
+  it('keeps heatmaps off across consent changes and drops delayed clicks after withdrawal', () => {
+    const { nidhiConsent: consent } = page().window;
+    for (const choice of ['accepted', 'declined']) {
+      consent.save(choice);
+      consent.apply();
+      for (const event of ['$$heatmap', '$heatmap', '$dead_swipe']) assert.equal(consent.allowEvent({ event }), false);
+      for (const event of ['$dead_click', '$autocapture', '$rageclick', '$identify']) {
+        assert.equal(consent.allowEvent({ event }), choice === 'accepted');
+      }
+      const properties = { $heatmap_data: [1] };
+      assert.equal(consent.allowEvent({ event: '$pageview', properties }), true);
+      assert.deepEqual(properties, {});
+    }
+  });
+
   it('without a yes keeps the visitor ID in memory and removes stored PostHog keys', () => {
     const p = page();
     p.local.setItem('ph_key_posthog', '{"distinct_id":"x"}');
@@ -448,13 +514,13 @@ describe('consentRuntime: applying to PostHog', () => {
     }
   });
 
-  it('with a yes switches on clicks, dead clicks and heatmaps, and leaves the stored ID alone', () => {
+  it('with a yes switches on clicks and dead clicks, keeps heatmaps off and leaves the stored ID alone', () => {
     const p = page('nidhi.today', { cookie: 'nidhi-cookie-consent=accepted' });
     const clicks = { element_attribute_ignorelist: [] };
     p.window.nidhiClickCapture = clicks;
     p.session.setItem('ph_key_window_id', 'w');
     assert.equal(p.window.nidhiConsent.apply(), true);
-    assert.deepEqual(p.configs, [{ persistence: 'localStorage', autocapture: clicks, enable_heatmaps: true, capture_dead_clicks: clicks }]);
+    assert.deepEqual(p.configs, [{ persistence: 'localStorage', autocapture: clicks, enable_heatmaps: false, capture_dead_clicks: clicks }]);
     assert.deepEqual(p.local.keys().filter(notTheAnswer), ['ph_key_posthog']);
     assert.deepEqual(p.session.keys(), ['ph_key_window_id']);
   });
@@ -546,13 +612,7 @@ describe('consentRuntime: applying to PostHog', () => {
     assert.equal(p.window.nidhiConsent.apply(), false);
     assert.equal(p.configs.at(-1)?.persistence, 'memory');
     assert.deepEqual(p.local.keys().filter(notTheAnswer), []);
-  });
-
-  it('keeps heatmaps off while the level helper pauses them', () => {
-    const p = page('nidhi.today', { cookie: 'nidhi-cookie-consent=accepted' });
-    p.window.nidhiHeatmapsPaused = true;
-    p.window.nidhiConsent.apply();
-    assert.equal(p.configs.at(-1)?.enable_heatmaps, false);
+    assert.equal(p.window.nidhiConsent.allowEvent({ event: '$pageleave' }), false);
   });
 
   it('lands on the window when there is one, and on the global object when there is not', () => {

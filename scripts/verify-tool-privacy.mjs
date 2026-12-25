@@ -301,6 +301,7 @@ const REMOTE_CONFIG = {
   elementsChainAsString: true,
   errorTracking: { autocaptureExceptions: false, suppressionRules: [] },
   sessionRecording: false,
+  // Deliberately permissive. Site code must suppress heatmaps either way.
   heatmaps: true,
   surveys: false,
   defaultIdentifiedOnly: true,

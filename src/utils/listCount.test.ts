@@ -1,6 +1,7 @@
 import { afterEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { LIST_COUNT_STEP, LIST_COUNT_THRESHOLD, askListCount, shownListCount } from './listCount.ts';
+import { LIST_COUNT_STEP, LIST_COUNT_THRESHOLD, askListCount, parseCountAnswer, shownListCount } from './listCount.ts';
+import { shownNewsletterCount } from './newsletterCount.ts';
 
 describe('the number a sign-up line may show', () => {
   it('no line when the count is unknown or under the threshold', () => {
@@ -72,8 +73,27 @@ describe('asking a list for its size', () => {
   });
 });
 
+describe("the script's answer", () => {
+  it('accepts a whole, non-negative count', () => {
+    assert.equal(parseCountAnswer({ ok: true, count: 137 }), 137);
+    assert.equal(parseCountAnswer({ ok: true, count: 0 }), 0);
+  });
+
+  it('treats anything else as unknown', () => {
+    for (const body of [null, 'x', {}, { ok: false, error: 'forbidden' }, { ok: true }, { ok: true, count: '137' }, { ok: true, count: 1.5 }, { ok: true, count: -1 }]) {
+      assert.equal(parseCountAnswer(body), null, JSON.stringify(body));
+    }
+  });
+});
+
 describe('the newsletter line', () => {
-  it('uses the same threshold and rounding as the waitlist', async () => {
+  it('shows nothing under 20 and rounds down to a multiple of 20', () => {
+    assert.equal(shownNewsletterCount(19), null);
+    assert.equal(shownNewsletterCount(39), 20);
+    assert.equal(shownNewsletterCount(137), 120);
+  });
+
+  it('uses the newsletter threshold and rounding', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL('./newsletterCount.ts', import.meta.url), 'utf8');
     assert.match(src, /export const shownNewsletterCount = shownListCount;/);

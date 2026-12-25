@@ -61,6 +61,45 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-25',
+    items: [
+      {
+        id: 'heatmaps-off',
+        lead: {
+          en: 'Heatmaps turned off',
+          hi: 'हीटमैप बंद',
+          es: 'Mapas de calor desactivados',
+          cs: 'Vypnuté teplotní mapy',
+          mr: 'हीटमॅप बंद',
+        },
+        text: {
+          en: 'I’ve turned off heatmaps across the site. If you choose “Yes”, the site can still record clicks, including clicks on things that don’t respond.',
+          hi: 'मैंने पूरी साइट पर हीटमैप बंद कर दिए हैं। अगर आप “हाँ” चुनते हैं, तो साइट अब भी क्लिक दर्ज कर सकती है, उन चीज़ों पर भी जिन पर क्लिक करने से कुछ नहीं होता।',
+          es: 'He desactivado los mapas de calor en todo el sitio. Si eliges «Sí», el sitio puede seguir registrando clics, incluso en elementos que no responden.',
+          cs: 'Na celém webu jsou teplotní mapy vypnuté. Když zvolíte „Ano“, web může dál zaznamenávat kliknutí, i když na ně stránka nereaguje.',
+          mr: 'मी संपूर्ण साइटवर हीटमॅप बंद केले आहेत. तुम्ही “होय” निवडल्यास साइट अजूनही क्लिकची नोंद करू शकते. यात प्रतिसाद न देणाऱ्या गोष्टींवरील क्लिकही येतात.',
+        },
+      },
+      {
+        id: 'cookie-choice-tabs',
+        lead: {
+          en: 'Cookie settings across tabs',
+          hi: 'सभी टैब में कुकी सेटिंग',
+          es: 'Configuración de cookies en todas las pestañas',
+          cs: 'Nastavení cookies na všech kartách',
+          mr: 'सर्व टॅबमधील कुकी सेटिंग्ज',
+        },
+        text: {
+          en: 'If you switch from “Yes” to “No”, click recording stops in other open tabs of this site too. You don’t need to refresh them.',
+          hi: '“हाँ” से “नहीं” पर बदलने से इस साइट के दूसरे खुले टैब में भी क्लिक रिकॉर्ड होना बंद हो जाता है। उन्हें रीफ़्रेश करने की ज़रूरत नहीं है।',
+          es: 'Si cambias de «Sí» a «No», también se dejan de registrar los clics en las demás pestañas abiertas de este sitio. No tienes que recargarlas.',
+          cs: 'Když změníte „Ano“ na „Ne“, kliknutí se přestanou zaznamenávat i na ostatních otevřených kartách tohoto webu. Nemusíte je obnovovat.',
+          mr: '“होय” ऐवजी “नाही” निवडल्यावर या साइटच्या इतर उघड्या टॅबमध्येही क्लिकची नोंद थांबते. ते पुन्हा लोड करावे लागत नाहीत.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     items: [
       {

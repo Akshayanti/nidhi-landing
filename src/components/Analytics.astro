@@ -14,7 +14,7 @@
  *
  * Capture policy:
  *   Anonymous pageviews + UTM: always (no PII, legitimate interest)
- *   Heatmaps + autocapture: only after consent
+ *   Autocapture: only after consent. Heatmaps stay off.
  */
 import { LOCALES, localePrefix } from '../i18n';
 import { scanLabels } from '../utils/analyticsLabels.ts';
@@ -47,12 +47,8 @@ const clickLabels = { exact, prefixes };
   // inlines just before this component (BaseLayout renders the two together).
   // It is inlined once per page (#450): without it this script stops at the
   // next line, so no analytics start at all.
-  var hasFullConsent = window.nidhiConsent.accepted();
-  if (!hasFullConsent) window.nidhiConsent.forgetStoredAnalyticsId();
-  document.addEventListener('visibilitychange', function () {
-    // The answer may have changed in another tab or in the planner.
-    if (document.visibilityState === 'visible') window.nidhiConsent.apply();
-  });
+  var consent = window.nidhiConsent;
+  if (!consent.accepted()) consent.forgetStoredAnalyticsId();
 
   // Backstop for the free tools (CLAUDE.md, "Free tools keep inputs out of
   // URLs"): every URL property that points at a /free/ page keeps only its
@@ -90,8 +86,8 @@ const clickLabels = { exact, prefixes };
   // Every capture feature is set explicitly here. A feature left unset falls
   // back to the PostHog project settings, which apply to every visitor and
   // ignore consent: in Oct 2026 that let web vitals and dead clicks fire for
-  // visitors who never accepted. Click data (autocapture, heatmaps, dead
-  // clicks) follows consent; web vitals and error capture stay off because
+  // visitors who never accepted. Click data (autocapture, dead
+  // clicks) follows consent. Heatmaps, web vitals and errors stay off because
   // the privacy policy does not cover them.
   // Analytics restarted in a new PostHog project on Oct 8, 2026 (see the
   // privacy changelog). Before 00:00 UTC that day, PostHog is never
@@ -136,18 +132,18 @@ const clickLabels = { exact, prefixes };
     api_host: 'https://eu.i.posthog.com',
     capture_pageview: true,
     capture_pageleave: true,
-    autocapture: hasFullConsent ? window.nidhiClickCapture : false,
-    // A page that pauses heatmaps says so in its head, before this runs
-    // (the invest or pay off tool), so they never start there.
-    enable_heatmaps: hasFullConsent && !window.nidhiHeatmapsPaused,
-    capture_dead_clicks: hasFullConsent ? window.nidhiClickCapture : false,
+    // The snippet queues this object by reference. Read the choice when the
+    // SDK consumes it, even if the answer changed during the download.
+    get autocapture() { return consent.accepted() ? window.nidhiClickCapture : false; },
+    enable_heatmaps: false,
+    get capture_dead_clicks() { return consent.accepted() ? window.nidhiClickCapture : false; },
     capture_performance: false,
     capture_exceptions: false,
     // Clicks are told apart by their data-attr labels, never by their text:
     // tools show what people type (vendor names, amounts, results), and a
     // click or dead click on that text would otherwise send it.
     mask_all_text: true,
-    persistence: hasFullConsent ? 'localStorage' : 'memory',
+    get persistence() { return consent.accepted() ? 'localStorage' : 'memory'; },
     disable_session_recording: true,
     // Surveys are not used. Said here, so that switching them on in the
     // PostHog project cannot start loading them for every visitor.
@@ -159,16 +155,14 @@ const clickLabels = { exact, prefixes };
     disable_product_tours: true,
     opt_in_site_apps: false,
     before_send: function (event) {
-      if (!event) return event;
+      if (!event || !consent.allowEvent(event)) return null;
       return cleanAddresses(event) && cleanClicks(event);
     },
     // An answer given, or withdrawn, before the SDK finished loading could
     // not be applied by the banner (the pre-load stub has no set_config), so
-    // apply the current one here, both ways. consentRuntime.js also keeps
-    // heatmaps off on the lesson finder, so no click
-    // position shows which answer was picked (LessonFinderPage.astro).
-    loaded: function() {
-      window.nidhiConsent.apply();
+    // apply the current one here, both ways.
+    loaded: function(instance) {
+      consent.apply(instance);
     },
   })
 

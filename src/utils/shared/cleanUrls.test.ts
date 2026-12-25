@@ -368,10 +368,12 @@ describe('Analytics.astro: how PostHog is started', () => {
       'capture_exceptions: false',
       'disable_session_recording: true',
       'disable_surveys: true',
-      "autocapture: hasFullConsent ? window.nidhiClickCapture : false",
-      'enable_heatmaps: hasFullConsent && !window.nidhiHeatmapsPaused',
-      "capture_dead_clicks: hasFullConsent ? window.nidhiClickCapture : false",
-      "persistence: hasFullConsent ? 'localStorage' : 'memory'",
+      'get autocapture() { return consent.accepted() ? window.nidhiClickCapture : false; }',
+      'enable_heatmaps: false',
+      'get capture_dead_clicks() { return consent.accepted() ? window.nidhiClickCapture : false; }',
+      "get persistence() { return consent.accepted() ? 'localStorage' : 'memory'; }",
+      'if (!event || !consent.allowEvent(event)) return null;',
+      'loaded: function(instance) {\n      consent.apply(instance);',
       'before_send: function (event) {',
     ]) {
       assert.ok(init.includes(setting), `posthog.init no longer has: ${setting}`);

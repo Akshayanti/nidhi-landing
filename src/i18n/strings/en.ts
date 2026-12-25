@@ -12,6 +12,13 @@ import { toolsEn } from './tools/index.ts';
 import { learnEn } from './learn.ts';
 import { howToEn } from './howTo.ts';
 
+// Every signup box makes the same promise about access and email.
+const plannerInvite = {
+  heading: "Join the planner beta waitlist",
+  privacyBefore: "You’ll get one email with your invitation. ",
+  successBody: "You’ll get one email with your invitation when your access opens.",
+};
+
 export const en = {
   skipToContent: 'Skip to content',
   /**
@@ -675,10 +682,10 @@ export const en = {
       whole: "The free tools answer one question at a time. The upcoming planner will bring those questions together so you can compare decisions before you make them.",
     },
     howHeading: "How to become a beta tester",
-    invite: "The beta is by invite only. Invites go out in stages, so not everyone can create an account straight away.",
+    invite: "Everyone who joins the waitlist will get access to the planner beta. Invitations will go out in stages.",
     how: {
       join: "Join the waitlist.",
-      email: "While you're on the waitlist, you get one email when your access opens. That email is your invite.",
+      email: "Look for one email with your invitation when your access opens.",
       account: "Create your account while the beta is open. Anyone who does is a beta tester.",
       use: "Try the planner and share what’s missing.",
     },
@@ -839,7 +846,7 @@ export const en = {
       },
       consent: {
         question: 'What happens if I say “No” to cookies?',
-        answer: 'PostHog EU still receives basic visit details and some tool choices, such as currency. “Yes” adds click tracking, heatmaps and a browser ID that links visits. Choosing “No” in Cookie settings at the bottom of the page removes that ID and stops click tracking. It doesn’t erase earlier events.',
+        answer: 'PostHog EU still receives basic visit details and some tool choices, such as currency. “Yes” adds click tracking and a browser ID that links visits. Choosing “No” in Cookie settings at the bottom of the page removes that ID and stops click tracking. It doesn’t erase earlier events.',
       },
       sale: {
         question: 'Does nidhi sell my data or record my screen?',
@@ -932,7 +939,7 @@ export const en = {
       },
       investOrPayOff: {
         before:
-          'Interaction events on the invest or pay off calculator: that a comparison was shown, whether you copy the shareable link, whether you export a spreadsheet or PDF, whether you reset the form, and whether you open a shared view, with its campaign source. Unlike the other tools, none of them carries a choice you make: not the country, the currency, the return setting or the comparison date. If you accept the cookie banner, clicks inside the calculator\'s form are not recorded and heatmaps are paused on that page. Picking a country loads its inflation history from nidhi.today itself, never from the World Bank. ',
+          'Interaction events on the invest or pay off calculator: that a comparison was shown, whether you copy the shareable link, whether you export a spreadsheet or PDF, whether you reset the form, and whether you open a shared view, with its campaign source. Unlike the other tools, none of them carries a choice you make: not the country, the currency, the return setting or the comparison date. Clicks inside the calculator’s form are excluded even if you choose “Yes”. Picking a country loads its inflation history from nidhi.today itself, never from the World Bank. ',
         strong: 'The debt, payments, rates, amounts, fees and taxes you enter are never sent.',
       },
       // Two `<code>` elements in one sentence, so the component supplies both
@@ -945,7 +952,7 @@ export const en = {
       lessonShare:
         'Sharing or saving a lesson: the system share sheet opens only when you tap Share, and the link and title go to the app you choose. The WhatsApp and email links contact those destinations only when you tap them. A link shared or copied with these buttons carries campaign parameters that say only that it was shared and how, nothing about you, and when someone opens it their pageview includes them. Save as PDF uses your browser’s print window on your device and uploads nothing. To explain what to do in an app’s browser that cannot print, the page reads your browser’s name on your device and does not send the result.',
       consentClicks:
-        'Click heatmaps and autocaptured events: basically, which elements on a page get clicked, including clicks on things that don’t respond (“dead clicks”). We use this to spot broken links and layouts that confuse people. We don’t record page-speed measurements or browser errors at all. A click is described only by the label the site gives an element (its data-attr), the kind of element and its position on the page: never its text, its accessibility label or any other attribute, which could hold what you typed.',
+        'With your permission, PostHog records clicks on page elements, including clicks on things that don’t respond (“dead clicks”). The “Yes” and “No” buttons are excluded. We use this to spot broken links and layouts that confuse people. We don’t record page-speed measurements or browser errors at all. A click is described only by the label the site gives an element (its data-attr), the kind of element and its order among nearby elements, never its text, its accessibility label or any other attribute, which could hold what you typed.',
       consentVisitorId:
         'A random visitor ID that PostHog keeps in your browser (localStorage), so your visits are linked to each other. It holds no name or email, but because it links your visits over time, it tells your browser apart from others. That makes it pseudonymous, not anonymous, which is why it waits for your yes. Saying no later removes it; after that, the ID lasts only for the page you’re on, so later events aren’t linked to earlier ones.',
       planner: {
@@ -984,11 +991,9 @@ export const en = {
       email: 'Your email address.',
       page: 'The page you signed up from.',
       timestamp: 'Timestamp for when you signed up.',
-      singleOptIn: 'No confirmation email is required. If we invite you, the planner records the invitation’s status as described below.',
+      singleOptIn: 'No confirmation email is required. When we invite you, the planner records the invitation’s status as described below.',
       invites:
-        'To choose whom to invite to the planner beta, a nidhi admin reads this list through the planner’s admin tools. Those tools reach the sheet through a protected link, with a secret key that stays on the planner’s server and is never shown to admins. This read sends the planner only your email address, the page you signed up from and when you signed up. Being on the list invites no one by itself: a person picks every invite. The waitlist still sends you one email: your invite.',
-      total:
-        'The site may show how many people are waiting for a beta invite: the people on this waitlist plus the volunteers who ticked the planner beta box, each counted once even if they are on both. Our Google account works out that number, and only the number leaves it. Below 20 no number is shown. From 20 it is rounded down, to a multiple of 5 up to 49 and to a multiple of 10 from 50. No email address is displayed. Someone who already knows about a particular signup or beta choice may be able to infer it from a change in the total.',
+        'To send invitations to the planner beta in stages, a nidhi admin reads this list through the planner’s admin tools. Those tools reach the sheet through a protected link, with a secret key that stays on the planner’s server and is never shown to admins. This read sends the planner only your email address, the page you signed up from and when you signed up. Everyone on the waitlist will get access. An admin sends invitations in stages. Your invitation is the only email the waitlist sends.',
       from: {
         before: 'The invite email will come from ',
         after: '. Add it to your contacts so it doesn’t land in spam.',
@@ -1021,9 +1026,7 @@ export const en = {
       followUp:
         'In the private sheet that holds your form answers, we also note a follow-up status, the date of our last contact with you and the code of any review copy we send you, to manage replies and apply the retention period below. A new response sends us a notification that contains none of your answers. A person reads every response, and no reply, decision, credit or beta signup happens automatically.',
       invites:
-        'If you ticked the planner beta box, a nidhi admin can read your email address and when you submitted the form through the planner’s admin tools, which use the same kind of protected link, to choose whom to invite. This read sends the planner only those two things, and only for people who ticked the box; your other answers stay in the sheet. Ticking the box invites no one by itself: a person picks every invite, and the invite is the one email that comes from it.',
-      total:
-        'If you ticked the planner beta box, you are also counted in the total of people waiting for a beta invite that the site may show (described under the waitlist above), once even if you are on the waitlist too. Only the number is displayed, never your address. The same possibility of inference described above applies here.',
+        'If you ticked the planner beta box, a nidhi admin can read your email address and when you submitted the form through the planner’s admin tools, which use the same kind of protected link, to send your invitation. This read sends the planner only those two things, and only for people who ticked the box; your other answers stay in the sheet. An admin sends invitations in stages. Your invitation is the only email you’ll get from ticking this box.',
       google:
         'The form page itself is Google’s, so Google’s own terms and privacy policy apply while you fill it in.',
     },
@@ -1098,7 +1101,7 @@ export const en = {
           before: ' (Google Cloud EU regions): our email addresses (',
           middle: ' for general contact and support, ',
           after:
-            ' for automated product emails like beta invites and newsletter sends) and the Google Sheet that stores newsletter subscribers and waitlist signups (in separate tabs), and the Google Form for volunteer translators with the sheet its answers go to. These sheets are private: nidhi admins can read them directly, and the planner’s server can retrieve only the fields described under the waitlist and the volunteer form. The waitlist’s script also opens the volunteer sheet, inside our Google account, to work out the total of people waiting for a beta invite; only that number leaves it. Volunteers’ review copies are kept in the same account but are not private in that way: anyone with a copy’s link can open and edit it, as described under the volunteer form. The saved batches, our notes on them and the record of published wording are private.',
+            ' for automated product emails like beta invites and newsletter sends) and the Google Sheet that stores newsletter subscribers and waitlist signups (in separate tabs), and the Google Form for volunteer translators with the sheet its answers go to. These sheets are private: nidhi admins can read them directly, and the planner’s server can retrieve only the fields described under the waitlist and the volunteer form. Volunteers’ review copies are kept in the same account but are not private in that way: anyone with a copy’s link can open and edit it, as described under the volunteer form. The saved batches, our notes on them and the record of published wording are private.',
         },
         planner: {
           name: 'DigitalOcean',
@@ -1131,7 +1134,7 @@ export const en = {
         'We don’t track you across other companies’ websites. No Facebook pixel, no Google Ads tag, no LinkedIn Insight, no TikTok pixel, no retargeting of any kind.',
       screen: 'We don’t use session recording or analytics to capture your screen, keystrokes, form values, or a continuous scroll stream, on this site or in the planner.',
       replies: 'Replies to newsletter emails reach a person at hello@nidhi.today, who reads them. We never feed them into any analytics or ads system.',
-      imports: 'We don’t import the newsletter list into other tools or mailing systems. When an admin asks, the planner reads the limited waitlist and volunteer beta details described above to help choose whom to invite. Only addresses an admin invites are saved in its database, together with invitation records.',
+      imports: 'We don’t import the newsletter list into other tools or mailing systems. When an admin asks, the planner reads the limited waitlist and volunteer beta details described above to manage invitations. Only addresses an admin invites are saved in its database, together with invitation records.',
     },
 
     retention: {
@@ -1154,7 +1157,7 @@ export const en = {
       invites: {
         lead: 'Planner beta invitations:',
         rest:
-          ' if an admin invites you from either list, the planner will store your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. An admin may also add a short note to an invitation, such as who it is for; only nidhi admins see it, and it is deleted with the record. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
+          ' when an admin invites you from either list, the planner will store your email address, when the invitation was created, its expiry, whether it was withdrawn or used, and which account used it. An admin may also add a short note to an invitation, such as who it is for; only nidhi admins see it, and it is deleted with the record. Unused invitation records are deleted 30 days after they expire or are withdrawn. An invitation with no end date stays until it is withdrawn or used. Used invitation records are deleted with the account. To have yours removed earlier, email hello@nidhi.today: that covers both the sheet entry and the planner record.',
       },
       bounced: {
         lead: 'Bounced or invalid emails:',
@@ -1354,9 +1357,7 @@ export const en = {
    */
   waitlist: {
     region: 'Early-access waitlist',
-    heading: 'Get an invite to the planner beta',
-    /** From 20 people, rounded down: {n} is the rounded number. */
-    waitingAtLeast: '{n}+ people are waiting for a beta invite.',
+    ...plannerInvite,
     /** After the heading: the beta reward, with a link to /beta/ (left out on that page). */
     beta: { before: "Beta testers get the paid features free for 12 months after launch. ", link: "How the beta works" },
     /** Outside English only (#943): the beta and its invite start in English. Left out on /beta/, which says it itself. */
@@ -1365,14 +1366,11 @@ export const en = {
     /** In the empty field, as its label is not shown: one short word, so it fits at a large text size (#641). */
     cta: 'Join the waitlist',
     /** Split around the link, so a translation can move it inside the sentence. */
-    privacyBefore: 'One email, with your invite, when access opens. ',
     privacyLink: 'Privacy notice',
     privacyAfter: '.',
     successTitle: "You're on the list",
-    /** Also true for an address already on the list: the page never says which case it is. */
-    successBody: "Your invite comes by email when access opens. It’s the only email the waitlist sends.",
     /** On the home page, for a browser that has already joined: shown with `successTitle` instead of the form. */
-    rememberedBody: 'You’ve already joined from this browser. There’s no need to sign up again. If you’re invited, you’ll hear by email.',
+    rememberedBody: 'You’ve already joined from this browser. There’s no need to sign up again. You’ll get your invitation by email.',
     /** The check shown before anything is sent, with the typed address after it. */
     confirmPrompt: 'Is this the right address?',
     confirmYes: 'Yes, add me',
@@ -1426,11 +1424,7 @@ export const en = {
      * and the page adds the arrow.
      */
     volunteers: { text: "Speak more than one language?", link: 'Help translate nidhi' },
-    waitlist: {
-      heading: "Join the planner beta waitlist",
-      privacyBefore: "If you’re invited, you’ll get one email with your invitation. ",
-      successBody: "If you’re invited, your invitation will arrive by email. That’s the only email the waitlist sends.",
-    },
+    waitlist: plannerInvite,
     hero: {
       join: 'Join planner waitlist',
       calculators: 'Try free calculators',
@@ -1530,16 +1524,16 @@ export const en = {
     /** The planner section, beside the waitlist. */
     planner: {
       badge: "Free beta planned for the first quarter of 2027",
-      timing: "The beta will open in English first, by invitation. Access may open earlier in stages. Joining the waitlist doesn’t guarantee an invitation. The planner’s launch date isn’t set yet.",
+      timing: "Everyone on the waitlist will get access. The beta will open in English first, with invitations going out in stages.",
       /** A link to /beta/; the page adds the arrow. */
-      heading: "The nidhi planner",
-      body: "The free net worth calculator shows what you own minus what you owe today, even across currencies. The planner will add your income and spending. Try a lower salary and see how your plans could change, with the assumptions in view.",
+      heading: "The planner beta",
     },
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
       label: "A note from nidhi’s founder",
+      question: "How do you plan a life across borders?",
       /** The founder's own words. The founder is never given a gender in any language. */
-      quote: "“I started nidhi because I wanted to plan a life across borders and couldn’t find a tool that brought my money in different currencies together. The lessons grew out of my own questions. I want anyone to be able to learn about money for free.”",
+      quote: "I wanted to see all my money in one place, even when it was in different currencies. I couldn’t find a tool that did that for me, so I started nidhi. My own questions grew into the lessons you can read here. They’ll always be free.",
       signOff: 'With love, from Prague',
       trustLine: "Lessons cite their sources. nidhi has no ads and doesn’t sell your data.",
     },
@@ -1551,7 +1545,39 @@ export const en = {
       link: "How to volunteer",
     },
     faq: {
-      heading: 'Common questions',
+      heading: 'Beta and common questions',
+      currencies: {
+        q: 'Can I use nidhi if my money is in different currencies?',
+        a: 'Yes. nidhi is building both the planner and the free tools with a multi-currency focus. The free net worth calculator already lets you enter savings and debts in their original currencies and see your net worth in your chosen spending currency. It uses reference rates, which may differ from your bank’s rates.',
+        link: 'Try the multi-currency net worth calculator',
+      },
+      tools: {
+        q: 'Can nidhi see the numbers I enter in a free tool?',
+        a: 'No. The calculations run in your browser. If you share a link, spreadsheet or PDF, the person you share it with may see your numbers.',
+      },
+      privacy: {
+        q: 'What data does nidhi collect when I use this site?',
+        a: 'Even if you say “No” to cookies, nidhi’s analytics provider (PostHog EU) receives details such as which pages you visit and which currency you select. It never receives the amounts you enter in free tools. “Yes” adds click tracking and a browser ID that links your visits. If you join the newsletter or planner waitlist, nidhi stores your email address, signup page and time in Google Workspace. nidhi doesn’t sell your data.',
+        link: 'Read the privacy summary',
+      },
+      planner: {
+        q: 'What will the planner show me that the free calculator can’t?',
+        a: 'The free calculator shows your net worth today and how it’s split across currencies. The planner will use your income and spending to show how that could change over time. You’ll be able to try a lower salary, for example, and see when your savings might cover your spending under the assumptions you enter.',
+      },
+      bank: {
+        q: 'Will I need to connect my bank account?',
+        a: 'No. You’ll enter your own numbers. The planner won’t connect to your bank, track your spending or pick investments for you.',
+      },
+      afterBeta: {
+        q: 'What happens when the beta ends?',
+        a: 'Beta testers keep the paid features free for 12 months after the planner launches. You won’t need a card during the beta or that free year. After that, you can use the free plan or choose a paid subscription at a discounted price.',
+        link: 'See the beta terms',
+      },
+      lessons: {
+        q: 'How do I find a lesson that fits my situation?',
+        a: 'Choose what you want to understand in the lesson finder. It suggests lessons and short guides on that topic. You can start with any of them. The lessons are in English.',
+        link: 'Open the lesson finder',
+      },
       /**
        * Questions and answers. The same text is printed on the page and
        * published as FAQPage structured data, so it is written once here.

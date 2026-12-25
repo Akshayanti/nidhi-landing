@@ -74,14 +74,23 @@
     }
   }
 
-  // `byReader`: the reader asked for the sheet; `from`: the control they used.
-  function openConsent(byReader, from) {
+  function showAnswer(answer) {
     var current = document.getElementById('cookie-current');
     if (current) {
-      var answer = byReader ? window.nidhiConsent.read() : null;
       current.textContent = answer === 'accepted' ? current.dataset.yes : answer === 'declined' ? current.dataset.no : '';
       current.hidden = !current.textContent;
     }
+  }
+
+  // An answer in another tab can change the buttons' descriptions while
+  // this sheet is open. Leave the reader's focus where it is.
+  window.nidhiConsent.refreshPrompt = function() {
+    if (!sheet.hidden) showAnswer(window.nidhiConsent.read());
+  };
+
+  // `byReader`: the reader asked for the sheet; `from`: the control they used.
+  function openConsent(byReader, from) {
+    showAnswer(byReader ? window.nidhiConsent.read() : null);
     var wasOpen = !sheet.hidden;
     if (!wasOpen) {
       sheet.hidden = false;
@@ -127,8 +136,9 @@
     opener = null;
   }
 
-  acceptBtn.addEventListener('click', function() { closeConsent('accepted'); });
-  declineBtn.addEventListener('click', function() { closeConsent('declined'); });
+  // The SDK's document listeners must not see the click that enables them.
+  acceptBtn.addEventListener('click', function(e) { e.stopPropagation(); closeConsent('accepted'); });
+  declineBtn.addEventListener('click', function(e) { e.stopPropagation(); closeConsent('declined'); });
   skip.addEventListener('click', function(e) {
     e.preventDefault();
     openConsent(true, skip);

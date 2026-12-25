@@ -217,7 +217,7 @@ Both the browser (`SubscribeSection.astro`, before `blog_subscribe_submit`) and 
 
 ## Autocapture: `data-attr` elements
 
-PostHog autocapture records clicks on elements with a `data-attr` attribute. These are gated on cookie consent (`closeConsent` in `CookieConsent.astro` enables `autocapture` + `enable_heatmaps` only after accept).
+PostHog records clicks only after a visitor chooses Yes. A `data-attr` label identifies an element when it has one. The Yes and No buttons are excluded. Heatmaps stay off for everyone.
 
 **What a click carries.** PostHog describes the clicked element and its ancestors up to `<body>` (`$elements_chain`; this project sends it as a string). Two layers keep typed text and tool results out of it. `Analytics.astro` passes `element_attribute_ignorelist` (accessibility labels, titles, values, styles, links, ids, SVG geometry) to autocapture and dead clicks, and `before_send` rebuilds every element description through `src/utils/shared/cleanElements.js`: a tag name from a fixed list, `attr__data-attr` only when the value is in the label registry, `nth-child` and `nth-of-type` from 1 to 999, and nothing else. `$el_text`, `$external_click_url`, `$element_selectors` and `$selected_content` are removed. A chain that cannot be read is sent empty. The registry is read from the source at build time (`src/utils/analyticsLabels.ts`); a `data-attr` written in a form it cannot resolve fails `npm test`. So filters on `data-attr`, tag and position keep working; filters on classes, ids, `href` or text match nothing.
 
@@ -258,8 +258,6 @@ PostHog autocapture records clicks on elements with a `data-attr` attribute. The
 | `data-attr` value | Element |
 |---|---|
 | `cookie-privacy-link` | Privacy policy link in consent banner |
-| `cookie-decline` | "No" button |
-| `cookie-accept` | "Yes" button |
 
 ### Home page (`src/pages/index.astro`)
 
