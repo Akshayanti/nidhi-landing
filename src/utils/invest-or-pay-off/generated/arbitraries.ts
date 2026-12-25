@@ -5,7 +5,7 @@
  * own so the mutation run, which scores every module beside the tool, leaves
  * it alone.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { CURRENCIES } from '../../shared/money.ts';
 import { HORIZONS, MAX_AMOUNT, MAX_DEBT_RATE, MAX_FEE_PCT, MAX_INFLATION, RETURN_CHOICES, type Horizon, type Inputs } from '../math.ts';

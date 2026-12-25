@@ -107,7 +107,7 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // from a fixed seed, and a failing one shrunk to a small case. Pinned
   // exactly: another version could draw other inputs from the same seed, and
   // mutation results are reused between runs.
-  'fast-check': '4.11.0',
+  'fast-check': '5.0.1',
   // Imported by src/utils/lessonRules.test.ts, to give headings the ids the
   // build gives them. Astro brings it too; named here so the test does not
   // depend on that.

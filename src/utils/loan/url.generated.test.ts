@@ -13,7 +13,7 @@
 import { describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { property } from '../../../test/generated.ts';
 import { runClassicScript } from '../../../test/classicScript.ts';

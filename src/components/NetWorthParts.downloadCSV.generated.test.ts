@@ -10,7 +10,7 @@
  */
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { property } from '../../test/generated.ts';
 import { entries } from '../utils/multi-currency-net-worth/generated/arbitraries.ts';

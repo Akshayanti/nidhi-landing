@@ -10,7 +10,7 @@
  */
 import { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { PAGE_LOCALES, PAGE_NUMBER_LOCALES, amount, inDevanagari, property, spell, spellingsOf, type Amount } from '../../../test/generated.ts';
 import { ENGINE_PHRASES, VALIDATION_REASONS } from '../../components/LoanCompare.tsx';

@@ -5,7 +5,7 @@
  * folder of its own so the mutation run, which scores every module beside the
  * tool, leaves it alone.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { CURRENCIES } from '../../shared/money.ts';
 import { MAX_FEE_PCT, MAX_MONTHLY, MAX_START, MAX_WITHDRAWAL, RETURN_SETTINGS, RUN_OPTIONS, type SimulationInputs } from '../math.ts';

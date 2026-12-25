@@ -12,7 +12,7 @@
  */
 import { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { property } from '../../../test/generated.ts';
 import { loanComparisonEn } from '../../i18n/strings/tools/loanComparison.ts';

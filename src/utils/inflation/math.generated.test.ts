@@ -7,7 +7,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import data from '../../data/inflation/worldbank.json' with { type: 'json' };
 import { PAGE_LOCALES, PAGE_NUMBER_LOCALES, amount as typedAmount, property, spell, spellingsOf, inDevanagari } from '../../../test/generated.ts';
