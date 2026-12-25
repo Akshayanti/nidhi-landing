@@ -71,10 +71,10 @@ const lock: Lockfile = JSON.parse(readFileSync(lockPath, 'utf8'));
 // audit (`npm audit --omit=dev`) reads this split: it covers these packages
 // and not the ones below.
 const EXPECTED_DEPENDENCIES: Record<string, string> = {
-  '@astrojs/react': '^7.1.9',
+  '@astrojs/react': '^7.1.11',
   '@astrojs/rss': '^4.0.18',
   '@astrojs/sitemap': '^3.7.6',
-  astro: '^7.5.2',
+  astro: '^7.5.3',
   react: '^19.3.1',
   'react-dom': '^19.3.1',
 };
@@ -82,7 +82,7 @@ const EXPECTED_DEPENDENCIES: Record<string, string> = {
 const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // Used by one offline script, the reel script writer
   // (scripts/lib/media/llm-script-writer.mjs). Nothing under src/ imports it.
-  '@anthropic-ai/sdk': '^1.23.0',
+  '@anthropic-ai/sdk': '^1.24.0',
   // Mutation testing (#790): run in CI on every pull request, so pinned
   // exactly, like tsx. Nothing under src/ imports them.
   // Reads the tools' top-level statements to cut the mutation shards
