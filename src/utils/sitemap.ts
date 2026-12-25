@@ -16,6 +16,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, inSearch, type Locale } from '../i18n/config.ts';
 import { lastChanged } from './lessonDates.ts';
+import { SHELVES } from './finderShelves.ts';
 
 export interface Frontmatter {
   [key: string]: string | string[] | boolean | undefined;
@@ -249,10 +250,10 @@ export function gitLastmod(repoPaths: readonly string[]): string | null {
  * dating by the wrapper would freeze lastmod while the page's copy is edited.
  */
 export const STATIC_PAGE_SOURCE: Readonly<Record<string, readonly string[]>> = {
-  '': ['src/components/pages/HomePage.astro'],
+  '': ['src/components/pages/HomePage.astro', 'src/components/WaitlistSection.astro', 'src/i18n/strings/howTo.ts'],
   'about': ['src/components/pages/AboutPage.astro', 'src/components/Principles.astro'],
   'accessibility': ['src/components/pages/AccessibilityPage.astro'],
-  'beta': ['src/components/pages/BetaPage.astro'],
+  'beta': ['src/components/pages/BetaPage.astro', 'src/components/WaitlistSection.astro'],
   'changes': ['src/components/pages/ChangesPage.astro'],
   'volunteers': ['src/components/pages/VolunteersPage.astro'],
   'editorial-policy': ['src/components/pages/EditorialPolicyPage.astro'],
@@ -261,6 +262,7 @@ export const STATIC_PAGE_SOURCE: Readonly<Record<string, readonly string[]>> = {
   // The changelog's index and its year pages (#722), dated by the entries.
   'privacy/changelog': ['src/components/pages/PrivacyChangelogPage.astro', 'src/utils/privacyChangelogEntries.ts'],
   'blog': ['src/layouts/BlogIndex.astro'],
+  'blog/find': ['src/components/pages/LessonFinderPage.astro', 'src/utils/finderShelves.ts'],
   'blog/tag': ['src/components/pages/TagHubPage.astro'],
   'blog/glossary': ['src/components/pages/GlossaryPage.astro'],
   'free': ['src/components/pages/FreeHubPage.astro'],
@@ -395,6 +397,15 @@ export function lastmodFor(pathname: string, { content, guides, changesDay, last
   // The terms come from the lessons and the words around them from the page
   // and its catalog: whichever changed last.
   if (path === 'blog/glossary') return laterOf(fromGit('blog/glossary'), content.glossary);
+  // Only live items from the finder's own shelves affect its date.
+  if (path === 'blog/find') {
+    let newest = fromGit(path);
+    for (const { lessons, guides: answers } of Object.values(SHELVES)) {
+      for (const slug of lessons) newest = laterOf(newest, content.blog.get(slug));
+      for (const slug of answers) newest = laterOf(newest, guides.guide.get(slug));
+    }
+    return newest;
+  }
   // The hub changes when a guide is added or checked again.
   if (path === 'how-to') return guides.newest ?? undefined;
   if (path.startsWith('how-to/')) return guides.guide.get(path.slice('how-to/'.length));

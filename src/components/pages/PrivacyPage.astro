@@ -235,25 +235,23 @@ const archiveRange = earliest && first
         </p>
       </header>
 
-      {quick && (
-        <section class="privacy-quick" aria-labelledby="quick-version">
-          <h2 id="quick-version">{quick.title}</h2>
-          <dl>
-            <dt>{quick.tools.question}</dt>
-            <dd>{quick.tools.before}<a href="#free-tools">{quick.tools.link}</a>{quick.tools.after}</dd>
-            <dt>{quick.sale.question}</dt>
-            <dd>{quick.sale.answer}</dd>
-            <dt>{quick.signup.question}</dt>
-            <dd>{quick.signup.before}<a href="#where-it-lives">{quick.signup.link}</a>{quick.signup.after}</dd>
-            <dt>{quick.consent.question}</dt>
-            <dd>{quick.consent.answer}</dd>
-            <dt>{quick.rights.question}</dt>
-            <dd>
-              <a href={`mailto:${KEY.hello}?subject=${KEY.privacyWord}`}>{quick.rights.email}</a>{quick.rights.before}<a href="#your-rights">{quick.rights.request}</a>{quick.rights.middle}<a href="#retention">{quick.rights.retention}</a>{quick.rights.after}
-            </dd>
-          </dl>
-        </section>
-      )}
+      <section class="privacy-quick" aria-labelledby="quick-version">
+        <h2 id="quick-version">{quick.title}</h2>
+        <dl>
+          <dt>{quick.tools.question}</dt>
+          <dd>{quick.tools.before}<a href="#free-tools">{quick.tools.link}</a>{quick.tools.after}</dd>
+          <dt>{quick.sale.question}</dt>
+          <dd>{quick.sale.answer}</dd>
+          <dt>{quick.signup.question}</dt>
+          <dd>{quick.signup.before}<a href="#where-it-lives">{quick.signup.link}</a>{quick.signup.after}</dd>
+          <dt>{quick.consent.question}</dt>
+          <dd>{quick.consent.answer}</dd>
+          <dt>{quick.rights.question}</dt>
+          <dd>
+            <a href={`mailto:${KEY.hello}?subject=${KEY.privacyWord}`}>{quick.rights.email}</a>{quick.rights.before}<a href="#your-rights">{quick.rights.request}</a>{quick.rights.middle}<a href="#retention">{quick.rights.retention}</a>{quick.rights.after}
+          </dd>
+        </dl>
+      </section>
 
       <PageSections
         title={strings.longPage.sections}

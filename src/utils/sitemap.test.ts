@@ -216,6 +216,24 @@ describe('lastmodFor', () => {
     assert.equal(lastmodFor('/blog/tag/', bare), `git:${staticPageSources('en', 'blog/tag')!.join(',')}`);
   });
 
+  it('dates each lesson finder from its local copy and published recommendations', () => {
+    const dated = {
+      ...inputs,
+      content: { ...content, blog: new Map([['what-is-net-worth', '2026-03-01'], ['unlisted', '2026-06-01']]) },
+      guides: { ...guides, guide: new Map([['how-do-i-work-out-my-net-worth', '2026-04-01']]) },
+      lastmodOf: () => '2026-01-01',
+    };
+    for (const locale of LOCALES) {
+      const path = locale === 'en' ? '/blog/find/' : `/${locale}/blog/find/`;
+      assert.ok(sitemapFilter(url(path), content, guides));
+      assert.ok(staticPageSources(locale, 'blog/find')!.includes(`src/i18n/strings/${locale}.ts`));
+      assert.equal(lastmodFor(path, dated), '2026-04-01');
+      assert.equal(lastmodFor(path, { ...dated, lastmodOf: () => '2026-05-01' }), '2026-05-01');
+    }
+    dated.guides.guide.clear();
+    assert.equal(lastmodFor('/blog/find/', dated), '2026-03-01');
+  });
+
   it('dates the How-to hub and each guide from the guides', () => {
     assert.equal(lastmodFor('/how-to/', inputs), '2026-09-01T00:00:00.000Z');
     assert.equal(lastmodFor('/es/how-to/compare-loans/', inputs), '2026-09-01T00:00:00.000Z');

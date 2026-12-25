@@ -64,19 +64,16 @@ const terms = [{ label: 'short', result: shorter }, { label: 'long', result: lon
 type Question = { q: string; a: string; attr?: string; link?: { href: string; label: string } };
 const { faq } = home;
 const [cost, advice] = faq.items.map((f, i) => ({ ...f, attr: `home-faq-${i + 1}` }));
-const faqs: Question[] = [cost];
-// The additional questions are in the English preview pending translation.
-if (faq.currencies) {
-  faqs.push(
-    { ...faq.currencies, link: { href: href('/free/multi-currency-net-worth/'), label: faq.currencies.link } },
-    faq.planner,
-    faq.bank,
-    { ...faq.tools, link: { href: href('/privacy/') + '#free-tools', label: home.tools.privacyLink } },
-    { ...faq.privacy, link: { href: href('/privacy/') + '#quick-version', label: faq.privacy.link } },
-    { ...faq.afterBeta, link: { href: href('/beta/'), label: faq.afterBeta.link } },
-    { ...faq.lessons, link: { href: href('/blog/find/'), label: faq.lessons.link } },
-  );
-}
+const faqs: Question[] = [
+  cost,
+  { ...faq.currencies, link: { href: href('/free/multi-currency-net-worth/'), label: faq.currencies.link } },
+  faq.planner,
+  faq.bank,
+  { ...faq.tools, link: { href: href('/privacy/') + '#free-tools', label: home.tools.privacyLink } },
+  { ...faq.privacy, link: { href: href('/privacy/') + '#quick-version', label: faq.privacy.link } },
+  { ...faq.afterBeta, link: { href: href('/beta/'), label: faq.afterBeta.link } },
+  { ...faq.lessons, link: { href: href('/blog/find/'), label: faq.lessons.link } },
+];
 if (hasGuides) faqs.push({ q: howTo.faqQ, a: howTo.faqA, link: { href: guideHub, label: howTo.faqLink } });
 faqs.push(advice);
 
@@ -333,7 +330,7 @@ const faqSchema = {
     <div class="lp-section-inner">
       <div class="note">
         <h2 class="note-label">{home.note.label}</h2>
-        {home.note.question && <p class="note-question">{home.note.question}</p>}
+        <p class="note-question">{home.note.question}</p>
         <p class="note-say">{home.note.quote}</p>
         <p class="note-by">{home.note.signOff}</p>
       </div>

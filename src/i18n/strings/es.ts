@@ -3,6 +3,12 @@ import { learnEs } from './learn.ts';
 import { howToEs } from './howTo.ts';
 import type { Dict } from './types.ts';
 
+const plannerInvite = {
+  heading: 'Únete a la lista de espera de la beta del planificador',
+  privacyBefore: 'Recibirás un solo correo con tu invitación. ',
+  successBody: 'Cuando tengas acceso, recibirás un único correo con tu invitación.',
+};
+
 /**
  * Spanish strings. Typed as `Dict`, so a missing or an extra key is a type error
  * and `catalog.test.ts` re-checks the key sets at build time.
@@ -54,7 +60,7 @@ export const es: Dict = {
       investOrPayOff: 'Invertir o pagar deuda',
       allTools: 'Todas las herramientas gratuitas',
       about: 'Sobre nidhi',
-      beliefs: 'En qué creo',
+      beliefs: 'Principios',
       editorialPolicy: 'Política editorial',
       changes: 'Qué ha cambiado',
       contact: 'Contacto',
@@ -93,7 +99,7 @@ export const es: Dict = {
       investOrPayOff: 'Invertir o pagar deuda',
       allTools: 'Todas las herramientas gratuitas',
       about: 'Sobre nidhi',
-      beliefs: 'En qué creo',
+      beliefs: 'Principios',
       volunteers: 'Voluntariado',
       beta: "Beta del planificador",
       editorialPolicy: 'Cómo se escriben las lecciones',
@@ -156,12 +162,12 @@ export const es: Dict = {
     meta: {
       title: 'Sobre nidhi: finanzas personales explicadas | nidhi',
       description:
-        'Desde tu primera decisión en el banco hasta cómo planificar tu herencia. Conoce quién escribe las lecciones de finanzas personales de nidhi y qué fuentes usa.',
+        'Conoce a quien fundó nidhi, los principios de sus lecciones y herramientas gratuitas y cómo se investigan, revisan y corrigen las lecciones.',
     },
     schema: {
       name: 'Sobre nidhi',
       description:
-        'Desde tu primera decisión en el banco hasta cómo planificar tu herencia. Conoce quién escribe las lecciones de finanzas personales de nidhi y qué fuentes usa.',
+        'Conoce a quien fundó nidhi, los principios de sus lecciones y herramientas gratuitas y cómo se investigan, revisan y corrigen las lecciones.',
       organization:
         'nidhi.today es educación en finanzas personales para toda la vida laboral: lecciones con fuentes, guías breves y calculadoras gratuitas sobre el dinero del día a día, ahorro, préstamos, inversión, riesgo, impuestos y jubilación.',
       knowsAbout: {
@@ -185,23 +191,23 @@ export const es: Dict = {
     sections: {
       whyIStarted: 'Por qué empecé nidhi',
       howLessonIsMade: 'Cómo se hace una lección',
-      checkMyWork: 'Comprueba mi trabajo',
+      checkMyWork: 'Fuentes y correcciones',
       whereItStops: 'Hasta dónde llega nidhi',
     },
     body: {
       sourcesCount:
         'En las {lessons} lecciones publicadas, las listas de lecturas recomendadas remiten a {sources} libros, artículos y páginas de referencia distintos. Este recuento solo incluye las fuentes que figuran en «Suggested reading» (lecturas recomendadas).',
       correctionsCount: {
-        one: 'También he publicado 1 corrección en una lección, que se ve en la propia lección durante tres meses y aparece en ',
-        few: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección durante tres meses y recogida en ',
-        other: 'También he publicado {count} correcciones en lecciones, cada una visible en la propia lección durante tres meses y recogida en ',
+        one: 'Se ha corregido una lección. La corrección se ve en ella durante tres meses y queda registrada en ',
+        few: 'Se han hecho {count} correcciones en las lecciones. Cada una se ve en su lección durante tres meses y queda registrada en ',
+        other: 'Se han hecho {count} correcciones en las lecciones. Cada una se ve en su lección durante tres meses y queda registrada en ',
         link: 'la política editorial',
         after: '.',
       },
       whyIStarted: {
         before:
           "Quería una herramienta para gestionar dinero en varias monedas y planificar una vida entre países. No encontré ninguna, así que empecé nidhi. Las lecciones surgieron de mis propias preguntas. Lee ",
-        link: 'en qué creo',
+        link: 'los principios de nidhi',
         after: '.',
       },
       howLessonIsMade: {
@@ -211,7 +217,7 @@ export const es: Dict = {
         after: '.',
       },
       checkMyWork:
-        'Creo las herramientas descritas en las lecciones para que puedas probar los cálculos por tu cuenta. Una lección que se apoya en un estudio lo nombra y enumera sus fuentes en «Suggested reading» (lecturas recomendadas).',
+        'Las herramientas gratuitas te permiten probar los cálculos de las lecciones por tu cuenta. Una lección que se apoya en un estudio lo nombra y enumera sus fuentes en «Suggested reading» (lecturas recomendadas).',
       whereItStops:
         'nidhi explica cómo funciona el dinero; nunca te dirá qué fondo comprar. Esto no es asesoramiento financiero con licencia. Si tu decisión depende de tu residencia fiscal, tu situación legal o tu tolerancia al riesgo, consulta con un profesional acreditado.',
     },
@@ -220,7 +226,7 @@ export const es: Dict = {
       email: 'Escribe a hello@nidhi.today',
       instagram: 'Instagram @nidhi.today',
     },
-    introWho: 'nidhi es un proyecto de una sola persona.',
+    introWho: 'Fundé nidhi y llevo el sitio por mi cuenta desde Praga.',
   },
 
   /**
@@ -231,33 +237,8 @@ export const es: Dict = {
    * dated. "Personas" carries them so no gender is marked.
    */
   beliefs: {
-    meta: {
-      title: 'Mis principios sobre finanzas personales | nidhi',
-      description:
-        'En qué creo al hacer nidhi: finanzas personales que cualquiera pueda seguir, una razón para cada regla, lecciones gratis, sin anuncios y sin vender tus datos.',
-    },
-    schema: {
-      name: 'En qué creo',
-      description:
-        'En qué creo al hacer nidhi: finanzas personales que cualquiera pueda seguir, una razón para cada regla, lecciones gratis, sin anuncios y sin vender tus datos.',
-      organization: 'nidhi trata de finanzas personales, desde entender la primera oferta de tu banco hasta pensar en la planificación patrimonial (testamento y herencia) antes y después de la jubilación.',
-      foundingLocation: 'Praga',
-      knowsAbout: {
-        personalFinance: 'Finanzas personales',
-        financialLiteracy: 'Educación financiera',
-        moneyManagement: 'Gestión del dinero',
-        multiCurrencyFinance: 'Finanzas en varias monedas',
-        saving: 'Ahorro',
-        debt: 'Deuda',
-        investing: 'Inversión',
-        retirementPlanning: 'Planificación de la jubilación',
-        financialIndependence: 'Independencia financiera',
-        netWorthTracking: 'Seguimiento del patrimonio neto',
-      },
-      breadcrumbHome: 'Inicio',
-      breadcrumbAbout: 'En qué creo',
-    },
-    title: 'En qué creo',
+    schema: { foundingLocation: 'Praga' },
+    title: 'Los principios de nidhi',
     items: {
       frustration: {
         heading: 'Gestionar el dinero debería ser más sencillo',
@@ -269,7 +250,7 @@ export const es: Dict = {
       },
       accessibility: {
         heading: 'Todo el mundo debería poder gestionar su propio dinero',
-        body: 'Soy una persona queer, neurodivergente y racializada. La accesibilidad es importante para mí. Las herramientas financieras deben funcionar si tienes daltonismo, usas un lector de pantalla o tienes TDAH o dislexia.',
+        body: 'Fundé nidhi y la accesibilidad me toca de cerca. Soy una persona queer, neurodivergente y racializada. Las herramientas financieras deben funcionar si tienes daltonismo, usas un lector de pantalla o tienes TDAH o dislexia.',
       },
       freeForever: {
         heading: 'Las lecciones son gratis, para siempre',
@@ -284,7 +265,7 @@ export const es: Dict = {
       },
       madeInPrague: {
         heading: 'Hecho en Praga, difundido de boca en boca',
-        body: 'Creo nidhi de forma independiente en Praga, sin capital de riesgo ni equipo de marketing. Si te resulta útil, cuéntaselo a alguien a quien también pueda servirle.',
+        body: 'Fundé nidhi en Praga y lo desarrollo sin capital de riesgo ni equipo de marketing. Si te resulta útil, cuéntaselo a alguien a quien también le pueda servir.',
       },
     },
     /** Each supporting note links to where the reader can check the commitment. */
@@ -294,27 +275,21 @@ export const es: Dict = {
         link: 'Busca un término en el glosario',
       },
       accessibility: {
-        text: 'Al diseñar el sitio tengo en cuenta el uso del teclado, el tamaño de letra que eliges en tu navegador, la opción de reducir el movimiento y los dos temas. Sigo mejorando la accesibilidad.',
-        link: 'Mira qué he comprobado y cómo avisar de un problema',
+        text: 'nidhi admite navegación con teclado, el tamaño de texto de tu navegador, movimiento reducido y temas claro y oscuro. El trabajo de accesibilidad continúa.',
+        link: 'Ver las pruebas de accesibilidad e informar de un problema',
       },
       freeForever: {
         text: 'Todas las lecciones están disponibles sin cuenta ni pago. Eso no va a cambiar.',
         link: 'Abre la ruta de aprendizaje',
       },
       rulesOfThumb: {
-        text: 'Explico por qué existe una regla, qué evidencia la respalda, dónde se queda corta y cómo influyen tus circunstancias.',
+        text: 'Las lecciones explican por qué existe una regla, qué pruebas la respaldan, cuándo falla y cómo influye tu situación.',
         link: 'Lee cómo se escriben y se corrigen las lecciones',
       },
       noAds: {
         text: 'Tus visitas solo se enlazan con tu permiso. Las cifras que escribes en una calculadora se quedan en tu navegador.',
         link: 'Lee el aviso de privacidad y sus cambios con fecha',
       },
-    },
-    cta: {
-      text: '¿Estás de acuerdo o lo ves de otra forma?',
-      sub: 'Sea como sea, me encantará saber de ti',
-      email: 'Escribe a hello@nidhi.today',
-      instagram: 'Instagram @nidhi.today',
     },
   },
 
@@ -329,23 +304,23 @@ export const es: Dict = {
     meta: {
       title: 'Accesibilidad y cómo avisar de una barrera | nidhi',
       description:
-        'Descubre cómo nidhi admite el teclado, el texto más grande y los lectores de pantalla, qué he probado y cómo avisar de una barrera.',
+        'Descubre cómo usar nidhi con teclado, texto grande o lector de pantalla, qué cubren las pruebas de accesibilidad y cómo informar de una barrera.',
     },
     schema: {
       name: 'Accesibilidad',
       description:
-        'Descubre cómo nidhi admite el teclado, el texto más grande y los lectores de pantalla, qué he probado y cómo avisar de una barrera.',
+        'Descubre cómo usar nidhi con teclado, texto grande o lector de pantalla, qué cubren las pruebas de accesibilidad y cómo informar de una barrera.',
       breadcrumbHome: 'Inicio',
       breadcrumbThis: 'Accesibilidad',
     },
     title: 'Accesibilidad',
     intro:
-      'Quiero que puedas usar nidhi sea cual sea tu manera de leer o moverte por una página. Aquí tienes lo que he comprobado, lo que quizá se me haya escapado y cómo avisarme si algo te estorba.',
+      'Aquí puedes ver cómo usar nidhi con el teclado, texto más grande o un lector de pantalla, qué se comprueba y cómo avisar si algo te impide usar el sitio.',
     sections: {
       works: 'Qué funciona hoy',
-      reviewed: 'Cómo compruebo la accesibilidad',
-      barriers: 'Barreras que conozco',
-      report: 'Cuéntame una barrera',
+      reviewed: 'Pruebas de accesibilidad',
+      barriers: 'Barreras conocidas',
+      report: 'Informar de una barrera',
     },
     works: {
       textSize: 'El texto crece con el tamaño de texto de tu navegador y con el zoom.',
@@ -358,21 +333,21 @@ export const es: Dict = {
       languages: 'Las páginas propias del sitio están en cinco idiomas. Las lecciones están solo en inglés.',
     },
     reviewed: {
-      scope: 'Antes de publicar cambios, unas comprobaciones automáticas buscan texto demasiado pequeño, controles difíciles de tocar y contenido que se sale de la pantalla. Revisan todas las páginas con el ancho de un teléfono. Las herramientas gratuitas también pasan comprobaciones de accesibilidad en todos los idiomas, tanto en el tema claro como en el oscuro.',
-      limits: 'Estas comprobaciones pueden pasar por alto problemas. No sustituyen tus comentarios ni las pruebas con un lector de pantalla, en un teléfono real o en Windows High Contrast. No puedo garantizar que el sitio funcione para todo el mundo.',
+      scope: 'Antes de publicar cambios, las pruebas automáticas buscan texto demasiado pequeño, controles difíciles de tocar y contenido que se sale de la pantalla. Se revisan todas las páginas al ancho de un teléfono. También se comprueba la accesibilidad de las herramientas gratuitas en todos los idiomas y en los temas claro y oscuro.',
+      limits: 'Estas pruebas pueden pasar por alto problemas. No sustituyen tus comentarios ni las pruebas con un lector de pantalla, un teléfono real o el contraste alto de Windows. Superarlas no garantiza que el sitio funcione para todo el mundo.',
     },
     barriers: {
-      intro: 'Revisé esta lista por última vez el 23 de diciembre de 2026. Añado barreras cuando me entero de ellas y las quito cuando se arreglan.',
-      none: 'No conozco ninguna barrera pendiente en esta versión, pero puede que se me haya escapado alguna.',
+      intro: 'La lista se revisó por última vez el 23 de diciembre de 2026. Las barreras se añaden al detectarlas y se retiran al resolverlas.',
+      none: 'No se conocen barreras en esta versión. Algunas podrían haber pasado inadvertidas.',
     },
     report: {
-      before: 'Escribe a ',
+      before: 'Escribe a quien fundó nidhi a ',
       between: ', envía un mensaje a ',
       afterInstagram: ' en Instagram o ',
       githubLink: 'abre una incidencia en GitHub',
       after: ', con la página y lo que intentabas hacer.',
       diagnosis: 'No hace falta que compartas ningún diagnóstico.',
-      setting: 'Si algún ajuste en la página pudiera ayudarte, dime cuál.',
+      setting: 'Si te ayudaría alguna opción de configuración de la página, indica cuál.',
     },
   },
 
@@ -399,17 +374,17 @@ export const es: Dict = {
     title: 'Cómo se escriben las lecciones',
     intro:
       {
-      before: 'Lo que se escribe sobre dinero debería ser fácil de comprobar y honesto sobre sus límites. Así creo, documento, reviso y corrijo cada lección. Lee ',
+      before: 'Como persona que fundó nidhi, me responsabilizo de cada lección publicada aquí. Así se investigan, redactan, revisan y corrigen las lecciones. Lee ',
       aboutLink: 'sobre nidhi',
       middle: ' y ',
-      beliefsLink: 'en qué creo',
+      beliefsLink: 'los principios de nidhi',
       after: '.',
     },
     sections: {
       howALessonIsBuilt: 'Cinco pasos para cada idea',
       anyCountry: 'Qué cambia según dónde vives',
       sourcesAndFigures: 'De dónde salen las cifras',
-      ai: 'Cómo uso la IA',
+      ai: 'Cómo se usa la IA',
       advice: 'Dónde acaba la educación',
       corrections: 'Correcciones',
     },
@@ -475,8 +450,8 @@ export const es: Dict = {
           after: ' explica qué recopila el sitio.',
         },
       },
-      correctionsHow: 'Cuando una corrección puede cambiar lo que entiendes o decides, corrijo la lección y actualizo la fecha «Updated». Durante tres meses la señalo con una nota en la lección. También la registro en esta página, donde permanece.',
-      correctionsTypos: 'Corrijo las erratas sin cambiar la fecha «Updated».',
+      correctionsHow: 'Si una corrección puede cambiar tu forma de entender algo o una decisión, se cambia la fecha de actualización de la lección. Aparece una nota durante tres meses y la corrección sigue en esta lista.',
+      correctionsTypos: 'Corregir errores de escritura no cambia la fecha de actualización.',
     },
   },
 
@@ -493,14 +468,14 @@ export const es: Dict = {
     },
     title: 'Ayuda a traducir nidhi',
     lead:
-      'Uso IA para hacer borradores de traducción de las páginas y herramientas de nidhi. Busco personas que hablen español, checo y maratí de forma nativa o casi nativa para revisarlos y ayudar a traducir las lecciones, que por ahora solo están en inglés. La experiencia en finanzas es bienvenida.',
+      'nidhi usa IA para los primeros borradores de las traducciones. Quienes colaboran en la revisión ayudan a que suenen naturales. Si hablas español, checo o maratí a nivel nativo o casi nativo, puedes revisar páginas y herramientas o ayudar a traducir las lecciones, que por ahora solo están en inglés. Se valora la experiencia en finanzas.',
     nowHeading: 'Se necesita ayuda ya',
     nowNote: 'El hindi ya está cubierto.',
     cta: 'Abrir el formulario de voluntariado',
     note: { before: 'El formulario está en inglés y se abre en Google Forms. Qué recoge y cuánto tiempo se guarda: ', link: 'aviso de privacidad', after: '.' },
     nextHeading: 'Próximos idiomas',
     nextNote:
-      'Deja tus datos de contacto en el formulario y te escribiré cuando empiece el trabajo en tu idioma.',
+      'Deja tus datos de contacto en el formulario. Quien fundó nidhi te escribirá cuando empiece el trabajo en tu idioma.',
     doHeading: 'Qué harías',
     do: {
       review: 'Revisar las páginas y herramientas del sitio en tu idioma.',
@@ -529,20 +504,13 @@ export const es: Dict = {
     },
     title: "La beta del planificador",
     lead: "El planificador reúne lo que tienes, lo que debes, lo que ganas y lo que prevés gastar. Puedes ver cómo podría cambiar tu patrimonio neto con el tiempo y qué supuestos usa el planificador.",
-    opens: "La beta es gratuita. Está previsto que se abra en el primer trimestre de 2027. El acceso puede abrirse antes, por etapas. La fecha de lanzamiento del planificador aún no está fijada.",
-    inHeading: 'Qué podrás explorar',
-    in: {
-      netWorth: 'Consulta tu patrimonio neto de hoy en las monedas que elijas, cómo se reparte entre ellas y cómo podría cambiar con el tiempo.',
-      stop: 'Estima a partir de qué año tus ahorros podrían cubrir tus gastos según los supuestos que introduzcas.',
-      whatIf: 'Prueba con un sueldo menor, más inflación o una rentabilidad menor. Mira qué pasaría si ahorraras más, pagaras una matrícula o planearas una boda.',
-      not: 'Tú introduces las cifras y ves los supuestos de cada estimación. El planificador no es una aplicación de presupuestos ni un asesor financiero. No se conecta a tu banco ni registra tus gastos ni elige inversiones.',
-    },
+    opens: 'La beta es gratuita. Está previsto que empiece en el primer trimestre de 2027.',
     language: "La beta se abre primero en inglés. Los demás idiomas se irán añadiendo uno a uno.",
     getHeading: "Qué reciben quienes prueban la beta",
     get: {
       during: { heading: "Durante la beta", text: "Las funciones de pago son gratuitas." },
       freeYear: { heading: "Durante 12 meses tras el lanzamiento del planificador", text: "Las funciones de pago siguen siendo gratuitas. Este es tu año gratuito." },
-      after: { heading: "Después de tu año gratuito", text: "Tú eliges: conservar las funciones de pago a un precio de fundador o pasar al plan gratuito." },
+      after: { heading: "Después de tu año gratuito", text: 'Puedes conservar las funciones de pago a un precio con descuento o pasar al plan gratuito.' },
       noCard: "No necesitarás tarjeta durante la beta ni en tu año gratuito. Solo se te cobrará si decides suscribirte.",
     },
     doesHeading: "Qué hace el planificador",
@@ -558,28 +526,28 @@ export const es: Dict = {
     not: "No es una app de presupuestos ni un asesor. Tú introduces tus cifras. No se conecta a tu banco, no registra tus gastos y no elige inversiones.",
     endHeading: "Cuando termine tu año gratuito",
     end: {
-      remind: "Una vez que tengas cuenta, te lo recordaré 30 días, 14 días y 1 día antes de que termine tu año gratuito, en el planificador y por correo. Entonces tendrás dos opciones.",
+      remind: 'Cuando tengas una cuenta, recibirás recordatorios en el planificador y por correo 30 días, 14 días y 1 día antes de que termine tu año gratis. Después tendrás dos opciones.',
       keepHeading: "Conservar las funciones de pago",
-      keep: "Tienes hasta 30 días después de que termine tu año gratuito para suscribirte al precio fundador. El pago es anual y el precio se mantiene mientras sigas con la suscripción.",
+      keep: 'Tienes hasta 30 días después de que termine tu año gratis para suscribirte con descuento. El pago es anual y el precio se mantiene mientras sigas con la suscripción.',
       cancel: "Si cancelas y vuelves más adelante, pagarás el precio normal.",
       freeHeading: "Pasar al plan gratuito",
       free: "Tus datos se conservan y puedes exportarlos cuando quieras.",
     },
     undecidedHeading: "Aún sin decidir",
-    undecided: "Los precios y la fecha de lanzamiento no están fijados. Los anunciaré antes del lanzamiento del planificador.",
+    undecided: 'Los precios y la fecha de lanzamiento aún no se han definido. Se anunciarán antes del lanzamiento del planificador.',
     whyHeading: "Por qué unirte",
     why: {
       early: "Ves el planificador antes de que se abra a todo el mundo.",
-      shape: "Lo que me cuentes da forma a lo que llegue a ser.",
-      whole: "Las herramientas gratuitas responden a una pregunta cada vez. Estoy creando el planificador para que puedas ver el panorama completo y comparar decisiones antes de tomarlas.",
+      shape: 'Tus comentarios ayudan a dar forma al planificador.',
+      whole: 'Cada herramienta gratuita responde a una pregunta. El futuro planificador las reunirá para que puedas comparar opciones antes de decidir.',
     },
     howHeading: "Cómo entrar en la beta",
-    invite: "La beta es solo por invitación. Las invitaciones se envían por etapas, así que no todo el mundo podrá crear una cuenta enseguida.",
+    invite: 'Todas las personas que se apunten a la lista de espera tendrán acceso a la beta del planificador. Las invitaciones se enviarán por etapas.',
     how: {
-      join: "Apúntate a la lista de espera de abajo.",
-      email: "Mientras estés en la lista de espera, recibirás un solo correo cuando se abra tu acceso. Ese correo es tu invitación.",
+      join: 'Apúntate a la lista de espera.',
+      email: 'Cuando tengas acceso, recibirás un único correo con tu invitación.',
       account: "Crea tu cuenta mientras la beta está abierta. Quien lo hace forma parte de la beta.",
-      use: "Usa el planificador y cuéntame qué le falta.",
+      use: 'Prueba el planificador y cuenta qué le falta.',
     },
   },
   changes: {
@@ -620,7 +588,7 @@ export const es: Dict = {
     },
     title: 'Herramientas gratuitas de finanzas personales que funcionan en tu navegador',
     lead: 'No hace falta registro ni cuenta. Cada calculadora de esta página funciona por completo en tu navegador, así que lo que escribes se queda en tu dispositivo. Cuando hace falta convertir monedas, las herramientas usan tipos de cambio oficiales actualizados.',
-    planner: { text: "Cada herramienta responde a una pregunta. Estoy creando el planificador para mantener unido el panorama completo. Quienes prueben la beta tendrán sus funciones de pago gratis durante 12 meses tras el lanzamiento.", link: "Cómo funciona la beta del planificador" },
+    planner: { text: 'Cada herramienta responde a una pregunta. El futuro planificador las reunirá. Se accede a la beta por invitación. Quienes la prueben tendrán las funciones de pago gratis durante 12 meses tras el lanzamiento.', link: "Cómo funciona la beta del planificador" },
     tools: {
       multiCurrencyNetWorth: {
         kicker: 'Una moneda o varias',
@@ -671,7 +639,7 @@ export const es: Dict = {
       before: '¿Quieres saber el razonamiento detrás de estas herramientas? Lee la ',
       blogLink: 'ruta de aprendizaje',
       middle: ', el temario en el que se basan, o ',
-      beliefsLink: 'lo que creo sobre el dinero y la planificación',
+      beliefsLink: 'los principios de nidhi',
       after: '.',
     },
   },
@@ -691,7 +659,39 @@ export const es: Dict = {
     },
     title: 'Aviso de privacidad',
     intro:
-      'En pocas palabras: recopilamos lo menos posible, no vendemos nada y puedes deshacerte de lo que tenemos cuando quieras. El planificador aún no está en marcha. Lo que este aviso dice sobre cómo el planificador trata los datos se aplicará cuando esté en marcha.',
+      'Este aviso cubre nidhi.today. El planificador aún no se ha lanzado. Las secciones sobre el planificador se aplicarán a partir del lanzamiento.',
+    quick: {
+      title: 'En pocas palabras',
+      tools: {
+        question: '¿Puede nidhi ver las cifras que ingreso?',
+        before: 'No. Las ',
+        link: 'herramientas gratuitas',
+        after: ' hacen los cálculos en tu navegador. Si compartes un enlace, una hoja de cálculo o un PDF, otras personas podrían ver tus cifras.',
+      },
+      consent: {
+        question: '¿Qué pasa si elijo «No» en el aviso de cookies?',
+        answer: 'PostHog EU sigue recibiendo datos básicos de la visita y algunas opciones que eliges en las herramientas, como la moneda. Con «Sí» también registra los clics y usa un identificador de navegador para vincular tus visitas. Elegir «No» en la configuración de cookies al pie de la página elimina ese identificador y detiene el registro de clics. Los eventos anteriores se conservan.',
+      },
+      sale: {
+        question: '¿Vende nidhi mis datos o graba mi pantalla?',
+        answer: 'No. No hay anuncios y nidhi no vende tus datos ni graba tu pantalla.',
+      },
+      signup: {
+        question: '¿Qué pasa con mi correo si me registro?',
+        before: 'Si te suscribes al boletín o te apuntas a la lista de espera del planificador, nidhi ',
+        link: 'guarda tu correo, la página de registro y la fecha y hora en Google Workspace',
+        after: '. Elijas lo que elijas en el aviso de cookies, nidhi registra las altas, confirmaciones y bajas del boletín con un código creado a partir de tu correo. Solo si eliges «Sí» se vinculan a ese código tus visitas a las páginas.',
+      },
+      rights: {
+        question: '¿Cómo puedo ver mis datos o eliminarlos?',
+        email: 'Escribe a nidhi',
+        before: ' para ',
+        request: 'pedir una copia o la eliminación de tus datos',
+        middle: '. Los eventos de analítica ',
+        retention: 'se eliminan a los 12 meses',
+        after: '. En este sitio solo podemos identificar como tuyos los eventos vinculados a tu código del boletín.',
+      },
+    },
     // The trailing space is the one before the date.
     updatedLabel: 'Última actualización: ',
     updatedLink: 'ver qué cambió',
@@ -804,11 +804,9 @@ export const es: Dict = {
       email: 'Tu dirección de correo electrónico.',
       page: 'La página desde la que te apuntaste.',
       timestamp: 'La fecha y hora en que te apuntaste.',
-      singleOptIn: 'No hace falta ningún correo de confirmación. Si te invitamos, el planificador registra el estado de la invitación, como se explica más abajo.',
+      singleOptIn: 'No hace falta confirmar por correo. Cuando te llegue la invitación, el planificador registrará su estado como se explica más abajo.',
       invites:
-        'Para elegir a quién invitar a la beta del planificador, alguien con acceso de administración en nidhi lee esta lista desde las herramientas de administración del planificador. Esas herramientas llegan a la hoja mediante un enlace protegido, con una clave secreta que se queda en el servidor del planificador y que nunca recibe quien tiene acceso de administración. Esa lectura envía al planificador solo tu correo electrónico, la página desde la que te apuntaste y cuándo lo hiciste. Estar en la lista no invita a nadie por sí solo: una persona elige cada invitación. La lista de espera sigue enviándote un solo correo: tu invitación a la beta.',
-      total:
-        'El sitio puede mostrar cuántas personas esperan una invitación a la beta: las de esta lista de espera más las personas voluntarias que marcaron la casilla de la beta del planificador, y cada una cuenta una sola vez aunque esté en ambas. Ese número se calcula dentro de nuestra cuenta de Google y solo el número sale de ella. Por debajo de 20 no se muestra ningún número. Desde 20 se redondea hacia abajo, a un múltiplo de 5 hasta 49 y a un múltiplo de 10 desde 50. No se muestra ninguna dirección de correo. Alguien que ya tenga información sobre una inscripción concreta o la elección de la beta podría deducirla a partir de un cambio en el total.',
+        'Para enviar por etapas las invitaciones a la beta, alguien con acceso de administración en nidhi consulta la lista desde las herramientas de administración del planificador. Estas acceden a la hoja mediante un enlace protegido con una clave secreta que se queda en el servidor del planificador y nunca se muestra a quien administra la lista. El planificador solo recibe tu correo, la página de registro y la fecha y hora. Todas las personas de la lista tendrán acceso. Quien administra la lista envía las invitaciones por etapas. La invitación es el único correo de la lista de espera.',
       from: {
         before: 'El correo de invitación llegará desde ',
         after: '. Añádela a tus contactos para que no acabe en spam.',
@@ -836,9 +834,7 @@ export const es: Dict = {
       followUp:
         'En la hoja privada que contiene tus respuestas del formulario también anotamos el estado del seguimiento, la fecha de nuestro último contacto contigo y el código de cualquier copia de revisión que te enviemos, para gestionar las respuestas y aplicar el plazo de conservación indicado más abajo. Cada respuesta nueva nos envía un aviso que no incluye ninguna de tus respuestas. Una persona lee cada respuesta, y nada ocurre de forma automática: ni respuestas, ni decisiones, ni créditos, ni altas en la beta.',
       invites:
-        'Si marcaste la casilla de la beta del planificador, alguien con acceso de administración en nidhi puede leer tu correo electrónico y cuándo enviaste el formulario desde las herramientas de administración del planificador, que usan el mismo tipo de enlace protegido, para elegir a quién invitar. Esa lectura envía al planificador solo esas dos cosas, y solo de las personas que marcaron la casilla; tus demás respuestas se quedan en la hoja. Marcar la casilla no invita a nadie por sí solo: una persona elige cada invitación, y la invitación es el único correo que sale de ello.',
-      total:
-        'Si marcaste la casilla de la beta del planificador, también cuentas en el total de personas que esperan una invitación a la beta que el sitio puede mostrar (descrito arriba, en la lista de espera), una sola vez aunque estés también en la lista de espera. Solo se muestra el número, nunca tu dirección. Aquí también existe la posibilidad de deducción descrita arriba.',
+        'Si marcaste la casilla de la beta, alguien con acceso de administración en nidhi puede consultar tu correo y la fecha y hora en que enviaste el formulario para mandarte la invitación. Lo hace desde las herramientas de administración del planificador con el mismo tipo de enlace protegido. El planificador solo recibe esos dos datos de quienes marcaron la casilla. Las demás respuestas quedan en la hoja. Las invitaciones se envían por etapas desde administración. La invitación es el único correo que recibirás por marcar esa casilla.',
       google:
         'La página del formulario es de Google, así que mientras lo rellenas se aplican las condiciones y la política de privacidad de Google.',
     },
@@ -852,7 +848,7 @@ export const es: Dict = {
       reading: {
         before: 'Qué lecciones has leído (',
         after:
-          '), para mostrarte un discreto indicador de «leída» la próxima vez y sugerirte tu siguiente lección en la página de inicio y en la ruta de aprendizaje, incluido el siguiente paso de cada recorrido de «¿Cuál se parece a tu caso?».',
+          '), para marcar las lecciones leídas y sugerirte la siguiente en la ruta de aprendizaje.',
       },
       subscription: {
         before: 'Si has confirmado tu suscripción al boletín (',
@@ -907,7 +903,7 @@ export const es: Dict = {
           before: ' (regiones de Google Cloud en la UE): nuestras direcciones de correo (',
           middle: ' para contacto general y soporte, ',
           after:
-            ' para correos automáticos del producto, como invitaciones a la beta y envíos del boletín) y la hoja de Google Sheets que guarda las suscripciones al boletín y las altas en la lista de espera (en pestañas separadas), y el formulario de Google para quienes se ofrecen a traducir, con la hoja donde se guardan sus respuestas. Esas hojas son privadas: quien tiene acceso de administración en nidhi puede leerlas directamente, y el servidor del planificador solo puede obtener los campos descritos en la lista de espera y en el formulario de voluntariado. El script de la lista de espera también abre la hoja de voluntariado, dentro de nuestra cuenta de Google, para calcular el total de personas que esperan una invitación a la beta; solo ese número sale de ella. Las copias de revisión del voluntariado también están en esta cuenta, pero no son privadas de esa manera: cualquier persona con el enlace de una copia puede abrirla y editarla, como se describe en el formulario de voluntariado. Los lotes guardados, nuestras notas sobre ellos y el registro de los textos publicados son privados.',
+            ' para correos automáticos del producto, como invitaciones a la beta y envíos del boletín) y la hoja de Google Sheets que guarda las suscripciones al boletín y las altas en la lista de espera (en pestañas separadas), y el formulario de Google para quienes se ofrecen a traducir, con la hoja donde se guardan sus respuestas. Esas hojas son privadas: quien tiene acceso de administración en nidhi puede leerlas directamente, y el servidor del planificador solo puede obtener los campos descritos en la lista de espera y en el formulario de voluntariado. Las copias de revisión del voluntariado también están en esta cuenta, pero no son privadas de esa manera: cualquier persona con el enlace de una copia puede abrirla y editarla, como se describe en el formulario de voluntariado. Los lotes guardados, nuestras notas sobre ellos y el registro de los textos publicados son privados.',
         },
         planner: {
           name: 'DigitalOcean',
@@ -938,7 +934,7 @@ export const es: Dict = {
         'No te rastreamos en los sitios web de otras empresas. Sin píxel de Facebook, sin etiqueta de Google Ads, sin LinkedIn Insight, sin píxel de TikTok, sin retargeting de ningún tipo.',
       screen: 'No usamos grabación de sesiones ni analítica para capturar tu pantalla, tus pulsaciones de teclado, los valores de los formularios ni un registro continuo de tu desplazamiento, ni en este sitio ni en el planificador.',
       replies: 'Las respuestas a los correos del boletín llegan a una persona en hello@nidhi.today, que las lee. Nunca las introducimos en ningún sistema de analítica ni de publicidad.',
-      imports: 'No importamos la lista del boletín a otras herramientas ni sistemas de envío de correos. Cuando lo pide alguien con acceso de administración, el planificador lee los datos limitados de la lista de espera y de la lista de personas voluntarias interesadas en la beta, descritos arriba, para ayudar a elegir a quién invitar. En su base de datos solo se guardan las direcciones que invita alguien con acceso de administración, junto con los registros de invitación.',
+      imports: 'No importamos la lista del boletín a otras herramientas ni sistemas de envío de correos. Cuando lo pide alguien con acceso de administración, el planificador lee los datos limitados de la lista de espera y de la lista de personas voluntarias interesadas en la beta, descritos arriba, para gestionar las invitaciones. En su base de datos solo se guardan las direcciones que invita alguien con acceso de administración, junto con los registros de invitación.',
     },
 
     retention: {
@@ -961,7 +957,7 @@ export const es: Dict = {
       invites: {
         lead: 'Invitaciones a la beta del planificador:',
         rest:
-          ' si alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guardará tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Quien tiene acceso de administración puede añadir además una nota breve a la invitación, por ejemplo para quién es; solo la ven quienes administran nidhi, y se elimina con el registro. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
+          ' cuando alguien con acceso de administración te invita desde cualquiera de las dos listas, el planificador guardará tu correo electrónico, cuándo se creó la invitación, su caducidad, si se retiró o se usó y qué cuenta la usó. Quien tiene acceso de administración puede añadir además una nota breve a la invitación, por ejemplo para quién es; solo la ven quienes administran nidhi, y se elimina con el registro. Los registros de invitaciones sin usar se eliminan 30 días después de que caduquen o se retiren. Una invitación sin fecha de fin se conserva hasta que se retire o se use. Los registros de invitaciones usadas se eliminan junto con la cuenta. Para que lo eliminemos antes, escríbenos a hello@nidhi.today: eso incluye tanto la entrada de la hoja como el registro del planificador.',
       },
       bounced: {
         lead: 'Correos rebotados o no válidos:',
@@ -976,7 +972,7 @@ export const es: Dict = {
         rest: ' hasta que borres los datos de tu navegador, o hasta que digas que no en el aviso de cookies, lo que lo elimina.',
       },
       consentCookie: {
-        lead: 'La cookie del aviso de cookies:',
+        lead: 'Tu respuesta en el aviso de cookies:',
         rest: ' un año desde tu elección, o hasta que borres los datos de tu navegador. Una nueva elección vuelve a empezar el año.',
       },
       localStorage: {
@@ -1014,7 +1010,7 @@ export const es: Dict = {
       contact: {
         hello: ': para cualquier cosa, de privacidad o no',
         instagram: ': si prefieres los mensajes directos',
-        beliefsLink: 'En qué creemos',
+        beliefsLink: 'Los principios de nidhi',
         beliefsRest: ': si quieres saber el porqué',
       },
     },
@@ -1123,18 +1119,15 @@ export const es: Dict = {
   /** The early-access waitlist box. See the English catalog for what it promises. */
   waitlist: {
     region: 'Lista de espera de acceso anticipado',
-    heading: 'Consigue una invitación a la beta del planificador',
-    waitingAtLeast: '{n}+ personas esperan una invitación a la beta.',
+    ...plannerInvite,
     beta: { before: "Quienes prueben la beta reciben las funciones de pago gratis durante 12 meses tras el lanzamiento. ", link: "Cómo funciona la beta" },
     inEnglish: 'La beta del planificador y el correo de invitación estarán primero en inglés. Los demás idiomas se irán añadiendo uno a uno.',
     emailLabel: 'Correo electrónico',
     cta: 'Unirme a la lista',
-    privacyBefore: 'Un solo correo, con tu invitación, cuando se abra el acceso. ',
     privacyLink: 'Aviso de privacidad',
     privacyAfter: '.',
     successTitle: 'Ya estás en la lista',
-    successBody: 'Tu invitación llegará por correo cuando se abra el acceso. Es el único correo que envía la lista de espera.',
-    rememberedBody: 'Ya te anotaste desde este navegador. No hace falta que vuelvas a hacerlo. Si recibes una invitación, te llegará por correo electrónico.',
+    rememberedBody: 'Ya te apuntaste desde este navegador. No hace falta que lo hagas de nuevo. Recibirás la invitación por correo electrónico.',
     confirmPrompt: '¿Es correcta esta dirección?',
     confirmYes: 'Sí, apúntame',
     confirmChange: 'Cambiarla',
@@ -1153,9 +1146,9 @@ export const es: Dict = {
   },
   home: {
     meta: {
-      title: 'nidhi | ¿Cuánto suma todo tu dinero?',
+      title: 'Lecciones de finanzas y calculadoras gratis, beta del planificador | nidhi',
       description:
-        'Calcula tu patrimonio neto en varias monedas, lee lecciones gratis en inglés o anótate en la lista de espera para la beta del planificador de nidhi.',
+        'Prueba calculadoras gratis en varias monedas, lee lecciones de finanzas en inglés o apúntate a la lista de espera de la beta del planificador de nidhi.',
     },
     /** Structured data, not visible text. It still reads in the page's language. */
     schema: {
@@ -1174,113 +1167,129 @@ export const es: Dict = {
         'Finanzas en varias monedas',
       ],
       site:
-        'Ya puedes calcular tu patrimonio neto en varias monedas. Con el planificador de nidhi podrás ver cómo cambiarían tus planes si ahorraras más, ganaras menos o subieran los precios.',
+        'Prueba calculadoras gratis en varias monedas, lee lecciones de finanzas en inglés o apúntate a la lista de espera de la beta del planificador de nidhi.',
     },
-    /**
-     * The bar under the header that points to /volunteers/ while the call
-     * runs. The whole bar is one link; `link` is drawn as a pill after `text`,
-     * and the page adds the arrow.
-     */
-    volunteers: { text: '¿Hablas más de un idioma?', link: 'Ayuda a traducir nidhi' },
-    waitlist: {
-      heading: 'Anótate en la lista de espera para la beta del planificador',
-      privacyBefore: 'Si te invitamos, recibirás un único correo con la invitación. ',
-      successBody: 'Si te invitamos, la invitación te llegará por correo electrónico. Es el único correo que envía la lista de espera.',
-    },
+    waitlist: plannerInvite,
     hero: {
-      promise: 'El futuro planificador de nidhi reunirá tus ahorros, inversiones y deudas en distintas monedas en un solo plan.',
+      join: 'Unirme a la lista del planificador',
+      calculators: 'Probar calculadoras gratis',
+      lessons: 'Leer lecciones gratis',
+      currencies: 'en distintas monedas',
+      savings: 'Ahorros en euros',
+      investments: 'Inversiones en dólares de EE. UU.',
+      debts: 'Deudas en rupias',
+      plan: 'Un solo plan',
       stories: [
         {
           heading: '¿Cuánto suma todo tu dinero?',
-          text: 'Podrás ver cuánto te queda al restar lo que debes de lo que tienes y explorar cómo cambiarían tus planes si ahorraras más cada mes.',
-          caption: 'Ahorrar más cada mes',
+          text: 'El futuro planificador de nidhi te mostrará cuánto te queda al restar tus deudas de lo que tienes {highlight}. Verás cómo podría cambiar tu plan si ahorras más.',
+          caption: 'Tus ahorros a lo largo del tiempo',
+          upper: 'Si ahorras más cada mes',
+          lower: 'Si ahorras como hasta ahora',
+          effect: 'Si ahorras más cada mes, tu saldo podría crecer más rápido.',
+        },
+        {
+          heading: '¿Dónde puedes aprender a manejar tu dinero?',
+          text: 'En nidhi encuentras {highlight} y guías prácticas en un solo lugar.',
+          highlight: 'lecciones gratis',
+          caption: 'Un recorrido por las lecciones',
+          learning: ['Flujo de efectivo', 'Presupuesto', 'Ahorrar o invertir'],
+          effect: 'Este navegador guarda tu progreso de lectura.',
         },
         {
           heading: '¿Y si ganaras menos?',
-          text: 'Podrás probar con un sueldo menor y ver cuánto podrías seguir ahorrando después de cubrir tus gastos.',
-          caption: 'Un sueldo menor',
+          text: 'El futuro planificador de nidhi te mostrará cuánto podrías ahorrar si te bajaran el sueldo, aunque cobres y gastes {highlight}.',
+          caption: 'Lo que queda después de los gastos',
+          upper: 'Sueldo actual',
+          lower: 'Sueldo menor',
+          effect: 'Si tus gastos siguen iguales y baja tu sueldo, te queda menos para ahorrar.',
+        },
+        {
+          heading: '¿Puedes usar una calculadora sin registrarte?',
+          text: 'Sí. Prueba cualquiera de las {highlight} de nidhi sin crear una cuenta. Tu navegador hace los cálculos.',
+          highlight: 'cinco calculadoras gratuitas',
+          caption: 'Ejemplo de un préstamo de {amount} al {rate} anual',
+          loan: {
+            assumptions: 'Tasa fija, sin comisiones. Cifras redondeadas al euro más cercano.',
+            monthly: 'Pago mensual',
+            interest: 'Intereses totales',
+            short: '3 años',
+            long: '5 años',
+          },
+          effect: 'A cinco años en vez de tres, pagas {less} menos al mes, pero {more} más en intereses.',
         },
         {
           heading: '¿Y si los precios subieran más rápido?',
-          text: 'Podrás probar con una inflación más alta y ver si tus ahorros podrían cubrir tus gastos y a partir de cuándo.',
-          caption: 'Un costo de vida más alto',
+          text: 'Si sube la inflación, el futuro planificador de nidhi te mostrará si tus ahorros {highlight} podrían cubrir tus gastos y a partir de cuándo.',
+          caption: 'Lo que puedes comprar con tus ahorros',
+          upper: 'Los precios suben según lo previsto',
+          lower: 'Los precios suben más rápido',
+          effect: 'Si los precios suben más rápido, compras menos con los mismos ahorros.',
         },
       ],
       example: 'Ejemplo ilustrativo',
       previous: 'Ejemplo anterior',
       next: 'Ejemplo siguiente',
-      pause: 'Pausar',
-      start: 'Iniciar',
-      resume: 'Reanudar',
-      replay: 'Repetir',
-    },
-    /** "Which sounds like you?": see the English catalog. */
-    situations: {
-      heading: 'Tres preguntas para empezar',
-      read: 'Lee',
-      try: 'Prueba',
-      plan: 'Planificador',
-      soon: 'En desarrollo',
-      more: 'Explora {lessons} lecciones y {tools} herramientas gratuitas.',
-      moreLink: 'Buscar una lección',
-      items: {
-        basics: { who: '«¿Cuánto me queda al restar mis deudas?»', lesson: '¿Qué es el patrimonio neto?', plan: 'Mira lo que tienes y lo que debes junto con tus ingresos y gastos.' },
-        currencies: { who: '«¿Cómo sumo los saldos de cuentas en distintas monedas?»', lesson: 'Gestionar el dinero en varias monedas' },
-        loans: { who: '«¿Qué préstamo cuesta menos en total?»', lesson: 'Cómo comparar las condiciones de un préstamo' },
-      },
-    },
-    /** The lessons section: the ways in, one line each. */
-    lessons: {
-      heading: 'Lecciones gratuitas',
-      body: 'Elige una pregunta para empezar. La ruta 1 cubre lo básico.',
-      finderLink: 'Ayúdame a encontrar una lección',
-      routeN: 'Ruta {n}: ',
-      foot: 'Ver todas las lecciones',
-      /** A route whose lessons are still scheduled: shown, not linked. */
-      comingSoon: '{level} · lecciones próximamente',
-      comingSoonNoLevel: 'Más lecciones',
-      levelCount: '{level} · {count} lecciones',
-      severalLevels: 'Lecciones de varios niveles',
-      // Followed by the route's first lesson title, like doorContinue.
-      start: 'Empieza',
-      /** Replaces `start` for a route the reader has already begun. */
-      doorContinue: 'Continúa con ',
-      /** Replaces it once every lesson on the route is read. */
-      doorRead: 'Has leído la ruta. ',
-      doorPath: 'Sigue en la ruta de aprendizaje',
-      inclusiveGo: 'Explorar',
-      inclusive: 'Guías opcionales sobre cómo repartir gastos, los ingresos irregulares y las mudanzas al extranjero.',
-      inclusiveAt: 'Guías opcionales sobre cómo repartir gastos, los ingresos irregulares y las mudanzas al extranjero. Cada una sigue a una lección de {levels}.',
+      count: '{n} de {total}',
+      position: 'Ejemplo {n} de {total}.',
+      controlsHint: 'Usa las flechas izquierda y derecha para cambiar de ejemplo. Al elegir uno, se detiene el avance automático.',
     },
     tools: {
-      heading: 'Calculadoras gratuitas',
-      body: 'No necesitas una cuenta. Los cálculos se hacen en tu navegador. Si compartes un enlace, puede incluir tus cifras.',
       privacyLink: 'Qué hacen las herramientas con tus cifras',
     },
     planner: {
       badge: 'Beta gratuita prevista para el primer trimestre de 2027',
-      timing: 'La beta se abrirá primero en inglés y solo por invitación. El acceso podría empezar antes, por etapas. Anotarte en la lista de espera no garantiza que recibas una invitación. Aún no hay fecha de lanzamiento del planificador.',
-      heading: 'El planificador de nidhi',
-      body: 'La calculadora gratuita de patrimonio neto resta lo que debes de lo que tienes hoy, incluso en distintas monedas. El planificador incorporará tus ingresos y gastos. Podrás probar con un sueldo menor y ver cómo cambiarían tus planes, con los supuestos a la vista.',
-      questions: {
-        loan: '«¿Cómo afectarían las cuotas a lo que puedo ahorrar?»',
-        currencies: '«¿Qué parte de mi patrimonio neto tengo en cada moneda?»',
-      },
+      timing: 'Todas las personas de la lista de espera tendrán acceso. La beta se ofrecerá primero en inglés y las invitaciones se enviarán por etapas.',
+      /** A link to /beta/; the page adds the arrow. */
+      heading: 'La beta del planificador',
     },
     /** The founder's note: its heading, the founder's words, and the links under it. */
     note: {
-      label: 'Por qué creé nidhi',
-      quote: '«Creo que todo el mundo debería poder aprender sobre dinero gratis. Cuando explico una idea, te muestro cómo funciona, dónde puede fallar y cómo comprobar las cifras por tu cuenta. No te diré qué comprar».',
+      label: 'Unas palabras de quien fundó nidhi',
+      question: '¿Cómo planificas tu vida entre varios países?',
+      /** The founder's own words. The founder is never given a gender in any language. */
+      quote: 'Quería ver todo mi dinero en un solo lugar, aunque estuviera en distintas monedas. No encontré una herramienta que me lo permitiera, así que fundé nidhi. De mis propias preguntas nacieron las lecciones que puedes leer aquí. Siempre serán gratuitas.',
       signOff: 'Con cariño, desde Praga',
-      trustLine: 'Cito mis fuentes. No hay anuncios y no vendo tus datos.',
-    },
-    helpCard: {
-      heading: '¿Podrías revisar una traducción?',
-      body: 'Los menús y las herramientas están disponibles en cinco idiomas con ayuda de la IA. Las lecciones están en inglés. Puedes señalar frases que suenen raras o ayudar a traducir una lección.',
-      link: 'Cómo colaborar',
+      trustLine: 'Las lecciones citan sus fuentes. nidhi no tiene anuncios ni vende tus datos.',
     },
     faq: {
-      heading: 'Preguntas frecuentes',
+      heading: 'La beta y otras preguntas frecuentes',
+      currencies: {
+        q: '¿Puedo usar nidhi si tengo dinero en distintas monedas?',
+        a: 'Sí. Tanto el planificador como las herramientas gratuitas de nidhi se están desarrollando para trabajar con varias monedas. La calculadora gratuita de patrimonio neto ya te permite ingresar ahorros y deudas en su moneda original y ver tu patrimonio neto en la moneda que elijas para tus gastos. Las tasas de cambio de referencia pueden diferir de las de tu banco.',
+        link: 'Probar la calculadora de patrimonio neto en varias monedas',
+      },
+      tools: {
+        q: '¿Puede nidhi ver las cifras que ingreso en una herramienta gratuita?',
+        a: 'No. Los cálculos se hacen en tu navegador. Si compartes un enlace, una hoja de cálculo o un PDF, quien lo reciba podría ver tus cifras.',
+      },
+      privacy: {
+        q: '¿Qué datos recopila nidhi cuando uso este sitio?',
+        a: 'Aunque elijas «No» en el aviso de cookies, PostHog EU, el servicio de analítica de nidhi, recibe datos como las páginas que visitas y la moneda que eliges. Nunca recibe las cantidades que ingresas en las herramientas gratuitas. Con «Sí» también registra los clics y usa un identificador de navegador para vincular tus visitas. Si te suscribes al boletín o te apuntas a la lista de espera, nidhi guarda en Google Workspace tu correo, la página de registro y la fecha y hora. nidhi no vende tus datos.',
+        link: 'Leer el resumen de privacidad',
+      },
+      planner: {
+        q: '¿Qué me mostrará el planificador que no pueda ver en la calculadora gratuita?',
+        a: 'La calculadora gratuita muestra tu patrimonio neto actual y cómo se reparte entre monedas. El planificador usará tus ingresos y gastos para mostrar cómo podría cambiar con el tiempo. Podrás probar, por ejemplo, con un sueldo menor y ver cuándo podrían cubrir tus ahorros tus gastos según los supuestos que ingreses.',
+      },
+      bank: {
+        q: '¿Tendré que conectar mi cuenta bancaria?',
+        a: 'No. Tú ingresarás las cifras. El planificador no se conectará a tu banco, no hará seguimiento de tus gastos ni elegirá inversiones por ti.',
+      },
+      afterBeta: {
+        q: '¿Qué pasa cuando termina la beta?',
+        a: 'Quienes prueben la beta tendrán las funciones de pago gratis durante 12 meses tras el lanzamiento del planificador. No necesitarás tarjeta durante la beta ni ese año. Después podrás usar el plan gratuito o suscribirte a un precio con descuento.',
+        link: 'Ver las condiciones de la beta',
+      },
+      lessons: {
+        q: '¿Cómo encuentro una lección para mi situación?',
+        a: 'Elige en el buscador de lecciones lo que quieres entender. Te sugiere lecciones y guías breves sobre ese tema. Puedes empezar por cualquiera. Las lecciones están en inglés.',
+        link: 'Abrir el buscador de lecciones',
+      },
+      /**
+       * Questions and answers. The same text is printed on the page and
+       * published as FAQPage structured data, so it is written once here.
+       */
       items: [
         {
           q: '¿Cuánto cuesta nidhi?',
@@ -1291,35 +1300,6 @@ export const es: Dict = {
           a: 'No. nidhi explica conceptos financieros y te permite explorar ejemplos con tus propias cifras. No es un asesor financiero autorizado. Para tomar decisiones importantes, consulta con un profesional cualificado.',
         },
       ],
-    },
-    levels: {
-      discovery: 'Descubrimiento',
-      building: 'Construcción',
-      psychology: 'Psicología',
-      optimizing: 'Optimización',
-      mastery: 'Dominio',
-    },
-    startingPoints: {
-      basics: {
-        audience: 'Desde cero',
-        situation: '¿Por dónde empiezo a entender mis finanzas?',
-        detail: 'Sabes que te convendría entender mejor tu dinero, pero no por dónde empezar. Empieza por las ideas sobre las que se construye todo lo demás.',
-      },
-      'no-plan': {
-        audience: 'Algo de experiencia',
-        situation: 'Ya tengo algo ahorrado. ¿Y ahora qué?',
-        detail: 'El dinero se va acumulando y no tienes claro qué debería estar haciendo ese dinero. Aprende para qué sirve cada cosa: el ahorro, la inversión y los objetivos.',
-      },
-      habits: {
-        audience: 'Conoces la teoría',
-        situation: '¿Por qué gasto más de lo previsto?',
-        detail: 'La mayoría de los errores con el dinero no tienen que ver con el conocimiento. Mira cómo la atención, los hábitos y las emociones moldean las decisiones que tomas.',
-      },
-      complex: {
-        audience: 'Con experiencia',
-        situation: '¿Cómo planifico varios objetivos a la vez?',
-        detail: 'Proyecciones, escenarios hipotéticos, flujo de efectivo, comisiones e impuestos: las mismas ideas, con más piezas en juego.',
-      },
     },
     toolCards: {
       netWorth: { question: '«¿Cuál es mi patrimonio neto?»', name: 'Calculadora de patrimonio neto', desc: 'Resta lo que debes de lo que tienes, incluso en distintas monedas.' },

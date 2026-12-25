@@ -8,7 +8,7 @@ About now includes the seven principles, their five supporting links, the founde
 
 The homepage note explains the cross-border reason for building nidhi. The founder speaks about personal experience and editorial responsibility. Accessibility information, translation volunteering, beta reminders, product descriptions and correction procedures use direct or neutral wording. Reader questions, privacy notice text, consent and historical change entries retain their voices.
 
-The table below records the original audit. Combining the pages supersedes the proposal for a separate Principles destination. Translation and removal of retired catalog keys await the owner’s approval.
+The table below records the original audit. Combining the pages supersedes the proposal for a separate Principles destination. The owner approved translation. All five catalogs now use the combined page and omit retired homepage copy.
 
 ## Recommendation
 
@@ -48,6 +48,6 @@ The English catalog scan covered the assembled site dictionary, including tool a
 
 The 54 founder or site values are spread across beliefs (12), accessibility (11), About (9), editorial policy (8), beta (5), the home note (3), volunteering (2), the free tools hub (2), navigation and footer (2). The source is `src/i18n/strings/en.ts` and its imports. Separately, 21 of 225 English change items had a match in the lead or text. These counts describe the source, not a count of public screens.
 
-Spot checks of existing translations found that Hindi already describes the beta reminder impersonally. Marathi, Spanish and Czech still give the reminder a speaker. The Czech home heading already asks why nidhi came into being without naming a speaker. Review meaning in each language, including implied subjects, after the English choice is settled. Retain the founder’s gender neutrality.
+Before translation, spot checks found that Hindi already describes the beta reminder impersonally. Marathi, Spanish and Czech still gave the reminder a speaker. The Czech home heading already asks why nidhi came into being without naming a speaker. The revised translations keep the reminders impersonal and avoid assigning the founder a gender.
 
 The lesson and guide sources were searched and sampled separately. This was not a line edit of every article, translated edition or email. No personal name or identity details are needed to apply these recommendations.

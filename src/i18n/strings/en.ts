@@ -324,33 +324,7 @@ export const en = {
    * name the component looks up.
    */
   beliefs: {
-    meta: {
-      title: 'The principles behind nidhi | nidhi',
-      description:
-        'The principles behind nidhi include free lessons, evidence for rules of thumb, no ads and no selling your data.',
-    },
-    schema: {
-      name: 'The principles behind nidhi',
-      description:
-        'The principles behind nidhi include free lessons, evidence for rules of thumb, no ads and no selling your data.',
-      organization:
-        'nidhi is about personal finance, from understanding your first bank offer to thinking through estate planning before and after retirement.',
-      foundingLocation: 'Prague',
-      knowsAbout: {
-        personalFinance: 'Personal Finance',
-        financialLiteracy: 'Financial Literacy',
-        moneyManagement: 'Money Management',
-        saving: 'Saving',
-        debt: 'Debt',
-        investing: 'Investing',
-        retirementPlanning: 'Retirement Planning',
-        financialIndependence: 'Financial Independence',
-        netWorthTracking: 'Net Worth Tracking',
-        multiCurrencyFinance: 'Multi-Currency Finance',
-      },
-      breadcrumbHome: 'Home',
-      breadcrumbAbout: 'Principles',
-    },
+    schema: { foundingLocation: 'Prague' },
     title: 'The principles behind nidhi',
     items: {
       frustration: {
@@ -403,12 +377,6 @@ export const en = {
         text: 'Your visits are linked only with your permission. The numbers you enter into a calculator stay in your browser.',
         link: 'Read the privacy notice and its dated changes',
       },
-    },
-    cta: {
-      text: 'Do you agree, or see it differently?',
-      sub: "Either way, I'd love to hear from you",
-      email: 'Email hello@nidhi.today',
-      instagram: 'Instagram @nidhi.today',
     },
   },
 
@@ -634,15 +602,6 @@ export const en = {
     title: "The planner beta",
     lead: "The planner brings together what you own, what you owe, what you earn and what you expect to spend. You can see how your net worth could change over time and which assumptions the planner uses.",
     opens: "The beta is free. It's planned to open in the first quarter of 2027.",
-    /** The next two are the home page's; this page says the same, in `does`, one thing at a time. */
-    inHeading: "What you’ll be able to explore",
-    /** What the planner does in the beta. Each is a public promise: checked against the planner's beta scope, and its owner's call. */
-    in: {
-      netWorth: "See your net worth today in the currencies you choose, how it’s split across currencies and how it could change over time.",
-      stop: "Estimate the year your savings could cover your spending, based on the assumptions you enter.",
-      whatIf: "Try a pay cut, higher inflation or lower returns. See what changes if you save more, pay tuition or plan a wedding.",
-      not: "You enter your own numbers and see the assumptions behind each estimate. The planner isn’t a budgeting app or a financial adviser. It doesn’t connect to your bank, track spending or pick investments.",
-    },
     /** Under the list above, in every language (owner, Dec 2, 2026, #943). */
     language: "The beta opens in English first. Other languages are added one at a time.",
     getHeading: "What beta testers get",
@@ -1212,7 +1171,7 @@ export const en = {
       contact: {
         hello: ': for anything, privacy or otherwise',
         instagram: ': if you prefer DMs',
-        beliefsLink: 'Our beliefs',
+        beliefsLink: 'The principles behind nidhi',
         beliefsRest: ': if you want the why',
       },
     },
@@ -1395,9 +1354,9 @@ export const en = {
   },
   home: {
     meta: {
-      title: 'nidhi | What does all your money add up to?',
+      title: 'Free finance lessons, calculators and planner beta | nidhi',
       description:
-        'Calculate your net worth across currencies, explore free personal finance lessons or join the waitlist for the upcoming nidhi planner beta.',
+        'Use free calculators across currencies, read personal finance lessons in English or join the waitlist for the nidhi planner beta.',
     },
     /** Structured data, not visible text. It still reads in the page's language. */
     schema: {
@@ -1416,14 +1375,8 @@ export const en = {
         'Multi-currency finance',
       ],
       site:
-        'Calculate your net worth across currencies today. The upcoming nidhi planner will let you explore how saving more, earning less or facing higher prices could affect your plans.',
+        'Use free calculators across currencies, read personal finance lessons in English or join the waitlist for the nidhi planner beta.',
     },
-    /**
-     * The bar under the header that points to /volunteers/ while the call
-     * runs. The whole bar is one link; `link` is drawn as a pill after `text`,
-     * and the page adds the arrow.
-     */
-    volunteers: { text: "Speak more than one language?", link: 'Help translate nidhi' },
     waitlist: plannerInvite,
     hero: {
       join: 'Join planner waitlist',
@@ -1489,35 +1442,8 @@ export const en = {
       position: 'Example {n} of {total}.',
       controlsHint: 'Use the left and right arrow keys to change slides. Choosing a slide stops automatic changes.',
     },
-    /** The lessons section: the ways in, one line each. */
-    lessons: {
-      /** A link to the learning path; the page adds the arrow. */
-      heading: "Free lessons",
-      body: "Pick a question to start with. Route 1 covers the basics.",
-      finderLink: "Help me find a lesson",
-      /** Read before each route line, and hidden: the intro names "Route 1" and the badge is drawn, not read. */
-      routeN: 'Route {n}: ',
-      foot: 'See all lessons',
-      /** A route whose lessons are still scheduled: shown, not linked. */
-      comingSoon: '{level} · lessons coming soon',
-      comingSoonNoLevel: 'More lessons',
-      levelCount: '{level} · {count} lessons',
-      severalLevels: 'Lessons from several levels',
-      start: 'Start',
-      /** Replaces `start` for a route the reader has already begun. */
-      doorContinue: 'Continue with ',
-      /** Replaces it once every lesson on the route is read. */
-      doorRead: 'Route read. ',
-      doorPath: 'Keep going on the learning path',
-      inclusiveGo: 'Explore',
-      inclusive: "Optional guides on sharing bills, uneven income and moving abroad.",
-      inclusiveAt: "Optional guides on sharing bills, uneven income and moving abroad. Each follows a lesson in {levels}.",
-    },
     /** The tools section. */
     tools: {
-      /** A link to /free/; the page adds the arrow. */
-      heading: "Free calculators",
-      body: "No account needed. Calculations run in your browser. A link you choose to share can include your numbers.",
       /** Opens the privacy notice at its free-tools paragraph. */
       privacyLink: 'How the tools handle your numbers',
     },
@@ -1536,13 +1462,6 @@ export const en = {
       quote: "I wanted to see all my money in one place, even when it was in different currencies. I couldn’t find a tool that did that for me, so I started nidhi. My own questions grew into the lessons you can read here. They’ll always be free.",
       signOff: 'With love, from Prague',
       trustLine: "Lessons cite their sources. nidhi has no ads and doesn’t sell your data.",
-    },
-    /** The card beside the founder's note, while the call for translators runs. */
-    helpCard: {
-      heading: "Could you check a translation?",
-      /** Names the number of languages in words; the page fails the build if LOCALES no longer has five. */
-      body: "The site’s menus and tools are available in five languages with help from AI. The lessons are in English. You can flag awkward wording or help translate a lesson.",
-      link: "How to volunteer",
     },
     faq: {
       heading: 'Beta and common questions',
@@ -1592,42 +1511,6 @@ export const en = {
           a: "No. nidhi explains financial ideas and lets you explore examples with your own numbers. It isn’t a licensed financial adviser. For decisions that matter, talk to a qualified professional.",
         },
       ],
-    },
-    /** The level names, as a level is named on a card. */
-    levels: {
-      discovery: 'Discovery',
-      building: 'Building',
-      psychology: 'Psychology',
-      optimizing: 'Optimizing',
-      mastery: 'Mastery',
-    },
-    /**
-     * The ways in, keyed by the `id` in `STARTING_POINTS`. Only `situation` is
-     * on the page today: `audience` and `detail` are carried rather than shown,
-     * because they are somebody's copy and dropping them belongs in its own
-     * change, not in a translation.
-     */
-    startingPoints: {
-      basics: {
-        audience: 'New to this',
-        situation: "Where do I start with money?",
-        detail: 'You know you should understand your money better, but not where to begin. Start with the ideas everything else is built on.',
-      },
-      'no-plan': {
-        audience: 'Some experience',
-        situation: "I’ve saved some money. What now?",
-        detail: 'Money is building up and you are not sure what it should be doing. Learn what saving, investing and goals each are for.',
-      },
-      habits: {
-        audience: 'You know the theory',
-        situation: "Why do I spend more than I planned?",
-        detail: 'Most money mistakes are not about knowledge. See how attention, habit and emotion shape the decisions you make.',
-      },
-      complex: {
-        audience: 'Experienced',
-        situation: "How do I plan for several goals at once?",
-        detail: 'Projections, what-if scenarios, cash flow, fees and taxes: the same ideas, with more moving parts.',
-      },
     },
     /**
      * The tool cards, keyed by `TOOLS` in src/utils/home/startingPoints.ts:
