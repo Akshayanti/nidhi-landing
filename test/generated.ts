@@ -21,7 +21,7 @@
  * asking the parser.
  */
 import { it } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 /** Cases per property in `npm test`. */
 export const RUNS = 1000;
@@ -62,8 +62,10 @@ export function property<Ts extends [unknown, ...unknown[]]>(
   arbitraries: { [K in keyof Ts]: fc.Arbitrary<Ts[K]> },
   check: (...values: Ts) => boolean | void,
 ): void {
+  // Keep fast-check's trailing execution context out of the generated values.
   it(name, () => {
-    fc.assert(fc.property<Ts>(...arbitraries, check), budget(seed));
+    const inputs = fc.tuple<Ts>(...arbitraries);
+    return fc.assert(fc.property(inputs, (values) => check(...values)), budget(seed));
   });
 }
 

@@ -82,7 +82,7 @@ const webPageSchema = {
   jsonLd={[webPageSchema]}
 >
   <section class="changes-page">
-    <div class="changes-container">
+    <div class="info-page changes-container">
       <header class="changes-header">
         <h1 class="changes-title">{changes.title}</h1>
         <p class="changes-intro">{changes.intro}</p>
@@ -125,14 +125,7 @@ const webPageSchema = {
 
 <style>
   .changes-page {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-10) var(--space-4);
-  }
-
-  .changes-container {
-    max-width: calc(var(--layout-reading) - 2 * var(--layout-gutter));
-    width: 100%;
+    padding: var(--space-10) var(--page-inset);
   }
 
   .changes-header {
@@ -222,7 +215,7 @@ const webPageSchema = {
   }
 
   @media (width < 640px) {
-    .changes-page { padding: var(--space-6) var(--space-4); }
+    .changes-page { padding: var(--space-6) var(--page-inset); }
   }
 </style>
 

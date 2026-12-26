@@ -14,7 +14,7 @@ const href = (path: string) => navHref(locale, path);
 ---
 
 <footer class="site-footer">
-  <div class="container container--wide">
+  <div class="container">
     {/* Four equal columns and no logo block: the header carries the logo on
         every page. Privacy, Cookie settings and Accessibility sit on the
         copyright line, so they stay at the bottom of every page at every
@@ -45,7 +45,6 @@ const href = (path: string) => navHref(locale, path);
         <strong class="footer-col-heading">{strings.footer.columns.about}</strong>
         <ul role="list">
           <li><a href={href('/about/')} data-attr="footer-about">{strings.footer.links.about}</a></li>
-          <li><a href={href('/beliefs/')} data-attr="footer-beliefs">{strings.footer.links.beliefs}</a></li>
           <li><a href={href('/beta/')} data-attr="footer-beta">{strings.footer.links.beta}</a></li>
           <li><a href={href('/changes/')} data-attr="footer-changes">{strings.footer.links.changes}</a></li>
         </ul>

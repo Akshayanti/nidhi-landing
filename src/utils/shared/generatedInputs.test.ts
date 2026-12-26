@@ -7,7 +7,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import {
   MUTATION_RUNS,
@@ -59,13 +59,13 @@ describe('the inputs are the same on every run', () => {
 
   // What a property is handed, case by case, when it runs through fc.assert
   // with the budget the helper gives it: the way every property here runs.
-  function handed<T>(arbitrary: fc.Arbitrary<T>, seed: number, env: Record<string, string>): T[] {
+  async function handed<T>(arbitrary: fc.Arbitrary<T>, seed: number, env: Record<string, string>): Promise<T[]> {
     const seen: T[] = [];
-    fc.assert(fc.property(arbitrary, (value) => { seen.push(value); }), budget(seed, env));
+    await fc.assert(fc.property(arbitrary, (value) => { seen.push(value); }), budget(seed, env));
     return seen;
   }
 
-  it('gives Stryker the first 25 of the same 1,000 inputs, whatever the inputs are made of', () => {
+  it('gives Stryker the first 25 of the same 1,000 inputs, whatever the inputs are made of', async () => {
     // The shared amounts and spellings, and the kinds the property tests build
     // themselves: lists and strings, whose length the generator chooses.
     const kinds: Array<[string, fc.Arbitrary<unknown>]> = [
@@ -75,20 +75,20 @@ describe('the inputs are the same on every run', () => {
     ];
     for (const [kind, arbitrary] of kinds) {
       for (const seed of [1, 9302, 9305, 20261203]) {
-        const all = handed(arbitrary, seed, { CI: 'true' });
-        const first = handed(arbitrary, seed, { NIDHI_MUTATION_RUN: '1' });
+        const all = await handed(arbitrary, seed, { CI: 'true' });
+        const first = await handed(arbitrary, seed, { NIDHI_MUTATION_RUN: '1' });
         assert.equal(all.length, RUNS);
         assert.equal(first.length, MUTATION_RUNS);
         assert.deepEqual(first, all.slice(0, MUTATION_RUNS), `${kind}, seed ${seed}`);
-        assert.deepEqual(handed(arbitrary, seed, { CI: 'true' }), all, `${kind}, seed ${seed}, a second time`);
+        assert.deepEqual(await handed(arbitrary, seed, { CI: 'true' }), all, `${kind}, seed ${seed}, a second time`);
       }
     }
   });
 
-  it('hands both budgets amounts worth checking: few zeros, long enough to group, every digit, both signs', () => {
+  it('hands both budgets amounts worth checking: few zeros, long enough to group, every digit, both signs', async () => {
     for (const seed of [9301, 9302, 9303, 9304, 9306]) {
       for (const env of [{ CI: 'true' }, { NIDHI_MUTATION_RUN: '1' }] as Array<Record<string, string>>) {
-        const cases = handed(amount, seed, env);
+        const cases = await handed(amount, seed, env);
         const note = `seed ${seed}, ${cases.length} cases`;
         const count = (test: (a: Amount) => boolean) => cases.filter(test).length;
         assert.ok(count((a) => a.value !== 0) >= 0.8 * cases.length, `${note}: ${count((a) => a.value === 0)} zeros`);
@@ -117,8 +117,8 @@ describe('the amounts and their spellings', () => {
     assert.deepEqual(PAGE_NUMBER_LOCALES, PROSE_NUMBER_LOCALE);
   });
 
-  it('makes amounts of up to fifteen digits and two decimals, whose value is what the digits spell', () => {
-    const sample = fc.sample(amount, { seed: 930, numRuns: 500 });
+  it('makes amounts of up to fifteen digits and two decimals, whose value is what the digits spell', async () => {
+    const sample = await fc.sample(amount, { seed: 930, numRuns: 500 });
     for (const x of sample) {
       assert.match(x.whole, /^(0|[1-9]\d{0,14})$/);
       assert.match(x.frac, /^\d{0,2}$/);

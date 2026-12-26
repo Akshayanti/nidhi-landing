@@ -748,8 +748,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   .post-corrections p {
-    /* The lessons' own line length, as the lesson body's (global.css). */
-    max-width: 65ch;
     margin: 0 0 var(--space-2);
   }
 
@@ -1064,15 +1062,15 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     border-color: var(--color-deep-blue);
   }
 
-  /* Post body and bottom: one centred column, with the same width and gutter
+  /* Post body and bottom: one reading column, with the same width and gutter
      as the header's .container, so the text lines up with the title at every
      width. "In this lesson" under the title is the lesson's only index; there
      is no sidebar. */
   .prose,
   .post-bottom-content {
-    max-width: var(--layout-reading);
-    margin: 0 auto;
-    padding: 0 var(--space-4);
+    max-width: var(--layout-wide);
+    margin-inline: auto;
+    padding: 0 var(--layout-gutter);
   }
 
   /* Paired free tool: one card, teal rule, same spacing as the sections below. */
@@ -1199,7 +1197,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   .post-faq-q {
     min-height: 48px;
-    padding: var(--space-3) 40px var(--space-3) 4px;
+    padding: var(--space-3) 40px var(--space-3) 0;
     font-size: var(--text-base);
     font-weight: 600;
     color: var(--color-text-primary);
@@ -1210,7 +1208,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     font-size: var(--text-ui);
     color: var(--color-text-secondary);
     line-height: 1.65;
-    margin: 0 4px var(--space-4);
+    margin: 0 0 var(--space-4);
     text-wrap: pretty;
   }
 
@@ -1379,7 +1377,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
 
   /* The lesson index button. Phones and narrow screens: a round button
      bottom right, within thumb reach, above the safe area. Wide screens: a
-     labelled pill in the margin beside the column. Its colours swap with
+     labelled pill in the same corner. Its colours swap with
      the theme (deep blue turns light in dark mode). Below the header
      (z-index 100), its menu sheet and the cookie prompt. */
   .lesson-index-button {
@@ -1433,26 +1431,23 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     white-space: nowrap;
   }
 
-  .lesson-index-button[data-labelled] {
-    padding: 0 var(--space-4) 0 var(--space-3);
+  /* Keep the accessible name clipped when enlarged text would push the
+     temporary label outside the button or across a narrow screen. */
+  @media (width >= 16em) and (height > 30em) {
+    .lesson-index-button[data-labelled] {
+      padding: 0 var(--space-4) 0 var(--space-3);
+    }
+
+    .lesson-index-button[data-labelled] .lesson-index-button-text {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
   }
 
-  .lesson-index-button[data-labelled] .lesson-index-button-text {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-  }
-
-  /* The hand-off: as "In this lesson" goes under the header, a copy of it
-     shrinks into the button's corner, so the eye follows the list to where
-     it now lives. Motion only; skipped for reduced motion. */
-
-
-  @media (min-width: 1200px) {
+  @media (min-width: 75em) {
     .lesson-index-button {
-      right: auto;
-      left: calc(50% + var(--layout-reading) / 2 + var(--space-4));
       bottom: var(--space-8);
       padding: 0 var(--space-4) 0 var(--space-3);
     }
@@ -1490,7 +1485,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     background: rgb(0 0 0 / 0.35);
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 75em) {
     .lesson-index {
       inset: auto auto calc(var(--space-8) + 56px) auto;
       left: auto;
@@ -1698,7 +1693,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     }
 
     function update() {
-      var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      // On short screens the header scrolls out of view with the lesson.
+      var headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
       var inRange = covers.getBoundingClientRect().bottom <= headerBottom && end.getBoundingClientRect().bottom > window.innerHeight / 2;
       if (inRange !== shown) {
         shown = inRange;

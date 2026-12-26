@@ -138,7 +138,6 @@ describe('what the page ships', () => {
       const script = page.slice(page.indexOf('<script>'));
       assert.doesNotMatch(script, /replaceState|pushState|location\.(hash|search|href)|setItem|sessionStorage|document\.cookie|posthog/, file);
       assert.match(page, /class="learn-toolBody ph-no-capture"/, `${file}: the tool is excluded from click capture`);
-      assert.match(page, /window\.nidhiHeatmapsPaused = true;/, `${file}: heatmaps stay off`);
     }
   });
 });

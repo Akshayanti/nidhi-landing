@@ -8,7 +8,7 @@ A prompt to paste into PostHog AI in the nidhi.today project, so it builds the s
 
 **Things to keep in mind when reading the dashboards**
 
-- **Clicks are a sample.** `$autocapture` (clicks), heatmaps and dead clicks only come from visitors who accepted the cookie banner. Pageviews and the named tool and form events come from everyone.
+- **Clicks are a sample.** `$autocapture` (clicks) and dead clicks only come from visitors who accepted the cookie banner. Pageviews and the named tool and form events come from everyone.
 - **Lesson levels are not in the URL.** The lists in the prompt map each lesson slug to its level. New Optimizing and Inclusive Finances lessons show as "Other / new" until added.
 - **Tool URLs never carry inputs.** Only `utm_*` parameters survive on `/free/` URLs, by design (CLAUDE.md, "Free tools keep inputs out of URLs").
 
@@ -20,7 +20,7 @@ A prompt to paste into PostHog AI in the nidhi.today project, so it builds the s
 Set up dashboards for nidhi.today, a free personal finance learning site with free calculators. Data starts 2026-10-08 00:00 UTC; use that as the earliest date everywhere. All visitors are anonymous; there is no login.
 
 IMPORTANT CONTEXT
-- $pageview and $pageleave fire for every visitor. $autocapture (clicks on elements with a data-attr), heatmaps and dead clicks fire ONLY for visitors who accepted the cookie banner, so click-based insights are a consented subset: label them "(consented visitors only)".
+- $pageview and $pageleave fire for every visitor. $autocapture (clicks on elements with a data-attr) and dead clicks fire ONLY for visitors who accepted the cookie banner, so click-based insights are a consented subset: label them "(consented visitors only)".
 - URLs under /free/ never carry query parameters except utm_*. Don't build anything on other query params.
 - Lessons live at /blog/<slug>/. Learning path: /blog/. Topics: /blog/tag/ and /blog/tag/<tag>/. Inclusive Finances hub: /blog/inclusive-finances/.
 - Free tools: /free/ (index), /free/multi-currency-net-worth/ (net worth calculator), /free/loan-comparison/. The Monte Carlo simulator (/free/monte-carlo-simulator/, events free_monte_carlo_*) launches later; include it but expect no data yet.
@@ -57,11 +57,12 @@ DASHBOARD 3: "Free tools"
 - Lesson → tool: visitors who viewed a lesson and then a /free/ page in the same session.
 
 DASHBOARD 4: "Newsletter and waitlist"
-- Subscribe funnel (the same distinct_id across client and server; the client calls identify with a SHA-256 hash of the email): blog_subscribe_submit → blog_subscribe_pending → blog_subscribe_confirmed, conversion window 7 days. Breakdown of blog_subscribe_submit by "variant" (full = on lessons, compact = on /blog/) and by "source" (page path).
+- Subscribe funnel (the browser shares the subscriber ID with the server only after consent): blog_subscribe_submit → blog_subscribe_pending → blog_subscribe_confirmed, conversion window 7 days. Breakdown of blog_subscribe_submit by "variant" (full on lessons and /blog/) and by "source" (page path).
 - Pending health: blog_pending_reminded and blog_pending_expired per week (with days_since_signup), and blog_subscribe_duplicate.
 - Unsubscribes: blog_unsubscribe per week, breakdown by method; also blog_unsubscribe_clicked (client).
 - Deliverability: blog_newsletter_sent (sum of "sent" and "failed"), blog_newsletter_send_failed, blog_welcome_failed, blog_subscriber_bounced, blog_newsletter_quota_warning.
-- Waitlist: waitlist_submit and waitlist_sent (client, anonymous) as one funnel, and waitlist_signup (server, hashed-email distinct_id) as a separate trend broken down by "source" (homepage vs the net worth calculator). They don't share a distinct_id, so don't join them into one funnel.
+- Count blog_newsletter_* batch reports by event. Their shared newsletter-dispatch ID identifies the sending service. Count signup, confirmation and unsubscribe events separately by subscriber code.
+- Waitlist: waitlist_submit and waitlist_sent (client, anonymous) as one funnel, and waitlist_signup (server, fresh random ID) as a separate trend broken down by "source" (homepage vs the net worth calculator). They don't share a distinct_id, so don't join them into one funnel.
 - Dismissals: blog_subscribe_dismissed by "action".
 
 Keep every insight anonymous: no person-level lists, no email domains as a primary breakdown. Name dashboards and insights plainly.
@@ -111,7 +112,7 @@ COHORTS (anonymous, no personal data)
 Use them as breakdowns or filters, not to list people. The site does not set person_profiles, so anonymous visitors may have no person profile: if retention, stickiness or these cohorts need profiles this project doesn't create, tell me instead of changing any setting.
 
 DATA MANAGEMENT
-- Add descriptions to every custom event and mark them verified: the free_* tool events, blog_subscribe_*, blog_unsubscribe*, blog_pending_*, blog_newsletter_*, blog_welcome_failed, blog_subscriber_bounced, waitlist_submit, waitlist_sent, waitlist_signup, $ai_referrer. Describe each as: what the visitor did, and that it never carries amounts or email addresses (email_domain is the only email-derived property; distinct_id on server events is a SHA-256 hash).
+- Add descriptions to every custom event and mark them verified: the free_* tool events, blog_subscribe_*, blog_unsubscribe*, blog_pending_*, blog_newsletter_*, blog_welcome_failed, blog_subscriber_bounced, waitlist_submit, waitlist_sent, waitlist_signup, $ai_referrer. Describe the action, its properties and the type of identifier using the current event catalog.
 - Hide autocapture properties we never use from the property pickers if that option exists; don't delete data.
 
 ANNOTATIONS
@@ -121,8 +122,7 @@ ANNOTATIONS
 SUBSCRIPTIONS
 - Email me the "Site overview" dashboard every Monday at 08:00 (Europe/Prague), and the "Newsletter and waitlist" dashboard on the first of each month.
 
-HEATMAPS AND TOOLBAR
-- Heatmaps and clickmaps are allowed (consented visitors only). Tell me how to open the toolbar on nidhi.today to see them for the homepage and one lesson. Don't change any capture setting for this.
+Leave heatmaps disabled. Use consented click events for click analysis and leave capture settings unchanged.
 
 Finally, list what you created, anything you could not do and why, and any property name you had to guess.
 ```

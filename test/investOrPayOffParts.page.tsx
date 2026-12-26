@@ -202,7 +202,6 @@ afterEach(() => {
   cleanup();
   delete w[SHARED_STATE_GLOBAL];
   delete w.posthog;
-  delete w.nidhiHeatmapsPaused;
   delete (navigator as unknown as Record<string, unknown>).clipboard;
   delete (document as unknown as Record<string, unknown>).referrer;
   clock.restore();

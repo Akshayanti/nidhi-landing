@@ -5,7 +5,7 @@
  * files; it sits in a folder of its own so the mutation run, which scores
  * every module beside the tool, leaves it alone.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { CURRENCIES } from '../../shared/money.ts';
 import { MAX_AMOUNT, MAX_GROWTH, MAX_RATE, MAX_YEARS, MIN_GROWTH, MIN_RATE, MIN_YEARS, MODES, type Series } from '../math.ts';

@@ -79,7 +79,7 @@ const policyUrl = new URL(localizedPath(locale, '/editorial-policy/'), siteUrl).
 const homeUrl = new URL(localizedPath(locale, '/'), siteUrl).href;
 const privacyUrl = localizedPath(locale, '/privacy/');
 const aboutUrl = localizedPath(locale, '/about/');
-const beliefsUrl = localizedPath(locale, '/beliefs/');
+const beliefsUrl = localizedPath(locale, '/about/') + '#principles';
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -119,7 +119,7 @@ const { body } = policy;
   jsonLd={[webPageSchema, breadcrumbSchema]}
 >
   <section class="policy-page">
-    <div class="policy-container">
+    <div class="info-page policy-container">
       <header class="policy-header">
         <h1 class="policy-title">{policy.title}</h1>
         <p class="policy-intro">
@@ -214,14 +214,7 @@ const { body } = policy;
 
 <style>
   .policy-page {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-10) var(--space-4);
-  }
-
-  .policy-container {
-    max-width: calc(var(--layout-reading) - 2 * var(--layout-gutter));
-    width: 100%;
+    padding: var(--space-10) var(--page-inset);
   }
 
   .policy-header {

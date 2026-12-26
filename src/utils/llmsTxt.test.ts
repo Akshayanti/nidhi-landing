@@ -89,12 +89,17 @@ describe('llms.txt', () => {
     assert.match(intro, /calculate your net worth across currencies today/i);
     assert.match(intro, /upcoming nidhi planner/i);
     assert.match(intro, /invitation-only beta is planned/i);
-    assert.match(intro, /waitlist does not guarantee an invitation/i);
+    assert.match(intro, /everyone on the waitlist will get access/i);
+    assert.match(intro, /invitations will go out in stages/i);
+    assert.doesNotMatch(intro, /does not guarantee/i);
   });
 
   it('uses the homepage description from the catalog for the Home listing', () => {
     const route = readFileSync(join(ROOT, 'src', 'pages', 'llms.txt.ts'), 'utf8');
     assert.match(route, /title: 'Home', description: t\.home\.meta\.description, href: '\/'/);
+    assert.ok(route.includes("href: '/about/#principles'"));
+    assert.ok(route.includes("href: '/blog/find/'"));
+    assert.ok(!route.includes("href: '/beliefs/'"));
   });
 
   it('takes its lessons from the learning path, which leaves scheduled ones out', () => {

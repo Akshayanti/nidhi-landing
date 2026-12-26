@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCALES, dict } from '../i18n';
-import { DESKTOP_DROPDOWNS, navGroups, navHref, navLabel } from './nav.ts';
+import { navGroups, navHref, navLabel } from './nav.ts';
 
 type Entry = ReturnType<typeof navGroups>[number]['entries'][number];
 
@@ -10,23 +10,32 @@ const links = (groups: ReturnType<typeof navGroups>) =>
   groups.flatMap((g) => g.entries.flatMap((e: Entry) => ('children' in e ? e.children : [e])));
 
 describe('the header\'s destinations', () => {
-  it('the sheet shows Learn, Tools, About; the desktop shows the two dropdowns it has buttons for', () => {
-    assert.deepEqual(all.map((g) => g.key), ['learn', 'tools', 'about']);
-    assert.deepEqual([...DESKTOP_DROPDOWNS], ['tools', 'learn']);
-    for (const key of DESKTOP_DROPDOWNS) assert.ok(all.find((g) => g.key === key)?.button, key);
+  it('the sheet and desktop show Free tools before Learn, with About last in the sheet', () => {
+    assert.deepEqual(all.map((g) => g.key), ['tools', 'learn', 'about']);
+    assert.deepEqual(all.flatMap((g) => g.button ? [g.button.key] : []), ['tools', 'learn']);
   });
 
   // These are the click labels analytics tells links apart by, and the privacy
   // changelog refers to them: renaming one is a privacy change.
   it('the click labels are the ones the privacy notice knows', () => {
-    assert.deepEqual(all.map((g) => g.button?.attr), ['nav-learn', 'nav-free-tools', undefined]);
+    assert.deepEqual(all.map((g) => g.button?.attr), ['nav-free-tools', 'nav-learn', undefined]);
     assert.deepEqual(links(all).map((l) => l.attr), [
-      'blog', 'blog-topics', 'blog-glossary', 'learn-editorial',
       'tool-multi-currency-net-worth', 'tool-loan-comparison', 'tool-monte-carlo-simulator',
       'tool-inflation-calculator', 'tool-invest-or-pay-off', 'tool-all',
-      'about', 'beliefs', 'editorial-policy', 'changes', 'email', 'instagram',
+      'blog', 'lesson-picker', 'blog-topics', 'blog-glossary', 'learn-editorial',
+      'about', 'editorial-policy', 'changes', 'email', 'instagram',
     ]);
     assert.equal(new Set(links(all).map((l) => l.attr)).size, links(all).length);
+  });
+
+  it('both menus use the lesson finder page title in every language', () => {
+    const finder = links(all).find((link) => link.href === '/blog/find/');
+    assert.ok(finder);
+    for (const locale of LOCALES) {
+      const strings = dict(locale);
+      assert.equal(navLabel(strings, finder.key), strings.lessonFinder.h1);
+      assert.equal(navLabel(strings, finder.key, 'menu'), strings.lessonFinder.h1);
+    }
   });
 
   it('site links are locale-free paths with a trailing slash; only Instagram opens a new tab', () => {

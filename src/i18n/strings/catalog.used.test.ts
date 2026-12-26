@@ -45,9 +45,8 @@ const EN = leaves(en);
  * those groups are listed here, each with the line that reads it.
  */
 const READ_WHOLE = [
-  // AboutPage.astro and BeliefsPage.astro: Object.values(...schema.knowsAbout)
+  // AboutPage.astro: Object.values(...schema.knowsAbout)
   'about.schema.knowsAbout.',
-  'beliefs.schema.knowsAbout.',
   // AccessibilityPage.astro: Object.values(page.works), Object.values(page.barriers.items).
   // The barrier list is empty today, so the catalogs have no `items`; when a
   // barrier joins, 'accessibility.barriers.items.' goes back in here.

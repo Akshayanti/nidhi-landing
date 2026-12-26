@@ -380,6 +380,22 @@ export function addressProblems(event, origin) {
   return out;
 }
 
+/** These features stay off even if the SDK receives permissive project settings. */
+export function captureProblems(event) {
+  const props = event.properties || {};
+  const problems = [];
+  if (['$$heatmap', '$heatmap', '$dead_swipe'].includes(event.event) || '$heatmap_data' in props) {
+    problems.push(`${event.event}: heatmaps must stay off even with consent`);
+  }
+  // The SDK attaches the project's on/off switch even when it records no metrics.
+  const metrics = Object.keys(props).filter(key => /^\$(?:web_vitals|performance)(?:_|$)/.test(key)
+    && !(key === '$web_vitals_enabled_server_side' && typeof props[key] === 'boolean'));
+  if (['$web_vitals', '$performance_event', '$exception', '$snapshot'].includes(event.event) || metrics.length) {
+    problems.push(`${event.event}: performance, error and replay capture must stay off (${metrics.join(', ')})`);
+  }
+  return problems;
+}
+
 const PHASES = { use: 'while the tool was used', share: 'on the # share link', switch: 'on the page the language was switched from', arrived: 'on the page the language switch arrived at', old: 'on the old ? link', plain: 'on the link written before the check', cut: 'on the link cut short' };
 
 /**
@@ -420,6 +436,7 @@ export function checkRun({ decoded, events, consent, headless, ownEvents, mustSe
 
   // 2. Element descriptions and addresses, event by event.
   for (const e of events) {
+    problems.push(...captureProblems(e));
     const short = shortLeaks(e);
     if (short.length) problems.push(`${e.event} carries what was typed: ${short.join(', ')}`);
     problems.push(...elementProblems(e), ...addressProblems(e, origin));

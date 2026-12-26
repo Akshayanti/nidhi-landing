@@ -116,7 +116,7 @@
 // Which source this is: a hash of this file, written by `npm run gs:version`
 // and checked by a test. The health answer reports it, so the deployed
 // script can be compared with main (docs/operations.md, #443).
-var VERSION = 'dbfdfcf7b44d';
+var VERSION = '6f917c412944';
 
 /**
  * The mails' colours, each named for the site token it copies (:root in
@@ -1429,6 +1429,9 @@ function handleUnsubscribe_(e, method) {
 var QUOTA_DAILY_RECIPIENTS = 1500;
 var QUOTA_WARN_THRESHOLD   = 0.80;
 
+// Shared only by the three send reports. Subscriber events keep their own IDs.
+var NEWSLETTER_DISPATCH_ID_ = 'newsletter-dispatch';
+
 // How often we persist progress during a large fan-out. Each write is a
 // round-trip to Google's properties service; 25 is a compromise between
 // progress-granularity-on-crash (~25 dupes worst case on retry) and
@@ -1664,7 +1667,7 @@ function sendPostFanOut_(cfg, payload, seenKeys) {
   if (subscribers.length >= QUOTA_DAILY_RECIPIENTS * QUOTA_WARN_THRESHOLD) {
     console.warn('newsletter: confirmed subscribers (' + subscribers.length +
       ') approaching Workspace daily cap of ' + QUOTA_DAILY_RECIPIENTS);
-    trackPosthog_('blog_newsletter_quota_warning', cfg.fromEmail, {
+    trackPosthog_('blog_newsletter_quota_warning', NEWSLETTER_DISPATCH_ID_, {
       subscriber_count: subscribers.length,
       cap: QUOTA_DAILY_RECIPIENTS,
       utilization: Math.round((subscribers.length / QUOTA_DAILY_RECIPIENTS) * 100) / 100,
@@ -1704,7 +1707,7 @@ function sendPostFanOut_(cfg, payload, seenKeys) {
 
   function reportFailures() {
     Object.keys(failedKinds).forEach(function (kind) {
-      trackPosthog_('blog_newsletter_send_failed', cfg.fromEmail, {
+      trackPosthog_('blog_newsletter_send_failed', NEWSLETTER_DISPATCH_ID_, {
         guid: guid,
         reason: kind,
       });
@@ -1900,7 +1903,7 @@ function sendPostFanOut_(cfg, payload, seenKeys) {
   clearSendState_(guid);
   props_().setProperty(seenKeys[0], String(new Date().getTime()));
   reportFailures();
-  trackPosthog_('blog_newsletter_sent', cfg.fromEmail, {
+  trackPosthog_('blog_newsletter_sent', NEWSLETTER_DISPATCH_ID_, {
     guid: guid,
     sent: sent,
     failed: c.gave_up,

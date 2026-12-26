@@ -69,7 +69,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     '',
     'The upcoming nidhi planner will bring savings, investments and debts across currencies into one plan. You’ll be able to explore how saving more, earning less or facing higher inflation could affect your plans.',
     '',
-    'A free, invitation-only beta is planned for the first quarter of 2027. Joining the waitlist does not guarantee an invitation. The launch date has not been set.',
+    'A free, invitation-only beta is planned for the first quarter of 2027, in English first. Everyone on the waitlist will get access. Invitations will go out in stages. People who create an account during the beta get paid features free for 12 months after launch, then can choose the free plan or an annual subscription at a discounted price.',
     '',
     'Built in Prague. No ads or data selling.',
     '',
@@ -83,14 +83,14 @@ export function buildLlmsTxt(input: LlmsInput): string {
     ...input.pages.map((p) => item(site, p)),
     '',
     '## Languages',
-    'The site is published in English (the default, at the root) and in the editions below. Each edition translates the site\'s own pages: the home page, the learning path\'s level and topic pages, the how-to hub, the free tools, the about, beliefs and editorial-policy pages and the privacy notice. The lessons and how-to guides are written in English and are not translated yet: every edition lists them and links to the same English page at its one address. Every page names its other editions with hreflang.',
+    'The site is published in English and in the editions below. Each edition includes the homepage, learning path, lesson finder, how-to directory, free tools, planner beta information, About, editorial policy and privacy notice. The lessons and how-to guides are written in English and are not translated yet. All editions link to the same English originals.',
     ...input.languages.flatMap((l) => [
       `- [${l.label}](${site}${l.home}): the home page in ${l.label}.`,
       `- [${l.label}: free tools](${site}${l.tools}): the free tools in ${l.label}.`,
     ]),
     '',
     '## Free tools',
-    'Every tool runs in the reader\'s browser; the numbers typed in are not sent anywhere.',
+    'The free calculators work without an account. Calculations run in the browser. People who receive a shared link, spreadsheet or PDF may see the numbers entered.',
     ...input.tools.map((t) => item(site, t)),
   );
 

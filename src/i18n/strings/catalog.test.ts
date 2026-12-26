@@ -90,7 +90,6 @@ const IDENTICAL_OK = new Set<string>([
   // about page's link adds only the account handle, which is a name too.
   'nav.items.instagram',
   'about.cta.instagram',
-  'beliefs.cta.instagram',
 ]);
 
 /**

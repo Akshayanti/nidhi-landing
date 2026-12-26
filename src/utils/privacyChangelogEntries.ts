@@ -26,6 +26,25 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 25, 2026',
+    iso: '2026-12-25',
+    material: true,
+    summary: 'Heatmaps are off across the site. Cookie choices apply across open tabs. The notice explains newsletter events and the separate code used for sending reports. The site no longer requests or shows the planner waitlist total. The notice explains beta invitations and opens with a Quick Version about your data. If you allow click recording, the site can tell when you use the new homepage links to free tools and lessons or open the lesson finder from the menu.',
+    details: [
+      'The notice now describes newsletter signups, confirmations and unsubscribes as events sent to PostHog under a code made from the subscriber’s email address. The subscription status stays on the mailing list. This correction does not change how those events are recorded or when pageviews are linked to them.',
+      'The newsletter script uses the fixed service ID newsletter-dispatch for completed newsletter batches, errors sending those batches and daily quota warnings in PostHog. It replaces the sending address on those three reports. The sender shown in emails is unchanged. Earlier reports are unchanged.',
+      'PostHog uses your latest choice as it starts. Switching from Yes to No turns off click recording, removes the stored visitor ID and gives each open page a new temporary ID. Other tabs of this site in the same browser follow the change without a refresh. This does not delete earlier events or stop basic page counts.',
+      'The Yes and No buttons are excluded from click recording. The cookie-accept and cookie-decline click labels have been removed.',
+      'Heatmaps are off in PostHog and in the site code, even if you choose Yes. The site no longer sends heatmap data such as pointer movements or click coordinates. With Yes, PostHog can still record which elements you click, including clicks on things that do not respond. Turning off heatmaps does not delete earlier data.',
+      'The site no longer asks for or displays a combined count of waitlist signups and volunteers who requested a beta invite. The notice now explains that everyone on the waitlist will get access. An admin sends invitations in stages. The details used to send them and how long they are kept are unchanged.',
+      'The Quick Version explains how free tools and email signups use your data, what the cookie choice changes and how to ask for a copy or deletion. It also explains that other people may see your numbers if you share a link, spreadsheet or PDF. The notice corrects the description of reading progress on the learning path and calls the answer saved in your browser a banner choice instead of a cookie. The contact section now links to the principles on About. These wording changes do not change what the site collects, stores or shares.',
+      'The homepage buttons use home-hero-tools and home-hero-lessons. The planner waitlist button keeps home-hero-planner. The old lesson shortcut, lesson finder link and three question cards have left the top of the page, along with their click labels.',
+      'The homepage no longer lists individual calculators or lesson routes, so their click labels are gone. It no longer reads your saved reading progress to find the next lesson on each route. The learning path still uses the progress saved in your browser.',
+      'The two calls for volunteer translators on the homepage have been replaced by a link in the header. Their home-volunteers and home-help-volunteer click labels have been removed. The new link has no click label.',
+      'The lesson finder uses nav-lesson-picker in the dropdown and nav-menu-lesson-picker in the phone menu. These labels describe the link you followed. They do not include your answers in the finder.',
+    ],
+  },
+  {
     date: 'Dec 23, 2026',
     iso: '2026-12-23',
     material: true,

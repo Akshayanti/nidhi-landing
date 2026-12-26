@@ -45,6 +45,12 @@ const sitemapInputs = {
  */
 const REDIRECTS = {
   '/free/currency-risk/': '/free/multi-currency-net-worth/',
+  // Preserve direct links to the principles now on About.
+  '/beliefs/': '/about/#principles',
+  '/hi/beliefs/': '/hi/about/#principles',
+  '/es/beliefs/': '/es/about/#principles',
+  '/cs/beliefs/': '/cs/about/#principles',
+  '/mr/beliefs/': '/mr/about/#principles',
   // A topic page that was live for one lesson's tag outside the closed list
   // (#499); the lesson is under psychology now.
   '/blog/tag/spending/': '/blog/tag/psychology/',

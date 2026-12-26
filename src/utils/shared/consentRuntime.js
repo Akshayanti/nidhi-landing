@@ -40,6 +40,8 @@
   var PATTERN = /(?:^|;\s*)nidhi-cookie-consent=(accepted|declined)(?:;|$)/;
   var SHARED_SINCE = '2026-11-06';
   var lastApplied = null;
+  var applying = false;
+  var resetPending = false;
   var saveFailed = false;
 
   function storage() {
@@ -170,35 +172,74 @@
     }
   }
 
-  // Applies the current answer to a running PostHog, both ways. Before the SDK
-  // loads, posthog is a stub without set_config, and Analytics.astro's
-  // `loaded` calls this again.
-  function apply() {
+  // During loaded(), the global can still be the snippet queue. Only the
+  // callback's argument is guaranteed to be the running instance.
+  function apply(instance) {
     var on = read() === 'accepted';
-    var ph = root.posthog;
+    var ph = instance || root.posthog;
     if (!on) forgetStoredAnalyticsId();
     if (!ph || typeof ph.set_config !== 'function') return on;
     var clicks = on && root.nidhiClickCapture ? root.nidhiClickCapture : false;
-    ph.set_config({
-      persistence: on ? 'localStorage' : 'memory',
-      autocapture: clicks,
-      enable_heatmaps: on && !root.nidhiHeatmapsPaused,
-      capture_dead_clicks: clicks,
-    });
-    // A withdrawn yes: PostHog keeps its identity when storage changes, so give
-    // it a new one, once, and later events can't be joined to earlier visits.
-    if (lastApplied === true && !on && typeof ph.reset === 'function') {
-      try { ph.reset(true); } catch (_) {}
+    applying = true;
+    try {
+      if (!on && (lastApplied || ph.config?.persistence === 'localStorage')) resetPending = true;
+      ph.set_config({
+        persistence: on ? 'localStorage' : 'memory',
+        autocapture: clicks,
+        enable_heatmaps: false,
+        capture_dead_clicks: clicks,
+      });
+      // Changing persistence alone keeps the in-memory identity. Reset only
+      // after switching to memory, including in each other open tab.
+      if (resetPending) {
+        ph.reset(true);
+        resetPending = false;
+      }
+      lastApplied = on;
+    } catch (_) {
+      // Block delivery until a later apply can finish the transition.
+      resetPending = true;
+    } finally {
+      if (!on) forgetStoredAnalyticsId();
+      applying = false;
     }
-    if (!on) forgetStoredAnalyticsId();
-    lastApplied = on;
     return on;
+  }
+
+  function allowEvent(event) {
+    if (applying || resetPending) return false;
+    var on = read() === 'accepted';
+    // Another tab can withdraw just before its storage event reaches us.
+    if (!on && lastApplied) return false;
+    if (!on && ['$autocapture', '$dead_click', '$rageclick', '$identify'].includes(event.event)) return false;
+    // Keep heatmap data out even if a remote setting or an SDK default changes.
+    if (['$$heatmap', '$heatmap', '$dead_swipe'].includes(event.event)) return false;
+    if (event.properties) delete event.properties.$heatmap_data;
+    return true;
+  }
+
+  function sync() {
+    apply();
+    if (root.nidhiConsent.refreshPrompt) root.nidhiConsent.refreshPrompt();
+  }
+
+  if (root.addEventListener) {
+    root.addEventListener('storage', function (e) {
+      if (e.key === KEY || e.key === DATE_KEY || e.key === null) sync();
+    });
+    root.addEventListener('pageshow', function (e) {
+      if (e.persisted) sync();
+    });
+    root.document.addEventListener('visibilitychange', function () {
+      if (root.document.visibilityState === 'visible') sync();
+    });
   }
 
   root.nidhiConsent = {
     read: read,
     save: save,
     apply: apply,
+    allowEvent: allowEvent,
     accepted: function () { return read() === 'accepted'; },
     forgetStoredAnalyticsId: forgetStoredAnalyticsId,
   };

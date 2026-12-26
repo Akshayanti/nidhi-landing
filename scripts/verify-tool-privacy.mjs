@@ -12,6 +12,7 @@
 //   --locale <code>    only this language (repeatable): en hi es cs mr
 //   --viewport <name>  phone or laptop (repeatable)
 //   --consent <state>  declined or accepted (repeatable)
+//   --consent-only     just the SDK startup, newsletter and withdrawal checks
 //   --headless         no window. PostHog does not send $pageleave from a
 //                      headless browser, so that one check is skipped.
 //   --dump <dir>       write every decoded payload there, one file per run
@@ -68,13 +69,15 @@
 // and aborted; and Chrome cannot resolve the ingestion host at all.
 
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import puppeteer from 'puppeteer';
 import {
-  AMOUNTS, BOXES, NAMES, TEST_KEY, afterRun, expectedLeaks, sameTyped, shortInAddress, shortInBody, typedAs, uncoveredBoxes, findLeaks, eventsIn, decodeBody, checkRun, checkMatrix, isMissedStepOnly, pressUntilSent } from './lib/checks/tool-privacy-checks.mjs';
+  AMOUNTS, BOXES, NAMES, TEST_KEY, afterRun, captureProblems, expectedLeaks, sameTyped, shortInAddress, shortInBody, typedAs, uncoveredBoxes, findLeaks, eventsIn, decodeBody, checkRun, checkMatrix, isMissedStepOnly, pressUntilSent } from './lib/checks/tool-privacy-checks.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
@@ -88,6 +91,8 @@ const many = (flag) => argv.flatMap((a, i) => (a === flag ? [argv[i + 1]] : []))
 const HEADLESS = argv.includes('--headless');
 const DUMP = many('--dump')[0] || null;
 const PLANT = argv.includes('--plant-leak');
+const CONSENT_ONLY = argv.includes('--consent-only');
+if (PLANT && CONSENT_ONLY) throw new Error('The planted leak needs the tool matrix.');
 const JOBS = Math.max(1, Number(many('--jobs')[0]) || 3);
 
 // Kept in step with LOCALES in src/i18n/config.ts by the unit test
@@ -273,11 +278,20 @@ const TYPES = {
 function serve() {
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (path === '/__test-newsletter' && req.method === 'POST') {
+      req.resume();
+      res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}');
+      return;
+    }
     let file = join(DIST, path);
     if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' }).end(readFileSync(file));
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
+    // Astro renders an unconfigured endpoint as a bare attribute in CI.
+    // Point both forms of the attribute at the local stub before the script runs.
+    if (path === '/blog/') res.end(readFileSync(file, 'utf8').replace(/ data-endpoint(?:="[^"]*")?(?=[\s>])/g, ' data-endpoint="/__test-newsletter"'));
+    else res.end(readFileSync(file));
   });
   return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
 }
@@ -286,25 +300,30 @@ function serve() {
 // PostHog: record everything, let nothing through
 // ---------------------------------------------------------------------------
 
-// The live project's settings that change what is sent (CLAUDE.md rule 6):
-// element data as a string, autocapture on, and everything the site does not
-// use turned off, as it is on the live project.
+// Local answers only. Model the EU project and separately exercise permissive
+// defaults so the site's own restrictions must work even if settings change.
 const REMOTE_CONFIG = {
   token: TEST_KEY,
   supportedCompression: ['gzip', 'gzip-js'],
   hasFeatureFlags: false,
-  captureDeadClicks: true,
-  capturePerformance: false,
+  captureDeadClicks: false,
+  // The project retains the network timing preference while replay is off.
+  // The site overrides both with capture_performance: false.
+  capturePerformance: { network_timing: true, web_vitals: false },
   autocapture_opt_out: false,
   autocaptureExceptions: false,
   analytics: { endpoint: '/i/v0/e/' },
   elementsChainAsString: true,
   errorTracking: { autocaptureExceptions: false, suppressionRules: [] },
   sessionRecording: false,
-  heatmaps: true,
+  heatmaps: false,
   surveys: false,
   defaultIdentifiedOnly: true,
   siteApps: [],
+};
+const PERMISSIVE_CONFIG = {
+  ...REMOTE_CONFIG, captureDeadClicks: true, heatmaps: true,
+  capturePerformance: { network_timing: true, web_vitals: true },
 };
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-credentials': 'true' };
 
@@ -319,7 +338,7 @@ const isPosthog = (host) => /(^|\.)posthog\.com$/.test(host);
  * a gzip body arrives damaged, and a second session misses the requests a
  * page sends as it unloads, which is exactly where $pageleave is.
  */
-async function watch(page, requests, problems, note) {
+async function watch(page, requests, problems, note, config = REMOTE_CONFIG) {
   const client = typeof page._client === 'function' ? page._client() : null;
   if (!client) throw new Error('This Puppeteer version does not expose the page session; verify-tool-privacy.mjs needs updating.');
   // Every page is treated as the one in front. Under a virtual display (CI)
@@ -375,9 +394,14 @@ async function watch(page, requests, problems, note) {
       return;
     }
     // The SDK's own scripts, by their bare address, and nothing else, load from PostHog.
-    if (req.method() === 'GET' && !url.search && /^\/static\/([\w.-]+\/)?[\w.-]+\.js$/.test(url.pathname)) { req.continue(); return; }
+    if (req.method() === 'GET' && !url.search && /^\/static\/([\w.-]+\/)?[\w.-]+\.js$/.test(url.pathname)) {
+      if (note.holdSDK && url.pathname === '/static/array.js') note.releaseSDK = () => req.continue();
+      else req.continue();
+      return;
+    }
     if (req.method() === 'GET' && /^\/array\/[^/]+\/config(\.js)?$/.test(url.pathname)) {
-      const json = JSON.stringify(REMOTE_CONFIG);
+      const json = JSON.stringify(config);
+      note.configSeen = true;
       if (url.pathname.endsWith('.js')) {
         req.respond({ status: 200, headers: CORS, contentType: 'application/javascript', body: `(function(){window._POSTHOG_REMOTE_CONFIG=window._POSTHOG_REMOTE_CONFIG||{};window._POSTHOG_REMOTE_CONFIG[${JSON.stringify(TEST_KEY)}]={config:${json},siteApps:[]};})();` });
       } else {
@@ -1194,6 +1218,96 @@ async function run(browser, base, { slug, locale, viewport, consent }) {
 
 // ---------------------------------------------------------------------------
 
+// The same consent runtime runs on every page. Exercise it once per suite,
+// with a real, delayed SDK and a synthetic signup that cannot leave localhost.
+async function checkConsent(browser, base, config, accept) {
+  const context = await browser.createBrowserContext();
+  const problems = [];
+  const email = 'consent-check@example.invalid';
+  const code = createHash('sha256').update(email).digest('hex');
+  const open = async (holdSDK) => {
+    const page = await context.newPage();
+    const requests = [];
+    const note = { opening: new Set(), holdSDK };
+    await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36');
+    await watch(page, requests, problems, note, config);
+    if (holdSDK) {
+      await page.evaluateOnNewDocument(yes => {
+        if (location.hostname === '127.0.0.1') localStorage.setItem('nidhi-cookie-consent', yes ? 'accepted' : 'declined');
+      }, !accept);
+    }
+    await page.goto(base + '/blog/', { waitUntil: 'domcontentloaded' });
+    if (holdSDK) {
+      await page.click('[data-cookie-settings]');
+      await page.click(accept ? '#cookie-accept' : '#cookie-decline');
+      assert.ok(note.releaseSDK, 'the SDK was not held during the choice');
+      await note.releaseSDK();
+    }
+    await page.waitForFunction(() => window.posthog?.__loaded);
+    await page.waitForFunction(on => posthog.config.persistence === (on ? 'localStorage' : 'memory')
+      && !!posthog.config.autocapture === on, {}, accept);
+    const events = () => requests.flatMap(({ url, body }) => {
+      const decoded = decodeBody(url, body, gunzipSync);
+      assert.ok(!decoded.unreadable, 'undecodable analytics payload');
+      return eventsIn(decoded.json);
+    });
+    return { page, note, events };
+  };
+  try {
+    const first = await open(true);
+    const { page } = first;
+    assert.ok(await page.evaluate(() => document.querySelector('.subscribe-form')?.dataset.endpoint === '/__test-newsletter'));
+    await page.type('.subscribe-form input[type=email]', email);
+    await page.evaluate(() => document.querySelector('.subscribe-form').requestSubmit());
+    await page.waitForSelector('.subscribe-form [data-confirm-yes]', { visible: true });
+    await page.click('.subscribe-form [data-confirm-yes]');
+    await page.waitForSelector('[data-subscribe-state="post"]', { visible: true });
+    const tabs = [first];
+    if (accept) {
+      const second = await open(false);
+      tabs.push(second);
+      assert.ok(await second.page.evaluate(id => posthog.get_distinct_id() === id, code), 'saved Yes did not link the signup');
+      await second.page.click('[data-cookie-settings]');
+      await second.page.click('#cookie-decline');
+    }
+    for (const tab of tabs) {
+      await tab.page.waitForFunction(() => posthog.config.persistence === 'memory' && !posthog.config.autocapture);
+      assert.ok(await tab.page.evaluate(() => !posthog.config.capture_performance && !posthog.config.enable_heatmaps
+        && ![...Object.keys(localStorage), ...Object.keys(sessionStorage)].some(k => /^(ph_|__ph)/.test(k))));
+      await tab.page.evaluate(() => posthog.capture('local_consent_check'));
+    }
+    // Let delayed click reports and batched captures reach the interceptor.
+    await sleep(5000);
+    for (const tab of tabs) {
+      assert.ok(tab.note.configSeen, 'the SDK did not fetch its local settings');
+      await tab.page.goto('about:blank');
+      await sleep(250);
+      const events = tab.events();
+      const after = events.find(e => e.event === 'local_consent_check')?.properties;
+      const before = events.find(e => e.event === '$pageview')?.properties;
+      assert.ok(after?.distinct_id && before?.distinct_id, 'missing before or after event');
+      assert.ok(after.distinct_id !== code && !JSON.stringify(after).includes(code), 'subscriber link after No');
+      if (accept) {
+        for (const field of ['distinct_id', '$device_id', '$session_id']) {
+          assert.ok(before[field] && after[field] && before[field] !== after[field], `unchanged or missing ${field}`);
+        }
+      }
+      for (const event of events) {
+        problems.push(...captureProblems(event));
+        if (/cookie-(accept|decline)|example\.invalid/.test(JSON.stringify(event))) problems.push('choice or email in analytics');
+        if (!accept && ['$autocapture', '$dead_click', '$rageclick', '$identify'].includes(event.event)) problems.push('click or identity without Yes');
+      }
+    }
+    const submitted = first.events().find(e => e.event === 'blog_subscribe_submit');
+    assert.ok(submitted && first.events().some(e => e.event === 'blog_subscribe_sent'), 'no completed signup');
+    assert.ok((submitted.properties.distinct_id === code) === accept, 'unexpected signup identity');
+    if (!accept) assert.ok(!JSON.stringify(first.events()).includes(code), 'subscriber code without consent');
+    assert.deepEqual(problems, []);
+  } finally {
+    await context.close();
+  }
+}
+
 requireTestBuild();
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -1209,6 +1323,24 @@ const launch = () => puppeteer.launch({
     ...(process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : []),
   ],
 });
+
+// CI shards by tool. Run the shared check on just one shard.
+if (CONSENT_ONLY || (!PLANT && tools.includes('loan-comparison'))) {
+  const browser = await launch();
+  try {
+    for (const config of [REMOTE_CONFIG, PERMISSIVE_CONFIG]) {
+      for (const accept of [false, true]) {
+        await checkConsent(browser, base, config, accept);
+        console.log('ok  consent', config === REMOTE_CONFIG ? 'project' : 'permissive', accept ? 'No to Yes to No' : 'Yes to No');
+      }
+    }
+  } finally {
+    await browser.close();
+    if (CONSENT_ONLY) server.close();
+  }
+}
+
+if (CONSENT_ONLY) process.exit(0);
 
 const matrix = [];
 for (const slug of tools) for (const locale of locales) for (const viewport of viewports) for (const consent of consents) matrix.push({ slug, locale, viewport, consent });

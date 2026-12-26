@@ -78,12 +78,11 @@ describe('the invest or pay off calculator on its page', () => {
     const { INR: _none, ...named } = island.currencies;
     mount({ strings: { ...island, currencies: named as typeof island.currencies } });
     {
-      // the tool can be used, and its heatmaps are paused
+      // the tool can be used
       const root = one('.iop-root');
       assert.equal(root.className, 'ifc-root iop-root');
       assert.equal(root.hasAttribute('inert'), false);
       assert.equal(root.hasAttribute('aria-busy'), false);
-      assert.equal(w.nidhiHeatmapsPaused, true);
     }
     {
       // the form: unnamed to click capture, named to a screen reader, never sent
@@ -252,22 +251,6 @@ describe('the invest or pay off calculator on its page', () => {
     assert.deepEqual(published, ['']);
     assert.deepEqual(asked, []);
     assert.ok(addressUntouched());
-  });
-
-  it('pauses heatmaps on a page whose analytics are running, and only there', () => {
-    const calls: unknown[] = [];
-    w.posthog = { __loaded: true, set_config: (c: { enable_heatmaps: boolean }) => calls.push(c), capture: () => {} };
-    const first = mount({ initialHistory: null, defaultCountry: '' });
-    assert.deepEqual(calls, [{ enable_heatmaps: false }]);
-    first.unmount();
-    w.posthog = { __loaded: false, set_config: (c: { enable_heatmaps: boolean }) => calls.push(c), capture: () => {} };
-    const second = mount({ initialHistory: null, defaultCountry: '' });
-    assert.equal(calls.length, 1);
-    second.unmount();
-    // analytics that have no settings to change are left alone, without an error
-    w.posthog = { __loaded: true, set_config: 'not a function', capture: () => {} };
-    mount({ initialHistory: null, defaultCountry: '' });
-    assert.equal(w.nidhiHeatmapsPaused, true);
   });
 
   it('works the comparison out a quarter second after typing stops, from the last figure typed', () => {

@@ -1638,14 +1638,22 @@ describe('newsletter.gs: a send that fails is stopped, retried or given up, neve
     assert.notEqual(ctx.rec.props[`send_progress:${GUID}`], 'r1@x.io', 'the marker did not pass the reader whose record was lost');
   });
 
-  it('one event per kind of failure, not one per reader', () => {
+  it('reports the quota, failure kinds and completed batch under one service ID', () => {
     const ctx = load(readers(4));
+    ctx.QUOTA_DAILY_RECIPIENTS = 5; // Four readers reach the 80% warning.
     ctx.rec.props.POSTHOG_API_KEY = 'phc_test_key';
     const sent = [];
     ctx.UrlFetchApp.fetch = (_url, options) => { sent.push(JSON.parse(options.payload)); return {}; };
     failFor(ctx, { 'r0@x.io': ['Invalid To header'], 'r1@x.io': ['Invalid To header'], 'r2@x.io': ['Invalid To header'] });
     send(ctx);
     const failed = sent.filter((e) => e.event === 'blog_newsletter_send_failed');
+    assert.deepEqual(sent.map(e => e.event).sort(), [
+      'blog_newsletter_quota_warning', 'blog_newsletter_send_failed', 'blog_newsletter_sent',
+    ]);
+    for (const event of sent) {
+      assert.equal(event.distinct_id, 'newsletter-dispatch');
+      assert.doesNotMatch(JSON.stringify(event), /@/);
+    }
     assert.deepEqual(failed.map((e) => e.properties), [{ guid: GUID, reason: 'invalid_recipient' }]);
     assert.deepEqual(sent.find((e) => e.event === 'blog_newsletter_sent').properties.failed, 3);
   });

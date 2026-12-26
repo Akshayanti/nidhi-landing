@@ -6,6 +6,7 @@
 // Configure PUBLIC_NEWSLETTER_ENDPOINT to the Apps Script Web App exec URL.
 // See the header of scripts/newsletter.gs for full setup instructions.
 
+import '../styles/signup.css';
 import { DEFAULT_LOCALE, dict, format, localizedPath, type Locale } from '../i18n';
 import { newsletterCount, shownNewsletterCount } from '../utils/newsletterCount';
 import formReplyScript from '../utils/shared/formReply.js?raw';
@@ -21,19 +22,8 @@ const t = dict(locale).subscribe;
 const showInEnglish = locale !== DEFAULT_LOCALE;
 const privacyHref = localizedPath(locale, '/privacy/');
 const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT || '';
-const isDev = import.meta.env.DEV;
-// "20+ readers get new lessons by email.": absent until 20 people have
-// confirmed (see newsletterCount). The dev server shows the exact count
-// instead, ungated, for the founder only.
-const subscribers = await newsletterCount();
-const readers = shownNewsletterCount(subscribers);
-const countLine = isDev
-  ? subscribers === null
-    ? 'Dev only: newsletter count unavailable. Set NEWSLETTER_COUNT_TOKEN in .env.'
-    : `Dev only: ${subscribers} confirmed subscribers. The live site shows this from 20, rounded down to a multiple of 20.`
-  : readers === null
-    ? null
-    : format(t.readers, { n: readers });
+const readers = shownNewsletterCount(await newsletterCount());
+const countLine = readers === null ? null : format(t.readers, { n: readers });
 
 // Preserve the existing lesson anchors and event value on both pages.
 const variant = 'full';
@@ -45,64 +35,61 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
 ---
 
 <section class="subscribe subscribe--full" aria-label={t.region} data-variant={variant}>
-  <div class="subscribe-box">
+  <div class="subscribe-box signup-panel">
     {/* Pre-submit: form. */}
-    <div class="subscribe-pre" data-subscribe-state="pre">
-      <h3 class="subscribe-title"><svg class="subscribe-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{t.title}</h3>
-      <p class="subscribe-text">{t.text}</p>
-      {countLine && <p class="subscribe-text subscribe-count">{countLine}</p>}
-      {showInEnglish && <p class="subscribe-text" role="note">{t.inEnglish}</p>}
-
-      <form
-        id={formId}
-        class="subscribe-form"
-        method="post"
-        data-endpoint={endpoint}
-      >
-        {/* Without its script the form cannot subscribe anyone. method="post"
-            keeps the browser from writing the email into the page address (a
-            form's default is GET), and this line says what is going on. */}
-        <noscript><p class="subscribe-status subscribe-noscript">{t.noScript}</p></noscript>
-        <div class="subscribe-input-group">
-          <label class="subscribe-label" for={inputId}>{t.emailLabel}</label>
-          <input
-            id={inputId}
-            type="email"
-            enterkeyhint="send"
-            name="email"
-            required
-            autocomplete="email"
-            class="subscribe-input"
-          />
-          <button type="submit" class="btn btn--primary subscribe-button">{t.button}</button>
-        </div>
-        {/* Shown before anything is sent, so a typo can be caught. */}
-        <div class="subscribe-confirm" data-confirm hidden>
-          <p class="subscribe-confirm-text"><span id={confirmTextId}>{t.confirmPrompt}</span> <strong data-confirm-email></strong></p>
-          {/* For the yes button's description only: the address one character at
-              a time. The plain address above stays readable for braille and copy. */}
-          <span id={confirmSpelledId} data-confirm-spelled hidden></span>
-          <div class="subscribe-confirm-actions">
-            <button type="button" class="btn btn--primary subscribe-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr="subscribe-full-confirm-yes">{t.confirmYes}</button>
-            <button type="button" class="subscribe-confirm-change" data-confirm-change data-attr="subscribe-full-confirm-change">{t.confirmChange}</button>
-          </div>
-        </div>
-        <p id={statusId} class="subscribe-status" role="status" aria-live="polite"></p>
-        <p class="subscribe-privacy">
-          {t.privacyBefore}<a href={privacyHref}>{t.privacyLink}</a>{t.privacyAfter}
-          {' · '}<a class="subscribe-rss" href="/rss.xml" rel="alternate" type="application/rss+xml">RSS</a>
-        </p>
-      </form>
-      <div class="subscribe-dismiss">
-        <button type="button" class="subscribe-dismiss-link" data-action="already-subscribed">{t.alreadySubscribed}</button>
-        <span class="subscribe-dismiss-item"><span class="subscribe-dismiss-sep" aria-hidden="true">·</span><button type="button" class="subscribe-dismiss-link" data-action="not-now">{t.notNow}</button></span>
+    <div class="subscribe-pre signup-layout" data-subscribe-state="pre">
+      <div class="signup-intro">
+        <h3 class="subscribe-title"><svg class="subscribe-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{t.title}</h3>
+        <p class="subscribe-text">{t.text}</p>
+        {countLine && <p class="subscribe-text subscribe-count">{countLine}</p>}
+        {showInEnglish && <p class="subscribe-text" role="note">{t.inEnglish}</p>}
       </div>
-      {isDev && !endpoint && (
-        <p class="subscribe-dev-warning">
-          ⚠ <code>PUBLIC_NEWSLETTER_ENDPOINT</code> is not set: the form is visible
-          but submissions will no-op. See the header of <code>scripts/newsletter.gs</code>.
-        </p>
-      )}
+      <div>
+        <form
+          id={formId}
+          class="subscribe-form"
+          method="post"
+          data-endpoint={endpoint}
+        >
+          {/* Without its script the form cannot subscribe anyone. method="post"
+              keeps the browser from writing the email into the page address (a
+              form's default is GET), and this line says what is going on. */}
+          <noscript><p class="subscribe-status subscribe-noscript">{t.noScript}</p></noscript>
+          <div class="subscribe-input-group signup-fields">
+            <label class="subscribe-label" for={inputId}>{t.emailLabel}</label>
+            <input
+              id={inputId}
+              type="email"
+              enterkeyhint="send"
+              name="email"
+              required
+              autocomplete="email"
+              class="subscribe-input"
+            />
+            <button type="submit" class="btn btn--primary subscribe-button">{t.button}</button>
+          </div>
+          {/* Shown before anything is sent, so a typo can be caught. */}
+          <div class="subscribe-confirm" data-confirm hidden>
+            <p class="subscribe-confirm-text"><span id={confirmTextId}>{t.confirmPrompt}</span> <strong data-confirm-email></strong></p>
+            {/* For the yes button's description only: the address one character at
+                a time. The plain address above stays readable for braille and copy. */}
+            <span id={confirmSpelledId} data-confirm-spelled hidden></span>
+            <div class="subscribe-confirm-actions">
+              <button type="button" class="btn btn--primary subscribe-button" data-confirm-yes aria-describedby={`${confirmTextId} ${confirmSpelledId}`} data-attr="subscribe-full-confirm-yes">{t.confirmYes}</button>
+              <button type="button" class="subscribe-confirm-change" data-confirm-change data-attr="subscribe-full-confirm-change">{t.confirmChange}</button>
+            </div>
+          </div>
+          <p id={statusId} class="subscribe-status" role="status" aria-live="polite"></p>
+          <p class="subscribe-privacy">
+            {t.privacyBefore}<a href={privacyHref}>{t.privacyLink}</a>{t.privacyAfter}
+            {' · '}<a class="subscribe-rss" href="/rss.xml" rel="alternate" type="application/rss+xml">RSS</a>
+          </p>
+        </form>
+        <div class="subscribe-dismiss">
+          <button type="button" class="subscribe-dismiss-link" data-action="already-subscribed">{t.alreadySubscribed}</button>
+          <span class="subscribe-dismiss-item"><span class="subscribe-dismiss-sep" aria-hidden="true">·</span><button type="button" class="subscribe-dismiss-link" data-action="not-now">{t.notNow}</button></span>
+        </div>
+      </div>
     </div>
 
     {/* Post-submit: success card. Swapped in by JS on successful POST. */}
@@ -535,11 +522,9 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
 </script>
 
 <style>
-  .subscribe-form { max-width: 420px; margin: 0 auto; }
   /* The field's name stays on screen once something is typed and the
      placeholder is gone (#840). Its own line in every layout. */
   .subscribe-label {
-    flex: 1 0 100%;
     margin: 0;
     text-align: start;
     font-size: var(--text-small);
@@ -547,28 +532,13 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     line-height: var(--leading-snug);
   }
   .subscribe--full .subscribe-label { color: var(--color-text-primary); }
-  .subscribe-input-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
-  }
   .subscribe-input {
-    flex: 1;
-    min-width: 0;
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--color-control-edge);
     border-radius: var(--radius-md);
     font-size: var(--text-ui);
     background: var(--color-bg-white);
     color: var(--color-text-primary);
-  }
-  /* One row only while the field has room for its example: at a large text
-     size the button drops to the next line (#641). */
-  @media (min-width: 480px) {
-    .subscribe-input-group { flex-direction: row; flex-wrap: wrap; }
-    .subscribe-input { flex: 1 1 8rem; }
-    .subscribe-input-group > .subscribe-button { max-width: 100%; }
   }
   .subscribe-input:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 0; }
   /* The field is white in the light theme: the ring stands off it by 2px. */
@@ -614,7 +584,6 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe-status {
     font-size: var(--text-small);
     margin: var(--space-2) 0 0;
-    min-height: 1.2em;
   }
   .subscribe-status--success { color: var(--color-teal-text); }
   /* The message in the text colour, at full contrast on the panel's tint
@@ -640,25 +609,23 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     border: 1px solid var(--color-link-edge);
     border-radius: var(--radius-lg);
     padding: var(--space-6) var(--space-5);
-    text-align: center;
+    text-align: start;
   }
   @media (width >= 640px) {
     .subscribe--full .subscribe-box { padding: var(--space-8); }
   }
   .subscribe-mark { flex-shrink: 0; }
-  .subscribe-title { display: flex; align-items: center; justify-content: center; gap: var(--space-2); font-size: var(--text-xl); color: var(--color-deep-blue); margin-bottom: var(--space-2); font-weight: 700; }
+  .subscribe-title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xl); color: var(--color-deep-blue); margin-bottom: var(--space-2); font-weight: 700; }
   .subscribe-text,
   .subscribe-success-body,
   .subscribe-success-hint,
   .subscribe-dismissed-text {
-    max-inline-size: var(--measure);
-    margin-inline: auto;
     font-size: var(--text-base);
     line-height: 1.6;
     text-align: start;
     color: var(--color-text-secondary);
   }
-  .subscribe-text { margin-block: 0 var(--space-5); }
+  .subscribe-text { margin-block: 0 var(--space-3); }
 
   .subscribe-privacy {
     font-size: var(--text-caption);
@@ -685,7 +652,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   /* Replaces the form entirely so the user can't miss that the next
      step is in their inbox. Mirrors the visual weight of the form so
      layout doesn't jump. */
-  .subscribe-post { text-align: center; }
+  .subscribe-post { text-align: start; }
   .subscribe-post:focus-visible { outline: 2px solid var(--color-deep-blue); outline-offset: 4px; }
 
   .subscribe-pre[hidden],
@@ -697,7 +664,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
   .subscribe-success-icon {
     width: 56px;
     height: 56px;
-    margin: 0 auto var(--space-3);
+    margin: 0 0 var(--space-3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -741,10 +708,10 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
 
   /* --- Dismiss links (below the form) ---------------------------------- */
   .subscribe-dismiss {
-    margin-top: var(--space-3);
+    margin-top: 0;
     font-size: var(--text-caption);
     color: var(--color-text-muted);
-    text-align: center;
+    text-align: start;
   }
   .subscribe-dismiss-link {
     background: none;
@@ -774,7 +741,7 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
 
   /* --- Dismissed state (shown after user dismisses) -------------------- */
   .subscribe-dismissed {
-    text-align: center;
+    text-align: start;
     padding: var(--space-4) 0;
   }
   .subscribe-dismissed-text { margin-block: 0 var(--space-1); }
@@ -796,26 +763,8 @@ const confirmTextId = `subscribe-confirm-text-${variant}`;
     outline-offset: 2px;
   }
 
-  /* --- Dev warning (unconfigured endpoint, dev server only) -------- */
-  .subscribe-dev-warning {
-    margin: var(--space-3) 0 0;
-    padding: var(--space-2) var(--space-3);
-    background: var(--color-warning-bg);
-    border: 1px solid var(--color-warning-border);
-    border-radius: var(--radius-sm);
-    color: var(--color-warning-text);
-    font-size: var(--text-caption);
-    line-height: var(--leading-snug);
-    text-align: left;
-  }
-  .subscribe-dev-warning code {
-    background: rgba(0, 0, 0, 0.06);
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 0.85em;
-  }
   /* On a phone the envelope sits above a title that wraps, not alone beside it. */
-  @media (width < 640px) {
-    .subscribe-title { flex-direction: column; }
+  @container signup (width < 22rem) {
+    .subscribe-title { flex-direction: column; align-items: start; }
   }
 </style>

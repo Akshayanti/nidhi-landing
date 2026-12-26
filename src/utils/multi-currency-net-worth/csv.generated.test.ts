@@ -9,7 +9,7 @@
  */
 import { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { inDevanagari, property } from '../../../test/generated.ts';
 import { CODES, entries, written, type Entry } from './generated/arbitraries.ts';

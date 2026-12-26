@@ -56,7 +56,12 @@ class El {
     return null;
   }
   /** A click as a pointer makes it: handlers run, focus is not moved (Safari does not focus a clicked button). */
-  click() { const e = { target: this, preventDefault: () => { this.prevented += 1; } }; (this.handlers.click ?? []).forEach((fn) => fn(e)); this.doc.fire('click', e); }
+  click() {
+    let stopped = false;
+    const e = { target: this, preventDefault: () => { this.prevented += 1; }, stopPropagation: () => { stopped = true; } };
+    (this.handlers.click ?? []).forEach((fn) => fn(e));
+    if (!stopped) this.doc.fire('click', e);
+  }
 }
 
 interface Options {
@@ -78,6 +83,7 @@ function page(saved: string | null, opts: Options = {}) {
   const footer = new El('FOOTER').add(settings);
   const decline = new El('BUTTON', 'cookie-decline');
   const accept = new El('BUTTON', 'cookie-accept');
+  const current = Object.assign(new El('P', 'cookie-current'), { dataset: { yes: 'Yes', no: 'No' }, textContent: '' });
   const link = new El('A', 'privacy');
   const sheet = new El('SECTION', 'cookie-sheet').add(decline, accept, link);
   sheet.hidden = true;
@@ -99,7 +105,7 @@ function page(saved: string | null, opts: Options = {}) {
       classList: { add: (c: string) => rootClasses.add(c), remove: (c: string) => rootClasses.delete(c) },
       style: { setProperty: (k: string, v: string) => rootProps.set(k, v), removeProperty: (k: string) => rootProps.delete(k) },
     },
-    getElementById: (id: string) => [sheet, skip, accept, decline, ...(opts.main === false ? [] : [main])].find((e) => e.id === id) ?? null,
+    getElementById: (id: string) => [sheet, skip, accept, decline, current, ...(opts.main === false ? [] : [main])].find((e) => e.id === id) ?? null,
     querySelector: (sel: string) => (sel === '.site-header' ? header : null),
     addEventListener: (type: string, fn: Listener) => { (docHandlers[type] ??= []).push(fn); },
     removeEventListener: (type: string, fn: Listener) => { docHandlers[type] = (docHandlers[type] ?? []).filter((f) => f !== fn); },
@@ -127,6 +133,7 @@ function page(saved: string | null, opts: Options = {}) {
   };
   runClassicScript(SOURCE, { window, document, requestAnimationFrame, ...(opts.resizeObserver === false ? {} : { ResizeObserver }) });
   return {
+    current,
     listenerOptions,
     frameRequests: () => frameRequests,
     paint: () => frames.splice(0).forEach((fn) => fn()),
@@ -155,6 +162,18 @@ describe('consentPrompt.js', () => {
     const accept = COMPONENT.indexOf('id="cookie-accept"');
     const link = COMPONENT.indexOf('data-attr="cookie-privacy-link"');
     assert.ok(decline > 0 && decline < accept && accept < link);
+  });
+
+  it('excludes both answers from click tracking, including the click granting consent', () => {
+    for (const button of ['accept', 'decline'] as const) {
+      const markup = COMPONENT.split('\n').find(line => line.includes(`id="cookie-${button}"`))!;
+      assert.match(markup, /\bph-no-capture\b/);
+      assert.doesNotMatch(markup, /data-attr/);
+      const p = page(null);
+      p.document.addEventListener('click', () => assert.fail('answer reached a document listener'));
+      p[button].click();
+      assert.ok(!p.open());
+    }
   });
 
   it('has its "Cookie choices" link right after every "Skip to content"', () => {
@@ -327,6 +346,20 @@ describe('consentPrompt.js', () => {
     p.decline.click();
     assert.ok(!p.open());
     assert.deepEqual(p.calls, ['save declined', 'apply']);
+  });
+
+  it('keeps the open sheet and button descriptions current without moving focus', () => {
+    const p = page('accepted');
+    p.settings.click();
+    p.accept.focus();
+    assert.equal(p.current.textContent, 'Yes');
+    p.window.nidhiConsent.read = () => 'declined';
+    p.window.nidhiConsent.refreshPrompt();
+    assert.equal(p.current.textContent, 'No');
+    assert.ok(p.document.activeElement === p.accept);
+    p.window.nidhiConsent.read = () => null;
+    p.window.nidhiConsent.refreshPrompt();
+    assert.ok(p.current.hidden);
   });
 
   it('reopens from "Cookie settings", and only from there, with focus on "No" and back on close', () => {

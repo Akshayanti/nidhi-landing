@@ -270,9 +270,12 @@ const rows = [...alternates].sort((a, b) => LOCALE_META[a].tag.localeCompare(LOC
     inset-inline-end: 0;
     z-index: var(--z-dropdown);
     min-width: 220px;
+    max-width: calc(100vw - 2 * var(--layout-gutter));
+    max-height: min(65dvh, 100dvh - var(--site-header-block-size) - 16px);
     margin: 8px 0 0;
     padding: var(--space-1) 0;
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     list-style: none;
     background: var(--color-bg-white);
     border: 1px solid var(--color-border);
@@ -380,11 +383,23 @@ const rows = [...alternates].sort((a, b) => LOCALE_META[a].tag.localeCompare(LOC
     white-space: nowrap;
   }
 
+  /* At large text sizes, give each language name the full line under its
+     code. Both lists keep the current-language check beside the code. */
+  @media (width < 10em) {
+    .lang-picker__list { width: calc(100vw - 2 * var(--layout-gutter)); }
+    .lang-picker__row, .lang-picker__sheetRow {
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .lang-picker__tag + span { grid-column: 1 / -1; }
+  }
+
   /* Phones: the globe stays in the header, the name gives way to the tag. The
      popup hangs off `.nav-right`
      instead of the pill, so that a 220px list anchored to its inline end still
      lands on a 320px screen rather than off the left of it. */
-  @media (width < 640px) {
+  @media (width < 640px) or (width < 12em) {
     /* `:global`, because `.nav-right` is Header.astro's element and this
        stylesheet's selectors would otherwise carry a scope attribute it does
        not have. Nothing else in that row is absolutely positioned at this

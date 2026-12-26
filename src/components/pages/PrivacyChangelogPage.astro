@@ -96,7 +96,7 @@ const webPageSchema = {
   robots="index,follow"
 >
   <section class="plog">
-    <div class="plog-container">
+    <div class="info-page plog-container">
       <nav class="crumbs plog-crumbs" aria-label={a11y.breadcrumb}>
         <ol>
           <li><a href={localizedPath(locale, '/')}>{privacy.schema.breadcrumbHome}</a></li>
@@ -188,15 +188,10 @@ const webPageSchema = {
 
 <style>
   .plog {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-10) var(--space-4);
+    padding: var(--space-10) var(--page-inset);
   }
 
   .plog-container {
-    /* Text only: the column is the measure. */
-    max-inline-size: var(--measure);
-    width: 100%;
     /* Event names and paths (free_multi_currency_net_worth_shared_view_opened)
        have no break points; let them wrap so a phone never scrolls sideways. */
     overflow-wrap: anywhere;
@@ -431,6 +426,6 @@ const webPageSchema = {
   }
 
   @media (width < 640px) {
-    .plog { padding: var(--space-6) var(--space-4); }
+    .plog { padding: var(--space-6) var(--page-inset); }
   }
 </style>

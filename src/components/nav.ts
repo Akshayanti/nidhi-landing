@@ -5,8 +5,7 @@
  * The same link carried two wordings that drifted apart, and adding one meant
  * editing four places. Both surfaces now render from here.
  *
- * The labels are not here: they live in the string catalogs, keyed by the same
- * `key`. See `navLabel`.
+ * `navLabel` reads the catalogs, including the finder page's own heading.
  */
 import { localizedPath, type Dict, type Locale } from '../i18n';
 import { MONTE_CARLO_URL } from '../utils/monte-carlo/url.ts';
@@ -17,7 +16,7 @@ import { INFLATION_URL } from '../utils/inflation/history.ts';
  * Every destination the header links to. Derived from the catalog, so a link
  * whose label nobody wrote does not type-check.
  */
-export type NavItemKey = keyof Dict['nav']['items'];
+export type NavItemKey = keyof Dict['nav']['items'] | 'lessonPicker';
 
 export interface NavLink {
   key: NavItemKey;
@@ -67,19 +66,9 @@ export interface NavGroup {
   entries: NavEntry[];
 }
 
-/** The phone sheet's groups, in the order it shows them. */
+/** The shared group order. Only groups with buttons are desktop dropdowns. */
 export function navGroups(): NavGroup[] {
   return [
-    {
-      key: 'learn',
-      button: { key: 'learn', attr: 'nav-learn', activePath: '/blog' },
-      entries: [
-        { key: 'blog', href: '/blog/', attr: 'blog' },
-        { key: 'blogTopics', href: '/blog/tag/', attr: 'blog-topics', activePrefix: '/blog/tag' },
-        { key: 'glossary', href: '/blog/glossary/', attr: 'blog-glossary', activePrefix: '/blog/glossary' },
-        { key: 'learnEditorial', href: '/editorial-policy/', attr: 'learn-editorial', dividerBefore: true },
-      ],
-    },
     {
       key: 'tools',
       button: { key: 'tools', attr: 'nav-free-tools', activePath: '/free' },
@@ -93,10 +82,20 @@ export function navGroups(): NavGroup[] {
       ],
     },
     {
+      key: 'learn',
+      button: { key: 'learn', attr: 'nav-learn', activePath: '/blog' },
+      entries: [
+        { key: 'blog', href: '/blog/', attr: 'blog' },
+        { key: 'lessonPicker', href: '/blog/find/', attr: 'lesson-picker' },
+        { key: 'blogTopics', href: '/blog/tag/', attr: 'blog-topics', activePrefix: '/blog/tag' },
+        { key: 'glossary', href: '/blog/glossary/', attr: 'blog-glossary', activePrefix: '/blog/glossary' },
+        { key: 'learnEditorial', href: '/editorial-policy/', attr: 'learn-editorial', dividerBefore: true },
+      ],
+    },
+    {
       key: 'about',
       entries: [
         { key: 'about', href: '/about/', attr: 'about' },
-        { key: 'beliefs', href: '/beliefs/', attr: 'beliefs' },
         { key: 'editorialPolicy', href: '/editorial-policy/', attr: 'editorial-policy' },
         { key: 'changes', href: '/changes/', attr: 'changes' },
         {
@@ -122,15 +121,10 @@ export function navGroups(): NavGroup[] {
 /** Which surface a label is being read for. */
 export type NavSurface = 'sheet' | 'menu';
 
-/**
- * The desktop nav shows these two dropdowns, in this order. It is not the
- * sheet's order, which is why the order is stated rather than taken from
- * `navGroups`.
- */
-export const DESKTOP_DROPDOWNS = ['tools', 'learn'] as const;
-
 /** The label for an entry: the sheet's wording, or the dropdown's own. */
 export function navLabel(strings: Dict, key: NavItemKey, surface: NavSurface = 'sheet'): string {
+  // Use the page title in both menus. The click label stays stable.
+  if (key === 'lessonPicker') return strings.lessonFinder.h1;
   if (surface === 'menu') {
     const menu: Partial<Record<NavItemKey, string>> = strings.nav.menu;
     const override = menu[key];

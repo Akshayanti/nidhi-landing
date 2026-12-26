@@ -45,18 +45,18 @@ function diff(what: string, actual: string[], expected: string[]): string {
 // -----------------------------------------------------------------------------
 
 const EXPECTED_LABEL_PREFIXES = [
-  'blog-card-', 'blog-level-', 'free-inflation-tab-', 'home-cta-', 'home-sit-', 'home-start-', 'lang-switch-',
+  'blog-card-', 'blog-level-', 'free-inflation-tab-', 'lang-switch-',
   'lc-tab-', 'level-page-covered-', 'lp-mark-level-read-', 'lp-mark-level-unread-', 'nav-', 'nav-menu-', 'post-tool-',
   'related-', 'tag-hub-', 'topic-level-',
 ];
 
 const EXPECTED_LABELS: string[] = [
-  'about', 'about-cta-email', 'about-cta-instagram', 'beliefs', 'beliefs-cta-email', 'beliefs-cta-instagram', 'blog',
+  'about', 'about-cta-email', 'about-cta-instagram', 'blog',
   'blog-glossary', 'blog-index-any-country', 'blog-index-browse-topics', 'blog-index-glossary',
   'blog-index-inclusive-hub', 'blog-lesson-finder', 'blog-search-result', 'blog-search-show-all',
   'blog-start-continue', 'blog-start-first-lesson', 'blog-start-inclusive', 'blog-topics', 'changes', 'contact',
-  'cookie-accept', 'cookie-decline', 'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
-  'footer-accessibility', 'footer-all-tools', 'footer-beliefs', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
+  'cookie-privacy-link', 'editorial-policy', 'email', 'finder-browse-all', 'footer-about',
+  'footer-accessibility', 'footer-all-tools', 'footer-beta', 'footer-blog', 'footer-blog-glossary', 'footer-blog-topics',
   'footer-changes', 'footer-cookie-settings', 'footer-editorial-policy', 'footer-email',
   'footer-inflation-calculator', 'footer-instagram', 'footer-invest-or-pay-off', 'footer-loan-comparison',
   'footer-monte-carlo-simulator', 'footer-multi-currency-net-worth', 'footer-privacy', 'footer-volunteers',
@@ -66,11 +66,10 @@ const EXPECTED_LABELS: string[] = [
   'free-inflation-use-average', 'free-invest-or-pay-off-chart', 'free-invest-or-pay-off-export-pdf',
   'free-invest-or-pay-off-export-xlsx', 'free-invest-or-pay-off-lesson-link', 'free-invest-or-pay-off-share',
   'free-monte-carlo-export-pdf', 'free-monte-carlo-export-xlsx', 'free-monte-carlo-net-worth-link',
-  'free-monte-carlo-reset', 'free-monte-carlo-reset-undo', 'free-monte-carlo-share', 'home-cta-about', 'home-cta-beliefs', 'home-cta-blog',
-  'home-editorial-policy', 'home-help-volunteer', 'home-hero-find', 'home-hero-lesson-1', 'home-hero-planner', 'home-inclusive-finances',
-  'home-lesson-finder', 'home-lessons-head', 'home-planner-head', 'home-privacy', 'home-tools-head',
-  'home-tools-privacy', 'home-volunteers', 'instagram', 'lc-export-pdf', 'lc-export-xlsx', 'lc-reset', 'lc-reset-undo',
-  'lc-share-copy', 'lc-vendor-add', 'lc-vendor-remove', 'lc-vendor-undo', 'learn-editorial', 'lesson-copy-link', 'lesson-save-pdf',
+  'free-monte-carlo-reset', 'free-monte-carlo-reset-undo', 'free-monte-carlo-share', 'home-cta-about',
+  'home-editorial-policy', 'home-hero-lessons', 'home-hero-planner', 'home-hero-tools',
+  'home-planner-head', 'home-privacy', 'instagram', 'lc-export-pdf', 'lc-export-xlsx', 'lc-reset', 'lc-reset-undo',
+  'lc-share-copy', 'lc-vendor-add', 'lc-vendor-remove', 'lc-vendor-undo', 'learn-editorial', 'lesson-copy-link', 'lesson-picker', 'lesson-save-pdf',
   'lesson-share-email', 'lesson-share-native', 'lesson-share-whatsapp', 'level-page-all', 'level-page-any-country',
   'level-page-crumb', 'level-page-inclusive', 'level-page-next', 'level-page-prev', 'mcnw-asset-add',
   'mcnw-asset-remove', 'mcnw-asset-undo', 'mcnw-csv-download', 'mcnw-csv-overwrite-cancel', 'mcnw-csv-overwrite-confirm',
@@ -226,8 +225,6 @@ const EXPECTED_REQUESTS = [
 // PostHog methods the code calls, other than `capture` (see EXPECTED_EVENTS).
 const EXPECTED_POSTHOG_CALLS = [
   'components/Analytics.astro: init',
-  // Heatmaps are paused while a page shows what a click position could give away.
-  'components/InvestOrPayOff.tsx: set_config',
   // The subscriber's distinct id: a hash of the address, as the notice describes.
   'components/SubscribeSection.astro: identify',
   // The cookie banner's answer, applied to a running PostHog.
@@ -271,7 +268,7 @@ const EXPECTED_DYNAMIC_STORAGE = [
 const NOTICE_PAGE = /^(components\/pages\/PrivacyPage\.astro|utils\/privacyChangelogEntries\.ts)$/;
 const EXPECTED_MENTIONS = [
   'components/Analytics.astro: .src= x1',
-  'components/Analytics.astro: capture x5',
+  'components/Analytics.astro: capture x4',
   'components/Analytics.astro: cookie x1',
   'components/Analytics.astro: createElement x1',
   'components/Analytics.astro: getItem x1',
@@ -283,7 +280,8 @@ const EXPECTED_MENTIONS = [
   'components/BaseHead.astro: getItem x1',
   'components/BaseHead.astro: localStorage x1',
   'components/BaseHead.astro: setAttribute x1',
-  'components/CookieConsent.astro: cookie x56',
+  'components/CookieConsent.astro: capture x2',
+  'components/CookieConsent.astro: cookie x54',
   'components/Footer.astro: cookie x6',
   'components/Header.astro: setAttribute x4',
   'components/InflationCalculator.tsx: capture x1',
@@ -292,12 +290,11 @@ const EXPECTED_MENTIONS = [
   'components/InflationCalculator.tsx: navigator x2',
   'components/InflationCalculator.tsx: posthog x1',
   'components/InflationCalculator.tsx: track x10',
-  'components/InvestOrPayOff.tsx: capture x4',
-  'components/InvestOrPayOff.tsx: cookie x1',
+  'components/InvestOrPayOff.tsx: capture x2',
   'components/InvestOrPayOff.tsx: fetch x1',
   'components/InvestOrPayOff.tsx: location x6',
   'components/InvestOrPayOff.tsx: navigator x2',
-  'components/InvestOrPayOff.tsx: posthog x4',
+  'components/InvestOrPayOff.tsx: posthog x1',
   'components/InvestOrPayOff.tsx: track x9',
   'components/LearnHome.astro: getItem x2',
   'components/LearnHome.astro: localStorage x2',
@@ -348,8 +345,6 @@ const EXPECTED_MENTIONS = [
   'components/pages/ChangesPage.astro: location x1',
   'components/pages/GlossaryPage.astro: capture x1',
   'components/pages/GlossaryPage.astro: location x1',
-  'components/pages/HomePage.astro: getItem x1',
-  'components/pages/HomePage.astro: localStorage x1',
   'components/pages/HowToHubPage.astro: capture x1',
   'components/pages/HowToHubPage.astro: createElement x4',
   'components/pages/HowToHubPage.astro: setAttribute x1',
@@ -359,7 +354,7 @@ const EXPECTED_MENTIONS = [
   // The lesson finder: "capture" is the ph-no-capture mark
   // that keeps them out of click data, "submit" their own forms, which send
   // nothing. The finder reads reading progress for its "read" ticks.
-  'components/pages/LessonFinderPage.astro: capture x3',
+  'components/pages/LessonFinderPage.astro: capture x2',
   'components/pages/LessonFinderPage.astro: getItem x1',
   'components/pages/LessonFinderPage.astro: localStorage x1',
   'components/pages/LessonFinderPage.astro: setAttribute x1',
@@ -413,9 +408,9 @@ const EXPECTED_MENTIONS = [
   'utils/shared/consentPrompt.js: setAttribute x1',
   'utils/shared/consentRuntime.js: cookie x19',
   'utils/shared/consentRuntime.js: getItem x6',
-  'utils/shared/consentRuntime.js: localStorage x5',
+  'utils/shared/consentRuntime.js: localStorage x6',
   'utils/shared/consentRuntime.js: location x2',
-  'utils/shared/consentRuntime.js: posthog x2',
+  'utils/shared/consentRuntime.js: posthog x1',
   'utils/shared/consentRuntime.js: removeItem x3',
   'utils/shared/consentRuntime.js: sessionStorage x1',
   'utils/shared/consentRuntime.js: setItem x2',
@@ -455,9 +450,9 @@ const EXPECTED_MENTIONS = [
 // quiet the test.
 const WHOLE_FILES = ['components/Analytics.astro', 'types/posthog.d.ts', 'utils/shared/consentRuntime.js'];
 const EXPECTED_WHOLE_FILES = [
-  'components/Analytics.astro: sha256 5843462b9eec0f40',
+  'components/Analytics.astro: sha256 dffebf73a0f1976a',
   'types/posthog.d.ts: sha256 417cc4ae99ea46fe',
-  'utils/shared/consentRuntime.js: sha256 534647616d28d7e3',
+  'utils/shared/consentRuntime.js: sha256 a719746093e79872',
 ];
 
 describe('privacy surface: click labels', () => {

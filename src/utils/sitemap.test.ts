@@ -160,6 +160,13 @@ describe('sitemapFilter', () => {
     }
   });
 
+  it('lists About in each language and leaves out its old beliefs redirect', () => {
+    for (const prefix of ['', '/hi', '/es', '/cs', '/mr']) {
+      assert.equal(listed(`${prefix}/about/`), true);
+      assert.equal(listed(`${prefix}/beliefs/`), false);
+    }
+  });
+
   it('keeps the newsletter pages and the studio out, in every edition, by first segment only', () => {
     for (const first of ['confirm', 'subscription-confirmed', 'subscription-invalid', 'unsubscribe', 'unsubscribed', 'studio']) {
       assert.equal(listed(`/${first}/`), false, first);
@@ -207,6 +214,24 @@ describe('lastmodFor', () => {
   it('dates the tag hub by its sources when no lesson has a tag', () => {
     const bare = { ...inputs, content: contentMapsFrom([], NOW) };
     assert.equal(lastmodFor('/blog/tag/', bare), `git:${staticPageSources('en', 'blog/tag')!.join(',')}`);
+  });
+
+  it('dates each lesson finder from its local copy and published recommendations', () => {
+    const dated = {
+      ...inputs,
+      content: { ...content, blog: new Map([['what-is-net-worth', '2026-03-01'], ['unlisted', '2026-06-01']]) },
+      guides: { ...guides, guide: new Map([['how-do-i-work-out-my-net-worth', '2026-04-01']]) },
+      lastmodOf: () => '2026-01-01',
+    };
+    for (const locale of LOCALES) {
+      const path = locale === 'en' ? '/blog/find/' : `/${locale}/blog/find/`;
+      assert.ok(sitemapFilter(url(path), content, guides));
+      assert.ok(staticPageSources(locale, 'blog/find')!.includes(`src/i18n/strings/${locale}.ts`));
+      assert.equal(lastmodFor(path, dated), '2026-04-01');
+      assert.equal(lastmodFor(path, { ...dated, lastmodOf: () => '2026-05-01' }), '2026-05-01');
+    }
+    dated.guides.guide.clear();
+    assert.equal(lastmodFor('/blog/find/', dated), '2026-03-01');
   });
 
   it('dates the How-to hub and each guide from the guides', () => {

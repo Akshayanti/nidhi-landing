@@ -9,7 +9,7 @@
  */
 import { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { PAGE_NUMBER_LOCALES, amount, pageSpelling, property, spell } from '../../../test/generated.ts';
 import { canonicalNumber } from '../shared/parseLocaleNumber.ts';

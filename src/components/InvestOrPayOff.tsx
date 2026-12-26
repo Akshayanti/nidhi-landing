@@ -165,22 +165,6 @@ export default function InvestOrPayOff({
   const id = (k: string) => `${uid}-${k}`;
   const countryByCode = useMemo(() => new Map(countries.map((c) => [c.code, c])), [countries]);
 
-  // Click data, recorded only with cookie consent, must not say which return
-  // setting or comparison date was picked, or that a figure was typed
-  // (council, Oct 30, 2026). So the form is marked ph-no-capture, its choices
-  // carry no click labels, and heatmaps, which record where a click lands and
-  // ignore ph-no-capture, are paused on this page, as the lesson finder
-  // does. The page sets the same flag in its head, so analytics
-  // never starts heatmaps here; this covers a page that was already running.
-  useEffect(() => {
-    window.nidhiHeatmapsPaused = true;
-    // PostHog is called where it stands, never kept in a variable
-    // (src/utils/privacySurface.test.ts).
-    if (window.posthog?.__loaded && typeof window.posthog.set_config === 'function') {
-      window.posthog.set_config?.({ enable_heatmaps: false });
-    }
-  }, []);
-
   // Shared links carry the state after the #. ToolStateGuard, in the page
   // head, moved it out of the address bar into a window property before
   // analytics started; it is read from there, never from window.location.

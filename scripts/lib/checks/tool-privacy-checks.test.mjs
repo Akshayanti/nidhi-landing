@@ -324,6 +324,24 @@ describe('tool privacy checks: the events have to be there', () => {
     assert.deepEqual(problems.map((p) => p.split(',')[0]), ['a: no run with consent showed a $dead_click', 'b: no run with consent showed a $rageclick']);
   });
 
+  it('rejects heatmap events and points attached to other events with either answer', () => {
+    for (const consent of ['accepted', 'declined']) {
+      for (const event of [ev('$$heatmap'), ev('$heatmap'), ev('$dead_swipe'), ev('$pageview', { $heatmap_data: {} })]) {
+        says(judge([...cleanEvents(consent), event], { consent }).problems, 'heatmaps must stay off');
+      }
+    }
+  });
+
+  it('rejects performance data, replay and errors even with consent', () => {
+    for (const enabled of [true, false]) {
+      assert.deepEqual(judge([...cleanEvents(), ev('$pageview', { $web_vitals_enabled_server_side: enabled })]).problems, []);
+    }
+    for (const event of [ev('$web_vitals'), ev('$performance_event'), ev('$exception'), ev('$snapshot'),
+      ev('$pageview', { $web_vitals_LCP_value: 2 }), ev('$pageleave', { $performance_raw: {} })]) {
+      says(judge([...cleanEvents(), event]).problems, 'performance, error and replay capture must stay off');
+    }
+  });
+
   it('without consent, fails when any click event was sent', () => {
     for (const name of ['$autocapture', '$rageclick', '$dead_click', '$$heatmap']) {
       const { problems } = judge([...cleanEvents('declined'), ev(name, { $elements_chain: CHAIN })], { consent: 'declined' });

@@ -7,7 +7,7 @@
  * Every amount is drawn as a whole number of thousandths, so a test can add
  * the rows itself, exactly, without asking the tool what they come to.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { CURRENCIES } from '../../shared/money.ts';
 import type { AssetRow } from '../math.ts';

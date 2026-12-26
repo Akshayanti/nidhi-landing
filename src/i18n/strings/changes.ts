@@ -61,6 +61,147 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-25',
+    items: [
+      {
+        id: 'five-home-examples',
+        lead: {
+          en: 'Five examples on the homepage',
+          es: 'Cinco ejemplos en la página de inicio',
+          cs: 'Pět příkladů na úvodní stránce',
+          hi: 'होमपेज पर पाँच उदाहरण',
+          mr: 'पहिल्या पानावर पाच उदाहरणे',
+        },
+        text: {
+          en: 'You can use the arrows to explore three money questions, a lesson path and a loan comparison. The buttons take you straight to the planner waitlist, free calculators and lessons.',
+          es: 'Usa las flechas para explorar tres preguntas sobre dinero, un recorrido por las lecciones y una comparación de préstamos. Los botones llevan a la lista de espera del planificador, las calculadoras gratuitas y las lecciones.',
+          cs: 'Šipkami můžete procházet tři otázky o penězích, cestu lekcemi a srovnání půjček. Tlačítka vás zavedou přímo k čekací listině plánovače, bezplatným kalkulačkám a lekcím.',
+          hi: 'तीर के बटनों से पैसों से जुड़े तीन सवाल, पाठों का क्रम और लोन की तुलना देख सकते हैं। बटनों से सीधे प्लानर की वेटलिस्ट, मुफ़्त कैलकुलेटर और पाठों पर जाएँ।',
+          mr: 'बाणांच्या बटणांनी पैशांविषयीचे तीन प्रश्न, धड्यांचा क्रम आणि कर्जांची तुलना पाहता येते. बटणांमधून थेट प्लॅनरची प्रतीक्षा यादी, मोफत कॅल्क्युलेटर आणि धडे उघडता येतात.',
+        },
+      },
+      {
+        id: 'planner-invitations',
+        lead: {
+          en: 'Planner invitations',
+          es: 'Invitaciones al planificador',
+          cs: 'Pozvánky do plánovače',
+          hi: 'प्लानर के निमंत्रण',
+          mr: 'प्लॅनरची आमंत्रणे',
+        },
+        text: {
+          en: 'Everyone on the waitlist will get access to the beta in stages. The signup forms no longer show a waiting count. The beta page explains the discounted price after the free year.',
+          es: 'Todas las personas de la lista de espera tendrán acceso a la beta por etapas. Los formularios ya no muestran cuántas personas esperan. La página de la beta explica el descuento tras el año gratis.',
+          cs: 'Přístup do bety postupně získá každý na čekací listině. Formuláře už neukazují počet čekajících. Na stránce bety se dočtete o zvýhodněné ceně po roce zdarma.',
+          hi: 'वेटलिस्ट में सभी को चरणों में बीटा का ऐक्सेस मिलेगा। अब फ़ॉर्म पर इंतज़ार कर रहे लोगों की संख्या नहीं दिखती। बीटा के पन्ने पर मुफ़्त साल के बाद की छूट के बारे में पढ़ें।',
+          mr: 'प्रतीक्षा यादीतील प्रत्येकाला टप्प्याटप्प्याने बीटामध्ये प्रवेश मिळेल. फॉर्मवर आता प्रतीक्षा करणाऱ्यांची संख्या दिसत नाही. मोफत वर्षानंतरच्या सवलतीच्या दराची माहिती बीटाच्या पानावर दिली आहे.',
+        },
+      },
+      {
+        id: 'privacy-quick-version',
+        lead: {
+          en: 'Privacy at a glance',
+          es: 'Privacidad en pocas palabras',
+          cs: 'Soukromí ve zkratce',
+          hi: 'प्राइवेसी एक नज़र में',
+          mr: 'गोपनीयता थोडक्यात',
+        },
+        text: {
+          en: 'The privacy notice now opens with answers about your numbers, email, cookie choices and how to see or delete your data.',
+          es: 'El aviso de privacidad empieza con respuestas sobre tus cifras, tu correo, las cookies y cómo ver o eliminar tus datos.',
+          cs: 'Oznámení o ochraně soukromí začíná odpověďmi na otázky o vašich číslech, e-mailu, volbě cookies a přístupu k údajům nebo jejich smazání.',
+          hi: 'प्राइवेसी नोटिस की शुरुआत में आपके आँकड़ों, ईमेल और कुकी के चुनाव से जुड़े जवाब हैं। अपना डेटा देखने या मिटवाने का तरीक़ा भी बताया गया है।',
+          mr: 'गोपनीयता सूचनेच्या सुरुवातीला तुमचे आकडे, ईमेल आणि कुकी निवडींविषयीची उत्तरे आहेत. डेटा कसा पाहायचा किंवा हटवून घ्यायचा हेही सांगितले आहे.',
+        },
+      },
+      {
+        id: 'find-nidhi-pages',
+        lead: {
+          en: 'Finding your way around',
+          es: 'Cómo orientarte en el sitio',
+          cs: 'Orientace na webu',
+          hi: 'पन्ने ढूँढना आसान हुआ',
+          mr: 'पाने शोधणे सोपे झाले',
+        },
+        text: {
+          en: 'The lesson finder is in the lessons menu and topics are in alphabetical order. You can reach About and volunteering from the header. About now includes the principles behind nidhi.',
+          es: 'El buscador de lecciones está en el menú de lecciones y los temas están en orden alfabético. Desde el encabezado puedes abrir la página sobre nidhi, que incluye sus principios, o la de voluntariado.',
+          cs: 'Hledání lekcí je v nabídce lekcí a témata jsou seřazená podle abecedy. Ze záhlaví se dostanete ke spolupráci i na stránku o nidhi, kde nově najdete také zásady nidhi.',
+          hi: 'पाठों के मेन्यू में पाठ खोजक है और विषय वर्णक्रम में हैं। पन्ने के ऊपर से स्वयंसेवा और nidhi के बारे में जानकारी मिलती है। “nidhi के बारे में” पन्ने पर अब nidhi के सिद्धांत भी हैं।',
+          mr: 'धड्यांच्या मेनूमध्ये धडा शोधक आहे आणि विषय वर्णक्रमाने दिले आहेत. पानाच्या वरून स्वयंसेवा आणि nidhi विषयीची पाने उघडता येतात. nidhi विषयीच्या पानावर आता तत्त्वेही आहेत.',
+        },
+      },
+      {
+        id: 'reading-and-signup',
+        lead: {
+          en: 'Reading and signing up',
+          es: 'Lectura y registro',
+          cs: 'Čtení a přihlášení',
+          hi: 'पढ़ना और साइन अप करना',
+          mr: 'वाचन आणि नोंदणी',
+        },
+        text: {
+          en: 'Pages have larger text and more room for paragraphs and signup forms. Lesson illustrations keep their colours in dark mode.',
+          es: 'Las páginas tienen texto más grande y más espacio para párrafos y formularios. Las ilustraciones de las lecciones conservan sus colores en modo oscuro.',
+          cs: 'Stránky mají větší písmo a více místa pro odstavce i přihlašovací formuláře. Obrázky v lekcích si v tmavém režimu zachovávají barvy.',
+          hi: 'पन्नों पर अक्षर बड़े हुए हैं और पैराग्राफ़ व साइन अप फ़ॉर्म को ज़्यादा जगह मिली है। गहरी थीम में भी पाठों के चित्रों के रंग बने रहते हैं।',
+          mr: 'पानांवरील अक्षरे मोठी झाली आहेत. परिच्छेद आणि नोंदणी फॉर्मसाठी जास्त जागा आहे. गडद थीममध्येही धड्यांतील चित्रांचे रंग टिकून राहतात.',
+        },
+      },
+      {
+        id: 'newsletter-analytics',
+        lead: {
+          en: 'Newsletter analytics',
+          hi: 'न्यूज़लेटर का विश्लेषण',
+          es: 'Analítica del boletín',
+          cs: 'Analytika newsletteru',
+          mr: 'न्यूजलेटरचे विश्लेषण',
+        },
+        text: {
+          en: 'The privacy notice explains how PostHog records newsletter signups, confirmations and unsubscribes under a code made from your email address. A separate service code identifies completed batches, errors sending those batches and warnings about the daily sending limit.',
+          hi: 'गोपनीयता सूचना में बताया है कि PostHog आपके ईमेल पते से बने कोड के तहत न्यूज़लेटर के लिए साइन अप करने, सदस्यता कन्फ़र्म करने और अनसब्सक्राइब करने की घटनाएँ कैसे दर्ज करता है। एक बार में ईमेल भेजने का काम पूरा होने, उन्हें भेजने में गड़बड़ी होने और रोज़ की सीमा करीब आने की सूचनाओं के लिए सेवा का अलग कोड है।',
+          es: 'El aviso de privacidad explica cómo PostHog registra las altas, las confirmaciones y las bajas del boletín con un código creado a partir de tu correo electrónico. Un código aparte, propio del servicio, identifica los lotes enviados, los errores al enviar esos lotes y los avisos sobre el límite diario de envíos.',
+          cs: 'Oznámení o ochraně soukromí vysvětluje, jak PostHog zaznamenává přihlášení k odběru newsletteru, potvrzení a odhlášení pod kódem vytvořeným z vaší e-mailové adresy. Dokončení hromadné rozesílky, chyby při této rozesílce a upozornění na denní limit se zaznamenávají pod samostatným kódem služby.',
+          mr: 'तुमच्या ईमेल पत्त्यापासून तयार केलेल्या कोडखाली PostHog न्यूजलेटरसाठी नोंदणी, सदस्यत्वाची पुष्टी आणि सदस्यत्व रद्द करण्याची नोंद कशी करते हे गोपनीयता सूचनेत स्पष्ट केले आहे. ईमेलचा संच पाठवण्याचे काम पूर्ण झाल्याची नोंद, तो संच पाठवताना आलेल्या त्रुटी आणि रोजच्या मर्यादेबद्दलच्या सूचना यांसाठी सेवेचा स्वतंत्र कोड वापरला जातो.',
+        },
+      },
+      {
+        id: 'heatmaps-off',
+        lead: {
+          en: 'Heatmaps turned off',
+          hi: 'हीटमैप बंद',
+          es: 'Mapas de calor desactivados',
+          cs: 'Vypnuté teplotní mapy',
+          mr: 'हीटमॅप बंद',
+        },
+        text: {
+          en: 'I’ve turned off heatmaps across the site. If you choose “Yes”, the site can still record clicks, including clicks on things that don’t respond.',
+          hi: 'मैंने पूरी साइट पर हीटमैप बंद कर दिए हैं। अगर आप “हाँ” चुनते हैं, तो साइट अब भी क्लिक दर्ज कर सकती है, उन चीज़ों पर भी जिन पर क्लिक करने से कुछ नहीं होता।',
+          es: 'He desactivado los mapas de calor en todo el sitio. Si eliges «Sí», el sitio puede seguir registrando clics, incluso en elementos que no responden.',
+          cs: 'Na celém webu jsou teplotní mapy vypnuté. Když zvolíte „Ano“, web může dál zaznamenávat kliknutí, i když na ně stránka nereaguje.',
+          mr: 'मी संपूर्ण साइटवर हीटमॅप बंद केले आहेत. तुम्ही “होय” निवडल्यास साइट अजूनही क्लिकची नोंद करू शकते. यात प्रतिसाद न देणाऱ्या गोष्टींवरील क्लिकही येतात.',
+        },
+      },
+      {
+        id: 'cookie-choice-tabs',
+        lead: {
+          en: 'Cookie settings across tabs',
+          hi: 'सभी टैब में कुकी सेटिंग',
+          es: 'Configuración de cookies en todas las pestañas',
+          cs: 'Nastavení cookies na všech kartách',
+          mr: 'सर्व टॅबमधील कुकी सेटिंग्ज',
+        },
+        text: {
+          en: 'If you switch from “Yes” to “No”, click recording stops in other open tabs of this site too. You don’t need to refresh them.',
+          hi: '“हाँ” से “नहीं” पर बदलने से इस साइट के दूसरे खुले टैब में भी क्लिक रिकॉर्ड होना बंद हो जाता है। उन्हें रीफ़्रेश करने की ज़रूरत नहीं है।',
+          es: 'Si cambias de «Sí» a «No», también se dejan de registrar los clics en las demás pestañas abiertas de este sitio. No tienes que recargarlas.',
+          cs: 'Když změníte „Ano“ na „Ne“, kliknutí se přestanou zaznamenávat i na ostatních otevřených kartách tohoto webu. Nemusíte je obnovovat.',
+          mr: '“होय” ऐवजी “नाही” निवडल्यावर या साइटच्या इतर उघड्या टॅबमध्येही क्लिकची नोंद थांबते. ते पुन्हा लोड करावे लागत नाहीत.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     items: [
       {
@@ -2581,7 +2722,7 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'planner-beta-page',
         text: {
-          en: "A new page explains the planner beta: it's free and planned to open in January 2027. Beta testers get the paid features free for 12 months after launch, then a founding price, billed yearly, locked for as long as they stay subscribed. The site menu and the planner section on the home page link to it, and so does the waitlist box, which now also sits at the end of every lesson. On tablets, Free tools and Learn have moved into the menu.",
+          en: "A new page explains the planner beta: it's free and planned to open in January 2027. Beta testers get the paid features free for 12 months after launch, then a discounted price, billed yearly, locked for as long as they stay subscribed. The site menu and the planner section on the home page link to it, and so does the waitlist box, which now also sits at the end of every lesson. On tablets, Free tools and Learn have moved into the menu.",
           es: "Una página nueva explica la beta del planificador: es gratuita y está previsto que se abra en enero de 2027. Quienes la prueben reciben las funciones de pago gratis durante 12 meses tras el lanzamiento y, después, un precio de fundador, con facturación anual, fijo mientras mantengan la suscripción. El menú del sitio y la sección del planificador en la página de inicio enlazan a ella, igual que el recuadro de la lista de espera, que ahora aparece también al final de cada lección. En tabletas, Herramientas gratuitas y Aprende han pasado al menú.",
           cs: "Nová stránka vysvětluje betu plánovače: je zdarma a otevřít se má v lednu 2027. Kdo se do ní zapojí, má placené funkce 12 měsíců po spuštění zdarma a potom zakladatelskou cenu s ročním účtováním, pevnou po celou dobu, kdy předplatné trvá. Odkazují na ni nabídka webu, sekce o plánovači na úvodní stránce i rámeček s čekací listinou, který je teď i na konci každé lekce. Na tabletech se Nástroje zdarma a Lekce přesunuly do nabídky.",
           mr: "एक नवीन पान प्लॅनर बीटाबद्दल सांगते: तो मोफत आहे आणि जानेवारी 2027 मध्ये तो सुरू करण्याचे नियोजन आहे. बीटा टेस्टर्सना लाँचनंतर 12 महिने पेड फीचर्स मोफत मिळतील, त्यानंतर सुरुवातीच्या सदस्यांची किंमत, वार्षिक बिलिंगवर, सदस्यत्व चालू असेपर्यंत निश्चित. साइटच्या मेनूमधून, मुख्यपृष्ठावरील प्लॅनरच्या भागातून आणि प्रतीक्षा यादीच्या चौकटीतून त्याची लिंक आहे, आणि ही चौकट आता प्रत्येक धड्याच्या शेवटीही आहे. टॅबलेटवर मोफत साधने आणि शिका आता मेनूमध्ये आहेत.",
