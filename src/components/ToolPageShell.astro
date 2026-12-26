@@ -199,6 +199,9 @@ const { locale, breadcrumb, title, lead, useCases, faq, related } = Astro.props;
 }
 .toolp-uses > .toolp-usesHeading::after {
   position: static;
+  /* At 320px with enlarged text, keep the chevron and its margins within
+     42px so the longest Marathi word still fits beside it. */
+  font-size: min(1.5rem, 28px);
   /* A square rotating through 45 degrees needs an extra 0.21em per side. */
   flex: 0 0 1em;
   block-size: 1em;
