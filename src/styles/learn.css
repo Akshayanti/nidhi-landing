@@ -1631,6 +1631,9 @@
     align-items: stretch;
   }
 
+  /* Let the chevron wrap instead of squeezing the disclosure label. */
+  .lp-pathContainer:not(.lp-levelPage) .lp-covers summary { flex-wrap: wrap; }
+
   .lp-levelPage .lp-nodeCard {
     grid-template-areas:
       'badge badge badge'
