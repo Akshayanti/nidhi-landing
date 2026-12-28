@@ -10,7 +10,7 @@ Every guideline against every content page (113 x 17 kinds), Dec 17, 2026. Findi
 - **Text on tinted shapes inside lesson figures** fails in dark (2.5:1) in geographic-arbitrage, scams, tax-loss-harvesting, windfall; real-returns 4:1. Cause: `.fig-tick`, `.fig-sublabel`, `.fig-quote-small` (muted text) on `fig-fill-*` rects with `opacity` 0.4 to 0.6. A page-level contrast probe skips SVG: blend the rects under each label.
 - **Charts are cut on paper and in "Save as PDF"**: `min-width` on `.prose figure svg` (global.css, #813) is 709 px and up, the printed page is 688 px, and the scroller clips. Always look at a printed lesson with a chart.
 - **Correction notes stand above the h1** and touch it (0 px). With 3 or 4 of them the title leaves a phone's first screen.
-- **A lesson is stored as read when it opens** (`lessonPage.js`), so "read" counts are opens.
+- **Reading marks** (#1081). Earlier versions added a mark on opening a lesson. With modules, a new mark requires an explicit action. Old marks may reflect a visit, an individual mark or a bulk action. Test all three and undo, including after Back and a change in another tab.
 - `.ht-results` on the How-to hub is a live region around the whole result list.
 - Left-aligned money columns in guide tables (`GuideVisual.astro` `.gv-table`); the lesson script's figure test misses "about €847,000".
 - Line length over 65ch everywhere outside `.prose`: guides, glossary, level and topic intros, volunteers.

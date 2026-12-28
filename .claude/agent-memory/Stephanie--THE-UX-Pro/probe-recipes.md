@@ -12,7 +12,7 @@ metadata:
 - The dev server lists unpublished lessons; compare with main using published ones. Dev pages show a "Dev only: waitlist count" line and the Astro toolbar: ignore both.
 
 **Puppeteer**
-- Import: `createRequire('<repo>/package.json')('puppeteer')`, or the absolute path `node_modules/puppeteer/lib/puppeteer/puppeteer.js`, so scripts can live in the scratchpad. Needs `--no-sandbox`: for the audit, preload a module that wraps `puppeteer.launch` (`node --import <preload> scripts/audit-text-size.mjs`), never edit the script.
+- Import `createRequire('<repo>/package.json')('puppeteer')`, or the absolute path `node_modules/puppeteer/lib/puppeteer/puppeteer.js`, so scripts can live in the scratchpad. On Dec 28, 2026 the system Chrome worked with its sandbox enabled. If the browser version pinned by Puppeteer is missing, set `PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome` for the capped audit.
 - Chrome fails "Socket path too long" with a profile under the scratchpad: symlink a short path in `/tmp/claude-1000/` and set `TMPDIR` to it.
 - Text size: CDP `Page.setFontSizes` (standard 64 = 400%). Element screenshots after it can come out blank: trust measurements.
 - Before load (evaluateOnNewDocument): `nidhi-cookie-consent` = declined (or the banner takes focus), `nidhi-theme-mode`, `nidhi-reading-progress` (array of row ids). Also emulate `prefers-color-scheme`: headless defaults to dark even with `data-theme="light"`.
