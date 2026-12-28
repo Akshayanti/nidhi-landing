@@ -906,9 +906,8 @@ cd remotion && npx --no-install tsc --noEmit
    load. Adding a `Video` layer behind beats (with a `pick-broll` analogue
    to `pick-music`) is the highest-leverage v3 visual upgrade. Brand rule:
    no AI-generated B-roll (PLAYBOOK avoid list).
-3. **No transitions between beats.** Hard cuts only. `@remotion/transitions`
-   is installed but unused. Could add wipe/slide between same-variant beats
-   without losing pacing.
+3. **Cuts between beats.** The renderer uses hard cuts. Inter and Roboto
+   load from the local WOFF2 files in `remotion/src/assets/fonts/`.
 4. **No automatic Instagram Series API integration.** Reels still need to
    be marked as part of a Series in the IG composer manually.
 5. **Hookcut beat selection is heuristic** (highest-density 2 beats by

@@ -302,7 +302,9 @@ describe('remotion/package.json: the same pins as the site', () => {
     // Remotion requires all its packages on the same version; one lower
     // range allows a mismatch when the lockfile is rebuilt.
     const ranges = Object.entries(all).filter(([name]) => name === 'remotion' || name.startsWith('@remotion/'));
-    assert.ok(ranges.length >= 5, 'the Remotion packages were not found');
+    assert.deepEqual(ranges.map(([name]) => name).sort(), [
+      '@remotion/bundler', '@remotion/cli', '@remotion/renderer', 'remotion',
+    ]);
     assert.deepEqual([...new Set(ranges.map(([, range]) => range))], [all.remotion], JSON.stringify(ranges));
   });
 
