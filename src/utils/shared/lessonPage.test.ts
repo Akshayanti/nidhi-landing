@@ -240,8 +240,9 @@ describe('the share bar', () => {
 describe('printing', () => {
   it('keeps the same full notice in the lesson and outside the disclosure for printing without scripts', () => {
     const notice = LAYOUT.match(/<details class="post-notice">(.*?)<\/details>/s)?.[0];
-    assert.ok(notice?.includes('{fullNotice}'));
-    assert.ok(LAYOUT.indexOf('class="disclaimer post-print-notice">{fullNotice}') > LAYOUT.indexOf(notice));
+    assert.ok(notice && notice.includes('{fullNotice}'));
+    const after = LAYOUT.slice(LAYOUT.indexOf(notice) + notice.length);
+    assert.ok(after.includes('class="disclaimer post-print-notice">{fullNotice}'));
     const print = LAYOUT.slice(LAYOUT.lastIndexOf('@media print'));
     assert.match(print, /\.post-notice,[^{]+\{\s*display: none;/);
     assert.match(print, /\.post-print-notice\s*\{\s*display: block;/);
