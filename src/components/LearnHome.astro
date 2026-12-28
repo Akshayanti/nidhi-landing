@@ -31,11 +31,12 @@
  *   read once and removed from the address; typing never writes to it.
  */
 import { groupModules } from '../utils/learningModules.ts';
+import { GUIDE_GROUPS } from '../utils/guides';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import { dict, localizedPath, type Locale } from '../i18n';
 import { jsonForScript } from '../utils/shared/jsonForScript.ts';
-import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup } from '../utils/learnDirectory.ts';
+import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup, type DirectoryGuide } from '../utils/learnDirectory.ts';
 
 export interface LearnLesson {
   id: string;
@@ -45,13 +46,6 @@ export interface LearnLesson {
   /** What the lesson covers: its "In this lesson" phrases. The row shows the first. */
   covers?: string[];
   /** The lesson's one address, built by the page. */
-  href: string;
-}
-
-/** A How-to guide: English, at its one address. */
-export interface LearnGuide {
-  id: string;
-  title: string;
   href: string;
 }
 
@@ -73,7 +67,7 @@ interface Props {
   /** Every published lesson, ladder lessons in reading order first. */
   lessons: LearnLesson[];
   /** Live How-to guides, listed and searched with the lessons. */
-  guides: LearnGuide[];
+  guides: DirectoryGuide[];
   /** What search reads beyond a title, keyed by directory id. */
   searchText: Record<string, { terms: string[]; text: string }>;
   /** The How-to words the page needs, and the hub's address in this language. */
@@ -96,7 +90,7 @@ interface Props {
 const {
   locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
 } = Astro.props;
-const { learn, blogIndex, modules: m } = dict(locale);
+const { learn, blogIndex, modules: m, howTo: guideStrings } = dict(locale);
 const s = blogIndex.island;
 const dir = blogIndex.directory;
 
@@ -122,6 +116,10 @@ const shortcuts = [
 ].filter(link => link.href);
 const inclusiveRows = groupById.get(INCLUSIVE)?.rows ?? [];
 const guideRows = groupById.get(GUIDES)?.rows ?? [];
+// getGuides supplies the same ordering within each section as /how-to/.
+const guideGroups = GUIDE_GROUPS.map(id => ({
+  id, rows: guideRows.filter(row => row.guideGroup === id),
+})).filter(group => group.rows.length);
 const foldCount = (id: string, n: number) => (id === GUIDES
   ? `${n} ${plural(lang, n, dir.guideOne, dir.guideFew, dir.guideMany)}`
   : `${n} ${plural(lang, n, s.lessonOne, s.lessonFew, s.lessonMany)}`);
@@ -419,17 +417,24 @@ const pageData = {
                   </span>
                   <span class="learn-levelCount">{foldCount(GUIDES, guideRows.length)}</span>
                 </summary>
-                <ul class="learn-dirList" role="list">
-                  {guideRows.map((r) => (
-                    <li>
-                      <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level}><span lang="en">{r.title}</span></a>
-                    </li>
-                  ))}
-                </ul>
                 <p class="learn-foldMore">
                   <a href={howTo.href}>{format(howTo.all, { count: guideRows.length })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
                 </p>
                 {howTo.inEnglish && <p class="learn-note learn-foldNote">{howTo.inEnglish}</p>}
+                {guideGroups.map(group => (
+                  <section class="learn-guideGroup" aria-labelledby={`guide-${group.id}`}>
+                    <h4 id={`guide-${group.id}`}>{guideStrings.groups[group.id]}</h4>
+                    <ul class="learn-dirList" role="list">
+                      {group.rows.map((r) => (
+                        <li>
+                          <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span></a>
+                          <span class="learn-muted">{format(guideStrings.readTime, { n: r.minutes })}</span>
+                          <span class="learn-rowCovers" lang="en">{r.covers}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
               </details>
             </li>
           )}

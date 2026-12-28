@@ -23,12 +23,14 @@ export interface DirectoryRow {
   href: string;
   /** The lesson's level, or `how-to` for a guide. */
   level: string;
-  /** Reading time in minutes, for a lesson. */
-  minutes?: number;
+  /** Main reading time for a lesson or the time on the guide's own card. */
+  minutes: number;
   /** Place in reading order among the ladder lessons, from 0; absent off the ladder. */
   seq?: number;
-  /** The first thing the lesson covers, shown under its title. */
+  /** The first thing the lesson covers, or the outcome of a guide. */
   covers?: string;
+  /** Collection heading on the How-to landing page. */
+  guideGroup?: string;
 }
 
 export interface DirectoryGroup {
@@ -48,8 +50,11 @@ export interface DirectoryLesson {
 
 export interface DirectoryGuide {
   id: string;
+  group: string;
   title: string;
   href: string;
+  outcome: string;
+  readingTime: number;
 }
 
 /**
@@ -65,7 +70,10 @@ export function directoryGroups(levels: readonly string[], lessons: readonly Dir
   });
   const groups: DirectoryGroup[] = levels.map((id) => ({ id, rows: lessons.filter((l) => l.level === id).map(row) }));
   groups.push({ id: INCLUSIVE, rows: lessons.filter((l) => l.level === INCLUSIVE).map(row) });
-  groups.push({ id: GUIDES, rows: guides.map((g) => ({ id: guideId(g.id), title: g.title, href: g.href, level: GUIDES })) });
+  groups.push({ id: GUIDES, rows: guides.map((g) => ({
+    id: guideId(g.id), title: g.title, href: g.href, level: GUIDES,
+    minutes: g.readingTime, covers: g.outcome, guideGroup: g.group,
+  })) });
   return groups.filter((g) => g.rows.length > 0);
 }
 

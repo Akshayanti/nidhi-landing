@@ -22,7 +22,7 @@ import SubscribeSection from '../components/SubscribeSection.astro';
 import { LADDER_LEVELS } from '../utils/home/startingPoints';
 import { getPathPosts } from '../utils/learnPosts';
 import { getCollection } from 'astro:content';
-import { GUIDE_HUB, getGuides, guidePath } from '../utils/guides';
+import { GUIDE_HUB, getGuides, guidePath, guideReadingMinutes } from '../utils/guides';
 import { inclusiveHostLevels, inclusiveLine } from '../utils/inclusiveGuides';
 import { directoryGroups, directoryProblems, guideId } from '../utils/learnDirectory';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, dict, localizedPath, type Locale } from '../i18n';
@@ -80,7 +80,10 @@ for (const entry of await getCollection('blog')) {
   ].join(' ');
 }
 const liveGuides = await getGuides();
-const guides = liveGuides.map((g) => ({ id: g.data.slug, title: g.data.title, href: guidePath(g.data.slug) }));
+const guides = liveGuides.map(({ data }) => ({
+  id: data.slug, group: data.group, title: data.title, href: guidePath(data.slug),
+  outcome: data.outcome, readingTime: guideReadingMinutes(data),
+}));
 
 // What search reads beyond a title, once per item and keyed by its directory
 // id: guides first, then the lessons in reading order, the order search has

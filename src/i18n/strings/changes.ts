@@ -81,6 +81,23 @@ export const CHANGE_DAYS: ChangeDay[] = [
         },
       },
       {
+        id: 'how-to-guide-directory',
+        lead: {
+          en: 'How-to guides on the learning path',
+          hi: 'सीखने के रास्ते पर गाइडें',
+          es: 'Guías en la ruta de aprendizaje',
+          cs: 'Návody na vzdělávací cestě',
+          mr: 'शिकण्याच्या मार्गावर मार्गदर्शिका',
+        },
+        text: {
+          en: 'Open How-to guides to see what each guide helps you do and how long it takes to read. The link to all the guides is above the list.',
+          hi: '“कैसे करें: गाइडें” खोलने पर दिखता है कि हर गाइड किस काम में मदद करती है और उसे पढ़ने में कितना समय लगेगा। सभी गाइडों का लिंक सूची के ऊपर है।',
+          es: 'Abre «Guías Cómo hacerlo» para ver para qué sirve cada guía y cuánto se tarda en leerla. El enlace a todas las guías está encima de la lista.',
+          cs: 'Rozbalte si „Návody Jak na to“ a uvidíte, s čím vám každý pomůže a jak dlouho ho budete číst. Odkaz na všechny návody je nad seznamem.',
+          mr: '“कसे करायचे: मार्गदर्शिका” उघडल्यावर प्रत्येक मार्गदर्शिका कशासाठी उपयोगी आहे आणि ती वाचायला किती वेळ लागेल हे दिसते. सर्व मार्गदर्शिकांचा दुवा यादीच्या वर आहे.',
+        },
+      },
+      {
         id: 'lesson-marks',
         lead: {
           en: 'Mark a lesson as read',
