@@ -332,6 +332,7 @@
       'step companion toggle'
       'step title toggle'
       'step time toggle'
+      'failure failure failure'
       'covers covers covers';
     align-items: center;
     column-gap: 12px;
@@ -352,6 +353,7 @@
   /* A row of its own: without a place in the grid it fell into the first
      column and left the titles no width at all (#1017). */
   .lp-levelPage .lp-covers { grid-area: covers; }
+  .lp-levelPage .lp-markError { grid-area: failure; }
 
   .lp-levelPage .lp-nodeCard:not(.lp-nodeCardStartHere) { box-shadow: none; }
 
@@ -457,7 +459,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-width: 420px;
   margin-bottom: var(--space-3);
   font-size: var(--text-small);
   color: var(--color-text-secondary);
@@ -1351,7 +1352,7 @@
   border-top: 1px solid var(--color-border-light);
 }
 
-.learn-finderCard h2 {
+.learn-find h2 {
   margin: 0;
   font-size: var(--text-lg);
   line-height: 1.3;
@@ -1360,11 +1361,136 @@
 .learn-options {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
 }
 
-.learn-options #learn-start { height: 100%; }
-.learn-options .learn-actions { margin-top: auto; }
+.learn-options #learn-start {
+  height: 100%;
+  border-radius: 12px;
+  justify-content: center;
+}
+
+.learn-find, .learn-unit, .lp-unit, .lp-outline, .lp-levelPageProgress {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.learn-find {
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+}
+
+.learn-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.learn-shortcuts a {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  align-items: center;
+  border-radius: 2rem;
+  padding: 6px 12px;
+  border: 1px solid var(--color-link-edge);
+  font-weight: 600;
+  color: var(--color-deep-blue);
+  background: var(--color-bg-white);
+}
+
+.learn-shortcuts a:hover { background: var(--color-bg-subtle); }
+.learn-find .learn-searchHint { font-size: var(--text-small); }
+.learn-find .learn-headLinks a, .learn-actions a:not(.btn), .lp-outline a,
+.lp-levelPageProgress a, .lp-practice a, .lp-unit > .learn-note a {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: var(--text-base);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.learn-markNote, .lp-levelPageProgress p, .lp-levelPage > .learn-note {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+.learn-path, .lp-unit, .learn-find h2 { scroll-margin-top: 6rem; }
+.learn-markNote { margin-bottom: var(--space-3); }
+
+.learn-unit {
+  border-bottom: 1px solid var(--color-border);
+  margin-inline: var(--space-4);
+}
+
+.learn-unit summary {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) 36px var(--space-3) 0;
+  font-family: var(--font-heading);
+}
+
+.learn-unitMeta {
+  margin: 0;
+  color: var(--lct, var(--level-text-color));
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.learn-outcome { margin: 0 0 var(--space-2); }
+.learn-unit .learn-dirList, .learn-unit .learn-foldMore { padding-inline: 0; }
+.learn-unit + .learn-foldMore { padding-block-start: var(--space-2); }
+
+.lp-levelPage [hidden] { display: none; }
+.lp-outline {
+  margin: var(--space-3) 0 var(--space-6);
+  padding-inline-start: 1.5em;
+}
+
+.lp-outline li {
+  padding-block: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lp-outline li::marker { color: var(--level-text-color); font-weight: 700; }
+.lp-outline a, .lp-unit a:not(.lp-cardTitle), .lp-levelPageProgress a {
+  color: var(--color-deep-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.lp-outline span {
+  display: inline-block;
+  max-width: calc(100% - var(--space-2));
+  margin-inline-start: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.lp-unit {
+  padding-block: var(--space-5);
+  border-top: 2px solid var(--level-color);
+}
+
+.lp-unit h2 {
+  margin: var(--space-1) 0;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+.lp-unit > p { margin: 0 0 var(--space-2); }
+.lp-unit .lp-levelPosts { margin-top: var(--space-4); }
+.lp-practice {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+}
+.lp-practice ul { margin: var(--space-1) 0 0; padding-inline-start: 1.2em; }
+.lp-practice li + li { margin-top: var(--space-2); }
+
 
 /* The finder's drill-down: the answers given so far, the open question, and
  * the set that fits. */
@@ -1503,6 +1629,7 @@
       'companion companion companion'
       'title title title'
       'time time time'
+      'failure failure failure'
       'covers covers covers';
   }
 }

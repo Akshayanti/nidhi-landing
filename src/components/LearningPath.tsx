@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { format } from '../i18n/format.ts';
 import type { Dict } from '../i18n/strings/types.ts';
 
@@ -110,13 +110,70 @@ function CheckIcon({ fresh }: { fresh: boolean }) {
 
 const STORAGE_KEY = 'nidhi-reading-progress';
 
+/** Synchronize all three lists, including when returning from a lesson via
+ * Back. Read before editing and confirm the write before changing the UI. */
+function readMarks(): Set<string> {
+  const ids: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string')) throw new Error('Invalid reading list');
+  return new Set(ids);
+}
+
+function useMarks() {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [readPosts, setReadPosts] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    function restore() {
+      try {
+        setReadPosts(readMarks());
+        setReady(true);
+      } catch {
+        setReady(false);
+      }
+    }
+    function onStorage(event: StorageEvent) {
+      if (!event.key || event.key === STORAGE_KEY) restore();
+    }
+    restore();
+    window.addEventListener('pageshow', restore);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  function save(source: string, ids: string[], marked: boolean) {
+    try {
+      const next = readMarks();
+      for (const id of ids) {
+        if (marked) next.add(id);
+        else next.delete(id);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+      setReadPosts(next);
+      setFailed(null);
+    } catch {
+      setFailed(source);
+    }
+  }
+
+  function toggleRead(id: string) {
+    save(id, [id], !readPosts.has(id));
+  }
+  return { readPosts, ready, failed, toggleRead, save };
+}
+
 interface ReadToggleProps {
+  description: string;
+  hint: string;
   isRead: boolean;
   onToggle: () => void;
   label: string;
 }
 
-function ReadToggle({ isRead, onToggle, label }: ReadToggleProps) {
+function ReadToggle({ isRead, onToggle, label, description, hint }: ReadToggleProps) {
   // Pressed on this page: only then does the tick fade in.
   const [pressed, setPressed] = useState(false);
   return (
@@ -125,7 +182,8 @@ function ReadToggle({ isRead, onToggle, label }: ReadToggleProps) {
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPressed(true); onToggle(); }}
       aria-pressed={isRead}
       aria-label={label}
-      title={label}
+      aria-describedby={description}
+      title={hint}
     >
       {isRead && <CheckIcon fresh={pressed} />}
     </button>
@@ -138,6 +196,8 @@ interface PostNodeProps extends CardContext {
   isStartHere: boolean;
   /** A lesson of this list is read already: the marked one is the next, not the first. */
   started?: boolean;
+  canMark: boolean;
+  saveFailed: boolean;
   /** The lesson's heading level, one below the heading its list stands under. */
   heading?: 'h2' | 'h3';
   levelColor: string;
@@ -155,7 +215,7 @@ interface PostNodeProps extends CardContext {
   onPath?: boolean;
 }
 
-function PostNode({ post, isRead, isStartHere, started = false, heading: Heading = 'h2', levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, inclusiveLabel, dateLocale }: PostNodeProps) {
+function PostNode({ post, isRead, isStartHere, canMark, saveFailed, started = false, heading: Heading = 'h2', levelColor, levelText = levelColor, onToggleRead, onPath = true, step, stepCount, strings, inclusiveLabel, dateLocale }: PostNodeProps) {
   const ctx: CardContext = { strings, inclusiveLabel, dateLocale };
   const d = new Date(post.pubDate);
   // One Intl call, so each language puts the day and month in its own order
@@ -209,7 +269,13 @@ function PostNode({ post, isRead, isStartHere, started = false, heading: Heading
                 whose month abbreviations can differ: the built text stays. */}
             <span className="lp-cardDate" suppressHydrationWarning>{dateStr}</span>
           </div>
-          <ReadToggle isRead={isRead} onToggle={() => onToggleRead(post.id)} label={isRead ? strings.markUnread : strings.markRead} />
+          {canMark && <ReadToggle
+            isRead={isRead}
+            onToggle={() => onToggleRead(post.id)}
+            label={strings.markRead}
+            description={`lesson-${post.id}`}
+            hint={isRead ? strings.markUnread : strings.markRead}
+          />}
         </div>
         {isInclusive && (
           <p className="lp-cardCompanion" style={{ color: levelText }}>
@@ -219,11 +285,12 @@ function PostNode({ post, isRead, isStartHere, started = false, heading: Heading
         )}
         {/* Lessons are English on every edition, so their words carry their own
             language for a screen reader on a Hindi page. */}
-        <Heading className="lp-cardHead">
+        <Heading className="lp-cardHead" id={`lesson-${post.id}`}>
           <a href={post.href} lang="en" hrefLang="en" className={`lp-cardTitle ${isRead ? 'lp-cardTitleRead' : ''}`} data-attr={`blog-card-${post.id}`}>
             {post.title}
           </a>
         </Heading>
+        {saveFailed && <p role="alert" className="lp-markError">{strings.markFailed}</p>}
         {/* One of the two says what the lesson is about, never both. */}
         {!post.covers?.length && <p className="lp-cardDesc" lang="en">{post.description}</p>}
         {/* What the lesson covers, so a reader can tell whether it is the one
@@ -254,23 +321,7 @@ function PostNode({ post, isRead, isStartHere, started = false, heading: Heading
  * round.
  */
 export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardContext) {
-  const [readPosts, setReadPosts] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) setReadPosts(new Set(JSON.parse(stored)));
-    } catch { /* ignore */ }
-  }, []);
-
-  const toggleRead = useCallback((id: string) => {
-    setReadPosts((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...next])); } catch { /* ignore */ }
-      return next;
-    });
-  }, []);
+  const { readPosts, ready, failed, toggleRead } = useMarks();
 
   return (
     <div className="lp-pathContainer" role="list">
@@ -284,6 +335,8 @@ export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardCo
           isStartHere={false}
           levelColor={LEVEL_COLORS[post.level]}
           levelText={LEVEL_TEXT_COLORS[post.level]}
+          canMark={ready}
+          saveFailed={failed === post.id}
           onToggleRead={toggleRead}
           onPath={false}
         />
@@ -298,54 +351,53 @@ export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardCo
  * with Inclusive Finances follow-ups after the lesson they build on. Reads
  * and writes the same reading-progress key as everywhere else.
  */
-export function LevelLessons({ level, posts, ...ctx }: { level: string; posts: PostData[] } & CardContext) {
-  const [readPosts, setReadPosts] = useState<Set<string>>(new Set());
+interface LevelProps extends CardContext {
+  level: string;
+  units: {
+    id: string;
+    label: string;
+    count: string;
+    question: string;
+    outcome: string;
+    minutes: number;
+    posts: PostData[];
+    practice: { href: string; title: string; english: boolean }[];
+  }[];
+  moduleWords: Pick<Dict['modules'], 'first' | 'marks' | 'skip' | 'practice' | 'progress'>;
+}
+
+export function LevelLessons({ level, units, moduleWords: m, ...ctx }: LevelProps) {
+  const posts = units.flatMap(u => u.posts);
+  const { readPosts, ready, failed, toggleRead, save } = useMarks();
   const color = LEVEL_COLORS[level];
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) setReadPosts(new Set(JSON.parse(stored)));
-    } catch { /* ignore */ }
-  }, []);
-
-  const save = useCallback((next: Set<string>) => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...next])); } catch { /* ignore */ }
-  }, []);
-
-  const toggleRead = useCallback((id: string) => {
-    setReadPosts((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      save(next);
-      return next;
-    });
-  }, [save]);
-
   const core = posts.filter((p) => p.level === level);
-  const setLevelRead = (read: boolean) => {
-    setReadPosts((prev) => {
-      const next = new Set(prev);
-      core.forEach((p) => (read ? next.add(p.id) : next.delete(p.id)));
-      save(next);
-      return next;
-    });
-  };
+  const setLevelRead = (read: boolean) => save('level', core.map(p => p.id), read);
 
   const readCount = core.filter((p) => readPosts.has(p.id)).length;
   const allRead = core.length > 0 && readCount === core.length;
-  const firstUnreadId = core.find((p) => !readPosts.has(p.id))?.id ?? null;
+  const firstUnread = core.find((p) => !readPosts.has(p.id));
   const steps = new Map(core.map((p, i) => [p.id, i + 1]));
 
   return (
     <div className="lp-pathContainer lp-levelPage" style={{ '--level-color': color, '--level-text-color': LEVEL_TEXT_COLORS[level] } as React.CSSProperties}>
-      <div className="lp-levelPageProgress">
+      <p className="learn-note">{m.skip}</p>
+      <ol className="lp-outline">
+        {units.map(unit => (
+          <li key={unit.id}>
+            <a href={`#module-${unit.id}`}>{unit.question}</a>
+            <span>{unit.minutes} {ctx.strings.minRead}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="lp-levelPageProgress" hidden={!ready}>
+        <p className="learn-note">{m.marks}</p>
+        {firstUnread && <a href={firstUnread.href} hrefLang="en">{m.first} · <span lang="en">{firstUnread.title}</span></a>}
         <span>{format(ctx.strings.readCount, { read: readCount, total: core.length })}</span>
         <div className="lp-levelPageBar">
           <div style={{ width: `${core.length ? (readCount / core.length) * 100 : 0}%`, background: color }} />
         </div>
       </div>
-      <div className="lp-levelActions">
+      <div className="lp-levelActions" hidden={!ready}>
         {allRead ? (
           <button type="button" className="lp-levelAction" onClick={() => setLevelRead(false)} data-attr={`lp-mark-level-unread-${level}`}>
             {ctx.strings.markLevelUnread}
@@ -356,23 +408,53 @@ export function LevelLessons({ level, posts, ...ctx }: { level: string; posts: P
           </button>
         )}
       </div>
-      <div className="lp-levelPosts" role="list">
-        {posts.map((post) => (
-          <PostNode
-            key={post.id}
-            post={post}
-            {...ctx}
-            step={steps.get(post.id)}
-            stepCount={core.length}
-            isRead={readPosts.has(post.id)}
-            isStartHere={post.id === firstUnreadId}
-            started={readCount > 0}
-            levelColor={post.level === INCLUSIVE ? LEVEL_COLORS[INCLUSIVE] : color}
-            levelText={LEVEL_TEXT_COLORS[post.level === INCLUSIVE ? INCLUSIVE : level]}
-            onToggleRead={toggleRead}
-          />
-        ))}
-      </div>
+      {failed === 'level' && <p role="alert">{ctx.strings.markFailed}</p>}
+      {units.map(unit => {
+        const required = unit.posts.filter(p => !isOptional(p));
+        const first = required.find(p => !readPosts.has(p.id));
+        const marked = required.filter(p => readPosts.has(p.id)).length;
+        return (
+          <section className="lp-unit" id={`module-${unit.id}`} key={unit.id}>
+            <p className="learn-unitMeta">{unit.label} · {unit.count} · {unit.minutes} {ctx.strings.minRead}</p>
+            <h2>{unit.question}</h2>
+            <p>{unit.outcome}</p>
+            {ready && <p className="learn-note">
+              {format(m.progress, { read: marked, total: required.length })}
+              {first && <> · <a href={first.href} hrefLang="en">{m.first}</a></>}
+            </p>}
+            <div className="lp-levelPosts" role="list">
+              {unit.posts.map(post => (
+                <PostNode
+                  key={post.id}
+                  post={post}
+                  {...ctx}
+                  heading="h3"
+                  step={steps.get(post.id)}
+                  stepCount={core.length}
+                  isRead={readPosts.has(post.id)}
+                  isStartHere={post.id === first?.id}
+                  started={marked > 0}
+                  levelColor={isOptional(post) ? LEVEL_COLORS[INCLUSIVE] : color}
+                  levelText={LEVEL_TEXT_COLORS[post.level]}
+                  canMark={ready}
+                  saveFailed={failed === post.id}
+                  onToggleRead={toggleRead}
+                />
+              ))}
+            </div>
+            {unit.practice.length > 0 && (
+              <div className="lp-practice">
+                <strong>{m.practice}</strong>
+                <ul>
+                  {unit.practice.map(link => (
+                    <li key={link.href}><a href={link.href} lang={link.english ? 'en' : undefined} hrefLang={link.english ? 'en' : undefined}>{link.title}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -396,23 +478,7 @@ export interface TopicGroup {
  * to its full level; step numbers show where a lesson sits in that level.
  */
 export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & CardContext) {
-  const [readPosts, setReadPosts] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) setReadPosts(new Set(JSON.parse(stored)));
-    } catch { /* ignore */ }
-  }, []);
-
-  const toggleRead = useCallback((id: string) => {
-    setReadPosts((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...next])); } catch { /* ignore */ }
-      return next;
-    });
-  }, []);
+  const { readPosts, ready, failed, toggleRead } = useMarks();
 
   const firstUnreadId = groups
     .flatMap((g) => g.posts)
@@ -451,6 +517,8 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
                   heading="h3"
                   levelColor={color}
                   levelText={LEVEL_TEXT_COLORS[group.level]}
+                  canMark={ready}
+                  saveFailed={failed === post.id}
                   onToggleRead={toggleRead}
                   onPath={!inclusive}
                 />

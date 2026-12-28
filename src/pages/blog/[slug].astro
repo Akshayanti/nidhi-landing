@@ -8,6 +8,7 @@ import { searchTitleProblem } from '../../utils/searchTitle';
 import { assertCorrectionDates, liveCorrections, shownInLesson } from '../../utils/corrections';
 import { assertTldrRules } from '../../utils/tldrRules';
 import { guidesByMainLesson } from '../../utils/guides';
+import { lessonContexts } from '../../utils/learningModules';
 import { LADDER_LEVELS } from '../../utils/home/startingPoints';
 
 export async function getStaticPaths() {
@@ -104,15 +105,19 @@ export async function getStaticPaths() {
     byLevel.set(p.data.level, list);
   }
 
-  return posts.map((post, index) => {
+  const contexts = lessonContexts(posts.map(({ data, body }) => ({
+    slug: data.slug, title: data.title, level: data.level, companionOf: data.companionOf,
+    minutes: getLayeredReadingTime(body || '').main,
+  })));
+  return posts.map((post) => {
     const levelPosts = byLevel.get(post.data.level);
     const seriesPosition = levelPosts
       ? { index: levelPosts.indexOf(post) + 1, total: levelPosts.length }
       : null;
-    const prevPost = index > 0 ? posts[index - 1] : null;
-    const nextPost = index < posts.length - 1 ? posts[index + 1] : null;
-    // The lessons before and after are offered right after the text: not twice.
-    const relatedPosts = pickRelated(post, [prevPost, nextPost]).map((p) => ({
+    const context = contexts.get(post.data.slug)!;
+    const neighbours = [context.previous, context.next, context.host, ...context.optional];
+    const beside = neighbours.map(link => link ? bySlug.get(link.slug) ?? null : null);
+    const relatedPosts = pickRelated(post, beside).map((p) => ({
       slug: p.data.slug,
       title: p.data.title,
       description: p.data.description,
@@ -121,10 +126,7 @@ export async function getStaticPaths() {
       params: { slug: post.data.slug },
       props: {
         post,
-        prevSlug: prevPost?.data.slug ?? null,
-        prevTitle: prevPost?.data.title ?? null,
-        nextSlug: nextPost?.data.slug ?? null,
-        nextTitle: nextPost?.data.title ?? null,
+        context,
         relatedPosts,
         seriesPosition,
         guides: guidesFor.get(post.data.slug) ?? [],
@@ -133,7 +135,7 @@ export async function getStaticPaths() {
   });
 }
 
-const { post, prevSlug, prevTitle, nextSlug, nextTitle, relatedPosts, seriesPosition, guides } = Astro.props;
+const { post, context, relatedPosts, seriesPosition, guides } = Astro.props;
 const { Content, headings } = await render(post);
 
 // Each glossary term is a link target (#term-...), so its anchor must exist
@@ -202,10 +204,7 @@ const readingTime = getLayeredReadingTime(post.body || '');
   localRules={post.data.localRules}
   regulatoryNote={post.data.regulatoryNote}
   referentialReading={post.data.referentialReading}
-  prevSlug={prevSlug}
-  prevTitle={prevTitle}
-  nextSlug={nextSlug}
-  nextTitle={nextTitle}
+  context={context}
   faq={post.data.faq}
   relatedPosts={relatedPosts}
   seriesPosition={seriesPosition}

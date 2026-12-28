@@ -1,3 +1,5 @@
+import { modulesEn, modulesHi, modulesEs, modulesCs, modulesMr } from './modules.ts';
+
 /**
  * The learning path's copy, in every language.
  *
@@ -26,6 +28,7 @@
  */
 
 export const learnEn = {
+  modules: modulesEn,
   /**
    * The shared learning-path vocabulary. Level ids are the same in every
    * language (they are slugs and CSS colour names), so only the words change.
@@ -55,7 +58,7 @@ export const learnEn = {
     /** One line per ladder level, for the level list on `/blog/`. */
     summaries: {
       discovery: 'The basic language of money',
-      building: 'Budgets, risk and first investments',
+      building: 'Risk, investing and financial goals',
       psychology: 'How habits and biases shape decisions',
       optimizing: 'Reviewing and refining a plan',
       mastery: 'Estate planning and the long game',
@@ -71,8 +74,8 @@ export const learnEn = {
         covered: 'Net worth, assets, liabilities, cash flow, debt, compound interest, liquidity, emergency funds, purchasing power, time value of money, saving vs investing, credit, insurance',
       },
       building: {
-        description: 'Putting the pieces together. Budgets, savings systems, and first investments.',
-        covered: 'Budgeting, risk, asset classes, investment accounts, diversification, financial independence intro, multi-currency, real estate, loan terms, passive income, goals, dashboard, health metrics, taxes',
+        description: 'How investing, taxes and borrowing fit into a plan.',
+        covered: 'Risk, asset classes, investment accounts, diversification, financial independence intro, multi-currency, real estate, loan terms, passive income, goals, dashboard, health metrics, taxes',
       },
       psychology: {
         description: 'How your mind helps and hurts your money: behavioural biases, mental models and building better money habits.',
@@ -247,12 +250,15 @@ export const learnEn = {
       new: 'New',
       markRead: 'Mark as read',
       markUnread: 'Mark as unread',
+      markFailed: 'This browser couldn’t save your mark.',
+      marked: 'Marked as read',
+      unmarked: 'Mark removed',
       step: 'Step {step} of {count}',
       /** On the path an Inclusive Finances card is marked optional. */
       companionOptionalLabel: 'Optional · {label}',
       companionOptionalFollows: 'Optional follow-up to {host}',
       companionFollows: 'Follows up on {host}',
-      readCount: '{read} of {total} read on this device',
+      readCount: '{read} of {total} marked in this browser',
       markLevelRead: 'Mark the level as read',
       markLevelUnread: 'Mark the level as unread',
       allLessons: 'All {level} lessons',
@@ -294,33 +300,25 @@ export const learnEn = {
     island: {
       minRead: 'min read',
       /** Shown once every ladder lesson is read. */
-      finishedEyebrow: 'Every lesson read',
-      finishedHeading: 'You have read all {count} lessons on the path so far',
+      finishedEyebrow: 'Learning path',
+      finishedHeading: 'All {count} lessons are marked as read',
       finishedSub: 'New lessons appear here as they are published. Inclusive Finances and the topic list are other ways back in.',
       /** Shown to someone this browser knows has started the path. */
-      returningEyebrow: 'Continue where you left off',
       returningSub: '{level}, lesson {index} of {total}',
-      returningNote: '{read} of {total} {level} lessons read on this device',
-      /** Shown with no progress at all. */
-      newEyebrow: 'New to money?',
-      newHeading: 'A common starting point is {level}, the basic language of money',
-      newSub: 'Lesson 1: {title}',
+      returningNote: '{level} · {read} of {total} marked in this browser',
       continueReading: 'Continue reading',
       readLesson1: 'Read lesson 1',
       exploreInclusive: 'Explore Inclusive Finances',
       /** The card that leads to the lesson finder (/blog/find/). */
-      finderHeading: 'Find lessons for what you need',
-      finderBody: 'Choose what you want to understand and get hand-picked lessons and how-to guides from any level.',
       finderLink: 'Open the lesson finder',
       seeAll: 'See all {level} lessons',
       pathHeading: 'The learning path',
-      pathProgress: '{read} of {total} read on this device',
+      pathProgress: '{read} of {total} marked in this browser',
       pathHint: 'Read in order, or open any level',
-      notYetAvailable: 'Not yet available',
-      youAreHere: 'You are here',
-      srRead: 'read',
+      notYetAvailable: 'Planned',
+      youAreHere: 'Next up',
+      srRead: 'marked as read',
       lessonsCount: '{count} lessons',
-      findHeading: 'Find a lesson',
       browseByTopic: 'Browse by topic',
       glossary: 'Glossary',
       searchLabel: 'Search lessons',
@@ -570,6 +568,7 @@ export const learnEn = {
 };
 
 export const learnHi: typeof learnEn = {
+  modules: modulesHi,
   learn: {
     levels: {
       discovery: 'शुरुआत',
@@ -586,7 +585,7 @@ export const learnHi: typeof learnEn = {
     },
     summaries: {
       discovery: 'पैसे की बुनियादी भाषा',
-      building: 'बजट, जोखिम और शुरुआती निवेश',
+      building: 'जोखिम, निवेश और वित्तीय लक्ष्य',
       psychology: 'आदतें और पूर्वाग्रह फ़ैसलों पर कैसे असर डालते हैं',
       optimizing: 'योजना की समीक्षा और बेहतरी',
       mastery: 'एस्टेट योजना (वसीयत और उत्तराधिकार) और लंबी अवधि की सोच',
@@ -597,8 +596,8 @@ export const learnHi: typeof learnEn = {
         covered: 'शुद्ध संपत्ति (net\u00A0worth), संपत्तियाँ (assets), देनदारियाँ (liabilities), कैश फ़्लो, कर्ज़ (debt), चक्रवृद्धि ब्याज (compound\u00A0interest), तरलता (liquidity), आपातकालीन कोष (emergency\u00A0funds), क्रय शक्ति (purchasing\u00A0power), पैसे का समय मूल्य (time\u00A0value\u00A0of\u00A0money), बचत बनाम निवेश (saving\u00A0vs\u00A0investing), क्रेडिट, बीमा (insurance)',
       },
       building: {
-        description: 'टुकड़ों को जोड़ना। बजट, बचत के तरीक़े, और पहला निवेश।',
-        covered: 'बजट, जोखिम (risk), एसेट क्लास, निवेश खाते (investment\u00A0accounts), विविधीकरण (diversification), वित्तीय स्वतंत्रता (financial\u00A0independence) का परिचय, एक से ज़्यादा मुद्राओं में पैसा (multi-currency), रियल एस्टेट, लोन की शर्तें (loan\u00A0terms), निष्क्रिय आय (passive\u00A0income), लक्ष्य (goals), डैशबोर्ड, वित्तीय सेहत के पैमाने (health\u00A0metrics), कर (taxes)',
+        description: 'समझें कि निवेश, कर और लोन की योजना में क्या भूमिका है।',
+        covered: 'जोखिम (risk), एसेट क्लास, निवेश खाते (investment\u00A0accounts), विविधीकरण (diversification), वित्तीय स्वतंत्रता (financial\u00A0independence) का परिचय, एक से ज़्यादा मुद्राओं में पैसा (multi-currency), रियल एस्टेट, लोन की शर्तें (loan\u00A0terms), निष्क्रिय आय (passive\u00A0income), लक्ष्य (goals), डैशबोर्ड, वित्तीय सेहत के पैमाने (health\u00A0metrics), कर (taxes)',
       },
       psychology: {
         description: 'आपका मन पैसों के मामले में कैसे मदद भी करता है और नुकसान भी। व्यवहारगत पूर्वाग्रह, मानसिक मॉडल, और पैसे की बेहतर आदतें बनाना।',
@@ -753,11 +752,14 @@ export const learnHi: typeof learnEn = {
       new: 'नया',
       markRead: 'पढ़ा हुआ चिह्नित करें',
       markUnread: 'न पढ़ा चिह्नित करें',
+      markFailed: 'इस ब्राउज़र में निशान सेव नहीं हो सका।',
+      marked: 'पढ़ने का निशान लगा दिया',
+      unmarked: 'निशान हटा दिया',
       step: 'चरण {step}, कुल {count} में से',
       companionOptionalLabel: 'वैकल्पिक · {label}',
       companionOptionalFollows: '{host} के आगे का वैकल्पिक पाठ',
       companionFollows: '{host} के आगे का पाठ',
-      readCount: 'इस डिवाइस पर {total} में से {read} पढ़े गए',
+      readCount: 'इस ब्राउज़र में {total} में से {read} पर निशान',
       markLevelRead: 'स्तर को पढ़ा हुआ चिह्नित करें',
       markLevelUnread: 'स्तर को न पढ़ा चिह्नित करें',
       allLessons: '{level} स्तर के सभी पाठ',
@@ -790,30 +792,23 @@ export const learnHi: typeof learnEn = {
     },
     island: {
       minRead: 'मिनट में पढ़ें',
-      finishedEyebrow: 'सभी पाठ पढ़ लिए',
-      finishedHeading: 'आपने रास्ते के अब तक के सभी {count} पाठ पढ़ लिए हैं',
+      finishedEyebrow: 'सीखने का रास्ता',
+      finishedHeading: 'सभी {count} पाठों पर पढ़ने का निशान लगा है',
       finishedSub: 'नए पाठ प्रकाशित होते ही यहाँ दिखते हैं। सबके लिए वित्त और विषय सूची वापस आने के दूसरे तरीक़े हैं।',
-      returningEyebrow: 'जहाँ छोड़ा था वहीं से जारी रखें',
       returningSub: '{level} स्तर, पाठ {index} / {total}',
-      returningNote: 'इस डिवाइस पर {level} स्तर के {total} में से {read} पाठ पढ़े गए',
-      newEyebrow: 'पैसों की बातें आपके लिए नई हैं?',
-      newHeading: 'एक आम पहला कदम: {level} स्तर, यानी पैसे की बुनियादी भाषा',
-      newSub: 'पाठ 1: {title}',
+      returningNote: '{level} · इस ब्राउज़र में {total} में से {read} पर निशान',
       continueReading: 'पढ़ना जारी रखें',
       readLesson1: 'पाठ 1 पढ़ें',
       exploreInclusive: 'सबके लिए वित्त देखें',
-      finderHeading: 'अपनी ज़रूरत के पाठ खोजें',
-      finderBody: 'चुनें कि आप क्या समझना चाहते हैं, और किसी भी स्तर से चुने हुए पाठ और गाइड पाएँ।',
       finderLink: 'पाठ खोजक खोलें',
       seeAll: '{level} स्तर के सभी पाठ देखें',
       pathHeading: 'सीखने का रास्ता',
-      pathProgress: 'इस डिवाइस पर {total} में से {read} पढ़े गए',
+      pathProgress: 'इस ब्राउज़र में {total} में से {read} पर निशान',
       pathHint: 'क्रम में पढ़ें, या कोई भी स्तर खोलें',
-      notYetAvailable: 'अभी उपलब्ध नहीं',
-      youAreHere: 'आप यहाँ हैं',
-      srRead: 'पढ़ा',
+      notYetAvailable: 'आने वाला है',
+      youAreHere: 'आगे',
+      srRead: 'पढ़ने का निशान लगा है',
       lessonsCount: '{count} पाठ',
-      findHeading: 'पाठ खोजें',
       browseByTopic: 'विषय से देखें',
       glossary: 'शब्दावली',
       searchLabel: 'पाठ खोजें',
@@ -1050,6 +1045,7 @@ export const learnHi: typeof learnEn = {
 };
 
 export const learnEs: typeof learnEn = {
+  modules: modulesEs,
   learn: {
     levels: {
       discovery: 'Descubrimiento',
@@ -1066,7 +1062,7 @@ export const learnEs: typeof learnEn = {
     },
     summaries: {
       discovery: 'El lenguaje básico del dinero',
-      building: 'Presupuesto, riesgo y primeras inversiones',
+      building: 'Riesgo, inversión y objetivos financieros',
       psychology: 'Hábitos y sesgos que moldean decisiones',
       optimizing: 'Revisar y afinar un plan',
       mastery: 'Planificación patrimonial y el largo plazo',
@@ -1077,8 +1073,8 @@ export const learnEs: typeof learnEn = {
         covered: 'Patrimonio neto, activos, pasivos, flujo de efectivo, deuda, interés compuesto, liquidez, fondos de emergencia, poder adquisitivo, valor temporal del dinero, ahorrar frente a invertir, crédito, seguros',
       },
       building: {
-        description: 'Unir las piezas. Presupuestos, sistemas de ahorro y las primeras inversiones.',
-        covered: 'Presupuesto, riesgo, clases de activos, cuentas de inversión, diversificación, introducción a la independencia financiera, dinero en varias monedas, inmuebles, condiciones de los préstamos, ingresos pasivos, objetivos, panel de seguimiento, indicadores de salud financiera, impuestos',
+        description: 'Cómo encajan las inversiones, los impuestos y los préstamos en un plan.',
+        covered: 'Riesgo, clases de activos, cuentas de inversión, diversificación, introducción a la independencia financiera, dinero en varias monedas, inmuebles, condiciones de los préstamos, ingresos pasivos, objetivos, panel de seguimiento, indicadores de salud financiera, impuestos',
       },
       psychology: {
         description: 'Cómo tu mente ayuda y perjudica a tu dinero: sesgos conductuales, modelos mentales y creación de mejores hábitos de dinero.',
@@ -1228,11 +1224,14 @@ export const learnEs: typeof learnEn = {
       new: 'Nueva',
       markRead: 'Marcar como leída',
       markUnread: 'Marcar como no leída',
+      markFailed: 'El navegador no pudo guardar la marca.',
+      marked: 'Marcada como leída',
+      unmarked: 'Marca eliminada',
       step: 'Paso {step} de {count}',
       companionOptionalLabel: 'Opcional · {label}',
       companionOptionalFollows: 'Continuación opcional de {host}',
       companionFollows: 'Continuación de {host}',
-      readCount: '{read} de {total} leídas en este dispositivo',
+      readCount: '{read} de {total} marcadas en este navegador',
       markLevelRead: 'Marcar el nivel como leído',
       markLevelUnread: 'Marcar el nivel como no leído',
       allLessons: 'Todas las lecciones de {level}',
@@ -1265,30 +1264,23 @@ export const learnEs: typeof learnEn = {
     },
     island: {
       minRead: 'min de lectura',
-      finishedEyebrow: 'Todas las lecciones leídas',
-      finishedHeading: 'Has leído las {count} lecciones publicadas hasta ahora en la ruta',
+      finishedEyebrow: 'Ruta de aprendizaje',
+      finishedHeading: 'Las {count} lecciones están marcadas como leídas',
       finishedSub: 'Las lecciones nuevas aparecen aquí a medida que se publican. Finanzas inclusivas y la lista de temas son otras formas de volver a entrar.',
-      returningEyebrow: 'Sigue donde lo dejaste',
       returningSub: '{level}, lección {index} de {total}',
-      returningNote: '{read} de {total} lecciones de {level} leídas en este dispositivo',
-      newEyebrow: '¿Estás empezando a aprender sobre dinero?',
-      newHeading: 'Un punto de partida habitual es {level}, el lenguaje básico del dinero',
-      newSub: 'Lección 1: {title}',
+      returningNote: '{level} · {read} de {total} marcadas en este navegador',
       continueReading: 'Seguir leyendo',
       readLesson1: 'Leer la lección 1',
       exploreInclusive: 'Explorar Finanzas inclusivas',
-      finderHeading: 'Encuentra lecciones para lo que necesitas',
-      finderBody: 'Elige qué quieres entender y recibe lecciones y guías prácticas de cualquier nivel, seleccionadas a mano.',
       finderLink: 'Abrir el buscador de lecciones',
       seeAll: 'Ver todas las lecciones de {level}',
       pathHeading: 'La ruta de aprendizaje',
-      pathProgress: '{read} de {total} leídas en este dispositivo',
+      pathProgress: '{read} de {total} marcadas en este navegador',
       pathHint: 'Léela en orden o abre cualquier nivel',
-      notYetAvailable: 'Aún no disponible',
-      youAreHere: 'Estás aquí',
-      srRead: 'leída',
+      notYetAvailable: 'En preparación',
+      youAreHere: 'A continuación',
+      srRead: 'marcada como leída',
       lessonsCount: '{count} lecciones',
-      findHeading: 'Encuentra una lección',
       browseByTopic: 'Explorar por tema',
       glossary: 'Glosario',
       searchLabel: 'Buscar lecciones',
@@ -1532,6 +1524,7 @@ export const learnEs: typeof learnEn = {
  * because Czech has three plural forms (docs/i18n/cs-glossary.md).
  */
 export const learnCs: typeof learnEn = {
+  modules: modulesCs,
   learn: {
     levels: {
       discovery: 'Objevování',
@@ -1549,7 +1542,7 @@ export const learnCs: typeof learnEn = {
 
     summaries: {
       discovery: 'Základní jazyk peněz',
-      building: 'Rozpočty, riziko a první investice',
+      building: 'Riziko, investice a finanční cíle',
       psychology: 'Jak zvyky a zkreslení utvářejí rozhodnutí',
       optimizing: 'Revize a vylepšování plánu',
       mastery: 'Plánování pozůstalosti a dlouhá hra',
@@ -1561,8 +1554,8 @@ export const learnCs: typeof learnEn = {
         covered: 'Čisté jmění, aktiva, závazky, peněžní tok, dluh, složené úročení, likvidita, finanční rezerva, kupní síla, časová hodnota peněz, spoření a investování, úvěr, pojištění',
       },
       building: {
-        description: 'Skládání dílků dohromady. Rozpočty, systémy spoření a první investice.',
-        covered: 'Rozpočet, riziko, třídy aktiv, investiční účty, diverzifikace, úvod do finanční nezávislosti, více měn, nemovitosti, podmínky úvěrů, pasivní příjem, cíle, přehled, ukazatele finančního zdraví, daně',
+        description: 'Jak do plánu zapadají investice, daně a úvěry.',
+        covered: 'Riziko, třídy aktiv, investiční účty, diverzifikace, úvod do finanční nezávislosti, více měn, nemovitosti, podmínky úvěrů, pasivní příjem, cíle, přehled, ukazatele finančního zdraví, daně',
       },
       psychology: {
         description: 'Jak vám vlastní mysl s\u00A0penězi pomáhá i\u00A0škodí: behaviorální zkreslení, mentální modely a\u00A0budování lepších finančních návyků.',
@@ -1717,11 +1710,14 @@ export const learnCs: typeof learnEn = {
       new: 'Nové',
       markRead: 'Označit jako přečtené',
       markUnread: 'Označit jako nepřečtené',
+      markFailed: 'Prohlížeč nemohl značku uložit.',
+      marked: 'Označeno jako přečtené',
+      unmarked: 'Značka odebrána',
       step: 'Krok {step} z {count}',
       companionOptionalLabel: 'Volitelné · {label}',
       companionOptionalFollows: 'Volitelně navazuje na lekci {host}',
       companionFollows: 'Navazuje na lekci {host}',
-      readCount: 'Na tomto zařízení přečteno {read} z {total}',
+      readCount: 'V tomto prohlížeči označeno {read} z {total}',
       markLevelRead: 'Označit úroveň jako přečtenou',
       markLevelUnread: 'Označit úroveň jako nepřečtenou',
       allLessons: 'Všechny lekce úrovně {level}',
@@ -1754,30 +1750,23 @@ export const learnCs: typeof learnEn = {
     },
     island: {
       minRead: 'min čtení',
-      finishedEyebrow: 'Vše přečteno',
-      finishedHeading: 'Všechny dosavadní lekce na cestě máte přečtené ({count})',
+      finishedEyebrow: 'Vzdělávací cesta',
+      finishedHeading: 'Všechny lekce máte označené jako přečtené ({count})',
       finishedSub: 'Nové lekce se tu objeví, jakmile vyjdou. Inkluzivní finance a seznam témat jsou další cesty zpět.',
-      returningEyebrow: 'Pokračujte tam, kde to máte rozečtené',
       returningSub: '{level}, lekce {index} z {total}',
-      returningNote: 'Počet přečtených lekcí úrovně {level} na tomto zařízení: {read} z {total}',
-      newEyebrow: 'S penězi teprve začínáte?',
-      newHeading: 'Běžným výchozím bodem je úroveň {level}, základní jazyk peněz',
-      newSub: 'Lekce 1: {title}',
+      returningNote: '{level} · V tomto prohlížeči označeno {read} z {total}',
       continueReading: 'Pokračovat ve čtení',
       readLesson1: 'Přečíst lekci 1',
       exploreInclusive: 'Prozkoumat Inkluzivní finance',
-      finderHeading: 'Najděte lekce k tomu, co potřebujete',
-      finderBody: 'Vyberte, čemu chcete porozumět, a\u00A0získejte ručně vybrané lekce a\u00A0návody ze všech úrovní.',
       finderLink: 'Otevřít hledání lekcí',
       seeAll: 'Zobrazit všechny lekce úrovně {level}',
       pathHeading: 'Vzdělávací cesta',
-      pathProgress: 'Na tomto zařízení přečteno {read} z {total}',
+      pathProgress: 'V tomto prohlížeči označeno {read} z {total}',
       pathHint: 'Čtěte popořadě, nebo otevřete kteroukoli úroveň',
-      notYetAvailable: 'Zatím není k dispozici',
-      youAreHere: 'Jste tady',
-      srRead: 'přečteno',
+      notYetAvailable: 'Připravujeme',
+      youAreHere: 'Na řadě',
+      srRead: 'označeno jako přečtené',
       lessonsCount: 'počet lekcí: {count}',
-      findHeading: 'Najít lekci',
       browseByTopic: 'Procházet podle tématu',
       glossary: 'Slovníček pojmů',
       searchLabel: 'Hledat v lekcích',
@@ -2015,6 +2004,7 @@ export const learnCs: typeof learnEn = {
 
 /** Marathi. Vocabulary from docs/i18n/mr-glossary.md. */
 export const learnMr: typeof learnEn = {
+  modules: modulesMr,
   learn: {
     levels: {
       discovery: 'ओळख',
@@ -2031,7 +2021,7 @@ export const learnMr: typeof learnEn = {
     },
     summaries: {
       discovery: 'पैशांची मूलभूत भाषा',
-      building: 'बजेट, जोखीम आणि पहिली गुंतवणूक',
+      building: 'जोखीम, गुंतवणूक आणि आर्थिक ध्येये',
       psychology: 'सवयी आणि पूर्वग्रह निर्णयांना कसे आकार देतात',
       optimizing: 'योजनेचा आढावा आणि सुधारणा',
       mastery: 'वारसा नियोजन आणि दीर्घ पल्ला',
@@ -2042,8 +2032,8 @@ export const learnMr: typeof learnEn = {
         covered: 'निव्वळ संपत्ती (net worth), मालमत्ता (assets), देणी (liabilities), रोख प्रवाह (cash flow), कर्ज (debt), चक्रवाढ व्याज (compound interest), तरलता (liquidity), आपत्कालीन निधी (emergency funds), क्रयशक्ती (purchasing power), पैशाचे कालमूल्य (time value of money), बचत विरुद्ध गुंतवणूक (saving vs investing), उधारी (credit), विमा (insurance)',
       },
       building: {
-        description: 'तुकडे एकत्र जोडणे. बजेट, बचतीची व्यवस्था आणि पहिली गुंतवणूक.',
-        covered: 'बजेट, जोखीम (risk), मालमत्ता प्रकार (asset classes), गुंतवणूक खाती (investment accounts), विविधीकरण (diversification), आर्थिक स्वातंत्र्याची ओळख (financial independence), अनेक चलने (multi-currency), स्थावर मालमत्ता (real estate), कर्जाच्या अटी (loan terms), निष्क्रिय उत्पन्न (passive income), उद्दिष्टे (goals), डॅशबोर्ड, आर्थिक आरोग्याचे निर्देशक (health metrics), कर (taxes)',
+        description: 'गुंतवणूक, कर आणि कर्जे यांचा योजनेतला परस्परसंबंध.',
+        covered: 'जोखीम (risk), मालमत्ता प्रकार (asset classes), गुंतवणूक खाती (investment accounts), विविधीकरण (diversification), आर्थिक स्वातंत्र्याची ओळख (financial independence), अनेक चलने (multi-currency), स्थावर मालमत्ता (real estate), कर्जाच्या अटी (loan terms), निष्क्रिय उत्पन्न (passive income), उद्दिष्टे (goals), डॅशबोर्ड, आर्थिक आरोग्याचे निर्देशक (health metrics), कर (taxes)',
       },
       psychology: {
         description: 'पैशांच्या बाबतीत मन कधी मदत करते, कधी नुकसान करते. विचारातील पूर्वग्रह, विचारांचे आराखडे आणि पैशांच्या चांगल्या सवयी.',
@@ -2193,11 +2183,14 @@ export const learnMr: typeof learnEn = {
       new: 'नवीन',
       markRead: 'वाचले म्हणून खूण करा',
       markUnread: 'न वाचलेले म्हणून खूण करा',
+      markFailed: 'या ब्राउझरमध्ये खूण जतन करता आली नाही.',
+      marked: 'वाचले म्हणून खूण केली',
+      unmarked: 'खूण काढली',
       step: 'पायरी {step}, एकूण {count} पैकी',
       companionOptionalLabel: 'ऐच्छिक · {label}',
       companionOptionalFollows: '{host} नंतरचा ऐच्छिक पुढचा धडा',
       companionFollows: '{host} चा पुढचा भाग',
-      readCount: 'या डिव्हाइसवर {total} पैकी {read} वाचले',
+      readCount: 'या ब्राउझरमध्ये {total} पैकी {read} धड्यांवर खूण',
       markLevelRead: 'पातळी वाचली म्हणून खूण करा',
       markLevelUnread: 'पातळी न वाचलेली म्हणून खूण करा',
       allLessons: '{level} चे सर्व धडे',
@@ -2229,30 +2222,23 @@ export const learnMr: typeof learnEn = {
     },
     island: {
       minRead: 'मिनिटांचे वाचन',
-      finishedEyebrow: 'सर्व धडे वाचून झाले',
-      finishedHeading: 'मार्गावरचे आत्तापर्यंतचे सर्व {count} धडे तुम्ही वाचले आहेत',
+      finishedEyebrow: 'शिकण्याचा मार्ग',
+      finishedHeading: 'सर्व {count} धडे वाचले म्हणून खूण केली आहे',
       finishedSub: 'नवीन धडे प्रसिद्ध होतील तसे इथे दिसतील. सर्वसमावेशक वित्त आणि विषयांची यादी हे परत येण्याचे आणखी मार्ग आहेत.',
-      returningEyebrow: 'मागच्या वेळी जिथे वाचन थांबले, तिथून पुढे वाचा',
       returningSub: '{level}, धडा {index}, एकूण {total} पैकी',
-      returningNote: 'या डिव्हाइसवर {level} चे {total} पैकी {read} धडे वाचले',
-      newEyebrow: 'पैशांच्या बाबतीत तुम्ही नवीन आहात?',
-      newHeading: 'एक सामान्य सुरुवात म्हणजे {level}, पैशांची मूलभूत भाषा',
-      newSub: 'धडा 1: {title}',
+      returningNote: '{level} · या ब्राउझरमध्ये {total} पैकी {read} वर खूण',
       continueReading: 'पुढे वाचा',
       readLesson1: 'धडा 1 वाचा',
       exploreInclusive: 'सर्वसमावेशक वित्त पाहा',
-      finderHeading: 'तुमच्या गरजेचे धडे शोधा',
-      finderBody: 'तुम्हाला काय समजून घ्यायचे आहे ते निवडा आणि कोणत्याही पातळीतील निवडक धडे व ‘कसे करायचे’ मार्गदर्शिका मिळवा.',
       finderLink: 'धडा शोधक उघडा',
       seeAll: '{level} चे सर्व धडे पाहा',
       pathHeading: 'शिकण्याचा मार्ग',
-      pathProgress: 'या डिव्हाइसवर {total} पैकी {read} वाचले',
+      pathProgress: 'या ब्राउझरमध्ये {total} पैकी {read} धड्यांवर खूण',
       pathHint: 'क्रमाने वाचा, किंवा कोणतीही पातळी उघडा',
-      notYetAvailable: 'अजून उपलब्ध नाही',
-      youAreHere: 'तुम्ही इथे आहात',
-      srRead: 'वाचले',
+      notYetAvailable: 'नियोजित',
+      youAreHere: 'पुढे',
+      srRead: 'वाचले म्हणून खूण केली आहे',
       lessonsCount: 'धडे: {count}',
-      findHeading: 'धडा शोधा',
       browseByTopic: 'विषयानुसार पाहा',
       glossary: 'शब्दसूची',
       searchLabel: 'धडे शोधा',

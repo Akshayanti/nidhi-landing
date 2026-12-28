@@ -26,6 +26,17 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 28, 2026',
+    iso: '2026-12-28',
+    material: true,
+    summary: 'Opening a lesson no longer marks it as read. You choose which lessons to mark, and the learning path uses those marks to show progress within each module.',
+    details: [
+      'The button at the end of a lesson adds its identifier to the reading list (nidhi-reading-progress) in this browser or removes it. You can still change marks on the lesson lists. Marks from earlier visits stay until you change them.',
+      'The learning path suggests the first lesson without a mark. The modules on the learning path and level pages use the same list to count marks and point to the first unmarked lesson within each module. Optional reading does not count towards these totals. There is no new storage key, history of visits or saved place within a lesson.',
+      'The reading list stays in your browser. The new mark button and the shortcuts for common money questions on the learning path are excluded from click recording. Following a link still counts a visit to the destination page as usual.',
+    ],
+  },
+  {
     date: 'Dec 25, 2026',
     iso: '2026-12-25',
     material: true,

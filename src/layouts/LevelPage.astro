@@ -18,10 +18,13 @@
 import BaseLayout from './BaseLayout.astro';
 import { LevelLessons, type PostData } from '../components/LearningPath';
 import LessonsInEnglish from '../components/LessonsInEnglish.astro';
-import { LADDER_LEVELS } from '../utils/home/startingPoints';
+import { LADDER_LEVELS, toolList } from '../utils/home/startingPoints';
 import { getPathPosts } from '../utils/learnPosts';
-import { tagChipLabel } from '../utils/tags';
-import { DEFAULT_LOCALE, DATE_LOCALE, LOCALES, blogTagPath, dict, format, localizedPath, type Locale } from '../i18n';
+import { getCollection } from 'astro:content';
+import { guidesByMainLesson, guidePath } from '../utils/guides';
+import { groupModules } from '../utils/learningModules';
+import { plural } from '../i18n/plural';
+import { DEFAULT_LOCALE, DATE_LOCALE, LOCALES, dict, format, localizedPath, type Locale } from '../i18n';
 
 interface Props {
   level: (typeof LADDER_LEVELS)[number];
@@ -50,7 +53,36 @@ const ladderIndex = LADDER_LEVELS.indexOf(level);
 const prev = [...liveLevels].reverse().find((id) => LADDER_LEVELS.indexOf(id) < ladderIndex);
 const next = liveLevels.find((id) => LADDER_LEVELS.indexOf(id) > ladderIndex);
 
-// Every tag a card on this page can show needs its own link.
+// Only resources paired with a published lesson in this module.
+const guides = await guidesByMainLesson();
+const tools = new Map((await getCollection('blog')).map(p => [p.data.slug, p.data.relatedTool]));
+const toolTitles = new Map(toolList().map(({ href, key }) =>
+  [href, strings.freeHub.tools[key === 'netWorth' ? 'multiCurrencyNetWorth' : key].title]));
+const m = strings.modules;
+const s = strings.blogIndex.island;
+const units = groupModules(levelPosts).map(({ id, rows, core }, i) => {
+  const practice = new Map<string, { title: string; english: boolean }>();
+  for (const lesson of core) {
+    for (const g of guides.get(lesson.id) ?? []) {
+      practice.set(guidePath(g.slug), { title: g.title, english: true });
+    }
+    const tool = tools.get(lesson.id);
+    if (tool) {
+      const path = tool.url.replace(/\/?$/, '/');
+      const title = toolTitles.get(path);
+      if (title) practice.set(localizedPath(locale, path), { title, english: false });
+    }
+  }
+  return {
+    id,
+    ...m.topics[id],
+    label: format(m.unit, { n: i + 1 }),
+    count: `${core.length} ${plural(DATE_LOCALE[locale], core.length, s.lessonOne, s.lessonFew, s.lessonMany)}`,
+    minutes: core.reduce((sum, p) => sum + p.readingTime, 0),
+    posts: rows,
+    practice: [...practice].map(([href, link]) => ({ href, ...link })),
+  };
+});
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -115,7 +147,8 @@ const itemListSchema = {
         <LevelLessons
           client:idle
           level={level}
-          posts={levelPosts}
+          units={units}
+          moduleWords={{ first: m.first, marks: m.marks, skip: m.skip, practice: m.practice, progress: m.progress }}
           strings={learn.island}
           inclusiveLabel={learn.levels['inclusive-finances'] ?? learn.levelFallback}
           dateLocale={DATE_LOCALE[locale]}

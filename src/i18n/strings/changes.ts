@@ -61,6 +61,45 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-28',
+    items: [
+      {
+        id: 'learning-modules',
+        lead: {
+          en: 'Short modules on the learning path',
+          hi: 'सीखने के रास्ते पर छोटे मॉड्यूल',
+          es: 'Módulos breves en la ruta de aprendizaje',
+          cs: 'Krátké moduly na vzdělávací cestě',
+          mr: 'शिकण्याच्या मार्गावर छोटे भाग',
+        },
+        text: {
+          en: 'Each module starts with a question and shows how long the lessons take. You can jump to a payslip or a budget. The next lesson stays on the main path, with optional reading alongside.',
+          hi: 'हर मॉड्यूल एक सवाल से शुरू होता है और बताता है कि पाठ पढ़ने में कितना समय लगेगा। वेतन पर्ची या बजट पर सीधे जा सकते हैं। अगला पाठ मुख्य रास्ते पर ही रहता है। साथ में और पढ़ने का विकल्प भी है।',
+          es: 'Cada módulo empieza con una pregunta e indica cuánto se tarda en leer las lecciones. Puedes ir directamente al recibo de sueldo o al presupuesto. La lección siguiente sigue la ruta principal y las lecturas opcionales van aparte.',
+          cs: 'Každý modul začíná otázkou a uvádí čas na přečtení lekcí. Můžete přejít rovnou k výplatní pásce nebo rozpočtu. Další lekce vás vede po hlavní cestě. Volitelné čtení najdete vedle ní.',
+          mr: 'प्रत्येक भागाच्या सुरुवातीला एक प्रश्न आणि धडे वाचायला लागणारा वेळ दिसतो. पगाराची पावती किंवा बजेट यांबद्दल थेट वाचता येते. पुढचा धडा मुख्य मार्गावरच असतो. आणखी वाचायचे असल्यास त्याच्या शेजारी दुवे आहेत.',
+        },
+      },
+      {
+        id: 'lesson-marks',
+        lead: {
+          en: 'Mark a lesson as read',
+          hi: 'पाठ पढ़ने का निशान',
+          es: 'Marcar una lección como leída',
+          cs: 'Označení přečtené lekce',
+          mr: 'धडा वाचल्याची खूण',
+        },
+        text: {
+          en: 'Opening a lesson no longer marks it as read. You can add or remove a mark at the end of the lesson. Earlier marks stay in this browser, and each module points to the first lesson without a mark.',
+          hi: 'अब पाठ खोलने भर से पढ़ने का निशान नहीं लगता। पाठ के अंत में निशान लगा या हटा सकते हैं। पुराने निशान इसी ब्राउज़र में रहते हैं। हर मॉड्यूल में बिना निशान वाले पहले पाठ का लिंक है।',
+          es: 'Abrir una lección ya no la marca como leída. Puedes poner o quitar la marca al final. Las marcas anteriores se conservan en este navegador y cada módulo te indica la primera lección sin marcar.',
+          cs: 'Otevřením se už lekce neoznačí jako přečtená. Na konci lekce můžete značku přidat nebo odebrat. Starší značky zůstávají v tomto prohlížeči a každý modul ukazuje na první neoznačenou lekci.',
+          mr: 'आता धडा उघडल्यावर आपोआप खूण होत नाही. धड्याच्या शेवटी खूण करता किंवा काढता येते. आधीच्या खुणा याच ब्राउझरमध्ये राहतात. प्रत्येक भागात खूण नसलेल्या पहिल्या धड्याचा दुवा दिसतो.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-25',
     items: [
       {

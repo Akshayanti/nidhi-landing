@@ -9,7 +9,8 @@ import { LADDER_LEVELS } from '../utils/home/startingPoints';
 import LocalRules from '../components/LocalRules.astro';
 import type { LocalRuleArea } from '../utils/localRules';
 import type { LayeredReadingTime } from '../utils/readingTime';
-import { DEFAULT_LOCALE, dict } from '../i18n';
+import type { LessonContext } from '../utils/learningModules';
+import { DEFAULT_LOCALE, dict, format } from '../i18n';
 import { shareCard } from '../utils/shareCard.ts';
 import { GLOSSARY_CARD_ID, termId } from '../utils/glossary.mjs';
 import LessonShare from '../components/LessonShare.astro';
@@ -38,10 +39,7 @@ interface Props {
     url: string;
     type: string;
   }>;
-  prevSlug?: string | null;
-  prevTitle?: string | null;
-  nextSlug?: string | null;
-  nextTitle?: string | null;
+  context: LessonContext;
   faq?: Array<{ question: string; answer: string }>;
   /**
    * Up to 3 "Keep reading" cards. Resolved upstream in
@@ -66,10 +64,13 @@ interface Props {
   guides?: { slug: string; title: string; minutes: number }[];
 }
 
-const { title, seoTitle, description, tldr, pubDate, updatedDate, corrections = [], level, tags, readingTime, regulatoryNote, referentialReading, prevSlug, prevTitle, nextSlug, nextTitle, faq, relatedPosts = [], relatedTool, seriesPosition, takeaways = [], glossary = [], localRules = [], guides = [] } = Astro.props;
+const { title, seoTitle, description, tldr, pubDate, updatedDate, corrections = [], level, tags, readingTime, regulatoryNote, referentialReading, context, faq, relatedPosts = [], relatedTool, seriesPosition, takeaways = [], glossary = [], localRules = [], guides = [] } = Astro.props;
 // A lesson is English in every edition, so its chrome reads the English names.
 // Ladder levels only: an Inclusive Finances guide is not a step in a series.
 const levelLabel = (LADDER_LEVELS as readonly string[]).includes(level) ? dict(DEFAULT_LOCALE).learn.levels[level] : undefined;
+const { modules: m, learn } = dict(DEFAULT_LOCALE);
+const { module: unit, previous, next, host, optional } = context;
+const atEnd = unit && unit.position === unit.lessons.length;
 const relatedToolId = relatedTool?.url.split('/').filter(Boolean).pop();
 // The level is named above the title, so it is not listed again as a topic.
 const topicTags = tags.filter((t) => t !== level);
@@ -191,8 +192,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }}
   image={card?.image}
   imageAlt={card?.imageAlt}
-  prevUrl={prevSlug ? `/blog/${prevSlug}/` : null}
-  nextUrl={nextSlug ? `/blog/${nextSlug}/` : null}
+  prevUrl={previous ? `/blog/${previous.slug}/` : null}
+  nextUrl={unit && next ? `/blog/${next.slug}/` : null}
   jsonLd={allSchemas}
 >
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -246,6 +247,27 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
             </span>
           )}
         </div>
+        {unit && (
+          <details class="post-unit">
+            <summary class="disclosure">
+              <strong>{format(m.unit, { n: unit.number })} · {m.topics[unit.id].question}</strong>
+              <span>{format(m.position, { n: unit.position, total: unit.lessons.length })}</span>
+            </summary>
+            <p>{m.topics[unit.id].outcome}</p>
+            <ol>
+              {unit.lessons.map((lesson, i) => (
+                <li>
+                  {i + 1 === unit.position
+                    ? <strong aria-current="step">{lesson.title}</strong>
+                    : <a href={`/blog/${lesson.slug}/`}>{lesson.title}</a>}
+                  {' '}· {lesson.minutes} {learn.island.minRead}
+                </li>
+              ))}
+            </ol>
+            <a href={`/blog/${level}/#module-${unit.id}`}>{m.browse}</a>
+          </details>
+        )}
+        {host && <p class="post-next-place">{m.optional} · <a href={`/blog/${host.slug}/`}>{m.back} · {host.title}</a></p>}
         <h1 class="post-title">{title}</h1>
         {/* Shown, not swapped in quietly: one line under the title, and what was
             wrong and what the lesson says now behind it. */}
@@ -494,11 +516,11 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         */}
         {relatedTool && (
           <aside class="post-tool" aria-labelledby="post-tool-h">
-            <h2 id="post-tool-h" class="post-tool-title">Now apply it to your money</h2>
+            <h2 id="post-tool-h" class="post-tool-title">{m.practice}</h2>
             <ol class="post-tool-steps">
               <li class="post-tool-step post-tool-step--done">
                 <span class="post-tool-stepLabel">Learn</span>
-                <span class="post-tool-stepBody">{title} <span class="post-tool-check">(read)</span></span>
+                <span class="post-tool-stepBody">{title}</span>
               </li>
               {relatedTool.idea && (
                 <li class="post-tool-step">
@@ -571,22 +593,48 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           button. It comes after the lesson's own material, the questions and
           the suggested reading (owner, Dec 18 2026), and before the rest.
         */}
-        {(prevSlug || nextSlug || seriesPosition) && (
-          <nav class="post-next" aria-label="Next and previous lesson">
-            {nextSlug && nextTitle && (
-              <a class="btn btn--primary post-next-main" href={`/blog/${nextSlug}/`} data-attr="post-nav-next">Next lesson: {nextTitle}</a>
-            )}
-            {seriesPosition && levelLabel && (
-              <p class="post-next-place">
-                This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
-                <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
-              </p>
-            )}
-            {prevSlug && prevTitle && (
-              <p class="post-next-place">Previous lesson: <a href={`/blog/${prevSlug}/`} data-attr="post-nav-prev">{prevTitle}</a></p>
-            )}
-          </nav>
-        )}
+        <nav class="post-next" aria-label="Next and previous lesson">
+          {unit && atEnd && (
+            <div class="post-finish">
+              <h2>{format(m.end, { n: unit.number })} · {m.topics[unit.id].question}</h2>
+              {seriesPosition?.index === seriesPosition?.total && <strong>{m.endLevel} · {levelLabel}</strong>}
+              <a href={`/blog/${level}/#module-${unit.id}`}>{m.browse}</a>
+            </div>
+          )}
+          <div class="post-mark ph-no-capture">
+            <button type="button" class="btn btn--outline" hidden data-mark
+              data-mark-read={learn.island.markRead} data-mark-unread={learn.island.markUnread}
+              data-marked={learn.island.marked} data-unmarked={learn.island.unmarked}
+              data-mark-error={learn.island.markFailed}>{learn.island.markRead}</button>
+            <p class="post-next-place" data-mark-status role="status"></p>
+            <p class="post-next-place" data-mark-note hidden>{m.marks}</p>
+          </div>
+          {next && (
+            <a class="btn btn--primary post-next-main" href={`/blog/${next.slug}/`} data-attr="post-nav-next">
+              {host ? m.resume : learn.island.next} · {next.title} · {next.minutes} {learn.island.minRead}
+            </a>
+          )}
+          {host && <a href={`/blog/${host.slug}/`}>{m.back} · {host.title}</a>}
+          {optional.length > 0 && (
+            <aside class="post-optional">
+              <strong>{m.optional}</strong>
+              <ul>
+                {optional.map(item => (
+                  <li><a href={`/blog/${item.slug}/`}>{item.title}</a> · {item.minutes} {learn.island.minRead}</li>
+                ))}
+              </ul>
+            </aside>
+          )}
+          {seriesPosition && levelLabel && (
+            <p class="post-next-place">
+              This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
+              <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
+            </p>
+          )}
+          {previous && (
+            <p class="post-next-place">Previous lesson: <a href={`/blog/${previous.slug}/`} data-attr="post-nav-prev">{previous.title}</a></p>
+          )}
+        </nav>
 
         <div class="disclaimer">
           <strong>A quick note:</strong> This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.
@@ -1142,7 +1190,6 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     color: var(--color-text-primary);
   }
 
-  .post-tool-check,
   .post-tool-note {
     color: var(--color-text-muted);
     font-size: var(--text-small);
@@ -1285,8 +1332,50 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   /* The next step, after the suggested reading */
+  .post-unit, .post-optional, .post-finish {
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--color-bg-subtle);
+    border-radius: 12px;
+    padding: var(--space-3) var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  .post-unit {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-small);
+    border: 1px solid var(--color-link-edge);
+  }
+
+  .post-unit summary { display: grid; min-height: 44px; align-content: center; padding-right: 36px; }
+  .post-unit summary strong { color: var(--color-deep-blue); }
+  .post-unit :is(p, ol), .post-optional ul { margin-block: var(--space-2); }
+  .post-unit ol, .post-optional ul { padding-inline-start: 1.2em; }
+  .post-unit li, .post-optional li { padding-block: 4px; }
+  .post-finish { display: grid; gap: var(--space-2); }
+  .post-finish h2 { font-size: var(--text-lg); margin: 0; }
+  .post-mark [hidden] { display: none; }
+  .post-mark p.post-next-place, .post-unit p { font-size: var(--text-base); line-height: 1.6; }
+  .post-unit a, .post-optional a, .post-finish a, .post-next > a:not(.btn) {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    padding-block: 10px;
+    font-size: var(--text-base);
+  }
+  .post-mark .btn { margin-bottom: var(--space-2); }
+  .post-next a:not(.btn), .post-unit a {
+    color: var(--color-deep-blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
   .post-next {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: var(--space-3);
     justify-items: start;
     margin: var(--space-8) 0;
