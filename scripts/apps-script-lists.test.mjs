@@ -316,7 +316,7 @@ describe('sameString_', () => {
 
 describe('waitlist.gs sign-up: what a request can make it write', () => {
   /** Loads the script over a sheet that can be added to, with a lock and a property store. */
-  function loadWritable(rows) {
+  function loadWritable(rows, volunteers = [['Timestamp', 'Email', 'Planner beta (optional)']]) {
     const store = { SPREADSHEET_ID: 'x', SHEET_NAME: 'tab', SITE_URL: 'https://nidhi.today', waitlist_deduped_v1: '1' };
     const c = load('scripts/waitlist.gs', rows);
     const state = { locked: false, tracked: [], flushed: false, notices: [] };
@@ -334,7 +334,14 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
       appendRow: (values) => { if (!state.locked) throw new Error('appendRow without the lock'); rows.push(values); },
       deleteRow: () => {},
     };
-    c.SpreadsheetApp.openById = () => ({ getSheetByName: () => sheet });
+    c.SpreadsheetApp.openById = (id) => {
+      if (id !== VOLUNTEER_SHEET_ID) return { getSheetByName: () => sheet };
+      state.reads = (state.reads || 0) + 1;
+      if (state.locked) throw new Error('count inside lock');
+      if (state.onRead) state.onRead();
+      if (!volunteers) throw new Error('unavailable');
+      return { getSheets: () => [fakeSheet(volunteers)] };
+    };
     c.PropertiesService = { getScriptProperties: () => ({
       getProperty: (k) => (k in store ? store[k] : null),
       setProperty: (k, v) => { store[k] = String(v); },
@@ -349,8 +356,12 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
   const header = ['email', 'source', 'created_at'];
   const signup = (c, fields) => answer(c.doPost({ parameter: { action: 'waitlist', ...fields }, postData: { contents: '' } }));
 
-  it('sends one fixed notice after a committed join, never for a retry or refusal', () => {
-    const { c, state } = loadWritable([header.slice()]);
+  it('counts valid beta opt-ins once after the join, never sending for a retry or refusal', () => {
+    const { c, state } = loadWritable([header.slice()], [
+      ['Timestamp', 'Email', 'Planner beta (optional)'],
+      [WHEN, 'READER@example.org', BETA], [WHEN, 'other@x.io', BETA],
+      [WHEN, 'other@x.io', BETA], [WHEN, 'unticked@x.io', ''], [WHEN, 'bad', BETA],
+    ]);
     const fields = { email: 'reader@example.org', source: '/beta/', to: 'stranger@example.org', test: true };
     assert.deepEqual(signup(c, fields), { ok: true });
     assert.deepEqual(signup(c, { email: 'READER@example.org' }), { ok: true });
@@ -358,9 +369,32 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
     state.refuseLock = true;
     assert.equal(signup(c, { email: 'other@example.org' }).error, 'locked');
     assert.deepEqual(state.notices, [{
-      args: ['owner@example.net', 'New beta signup', 'Someone joined the beta waitlist.'],
+      args: ['owner@example.net', 'New beta signup', 'Someone joined the beta waitlist.\n\nBeta list including volunteer opt-ins: 2'],
       locked: false, flushed: true,
     }]);
+    assert.equal(state.reads, 1);
+  });
+
+  it('does not present a partial beta count when volunteers cannot be read', () => {
+    for (const volunteers of [null, [['Email', 'Timestamp']]]) {
+      const { c, state } = loadWritable([header.slice()], volunteers);
+      assert.deepEqual(signup(c, { email: 'reader@example.org' }), { ok: true });
+      assert.equal(state.notices[0].args[2], 'Someone joined the beta waitlist.\n\nBeta list including volunteer opt-ins: unavailable');
+    }
+  });
+
+  it('recounts once if the waitlist grew while reading the volunteer sheet', () => {
+    for (const stable of [true, false]) {
+      const { c, state, rows } = loadWritable([header.slice()]);
+      state.onRead = () => {
+        rows.push(['extra' + state.reads + '@x.io', '/', WHEN]);
+        if (stable) state.onRead = null;
+      };
+      assert.deepEqual(signup(c, { email: 'reader@example.org' }), { ok: true });
+      assert.equal(state.reads, 2);
+      assert.equal(state.notices.length, 1);
+      assert.ok(state.notices[0].args[2].endsWith(stable ? ': 2' : ': unavailable'));
+    }
   });
 
   it('releases the lock without notifying on a failed flush', () => {

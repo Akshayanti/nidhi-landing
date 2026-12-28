@@ -116,7 +116,7 @@
 // Which source this is: a hash of this file, written by `npm run gs:version`
 // and checked by a test. The health answer reports it, so the deployed
 // script can be compared with main (docs/operations.md, #443).
-var VERSION = '44bba4b033b1';
+var VERSION = 'd24b2e57c9cd';
 
 /**
  * The mails' colours, each named for the site token it copies (:root in
@@ -591,13 +591,18 @@ function handleCount_(e) {
   if (!given || given.length > MAX_TOKEN_LENGTH_ || !sameString_(sha256Hex_(given), COUNT_TOKEN_SHA256_)) {
     return jsonResponse_({ ok: false, error: 'forbidden' });
   }
+  return jsonResponse_({ ok: true, count: ownerListTotal_() });
+}
+
+// Use the same distinct, confirmed population for the protected count and notices.
+function ownerListTotal_() {
   var seen = {};
   var count = 0;
   listConfirmedSubscribers_().forEach(function (s) {
     var email = String((s && s.email) || '').toLowerCase();
     if (email && email.indexOf('@') > 0 && !seen[email]) { seen[email] = true; count++; }
   });
-  return jsonResponse_({ ok: true, count: count });
+  return count;
 }
 
 function safeSiteUrl_() {
@@ -1352,7 +1357,7 @@ function handleConfirm_(e, method) {
   }
 
   // Only the transition from pending reaches here, even if the link is retried.
-  notifySignupOwner_(false);
+  notifyListOwner_(SIGNUP_NOTICE_);
   trackPosthog_('blog_subscribe_confirmed', distinctIdForEmail_(email), {});
   if (method === 'POST') return jsonResponse_({ ok: true });
   return redirectResponse_(cfg.siteUrl + '/subscription-confirmed/');
@@ -1397,7 +1402,7 @@ function handleUnsubscribe_(e, method) {
     // A confirmation link still out there (the reader used the unsubscribe
     // header on the confirmation mail) must not bring the row back.
     sh.getRange(row, COL.confirmToken).setValue('');
-    return { email: who, changed: true };
+    return { email: who, changed: true, wasConfirmed: currentStatus === 'confirmed' };
   });
 
   if (!result) {
@@ -1408,6 +1413,7 @@ function handleUnsubscribe_(e, method) {
   }
   if (result.changed) {
     trackPosthog_('blog_unsubscribe', distinctIdForEmail_(result.email), { method: method });
+    if (result.wasConfirmed) notifyListOwner_(UNSUBSCRIBE_NOTICE_);
   }
 
   // Gmail's RFC 8058 one-click unsubscribe POSTs and expects a 2xx JSON
@@ -2700,14 +2706,19 @@ function formBody_(e) {
 // ============================================================================
 // Shared helpers: end
 
+var TOTAL_LABEL_ = 'Confirmed newsletter subscribers';
 var SIGNUP_NOTICE_ = {
   subject: 'New newsletter signup',
   body: 'Someone confirmed a newsletter subscription.',
 };
+var UNSUBSCRIBE_NOTICE_ = {
+  subject: 'Newsletter unsubscribe',
+  body: 'Someone unsubscribed from the newsletter.',
+};
 
 // Signup notice: begin
-// Both web apps run as the deploying owner. No address or message comes
-// from the request or the sheet. Keep this block identical in both scripts.
+// Both web apps run as the deploying owner. Only a numeric total can
+// enter the fixed message from the sheets. Keep this block identical in both scripts.
 function signupNoticeAccount_() {
   var owner = Session.getEffectiveUser().getEmail();
   if (!isValidEmail_(owner)) throw new Error('No signup notice account');
@@ -2724,16 +2735,24 @@ function checkSignupNotice_() {
 }
 
 // Best effort, after the sheet lock is released. Leave the last 50
-// recipients for reader mail. A delivery failure never rolls back a signup.
-function notifySignupOwner_(test) {
+// recipients for reader mail. A delivery failure never rolls back a list change.
+function notifyListOwner_(notice) {
   try {
     var account = signupNoticeAccount_();
     if (!(account.remaining > 50)) {
       console.warn('Signup notice skipped to reserve mail quota');
       return false;
     }
-    var subject = test ? '[Demo] ' + SIGNUP_NOTICE_.subject : SIGNUP_NOTICE_.subject;
-    MailApp.sendEmail(account.owner, subject, SIGNUP_NOTICE_.body);
+    // A total is a snapshot after the write, never a row number. Count
+    // failures must not hide a change or pass a service error into mail.
+    var total = 'unavailable';
+    try {
+      var count = ownerListTotal_();
+      if (Number.isSafeInteger(count) && count >= 0) total = String(count);
+    } catch (_) {
+      console.warn('List total unavailable');
+    }
+    MailApp.sendEmail(account.owner, notice.subject, notice.body + '\n\n' + TOTAL_LABEL_ + ': ' + total);
     return true;
   } catch (_) {
     console.warn('Signup notice could not be sent');
@@ -2743,7 +2762,8 @@ function notifySignupOwner_(test) {
 
 // Call through the temporary editor wrapper in docs/operations.md before deployment.
 function testSignupNoticeFromEditor_() {
-  if (!notifySignupOwner_(true)) throw new Error('Check signup notice authorization and quota');
+  var demo = { subject: '[Demo] ' + SIGNUP_NOTICE_.subject, body: SIGNUP_NOTICE_.body };
+  if (!notifyListOwner_(demo)) throw new Error('Check signup notice authorization and quota');
 }
 // Signup notice: end
 // ============================================================================

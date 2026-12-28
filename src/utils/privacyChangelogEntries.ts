@@ -29,9 +29,9 @@ export const writtenChangelog: ChangelogEntry[] = [
     date: 'Dec 28, 2026',
     iso: '2026-12-28',
     material: true,
-    summary: 'The site owner gets an email when someone confirms a newsletter subscription or joins the beta waitlist. Opening a lesson no longer marks it as read. You choose which lessons to mark, and the learning path uses those marks to show progress within each module.',
+    summary: 'The site owner gets an email with the current list total when someone confirms or cancels a newsletter subscription or joins the beta waitlist. Opening a lesson no longer marks it as read. You choose which lessons to mark, and the learning path uses those marks to show progress within each module.',
     details: [
-      'The notification says only which list someone joined. It contains no subscriber address, signup page, identifier or other reader details. The scripts use the existing Google Workspace account. No new visitor information is collected or stored.',
+      'The email reports the type of change and the list total when available. The newsletter total counts confirmed subscribers. The beta total counts each address once across site signups and volunteers who asked for a beta invitation. The notification includes no subscriber address, signup page, identifier or other reader details. No new visitor information is collected or stored.',
       'The button at the end of a lesson adds its identifier to the reading list (nidhi-reading-progress) in this browser or removes it. You can still change marks on the lesson lists. Marks from earlier visits stay until you change them.',
       'The learning path suggests the first lesson without a mark. The modules on the learning path and level pages use the same list to count marks and point to the first unmarked lesson within each module. Optional reading does not count towards these totals. There is no new storage key, history of visits or saved place within a lesson.',
       'The reading list stays in your browser. The new mark button and the shortcuts for common money questions on the learning path are excluded from click recording. Following a link still counts a visit to the destination page as usual.',

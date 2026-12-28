@@ -497,11 +497,49 @@ describe('newsletter.gs: subscriber states', () => {
       assert.deepEqual(json(ctx.doPost(confirm)), { ok: true });
       assert.match(ctx.doGet(confirm).html, /subscription-confirmed/);
       assert.deepEqual(ctx.rec.notices, [{
-        args: ['updates@nidhi.today', 'New newsletter signup', 'Someone confirmed a newsletter subscription.'],
+        args: ['updates@nidhi.today', 'New newsletter signup', 'Someone confirmed a newsletter subscription.\n\nConfirmed newsletter subscribers: 1'],
         locked: false, readerMails: [email, email],
       }]);
     });
   }
+
+  it('counts unique confirmed readers after a real unsubscribe, once across GET and one-click retries', () => {
+    const ctx = load([
+      row('leaving@x.io', 'confirmed', 1, { unsub: tok('1') }),
+      row('staying@x.io', 'confirmed', 1, { unsub: tok('2') }),
+      row(' STAYING@x.io ', 'confirmed', 1, { unsub: tok('3') }),
+      row('pending@x.io', 'pending', 1, { unsub: tok('4') }),
+      row('bounced@x.io', 'bounced', 1, { unsub: tok('5') }),
+      row('invalid', 'confirmed', 1, { unsub: tok('6') }),
+    ]);
+    const leave = (id) => req({ action: 'unsubscribe', t: tok(id) }, 'List-Unsubscribe=One-Click');
+    assert.match(ctx.doGet(leave('1')).html, /unsubscribe/);
+    assert.equal(json(ctx.doPost(leave('9'))).error, 'invalid_token');
+    for (const id of ['4', '5']) assert.deepEqual(json(ctx.doPost(leave(id))), { ok: true });
+    assert.deepEqual(ctx.rec.notices, []);
+    for (let i = 0; i < 2; i++) assert.deepEqual(json(ctx.doPost(leave('1'))), { ok: true });
+    assert.deepEqual(ctx.rec.notices, [{
+      args: ['updates@nidhi.today', 'Newsletter unsubscribe', 'Someone unsubscribed from the newsletter.\n\nConfirmed newsletter subscribers: 1'],
+      locked: false, readerMails: [],
+    }]);
+  });
+
+  it('distinguishes an empty list from a failed count without affecting unsubscribe', () => {
+    for (const failure of [false, true]) {
+      const ctx = load([row('last@x.io', 'confirmed', 1, { unsub: tok('1') })]);
+      const original = ctx.ownerListTotal_;
+      const locks = [];
+      ctx.ownerListTotal_ = () => {
+        locks.push(ctx.rec.locked);
+        if (failure) throw new Error('last@x.io');
+        return original();
+      };
+      assert.deepEqual(json(ctx.doPost(req({ action: 'unsubscribe', t: tok('1') }))), { ok: true });
+      assert.equal(find(ctx, 'last@x.io')[1], 'unsubscribed');
+      assert.deepEqual(locks, [false]);
+      assert.equal(ctx.rec.notices[0].args[2], 'Someone unsubscribed from the newsletter.\n\nConfirmed newsletter subscribers: ' + (failure ? 'unavailable' : '0'));
+    }
+  });
 
   it('confirms, welcomes and records the existing event even when owner mail fails', () => {
     const ctx = load([row('reader@example.org', 'pending', 1, { confirm: tok('1'), unsub: tok('2') })]);
@@ -604,7 +642,9 @@ describe('newsletter.gs: subscriber states', () => {
     assert.ok(fresh && fresh !== tok('1'));
     assert.deepEqual(json(ctx.doPost(req({ action: 'confirm', t: tok('1') }))), { ok: false, error: 'invalid_token' });
     assert.deepEqual(json(ctx.doPost(req({ action: 'confirm', t: fresh }))), { ok: true });
-    assert.equal(ctx.rec.notices.length, 2, 'one per confirmed subscription');
+    assert.deepEqual(ctx.rec.notices.map((notice) => notice.args[1]), [
+      'New newsletter signup', 'Newsletter unsubscribe', 'New newsletter signup',
+    ]);
   });
 });
 

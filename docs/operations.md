@@ -63,7 +63,9 @@ Before deploying the first version with notices, check delivery in both projects
 
 The public health check `signup_notice` checks access to the account address and mail service without sending anything. It reports only success or failure. After deployment verify it alongside the version in each app. The check cannot confirm inbox delivery.
 
-There is one attempt after a new waitlist row or a newsletter confirmation, after the sheet lock is released. The email names only the list. Repeated requests do not send another notice. A fresh subscription after unsubscribing can send another notice when confirmed. The separate volunteer form does not use this signup path.
+There is one attempt after a new waitlist row, newsletter confirmation or cancellation of a confirmed subscription. Repeated requests, opening an unsubscribe link, leaving before confirmation and automatic bounce handling do not trigger notices. A fresh subscription after unsubscribing can send another notice when confirmed.
+
+The message gives the change and a current total, with no reader details. Newsletter totals count distinct confirmed subscribers. The beta total counts each address once across the site waitlist and volunteers who requested a beta invitation. The separate volunteer form does not itself trigger mail. Counts are read after the sheet lock is released and may include other recent changes. If a count fails, the email says the total is unavailable.
 
 The scripts skip notices when 50 or fewer recipients remain in the daily mail quota. An unavailable account, low quota or mail error produces a fixed warning in Executions. The signup stands and no retry is queued.
 

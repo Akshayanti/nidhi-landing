@@ -66,18 +66,18 @@ export const CHANGE_DAYS: ChangeDay[] = [
       {
         id: 'signup-notices',
         lead: {
-          en: 'Signup notifications',
-          hi: 'साइनअप की सूचना',
-          es: 'Avisos de nuevas altas',
-          cs: 'Oznámení o registraci',
-          mr: 'नोंदणीची सूचना',
+          en: 'Private list notifications',
+          hi: 'सूची में बदलाव की सूचना',
+          es: 'Avisos de altas y bajas',
+          cs: 'Oznámení o změnách v seznamech',
+          mr: 'यादीतील बदलांची सूचना',
         },
         text: {
-          en: 'When you confirm your newsletter subscription or join the beta waitlist, I get an email saying someone signed up. It tells me which list, without your email address or any other details about you.',
-          hi: 'जब आप न्यूज़लेटर का सब्सक्रिप्शन कन्फ़र्म करते हैं या बीटा की वेटलिस्ट में शामिल होते हैं, तो मुझे ईमेल से इसकी सूचना मिलती है। उसमें सिर्फ़ इतना लिखा होता है कि किस सूची में कोई नया जुड़ा है। आपका ईमेल पता या आपकी कोई और जानकारी उसमें नहीं होती।',
-          es: 'Cuando confirmas tu suscripción al boletín o te apuntas a la lista de espera de la beta, recibo un correo que solo indica en qué lista hubo un alta. No incluye tu dirección de correo ni ningún otro dato tuyo.',
-          cs: 'Když potvrdíte odběr newsletteru nebo se zapíšete na čekací listinu pro beta verzi, přijde mi e-mail. Dozvím se z něj jen to, na který seznam se někdo přihlásil. Vaši e-mailovou adresu ani jiné údaje o vás v něm nenajdu.',
-          mr: 'तुम्ही न्यूजलेटरची नोंदणी पक्की केली किंवा बीटा आवृत्तीच्या प्रतीक्षा यादीत नोंदणी केली की मला ईमेल येतो. त्यात फक्त कोणत्या यादीत नवीन नोंदणी झाली ते कळतं. तुमचा ईमेल पत्ता किंवा तुमच्याबद्दलची इतर कोणतीही माहिती त्यात नसते.',
+          en: 'When you confirm a newsletter subscription, unsubscribe or join the beta waitlist, I get an email with the type of change and the current list total. It includes no email address or other details about you.',
+          hi: 'जब आप न्यूज़लेटर का सब्सक्रिप्शन कन्फ़र्म करते हैं, उसे रद्द करते हैं या बीटा की वेटलिस्ट में शामिल होते हैं, तो मुझे एक ईमेल मिलता है। उसमें बताया जाता है कि क्या बदला और अब उस सूची में कितने लोग हैं। उसमें आपका ईमेल पता या आपकी कोई और जानकारी नहीं होती।',
+          es: 'Cuando confirmas tu suscripción al boletín, te das de baja o te apuntas a la lista de espera de la beta, recibo un correo. Me indica qué ha cambiado y cuántas personas hay ahora en esa lista. No incluye tu dirección de correo ni ningún otro dato tuyo.',
+          cs: 'Když potvrdíte nebo zrušíte odběr newsletteru nebo se zapíšete na čekací listinu pro beta verzi, přijde mi e-mail. Dozvím se z něj, co se změnilo a kolik lidí je teď na daném seznamu. Vaše e-mailová adresa ani jiné údaje o vás v něm nejsou.',
+          mr: 'तुम्ही न्यूजलेटरची नोंदणी पक्की केली, ती रद्द केली किंवा बीटा आवृत्तीच्या प्रतीक्षा यादीत नोंदणी केली की मला ईमेल येतो. काय बदललं आणि आता त्या यादीत किती जण आहेत हे त्यातून कळतं. त्यात तुमचा ईमेल पत्ता किंवा तुमच्याबद्दलची इतर कोणतीही माहिती नसते.',
         },
       },
       {
