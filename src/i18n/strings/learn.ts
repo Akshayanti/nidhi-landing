@@ -1,3 +1,6 @@
+import type { LessonLevel } from '../../utils/learningLevels.ts';
+import { modulesEn, modulesHi, modulesEs, modulesCs, modulesMr } from './modules.ts';
+
 /**
  * The learning path's copy, in every language.
  *
@@ -25,21 +28,24 @@
  * English one so none can drift in shape.
  */
 
+const levelsEn = {
+  discovery: 'Money basics',
+  building: 'Investing and goals',
+  psychology: 'Money psychology',
+  optimizing: 'Reviewing your plan',
+  mastery: 'Estate planning',
+  'inclusive-finances': 'Inclusive Finances',
+} satisfies Record<LessonLevel, string>;
+
 export const learnEn = {
+  modules: modulesEn,
   /**
    * The shared learning-path vocabulary. Level ids are the same in every
    * language (they are slugs and CSS colour names), so only the words change.
    */
   learn: {
     /** The six sections, ladder levels first. */
-    levels: {
-      discovery: 'Discovery',
-      building: 'Building',
-      psychology: 'Psychology',
-      optimizing: 'Optimizing',
-      mastery: 'Mastery',
-      'inclusive-finances': 'Inclusive Finances',
-    } as Record<string, string>,
+    levels: levelsEn as Record<string, string>,
     /**
      * Collections: other ways into the path, shown after the levels on /blog/
      * and after the routes on the home page, in the same words in both.
@@ -54,11 +60,11 @@ export const learnEn = {
 
     /** One line per ladder level, for the level list on `/blog/`. */
     summaries: {
-      discovery: 'The basic language of money',
-      building: 'Budgets, risk and first investments',
+      discovery: 'Income, debt, budgeting and saving',
+      building: 'Risk, taxes, borrowing and financial independence',
       psychology: 'How habits and biases shape decisions',
-      optimizing: 'Reviewing and refining a plan',
-      mastery: 'Estate planning and the long game',
+      optimizing: 'Life changes, fees and retirement',
+      mastery: 'Wills and inheritance',
     } as Record<string, string>,
 
     /**
@@ -71,8 +77,8 @@ export const learnEn = {
         covered: 'Net worth, assets, liabilities, cash flow, debt, compound interest, liquidity, emergency funds, purchasing power, time value of money, saving vs investing, credit, insurance',
       },
       building: {
-        description: 'Putting the pieces together. Budgets, savings systems, and first investments.',
-        covered: 'Budgeting, risk, asset classes, investment accounts, diversification, financial independence intro, multi-currency, real estate, loan terms, passive income, goals, dashboard, health metrics, taxes',
+        description: 'How investing, taxes and borrowing fit into a plan.',
+        covered: 'Risk, asset classes, investment accounts, diversification, financial independence intro, multi-currency, real estate, loan terms, passive income, goals, dashboard, health metrics, taxes',
       },
       psychology: {
         description: 'How your mind helps and hurts your money: behavioural biases, mental models and building better money habits.',
@@ -101,26 +107,26 @@ export const learnEn = {
      */
     tags: {
       'discovery': {
-        name: 'Discovery',
-        title: 'Discovery Series: Personal Finance Fundamentals | nidhi',
+        name: levelsEn.discovery,
+        title: `${levelsEn.discovery}: Personal Finance Fundamentals | nidhi`,
         description: 'The first level of the nidhi learning path: net worth, assets, debt, cash flow, budgeting, and saving. Beginner lessons meant to be read in order.',
         card: 'The first level of the nidhi learning path: net worth, assets, debt, cash flow, budgeting, and saving. Beginner lessons meant to be read in order.',
       },
       'building': {
-        name: 'Building',
-        title: 'Building Series: Investing, Taxes, and Planning | nidhi',
+        name: levelsEn.building,
+        title: `${levelsEn.building}: Investing, Taxes, and Planning | nidhi`,
         description: 'The second level of the nidhi learning path: risk, investing, taxes, financial independence, loans, and goals. Lessons for putting the basics to work.',
         card: 'The second level of the nidhi learning path: risk, investing, taxes, financial independence, loans, and goals. Lessons for putting the basics to work.',
       },
       'psychology': {
-        name: 'Psychology',
-        title: 'Psychology of Money: Behavioural Finance Basics | nidhi',
+        name: levelsEn.psychology,
+        title: `${levelsEn.psychology}: Behavioural Finance Basics | nidhi`,
         description: 'Why knowing the right money move is not the same as making it: loss aversion, mental accounting, present bias, herd behaviour. Behavioural finance, explained.',
         card: 'Why knowing the right money move is not the same as making it: loss aversion, mental accounting, present bias, herd behaviour. Behavioural finance, explained.',
       },
       'optimizing': {
-        name: 'Optimizing',
-        title: 'Optimizing Series: Projections, Fees, and Taxes | nidhi',
+        name: levelsEn.optimizing,
+        title: `${levelsEn.optimizing}: Projections, Fees, and Taxes | nidhi`,
         description: 'The fourth level of the nidhi learning path: projections, cash management, refinancing, fees, and tax efficiency. Lessons for tuning a plan that already works.',
         card: 'The fourth level of the nidhi learning path: projections, cash management, refinancing, fees, and tax efficiency. Lessons for tuning a plan that already works.',
       },
@@ -247,12 +253,15 @@ export const learnEn = {
       new: 'New',
       markRead: 'Mark as read',
       markUnread: 'Mark as unread',
+      markFailed: 'This browser couldn’t save your mark.',
+      marked: 'Marked as read',
+      unmarked: 'Mark removed',
       step: 'Step {step} of {count}',
       /** On the path an Inclusive Finances card is marked optional. */
       companionOptionalLabel: 'Optional · {label}',
       companionOptionalFollows: 'Optional follow-up to {host}',
       companionFollows: 'Follows up on {host}',
-      readCount: '{read} of {total} read on this device',
+      readCount: '{read} of {total} marked in this browser',
       markLevelRead: 'Mark the level as read',
       markLevelUnread: 'Mark the level as unread',
       allLessons: 'All {level} lessons',
@@ -276,7 +285,6 @@ export const learnEn = {
     },
     header: {
       h1: 'Learn about your money',
-      subtitle: 'Short lessons for every kind of household, in any country. Where local rules matter, lessons say what to check.',
       link: 'How lessons are written',
     },
     /**
@@ -294,33 +302,25 @@ export const learnEn = {
     island: {
       minRead: 'min read',
       /** Shown once every ladder lesson is read. */
-      finishedEyebrow: 'Every lesson read',
-      finishedHeading: 'You have read all {count} lessons on the path so far',
+      finishedEyebrow: 'Learning path',
+      finishedHeading: 'All {count} lessons are marked as read',
       finishedSub: 'New lessons appear here as they are published. Inclusive Finances and the topic list are other ways back in.',
       /** Shown to someone this browser knows has started the path. */
-      returningEyebrow: 'Continue where you left off',
       returningSub: '{level}, lesson {index} of {total}',
-      returningNote: '{read} of {total} {level} lessons read on this device',
-      /** Shown with no progress at all. */
-      newEyebrow: 'New to money?',
-      newHeading: 'A common starting point is {level}, the basic language of money',
-      newSub: 'Lesson 1: {title}',
+      returningNote: '{level} · {read} of {total} marked in this browser',
       continueReading: 'Continue reading',
       readLesson1: 'Read lesson 1',
       exploreInclusive: 'Explore Inclusive Finances',
       /** The card that leads to the lesson finder (/blog/find/). */
-      finderHeading: 'Find lessons for what you need',
-      finderBody: 'Choose what you want to understand and get hand-picked lessons and how-to guides from any level.',
       finderLink: 'Open the lesson finder',
       seeAll: 'See all {level} lessons',
       pathHeading: 'The learning path',
-      pathProgress: '{read} of {total} read on this device',
+      pathProgress: '{read} of {total} marked in this browser',
       pathHint: 'Read in order, or open any level',
-      notYetAvailable: 'Not yet available',
-      youAreHere: 'You are here',
-      srRead: 'read',
+      notYetAvailable: 'Planned',
+      youAreHere: 'Next up',
+      srRead: 'marked as read',
       lessonsCount: '{count} lessons',
-      findHeading: 'Find a lesson',
       browseByTopic: 'Browse by topic',
       glossary: 'Glossary',
       searchLabel: 'Search lessons',
@@ -569,27 +569,30 @@ export const learnEn = {
   },
 };
 
+const levelsHi = {
+  discovery: 'पैसे की बुनियादी बातें',
+  building: 'निवेश और लक्ष्य',
+  psychology: 'पैसे का मनोविज्ञान',
+  optimizing: 'अपनी योजना की समीक्षा',
+  mastery: 'वसीयत और उत्तराधिकार',
+  'inclusive-finances': 'सबके लिए वित्त',
+} satisfies Record<LessonLevel, string>;
+
 export const learnHi: typeof learnEn = {
+  modules: modulesHi,
   learn: {
-    levels: {
-      discovery: 'शुरुआत',
-      building: 'निर्माण',
-      psychology: 'मनोविज्ञान',
-      optimizing: 'निखार',
-      mastery: 'निपुणता',
-      'inclusive-finances': 'सबके लिए वित्त',
-    },
+    levels: levelsHi,
     collections: {
       heading: 'या कोई संग्रह देखें',
       inclusive: 'उन लोगों के लिए बना, जिनकी आर्थिक ज़िंदगी में मानक योजना नहीं बैठती। पाठों के साथ पढ़ने के लिए वैकल्पिक मार्गदर्शिकाएँ।',
       inclusiveAt: 'उन लोगों के लिए बना, जिनकी आर्थिक ज़िंदगी में मानक योजना नहीं बैठती। वैकल्पिक मार्गदर्शिकाएँ: हर मार्गदर्शिका {levels} के उस पाठ के बाद आती है जिस पर वह आधारित है।',
     },
     summaries: {
-      discovery: 'पैसे की बुनियादी भाषा',
-      building: 'बजट, जोखिम और शुरुआती निवेश',
+      discovery: 'आमदनी, कर्ज़, बजट और बचत',
+      building: 'जोखिम, कर, लोन और वित्तीय स्वतंत्रता',
       psychology: 'आदतें और पूर्वाग्रह फ़ैसलों पर कैसे असर डालते हैं',
-      optimizing: 'योजना की समीक्षा और बेहतरी',
-      mastery: 'एस्टेट योजना (वसीयत और उत्तराधिकार) और लंबी अवधि की सोच',
+      optimizing: 'ज़िंदगी में बदलाव, शुल्क और रिटायरमेंट',
+      mastery: 'संपत्ति अगली पीढ़ी तक कैसे पहुँचती है',
     },
     levelMeta: {
       discovery: {
@@ -597,8 +600,8 @@ export const learnHi: typeof learnEn = {
         covered: 'शुद्ध संपत्ति (net\u00A0worth), संपत्तियाँ (assets), देनदारियाँ (liabilities), कैश फ़्लो, कर्ज़ (debt), चक्रवृद्धि ब्याज (compound\u00A0interest), तरलता (liquidity), आपातकालीन कोष (emergency\u00A0funds), क्रय शक्ति (purchasing\u00A0power), पैसे का समय मूल्य (time\u00A0value\u00A0of\u00A0money), बचत बनाम निवेश (saving\u00A0vs\u00A0investing), क्रेडिट, बीमा (insurance)',
       },
       building: {
-        description: 'टुकड़ों को जोड़ना। बजट, बचत के तरीक़े, और पहला निवेश।',
-        covered: 'बजट, जोखिम (risk), एसेट क्लास, निवेश खाते (investment\u00A0accounts), विविधीकरण (diversification), वित्तीय स्वतंत्रता (financial\u00A0independence) का परिचय, एक से ज़्यादा मुद्राओं में पैसा (multi-currency), रियल एस्टेट, लोन की शर्तें (loan\u00A0terms), निष्क्रिय आय (passive\u00A0income), लक्ष्य (goals), डैशबोर्ड, वित्तीय सेहत के पैमाने (health\u00A0metrics), कर (taxes)',
+        description: 'समझें कि निवेश, कर और लोन की योजना में क्या भूमिका है।',
+        covered: 'जोखिम (risk), एसेट क्लास, निवेश खाते (investment\u00A0accounts), विविधीकरण (diversification), वित्तीय स्वतंत्रता (financial\u00A0independence) का परिचय, एक से ज़्यादा मुद्राओं में पैसा (multi-currency), रियल एस्टेट, लोन की शर्तें (loan\u00A0terms), निष्क्रिय आय (passive\u00A0income), लक्ष्य (goals), डैशबोर्ड, वित्तीय सेहत के पैमाने (health\u00A0metrics), कर (taxes)',
       },
       psychology: {
         description: 'आपका मन पैसों के मामले में कैसे मदद भी करता है और नुकसान भी। व्यवहारगत पूर्वाग्रह, मानसिक मॉडल, और पैसे की बेहतर आदतें बनाना।',
@@ -619,26 +622,26 @@ export const learnHi: typeof learnEn = {
     },
     tags: {
       'discovery': {
-        name: 'शुरुआत',
-        title: 'शुरुआत श्रृंखला: पर्सनल फाइनेंस की बुनियाद | nidhi',
+        name: levelsHi.discovery,
+        title: `${levelsHi.discovery}: पर्सनल फाइनेंस की बुनियाद | nidhi`,
         description: 'nidhi सीखने के रास्ते का पहला स्तर: शुद्ध संपत्ति, संपत्तियाँ, कर्ज़, कैश फ़्लो, बजट और बचत। क्रम में पढ़ने के लिए शुरुआती पाठ।',
         card: 'nidhi सीखने के रास्ते का पहला स्तर: शुद्ध संपत्ति, संपत्तियाँ, कर्ज़, कैश फ़्लो, बजट और बचत। क्रम में पढ़ने के लिए शुरुआती पाठ।',
       },
       'building': {
-        name: 'निर्माण',
-        title: 'निर्माण श्रृंखला: निवेश, कर और योजना | nidhi',
+        name: levelsHi.building,
+        title: `${levelsHi.building}: निवेश, कर और योजना | nidhi`,
         description: 'nidhi सीखने के रास्ते का दूसरा स्तर: जोखिम, निवेश, कर, वित्तीय स्वतंत्रता, लोन और लक्ष्य। बुनियाद को काम पर लगाने के पाठ।',
         card: 'nidhi सीखने के रास्ते का दूसरा स्तर: जोखिम, निवेश, कर, वित्तीय स्वतंत्रता, लोन और लक्ष्य। बुनियाद को काम पर लगाने के पाठ।',
       },
       'psychology': {
-        name: 'मनोविज्ञान',
-        title: 'पैसे का मनोविज्ञान: व्यवहारगत वित्त की मूल बातें | nidhi',
+        name: levelsHi.psychology,
+        title: `${levelsHi.psychology}: व्यवहारगत वित्त की मूल बातें | nidhi`,
         description: 'पैसे से जुड़ा सही कदम जानना और उसे उठाना एक बात नहीं: हानि से बचने की प्रवृत्ति, मानसिक लेखांकन, वर्तमान पूर्वाग्रह, भेड़चाल। व्यवहारगत वित्त, आसान भाषा में।',
         card: 'पैसे से जुड़ा सही कदम जानना और उसे उठाना एक बात नहीं: हानि से बचने की प्रवृत्ति, मानसिक लेखांकन, वर्तमान पूर्वाग्रह, भेड़चाल। व्यवहारगत वित्त, आसान भाषा में।',
       },
       'optimizing': {
-        name: 'निखार',
-        title: 'निखार श्रृंखला: अनुमान, शुल्क और कर | nidhi',
+        name: levelsHi.optimizing,
+        title: `${levelsHi.optimizing}: अनुमान, शुल्क और कर | nidhi`,
         description: 'nidhi सीखने के रास्ते का चौथा स्तर: अनुमान, कैश प्रबंधन, रीफ़ाइनेंस, शुल्क और कर दक्षता। जो योजना चल रही है उसे निखारने के पाठ।',
         card: 'nidhi सीखने के रास्ते का चौथा स्तर: अनुमान, कैश प्रबंधन, रीफ़ाइनेंस, शुल्क और कर दक्षता। जो योजना चल रही है उसे निखारने के पाठ।',
       },
@@ -753,11 +756,14 @@ export const learnHi: typeof learnEn = {
       new: 'नया',
       markRead: 'पढ़ा हुआ चिह्नित करें',
       markUnread: 'न पढ़ा चिह्नित करें',
+      markFailed: 'इस ब्राउज़र में निशान सेव नहीं हो सका।',
+      marked: 'पढ़ने का निशान लगा दिया',
+      unmarked: 'निशान हटा दिया',
       step: 'चरण {step}, कुल {count} में से',
       companionOptionalLabel: 'वैकल्पिक · {label}',
       companionOptionalFollows: '{host} के आगे का वैकल्पिक पाठ',
       companionFollows: '{host} के आगे का पाठ',
-      readCount: 'इस डिवाइस पर {total} में से {read} पढ़े गए',
+      readCount: 'इस ब्राउज़र में {total} में से {read} पर निशान',
       markLevelRead: 'स्तर को पढ़ा हुआ चिह्नित करें',
       markLevelUnread: 'स्तर को न पढ़ा चिह्नित करें',
       allLessons: '{level} स्तर के सभी पाठ',
@@ -779,7 +785,6 @@ export const learnHi: typeof learnEn = {
     },
     header: {
       h1: 'अपने पैसे के बारे में सीखें',
-      subtitle: 'हर तरह के घर के लिए, किसी भी देश में, छोटे पाठ। जहाँ स्थानीय नियम मायने रखते हैं, पाठ बताते हैं कि क्या जाँचें।',
       link: 'पाठ कैसे लिखे जाते हैं',
     },
     directory: {
@@ -790,30 +795,23 @@ export const learnHi: typeof learnEn = {
     },
     island: {
       minRead: 'मिनट में पढ़ें',
-      finishedEyebrow: 'सभी पाठ पढ़ लिए',
-      finishedHeading: 'आपने रास्ते के अब तक के सभी {count} पाठ पढ़ लिए हैं',
+      finishedEyebrow: 'सीखने का रास्ता',
+      finishedHeading: 'सभी {count} पाठों पर पढ़ने का निशान लगा है',
       finishedSub: 'नए पाठ प्रकाशित होते ही यहाँ दिखते हैं। सबके लिए वित्त और विषय सूची वापस आने के दूसरे तरीक़े हैं।',
-      returningEyebrow: 'जहाँ छोड़ा था वहीं से जारी रखें',
       returningSub: '{level} स्तर, पाठ {index} / {total}',
-      returningNote: 'इस डिवाइस पर {level} स्तर के {total} में से {read} पाठ पढ़े गए',
-      newEyebrow: 'पैसों की बातें आपके लिए नई हैं?',
-      newHeading: 'एक आम पहला कदम: {level} स्तर, यानी पैसे की बुनियादी भाषा',
-      newSub: 'पाठ 1: {title}',
+      returningNote: '{level} · इस ब्राउज़र में {total} में से {read} पर निशान',
       continueReading: 'पढ़ना जारी रखें',
       readLesson1: 'पाठ 1 पढ़ें',
       exploreInclusive: 'सबके लिए वित्त देखें',
-      finderHeading: 'अपनी ज़रूरत के पाठ खोजें',
-      finderBody: 'चुनें कि आप क्या समझना चाहते हैं, और किसी भी स्तर से चुने हुए पाठ और गाइड पाएँ।',
       finderLink: 'पाठ खोजक खोलें',
       seeAll: '{level} स्तर के सभी पाठ देखें',
       pathHeading: 'सीखने का रास्ता',
-      pathProgress: 'इस डिवाइस पर {total} में से {read} पढ़े गए',
+      pathProgress: 'इस ब्राउज़र में {total} में से {read} पर निशान',
       pathHint: 'क्रम में पढ़ें, या कोई भी स्तर खोलें',
-      notYetAvailable: 'अभी उपलब्ध नहीं',
-      youAreHere: 'आप यहाँ हैं',
-      srRead: 'पढ़ा',
+      notYetAvailable: 'आने वाला है',
+      youAreHere: 'आगे',
+      srRead: 'पढ़ने का निशान लगा है',
       lessonsCount: '{count} पाठ',
-      findHeading: 'पाठ खोजें',
       browseByTopic: 'विषय से देखें',
       glossary: 'शब्दावली',
       searchLabel: 'पाठ खोजें',
@@ -1049,27 +1047,30 @@ export const learnHi: typeof learnEn = {
   },
 };
 
+const levelsEs = {
+  discovery: 'Finanzas básicas',
+  building: 'Inversión y objetivos',
+  psychology: 'Psicología del dinero',
+  optimizing: 'Revisión de tu plan',
+  mastery: 'Planificación sucesoria',
+  'inclusive-finances': 'Finanzas inclusivas',
+} satisfies Record<LessonLevel, string>;
+
 export const learnEs: typeof learnEn = {
+  modules: modulesEs,
   learn: {
-    levels: {
-      discovery: 'Descubrimiento',
-      building: 'Construcción',
-      psychology: 'Psicología',
-      optimizing: 'Optimización',
-      mastery: 'Dominio',
-      'inclusive-finances': 'Finanzas inclusivas',
-    },
+    levels: levelsEs,
     collections: {
       heading: 'O explora una colección',
       inclusive: 'Pensado para vidas financieras que no encajan con el plan estándar. Guías opcionales para leer junto a las lecciones.',
       inclusiveAt: 'Pensado para vidas financieras que no encajan con el plan estándar. Guías opcionales: cada una va después de la lección de {levels} en la que se apoya.',
     },
     summaries: {
-      discovery: 'El lenguaje básico del dinero',
-      building: 'Presupuesto, riesgo y primeras inversiones',
+      discovery: 'Ingresos, deudas, presupuesto y ahorro',
+      building: 'Riesgo, impuestos, préstamos e independencia financiera',
       psychology: 'Hábitos y sesgos que moldean decisiones',
-      optimizing: 'Revisar y afinar un plan',
-      mastery: 'Planificación patrimonial y el largo plazo',
+      optimizing: 'Cambios en la vida, comisiones y jubilación',
+      mastery: 'Testamentos y herencias',
     },
     levelMeta: {
       discovery: {
@@ -1077,8 +1078,8 @@ export const learnEs: typeof learnEn = {
         covered: 'Patrimonio neto, activos, pasivos, flujo de efectivo, deuda, interés compuesto, liquidez, fondos de emergencia, poder adquisitivo, valor temporal del dinero, ahorrar frente a invertir, crédito, seguros',
       },
       building: {
-        description: 'Unir las piezas. Presupuestos, sistemas de ahorro y las primeras inversiones.',
-        covered: 'Presupuesto, riesgo, clases de activos, cuentas de inversión, diversificación, introducción a la independencia financiera, dinero en varias monedas, inmuebles, condiciones de los préstamos, ingresos pasivos, objetivos, panel de seguimiento, indicadores de salud financiera, impuestos',
+        description: 'Cómo encajan las inversiones, los impuestos y los préstamos en un plan.',
+        covered: 'Riesgo, clases de activos, cuentas de inversión, diversificación, introducción a la independencia financiera, dinero en varias monedas, inmuebles, condiciones de los préstamos, ingresos pasivos, objetivos, panel de seguimiento, indicadores de salud financiera, impuestos',
       },
       psychology: {
         description: 'Cómo tu mente ayuda y perjudica a tu dinero: sesgos conductuales, modelos mentales y creación de mejores hábitos de dinero.',
@@ -1099,26 +1100,26 @@ export const learnEs: typeof learnEn = {
     },
     tags: {
       'discovery': {
-        name: 'Descubrimiento',
-        title: 'Descubrimiento: fundamentos de finanzas personales | nidhi',
+        name: levelsEs.discovery,
+        title: `${levelsEs.discovery}: fundamentos de finanzas personales | nidhi`,
         description: 'El primer nivel de la ruta de nidhi: patrimonio neto, activos, deuda, flujo de efectivo, presupuesto y ahorro. Lecciones para empezar, en orden de lectura.',
         card: 'El primer nivel de la ruta de aprendizaje de nidhi: patrimonio neto, activos, deuda, flujo de efectivo, presupuesto y ahorro. Lecciones para quien empieza, pensadas para leerse en orden.',
       },
       'building': {
-        name: 'Construcción',
-        title: 'Construcción: inversión, impuestos y planificación | nidhi',
+        name: levelsEs.building,
+        title: `${levelsEs.building}: inversión, impuestos y planificación | nidhi`,
         description: 'El segundo nivel de la ruta de nidhi: riesgo, inversión, impuestos, independencia financiera, préstamos y objetivos. Lecciones para aplicar lo básico.',
         card: 'El segundo nivel de la ruta de aprendizaje de nidhi: riesgo, inversión, impuestos, independencia financiera, préstamos y objetivos. Lecciones para poner en práctica lo básico.',
       },
       'psychology': {
-        name: 'Psicología',
-        title: 'Psicología del dinero: finanzas conductuales | nidhi',
+        name: levelsEs.psychology,
+        title: `${levelsEs.psychology}: finanzas conductuales | nidhi`,
         description: 'Finanzas conductuales: por qué saber qué hacer con el dinero no basta para hacerlo. Aversión a la pérdida, contabilidad mental, sesgo del presente.',
         card: 'Por qué saber cuál es la decisión correcta con el dinero no es lo mismo que tomarla: aversión a la pérdida, contabilidad mental, sesgo del presente, efecto manada. Las finanzas conductuales, explicadas.',
       },
       'optimizing': {
-        name: 'Optimización',
-        title: 'Optimización: proyecciones, comisiones e impuestos | nidhi',
+        name: levelsEs.optimizing,
+        title: `${levelsEs.optimizing}: proyecciones, comisiones e impuestos | nidhi`,
         description: 'Cuarto nivel de la ruta de nidhi: proyecciones, efectivo, refinanciación, comisiones y eficiencia fiscal, para afinar un plan que ya funciona.',
         card: 'El cuarto nivel de la ruta de aprendizaje de nidhi: proyecciones, gestión del efectivo, refinanciación, comisiones y eficiencia fiscal. Lecciones para afinar un plan que ya funciona.',
       },
@@ -1228,11 +1229,14 @@ export const learnEs: typeof learnEn = {
       new: 'Nueva',
       markRead: 'Marcar como leída',
       markUnread: 'Marcar como no leída',
+      markFailed: 'El navegador no pudo guardar la marca.',
+      marked: 'Marcada como leída',
+      unmarked: 'Marca eliminada',
       step: 'Paso {step} de {count}',
       companionOptionalLabel: 'Opcional · {label}',
       companionOptionalFollows: 'Continuación opcional de {host}',
       companionFollows: 'Continuación de {host}',
-      readCount: '{read} de {total} leídas en este dispositivo',
+      readCount: '{read} de {total} marcadas en este navegador',
       markLevelRead: 'Marcar el nivel como leído',
       markLevelUnread: 'Marcar el nivel como no leído',
       allLessons: 'Todas las lecciones de {level}',
@@ -1254,7 +1258,6 @@ export const learnEs: typeof learnEn = {
     },
     header: {
       h1: 'Aprende sobre tu dinero',
-      subtitle: 'Lecciones breves para todo tipo de hogar, en cualquier país. Donde importan las normas locales, las lecciones dicen qué comprobar.',
       link: 'Cómo se escriben las lecciones',
     },
     directory: {
@@ -1265,30 +1268,23 @@ export const learnEs: typeof learnEn = {
     },
     island: {
       minRead: 'min de lectura',
-      finishedEyebrow: 'Todas las lecciones leídas',
-      finishedHeading: 'Has leído las {count} lecciones publicadas hasta ahora en la ruta',
+      finishedEyebrow: 'Ruta de aprendizaje',
+      finishedHeading: 'Las {count} lecciones están marcadas como leídas',
       finishedSub: 'Las lecciones nuevas aparecen aquí a medida que se publican. Finanzas inclusivas y la lista de temas son otras formas de volver a entrar.',
-      returningEyebrow: 'Sigue donde lo dejaste',
       returningSub: '{level}, lección {index} de {total}',
-      returningNote: '{read} de {total} lecciones de {level} leídas en este dispositivo',
-      newEyebrow: '¿Estás empezando a aprender sobre dinero?',
-      newHeading: 'Un punto de partida habitual es {level}, el lenguaje básico del dinero',
-      newSub: 'Lección 1: {title}',
+      returningNote: '{level} · {read} de {total} marcadas en este navegador',
       continueReading: 'Seguir leyendo',
       readLesson1: 'Leer la lección 1',
       exploreInclusive: 'Explorar Finanzas inclusivas',
-      finderHeading: 'Encuentra lecciones para lo que necesitas',
-      finderBody: 'Elige qué quieres entender y recibe lecciones y guías prácticas de cualquier nivel, seleccionadas a mano.',
       finderLink: 'Abrir el buscador de lecciones',
       seeAll: 'Ver todas las lecciones de {level}',
       pathHeading: 'La ruta de aprendizaje',
-      pathProgress: '{read} de {total} leídas en este dispositivo',
+      pathProgress: '{read} de {total} marcadas en este navegador',
       pathHint: 'Léela en orden o abre cualquier nivel',
-      notYetAvailable: 'Aún no disponible',
-      youAreHere: 'Estás aquí',
-      srRead: 'leída',
+      notYetAvailable: 'En preparación',
+      youAreHere: 'A continuación',
+      srRead: 'marcada como leída',
       lessonsCount: '{count} lecciones',
-      findHeading: 'Encuentra una lección',
       browseByTopic: 'Explorar por tema',
       glossary: 'Glosario',
       searchLabel: 'Buscar lecciones',
@@ -1531,16 +1527,19 @@ export const learnEs: typeof learnEn = {
  * are written so the noun does not follow the number (*počet lekcí: {count}*),
  * because Czech has three plural forms (docs/i18n/cs-glossary.md).
  */
+const levelsCs = {
+  discovery: 'Základy financí',
+  building: 'Investování a cíle',
+  psychology: 'Psychologie peněz',
+  optimizing: 'Revize vašeho plánu',
+  mastery: 'Plánování pozůstalosti',
+  'inclusive-finances': 'Inkluzivní finance',
+} satisfies Record<LessonLevel, string>;
+
 export const learnCs: typeof learnEn = {
+  modules: modulesCs,
   learn: {
-    levels: {
-      discovery: 'Objevování',
-      building: 'Budování',
-      psychology: 'Psychologie',
-      optimizing: 'Optimalizace',
-      mastery: 'Mistrovství',
-      'inclusive-finances': 'Inkluzivní finance',
-    } as Record<string, string>,
+    levels: levelsCs,
     collections: {
       heading: 'Nebo si projděte sbírku',
       inclusive: 'Pro finanční životy, na které standardní plán nesedí. Volitelní průvodci ke čtení vedle lekcí.',
@@ -1548,11 +1547,11 @@ export const learnCs: typeof learnEn = {
     },
 
     summaries: {
-      discovery: 'Základní jazyk peněz',
-      building: 'Rozpočty, riziko a první investice',
+      discovery: 'Příjmy, dluhy, rozpočet a úspory',
+      building: 'Riziko, daně, úvěry a finanční nezávislost',
       psychology: 'Jak zvyky a zkreslení utvářejí rozhodnutí',
-      optimizing: 'Revize a vylepšování plánu',
-      mastery: 'Plánování pozůstalosti a dlouhá hra',
+      optimizing: 'Životní změny, poplatky a důchod',
+      mastery: 'Závěti a dědictví',
     } as Record<string, string>,
 
     levelMeta: {
@@ -1561,8 +1560,8 @@ export const learnCs: typeof learnEn = {
         covered: 'Čisté jmění, aktiva, závazky, peněžní tok, dluh, složené úročení, likvidita, finanční rezerva, kupní síla, časová hodnota peněz, spoření a investování, úvěr, pojištění',
       },
       building: {
-        description: 'Skládání dílků dohromady. Rozpočty, systémy spoření a první investice.',
-        covered: 'Rozpočet, riziko, třídy aktiv, investiční účty, diverzifikace, úvod do finanční nezávislosti, více měn, nemovitosti, podmínky úvěrů, pasivní příjem, cíle, přehled, ukazatele finančního zdraví, daně',
+        description: 'Jak do plánu zapadají investice, daně a úvěry.',
+        covered: 'Riziko, třídy aktiv, investiční účty, diverzifikace, úvod do finanční nezávislosti, více měn, nemovitosti, podmínky úvěrů, pasivní příjem, cíle, přehled, ukazatele finančního zdraví, daně',
       },
       psychology: {
         description: 'Jak vám vlastní mysl s\u00A0penězi pomáhá i\u00A0škodí: behaviorální zkreslení, mentální modely a\u00A0budování lepších finančních návyků.',
@@ -1584,26 +1583,26 @@ export const learnCs: typeof learnEn = {
 
     tags: {
       'discovery': {
-        name: 'Objevování',
-        title: 'Série Objevování: základy osobních financí | nidhi',
+        name: levelsCs.discovery,
+        title: `${levelsCs.discovery}: základy osobních financí | nidhi`,
         description: 'První úroveň vzdělávací cesty nidhi: čisté jmění, aktiva, dluh, peněžní tok, rozpočet a spoření. Úvodní lekce určené ke čtení v pořadí.',
         card: 'První úroveň vzdělávací cesty nidhi: čisté jmění, aktiva, dluh, peněžní tok, rozpočet a spoření. Úvodní lekce určené ke čtení v pořadí.',
       },
       'building': {
-        name: 'Budování',
-        title: 'Série Budování: investování, daně a plánování | nidhi',
+        name: levelsCs.building,
+        title: `${levelsCs.building}: investování, daně a plánování | nidhi`,
         description: 'Druhá úroveň vzdělávací cesty nidhi: riziko, investování, daně, finanční nezávislost, úvěry a cíle. Lekce, jak základy uvést do praxe.',
         card: 'Druhá úroveň vzdělávací cesty nidhi: riziko, investování, daně, finanční nezávislost, úvěry a cíle. Lekce, jak základy uvést do praxe.',
       },
       'psychology': {
-        name: 'Psychologie',
-        title: 'Psychologie peněz: základy behaviorálních financí | nidhi',
+        name: levelsCs.psychology,
+        title: `${levelsCs.psychology}: základy behaviorálních financí | nidhi`,
         description: 'Proč vědět, co s penězi udělat, není totéž jako to udělat: averze ke ztrátě, mentální účetnictví, upřednostňování přítomnosti, stádní chování. Behaviorální finance srozumitelně.',
         card: 'Proč vědět, co s penězi udělat, není totéž jako to udělat: averze ke ztrátě, mentální účetnictví, upřednostňování přítomnosti, stádní chování. Behaviorální finance srozumitelně.',
       },
       'optimizing': {
-        name: 'Optimalizace',
-        title: 'Série Optimalizace: projekce, poplatky a daně | nidhi',
+        name: levelsCs.optimizing,
+        title: `${levelsCs.optimizing}: projekce, poplatky a daně | nidhi`,
         description: 'Čtvrtá úroveň vzdělávací cesty nidhi: projekce, správa hotovosti, refinancování, poplatky a daňová efektivita. Lekce pro doladění plánu, který už funguje.',
         card: 'Čtvrtá úroveň vzdělávací cesty nidhi: projekce, správa hotovosti, refinancování, poplatky a daňová efektivita. Lekce pro doladění plánu, který už funguje.',
       },
@@ -1717,11 +1716,14 @@ export const learnCs: typeof learnEn = {
       new: 'Nové',
       markRead: 'Označit jako přečtené',
       markUnread: 'Označit jako nepřečtené',
+      markFailed: 'Prohlížeč nemohl značku uložit.',
+      marked: 'Označeno jako přečtené',
+      unmarked: 'Značka odebrána',
       step: 'Krok {step} z {count}',
       companionOptionalLabel: 'Volitelné · {label}',
       companionOptionalFollows: 'Volitelně navazuje na lekci {host}',
       companionFollows: 'Navazuje na lekci {host}',
-      readCount: 'Na tomto zařízení přečteno {read} z {total}',
+      readCount: 'V tomto prohlížeči označeno {read} z {total}',
       markLevelRead: 'Označit úroveň jako přečtenou',
       markLevelUnread: 'Označit úroveň jako nepřečtenou',
       allLessons: 'Všechny lekce úrovně {level}',
@@ -1743,7 +1745,6 @@ export const learnCs: typeof learnEn = {
     },
     header: {
       h1: 'Porozumějte svým penězům',
-      subtitle: 'Krátké lekce pro každý typ domácnosti, v jakékoli zemi. Kde záleží na místních pravidlech, lekce řeknou, co si ověřit.',
       link: 'Jak lekce vznikají',
     },
     directory: {
@@ -1754,30 +1755,23 @@ export const learnCs: typeof learnEn = {
     },
     island: {
       minRead: 'min čtení',
-      finishedEyebrow: 'Vše přečteno',
-      finishedHeading: 'Všechny dosavadní lekce na cestě máte přečtené ({count})',
+      finishedEyebrow: 'Vzdělávací cesta',
+      finishedHeading: 'Všechny lekce máte označené jako přečtené ({count})',
       finishedSub: 'Nové lekce se tu objeví, jakmile vyjdou. Inkluzivní finance a seznam témat jsou další cesty zpět.',
-      returningEyebrow: 'Pokračujte tam, kde to máte rozečtené',
       returningSub: '{level}, lekce {index} z {total}',
-      returningNote: 'Počet přečtených lekcí úrovně {level} na tomto zařízení: {read} z {total}',
-      newEyebrow: 'S penězi teprve začínáte?',
-      newHeading: 'Běžným výchozím bodem je úroveň {level}, základní jazyk peněz',
-      newSub: 'Lekce 1: {title}',
+      returningNote: '{level} · V tomto prohlížeči označeno {read} z {total}',
       continueReading: 'Pokračovat ve čtení',
       readLesson1: 'Přečíst lekci 1',
       exploreInclusive: 'Prozkoumat Inkluzivní finance',
-      finderHeading: 'Najděte lekce k tomu, co potřebujete',
-      finderBody: 'Vyberte, čemu chcete porozumět, a\u00A0získejte ručně vybrané lekce a\u00A0návody ze všech úrovní.',
       finderLink: 'Otevřít hledání lekcí',
       seeAll: 'Zobrazit všechny lekce úrovně {level}',
       pathHeading: 'Vzdělávací cesta',
-      pathProgress: 'Na tomto zařízení přečteno {read} z {total}',
+      pathProgress: 'V tomto prohlížeči označeno {read} z {total}',
       pathHint: 'Čtěte popořadě, nebo otevřete kteroukoli úroveň',
-      notYetAvailable: 'Zatím není k dispozici',
-      youAreHere: 'Jste tady',
-      srRead: 'přečteno',
+      notYetAvailable: 'Připravujeme',
+      youAreHere: 'Na řadě',
+      srRead: 'označeno jako přečtené',
       lessonsCount: 'počet lekcí: {count}',
-      findHeading: 'Najít lekci',
       browseByTopic: 'Procházet podle tématu',
       glossary: 'Slovníček pojmů',
       searchLabel: 'Hledat v lekcích',
@@ -2014,27 +2008,30 @@ export const learnCs: typeof learnEn = {
 };
 
 /** Marathi. Vocabulary from docs/i18n/mr-glossary.md. */
+const levelsMr = {
+  discovery: 'पैशांच्या मूलभूत गोष्टी',
+  building: 'गुंतवणूक आणि ध्येये',
+  psychology: 'पैशांचे मानसशास्त्र',
+  optimizing: 'तुमच्या योजनेचा आढावा',
+  mastery: 'वारसा नियोजन',
+  'inclusive-finances': 'सर्वसमावेशक वित्त',
+} satisfies Record<LessonLevel, string>;
+
 export const learnMr: typeof learnEn = {
+  modules: modulesMr,
   learn: {
-    levels: {
-      discovery: 'ओळख',
-      building: 'उभारणी',
-      psychology: 'मानसशास्त्र',
-      optimizing: 'सुधारणा',
-      mastery: 'प्रभुत्व',
-      'inclusive-finances': 'सर्वसमावेशक वित्त',
-    },
+    levels: levelsMr,
     collections: {
       heading: 'किंवा एखादा संग्रह पाहा',
       inclusive: 'ज्यांच्या आर्थिक आयुष्याला सर्वसाधारण योजना बसत नाही, त्यांच्यासाठी बनवलेले. धड्यांसोबत वाचण्यासाठी ऐच्छिक मार्गदर्शिका.',
       inclusiveAt: 'ज्यांच्या आर्थिक आयुष्याला सर्वसाधारण योजना बसत नाही, त्यांच्यासाठी बनवलेले. ऐच्छिक मार्गदर्शिका: प्रत्येक मार्गदर्शिका {levels} पातळीतील ज्या धड्यावर आधारित आहे, त्या धड्यानंतर येते.',
     },
     summaries: {
-      discovery: 'पैशांची मूलभूत भाषा',
-      building: 'बजेट, जोखीम आणि पहिली गुंतवणूक',
+      discovery: 'उत्पन्न, कर्ज, बजेट आणि बचत',
+      building: 'जोखीम, कर, कर्जे आणि आर्थिक स्वातंत्र्य',
       psychology: 'सवयी आणि पूर्वग्रह निर्णयांना कसे आकार देतात',
-      optimizing: 'योजनेचा आढावा आणि सुधारणा',
-      mastery: 'वारसा नियोजन आणि दीर्घ पल्ला',
+      optimizing: 'आयुष्यातील बदल, शुल्क आणि निवृत्ती',
+      mastery: 'संपत्ती पुढच्या पिढीकडे कशी जाते',
     },
     levelMeta: {
       discovery: {
@@ -2042,8 +2039,8 @@ export const learnMr: typeof learnEn = {
         covered: 'निव्वळ संपत्ती (net worth), मालमत्ता (assets), देणी (liabilities), रोख प्रवाह (cash flow), कर्ज (debt), चक्रवाढ व्याज (compound interest), तरलता (liquidity), आपत्कालीन निधी (emergency funds), क्रयशक्ती (purchasing power), पैशाचे कालमूल्य (time value of money), बचत विरुद्ध गुंतवणूक (saving vs investing), उधारी (credit), विमा (insurance)',
       },
       building: {
-        description: 'तुकडे एकत्र जोडणे. बजेट, बचतीची व्यवस्था आणि पहिली गुंतवणूक.',
-        covered: 'बजेट, जोखीम (risk), मालमत्ता प्रकार (asset classes), गुंतवणूक खाती (investment accounts), विविधीकरण (diversification), आर्थिक स्वातंत्र्याची ओळख (financial independence), अनेक चलने (multi-currency), स्थावर मालमत्ता (real estate), कर्जाच्या अटी (loan terms), निष्क्रिय उत्पन्न (passive income), उद्दिष्टे (goals), डॅशबोर्ड, आर्थिक आरोग्याचे निर्देशक (health metrics), कर (taxes)',
+        description: 'गुंतवणूक, कर आणि कर्जे यांचा योजनेतला परस्परसंबंध.',
+        covered: 'जोखीम (risk), मालमत्ता प्रकार (asset classes), गुंतवणूक खाती (investment accounts), विविधीकरण (diversification), आर्थिक स्वातंत्र्याची ओळख (financial independence), अनेक चलने (multi-currency), स्थावर मालमत्ता (real estate), कर्जाच्या अटी (loan terms), निष्क्रिय उत्पन्न (passive income), उद्दिष्टे (goals), डॅशबोर्ड, आर्थिक आरोग्याचे निर्देशक (health metrics), कर (taxes)',
       },
       psychology: {
         description: 'पैशांच्या बाबतीत मन कधी मदत करते, कधी नुकसान करते. विचारातील पूर्वग्रह, विचारांचे आराखडे आणि पैशांच्या चांगल्या सवयी.',
@@ -2064,26 +2061,26 @@ export const learnMr: typeof learnEn = {
     },
     tags: {
       discovery: {
-        name: 'ओळख',
-        title: 'ओळख मालिका: वैयक्तिक वित्ताच्या मूलभूत गोष्टी | nidhi',
+        name: levelsMr.discovery,
+        title: `${levelsMr.discovery}: वैयक्तिक वित्ताच्या मूलभूत गोष्टी | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची पहिली पातळी: निव्वळ संपत्ती, मालमत्ता, कर्ज, रोख प्रवाह, बजेट आणि बचत. क्रमाने वाचायचे, नवशिक्यांसाठीचे धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची पहिली पातळी: निव्वळ संपत्ती, मालमत्ता, कर्ज, रोख प्रवाह, बजेट आणि बचत. क्रमाने वाचायचे, नवशिक्यांसाठीचे धडे.',
       },
       building: {
-        name: 'उभारणी',
-        title: 'उभारणी मालिका: गुंतवणूक, कर आणि नियोजन | nidhi',
+        name: levelsMr.building,
+        title: `${levelsMr.building}: गुंतवणूक, कर आणि नियोजन | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची दुसरी पातळी: जोखीम, गुंतवणूक, कर, आर्थिक स्वातंत्र्य, कर्जे आणि उद्दिष्टे. मूलभूत गोष्टी कामाला लावण्यासाठी धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची दुसरी पातळी: जोखीम, गुंतवणूक, कर, आर्थिक स्वातंत्र्य, कर्जे आणि उद्दिष्टे. मूलभूत गोष्टी कामाला लावण्यासाठी धडे.',
       },
       psychology: {
-        name: 'मानसशास्त्र',
-        title: 'पैशांचे मानसशास्त्र: वर्तनविषयक वित्ताच्या मूलभूत गोष्टी | nidhi',
+        name: levelsMr.psychology,
+        title: `${levelsMr.psychology}: वर्तनविषयक वित्ताच्या मूलभूत गोष्टी | nidhi`,
         description: 'योग्य निर्णय माहीत असणे आणि तो घेणे यात फरक का असतो: तोटा टाळण्याची प्रवृत्ती, मानसिक हिशेब, वर्तमानाला झुकते माप, कळपवृत्ती. वर्तनविषयक वित्त, सोप्या भाषेत.',
         card: 'योग्य निर्णय माहीत असणे आणि तो घेणे यात फरक का असतो: तोटा टाळण्याची प्रवृत्ती, मानसिक हिशेब, वर्तमानाला झुकते माप, कळपवृत्ती. वर्तनविषयक वित्त, सोप्या भाषेत.',
       },
       optimizing: {
-        name: 'सुधारणा',
-        title: 'सुधारणा मालिका: अंदाज, शुल्क आणि कर | nidhi',
+        name: levelsMr.optimizing,
+        title: `${levelsMr.optimizing}: अंदाज, शुल्क आणि कर | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची चौथी पातळी: अंदाज, रोख व्यवस्थापन, पुनर्वित्त, शुल्क आणि कर-कार्यक्षमता. आधीच चालणारी योजना नेमकी करण्यासाठी धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची चौथी पातळी: अंदाज, रोख व्यवस्थापन, पुनर्वित्त, शुल्क आणि कर-कार्यक्षमता. आधीच चालणारी योजना नेमकी करण्यासाठी धडे.',
       },
@@ -2193,11 +2190,14 @@ export const learnMr: typeof learnEn = {
       new: 'नवीन',
       markRead: 'वाचले म्हणून खूण करा',
       markUnread: 'न वाचलेले म्हणून खूण करा',
+      markFailed: 'या ब्राउझरमध्ये खूण जतन करता आली नाही.',
+      marked: 'वाचले म्हणून खूण केली',
+      unmarked: 'खूण काढली',
       step: 'पायरी {step}, एकूण {count} पैकी',
       companionOptionalLabel: 'ऐच्छिक · {label}',
       companionOptionalFollows: '{host} नंतरचा ऐच्छिक पुढचा धडा',
       companionFollows: '{host} चा पुढचा भाग',
-      readCount: 'या डिव्हाइसवर {total} पैकी {read} वाचले',
+      readCount: 'या ब्राउझरमध्ये {total} पैकी {read} धड्यांवर खूण',
       markLevelRead: 'पातळी वाचली म्हणून खूण करा',
       markLevelUnread: 'पातळी न वाचलेली म्हणून खूण करा',
       allLessons: '{level} चे सर्व धडे',
@@ -2218,7 +2218,6 @@ export const learnMr: typeof learnEn = {
     },
     header: {
       h1: 'तुमच्या पैशांबद्दल शिका',
-      subtitle: 'प्रत्येक प्रकारच्या घरासाठी, कोणत्याही देशात उपयोगी पडणारे छोटे धडे. जिथे स्थानिक नियम महत्त्वाचे असतात, तिथे काय तपासायचे ते धडे सांगतात.',
       link: 'धडे कसे लिहिले जातात',
     },
     directory: {
@@ -2229,30 +2228,23 @@ export const learnMr: typeof learnEn = {
     },
     island: {
       minRead: 'मिनिटांचे वाचन',
-      finishedEyebrow: 'सर्व धडे वाचून झाले',
-      finishedHeading: 'मार्गावरचे आत्तापर्यंतचे सर्व {count} धडे तुम्ही वाचले आहेत',
+      finishedEyebrow: 'शिकण्याचा मार्ग',
+      finishedHeading: 'सर्व {count} धडे वाचले म्हणून खूण केली आहे',
       finishedSub: 'नवीन धडे प्रसिद्ध होतील तसे इथे दिसतील. सर्वसमावेशक वित्त आणि विषयांची यादी हे परत येण्याचे आणखी मार्ग आहेत.',
-      returningEyebrow: 'मागच्या वेळी जिथे वाचन थांबले, तिथून पुढे वाचा',
       returningSub: '{level}, धडा {index}, एकूण {total} पैकी',
-      returningNote: 'या डिव्हाइसवर {level} चे {total} पैकी {read} धडे वाचले',
-      newEyebrow: 'पैशांच्या बाबतीत तुम्ही नवीन आहात?',
-      newHeading: 'एक सामान्य सुरुवात म्हणजे {level}, पैशांची मूलभूत भाषा',
-      newSub: 'धडा 1: {title}',
+      returningNote: '{level} · या ब्राउझरमध्ये {total} पैकी {read} वर खूण',
       continueReading: 'पुढे वाचा',
       readLesson1: 'धडा 1 वाचा',
       exploreInclusive: 'सर्वसमावेशक वित्त पाहा',
-      finderHeading: 'तुमच्या गरजेचे धडे शोधा',
-      finderBody: 'तुम्हाला काय समजून घ्यायचे आहे ते निवडा आणि कोणत्याही पातळीतील निवडक धडे व ‘कसे करायचे’ मार्गदर्शिका मिळवा.',
       finderLink: 'धडा शोधक उघडा',
       seeAll: '{level} चे सर्व धडे पाहा',
       pathHeading: 'शिकण्याचा मार्ग',
-      pathProgress: 'या डिव्हाइसवर {total} पैकी {read} वाचले',
+      pathProgress: 'या ब्राउझरमध्ये {total} पैकी {read} धड्यांवर खूण',
       pathHint: 'क्रमाने वाचा, किंवा कोणतीही पातळी उघडा',
-      notYetAvailable: 'अजून उपलब्ध नाही',
-      youAreHere: 'तुम्ही इथे आहात',
-      srRead: 'वाचले',
+      notYetAvailable: 'नियोजित',
+      youAreHere: 'पुढे',
+      srRead: 'वाचले म्हणून खूण केली आहे',
       lessonsCount: 'धडे: {count}',
-      findHeading: 'धडा शोधा',
       browseByTopic: 'विषयानुसार पाहा',
       glossary: 'शब्दसूची',
       searchLabel: 'धडे शोधा',

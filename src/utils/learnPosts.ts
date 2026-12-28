@@ -11,9 +11,10 @@
  * business, not this module's: nothing here returns a sentence.
  */
 import { getCollection } from 'astro:content';
+import { isNewLesson } from './lessonDates.ts';
 import { getLayeredReadingTime } from './readingTime';
 import { assertCompanionHosts, assertCompanionOrder, placeOnPath } from './companions';
-import { LADDER_LEVELS } from './home/startingPoints';
+import { LADDER_LEVELS, INCLUSIVE, isLadderLevel, levelFromSlug, type LessonLevel } from './learningLevels.ts';
 import { lessonPath } from '../i18n/config.ts';
 
 export interface PathPost {
@@ -21,7 +22,7 @@ export interface PathPost {
   title: string;
   description: string;
   pubDate: string;
-  level: 'discovery' | 'building' | 'psychology' | 'optimizing' | 'mastery' | 'inclusive-finances';
+  level: LessonLevel;
   readingTime: number;
   tags: string[];
   /**
@@ -43,9 +44,6 @@ export interface PathPost {
   isNew: boolean;
 }
 
-/** The same week as in src/components/LearningPath.tsx, which cannot import this module. */
-const NEW_FOR_MS = 7 * 24 * 60 * 60 * 1000;
-
 /**
  * Pages of the path that sit beside the lessons at /blog/<name>/: a lesson
  * with one of these slugs would be hidden by the page.
@@ -54,7 +52,7 @@ const PATH_PAGES = ['find'];
 
 /** A level page at /blog/<level>/ or the lesson finder would hide a post with the same slug. */
 export function assertNoLevelSlug(slugs: string[]): void {
-  const clash = slugs.find((slug) => (LADDER_LEVELS as readonly string[]).includes(slug) || PATH_PAGES.includes(slug));
+  const clash = slugs.find((slug) => isLadderLevel(slug) || levelFromSlug(slug) || PATH_PAGES.includes(slug));
   if (clash) throw new Error(`Post slug "${clash}" is taken by the page /blog/${clash}/. Rename the post's slug.`);
 }
 
@@ -83,7 +81,7 @@ export async function getPathPosts(): Promise<PathPost[]> {
       tags: post.data.tags,
       covers: (post.data.takeaways ?? []).map((t) => (typeof t === 'string' ? t : t.text)),
       ...placements.get(post.data.slug),
-      isNew: now.getTime() - post.data.pubDate.getTime() < NEW_FOR_MS,
+      isNew: isNewLesson(post.data.pubDate, now.getTime()),
       // Last, so the key order of the object a page hydrates an island with is
       // the order it had before this field existed.
       href: lessonPath(post.data.slug),
@@ -97,7 +95,7 @@ export async function getPathPosts(): Promise<PathPost[]> {
  * adds those.
  */
 export interface TopicSection {
-  level: string;
+  level: LessonLevel;
   /** Posts of this topic, in reading order; `step` is the post's place in its level. */
   posts: Array<PathPost & { step?: number; stepCount?: number }>;
   levelTotal: number;
@@ -117,10 +115,10 @@ export function topicGroups(posts: PathPost[], tag: string): TopicSection[] {
       .filter((p) => p.tags.includes(tag));
     if (tagged.length > 0) groups.push({ level, posts: tagged, levelTotal: inLevel.length });
   }
-  const guides = posts.filter((p) => p.level === 'inclusive-finances');
+  const guides = posts.filter((p) => p.level === INCLUSIVE);
   const taggedGuides = guides.filter((p) => p.tags.includes(tag));
   if (taggedGuides.length > 0) {
-    groups.push({ level: 'inclusive-finances', posts: taggedGuides, levelTotal: guides.length });
+    groups.push({ level: INCLUSIVE, posts: taggedGuides, levelTotal: guides.length });
   }
   return groups;
 }

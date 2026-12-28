@@ -422,8 +422,8 @@ These are fixed by `src/i18n/strings/hi.ts` and appear in the chrome.
 | topic | विषय |
 | level | स्तर |
 | About (the nav and footer group) | परिचय | Distinct from its first link, nidhi के बारे में, so the menu does not say the same thing twice. |
-| a level named in a template | {level} स्तर | A template writes the word स्तर after the name and keeps the verb शुरू away from it, because the first level is called शुरुआत. |
-| the six level names | शुरुआत, निर्माण, मनोविज्ञान, निखार, निपुणता, सबके लिए वित्त. Building was बनाना, which reads as a verb (and as "banana"); Optimizing was अनुकूलन, which reads as adaptation. |
+| a level named in a template | {level} स्तर | Keep the name intact. |
+| the five level names | पैसे की बुनियादी बातें, निवेश और लक्ष्य, पैसे का मनोविज्ञान, अपनी योजना की समीक्षा, वसीयत और उत्तराधिकार | सबके लिए वित्त is a separate collection. |
 | free tools | मुफ़्त टूल |
 | net worth calculator | शुद्ध संपत्ति कैलकुलेटर |
 | loan comparison | लोन की तुलना |

@@ -202,11 +202,11 @@ listed is not re-decided per page.
 | lesson | lección | |
 | learning path | ruta de aprendizaje | |
 | level | nivel | |
-| Discovery | Descubrimiento | Level names. |
-| Building | Construcción | |
-| Psychology | Psicología | |
-| Optimizing | Optimización | |
-| Mastery | Dominio | |
+| Money basics | Finanzas básicas | Learning path levels. |
+| Investing and goals | Inversión y objetivos | |
+| Money psychology | Psicología del dinero | |
+| Reviewing your plan | Revisión de tu plan | |
+| Estate planning | Planificación sucesoria | The planned lessons focus on wills and inheritance. |
 | Inclusive Finances | Finanzas inclusivas | Never *inclusivas* alone. |
 | topic (tag) | tema | |
 | free tools | herramientas gratuitas | |

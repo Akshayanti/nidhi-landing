@@ -12,6 +12,8 @@ import {
   sitemapI18n,
   sitemapSerialize,
 } from './src/utils/sitemap.ts';
+import { LOCALES, localizedPath } from './src/i18n/config.ts';
+import { LADDER_LEVELS, levelPath } from './src/utils/learningLevels.ts';
 import { CHANGE_DAYS } from './src/i18n/strings/changes.ts';
 import { minifySync } from 'vite';
 import { fileURLToPath } from 'node:url';
@@ -43,7 +45,16 @@ const sitemapInputs = {
  * `socialShortLinks` below; this map stays the one list of where each leads,
  * and scripts/lib/publishing/short-link-stub.test.mjs pins it.
  */
+// Retire in early 2028 once a full year of live redirects is verified (#1087).
+// Keep the level IDs in content. Only the public level pages have moved.
+const levelRedirects = Object.fromEntries(LOCALES.flatMap(locale =>
+  LADDER_LEVELS.map(level => [
+    localizedPath(locale, `/blog/${level}/`),
+    localizedPath(locale, levelPath(level)),
+  ])));
+
 const REDIRECTS = {
+  ...levelRedirects,
   '/free/currency-risk/': '/free/multi-currency-net-worth/',
   // Preserve direct links to the principles now on About.
   '/beliefs/': '/about/#principles',

@@ -411,7 +411,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --level-discovery:        var(--palette-teal);
   --level-building:         var(--palette-blue);
   --level-psychology:       var(--palette-amber);
-  --level-optimizing:       var(--palette-red);
+  --level-optimizing:       var(--palette-olive);
   --level-mastery:          var(--palette-purple);
   --level-inclusive-finances: var(--palette-green);
   /* Level text on a badge (#761): 8:1 or more on white, the light page and
@@ -523,7 +523,7 @@ html:is([lang="hi"], [lang="mr"]) {
   --level-discovery:        var(--palette-teal-mid-dark);
   --level-building:         var(--palette-blue-dark);
   --level-psychology:       var(--palette-amber-dark);
-  --level-optimizing:       var(--palette-red-dark);
+  --level-optimizing:       var(--palette-olive-dark);
   --level-mastery:          var(--palette-purple-dark);
   --level-inclusive-finances: var(--palette-green-dark);
   /* Badge text, dark (#761): Discovery's ring stays #26A69A, apart from

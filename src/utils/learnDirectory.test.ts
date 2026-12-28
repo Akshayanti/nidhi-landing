@@ -18,7 +18,7 @@ const LESSONS = [
   lesson('p1', 'psychology'),
   lesson('i1', 'inclusive-finances'),
 ];
-const GUIDES = [{ id: 'g1', title: 'G1', href: '/how-to/g1/' }];
+const GUIDES = [{ id: 'g1', group: 'month', title: 'G1', href: '/how-to/g1/', outcome: 'A monthly estimate.', readingTime: 3 }];
 
 describe('directoryGroups', () => {
   const groups = directoryGroups(LEVELS, LESSONS, GUIDES);
@@ -33,8 +33,11 @@ describe('directoryGroups', () => {
     assert.equal(groups[3].rows[0].seq, undefined);
   });
 
-  it('gives guides their own ids and no reading time', () => {
-    assert.deepEqual(groups[4].rows, [{ id: 'guide:g1', title: 'G1', href: '/how-to/g1/', level: 'how-to' }]);
+  it('keeps the guide outcome and time, with its own search id and no lesson number', () => {
+    assert.deepEqual(groups[4].rows, [{
+      id: 'guide:g1', title: 'G1', href: '/how-to/g1/', level: 'how-to',
+      minutes: 3, covers: 'A monthly estimate.', guideGroup: 'month',
+    }]);
   });
 });
 

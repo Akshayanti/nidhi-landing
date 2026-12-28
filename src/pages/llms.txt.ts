@@ -8,7 +8,8 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath } from '../i18n/con
 import { dict } from '../i18n/index.ts';
 import { getPathPosts } from '../utils/learnPosts.ts';
 import { getGuides, guidePath, GUIDE_HUB } from '../utils/guides.ts';
-import { LADDER_LEVELS, toolList, type ToolKey } from '../utils/home/startingPoints.ts';
+import { LADDER_LEVELS, INCLUSIVE } from '../utils/learningLevels.ts';
+import { toolList, type ToolKey } from '../utils/home/startingPoints.ts';
 import { buildLlmsTxt } from '../utils/llmsTxt.ts';
 
 /** Each tool card's key, against the tool's own catalog module. */
@@ -20,7 +21,6 @@ const TOOL_CATALOG: Record<ToolKey, 'multiCurrencyNetWorth' | 'loanComparison' |
   investOrPayOff: 'investOrPayOff',
 };
 
-const INCLUSIVE = 'inclusive-finances';
 
 export async function GET(context: APIContext) {
   const t = dict(DEFAULT_LOCALE);

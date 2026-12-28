@@ -5,52 +5,35 @@
  * Inclusive finances sits beside the path, not on it, so it has no number and
  * shows its name only. Lessons are English, so the names are too.
  */
-import { LADDER_LEVELS } from '../utils/home/startingPoints';
+import { DEFAULT_LOCALE, dict } from '../i18n';
+import { LADDER_LEVELS, isLadderLevel, levelStyle, type LessonLevel } from '../utils/learningLevels';
 
 interface Props {
-  level: 'discovery' | 'building' | 'psychology' | 'optimizing' | 'mastery' | 'inclusive-finances';
+  level: LessonLevel;
 }
 
 const { level } = Astro.props;
-
-const labels: Record<Props['level'], string> = {
-  discovery: 'Discovery',
-  building: 'Building',
-  psychology: 'Psychology',
-  optimizing: 'Optimizing',
-  mastery: 'Mastery',
-  'inclusive-finances': 'Inclusive Finances',
-};
-
-const label = labels[level];
-const step = (LADDER_LEVELS as readonly string[]).indexOf(level) + 1;
+const label = dict(DEFAULT_LOCALE).learn.levels[level];
+const step = isLadderLevel(level) ? LADDER_LEVELS.indexOf(level) + 1 : 0;
 ---
 
-<span class:list={['level-badge', `level-badge--${level}`]}>
+<span class="level-badge" style={levelStyle(level)}>
   {step > 0 && <span class="level-num" aria-hidden="true">{step}</span>}
   {step > 0 && <span class="sr-only">Level {step}: </span>}
   {label}
 </span>
 
 <style>
-  /* Each level resolves its identity color via a CSS variable that flips
-     between light and dark themes (see :root and [data-theme="dark"] in
-     global.css). This keeps the badge readable in both modes. */
-  .level-badge--discovery { --badge-color: var(--level-discovery); --badge-text: var(--level-discovery-text); }
-  .level-badge--building { --badge-color: var(--level-building); --badge-text: var(--level-building-text); }
-  .level-badge--psychology { --badge-color: var(--level-psychology); --badge-text: var(--level-psychology-text); }
-  .level-badge--optimizing { --badge-color: var(--level-optimizing); --badge-text: var(--level-optimizing-text); }
-  .level-badge--mastery { --badge-color: var(--level-mastery); --badge-text: var(--level-mastery-text); }
-  .level-badge--inclusive-finances { --badge-color: var(--level-inclusive-finances); --badge-text: var(--level-inclusive-finances-text); }
-
   .level-badge {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--text-caption);
-    color: var(--badge-text, var(--badge-color));
+    color: var(--lct);
   }
 
   .level-num {
@@ -59,7 +42,7 @@ const step = (LADDER_LEVELS as readonly string[]).indexOf(level) + 1;
     flex: none;
     width: 1.75em;
     height: 1.75em;
-    border: 1.5px solid var(--badge-color);
+    border: 1.5px solid var(--lc);
     border-radius: 50%;
     /* No tint behind the number: a tint took every level below 8:1 (#761). */
     background: var(--color-bg-white);

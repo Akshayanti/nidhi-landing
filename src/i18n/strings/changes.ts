@@ -61,6 +61,96 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-28',
+    items: [
+      {
+        id: 'learning-modules',
+        lead: {
+          en: 'Short modules on the learning path',
+          hi: 'सीखने के रास्ते पर छोटे मॉड्यूल',
+          es: 'Módulos breves en la ruta de aprendizaje',
+          cs: 'Krátké moduly na vzdělávací cestě',
+          mr: 'शिकण्याच्या मार्गावर छोटे भाग',
+        },
+        text: {
+          en: 'Each module starts with a question and shows how long the lessons take. The next lesson stays on the main path, with optional reading alongside. Search includes links to payslips and budgeting. On a lesson, open the sharing options to save a PDF with the full educational notice.',
+          hi: 'हर मॉड्यूल एक सवाल से शुरू होता है और बताता है कि पाठ पढ़ने में कितना समय लगेगा। अगला पाठ मुख्य रास्ते पर ही रहता है। साथ में और पढ़ने का विकल्प भी है। खोज में वेतन पर्ची और बजट के लिंक भी हैं। पाठ के साथ पूरी सूचना पीडीएफ़ में सेव करने के लिए साझा करने के विकल्प खोलें।',
+          es: 'Cada módulo empieza con una pregunta e indica cuánto se tarda en leer las lecciones. La lección siguiente sigue la ruta principal y las lecturas opcionales van aparte. La búsqueda incluye enlaces al recibo de sueldo y al presupuesto. Abre las opciones para compartir la lección y guardar un PDF con el aviso educativo completo.',
+          cs: 'Každý modul začíná otázkou a uvádí čas na přečtení lekcí. Další lekce vás vede po hlavní cestě. Volitelné čtení najdete vedle ní. Ve vyhledávání najdete i odkazy na výplatní pásku a rozpočet. V nabídce sdílení si lekci uložíte jako PDF s úplným upozorněním.',
+          mr: 'प्रत्येक भागाच्या सुरुवातीला एक प्रश्न आणि धडे वाचायला लागणारा वेळ दिसतो. पुढचा धडा मुख्य मार्गावरच असतो. आणखी वाचायचे असल्यास त्याच्या शेजारी दुवे आहेत. शोधात पगाराची पावती आणि बजेट यांचे दुवेही आहेत. संपूर्ण सूचनेसह धडा पीडीएफ स्वरूपात जतन करण्यासाठी शेअर करण्याचे पर्याय उघडा.',
+        },
+      },
+      {
+        id: 'czech-investment-note',
+        lead: {
+          en: 'Investment note in Czech',
+          hi: 'चेक भाषा में निवेश पर टिप्पणी',
+          es: 'Nota sobre inversiones en checo',
+          cs: 'Upozornění k investicím',
+          mr: 'चेक भाषेतील गुंतवणुकीविषयीची टीप',
+        },
+        text: {
+          en: 'The Czech footer and editorial policy now use the same wording to explain that past performance is an unreliable guide to future results.',
+          hi: 'चेक भाषा में अब पन्ने के नीचे और संपादकीय नीति में एक ही तरह से लिखा है कि पिछले प्रदर्शन से भविष्य के नतीजों का भरोसेमंद अंदाज़ा नहीं लगाया जा सकता।',
+          es: 'El pie de página y la política editorial en checo usan ahora la misma frase para explicar que la rentabilidad pasada no es un indicador fiable de los resultados futuros.',
+          cs: 'V zápatí i v redakčních zásadách teď najdete stejnou větu o tom, že minulá výkonnost investic není spolehlivým ukazatelem budoucích výsledků.',
+          mr: 'चेक भाषेत आता पानाच्या तळाशी आणि संपादकीय धोरणात एकच वाक्य आहे. मागील कामगिरीवरून भविष्यातील निकालांचा भरवशाचा अंदाज बांधता येत नाही.',
+        },
+      },
+      {
+        id: 'learning-level-names',
+        lead: {
+          en: 'Learning path levels',
+          hi: 'सीखने के रास्ते के स्तर',
+          es: 'Niveles de la ruta de aprendizaje',
+          cs: 'Úrovně vzdělávací cesty',
+          mr: 'शिकण्याच्या मार्गावरील पातळ्या',
+        },
+        text: {
+          en: 'Each level now names its subject. Level 4, “Reviewing your plan”, no longer appears in red. The lessons are in the same order. The level pages have new addresses. Old links to them will work for at least a year.',
+          hi: 'हर स्तर के नाम से अब उसका विषय पता चलता है। चौथा स्तर “अपनी योजना की समीक्षा” अब लाल रंग में नहीं दिखता। पाठों का क्रम वही है। स्तरों के पन्नों के पते बदल गए हैं। उनके पुराने लिंक कम से कम एक साल तक काम करेंगे।',
+          es: 'El nombre de cada nivel indica ahora el tema. El nivel 4, «Revisión de tu plan», ya no aparece en rojo. Las lecciones siguen en el mismo orden. Las páginas de los niveles tienen nuevas direcciones. Los enlaces anteriores funcionarán durante al menos un año.',
+          cs: 'Název každé úrovně teď vystihuje její téma. Čtvrtá úroveň „Revize vašeho plánu“ už není červená. Pořadí lekcí se nezměnilo. Stránky jednotlivých úrovní mají nové adresy. Původní odkazy budou fungovat nejméně rok.',
+          mr: 'आता प्रत्येक पातळीच्या नावावरून तिचा विषय कळतो. “तुमच्या योजनेचा आढावा” ही चौथी पातळी आता लाल रंगात दिसत नाही. धड्यांचा क्रम तोच आहे. पातळ्यांच्या पानांचे पत्ते बदलले आहेत. त्यांचे जुने दुवे किमान वर्षभर चालतील.',
+        },
+      },
+      {
+        id: 'how-to-guide-directory',
+        lead: {
+          en: 'How-to guides on the learning path',
+          hi: 'सीखने के रास्ते पर गाइडें',
+          es: 'Guías en la ruta de aprendizaje',
+          cs: 'Návody na vzdělávací cestě',
+          mr: 'शिकण्याच्या मार्गावर मार्गदर्शिका',
+        },
+        text: {
+          en: 'Open How-to guides to see what each guide helps you do and how long it takes to read. The link to all the guides is above the list.',
+          hi: '“कैसे करें: गाइडें” खोलने पर दिखता है कि हर गाइड किस काम में मदद करती है और उसे पढ़ने में कितना समय लगेगा। सभी गाइडों का लिंक सूची के ऊपर है।',
+          es: 'Abre «Guías Cómo hacerlo» para ver para qué sirve cada guía y cuánto se tarda en leerla. El enlace a todas las guías está encima de la lista.',
+          cs: 'Rozbalte si „Návody Jak na to“ a uvidíte, s čím vám každý pomůže a jak dlouho ho budete číst. Odkaz na všechny návody je nad seznamem.',
+          mr: '“कसे करायचे: मार्गदर्शिका” उघडल्यावर प्रत्येक मार्गदर्शिका कशासाठी उपयोगी आहे आणि ती वाचायला किती वेळ लागेल हे दिसते. सर्व मार्गदर्शिकांचा दुवा यादीच्या वर आहे.',
+        },
+      },
+      {
+        id: 'lesson-marks',
+        lead: {
+          en: 'Mark a lesson as read',
+          hi: 'पाठ पढ़ने का निशान',
+          es: 'Marcar una lección como leída',
+          cs: 'Označení přečtené lekce',
+          mr: 'धडा वाचल्याची खूण',
+        },
+        text: {
+          en: 'Opening a lesson no longer marks it as read. You can add or remove a mark at the end of the lesson. Earlier marks stay in this browser, and each module points to the first lesson without a mark.',
+          hi: 'अब पाठ खोलने भर से पढ़ने का निशान नहीं लगता। पाठ के अंत में निशान लगा या हटा सकते हैं। पुराने निशान इसी ब्राउज़र में रहते हैं। हर मॉड्यूल में बिना निशान वाले पहले पाठ का लिंक है।',
+          es: 'Abrir una lección ya no la marca como leída. Puedes poner o quitar la marca al final. Las marcas anteriores se conservan en este navegador y cada módulo te indica la primera lección sin marcar.',
+          cs: 'Otevřením se už lekce neoznačí jako přečtená. Na konci lekce můžete značku přidat nebo odebrat. Starší značky zůstávají v tomto prohlížeči a každý modul ukazuje na první neoznačenou lekci.',
+          mr: 'आता धडा उघडल्यावर आपोआप खूण होत नाही. धड्याच्या शेवटी खूण करता किंवा काढता येते. आधीच्या खुणा याच ब्राउझरमध्ये राहतात. प्रत्येक भागात खूण नसलेल्या पहिल्या धड्याचा दुवा दिसतो.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-25',
     items: [
       {

@@ -3,7 +3,7 @@
  * file, as a classic script): opens every expander for printing and closes
  * them after; runs the share bars (LessonShare.astro), where the browser's
  * name is read only to say why a PDF needs another browser and is never sent;
- * and marks the lesson read, by its slug, under `nidhi-reading-progress` in the
+ * and lets the reader mark or unmark the lesson, by its slug, under `nidhi-reading-progress` in the
  * browser's local storage. Nothing here sends anything. Tested in lessonPage.test.ts.
  */
 // A printed lesson shows every expander, the glossary and FAQ answer open;
@@ -89,17 +89,40 @@
   });
 })();
 
-// Auto-mark this post as read
+// Keep existing marks (including old automatic ones). Opening a lesson never
+// writes. Read again before a change so another tab's marks are preserved.
 (function() {
-  var path = window.location.pathname;
-  var slug = path.split('/').filter(Boolean).pop();
-  if (!slug) return;
+  var slug = window.location.pathname.split('/').filter(Boolean).pop();
+  var button = document.querySelector('[data-mark]');
+  var status = document.querySelector('[data-mark-status]');
+
+  if (!slug || !button || !status) return;
   var key = 'nidhi-reading-progress';
-  try {
-    var data = JSON.parse(localStorage.getItem(key) || '[]');
-    if (data.indexOf(slug) === -1) {
-      data.push(slug);
-      localStorage.setItem(key, JSON.stringify(data));
+  function update(toggle) {
+    try {
+      var ids = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!Array.isArray(ids) || !ids.every(function(id) { return typeof id === 'string'; })) throw new Error('Invalid reading list');
+      var marked = ids.indexOf(slug) !== -1;
+      if (toggle) {
+        ids = marked ? ids.filter(function(id) { return id !== slug; }) : ids.concat(slug);
+        localStorage.setItem(key, JSON.stringify(ids));
+        marked = !marked;
+      }
+      button.hidden = false;
+      button.textContent = marked ? button.dataset.markUnread : button.dataset.markRead;
+      status.textContent = marked ? button.dataset.marked : toggle ? button.dataset.unmarked : '';
+    } catch (e) {
+      if (toggle) status.textContent = button.dataset.markError;
+      else {
+        button.hidden = true;
+        status.textContent = '';
+      }
     }
-  } catch(e) {}
+  }
+  button.addEventListener('click', function() { update(true); });
+  window.addEventListener('pageshow', function() { update(false); });
+  window.addEventListener('storage', function(event) {
+    if (!event.key || event.key === key) update(false);
+  });
+  update(false);
 })();

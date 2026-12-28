@@ -1,7 +1,7 @@
 ---
 /**
- * `/<locale>/blog/building/`, in every language but the default one. English is
- * served from `src/pages/blog/building.astro`.
+ * `/<locale>/blog/reviewing-your-plan/`, in every language but the default one. English is
+ * served from `src/pages/blog/reviewing-your-plan.astro`.
  *
  * The page stays out of search until this level has a live lesson (see the
  * layout). The lessons are the one English library, so that happens in every
@@ -17,4 +17,4 @@ export function getStaticPaths() {
 const locale = routeLocale(Astro.params);
 ---
 
-<LevelPage level="building" locale={locale} />
+<LevelPage level="optimizing" locale={locale} />

@@ -29,13 +29,19 @@
  * scrolls sideways, a page that does not load) cannot be excused at all.
  */
 
+import { isLadderLevel, levelFromSlug } from '../../../src/utils/learningLevels.ts';
+
 /** Findings about a whole page, which no entry may excuse. */
 export const PAGE_LEVEL = new Set(['smoke', 'error', 'http', 'overflow']);
 
 /** Route families an entry may name instead of a list of pages. */
 export const FAMILIES = {
   // A lesson: /blog/<slug>/, English only, not a level, tag or hub page.
-  lessons: (path) => /^\/blog\/(?!(?:discovery|building|psychology|optimizing|mastery|tag|glossary|inclusive-finances)\/)[^/]+\/$/.test(path),
+  lessons: (path) => {
+    const slug = /^\/blog\/([^/]+)\/$/.exec(path)?.[1];
+    return !!slug && !isLadderLevel(slug) && !levelFromSlug(slug)
+      && !['tag', 'glossary', 'find', 'inclusive-finances'].includes(slug);
+  },
   // A How-to guide: /how-to/<slug>/, English only.
   'how-to-guides': (path) => /^\/how-to\/(?!situation\/|rss)[^/]+\/$/.test(path),
 };

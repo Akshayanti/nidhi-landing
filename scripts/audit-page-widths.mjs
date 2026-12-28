@@ -13,7 +13,7 @@ const size = Number(process.argv[4] || 100);
 const paths = [
   '/', '/about/', '/volunteers/', '/beta/', '/changes/', '/accessibility/',
   '/editorial-policy/', '/privacy/', '/privacy/changelog/', '/privacy/changelog/2026/',
-  '/blog/', '/blog/find/', '/blog/glossary/', '/blog/discovery/', '/blog/inclusive-finances/',
+  '/blog/', '/blog/find/', '/blog/glossary/', '/blog/money-basics/', '/blog/inclusive-finances/',
   '/blog/tag/', '/blog/tag/planning/', '/how-to/', '/free/', '/free/loan-comparison/',
   '/free/inflation-calculator/', '/free/invest-or-pay-off/', '/free/monte-carlo-simulator/',
   '/free/multi-currency-net-worth/',

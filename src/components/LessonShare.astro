@@ -27,7 +27,6 @@ const { slug, title } = Astro.props;
   data-native-url={lessonShareUrl(slug, 'native')}
   data-copy-url={lessonShareUrl(slug, 'copy')}
 >
-  <p class="lesson-share-label" aria-hidden="true">Share or save this lesson</p>
   <div class="lesson-share-row">
     <button type="button" class="btn btn--outline tool-exportBtn" data-attr="lesson-share-native" data-share-native hidden>Share</button>
     <a class="btn btn--outline tool-exportBtn lesson-share-link" href={whatsAppHref(slug, title)} target="_blank" rel="noopener noreferrer" data-attr="lesson-share-whatsapp" data-share-fallback>Send on WhatsApp<span class="lesson-share-sr"> (opens in a new tab)</span></a>
@@ -49,18 +48,6 @@ const { slug, title } = Astro.props;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-  }
-
-  .lesson-share {
-    margin-top: var(--space-8);
-  }
-
-  .lesson-share-label {
-    margin: 0 0 var(--space-2);
-    font-family: var(--font-heading);
-    font-size: var(--text-small);
-    font-weight: 600;
-    color: var(--color-text-primary);
   }
 
   .lesson-share-row {

@@ -195,17 +195,21 @@ describe('sitemapFilter', () => {
     assert.equal(listed('/hi/blog/inclusive-finances/', none), false);
     assert.equal(listed('/how-to/', content, noGuides), false);
     assert.equal(listed('/cs/how-to/', content, noGuides), false);
-    assert.equal(listed('/blog/discovery/'), true);
-    assert.equal(listed('/blog/mastery/'), false, 'its only lesson is scheduled');
-    assert.equal(listed('/hi/blog/mastery/'), false);
+    assert.equal(listed('/blog/money-basics/'), true);
+    assert.equal(listed('/blog/discovery/'), false);
+    assert.equal(listed('/cs/blog/building/'), false);
+    assert.equal(listed('/hi/blog/investing-and-goals/'), true);
+    assert.equal(listed('/blog/money-basics/', none), false);
+    assert.equal(listed('/blog/estate-planning/'), false, 'its only lesson is scheduled');
+    assert.equal(listed('/hi/blog/estate-planning/'), false);
   });
 });
 
 describe('lastmodFor', () => {
   it('dates lessons, level pages, hubs and the tag hub from the lessons', () => {
     assert.equal(lastmodFor('/blog/emergency-fund/', inputs), '2026-03-05T00:00:00.000Z');
-    assert.equal(lastmodFor('/blog/discovery/', inputs), '2026-03-05T00:00:00.000Z');
-    assert.equal(lastmodFor('/hi/blog/building/', inputs), '2026-04-01T00:00:00.000Z');
+    assert.equal(lastmodFor('/blog/money-basics/', inputs), '2026-03-05T00:00:00.000Z');
+    assert.equal(lastmodFor('/hi/blog/investing-and-goals/', inputs), '2026-04-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/inclusive-finances/', inputs), '2026-05-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/tag/', inputs), '2026-04-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/no-such-lesson/', inputs), undefined);

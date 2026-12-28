@@ -52,6 +52,8 @@ async function page(opts: Options = {}) {
     getItem: (k: string) => { if (opts.storage === 'blocked') throw new Error('SecurityError'); return store.get(k) ?? null; },
     setItem: (k: string, v: string) => { if (opts.storage === 'blocked') throw new Error('SecurityError'); store.set(k, v); },
   };
+  const mark = Object.assign(new Node(), { dataset: { markRead: 'Mark as read', markUnread: 'Mark as unread', markError: 'Unavailable' } });
+  const marked = new Node();
   const parts = { native: new Node(), copy: new Node(), save: new Node(), status: new Node(), address: new Node(), fallback: new Node() };
   parts.fallback.hidden = false;
   const bar = {
@@ -86,7 +88,7 @@ async function page(opts: Options = {}) {
       print: () => { printed += 1; },
     },
     document: {
-      querySelector: (sel: string) => (sel === '[data-print-saved]' && opts.printSaved !== false ? printSaved : null),
+      querySelector: (sel: string) => sel === '[data-mark]' ? mark : sel === '[data-mark-status]' ? marked : (sel === '[data-print-saved]' && opts.printSaved !== false ? printSaved : null),
       querySelectorAll: (sel: string) => {
         if (sel === '[data-lesson-share]') return opts.shareBar === false ? [] : [bar];
         assert.match(sel, /details:not\(\[open\]\)/);
@@ -105,7 +107,7 @@ async function page(opts: Options = {}) {
   const settle = () => new Promise((r) => setImmediate(r));
   /** Lets the given time pass: every timer due by then, and not cancelled, runs once. */
   const wait = (ms: number) => timers.filter((t) => !t.cleared && t.ms <= ms).forEach((t) => { t.cleared = true; t.fn(); });
-  return { store, parts, details, printSaved, copied, shared, wait, pending: () => timers.filter((t) => !t.cleared).length, printed: () => printed, fireWindow: (t: string) => (windowHandlers[t] ?? []).forEach((fn) => fn()), settle };
+  return { store, mark, marked, parts, details, printSaved, copied, shared, wait, pending: () => timers.filter((t) => !t.cleared).length, printed: () => printed, fireWindow: (t: string) => (windowHandlers[t] ?? []).forEach((fn) => fn()), settle };
 }
 
 describe('lessonPage.js', () => {
@@ -121,17 +123,37 @@ describe('lessonPage.js', () => {
 });
 
 describe('the read marker', () => {
-  it('stores the slug once, and only the slug', async () => {
-    const p = await page({ stored: JSON.stringify(['budgeting']) });
-    assert.deepEqual([...p.store], [['nidhi-reading-progress', '["budgeting","emergency-fund"]']]);
-    const again = await page({ stored: '["emergency-fund"]' });
-    assert.equal(again.store.get('nidhi-reading-progress'), '["emergency-fund"]');
+  it('only writes on request and does not undo a mark from another tab', async () => {
+    const key = 'nidhi-reading-progress';
+    const p = await page({ stored: '["budgeting"]' });
+    assert.equal(p.store.get(key), '["budgeting"]');
+    assert.equal(p.mark.textContent, 'Mark as read');
+    p.mark.fire('click');
+    assert.deepEqual([...p.store], [[key, '["budgeting","emergency-fund"]']]);
+    assert.equal(p.mark.textContent, 'Mark as unread');
+    p.store.set(key, '["budgeting","emergency-fund","assets"]');
+    p.mark.fire('click');
+    assert.equal(p.store.get(key), '["budgeting","assets"]');
+    p.store.set(key, '["emergency-fund"]');
+    p.fireWindow('pageshow');
+    assert.equal(p.mark.textContent, 'Mark as unread');
   });
 
-  it('starts a list when there is none, and survives junk or blocked storage', async () => {
-    assert.equal((await page()).store.get('nidhi-reading-progress'), '["emergency-fund"]');
-    assert.equal((await page({ stored: '{not json' })).store.get('nidhi-reading-progress'), '{not json');
-    await page({ storage: 'blocked' });
+  it('preserves legacy marks, survives blocked storage and never overwrites junk', async () => {
+    const p = await page();
+    assert.equal(p.store.size, 0);
+    p.mark.fire('click');
+    assert.equal(p.store.get('nidhi-reading-progress'), '["emergency-fund"]');
+    const old = await page({ stored: '["emergency-fund"]' });
+    assert.equal(old.mark.textContent, 'Mark as unread');
+    for (const stored of ['{not json', '{}']) {
+      const bad = await page({ stored });
+      assert.equal(bad.store.get('nidhi-reading-progress'), stored);
+      assert.ok(bad.mark.hidden);
+    }
+    const blocked = await page({ storage: 'blocked' });
+    assert.ok(blocked.mark.hidden);
+    assert.equal(blocked.marked.textContent, '');
   });
 
   it('marks nothing on an address with no slug', async () => {
@@ -216,6 +238,16 @@ describe('the share bar', () => {
 });
 
 describe('printing', () => {
+  it('keeps the same full notice in the lesson and outside the disclosure for printing without scripts', () => {
+    const notice = LAYOUT.match(/<details class="post-notice">(.*?)<\/details>/s)?.[0];
+    assert.ok(notice && notice.includes('{fullNotice}'));
+    const after = LAYOUT.slice(LAYOUT.indexOf(notice) + notice.length);
+    assert.ok(after.includes('class="disclaimer post-print-notice">{fullNotice}'));
+    const print = LAYOUT.slice(LAYOUT.lastIndexOf('@media print'));
+    assert.match(print, /\.post-notice,[^{]+\{\s*display: none;/);
+    assert.match(print, /\.post-print-notice\s*\{\s*display: block;/);
+  });
+
   it('opens every closed expander, then closes the same ones after', async () => {
     const p = await page();
     p.details[1].open = true;

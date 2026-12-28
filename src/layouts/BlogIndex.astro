@@ -19,10 +19,10 @@ import BaseLayout from './BaseLayout.astro';
 import LearnHome from '../components/LearnHome.astro';
 import LessonsInEnglish from '../components/LessonsInEnglish.astro';
 import SubscribeSection from '../components/SubscribeSection.astro';
-import { LADDER_LEVELS } from '../utils/home/startingPoints';
+import { LADDER_LEVELS, levelPath } from '../utils/learningLevels';
 import { getPathPosts } from '../utils/learnPosts';
 import { getCollection } from 'astro:content';
-import { GUIDE_HUB, getGuides, guidePath } from '../utils/guides';
+import { GUIDE_HUB, getGuides, guidePath, guideReadingMinutes } from '../utils/guides';
 import { inclusiveHostLevels, inclusiveLine } from '../utils/inclusiveGuides';
 import { directoryGroups, directoryProblems, guideId } from '../utils/learnDirectory';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, dict, localizedPath, type Locale } from '../i18n';
@@ -37,7 +37,6 @@ const { learn, blogIndex, howTo } = strings;
 
 const siteUrl = 'https://nidhi.today';
 const blogUrl = new URL(localizedPath(locale, '/blog/'), siteUrl).href;
-const levelHref = (id: string) => localizedPath(locale, `/blog/${id}/`);
 
 const posts = await getPathPosts();
 const ladder = posts.filter((p) => p.level !== 'inclusive-finances' && p.pathLevel);
@@ -48,7 +47,7 @@ const levels = LADDER_LEVELS.map((id) => ({
   label: learn.levels[id],
   summary: learn.summaries[id],
   total: ladder.filter((p) => p.level === id).length,
-  href: levelHref(id),
+  href: localizedPath(locale, levelPath(id)),
 }));
 
 // Inclusive Finances, in the same words as on the home page.
@@ -80,7 +79,10 @@ for (const entry of await getCollection('blog')) {
   ].join(' ');
 }
 const liveGuides = await getGuides();
-const guides = liveGuides.map((g) => ({ id: g.data.slug, title: g.data.title, href: guidePath(g.data.slug) }));
+const guides = liveGuides.map(({ data }) => ({
+  id: data.slug, group: data.group, title: data.title, href: guidePath(data.slug),
+  outcome: data.outcome, readingTime: guideReadingMinutes(data),
+}));
 
 // What search reads beyond a title, once per item and keyed by its directory
 // id: guides first, then the lessons in reading order, the order search has
@@ -90,13 +92,14 @@ for (const g of liveGuides) {
   searchText[guideId(g.data.slug)] = { terms: g.data.searchTerms, text: [g.data.description, ...g.data.answer].join(' ') };
 }
 for (const l of pathLessons) {
-  searchText[l.id] = { terms: l.tags, text: `${l.description} ${lessonText[l.id] ?? ''}` };
+  searchText[l.id] = { terms: [...l.tags, learn.levels[l.level]], text: `${l.description} ${lessonText[l.id] ?? ''}` };
 }
 
 // Every published lesson and guide is in the directory exactly once, and every
 // search entry has its row: the build stops otherwise (#721).
+const groups = directoryGroups(LADDER_LEVELS, lessons, guides);
 const directoryCheck = directoryProblems(
-  directoryGroups(LADDER_LEVELS, lessons, guides),
+  groups,
   [...lessons.map((l) => l.id), ...guides.map((g) => guideId(g.id))],
   Object.keys(searchText),
 );
@@ -126,7 +129,7 @@ const blogItemListSchema = {
   itemListElement: liveLevels.map((l, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: new URL(levelHref(l.id), siteUrl).href,
+    url: new URL(l.href, siteUrl).href,
     name: `${l.label}: ${l.summary}`,
   })),
 };
@@ -140,23 +143,19 @@ const blogItemListSchema = {
   description={blogIndex.meta.description}
   jsonLd={[blogBreadcrumbSchema, blogItemListSchema]}
 >
-  <script is:inline>
+  <script is:inline define:vars={{ levelLinks: Object.fromEntries(levels.map(({ id, href }) => [id, href])) }}>
     // Links from before each level had its own page (/blog/#level-building)
-    // go to that page. The target is relative, so one script serves every
-    // language: from /hi/blog/ it lands on /hi/blog/<level>/.
+    // go straight to the new address in the current language.
     (function () {
-      var m = /^#level-(discovery|building|psychology|optimizing|mastery)$/.exec(window.location.hash);
-      if (m) window.location.replace(m[1] + '/');
+      var hash = window.location.hash;
+      var id = hash.slice('#level-'.length);
+      if (hash.startsWith('#level-') && Object.hasOwn(levelLinks, id)) window.location.replace(levelLinks[id]);
     })();
   </script>
   <section class="blog-index">
     <div class="container blog-index-container">
       <header class="blog-index-header">
         <h1>{blogIndex.header.h1}</h1>
-        <p class="blog-index-subtitle">
-          {blogIndex.header.subtitle}{' '}
-          <a href={localizedPath(locale, '/editorial-policy/#any-country')} data-attr="blog-index-any-country">{blogIndex.header.link}</a>
-        </p>
       </header>
       {/* The cards below carry English titles: say so before the list, not after it. */}
       <LessonsInEnglish locale={locale} />
@@ -164,7 +163,7 @@ const blogItemListSchema = {
         locale={locale}
         lang={LOCALE_META[locale].htmlLang}
         levels={levels}
-        lessons={lessons}
+        groups={groups}
         guides={guides}
         searchText={searchText}
         howTo={{
@@ -197,7 +196,7 @@ const blogItemListSchema = {
   }
 
   .blog-index-header {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
   }
 
   .blog-index-header h1 {
@@ -207,37 +206,11 @@ const blogItemListSchema = {
     margin-bottom: var(--space-3);
   }
 
-
-  .blog-index-subtitle {
-    color: var(--color-text-secondary);
-    margin: 0;
-    font-size: var(--text-prose);
-    line-height: 1.6;
-  }
-
-  /* Underlined, and tall enough to tap (about 25px): a link set in a sentence
-     shows itself by its underline, not by colour alone. */
-  .blog-index-subtitle a {
-    display: inline-block;
-    padding-block: 4px;
-    color: var(--color-deep-blue);
-    font-weight: 600;
-    /* Free to wrap: at a large text size the link alone is wider than a phone
-       (#486). */
-    max-width: 100%;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   @media (width < 640px) {
     .blog-index { padding: var(--space-6) 0 var(--space-8); }
-
-    .blog-index-header { margin-bottom: var(--space-6); }
 
     .blog-index-header h1 {
       margin-bottom: var(--space-2);
     }
-
-    .blog-index-subtitle { font-size: var(--text-base); }
   }
 </style>

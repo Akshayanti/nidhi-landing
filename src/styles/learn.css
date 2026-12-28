@@ -332,6 +332,7 @@
       'step companion toggle'
       'step title toggle'
       'step time toggle'
+      'failure failure failure'
       'covers covers covers';
     align-items: center;
     column-gap: 12px;
@@ -352,6 +353,7 @@
   /* A row of its own: without a place in the grid it fell into the first
      column and left the titles no width at all (#1017). */
   .lp-levelPage .lp-covers { grid-area: covers; }
+  .lp-levelPage .lp-markError { grid-area: failure; }
 
   .lp-levelPage .lp-nodeCard:not(.lp-nodeCardStartHere) { box-shadow: none; }
 
@@ -457,7 +459,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-width: 420px;
   margin-bottom: var(--space-3);
   font-size: var(--text-small);
   color: var(--color-text-secondary);
@@ -870,6 +871,7 @@
 }
 
 .learn-search {
+  scroll-margin-top: 6rem;
   box-sizing: border-box;
   width: 100%;
   min-height: 48px;
@@ -1008,7 +1010,7 @@
   border-bottom-right-radius: 0;
 }
 
-/* The link to the level's own page, or the collection's, under its lessons. */
+/* Links to level and collection pages. */
 .learn-foldMore {
   margin: 0;
   padding: 0 var(--space-4) var(--space-3);
@@ -1026,6 +1028,15 @@
 }
 
 .learn-foldNote { padding: 0 var(--space-4) var(--space-3); }
+
+.learn-guideGroup h4 {
+  margin: 0;
+  font-weight: 700;
+  padding: var(--space-3) var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-teal-text);
+  overflow-wrap: anywhere;
+}
 
 .learn-dirList {
   display: grid;
@@ -1351,20 +1362,179 @@
   border-top: 1px solid var(--color-border-light);
 }
 
-.learn-finderCard h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-  line-height: 1.3;
-}
-
 .learn-options {
   display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
 }
 
-.learn-options #learn-start { height: 100%; }
-.learn-options .learn-actions { margin-top: auto; }
+@media (min-width: 42em) {
+  .learn-options .learn-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .learn-options .learn-actions { flex: 0 0 auto; max-width: 45%; }
+  .learn-options .learn-startText { flex: 1; min-width: 0; }
+}
+
+.learn-find, .learn-unit, .lp-unit, .lp-outline, .lp-levelPageProgress {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.learn-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.learn-utility {
+  flex: 1 1 9rem;
+  min-width: 0;
+  border: 1px solid var(--color-link-edge);
+  border-radius: 12px;
+  background: var(--color-bg-white);
+}
+
+.learn-utility > :not(summary) { margin-inline: var(--space-3); }
+.learn-utility > summary { padding-left: var(--space-3); }
+.learn-utility[data-search-panel] { flex-grow: 2; }
+
+.learn-utility[open] {
+  flex-basis: min(100%, 30rem);
+  padding-bottom: var(--space-3);
+}
+
+.learn-utility summary, .learn-markNote summary {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-deep-blue);
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+
+.learn-markNote {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.learn-markNote p { margin: 0 0 var(--space-2); }
+.learn-markNote summary { font-size: var(--text-small); }
+.learn-markNote[open] { flex-basis: 100%; }
+.learn-head:has(.learn-markNote) { align-items: center; }
+
+.learn-shortcuts {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.learn-shortcuts a {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  align-items: center;
+  border-radius: 2rem;
+  padding: 6px 12px;
+  border: 1px solid var(--color-link-edge);
+  font-weight: 600;
+  color: var(--color-deep-blue);
+  background: var(--color-bg-white);
+}
+
+.learn-shortcuts a:hover { background: var(--color-bg-subtle); }
+.learn-find .learn-searchHint { font-size: var(--text-small); }
+.learn-find .learn-headLinks a, .lp-outline a,
+.lp-levelPageProgress a, .lp-practice a, .lp-unit > .learn-note a {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: var(--text-base);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.learn-markNote, .lp-levelPageProgress p, .lp-levelPage > .learn-note {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+.learn-path, .lp-unit { scroll-margin-top: 6rem; }
+
+.learn-unit {
+  border-bottom: 1px solid var(--color-border);
+  margin-inline: var(--space-4);
+}
+
+.learn-unit summary {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) 36px var(--space-3) 0;
+  font-family: var(--font-heading);
+}
+
+.learn-unitMeta {
+  margin: 0;
+  color: var(--lct, var(--level-text-color));
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.learn-outcome { margin: 0 0 var(--space-2); }
+.learn-unit .learn-dirList, .learn-unit .learn-foldMore { padding-inline: 0; }
+.learn-unit + .learn-foldMore { padding-block-start: var(--space-2); }
+
+.lp-levelPage [hidden] { display: none; }
+.lp-outline {
+  margin: var(--space-3) 0 var(--space-6);
+  padding-inline-start: 1.5em;
+}
+
+.lp-outline li {
+  padding-block: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lp-outline li::marker { color: var(--level-text-color); font-weight: 700; }
+.lp-outline a, .lp-unit a:not(.lp-cardTitle), .lp-levelPageProgress a {
+  color: var(--color-deep-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.lp-outline span {
+  display: inline-block;
+  max-width: calc(100% - var(--space-2));
+  margin-inline-start: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.lp-unit {
+  padding-block: var(--space-5);
+  border-top: 2px solid var(--level-color);
+}
+
+.lp-unit h2 {
+  margin: var(--space-1) 0;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+.lp-unit > p { margin: 0 0 var(--space-2); }
+.lp-unit .lp-levelPosts { margin-top: var(--space-4); }
+.lp-practice {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+}
+.lp-practice ul { margin: var(--space-1) 0 0; padding-inline-start: 1.2em; }
+.lp-practice li + li { margin-top: var(--space-2); }
+
 
 /* The finder's drill-down: the answers given so far, the open question, and
  * the set that fits. */
@@ -1483,19 +1653,22 @@
   margin-top: var(--space-3);
 }
 
-/* The search box's name, in view (#1017). */
-.learn-searchLabel {
-  display: block;
-  margin-bottom: var(--space-1);
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
 /* A phone at about twice the usual text size or more: the number and the tick
    keep one row and the words get the whole width, or a title broke inside its
    words ("Wh / at"). In em, so it follows the reader's text size (#1017). */
 @media (width < 640px) and (max-width: 15em) {
+  /* At large text sizes the badge can take half the row. Give the
+     summary and count their own lines so whole syllables still fit. */
+  .learn-foldHead,
+  .learn-level {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Let the chevron wrap instead of squeezing the disclosure label. */
+  .lp-pathContainer:not(.lp-levelPage) .lp-covers summary { flex-wrap: wrap; }
+
   .lp-levelPage .lp-nodeCard {
     grid-template-areas:
       'badge badge badge'
@@ -1503,6 +1676,7 @@
       'companion companion companion'
       'title title title'
       'time time time'
+      'failure failure failure'
       'covers covers covers';
   }
 }

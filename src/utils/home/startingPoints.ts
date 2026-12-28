@@ -1,6 +1,3 @@
-/** The core ladder levels, in reading order. Inclusive Finances is not a step. */
-export const LADDER_LEVELS = ['discovery', 'building', 'psychology', 'optimizing', 'mastery'] as const;
-
 export type ToolKey = 'netWorth' | 'loanComparison' | 'monteCarlo' | 'inflation' | 'investOrPayOff';
 
 /** Free tool addresses and catalog keys used by llms.txt. */

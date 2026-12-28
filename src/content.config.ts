@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { LADDER_LEVELS, INCLUSIVE } from './utils/learningLevels';
 import { LOCAL_RULE_AREAS } from './utils/localRules';
 import { SITUATIONS_BASE, hasSituationFiles } from './utils/situationFiles';
 
@@ -73,7 +74,7 @@ const blog = defineCollection({
       date: z.coerce.date(),
       note: z.string().min(1),
     })).optional(),
-    level: z.enum(['discovery', 'building', 'psychology', 'optimizing', 'mastery', 'inclusive-finances']),
+    level: z.enum([...LADDER_LEVELS, INCLUSIVE]),
     primaryPersona: z.enum(['eva', 'petra', 'jiri', 'marcus', 'tomas']),
     personas: z.array(z.enum(['eva', 'petra', 'jiri', 'marcus', 'tomas'])),
     tags: z.array(z.string()),

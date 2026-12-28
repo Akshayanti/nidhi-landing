@@ -105,11 +105,11 @@ Used in: `src/styles/global.css` (`--level-*`), `LearningPath.tsx`, `LevelBadge.
 | 1 | discovery | `#005B4F` | 8.0:1 | `#26A69A` | 5.6:1 |
 | 2 | building | `#0A3D8F` | 10.1:1 | `#90CAF9` | 9.5:1 |
 | 3 | psychology | `#6B4800` | 8.2:1 | `#FFCC80` | 11.3:1 |
-| 4 | optimizing | `#991100` | 8.6:1 | `#FF9E80` | 8.3:1 |
+| 4 | optimizing | `#4A4A00` | 9.3:1 | `#E6EE5C` | 13.3:1 |
 | 5 | mastery | `#311B92` | 12.3:1 | `#E1BEE7` | 10.1:1 |
 | 6 | inclusive finances | `#004D1A` | 10.1:1 | `#81C784` | 8.3:1 |
 
-Hue identity: `teal → blue → amber → red → purple`, and green for the inclusive finances section, which sits beside the path rather than on it.
+Hue identity: `teal → blue → amber → olive → purple`, and green for the inclusive finances section, which sits beside the path rather than on it.
 
 ### Level colour as text: 8:1 on every surface (#761)
 

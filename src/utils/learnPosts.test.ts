@@ -49,7 +49,7 @@ describe('a topic page\'s lessons', () => {
 describe('lesson slugs and level pages', () => {
   it('a lesson cannot take a level page\'s address', () => {
     assert.doesNotThrow(() => assertNoLevelSlug(['compound-growth', 'building-an-emergency-fund']));
-    for (const level of ['discovery', 'building', 'psychology', 'optimizing', 'mastery']) {
+    for (const level of ['discovery', 'building', 'psychology', 'optimizing', 'mastery', 'money-basics', 'investing-and-goals', 'money-psychology', 'reviewing-your-plan', 'estate-planning']) {
       assert.throws(() => assertNoLevelSlug(['compound-growth', level]), new RegExp(`taken by the page /blog/${level}/`));
     }
   });

@@ -1,7 +1,7 @@
 ---
 /**
- * The learning path's front page (/blog/): where to start or continue, a card
- * that leads to the lesson finder (/blog/find/), the five levels and the two
+ * The learning path's front page (/blog/): where to start or continue,
+ * shortcuts to common tasks and the lesson finder (/blog/find/), the five levels and the two
  * collections (Inclusive Finances, How-to guides)
  * as one list that unfolds to every lesson and guide, and a search across
  * them. One list, not a level list and a directory below it (owner, Nov 29
@@ -9,7 +9,7 @@
  *
  * Plain HTML first (council, Nov 21 2026, #721). Astro renders the whole page
  * as a new reader sees it, so every lesson is a link without any script, and
- * the Discovery fold is open. Two small controllers in the script below then
+ * every level can be scanned before opening it. Two small controllers in the script below then
  * add what needs the browser: reading progress and search. Each starts on its
  * own, so one that fails leaves the other working. The search box is in the
  * page from the start but stays hidden until its script runs, so nobody meets
@@ -30,32 +30,18 @@
  * - Search terms stay in memory. A ?q= that arrives from a search engine is
  *   read once and removed from the address; typing never writes to it.
  */
+import { groupModules } from '../utils/learningModules.ts';
+import LearnDirectoryRow from './LearnDirectoryRow.astro';
+import { INCLUSIVE, isLadderLevel, levelStyle, type LadderLevel } from '../utils/learningLevels';
+import { groupGuides } from '../utils/guides';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
-import { dict, type Locale } from '../i18n';
+import { dict, localizedPath, type Locale } from '../i18n';
 import { jsonForScript } from '../utils/shared/jsonForScript.ts';
-import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup } from '../utils/learnDirectory.ts';
-
-export interface LearnLesson {
-  id: string;
-  title: string;
-  level: string;
-  readingTime: number;
-  /** What the lesson covers: its "In this lesson" phrases. The row shows the first. */
-  covers?: string[];
-  /** The lesson's one address, built by the page. */
-  href: string;
-}
-
-/** A How-to guide: English, at its one address. */
-export interface LearnGuide {
-  id: string;
-  title: string;
-  href: string;
-}
+import { GUIDES, type DirectoryGroup, type DirectoryGuide } from '../utils/learnDirectory.ts';
 
 export interface LearnLevel {
-  id: string;
+  id: LadderLevel;
   label: string;
   summary: string;
   /** Published lessons in the level; 0 means none is out yet. */
@@ -70,9 +56,9 @@ interface Props {
   lang: string;
   levels: LearnLevel[];
   /** Every published lesson, ladder lessons in reading order first. */
-  lessons: LearnLesson[];
+  groups: DirectoryGroup[];
   /** Live How-to guides, listed and searched with the lessons. */
-  guides: LearnGuide[];
+  guides: DirectoryGuide[];
   /** What search reads beyond a title, keyed by directory id. */
   searchText: Record<string, { terms: string[]; text: string }>;
   /** The How-to words the page needs, and the hub's address in this language. */
@@ -93,41 +79,35 @@ interface Props {
 }
 
 const {
-  locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
+  locale, lang, levels, groups, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
 } = Astro.props;
-const { learn, blogIndex } = dict(locale);
+const { learn, blogIndex, modules: m, howTo: guideStrings } = dict(locale);
 const s = blogIndex.island;
 const dir = blogIndex.directory;
 
-const core = lessons.filter((l) => l.level !== INCLUSIVE);
-const inclusiveCount = lessons.length - core.length;
+const core = groups.flatMap(group => group.rows).filter(row => row.seq !== undefined);
 const first = core[0] ?? null;
-const firstLevel = first ? levels.find((l) => l.id === first.level)?.label ?? '' : '';
-const [newBefore, newAfter = ''] = s.newSub.split('{title}');
-
-
-const groups: DirectoryGroup[] = directoryGroups(levels.map((l) => l.id), lessons, guides);
 // The ladder in reading order, for the start card's early script (#779):
 // it shows the returning card only when the page's own script will, with the
 // next lesson's title already in it.
-const ladder: [string, string][] = groups
-  .flatMap((g) => g.rows)
-  .filter((r) => r.seq !== undefined)
-  .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0))
-  .map((r) => [r.id, r.title]);
-// Without a script, Discovery is the open fold (or the first one, should a
-// language ever list no Discovery lesson).
-const openFold = groups.some((g) => g.id === 'discovery') ? 'discovery' : groups[0]?.id;
+const ladder: [string, string][] = core.map(row => [row.id, row.title]);
 const groupById = new Map(groups.map((g) => [g.id, g]));
+const units = new Map(levels.map(({ id }) => [id, groupModules(groupById.get(id)?.rows ?? [])]));
+const firstUnit = first && isLadderLevel(first.level) && units.get(first.level)?.[0];
+const shortcuts = [
+  { title: m.pay, href: guides.find(g => g.id === 'how-do-i-read-my-payslip')?.href },
+  { title: m.budget, href: core.find(l => l.id === 'budgeting')?.href },
+  { title: m.loans, href: guides.find(g => g.id === 'how-do-i-compare-two-loan-offers')?.href },
+  { title: m.scams, href: core.find(l => l.id === 'recognizing-and-avoiding-financial-scams-and-fraud')?.href },
+].filter(link => link.href);
 const inclusiveRows = groupById.get(INCLUSIVE)?.rows ?? [];
 const guideRows = groupById.get(GUIDES)?.rows ?? [];
+// getGuides supplies the same ordering within each section as /how-to/.
+const guideGroups = groupGuides(guideRows, row => row.guideGroup);
 const foldCount = (id: string, n: number) => (id === GUIDES
   ? `${n} ${plural(lang, n, dir.guideOne, dir.guideFew, dir.guideMany)}`
   : `${n} ${plural(lang, n, s.lessonOne, s.lessonFew, s.lessonMany)}`);
 const foldPill = (id: string) => (id === GUIDES ? howTo.label : id === INCLUSIVE ? s.inclusivePill : learn.levels[id] ?? id);
-const foldColour = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(--color-teal))' : `var(--level-${id})`);
-/** A level's colour as text: 8:1 or more on every surface (#761). */
-const foldText = (id: string) => (id === GUIDES ? 'var(--color-teal-text)' : `var(--level-${id}-text)`);
 
 // What the controllers need beyond the markup: words with a value to fill in.
 // Lesson titles and addresses are read from the rows.
@@ -135,6 +115,10 @@ const pageData = {
   lang,
   levels: Object.fromEntries(levels.map((l) => [l.id, { label: l.label, href: l.href }])),
   words: {
+    progress: m.progress,
+    first: m.first,
+    startHere: learn.island.startHere,
+    pathHint: s.pathHint,
     returningSub: s.returningSub,
     returningNote: s.returningNote,
     pathProgress: s.pathProgress,
@@ -152,7 +136,7 @@ const pageData = {
 ---
 
 <div class="learn-home" data-learn-home>
-  {/* Where to start: the path from lesson 1, or where the reader left off.
+  {/* Where to start: the path from lesson 1, or the first unmarked lesson.
       The How-to guides are a collection in the list below (owner, Nov 29
       2026), so this card stands alone. */}
   <section class="learn-options">
@@ -162,26 +146,21 @@ const pageData = {
           sees it, and the progress script shows another. Without a lesson
           to start, the card has no heading of its own. */}
       <section id="learn-start" class="learn-card" aria-labelledby={first ? 'learn-start-h' : undefined}>
-        {first && (
+        {first && firstUnit && (
           <div class="learn-startText" data-start-state="new">
-            <p class="eyebrow eyebrow--muted learn-eyebrow">{s.newEyebrow}</p>
-            <h2 id="learn-start-h">{format(s.newHeading, { level: firstLevel })}</h2>
-            <p class="learn-sub">
-              {/* The title is an English lesson's, so it gets its own `lang` inside a line in the page's language. */}
-              {newBefore}<span lang="en">{first.title}</span>{newAfter}{' '}<span class="learn-muted">{first.readingTime} {s.minRead}</span>
-            </p>
+            <p class="eyebrow eyebrow--muted learn-eyebrow">{format(m.unit, { n: 1 })} · {foldCount(first.level, firstUnit.core.length)} · {firstUnit.minutes} {s.minRead}</p>
+            <h2 id="learn-start-h">{m.topics[firstUnit.id].question}</h2>
           </div>
         )}
         {/* Filled in by the progress script. Each line holds a space until
             then, so the card keeps its height when the text arrives. */}
         <div class="learn-startText" data-start-state="returning" hidden>
-          <p class="eyebrow eyebrow--muted learn-eyebrow">{s.returningEyebrow}</p>
+          <p class="eyebrow eyebrow--muted learn-eyebrow">{m.first}</p>
           <h2 lang="en" data-start-title>&nbsp;</h2>
           <p class="learn-sub">
             <span data-start-where>&nbsp;</span> <span class="learn-muted" data-start-time hidden>· <span data-start-minutes></span> {s.minRead}</span>
           </p>
           <div class="learn-bar" aria-hidden="true"><i data-start-bar></i></div>
-          <p class="learn-note" data-start-note>&nbsp;</p>
         </div>
         <div class="learn-startText" data-start-state="finished" hidden>
           <p class="eyebrow eyebrow--muted learn-eyebrow">{s.finishedEyebrow}</p>
@@ -233,72 +212,64 @@ const pageData = {
         })();
       </script>
     </div>
-    {/* The lesson finder, which replaced the level helper (owner, Dec 7 2026).
-        A plain link to its own page, so nothing a reader picks is on this one.
-        `level-helper` is where older links to the helper land
-        (/blog/#level-helper). */}
-    <section id="level-helper" class="learn-card learn-finderCard" aria-labelledby="learn-finder-h">
-      <h2 id="learn-finder-h">{s.finderHeading}</h2>
-      <p class="learn-sub">{s.finderBody}</p>
-      <div class="learn-actions">
-        <a class="btn btn--outline" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
-      </div>
-    </section>
-  </section>
-
-  {/* The levels and the collections, each a fold that opens on its lessons
-      (owner, Nov 29 2026). The summary is the level's row: its number, name,
-      line and count; inside are its lessons and a link to its own page. A
-      level with nothing published yet stays a plain row. Each row inside is
-      a plain link, so every lesson is reachable without a script, and search
-      reads its results from these rows. */}
-  <section class="learn-find" aria-labelledby="learn-find-h">
-    <div class="learn-head">
-      <h2 id="learn-find-h">{s.findHeading}</h2>
-      <span class="learn-headLinks">
-        <a class="learn-topics" href={topicsHref} data-attr="blog-index-browse-topics">{s.browseByTopic}</a>
-        <a class="learn-topics" href={glossaryHref} data-attr="blog-index-glossary">{s.glossary}</a>
-      </span>
+    <div class="learn-find" id="level-helper">
+      <details class="learn-utility" data-search-panel>
+        <summary class="disclosure" id="learn-find-h" data-label={s.searchLabel}>{m.shortcuts}</summary>
+        <div data-search hidden>
+          <input
+            id="learn-search"
+            class="learn-search"
+            type="search"
+            aria-labelledby="learn-find-h"
+            aria-describedby="learn-search-hint"
+            autocomplete="off"
+            maxlength="200"
+          />
+          {/* The hint is a line under the box in every language, not a
+              placeholder: it does not vanish at the first key, and outside
+              English it is the one instruction that matters, since the search
+              reads English words (#397). */}
+          <p id="learn-search-hint" class="learn-searchHint">{s.searchPlaceholder}</p>
+          {/* Only the count is announced, once typing has paused: the result
+              links below are found by moving on, not read out on every key. */}
+          <span class="lp-srOnly" aria-live="polite" aria-atomic="true" data-search-said></span>
+          {/* A ranked list of its own, above the directory, which never moves. */}
+          <div class="learn-results" data-search-results hidden>
+            <p class="learn-note" data-search-count hidden></p>
+            {guides.length > 0 && (
+              <p class="learn-note" data-search-empty hidden>{howTo.empty} <a href={howTo.href}>{howTo.link}</a></p>
+            )}
+            <button type="button" class="btn btn--outline learn-showAll" data-attr="blog-search-show-all" data-search-more hidden></button>
+          </div>
+          <template data-search-result>
+            <a class="learn-result" data-attr="blog-search-result"><span lang="en"></span><span class="learn-pill"></span></a>
+          </template>
+        </div>
+        <div class="learn-shortcuts ph-no-capture">
+          {shortcuts.map(link => <a href={link.href} hreflang="en">{link.title}</a>)}
+        </div>
+      </details>
+      <details class="learn-utility">
+        <summary class="disclosure">{m.explore}</summary>
+        <div class="learn-headLinks">
+          <a id="learn-finder-h" class="learn-topics" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
+          <a class="learn-topics" href={topicsHref} data-attr="blog-index-browse-topics">{s.browseByTopic}</a>
+          <a class="learn-topics" href={glossaryHref} data-attr="blog-index-glossary">{s.glossary}</a>
+          <a class="learn-topics" href={localizedPath(locale, '/editorial-policy/#any-country')} data-attr="blog-index-any-country">{blogIndex.header.link}</a>
+        </div>
+      </details>
     </div>
-    {/* Shown by the search script once it runs: without it there is no box
-        that does nothing, and the folds above list every lesson. */}
-    <div data-search hidden>
-      <label class="learn-searchLabel" for="learn-search">{s.searchLabel}</label>
-      <input
-        id="learn-search"
-        class="learn-search"
-        type="search"
-        aria-describedby="learn-search-hint"
-        autocomplete="off"
-        maxlength="200"
-      />
-      {/* The hint is a line under the box in every language, not a
-          placeholder: it does not vanish at the first key, and outside
-          English it is the one instruction that matters, since the search
-          reads English words (#397). */}
-      <p id="learn-search-hint" class="learn-searchHint">{s.searchPlaceholder}</p>
-      {/* Only the count is announced, once typing has paused: the result
-          links below are found by moving on, not read out on every key. */}
-      <span class="lp-srOnly" aria-live="polite" aria-atomic="true" data-search-said></span>
-      {/* A ranked list of its own, above the directory, which never moves. */}
-      <div class="learn-results" data-search-results hidden>
-        <p class="learn-note" data-search-count hidden></p>
-        {guides.length > 0 && (
-          <p class="learn-note" data-search-empty hidden>{howTo.empty} <a href={howTo.href}>{howTo.link}</a></p>
-        )}
-        <button type="button" class="btn btn--outline learn-showAll" data-attr="blog-search-show-all" data-search-more hidden></button>
-      </div>
-      <template data-search-result>
-        <a class="learn-result" data-attr="blog-search-result"><span lang="en"></span><span class="learn-pill"></span></a>
-      </template>
-    </div>
-
   </section>
 
   <section class="learn-path" id="learn-path" aria-labelledby="learn-path-h">
     <div class="learn-head">
       <h2 id="learn-path-h">{s.pathHeading}</h2>
-      <span class="learn-note" data-path-note>{s.pathHint}</span>
+      <details class="learn-markNote" hidden>
+        <summary class="disclosure">{m.readingProgress}</summary>
+        <p data-path-note>{s.pathHint}</p>
+        <p data-start-note hidden></p>
+        <p>{m.marks}</p>
+      </details>
     </div>
     <ol class="learn-levels">
       {levels.map((level, i) => {
@@ -317,11 +288,10 @@ const pageData = {
             ) : (
               <details
                 class="learn-fold"
-                open={level.id === openFold}
                 data-fold={level.id}
                 data-level-card={level.id}
                 data-pill={foldPill(level.id)}
-                style={`--lc: ${foldColour(level.id)}; --lct: ${foldText(level.id)}`}
+                style={levelStyle(level.id)}
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num" aria-hidden="true">{i + 1}</span>
@@ -334,16 +304,20 @@ const pageData = {
                     <span data-level-read hidden><span data-level-read-n>0</span> / {level.total}<span class="lp-srOnly"> {s.srRead}</span></span>
                   </span>
                 </summary>
-                <ol class="learn-dirList" role="list">
-                  {g.rows.map((r) => (
-                    <li>
-                      <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
-                      {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
-                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
-                    </li>
-                  ))}
-                </ol>
+                {(units.get(level.id) ?? []).map((unit, index) => (
+                  <details class="learn-unit" data-unit>
+                    <summary class="disclosure">
+                      <span class="learn-unitMeta">{format(m.unit, { n: index + 1 })} · {foldCount(level.id, unit.core.length)} · {unit.minutes} {s.minRead}</span>
+                      <strong>{m.topics[unit.id].question}</strong>
+                      <span class="learn-note" data-unit-count hidden></span>
+                    </summary>
+                    <p class="learn-outcome">{m.topics[unit.id].outcome}</p>
+                    <ol class="learn-dirList" role="list">
+                      {unit.rows.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
+                    </ol>
+                    <p class="learn-foldMore"><a href={unit.core[0].href} hreflang="en" data-unit-start>{learn.island.startHere}</a></p>
+                  </details>
+                ))}
                 <p class="learn-foldMore">
                   <a href={level.href} data-attr={`blog-level-${level.id}`}>{format(s.seeAll, { level: level.label })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
                 </p>
@@ -363,7 +337,7 @@ const pageData = {
                 class="learn-fold"
                 data-fold={INCLUSIVE}
                 data-pill={foldPill(INCLUSIVE)}
-                style={`--lc: ${foldColour(INCLUSIVE)}; --lct: ${foldText(INCLUSIVE)}`}
+                style={levelStyle(INCLUSIVE)}
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num learn-numRoute" aria-hidden="true">
@@ -379,14 +353,7 @@ const pageData = {
                   <span class="learn-levelCount">{foldCount(INCLUSIVE, inclusiveRows.length)}</span>
                 </summary>
                 <ul class="learn-dirList" role="list">
-                  {inclusiveRows.map((r) => (
-                    <li>
-                      <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
-                      {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
-                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
-                    </li>
-                  ))}
+                  {inclusiveRows.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
                 </ul>
                 <p class="learn-foldMore">
                   <a href={inclusiveHref} data-attr="blog-index-inclusive-hub">{format(learn.island.allGuides, { level: collections.inclusiveName })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
@@ -401,7 +368,7 @@ const pageData = {
                 class="learn-fold"
                 data-fold={GUIDES}
                 data-pill={foldPill(GUIDES)}
-                style={`--lc: ${foldColour(GUIDES)}; --lct: ${foldText(GUIDES)}`}
+                style="--lc: var(--color-teal-dark, var(--color-teal)); --lct: var(--color-teal-text)"
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num learn-numRoute" aria-hidden="true">
@@ -417,17 +384,18 @@ const pageData = {
                   </span>
                   <span class="learn-levelCount">{foldCount(GUIDES, guideRows.length)}</span>
                 </summary>
-                <ul class="learn-dirList" role="list">
-                  {guideRows.map((r) => (
-                    <li>
-                      <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level}><span lang="en">{r.title}</span></a>
-                    </li>
-                  ))}
-                </ul>
                 <p class="learn-foldMore">
                   <a href={howTo.href}>{format(howTo.all, { count: guideRows.length })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
                 </p>
                 {howTo.inEnglish && <p class="learn-note learn-foldNote">{howTo.inEnglish}</p>}
+                {guideGroups.map(group => (
+                  <section class="learn-guideGroup" aria-labelledby={`guide-${group.id}`}>
+                    <h4 id={`guide-${group.id}`}>{guideStrings.groups[group.id]}</h4>
+                    <ul class="learn-dirList" role="list">
+                      {group.guides.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
+                    </ul>
+                  </section>
+                ))}
               </details>
             </li>
           )}
@@ -494,7 +462,7 @@ const pageData = {
       level: link.dataset.level ?? '',
       // The title alone, in its own English span: the hidden "(read)" after it
       // is for screen readers, in the page's language.
-      title: (link.firstChild?.textContent ?? '').trim(),
+      title: (link.firstElementChild?.textContent ?? '').trim(),
       href: link.getAttribute('href') ?? '',
       minutes: Number(link.dataset.minutes ?? 0),
       seq: link.dataset.seq === undefined ? -1 : Number(link.dataset.seq),
@@ -505,13 +473,14 @@ const pageData = {
     const core = rows.filter((r) => r.seq >= 0).sort((a, b) => a.seq - b.seq);
     const card = document.getElementById('learn-start');
 
-    start(() => {
+    const showProgress = (initial = false) => {
       if (!card) return;
       let stored: string | null = null;
       try {
         stored = localStorage.getItem('nidhi-reading-progress');
+        root.querySelector('.learn-markNote')?.removeAttribute('hidden');
       } catch {
-        /* storage blocked: a new reader */
+        root.querySelector('.learn-markNote')?.toggleAttribute('hidden', true);
       }
       const readIds = parseProgress(stored);
       const p = progressState(core, readIds);
@@ -529,6 +498,8 @@ const pageData = {
       card.querySelectorAll<HTMLElement>('[data-start-action]').forEach((el) => {
         el.hidden = el.dataset.startAction !== state;
       });
+      const progressNote = root.querySelector<HTMLElement>('[data-start-note]');
+      if (progressNote) progressNote.hidden = state !== 'returning';
       if (state === 'returning' && p.next) {
         const { lesson, index, total, levelRead } = p.next;
         const levelName = data.levels[lesson.level]?.label ?? '';
@@ -541,7 +512,7 @@ const pageData = {
         text('[data-start-minutes]', String(lesson.minutes));
         const time = card.querySelector<HTMLElement>('[data-start-time]');
         if (time) time.hidden = false;
-        text('[data-start-note]', format(w.returningNote, { read: levelRead, total, level: levelName }));
+        if (progressNote) progressNote.textContent = format(w.returningNote, { read: levelRead, total, level: levelName });
         const bar = card.querySelector<HTMLElement>('[data-start-bar]');
         if (bar) {
           bar.style.width = `${total ? (levelRead / total) * 100 : 0}%`;
@@ -556,18 +527,28 @@ const pageData = {
       // returning check, which counts the core path only, so a reader of
       // Inclusive Finances alone sees ticks too.
       for (const r of rows) {
-        if (!readIds.has(r.id)) continue;
+        const marked = readIds.has(r.id);
         const item = r.link.parentElement;
-        item?.classList.add('learn-rowRead');
-        item?.querySelector<HTMLElement>('[data-read-tick]')?.removeAttribute('hidden');
-        r.link.querySelector<HTMLElement>('[data-read-said]')?.removeAttribute('hidden');
+        item?.classList.toggle('learn-rowRead', marked);
+        item?.querySelector<HTMLElement>('[data-read-tick]')?.toggleAttribute('hidden', !marked);
+        r.link.querySelector<HTMLElement>('[data-read-said]')?.toggleAttribute('hidden', !marked);
       }
 
-      if (!p.returning) return;
+      for (const unit of root.querySelectorAll<HTMLElement>('[data-unit]')) {
+        const links = [...unit.querySelectorAll<HTMLAnchorElement>('[data-row]')];
+        const remaining = links.filter(a => !readIds.has(a.dataset.row!));
+        const count = unit.querySelector<HTMLElement>('[data-unit-count]')!;
+        count.hidden = remaining.length === links.length;
+        count.textContent = format(w.progress, { read: links.length - remaining.length, total: links.length });
+        const jump = unit.querySelector<HTMLAnchorElement>('[data-unit-start]')!;
+        jump.hidden = !remaining.length;
+        if (remaining.length) jump.href = remaining[0].href;
+        jump.textContent = remaining.length < links.length ? w.first : w.startHere;
+      }
 
       // The level cards: read counts, and where the reader is.
       const note = root.querySelector<HTMLElement>('[data-path-note]');
-      if (note) note.textContent = format(w.pathProgress, { read: p.readCount, total: core.length });
+      if (note) note.textContent = p.returning ? format(w.pathProgress, { read: p.readCount, total: core.length }) : w.pathHint;
       root.querySelectorAll<HTMLElement>('[data-level-card]').forEach((el) => {
         const id = el.dataset.levelCard ?? '';
         const here = id === p.currentLevel;
@@ -580,18 +561,23 @@ const pageData = {
         const readN = el.querySelector<HTMLElement>('[data-level-read-n]');
         if (totalLine && readLine && readN) {
           readN.textContent = String(p.perLevel.get(id) ?? 0);
-          totalLine.hidden = true;
-          readLine.hidden = false;
+          totalLine.hidden = p.returning;
+          readLine.hidden = !p.returning;
         }
       });
 
       // The path opens at the level the reader is in; from then on the folds
       // are the reader's.
-      if (p.currentLevel && root.querySelector(`[data-fold="${p.currentLevel}"]`)) {
+      if (initial && p.currentLevel && root.querySelector(`[data-fold="${p.currentLevel}"]`)) {
         root.querySelectorAll<HTMLDetailsElement>('details[data-fold]').forEach((d) => {
           d.open = d.dataset.fold === p.currentLevel;
         });
       }
+    };
+    start(() => showProgress(true));
+    window.addEventListener('pageshow', event => { if (event.persisted) start(showProgress); });
+    window.addEventListener('storage', event => {
+      if (!event.key || event.key === 'nidhi-reading-progress') start(showProgress);
     });
 
     start(() => {
@@ -671,15 +657,41 @@ const pageData = {
         draw()[before]?.focus();
       });
 
+      const panel = root.querySelector<HTMLDetailsElement>('[data-search-panel]');
+      const trigger = panel?.querySelector('summary');
+      if (!panel || !trigger) return;
+      trigger.textContent = trigger.dataset.label!;
+      area.hidden = false;
+      panel.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !panel.open) return;
+        event.preventDefault();
+        panel.open = false;
+        trigger.focus();
+      });
+      // Only a deliberate opening moves focus. Incoming links and browser
+      // history must not pop up a phone keyboard.
+      trigger.addEventListener('click', () => {
+        if (!panel.open) requestAnimationFrame(() => { if (panel.open) input.focus(); });
+      });
+      // The module can run before the browser has applied :target.
+      const address = window.location;
+      const openTarget = () => {
+        if (address.hash === '#learn-find-h' || address.hash === '#learn-search') panel.open = true;
+      };
+      openTarget();
+      window.addEventListener('hashchange', openTarget);
+
       // A search engine's sitelinks box sends people to /blog/?q=...: apply
       // the query, then take it out of the address.
-      const incoming = queryFromAddress(window.location.href);
+      const incoming = queryFromAddress(address.href);
       if (incoming) {
         input.value = incoming.query;
         window.history.replaceState(window.history.state, '', incoming.address);
       }
-      area.hidden = false;
-      if (input.value) draw();
+      if (input.value) {
+        panel.open = true;
+        draw();
+      }
     });
   }
 </script>
