@@ -95,7 +95,7 @@
   var slug = window.location.pathname.split('/').filter(Boolean).pop();
   var button = document.querySelector('[data-mark]');
   var status = document.querySelector('[data-mark-status]');
-  var note = document.querySelector('[data-mark-note]');
+
   if (!slug || !button || !status) return;
   var key = 'nidhi-reading-progress';
   function update(toggle) {
@@ -109,14 +109,12 @@
         marked = !marked;
       }
       button.hidden = false;
-      if (note) note.hidden = false;
       button.textContent = marked ? button.dataset.markUnread : button.dataset.markRead;
       status.textContent = marked ? button.dataset.marked : toggle ? button.dataset.unmarked : '';
     } catch (e) {
       if (toggle) status.textContent = button.dataset.markError;
       else {
         button.hidden = true;
-        if (note) note.hidden = true;
         status.textContent = '';
       }
     }

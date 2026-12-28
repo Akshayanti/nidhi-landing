@@ -153,10 +153,6 @@ const blogItemListSchema = {
     <div class="container blog-index-container">
       <header class="blog-index-header">
         <h1>{blogIndex.header.h1}</h1>
-        <p class="blog-index-subtitle">
-          {blogIndex.header.subtitle}{' '}
-          <a href={localizedPath(locale, '/editorial-policy/#any-country')} data-attr="blog-index-any-country">{blogIndex.header.link}</a>
-        </p>
       </header>
       {/* The cards below carry English titles: say so before the list, not after it. */}
       <LessonsInEnglish locale={locale} />
@@ -197,7 +193,7 @@ const blogItemListSchema = {
   }
 
   .blog-index-header {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
   }
 
   .blog-index-header h1 {
@@ -207,37 +203,11 @@ const blogItemListSchema = {
     margin-bottom: var(--space-3);
   }
 
-
-  .blog-index-subtitle {
-    color: var(--color-text-secondary);
-    margin: 0;
-    font-size: var(--text-prose);
-    line-height: 1.6;
-  }
-
-  /* Underlined, and tall enough to tap (about 25px): a link set in a sentence
-     shows itself by its underline, not by colour alone. */
-  .blog-index-subtitle a {
-    display: inline-block;
-    padding-block: 4px;
-    color: var(--color-deep-blue);
-    font-weight: 600;
-    /* Free to wrap: at a large text size the link alone is wider than a phone
-       (#486). */
-    max-width: 100%;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   @media (width < 640px) {
     .blog-index { padding: var(--space-6) 0 var(--space-8); }
-
-    .blog-index-header { margin-bottom: var(--space-6); }
 
     .blog-index-header h1 {
       margin-bottom: var(--space-2);
     }
-
-    .blog-index-subtitle { font-size: var(--text-base); }
   }
 </style>

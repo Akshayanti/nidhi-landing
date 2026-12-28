@@ -1561,13 +1561,13 @@ This is just Rule 1 enforced consistently for the acronyms most prone to drift t
 
 #### D-4. Site-wide MiFID II / CNB compliance footer (template-rendered) — SHIPPED
 
-Every blog post renders a standard compliance footer at the bottom, rendered into `src/layouts/BlogPost.astro` (the `.disclaimer` div near the foot of the article). Current copy:
+Every lesson carries the full notice in `src/layouts/BlogPost.astro`. On screen, a brief educational note and “Full notice” open the full text in place. Printed and saved copies show the full text once, even with JavaScript off or the disclosure closed. The global site footer is hidden in print.
 
-> *A quick note: This article is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.*
+> *This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.*
 
 The footer is unconditional — it appears on every post, no frontmatter flag required, no per-post authoring. Updating the copy is a one-line change in the layout.
 
-**Why this is the highest-leverage rule:** it carries the residual regulatory risk in one structural place and lets body prose stay direct, punchy, and Eva-readable. Almost every "soften this sentence" reflex in finance writing is a workaround for the absence of a standing disclaimer; this disclaimer makes those workarounds unnecessary.
+The same source supplies both versions of the full text. Keep the lesson itself educational and keep relevant limits alongside each example, including when readers skip the full notice.
 
 **Complementary inline notices** (already in the layout, separate from D-4): for posts flagged `regulatoryNote: "caution"` (projections-heavy or legal and planning topics; 7 lessons) and `regulatoryNote: "danger"` (tax-touching posts; 11 lessons), `BlogPost.astro` renders an additional notice block at the *top* of the post body. That covers the higher-risk subset; D-4 covers everything universally. The caution notice was shortened on Oct 21, 2026 to one line, "Heads up: This lesson explains general principles. It is not personal advice for your situation.", because the top of a layered lesson (Rule 10) should reach the answer quickly and the full D-4 note still closes every post.
 

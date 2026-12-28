@@ -71,6 +71,7 @@ const levelLabel = (LADDER_LEVELS as readonly string[]).includes(level) ? dict(D
 const { modules: m, learn } = dict(DEFAULT_LOCALE);
 const { module: unit, previous, next, host, optional } = context;
 const atEnd = unit && unit.position === unit.lessons.length;
+const fullNotice = "This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.";
 const relatedToolId = relatedTool?.url.split('/').filter(Boolean).pop();
 // The level is named above the title, so it is not listed again as a topic.
 const topicTags = tags.filter((t) => t !== level);
@@ -595,59 +596,77 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         */}
         <nav class="post-next" aria-label="Next and previous lesson">
           {unit && atEnd && (
-            <div class="post-finish">
-              <h2>{format(m.end, { n: unit.number })} · {m.topics[unit.id].question}</h2>
-              {seriesPosition?.index === seriesPosition?.total && <strong>{m.endLevel} · {levelLabel}</strong>}
-              <a href={`/blog/${level}/#module-${unit.id}`}>{m.browse}</a>
+            <p class="post-finish">
+              {format(m.end, { n: unit.number })}
+              {seriesPosition?.index === seriesPosition?.total && <> · {m.endLevel} · {levelLabel}</>}
+            </p>
+          )}
+          {next && (
+            <div class="post-next-step">
+              <strong id="next-lesson-title">{next.title}</strong>
+              <a class="btn btn--primary post-next-main" href={`/blog/${next.slug}/`} data-attr="post-nav-next"
+                aria-describedby="next-lesson-title">
+                {host ? m.resume : m.nextLesson} · {next.minutes} {learn.island.minRead}
+              </a>
             </div>
           )}
-          <div class="post-mark ph-no-capture">
-            <button type="button" class="btn btn--outline" hidden data-mark
+          <div class="post-nav-links">
+            <button type="button" class="post-mark ph-no-capture" hidden data-mark
               data-mark-read={learn.island.markRead} data-mark-unread={learn.island.markUnread}
               data-marked={learn.island.marked} data-unmarked={learn.island.unmarked}
               data-mark-error={learn.island.markFailed}>{learn.island.markRead}</button>
-            <p class="post-next-place" data-mark-status role="status"></p>
-            <p class="post-next-place" data-mark-note hidden>{m.marks}</p>
+            {previous && (
+              <a href={`/blog/${previous.slug}/`} data-attr="post-nav-prev" aria-label={`${m.previousLesson}: ${previous.title}`}>
+                {m.previousLesson}
+              </a>
+            )}
+            {host && <a href={`/blog/${host.slug}/`} aria-label={`${m.back}: ${host.title}`}>{m.back}</a>}
+            {unit && <a href={`/blog/${level}/#module-${unit.id}`} data-attr="post-series-bottom">{m.browse}</a>}
           </div>
-          {next && (
-            <a class="btn btn--primary post-next-main" href={`/blog/${next.slug}/`} data-attr="post-nav-next">
-              {host ? m.resume : learn.island.next} · {next.title} · {next.minutes} {learn.island.minRead}
-            </a>
-          )}
-          {host && <a href={`/blog/${host.slug}/`}>{m.back} · {host.title}</a>}
-          {optional.length > 0 && (
-            <aside class="post-optional">
-              <strong>{m.optional}</strong>
-              <ul>
-                {optional.map(item => (
-                  <li><a href={`/blog/${item.slug}/`}>{item.title}</a> · {item.minutes} {learn.island.minRead}</li>
-                ))}
-              </ul>
-            </aside>
-          )}
-          {seriesPosition && levelLabel && (
-            <p class="post-next-place">
-              This is lesson {seriesPosition.index} of {seriesPosition.total} in {levelLabel}.{' '}
-              <a href={`/blog/${level}/`} data-attr="post-series-bottom">See all {levelLabel} lessons</a>
-            </p>
-          )}
-          {previous && (
-            <p class="post-next-place">Previous lesson: <a href={`/blog/${previous.slug}/`} data-attr="post-nav-prev">{previous.title}</a></p>
-          )}
+          <p class="post-next-place" data-mark-status role="status"></p>
         </nav>
 
-        <div class="disclaimer">
-          <strong>A quick note:</strong> This lesson is educational content, not investment advice or a personal recommendation under MiFID II. Examples, historical figures, and any projections are illustrative and don't predict future results. Tax treatment depends on your country and personal situation. For decisions that meaningfully affect your finances, a qualified or regulated adviser can help apply these ideas to your circumstances.
+        <div class="post-extras">
+          {(optional.length > 0 || topicTags.length > 0) && (
+            <details class="post-optional">
+              <summary class="disclosure">{optional.length ? m.optional : m.topicLinks}</summary>
+              {optional.length > 0 && (
+                <ul>
+                  {optional.map(item => (
+                    <li><a href={`/blog/${item.slug}/`}>{item.title} · {item.minutes} {learn.island.minRead}</a></li>
+                  ))}
+                </ul>
+              )}
+              {topicTags.length > 0 && (
+                <p class="post-tags">
+                  {optional.length > 0 && <strong>{m.topicLinks}</strong>}
+                  {topicTags.map((tag) => (
+                    <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
+                  ))}
+                </p>
+              )}
+            </details>
+          )}
+          <details>
+            <summary class="disclosure">{m.shareSave}</summary>
+            <LessonShare slug={slug} title={title} />
+          </details>
         </div>
 
-        <LessonShare slug={slug} title={title} />
+        <details class="post-notice">
+          <summary class="disclosure">{m.noticeShort} <span>{m.noticeFull}</span></summary>
+          <div class="disclaimer">{fullNotice}</div>
+        </details>
+        {/* A closed disclosure stays closed when printed without JS. Use
+            the very same text on paper regardless of the disclosure state. */}
+        <div class="disclaimer post-print-notice">{fullNotice}</div>
 
         {/* Only on paper, so a saved copy says where it came from and that it can go out of date. */}
         <p class="lesson-print-foot">
           {title}. From nidhi.today/blog/{slug}/. Published {dateStr}.{changedSince && ` Updated ${formatEnglishDate(changedSince)}.`} <span data-print-saved></span> Lessons can change: the latest version and any corrections are at this address.
         </p>
 
-        {relatedPosts.length > 0 && (
+        {!next && relatedPosts.length > 0 && (
           <aside class="post-related" aria-labelledby="post-related-h">
             <h2 id="post-related-h" class="post-related-title">Keep reading</h2>
             <div class="post-related-grid">
@@ -665,16 +684,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
           </aside>
         )}
 
-        {topicTags.length > 0 && (
-          <p class="post-tags">
-            Topics:
-            {topicTags.map((tag) => (
-              <a class="post-tag" href={`/blog/tag/${encodeURIComponent(tag)}/`}>{tag}</a>
-            ))}
-          </p>
-        )}
-
-        <SubscribeSection />
+        {unit && !next && <SubscribeSection />}
       </div>
     </div>
   </article>
@@ -1087,7 +1097,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     align-items: center;
     gap: var(--space-2);
     flex-wrap: wrap;
-    margin: var(--space-8) 0 0;
+    margin: 0;
     font-size: var(--text-small);
     color: var(--color-text-secondary);
   }
@@ -1332,7 +1342,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   }
 
   /* The next step, after the suggested reading */
-  .post-unit, .post-optional, .post-finish {
+  .post-unit {
     box-sizing: border-box;
     width: 100%;
     background: var(--color-bg-subtle);
@@ -1352,11 +1362,8 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
   .post-unit :is(p, ol), .post-optional ul { margin-block: var(--space-2); }
   .post-unit ol, .post-optional ul { padding-inline-start: 1.2em; }
   .post-unit li, .post-optional li { padding-block: 4px; }
-  .post-finish { display: grid; gap: var(--space-2); }
-  .post-finish h2 { font-size: var(--text-lg); margin: 0; }
-  .post-mark [hidden] { display: none; }
-  .post-mark p.post-next-place, .post-unit p { font-size: var(--text-base); line-height: 1.6; }
-  .post-unit a, .post-optional a, .post-finish a, .post-next > a:not(.btn) {
+  .post-unit p { font-size: var(--text-base); line-height: 1.6; }
+  .post-unit a, .post-optional a, .post-nav-links > :is(a, button) {
     display: inline-block;
     box-sizing: border-box;
     min-width: 44px;
@@ -1365,33 +1372,68 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     padding-block: 10px;
     font-size: var(--text-base);
   }
-  .post-mark .btn { margin-bottom: var(--space-2); }
-  .post-next a:not(.btn), .post-unit a {
+  .post-mark {
+    border: 0;
+    background: none;
+    padding-inline: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .post-nav-links .post-mark[hidden], .post-print-notice { display: none; }
+  .post-nav-links > :is(a, button), .post-unit a, .post-optional li a, .post-notice summary span {
     color: var(--color-deep-blue);
     text-decoration: underline;
     text-underline-offset: .2em;
   }
-
-  .post-next {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .post-next, .post-extras, .post-notice {
     overflow-wrap: anywhere;
-    gap: var(--space-3);
-    justify-items: start;
-    margin: var(--space-8) 0;
+    border-top: 1px solid var(--color-border);
   }
-
-  .post-next-main {
-    max-width: 100%;
-    text-align: start;
-    text-wrap: balance;
+  .post-next { margin-top: var(--space-6); padding-top: var(--space-4); }
+  .post-finish { margin: 0 0 var(--space-1); color: var(--color-text-secondary); }
+  .post-next-step, .post-nav-links, .post-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
   }
-
+  .post-next-step strong {
+    flex: 1 1 20rem;
+    min-width: 0;
+    font-size: var(--text-lg);
+    line-height: 1.35;
+  }
+  .post-next-main { max-width: 100%; }
+  .post-nav-links { gap: 0 var(--space-4); margin-block: var(--space-1); }
   .post-next-place {
     margin: 0;
     font-size: var(--text-small);
     line-height: 1.6;
     color: var(--color-text-secondary);
+  }
+  .post-next-place:not(:empty) { margin-bottom: var(--space-2); }
+  .post-extras { align-items: flex-start; gap: 0 var(--space-4); }
+  .post-extras details { min-width: 0; max-width: 100%; }
+  .post-extras details[open] { flex-basis: 100%; padding-bottom: var(--space-3); }
+  .post-extras summary, .post-notice summary {
+    display: block;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .post-extras summary { color: var(--color-deep-blue); font-weight: 600; }
+  .post-notice {
+    color: var(--color-text-secondary);
+  }
+  .post-notice summary, .post-notice .disclaimer, .post-print-notice {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+  .post-notice summary { width: fit-content; max-width: 100%; }
+  .post-notice .disclaimer { margin: 0 0 var(--space-2); }
+  @media (max-width: 40em) {
+    .post-next-main { width: 100%; }
   }
 
   /* "Keep reading" block. Sits between the share buttons and the
@@ -1698,10 +1740,13 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
     .post-tags,
     .post-tool,
     .post-next,
+    .post-notice,
+    .post-extras,
     .post-related {
       display: none;
     }
 
+    .post-print-notice { display: block; }
     .lesson-print-foot {
       display: block;
       margin-top: var(--space-6);

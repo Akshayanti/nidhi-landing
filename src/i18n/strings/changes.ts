@@ -73,11 +73,11 @@ export const CHANGE_DAYS: ChangeDay[] = [
           mr: 'शिकण्याच्या मार्गावर छोटे भाग',
         },
         text: {
-          en: 'Each module starts with a question and shows how long the lessons take. You can jump to a payslip or a budget. The next lesson stays on the main path, with optional reading alongside.',
-          hi: 'हर मॉड्यूल एक सवाल से शुरू होता है और बताता है कि पाठ पढ़ने में कितना समय लगेगा। वेतन पर्ची या बजट पर सीधे जा सकते हैं। अगला पाठ मुख्य रास्ते पर ही रहता है। साथ में और पढ़ने का विकल्प भी है।',
-          es: 'Cada módulo empieza con una pregunta e indica cuánto se tarda en leer las lecciones. Puedes ir directamente al recibo de sueldo o al presupuesto. La lección siguiente sigue la ruta principal y las lecturas opcionales van aparte.',
-          cs: 'Každý modul začíná otázkou a uvádí čas na přečtení lekcí. Můžete přejít rovnou k výplatní pásce nebo rozpočtu. Další lekce vás vede po hlavní cestě. Volitelné čtení najdete vedle ní.',
-          mr: 'प्रत्येक भागाच्या सुरुवातीला एक प्रश्न आणि धडे वाचायला लागणारा वेळ दिसतो. पगाराची पावती किंवा बजेट यांबद्दल थेट वाचता येते. पुढचा धडा मुख्य मार्गावरच असतो. आणखी वाचायचे असल्यास त्याच्या शेजारी दुवे आहेत.',
+          en: 'Each module starts with a question and shows how long the lessons take. The next lesson stays on the main path, with optional reading alongside. Search includes links to payslips and budgeting. On a lesson, open the sharing options to save a PDF with the full educational notice.',
+          hi: 'हर मॉड्यूल एक सवाल से शुरू होता है और बताता है कि पाठ पढ़ने में कितना समय लगेगा। अगला पाठ मुख्य रास्ते पर ही रहता है। साथ में और पढ़ने का विकल्प भी है। खोज में वेतन पर्ची और बजट के लिंक भी हैं। पाठ के साथ पूरी सूचना पीडीएफ़ में सेव करने के लिए साझा करने के विकल्प खोलें।',
+          es: 'Cada módulo empieza con una pregunta e indica cuánto se tarda en leer las lecciones. La lección siguiente sigue la ruta principal y las lecturas opcionales van aparte. La búsqueda incluye enlaces al recibo de sueldo y al presupuesto. Abre las opciones para compartir la lección y guardar un PDF con el aviso educativo completo.',
+          cs: 'Každý modul začíná otázkou a uvádí čas na přečtení lekcí. Další lekce vás vede po hlavní cestě. Volitelné čtení najdete vedle ní. Ve vyhledávání najdete i odkazy na výplatní pásku a rozpočet. V nabídce sdílení si lekci uložíte jako PDF s úplným upozorněním.',
+          mr: 'प्रत्येक भागाच्या सुरुवातीला एक प्रश्न आणि धडे वाचायला लागणारा वेळ दिसतो. पुढचा धडा मुख्य मार्गावरच असतो. आणखी वाचायचे असल्यास त्याच्या शेजारी दुवे आहेत. शोधात पगाराची पावती आणि बजेट यांचे दुवेही आहेत. संपूर्ण सूचनेसह धडा पीडीएफ स्वरूपात जतन करण्यासाठी शेअर करण्याचे पर्याय उघडा.',
         },
       },
       {

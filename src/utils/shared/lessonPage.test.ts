@@ -238,6 +238,15 @@ describe('the share bar', () => {
 });
 
 describe('printing', () => {
+  it('keeps the same full notice in the lesson and outside the disclosure for printing without scripts', () => {
+    const notice = LAYOUT.match(/<details class="post-notice">(.*?)<\/details>/s)?.[0];
+    assert.ok(notice?.includes('{fullNotice}'));
+    assert.ok(LAYOUT.indexOf('class="disclaimer post-print-notice">{fullNotice}') > LAYOUT.indexOf(notice));
+    const print = LAYOUT.slice(LAYOUT.lastIndexOf('@media print'));
+    assert.match(print, /\.post-notice,[^{]+\{\s*display: none;/);
+    assert.match(print, /\.post-print-notice\s*\{\s*display: block;/);
+  });
+
   it('opens every closed expander, then closes the same ones after', async () => {
     const p = await page();
     p.details[1].open = true;

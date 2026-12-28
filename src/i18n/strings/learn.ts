@@ -282,7 +282,6 @@ export const learnEn = {
     },
     header: {
       h1: 'Learn about your money',
-      subtitle: 'Short lessons for every kind of household, in any country. Where local rules matter, lessons say what to check.',
       link: 'How lessons are written',
     },
     /**
@@ -781,7 +780,6 @@ export const learnHi: typeof learnEn = {
     },
     header: {
       h1: 'अपने पैसे के बारे में सीखें',
-      subtitle: 'हर तरह के घर के लिए, किसी भी देश में, छोटे पाठ। जहाँ स्थानीय नियम मायने रखते हैं, पाठ बताते हैं कि क्या जाँचें।',
       link: 'पाठ कैसे लिखे जाते हैं',
     },
     directory: {
@@ -1253,7 +1251,6 @@ export const learnEs: typeof learnEn = {
     },
     header: {
       h1: 'Aprende sobre tu dinero',
-      subtitle: 'Lecciones breves para todo tipo de hogar, en cualquier país. Donde importan las normas locales, las lecciones dicen qué comprobar.',
       link: 'Cómo se escriben las lecciones',
     },
     directory: {
@@ -1739,7 +1736,6 @@ export const learnCs: typeof learnEn = {
     },
     header: {
       h1: 'Porozumějte svým penězům',
-      subtitle: 'Krátké lekce pro každý typ domácnosti, v jakékoli zemi. Kde záleží na místních pravidlech, lekce řeknou, co si ověřit.',
       link: 'Jak lekce vznikají',
     },
     directory: {
@@ -2211,7 +2207,6 @@ export const learnMr: typeof learnEn = {
     },
     header: {
       h1: 'तुमच्या पैशांबद्दल शिका',
-      subtitle: 'प्रत्येक प्रकारच्या घरासाठी, कोणत्याही देशात उपयोगी पडणारे छोटे धडे. जिथे स्थानिक नियम महत्त्वाचे असतात, तिथे काय तपासायचे ते धडे सांगतात.',
       link: 'धडे कसे लिहिले जातात',
     },
     directory: {

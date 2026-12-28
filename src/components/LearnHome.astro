@@ -33,7 +33,7 @@
 import { groupModules } from '../utils/learningModules.ts';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
-import { dict, type Locale } from '../i18n';
+import { dict, localizedPath, type Locale } from '../i18n';
 import { jsonForScript } from '../utils/shared/jsonForScript.ts';
 import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup } from '../utils/learnDirectory.ts';
 
@@ -171,7 +171,6 @@ const pageData = {
           <div class="learn-startText" data-start-state="new">
             <p class="eyebrow eyebrow--muted learn-eyebrow">{format(m.unit, { n: 1 })} · {foldCount(first.level, firstUnit.core.length)} · {firstUnit.core.reduce((sum, r) => sum + (r.minutes ?? 0), 0)} {s.minRead}</p>
             <h2 id="learn-start-h">{m.topics[firstUnit.id].question}</h2>
-            <p class="learn-sub">{m.topics[firstUnit.id].outcome}</p>
           </div>
         )}
         {/* Filled in by the progress script. Each line holds a space until
@@ -183,7 +182,6 @@ const pageData = {
             <span data-start-where>&nbsp;</span> <span class="learn-muted" data-start-time hidden>· <span data-start-minutes></span> {s.minRead}</span>
           </p>
           <div class="learn-bar" aria-hidden="true"><i data-start-bar></i></div>
-          <p class="learn-note" data-start-note>&nbsp;</p>
         </div>
         <div class="learn-startText" data-start-state="finished" hidden>
           <p class="eyebrow eyebrow--muted learn-eyebrow">{s.finishedEyebrow}</p>
@@ -198,7 +196,6 @@ const pageData = {
             </>
           )}
           <a class="btn btn--primary" href={inclusiveHref} data-start-action="finished" data-attr="blog-start-inclusive" hidden>{s.exploreInclusive}</a>
-          <a href="#learn-path">{m.browse}</a>
         </div>
       </section>
       {/* Runs as soon as the card is parsed, before it is drawn: a browser
@@ -236,55 +233,65 @@ const pageData = {
         })();
       </script>
     </div>
-    <section class="learn-find" id="level-helper" aria-labelledby="learn-find-h">
-      <h2 id="learn-find-h">{m.shortcuts}</h2>
-      <div class="learn-shortcuts ph-no-capture">
-        {shortcuts.map(link => <a href={link.href} hreflang="en">{link.title}</a>)}
-      </div>
-      <div data-search hidden>
-        <label class="learn-searchLabel" for="learn-search">{s.searchLabel}</label>
-        <input
-          id="learn-search"
-          class="learn-search"
-          type="search"
-          aria-describedby="learn-search-hint"
-          autocomplete="off"
-          maxlength="200"
-        />
-        {/* The hint is a line under the box in every language, not a
-            placeholder: it does not vanish at the first key, and outside
-            English it is the one instruction that matters, since the search
-            reads English words (#397). */}
-        <p id="learn-search-hint" class="learn-searchHint">{s.searchPlaceholder}</p>
-        {/* Only the count is announced, once typing has paused: the result
-            links below are found by moving on, not read out on every key. */}
-        <span class="lp-srOnly" aria-live="polite" aria-atomic="true" data-search-said></span>
-        {/* A ranked list of its own, above the directory, which never moves. */}
-        <div class="learn-results" data-search-results hidden>
-          <p class="learn-note" data-search-count hidden></p>
-          {guides.length > 0 && (
-            <p class="learn-note" data-search-empty hidden>{howTo.empty} <a href={howTo.href}>{howTo.link}</a></p>
-          )}
-          <button type="button" class="btn btn--outline learn-showAll" data-attr="blog-search-show-all" data-search-more hidden></button>
+    <div class="learn-find" id="level-helper">
+      <details class="learn-utility" data-search-panel>
+        <summary class="disclosure" id="learn-find-h" data-label={s.searchLabel}>{m.shortcuts}</summary>
+        <div data-search hidden>
+          <input
+            id="learn-search"
+            class="learn-search"
+            type="search"
+            aria-labelledby="learn-find-h"
+            aria-describedby="learn-search-hint"
+            autocomplete="off"
+            maxlength="200"
+          />
+          {/* The hint is a line under the box in every language, not a
+              placeholder: it does not vanish at the first key, and outside
+              English it is the one instruction that matters, since the search
+              reads English words (#397). */}
+          <p id="learn-search-hint" class="learn-searchHint">{s.searchPlaceholder}</p>
+          {/* Only the count is announced, once typing has paused: the result
+              links below are found by moving on, not read out on every key. */}
+          <span class="lp-srOnly" aria-live="polite" aria-atomic="true" data-search-said></span>
+          {/* A ranked list of its own, above the directory, which never moves. */}
+          <div class="learn-results" data-search-results hidden>
+            <p class="learn-note" data-search-count hidden></p>
+            {guides.length > 0 && (
+              <p class="learn-note" data-search-empty hidden>{howTo.empty} <a href={howTo.href}>{howTo.link}</a></p>
+            )}
+            <button type="button" class="btn btn--outline learn-showAll" data-attr="blog-search-show-all" data-search-more hidden></button>
+          </div>
+          <template data-search-result>
+            <a class="learn-result" data-attr="blog-search-result"><span lang="en"></span><span class="learn-pill"></span></a>
+          </template>
         </div>
-        <template data-search-result>
-          <a class="learn-result" data-attr="blog-search-result"><span lang="en"></span><span class="learn-pill"></span></a>
-        </template>
-      </div>
-      <div class="learn-headLinks">
-        <a class="learn-topics" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
-        <a class="learn-topics" href={topicsHref} data-attr="blog-index-browse-topics">{s.browseByTopic}</a>
-        <a class="learn-topics" href={glossaryHref} data-attr="blog-index-glossary">{s.glossary}</a>
-      </div>
-    </section>
+        <div class="learn-shortcuts ph-no-capture">
+          {shortcuts.map(link => <a href={link.href} hreflang="en">{link.title}</a>)}
+        </div>
+      </details>
+      <details class="learn-utility">
+        <summary class="disclosure">{m.explore}</summary>
+        <div class="learn-headLinks">
+          <a class="learn-topics" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
+          <a class="learn-topics" href={topicsHref} data-attr="blog-index-browse-topics">{s.browseByTopic}</a>
+          <a class="learn-topics" href={glossaryHref} data-attr="blog-index-glossary">{s.glossary}</a>
+          <a class="learn-topics" href={localizedPath(locale, '/editorial-policy/#any-country')} data-attr="blog-index-any-country">{blogIndex.header.link}</a>
+        </div>
+      </details>
+    </div>
   </section>
 
   <section class="learn-path" id="learn-path" aria-labelledby="learn-path-h">
     <div class="learn-head">
       <h2 id="learn-path-h">{s.pathHeading}</h2>
-      <span class="learn-note" data-path-note>{s.pathHint}</span>
+      <details class="learn-markNote" hidden>
+        <summary class="disclosure">{m.readingProgress}</summary>
+        <p data-path-note>{s.pathHint}</p>
+        <p data-start-note hidden></p>
+        <p>{m.marks}</p>
+      </details>
     </div>
-    <p class="learn-note learn-markNote" hidden>{m.marks}</p>
     <ol class="learn-levels">
       {levels.map((level, i) => {
         const g = groupById.get(level.id);
@@ -525,6 +532,8 @@ const pageData = {
       card.querySelectorAll<HTMLElement>('[data-start-action]').forEach((el) => {
         el.hidden = el.dataset.startAction !== state;
       });
+      const progressNote = root.querySelector<HTMLElement>('[data-start-note]');
+      if (progressNote) progressNote.hidden = state !== 'returning';
       if (state === 'returning' && p.next) {
         const { lesson, index, total, levelRead } = p.next;
         const levelName = data.levels[lesson.level]?.label ?? '';
@@ -537,7 +546,7 @@ const pageData = {
         text('[data-start-minutes]', String(lesson.minutes));
         const time = card.querySelector<HTMLElement>('[data-start-time]');
         if (time) time.hidden = false;
-        text('[data-start-note]', format(w.returningNote, { read: levelRead, total, level: levelName }));
+        if (progressNote) progressNote.textContent = format(w.returningNote, { read: levelRead, total, level: levelName });
         const bar = card.querySelector<HTMLElement>('[data-start-bar]');
         if (bar) {
           bar.style.width = `${total ? (levelRead / total) * 100 : 0}%`;
@@ -682,15 +691,41 @@ const pageData = {
         draw()[before]?.focus();
       });
 
+      const panel = root.querySelector<HTMLDetailsElement>('[data-search-panel]');
+      const trigger = panel?.querySelector('summary');
+      if (!panel || !trigger) return;
+      trigger.textContent = trigger.dataset.label!;
+      area.hidden = false;
+      panel.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !panel.open) return;
+        event.preventDefault();
+        panel.open = false;
+        trigger.focus();
+      });
+      // Only a deliberate opening moves focus. Incoming links and browser
+      // history must not pop up a phone keyboard.
+      trigger.addEventListener('click', () => {
+        if (!panel.open) requestAnimationFrame(() => { if (panel.open) input.focus(); });
+      });
+      // The module can run before the browser has applied :target.
+      const address = window.location;
+      const openTarget = () => {
+        if (address.hash === '#learn-find-h' || address.hash === '#learn-search') panel.open = true;
+      };
+      openTarget();
+      window.addEventListener('hashchange', openTarget);
+
       // A search engine's sitelinks box sends people to /blog/?q=...: apply
       // the query, then take it out of the address.
-      const incoming = queryFromAddress(window.location.href);
+      const incoming = queryFromAddress(address.href);
       if (incoming) {
         input.value = incoming.query;
         window.history.replaceState(window.history.state, '', incoming.address);
       }
-      area.hidden = false;
-      if (input.value) draw();
+      if (input.value) {
+        panel.open = true;
+        draw();
+      }
     });
   }
 </script>
