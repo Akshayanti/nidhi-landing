@@ -11,23 +11,25 @@
  * This module is loaded by astro.config.mjs before the content layer exists,
  * so it reads frontmatter itself and imports nothing from `astro:content`.
  */
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, inSearch, type Locale } from '../i18n/config.ts';
-import { levelFromSlug, isLadderLevel } from './learningLevels.ts';
+import { placeOnPath } from './companions.ts';
+import { INCLUSIVE, levelFromSlug, isLadderLevel } from './learningLevels.ts';
 import { lastChanged } from './lessonDates.ts';
 import { SHELVES } from './finderShelves.ts';
 
 export interface Frontmatter {
   [key: string]: string | string[] | boolean | undefined;
   tags?: string[];
+  lessons?: string[];
   hasGlossary: boolean;
 }
 
 /**
  * Read frontmatter dates and tags from a markdown file's text: enough to pull
- * `slug:`, `pubDate:`, `updatedDate:`, `level:`, `lastChecked:` and `tags:`.
+ * publication and edit dates, lesson placements, tags and linked lessons.
  *
  * The parser is intentionally minimal (line-based, single- and double-quoted
  * scalar tolerant) to avoid pulling in a YAML dependency just for the sitemap.
@@ -49,14 +51,14 @@ export function parseFrontmatter(text: string): Frontmatter | null {
     }
     data[m[1]] = val;
   }
-  // Inline-array tags: `tags: [a, b, c]`. Block-style tags would need
-  // multi-line handling; the corpus uses inline only.
-  const tagsMatch = block.match(/^tags:\s*\[(.*)\]/m);
-  if (tagsMatch) {
-    data.tags = tagsMatch[1]
-      .split(',')
-      .map((t) => t.trim().replace(/^['"]|['"]$/g, ''))
-      .filter(Boolean);
+  // Lesson tags and guide lesson references are inline arrays in this corpus.
+  for (const key of ['tags', 'lessons'] as const) {
+    const raw = str(data[key]);
+    if (raw?.startsWith('[') && raw.endsWith(']')) {
+      data[key] = raw.slice(1, -1).split(',').map(t => t.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+    } else {
+      delete data[key];
+    }
   }
   // A block list of terms the lesson defines; the glossary page is built from
   // them, so it is enough to know the lesson has some.
@@ -98,13 +100,16 @@ export interface ContentMaps {
   published: Map<string, string>;
   tag: Map<string, string>;
   level: Map<string, string>;
+  /** Core lesson slug to its level, for practice links. */
+  coreLevel: Map<string, string>;
   inclusive: string | null;
   glossary: string | null;
 }
 
 /** Build `ContentMaps` from lesson texts. Lessons dated after `now` are not live and are left out. */
 export function contentMapsFrom(texts: Iterable<string>, now: Date): ContentMaps {
-  const maps: ContentMaps = { blog: new Map(), published: new Map(), tag: new Map(), level: new Map(), inclusive: null, glossary: null };
+  const maps: ContentMaps = { blog: new Map(), published: new Map(), tag: new Map(), level: new Map(), coreLevel: new Map(), inclusive: null, glossary: null };
+  const posts = [];
   for (const text of texts) {
     const fm = parseFrontmatter(text);
     const slug = str(fm?.slug);
@@ -121,13 +126,21 @@ export function contentMapsFrom(texts: Iterable<string>, now: Date): ContentMaps
     maps.blog.set(slug, iso);
     maps.published.set(slug, pub.toISOString());
     const level = str(fm.level);
-    if (level === 'inclusive-finances' && (!maps.inclusive || iso > maps.inclusive)) maps.inclusive = iso;
+    if (level) posts.push({ order: Number(str(fm.order) ?? 99), data: { slug, level, title: str(fm.title) ?? '', companionOf: str(fm.companionOf) } });
+    if (level === INCLUSIVE && (!maps.inclusive || iso > maps.inclusive)) maps.inclusive = iso;
     if (fm.hasGlossary && (!maps.glossary || iso > maps.glossary)) maps.glossary = iso;
-    if (level && level !== 'inclusive-finances' && (!maps.level.has(level) || iso > maps.level.get(level)!)) maps.level.set(level, iso);
+    if (level && level !== INCLUSIVE) maps.coreLevel.set(slug, level);
     for (const t of fm.tags ?? []) {
       const prev = maps.tag.get(t);
       if (!prev || iso > prev) maps.tag.set(t, iso);
     }
+  }
+  // Use exactly the placements the level pages use, including optional reading.
+  // Only core lessons make a level indexable.
+  const liveLevels = new Set(maps.coreLevel.values());
+  for (const [slug, { pathLevel }] of placeOnPath(posts.sort((a, b) => a.order - b.order))) {
+    if (!liveLevels.has(pathLevel)) continue;
+    maps.level.set(pathLevel, laterOf(maps.level.get(pathLevel), maps.blog.get(slug))!);
   }
   return maps;
 }
@@ -153,11 +166,12 @@ export function readContentMaps(dir: string, now = new Date()): ContentMaps {
  */
 export interface GuideMaps {
   guide: Map<string, string>;
+  practice: Map<string, string>;
   newest: string | null;
 }
 
 export function guideMapsFrom(texts: Iterable<string>, now: Date): GuideMaps {
-  const maps: GuideMaps = { guide: new Map(), newest: null };
+  const maps: GuideMaps = { guide: new Map(), practice: new Map(), newest: null };
   for (const text of texts) {
     const fm = parseFrontmatter(text);
     const slug = str(fm?.slug);
@@ -167,8 +181,11 @@ export function guideMapsFrom(texts: Iterable<string>, now: Date): GuideMaps {
     if (Number.isNaN(pub.getTime()) || pub > now) continue;
     const d = new Date(str(fm.lastChecked) ?? pubDate);
     if (Number.isNaN(d.getTime())) continue;
-    const iso = d.toISOString();
+    const iso = lastChanged(pub, d).toISOString();
     maps.guide.set(slug, iso);
+    // Level pages show a guide only alongside its first linked lesson.
+    const main = fm.lessons?.[0];
+    if (main) maps.practice.set(main, laterOf(maps.practice.get(main), iso)!);
     if (!maps.newest || iso > maps.newest) maps.newest = iso;
   }
   return maps;
@@ -221,19 +238,21 @@ export function splitLocalePath(pathname: string): { locale: Locale; path: strin
   return { locale: DEFAULT_LOCALE, path: pathname.replace(/^\/+|\/+$/g, '') };
 }
 
+function git(args: string[]): string {
+  return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+}
+
 /**
  * Ask git for the author date of the last commit that touched any of the given
  * paths. Author date (`%aI`) reflects when the change was actually made, not
  * when it was rebased or cherry-picked. Returns null on any error (git not on
  * PATH, file not in repo, shallow checkout that does not see the commit).
  */
-export function gitLastmod(repoPaths: readonly string[]): string | null {
+export function gitLastmod(repoPaths: readonly string[], query = git): string | null {
   try {
-    const args = repoPaths.map((p) => `"${p}"`).join(' ');
-    const iso = execSync(`git log -1 --format=%aI -- ${args}`, { stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString()
-      .trim();
-    return iso || null;
+    // At a shallow boundary git can attribute every file to the checkout commit.
+    if (query(['rev-parse', '--is-shallow-repository']) !== 'false') return null;
+    return query(['log', '-1', '--format=%aI', '--', ...repoPaths]) || null;
   } catch {
     return null;
   }
@@ -262,7 +281,10 @@ export const STATIC_PAGE_SOURCE: Readonly<Record<string, readonly string[]>> = {
   'privacy': ['src/components/pages/PrivacyPage.astro', 'src/utils/privacyChangelogEntries.ts'],
   // The changelog's index and its year pages (#722), dated by the entries.
   'privacy/changelog': ['src/components/pages/PrivacyChangelogPage.astro', 'src/utils/privacyChangelogEntries.ts'],
-  'blog': ['src/layouts/BlogIndex.astro'],
+  'blog': ['src/layouts/BlogIndex.astro', 'src/components/LearnHome.astro', 'src/components/LearnDirectoryRow.astro',
+    'src/utils/learnDirectory.ts', 'src/utils/learningLevels.ts', 'src/utils/guides.ts', 'src/i18n/strings/howTo.ts'],
+  'blog/inclusive-finances': ['src/components/pages/InclusiveFinancesPage.astro', 'src/components/LearningPath.tsx'],
+  'how-to': ['src/components/pages/HowToHubPage.astro', 'src/i18n/strings/howTo.ts', 'src/utils/guides.ts'],
   'blog/find': ['src/components/pages/LessonFinderPage.astro', 'src/utils/finderShelves.ts'],
   'blog/tag': ['src/components/pages/TagHubPage.astro'],
   'blog/glossary': ['src/components/pages/GlossaryPage.astro'],
@@ -312,10 +334,15 @@ export const STATIC_PAGE_SOURCE: Readonly<Record<string, readonly string[]>> = {
  * freezes while the page's text changes.
  */
 export function staticPageSources(locale: Locale, path: string): string[] | null {
-  const components = STATIC_PAGE_SOURCE[path];
+  const level = path.startsWith('blog/') && levelFromSlug(path.slice('blog/'.length));
+  const components = level ? [
+    'src/layouts/LevelPage.astro', 'src/components/LearningPath.tsx', 'src/utils/learningLevels.ts',
+    'src/utils/learningModules.ts', 'src/utils/companions.ts', 'src/utils/guides.ts',
+  ] : STATIC_PAGE_SOURCE[path];
   if (!components) return null;
   const catalogs = [`src/i18n/strings/${locale}.ts`];
   if (path === 'blog' || path.startsWith('blog/')) catalogs.push('src/i18n/strings/learn.ts');
+  if (level || path === 'blog') catalogs.push('src/i18n/strings/modules.ts');
   return [...components, ...catalogs];
 }
 
@@ -409,15 +436,24 @@ export function lastmodFor(pathname: string, { content, guides, changesDay, last
     }
     return newest;
   }
-  // The hub changes when a guide is added or checked again.
-  if (path === 'how-to') return guides.newest ?? undefined;
+  if (path === 'blog') {
+    let newest = laterOf(fromGit(path), guides.newest);
+    for (const date of content.blog.values()) newest = laterOf(newest, date);
+    return newest;
+  }
+  if (path === 'how-to') return laterOf(fromGit(path), guides.newest);
   if (path.startsWith('how-to/')) return guides.guide.get(path.slice('how-to/'.length));
-  // The hub changes when a lesson in it is added or revised.
-  if (path === 'blog/inclusive-finances') return content.inclusive ?? undefined;
+  if (path === 'blog/inclusive-finances') return laterOf(fromGit(path), content.inclusive);
   const rest = path.slice('blog/'.length);
-  // A level page changes when a lesson in it is added or revised.
   const level = path.startsWith('blog/') && levelFromSlug(rest);
-  if (level) return content.level.get(level);
+  if (level) {
+    if (!content.level.has(level)) return undefined;
+    let newest = laterOf(fromGit(path), content.level.get(level));
+    for (const [lesson, date] of guides.practice) {
+      if (content.coreLevel.get(lesson) === level) newest = laterOf(newest, date);
+    }
+    return newest;
+  }
   if (path.startsWith('blog/') && path !== 'blog') return content.blog.get(rest);
   return fromGit(path);
 }

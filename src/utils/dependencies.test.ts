@@ -55,12 +55,19 @@ interface PackageJson {
 interface Lockfile {
   name: string;
   lockfileVersion: number;
+  packages: Record<string, { version?: string; dependencies?: Record<string, string>; devDependencies?: Record<string, string> }>;
 }
 
 const pkg: PackageJson = JSON.parse(readFileSync(pkgPath, 'utf8'));
 // The reel renderer: its own package.json and lockfile.
 const remotionPkg: PackageJson = JSON.parse(readFileSync(resolve(here, '..', '..', 'remotion', 'package.json'), 'utf8'));
 const lock: Lockfile = JSON.parse(readFileSync(lockPath, 'utf8'));
+
+function lockedVersions(name: string) {
+  return Object.entries(lock.packages)
+    .filter(([path]) => path.endsWith('node_modules/' + name))
+    .map(([, entry]) => entry.version);
+}
 
 // -----------------------------------------------------------------------------
 // EXPECTED dependency snapshot.
@@ -88,7 +95,10 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // Reads the tools' top-level statements to cut the mutation shards
   // (scripts/lib/checks/mutation-shards.mjs, #846), as Stryker reads them.
   '@babel/parser': '7.29.21',
+  // The plugins import the API directly and the shard test uses the instrumenter.
+  '@stryker-mutator/api': '10.2.0',
   '@stryker-mutator/core': '10.2.0',
+  '@stryker-mutator/instrumenter': '10.2.0',
   '@stryker-mutator/tap-runner': '10.2.0',
   // Component tests (*.dom.test.tsx): the five tools mounted in a test
   // browser. Pinned exactly, as test gates.
@@ -124,6 +134,8 @@ const EXPECTED_DEV_DEPENDENCIES: Record<string, string> = {
   // Pinned exactly: `npm run typecheck` gates CI, and a compiler minor can add
   // errors on its own.
   typescript: '7.1.2',
+  // astro.config.mjs minifies inline scripts and listCount.ts reads build settings.
+  vite: '^8.4.2',
   // Imported by src/utils/lessonRules.test.ts, to read frontmatter the way
   // the content collections do. Astro brings it too.
   yaml: '^2.9.1',
@@ -222,12 +234,19 @@ describe('package.json: dependencies snapshot', () => {
   });
 
   it('resolves the reviewed SVG selector dependencies without older nested copies', () => {
-    const { packages } = lock as Lockfile & { packages: Record<string, { version: string }> };
     for (const [name, version] of Object.entries({ 'css-select': '7.0.0', 'css-what': '8.1.0', domutils: '4.1.2' })) {
-      const resolved = Object.entries(packages)
-        .filter(([path]) => path.endsWith('node_modules/' + name))
-        .map(([, entry]) => entry.version);
-      assert.deepEqual(resolved, [version], name);
+      assert.deepEqual(lockedVersions(name), [version], name);
+    }
+  });
+
+  it('uses one Vite installation and one matching set of Stryker packages', () => {
+    assert.ok(lock.packages['node_modules/vite']?.version);
+    assert.equal(lockedVersions('vite').length, 1);
+    const dev = pkg.devDependencies ?? {};
+    for (const [name, pin] of Object.entries(dev)) {
+      if (!name.startsWith('@stryker-mutator/')) continue;
+      assert.equal(pin, dev['@stryker-mutator/core'], name);
+      assert.deepEqual(lockedVersions(name), [pin], name);
     }
   });
 
@@ -276,7 +295,7 @@ describe('package.json: install scripts', () => {
   it('every approval is for a package this project declares and the lockfile installs', () => {
     // An approval is by name, so it must be the name of something chosen
     // here, never of a package that only arrives through another one.
-    const packages = (lock as unknown as { packages: Record<string, { version: string }> }).packages;
+    const { packages } = lock;
     const declared = { ...pkg.dependencies, ...pkg.devDependencies };
     for (const [entry, allowed] of Object.entries(pkg.allowScripts ?? {})) {
       if (!allowed) continue;
@@ -302,7 +321,9 @@ describe('remotion/package.json: the same pins as the site', () => {
     // Remotion requires all its packages on the same version; one lower
     // range allows a mismatch when the lockfile is rebuilt.
     const ranges = Object.entries(all).filter(([name]) => name === 'remotion' || name.startsWith('@remotion/'));
-    assert.ok(ranges.length >= 5, 'the Remotion packages were not found');
+    assert.deepEqual(ranges.map(([name]) => name).sort(), [
+      '@remotion/bundler', '@remotion/cli', '@remotion/renderer', 'remotion',
+    ]);
     assert.deepEqual([...new Set(ranges.map(([, range]) => range))], [all.remotion], JSON.stringify(ranges));
   });
 
@@ -327,13 +348,7 @@ describe('package-lock.json: present and matches package.json', () => {
   it('every declared dependency appears in the lockfile (no drift)', () => {
     // The lockfile root has a "packages" map; the empty-string key is the
     // root project and lists `dependencies` + `devDependencies` it locks.
-    const lockAny = lock as unknown as {
-      packages?: Record<
-        string,
-        { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
-      >;
-    };
-    const root = lockAny.packages?.[''];
+    const root = lock.packages[''];
     assert.ok(root, 'package-lock.json is missing a root packages[""] entry');
 
     const lockedRuntime = root.dependencies ?? {};

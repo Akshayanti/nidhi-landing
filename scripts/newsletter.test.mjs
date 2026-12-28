@@ -140,10 +140,15 @@ function load(dataRows = []) {
     },
     GmailApp: { search: () => [], getAliases: () => ['updates@nidhi.today'] },
     Session: { getEffectiveUser: () => ({ getEmail: () => 'updates@nidhi.today' }) },
+    MailApp: {
+      getRemainingDailyQuota: () => 500,
+      sendEmail: (...args) => rec.notices.push({ args, locked: rec.locked, readerMails: rec.mails.slice() }),
+    },
     UrlFetchApp: { fetch: () => ({}) },
   };
   vm.createContext(ctx);
   vm.runInContext(SOURCE, ctx);
+  rec.notices = [];
   ctx.rec = rec;
   return ctx;
 }
@@ -480,6 +485,79 @@ describe('newsletter.gs: rows the privacy notice says are removed', () => {
 describe('newsletter.gs: subscriber states', () => {
   const sub = (ctx, email) => json(ctx.doPost(req({ action: 'subscribe', email })));
 
+  for (const method of ['doGet', 'doPost']) {
+    it(`sends a fixed notice after the first ${method} confirmation and welcome, even across retries`, () => {
+      const ctx = load();
+      const email = 'reader@example.org';
+      sub(ctx, email);
+      ctx.doPost(req({ action: 'confirm', t: tok('9') }));
+      assert.deepEqual(ctx.rec.notices, []);
+      const confirm = req({ action: 'confirm', t: find(ctx, email)[6], to: email, test: true });
+      ctx[method](confirm);
+      assert.deepEqual(json(ctx.doPost(confirm)), { ok: true });
+      assert.match(ctx.doGet(confirm).html, /subscription-confirmed/);
+      assert.deepEqual(ctx.rec.notices, [{
+        args: ['updates@nidhi.today', 'New newsletter signup', 'Someone confirmed a newsletter subscription.\n\nConfirmed newsletter subscribers: 1'],
+        locked: false, readerMails: [email, email],
+      }]);
+    });
+  }
+
+  it('counts unique confirmed readers after a real unsubscribe, once across GET and one-click retries', () => {
+    const ctx = load([
+      row('leaving@x.io', 'confirmed', 1, { unsub: tok('1') }),
+      row('staying@x.io', 'confirmed', 1, { unsub: tok('2') }),
+      row(' STAYING@x.io ', 'confirmed', 1, { unsub: tok('3') }),
+      row('pending@x.io', 'pending', 1, { unsub: tok('4') }),
+      row('bounced@x.io', 'bounced', 1, { unsub: tok('5') }),
+      row('invalid', 'confirmed', 1, { unsub: tok('6') }),
+    ]);
+    const leave = (id) => req({ action: 'unsubscribe', t: tok(id) }, 'List-Unsubscribe=One-Click');
+    assert.match(ctx.doGet(leave('1')).html, /unsubscribe/);
+    assert.equal(json(ctx.doPost(leave('9'))).error, 'invalid_token');
+    for (const id of ['4', '5']) assert.deepEqual(json(ctx.doPost(leave(id))), { ok: true });
+    assert.deepEqual(ctx.rec.notices, []);
+    for (let i = 0; i < 2; i++) assert.deepEqual(json(ctx.doPost(leave('1'))), { ok: true });
+    assert.deepEqual(ctx.rec.notices, [{
+      args: ['updates@nidhi.today', 'Newsletter unsubscribe', 'Someone unsubscribed from the newsletter.\n\nConfirmed newsletter subscribers: 1'],
+      locked: false, readerMails: [],
+    }]);
+  });
+
+  it('distinguishes an empty list from a failed count without affecting unsubscribe', () => {
+    for (const failure of [false, true]) {
+      const ctx = load([row('last@x.io', 'confirmed', 1, { unsub: tok('1') })]);
+      const original = ctx.ownerListTotal_;
+      const locks = [];
+      ctx.ownerListTotal_ = () => {
+        locks.push(ctx.rec.locked);
+        if (failure) throw new Error('last@x.io');
+        return original();
+      };
+      assert.deepEqual(json(ctx.doPost(req({ action: 'unsubscribe', t: tok('1') }))), { ok: true });
+      assert.equal(find(ctx, 'last@x.io')[1], 'unsubscribed');
+      assert.deepEqual(locks, [false]);
+      assert.equal(ctx.rec.notices[0].args[2], 'Someone unsubscribed from the newsletter.\n\nConfirmed newsletter subscribers: ' + (failure ? 'unavailable' : '0'));
+    }
+  });
+
+  it('confirms, welcomes and records the existing event even when owner mail fails', () => {
+    const ctx = load([row('reader@example.org', 'pending', 1, { confirm: tok('1'), unsub: tok('2') })]);
+    const logs = [];
+    const events = [];
+    ctx.rec.props.POSTHOG_API_KEY = 'phc_test_key';
+    ctx.console.warn = (...args) => logs.push(args);
+    ctx.UrlFetchApp.fetch = (_, options) => events.push(JSON.parse(options.payload).event);
+    ctx.MailApp.sendEmail = () => { throw new Error('updates@nidhi.today'); };
+    const confirm = req({ action: 'confirm', t: tok('1') });
+    assert.deepEqual(json(ctx.doPost(confirm)), { ok: true });
+    assert.deepEqual(json(ctx.doPost(confirm)), { ok: true });
+    assert.equal(find(ctx, 'reader@example.org')[1], 'confirmed');
+    assert.deepEqual(ctx.rec.mails, ['reader@example.org']);
+    assert.deepEqual(events, ['blog_subscribe_confirmed']);
+    assert.deepEqual(logs, [['Signup notice could not be sent']]);
+  });
+
   it('asking again while waiting sends the same link, keeps the sign-up date, and counts as the reminder', () => {
     const ctx = load([row('p@x.io', 'pending', 2, { confirm: tok('1'), unsub: tok('2') })]);
     const created = find(ctx, 'p@x.io')[3].getTime();
@@ -552,7 +630,7 @@ describe('newsletter.gs: subscriber states', () => {
     assert.match(JSON.stringify(ctx.doGet(req({ action: 'confirm', t: tok('1') }))), /subscription-confirmed/);
     assert.deepEqual(json(ctx.doPost(req({ action: 'confirm', t: tok('1') }))), { ok: true });
     assert.equal(JSON.stringify(ctx.rec.rows), before);
-    assert.deepEqual([ctx.rec.mails, sent], [[], []]);
+    assert.deepEqual([ctx.rec.mails, sent, ctx.rec.notices], [[], [], []]);
   });
 
   it('a sign-up after unsubscribing gets a new confirmation link, and the old one stays dead', () => {
@@ -564,6 +642,9 @@ describe('newsletter.gs: subscriber states', () => {
     assert.ok(fresh && fresh !== tok('1'));
     assert.deepEqual(json(ctx.doPost(req({ action: 'confirm', t: tok('1') }))), { ok: false, error: 'invalid_token' });
     assert.deepEqual(json(ctx.doPost(req({ action: 'confirm', t: fresh }))), { ok: true });
+    assert.deepEqual(ctx.rec.notices.map((notice) => notice.args[1]), [
+      'New newsletter signup', 'Newsletter unsubscribe', 'New newsletter signup',
+    ]);
   });
 });
 
@@ -1434,7 +1515,7 @@ describe('newsletter.gs: what a request can make it write, send or say', () => {
     const out = json(ctx.doGet(req({ action: 'health' })));
     assert.deepEqual(out, { ok: true, version: ctx.VERSION, checks: {
       script_properties: { ok: true }, web_app_url: { ok: true }, gmail_advanced_service: { ok: true },
-      sheet_access: { ok: true }, from_email_sendable: { ok: true },
+      sheet_access: { ok: true }, from_email_sendable: { ok: true }, signup_notice: { ok: true },
       reminder_trigger: { ok: true }, reminder_ran: { ok: true },
     } });
     assert.match(out.version, /^[0-9a-f]{12}$/);

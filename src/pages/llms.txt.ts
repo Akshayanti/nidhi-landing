@@ -7,7 +7,7 @@ import type { APIContext } from 'astro';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath } from '../i18n/config.ts';
 import { dict } from '../i18n/index.ts';
 import { getPathPosts } from '../utils/learnPosts.ts';
-import { getGuides, guidePath, GUIDE_HUB } from '../utils/guides.ts';
+import { getGuides, groupGuides, guidePath, GUIDE_HUB } from '../utils/guides.ts';
 import { LADDER_LEVELS, INCLUSIVE } from '../utils/learningLevels.ts';
 import { toolList, type ToolKey } from '../utils/home/startingPoints.ts';
 import { buildLlmsTxt } from '../utils/llmsTxt.ts';
@@ -20,7 +20,6 @@ const TOOL_CATALOG: Record<ToolKey, 'multiCurrencyNetWorth' | 'loanComparison' |
   inflation: 'inflation',
   investOrPayOff: 'investOrPayOff',
 };
-
 
 export async function GET(context: APIContext) {
   const t = dict(DEFAULT_LOCALE);
@@ -40,7 +39,8 @@ export async function GET(context: APIContext) {
 
   const body = buildLlmsTxt({
     site,
-    lessons: posts.map((p) => ({ title: p.title, description: p.description, level: p.level, href: p.href })),
+    lessons: posts,
+    topics: t.modules.topics,
     levelOrder: [...LADDER_LEVELS, INCLUSIVE],
     levels,
     tools: toolList().map(({ href, key }) => ({
@@ -48,10 +48,13 @@ export async function GET(context: APIContext) {
       description: t.tools[TOOL_CATALOG[key]].meta.description,
       href,
     })),
-    guides: guides.map((g) => ({ title: g.data.title, description: g.data.description, href: guidePath(g.data.slug) })),
+    guideGroups: groupGuides(guides, g => g.data.group).map(({ id, guides }) => ({
+      name: t.howTo.groups[id],
+      guides: guides.map(({ data }) => ({ title: data.title, description: data.description, href: guidePath(data.slug) })),
+    })),
     pages: [
       { title: 'Home', description: t.home.meta.description, href: '/' },
-      { title: 'Learning path', description: 'Every published lesson in reading order, grouped by level, each with a line on what it covers.', href: '/blog/' },
+      { title: 'Learning path', description: 'Browse lessons by level and module, search the full directory or explore the how-to guides.', href: '/blog/' },
       { title: t.lessonFinder.h1, description: t.lessonFinder.meta.description, href: '/blog/find/' },
       { title: 'Glossary', description: t.glossaryPage.description, href: '/blog/glossary/' },
       { title: 'How-to guides', description: t.howTo.meta.description, href: GUIDE_HUB },

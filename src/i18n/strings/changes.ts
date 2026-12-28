@@ -64,6 +64,23 @@ export const CHANGE_DAYS: ChangeDay[] = [
     date: '2026-12-28',
     items: [
       {
+        id: 'signup-notices',
+        lead: {
+          en: 'Private list notifications',
+          hi: 'सूची में बदलाव की सूचना',
+          es: 'Avisos de altas y bajas',
+          cs: 'Oznámení o změnách v seznamech',
+          mr: 'यादीतील बदलांची सूचना',
+        },
+        text: {
+          en: 'When you confirm a newsletter subscription, unsubscribe or join the beta waitlist, I get an email with the type of change and the current list total. It includes no email address or other details about you.',
+          hi: 'जब आप न्यूज़लेटर का सब्सक्रिप्शन कन्फ़र्म करते हैं, उसे रद्द करते हैं या बीटा की वेटलिस्ट में शामिल होते हैं, तो मुझे एक ईमेल मिलता है। उसमें बताया जाता है कि क्या बदला और अब उस सूची में कितने लोग हैं। उसमें आपका ईमेल पता या आपकी कोई और जानकारी नहीं होती।',
+          es: 'Cuando confirmas tu suscripción al boletín, te das de baja o te apuntas a la lista de espera de la beta, recibo un correo. Me indica qué ha cambiado y cuántas personas hay ahora en esa lista. No incluye tu dirección de correo ni ningún otro dato tuyo.',
+          cs: 'Když potvrdíte nebo zrušíte odběr newsletteru nebo se zapíšete na čekací listinu pro beta verzi, přijde mi e-mail. Dozvím se z něj, co se změnilo a kolik lidí je teď na daném seznamu. Vaše e-mailová adresa ani jiné údaje o vás v něm nejsou.',
+          mr: 'तुम्ही न्यूजलेटरची नोंदणी पक्की केली, ती रद्द केली किंवा बीटा आवृत्तीच्या प्रतीक्षा यादीत नोंदणी केली की मला ईमेल येतो. काय बदललं आणि आता त्या यादीत किती जण आहेत हे त्यातून कळतं. त्यात तुमचा ईमेल पत्ता किंवा तुमच्याबद्दलची इतर कोणतीही माहिती नसते.',
+        },
+      },
+      {
         id: 'learning-modules',
         lead: {
           en: 'Short modules on the learning path',

@@ -14,11 +14,13 @@
  * because an assistant quoting this file speaks in nidhi's name.
  */
 
-export interface LlmsLesson {
-  title: string;
-  description: string;
+import { INCLUSIVE, levelPath, type LessonLevel } from './learningLevels.ts';
+import { groupModules, type ModuleId, type ModuleCopy } from './learningModules.ts';
+
+export interface LlmsLesson extends LlmsLink {
+  id: string;
   level: string;
-  href: string;
+  readingTime: number;
 }
 
 export interface LlmsLink {
@@ -40,13 +42,14 @@ export interface LlmsInput {
   /** Published lessons, in reading order. */
   lessons: LlmsLesson[];
   /** Level ids in the order the path shows them. */
-  levelOrder: readonly string[];
+  levelOrder: readonly LessonLevel[];
+  topics: Record<ModuleId, ModuleCopy>;
   /** A level's name and its one-line summary. */
   levels: Record<string, { name: string; summary: string }>;
   /** Live free tools, in the order the site lists them. */
   tools: LlmsLink[];
   /** Live how-to guides, in hub order. */
-  guides: LlmsLink[];
+  guideGroups: { name: string; guides: LlmsLink[] }[];
   /** The fixed pages, each with its own description. */
   pages: LlmsLink[];
   /** The other editions. */
@@ -99,16 +102,27 @@ export function buildLlmsTxt(input: LlmsInput): string {
     if (lessons.length === 0) continue;
     const meta = input.levels[level];
     if (!meta) throw new Error(`llms.txt: level "${level}" has lessons but no name in the catalog`);
-    out.push('', `## Learn: ${meta.name} (${meta.summary})`, ...lessons.map((l) => item(site, l)));
+    out.push('', `## Learn: ${meta.name}`, item(site, { title: meta.name, description: meta.summary, href: levelPath(level) }));
+    // Optional reading has its own collection, so each lesson appears just once.
+    if (level === INCLUSIVE) {
+      out.push(...lessons.map(l => item(site, l)));
+      continue;
+    }
+    for (const { id, rows } of groupModules(lessons)) {
+      out.push('', `### ${input.topics[id].question}`, ...rows.map(l => item(site, l)));
+    }
   }
 
   // A lesson whose level is not in the order would silently drop out of the file.
-  const listed = new Set(input.levelOrder);
+  const listed = new Set<string>(input.levelOrder);
   const stray = input.lessons.filter((l) => !listed.has(l.level));
   if (stray.length > 0) throw new Error(`llms.txt: no section for level ${[...new Set(stray.map((l) => l.level))].join(', ')}`);
 
-  if (input.guides.length > 0) {
-    out.push('', '## How-to guides', 'Short answers to one everyday money question each, with what to check and a link to the lesson that goes deeper.', ...input.guides.map((g) => item(site, g)));
+  if (input.guideGroups.length > 0) {
+    out.push('', '## How-to guides', 'Short answers to one everyday money question each, with what to check and a link to the lesson that goes deeper.');
+    for (const group of input.guideGroups) {
+      out.push('', `### ${group.name}`, ...group.guides.map(g => item(site, g)));
+    }
   }
 
   out.push(

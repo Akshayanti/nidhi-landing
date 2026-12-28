@@ -86,7 +86,7 @@
 // Which source this is: a hash of this file, written by `npm run gs:version`
 // and checked by a test. The health answer reports it, so the deployed
 // script can be compared with main (docs/operations.md, #443).
-var VERSION = '34ec44f7f4f7';
+var VERSION = '84b39435f830';
 
 // ============================================================================
 // Config
@@ -209,6 +209,63 @@ function formBody_(e) {
 
 // ============================================================================
 // Shared helpers: end
+
+var TOTAL_LABEL_ = 'Beta list including volunteer opt-ins';
+var SIGNUP_NOTICE_ = {
+  subject: 'New beta signup',
+  body: 'Someone joined the beta waitlist.',
+};
+
+// Signup notice: begin
+// Both web apps run as the deploying owner. Only a numeric total can
+// enter the fixed message from the sheets. Keep this block identical in both scripts.
+function signupNoticeAccount_() {
+  var owner = Session.getEffectiveUser().getEmail();
+  if (!isValidEmail_(owner)) throw new Error('No signup notice account');
+  return { owner: owner, remaining: MailApp.getRemainingDailyQuota() };
+}
+
+function checkSignupNotice_() {
+  try {
+    signupNoticeAccount_();
+  } catch (_) {
+    // Health logs exceptions. Never pass on an account or service error.
+    throw new Error('Check signup notice authorization');
+  }
+}
+
+// Best effort, after the sheet lock is released. Leave the last 50
+// recipients for reader mail. A delivery failure never rolls back a list change.
+function notifyListOwner_(notice) {
+  try {
+    var account = signupNoticeAccount_();
+    if (!(account.remaining > 50)) {
+      console.warn('Signup notice skipped to reserve mail quota');
+      return false;
+    }
+    // A total is a snapshot after the write, never a row number. Count
+    // failures must not hide a change or pass a service error into mail.
+    var total = 'unavailable';
+    try {
+      var count = ownerListTotal_();
+      if (Number.isSafeInteger(count) && count >= 0) total = String(count);
+    } catch (_) {
+      console.warn('List total unavailable');
+    }
+    MailApp.sendEmail(account.owner, notice.subject, notice.body + '\n\n' + TOTAL_LABEL_ + ': ' + total);
+    return true;
+  } catch (_) {
+    console.warn('Signup notice could not be sent');
+    return false;
+  }
+}
+
+// Call through the temporary editor wrapper in docs/operations.md before deployment.
+function testSignupNoticeFromEditor_() {
+  var demo = { subject: '[Demo] ' + SIGNUP_NOTICE_.subject, body: SIGNUP_NOTICE_.body };
+  if (!notifyListOwner_(demo)) throw new Error('Check signup notice authorization and quota');
+}
+// Signup notice: end
 // ============================================================================
 
 /**
@@ -337,27 +394,42 @@ var COUNT_TOKEN_SHA256_ = 'a443a8d061ebe14cf7cb89e48a63d4fc2d4d59dd5124c64337b9a
 // volunteer form's response spreadsheet. The union is built here, inside the
 // same Google account, and only its size leaves the script. Duplicates kept
 // from before dedupe, blank or malformed addresses and volunteers who did not
-// tick the box do not inflate the total the site shows.
+// tick the box do not inflate the total.
 //
 // The volunteers are found by the same code as volunteer-list.gs's list (the
 // "Volunteer form contract" block), so the count and the planner's invite
 // list agree on who ticked the box. If the volunteer sheet cannot be read,
 // its headers moved or two tabs carry them, the answer is an error rather
-// than the waitlist alone: a silently lower number would be
-// shown as the truth, while an error makes the build leave the line out.
+// than the waitlist alone. The notification then says the total is unavailable.
 function handleCount_(e) {
   var given = String(formBody_(e).token || '');
   if (!given || given.length > MAX_TOKEN_LENGTH_ || !sameString_(sha256Hex_(given), COUNT_TOKEN_SHA256_)) return jsonResponse_({ ok: false, error: 'forbidden' });
+  return jsonResponse_(betaTotal_(sheet_()));
+}
+
+// A signup can arrive while we read the volunteer tab. Retry once if the
+// waitlist grew, without taking the signup lock or delaying other writers.
+function ownerListTotal_() {
+  var sh = sheet_();
+  for (var attempt = 0; attempt < 2; attempt++) {
+    var before = sh.getLastRow();
+    var result = betaTotal_(sh);
+    if (!result.ok) return null;
+    if (before === sh.getLastRow()) return result.count;
+  }
+  return null;
+}
+
+function betaTotal_(s) {
   var seen = {};
   var count = 0;
   function add(raw) {
     var email = normalizeEmail_(raw);
     if (isValidEmail_(email) && !seen[email]) { seen[email] = true; count++; }
   }
-  var s = sheet_();
   // A moved column would count the wrong data, so the waitlist's headers are
   // checked here as the list action checks them.
-  if (!headersMatch_(s)) return jsonResponse_({ ok: false, error: 'schema' });
+  if (!headersMatch_(s)) return { ok: false, error: 'schema' };
   var last = s.getLastRow();
   if (last >= 2) {
     s.getRange(2, COL.email, last - 1, 1).getValues().forEach(function (row) { add(row[0]); });
@@ -365,13 +437,13 @@ function handleCount_(e) {
   var volunteers;
   try {
     volunteers = betaVolunteers_(SpreadsheetApp.openById(VOLUNTEER_SPREADSHEET_ID_));
-  } catch (err) {
-    console.error('[waitlist] volunteer sheet unreadable: ' + err);
-    return jsonResponse_({ ok: false, error: 'error' });
+  } catch (_) {
+    console.error('[waitlist] volunteer sheet unreadable');
+    return { ok: false, error: 'error' };
   }
-  if (!volunteers) return jsonResponse_({ ok: false, error: 'schema' });
+  if (!volunteers) return { ok: false, error: 'schema' };
   volunteers.forEach(function (v) { add(v.email); });
-  return jsonResponse_({ ok: true, count: count });
+  return { ok: true, count: count };
 }
 
 // The volunteer spreadsheet's id is not a secret: opening it needs access to
@@ -583,6 +655,8 @@ function handleWaitlist_(e) {
         if (!hasEmail_(sh, email)) {
           takeSignupSlot_();
           sh.appendRow([email, source, new Date()]);
+          // Commit before releasing the lock so the next request sees this row.
+          SpreadsheetApp.flush();
           added = true;
         }
       }
@@ -603,10 +677,9 @@ function handleWaitlist_(e) {
 
   // A repeat changes nothing and sends nothing, and gets the same reply as a
   // new signup: the response must not say whether an address is on the list.
-  // (How long the reply takes can still differ a little: a new address costs
-  // one write and one analytics call more. Apps Script's own timing varies by
-  // more than that, and telling the two apart this way adds the address.)
+  // Timing can vary because a new row also triggers analytics and owner mail.
   if (added) {
+    notifyListOwner_(SIGNUP_NOTICE_);
     trackPosthog_('waitlist_signup', signupEventId_(), {
       source: source,
     });
@@ -700,6 +773,8 @@ function handleHealth_() {
     var missing = required.filter(function (k) { return !prop_(k); });
     if (missing.length) throw new Error('Missing: ' + missing.join(', '));
   });
+
+  check('signup_notice', checkSignupNotice_);
 
   check('web_app_url', function () {
     if (!ScriptApp.getService().getUrl()) throw new Error('not deployed as a web app');
