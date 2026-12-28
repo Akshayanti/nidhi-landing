@@ -86,7 +86,7 @@
 // Which source this is: a hash of this file, written by `npm run gs:version`
 // and checked by a test. The health answer reports it, so the deployed
 // script can be compared with main (docs/operations.md, #443).
-var VERSION = '34ec44f7f4f7';
+var VERSION = '280963b113bb';
 
 // ============================================================================
 // Config
@@ -209,6 +209,53 @@ function formBody_(e) {
 
 // ============================================================================
 // Shared helpers: end
+
+var SIGNUP_NOTICE_ = {
+  subject: 'New beta signup',
+  body: 'Someone joined the beta waitlist.',
+};
+
+// Signup notice: begin
+// Both web apps run as the deploying owner. No address or message comes
+// from the request or the sheet. Keep this block identical in both scripts.
+function signupNoticeAccount_() {
+  var owner = Session.getEffectiveUser().getEmail();
+  if (!isValidEmail_(owner)) throw new Error('No signup notice account');
+  return { owner: owner, remaining: MailApp.getRemainingDailyQuota() };
+}
+
+function checkSignupNotice_() {
+  try {
+    signupNoticeAccount_();
+  } catch (_) {
+    // Health logs exceptions. Never pass on an account or service error.
+    throw new Error('Check signup notice authorization');
+  }
+}
+
+// Best effort, after the sheet lock is released. Leave the last 50
+// recipients for reader mail. A delivery failure never rolls back a signup.
+function notifySignupOwner_(test) {
+  try {
+    var account = signupNoticeAccount_();
+    if (!(account.remaining > 50)) {
+      console.warn('Signup notice skipped to reserve mail quota');
+      return false;
+    }
+    var subject = test ? '[Demo] ' + SIGNUP_NOTICE_.subject : SIGNUP_NOTICE_.subject;
+    MailApp.sendEmail(account.owner, subject, SIGNUP_NOTICE_.body);
+    return true;
+  } catch (_) {
+    console.warn('Signup notice could not be sent');
+    return false;
+  }
+}
+
+// Call through the temporary editor wrapper in docs/operations.md before deployment.
+function testSignupNoticeFromEditor_() {
+  if (!notifySignupOwner_(true)) throw new Error('Check signup notice authorization and quota');
+}
+// Signup notice: end
 // ============================================================================
 
 /**
@@ -583,6 +630,8 @@ function handleWaitlist_(e) {
         if (!hasEmail_(sh, email)) {
           takeSignupSlot_();
           sh.appendRow([email, source, new Date()]);
+          // Commit before releasing the lock so the next request sees this row.
+          SpreadsheetApp.flush();
           added = true;
         }
       }
@@ -603,10 +652,9 @@ function handleWaitlist_(e) {
 
   // A repeat changes nothing and sends nothing, and gets the same reply as a
   // new signup: the response must not say whether an address is on the list.
-  // (How long the reply takes can still differ a little: a new address costs
-  // one write and one analytics call more. Apps Script's own timing varies by
-  // more than that, and telling the two apart this way adds the address.)
+  // Timing can vary because a new row also triggers analytics and owner mail.
   if (added) {
+    notifySignupOwner_(false);
     trackPosthog_('waitlist_signup', signupEventId_(), {
       source: source,
     });
@@ -700,6 +748,8 @@ function handleHealth_() {
     var missing = required.filter(function (k) { return !prop_(k); });
     if (missing.length) throw new Error('Missing: ' + missing.join(', '));
   });
+
+  check('signup_notice', checkSignupNotice_);
 
   check('web_app_url', function () {
     if (!ScriptApp.getService().getUrl()) throw new Error('not deployed as a web app');

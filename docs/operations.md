@@ -28,7 +28,7 @@ An edit made in the Apps Script editor shows up as a difference too: copy it bac
 
 For each script a pull request changes, once its checks pass:
 
-1. Open the project in the Apps Script editor and paste the whole file from the pull request's branch over the old one.
+1. Open the project in the Apps Script editor and paste the whole file from the pull request's branch over the old one. For the newsletter and waitlist, complete the signup notice check below before changing the deployed version.
 2. Deploy → Manage deployments → pencil → Version: **New version** → Deploy. The `/exec` address stays the same. (A *new deployment* would give a new address, which the site does not know.)
 3. If Google asks for new permissions, read the list and approve.
 4. Check the deployment by hand: `curl -sL "<exec address>?action=health"` must report `ok` true and the `version` of the branch's file (`npm run gs:check` on that branch prints it). The workflow cannot check this yet: it checks out `main`.
@@ -50,6 +50,22 @@ Then, once every changed script is deployed and checked:
 | `deploy-trigger.gs` | `triggerDeploy` | Daily, near 11:00 India time | Run `installDailyTrigger` once. |
 
 The hourly run sends the reminder to pending subscribers (between 9:00 and 11:59 Prague time) and deletes what the privacy notice says is deleted: pending rows after 7 days, unsubscribed rows after 30 days, bounced rows after a week. Without the trigger none of that happens, so the newsletter's health checks two things: `reminder_trigger` (a trigger for `handleRemindPending` exists) and `reminder_ran` (a run finished in the last three hours, stamped in the property `remind_last_run`). Either one failing makes health not ok, which the daily newsletter run and the version check both report.
+
+## Signup notices
+
+The newsletter and beta waitlist apps each send a plain email to the Google account that runs the deployment. Keep **Execute as Me** and verify that the deploying account belongs to the site owner. The scripts use the effective user, never a recipient from the form. There is no address to set in Script properties.
+
+Before deploying the first version with notices, check delivery in both projects. The demo uses the real notification body without writing to either list.
+
+1. Keep the public web app on its current numbered version. In the unpublished editor copy only, add a temporary script file containing `function runDemoOnce() { testSignupNoticeFromEditor_(); }`. The private helper ends in an underscore to prevent calls from HTML Service.
+2. As the deploying owner, run `runDemoOnce` once per project. Review and grant access to the account email and to send mail if prompted. Check the owner inbox for both messages marked “[Demo]”.
+3. Remove the temporary file, even if the test failed. Verify the remaining code matches the branch and the manifest is unchanged before creating a version. Never publish the wrapper. If authorization or delivery fails, keep the current deployment while investigating.
+
+The public health check `signup_notice` checks access to the account address and mail service without sending anything. It reports only success or failure. After deployment verify it alongside the version in each app. The check cannot confirm inbox delivery.
+
+There is one attempt after a new waitlist row or a newsletter confirmation, after the sheet lock is released. The email names only the list. Repeated requests do not send another notice. A fresh subscription after unsubscribing can send another notice when confirmed. The separate volunteer form does not use this signup path.
+
+The scripts skip notices when 50 or fewer recipients remain in the daily mail quota. An unavailable account, low quota or mail error produces a fixed warning in Executions. The signup stands and no retry is queued.
 
 ## Script properties
 

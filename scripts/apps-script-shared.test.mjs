@@ -99,6 +99,48 @@ function countAnswer(tabs) {
 }
 
 describe('the shared Apps Script helpers (#444)', () => {
+  it('keeps owner mail identical in the two signup apps and out of the volunteer reader', () => {
+    const notice = block(SHARED[0], 'Signup notice');
+    assert.equal(notice, block(SHARED[1], 'Signup notice'));
+    // A trailing underscore also keeps the editor demo private from HTML Service.
+    for (const name of definedIn(notice)) assert.ok(name.endsWith('_'), name);
+    for (const file of SHARED.slice(0, 2)) {
+      assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /\brunDemoOnce\b/);
+    }
+    assert.doesNotMatch(fs.readFileSync(SHARED[2], 'utf8'), /notifySignupOwner_|MailApp/);
+  });
+
+  for (const file of SHARED.slice(0, 2)) {
+    it(`${file} keeps owner addresses, quotas and mail errors private`, () => {
+      const ctx = load(file);
+      const owner = 'owner@example.net';
+      const logs = [];
+      const sent = [];
+      ctx.console = { warn: (...args) => logs.push(args), error: (...args) => logs.push(args), log: (...args) => logs.push(args) };
+      ctx.Session = { getEffectiveUser: () => ({ getEmail: () => owner }) };
+      ctx.MailApp = { getRemainingDailyQuota: () => 50, sendEmail: (...args) => sent.push(args) };
+      const health = () => JSON.parse(ctx.doGet({ parameter: { action: 'health' } }).s);
+      assert.deepEqual(health().checks.signup_notice, { ok: true });
+      assert.equal(ctx.notifySignupOwner_(false), false);
+      ctx.MailApp.getRemainingDailyQuota = () => 51;
+      ctx.doPost(post({ action: 'testSignupNoticeFromEditor_' }));
+      assert.deepEqual(sent, []);
+      ctx.testSignupNoticeFromEditor_();
+      assert.deepEqual(sent, [[owner, '[Demo] ' + ctx.SIGNUP_NOTICE_.subject, ctx.SIGNUP_NOTICE_.body]]);
+      ctx.MailApp.getRemainingDailyQuota = () => { throw new Error(owner); };
+      assert.equal(ctx.notifySignupOwner_(false), false);
+      const unavailable = health();
+      assert.deepEqual(unavailable.checks.signup_notice, { ok: false });
+      ctx.MailApp.getRemainingDailyQuota = () => 500;
+      for (const email of ['', 'a@x.io,b@x.io']) {
+        ctx.Session.getEffectiveUser = () => ({ getEmail: () => email });
+        assert.equal(ctx.notifySignupOwner_(false), false);
+      }
+      assert.equal(sent.length, 1);
+      assert.ok(!JSON.stringify([unavailable, logs]).includes(owner));
+    });
+  }
+
   it('are the same text in newsletter.gs, waitlist.gs and volunteer-list.gs', () => {
     const [first, ...rest] = SHARED.map((f) => block(f, 'Shared helpers'));
     for (const [i, other] of rest.entries()) {

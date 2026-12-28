@@ -319,7 +319,13 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
   function loadWritable(rows) {
     const store = { SPREADSHEET_ID: 'x', SHEET_NAME: 'tab', SITE_URL: 'https://nidhi.today', waitlist_deduped_v1: '1' };
     const c = load('scripts/waitlist.gs', rows);
-    const state = { locked: false, tracked: [] };
+    const state = { locked: false, tracked: [], flushed: false, notices: [] };
+    c.SpreadsheetApp.flush = () => { state.flushed = state.locked; };
+    c.Session = { getEffectiveUser: () => ({ getEmail: () => 'owner@example.net' }) };
+    c.MailApp = {
+      getRemainingDailyQuota: () => 500,
+      sendEmail: (...args) => state.notices.push({ args, locked: state.locked, flushed: state.flushed }),
+    };
     vm.runInContext('SHEET_CACHE = null; CONFIG_CACHE = null;', c);
     const sheet = {
       ...fakeSheet(rows),
@@ -342,6 +348,40 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
   }
   const header = ['email', 'source', 'created_at'];
   const signup = (c, fields) => answer(c.doPost({ parameter: { action: 'waitlist', ...fields }, postData: { contents: '' } }));
+
+  it('sends one fixed notice after a committed join, never for a retry or refusal', () => {
+    const { c, state } = loadWritable([header.slice()]);
+    const fields = { email: 'reader@example.org', source: '/beta/', to: 'stranger@example.org', test: true };
+    assert.deepEqual(signup(c, fields), { ok: true });
+    assert.deepEqual(signup(c, { email: 'READER@example.org' }), { ok: true });
+    assert.equal(signup(c, { email: 'invalid' }).ok, false);
+    state.refuseLock = true;
+    assert.equal(signup(c, { email: 'other@example.org' }).error, 'locked');
+    assert.deepEqual(state.notices, [{
+      args: ['owner@example.net', 'New beta signup', 'Someone joined the beta waitlist.'],
+      locked: false, flushed: true,
+    }]);
+  });
+
+  it('releases the lock without notifying on a failed flush', () => {
+    const { c, state } = loadWritable([header.slice()]);
+    c.SpreadsheetApp.flush = () => { throw new Error('write failed'); };
+    assert.equal(signup(c, { email: 'reader@example.org' }).ok, false);
+    assert.equal(state.locked, false);
+    assert.deepEqual([state.notices, state.tracked], [[], []]);
+  });
+
+  it('keeps a successful join and analytics when the notification fails', () => {
+    const { c, store, state, rows } = loadWritable([header.slice()]);
+    store.POSTHOG_API_KEY = 'phc_test_key';
+    const logs = [];
+    c.console.warn = (...args) => logs.push(args);
+    c.MailApp.sendEmail = () => { throw new Error('owner@example.net'); };
+    assert.deepEqual(signup(c, { email: 'reader@example.org' }), { ok: true });
+    assert.equal(rows.length, 2);
+    assert.equal(state.tracked.length, 1);
+    assert.deepEqual(logs, [['Signup notice could not be sent']]);
+  });
 
   it('keeps only a site path as the source', () => {
     const { c, rows } = loadWritable([header.slice()]);
@@ -386,7 +426,7 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
   });
 
   it('stops adding rows at the day’s limit and says so, the same to every address (#342)', () => {
-    const { c, rows, store } = loadWritable([header.slice()]);
+    const { c, rows, store, state } = loadWritable([header.slice()]);
     vm.runInContext('MAX_SIGNUPS_PER_DAY_ = 2;', c);
     store['signups:2020-01-01'] = '9';
     for (const email of ['a@x.io', 'b@x.io']) assert.deepEqual(signup(c, { email }), { ok: true });
@@ -394,6 +434,7 @@ describe('waitlist.gs sign-up: what a request can make it write', () => {
     // refusal, so the reply says nothing about who is on the list.
     for (const email of ['c@x.io', 'a@x.io']) assert.deepEqual(signup(c, { email }), { ok: false, error: 'busy' });
     assert.equal(rows.slice(1).map((r) => r[0]).join(), 'a@x.io,b@x.io');
+    assert.equal(state.notices.length, 2);
     assert.equal(Object.keys(store).filter((k) => k.startsWith('signups:')).length, 1, 'earlier days are dropped');
   });
 
