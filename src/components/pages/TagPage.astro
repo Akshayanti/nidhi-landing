@@ -15,6 +15,7 @@
  * turns its slug into a heading, and the catalog's generic title and
  * description stand in.
  */
+import { levelPath } from '../../utils/learningLevels';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { TopicLessons, type TopicGroup } from '../LearningPath';
 import LessonsInEnglish from '../LessonsInEnglish.astro';
@@ -48,7 +49,7 @@ const islandGroups: TopicGroup[] = groups.map((group) => ({
   label: levelLabel(group.level),
   // The level's own page is chrome and follows the language; the lessons
   // inside keep their one English address, which `getPathPosts` set.
-  href: localizedPath(locale, `/blog/${group.level}/`),
+  href: localizedPath(locale, levelPath(group.level)),
   posts: group.posts,
   levelTotal: group.levelTotal,
 }));

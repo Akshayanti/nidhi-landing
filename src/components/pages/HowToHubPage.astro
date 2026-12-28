@@ -22,7 +22,7 @@ import { jsonForScript } from '../../utils/shared/jsonForScript.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LessonsInEnglish from '../LessonsInEnglish.astro';
 import { getCollection } from 'astro:content';
-import { GUIDE_GROUPS, GUIDE_HUB, getGuides, getSituations, guidePath, guideReadingMinutes, situationPath } from '../../utils/guides';
+import { groupGuides, GUIDE_HUB, getGuides, getSituations, guidePath, guideReadingMinutes, situationPath } from '../../utils/guides';
 import { filtersShown, guideFacets, hubGroupView } from '../../utils/guideLayers';
 import { HOW_TO_ALIASES } from '../../i18n/strings/howToAliases';
 import { format } from '../../i18n/format';
@@ -36,9 +36,7 @@ const siteUrl = 'https://nidhi.today';
 const hubUrl = new URL(localizedPath(locale, GUIDE_HUB), siteUrl).href;
 
 const guides = await getGuides();
-const groups = GUIDE_GROUPS
-  .map((id) => ({ id, guides: guides.filter((g) => g.data.group === id) }))
-  .filter((grp) => grp.guides.length > 0)
+const groups = groupGuides(guides, g => g.data.group)
   .map((grp) => ({ ...grp, anchor: `ht-${grp.id}`, view: hubGroupView(grp.guides.length) }));
 const situations = await getSituations();
 const facets = guideFacets(guides.map((g) => g.data));

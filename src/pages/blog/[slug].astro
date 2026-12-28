@@ -9,7 +9,7 @@ import { assertCorrectionDates, liveCorrections, shownInLesson } from '../../uti
 import { assertTldrRules } from '../../utils/tldrRules';
 import { guidesByMainLesson } from '../../utils/guides';
 import { lessonContexts } from '../../utils/learningModules';
-import { LADDER_LEVELS } from '../../utils/home/startingPoints';
+import { isLadderLevel } from '../../utils/learningLevels';
 
 export async function getStaticPaths() {
   const isDev = import.meta.env.DEV;
@@ -99,7 +99,7 @@ export async function getStaticPaths() {
   // guides to read in any order, not a sequence.
   const byLevel = new Map<string, Pub[]>();
   for (const p of posts) {
-    if (!(LADDER_LEVELS as readonly string[]).includes(p.data.level)) continue;
+    if (!isLadderLevel(p.data.level)) continue;
     const list = byLevel.get(p.data.level) ?? [];
     list.push(p);
     byLevel.set(p.data.level, list);

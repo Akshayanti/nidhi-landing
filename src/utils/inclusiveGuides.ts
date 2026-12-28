@@ -1,3 +1,5 @@
+import { INCLUSIVE, LADDER_LEVELS } from './learningLevels.ts';
+
 /**
  * Inclusive Finances, for the homepage route card and the learning path.
  *
@@ -66,7 +68,7 @@ export const INCLUSIVE_GROUPS: { id: string; label: string; guides: string[] }[]
   },
 ];
 
-const isInclusive = (p: GuidePost) => p.data.level === 'inclusive-finances';
+const isInclusive = (p: GuidePost) => p.data.level === INCLUSIVE;
 
 export function assertInclusiveGroups(allPosts: GuidePost[]): void {
   const guides = new Set(allPosts.filter(isInclusive).map((p) => p.data.slug));
@@ -91,16 +93,13 @@ export function liveInclusive(posts: GuidePost[], now: Date): { count: number; g
   };
 }
 
-/** The ladder levels, in reading order (src/utils/home/startingPoints.ts). */
-const LADDER = ['discovery', 'building', 'psychology', 'optimizing', 'mastery'];
-
 /**
  * The ladder levels whose pages hold a published guide, in ladder order: each
  * guide sits after the lesson it builds on (`pathLevel`, set by getPathPosts
  * only on published posts placed on the path).
  */
 export function inclusiveHostLevels(posts: { level: string; pathLevel?: string }[]): string[] {
-  return LADDER.filter((level) => posts.some((p) => p.level === 'inclusive-finances' && p.pathLevel === level));
+  return LADDER_LEVELS.filter((level) => posts.some((p) => p.level === INCLUSIVE && p.pathLevel === level));
 }
 
 /**

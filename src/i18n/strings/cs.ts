@@ -3,6 +3,8 @@ import { learnCs } from './learn.ts';
 import { howToCs } from './howTo.ts';
 import type { Dict } from './types.ts';
 
+const pastPerformance = 'Minulá výkonnost investic není spolehlivým ukazatelem budoucích výsledků.';
+
 const plannerInvite = {
   heading: 'Zapište se na čekací listinu bety plánovače',
   privacyBefore: 'Dostanete jediný e-mail s pozvánkou. ',
@@ -113,7 +115,7 @@ export const cs: Dict = {
     disclaimerShort:
       'nidhi nabízí vzdělávací informace a nástroje, které vám pomohou porozumět vlastním penězům. Nejde o finančního poradce s příslušným oprávněním.',
     disclaimerLong:
-      'Obsah a nástroje slouží ke vzdělávání a nejsou odborným finančním, investičním ani daňovým poradenstvím. Minulá výkonnost žádné investice nezaručuje budoucí výsledky.',
+      `Obsah a nástroje slouží ke vzdělávání a nejsou odborným finančním, investičním ani daňovým poradenstvím. ${pastPerformance}`,
     copyright: '© {year} nidhi. Všechna práva vyhrazena.',
   },
 
@@ -404,7 +406,7 @@ export const cs: Dict = {
       advice:
         {
         not: 'nidhi není finanční poradce s\u00A0příslušným oprávněním a\u00A0nic na tomto webu není osobním finančním, investičním ani daňovým poradenstvím. Lekce nedoporučují konkrétní produkty, fondy ani cenné papíry.',
-        past: 'Minulá výkonnost jakékoli investice není ukazatelem budoucích výsledků.',
+        past: pastPerformance,
         professional: 'U\u00A0rozhodnutí, které závisí na vaší daňové rezidenci, právní situaci nebo toleranci k\u00A0riziku, může tyto myšlenky na vaše poměry uplatnit kvalifikovaný odborník.',
       },
       corrections: {

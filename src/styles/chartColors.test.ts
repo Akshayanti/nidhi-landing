@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHART_SERIES, CHART_SERIES_ON, CHART_SERIES_VALUES, RISK_COLORS } from './palette.ts';
 import { seriesMarker, SERIES_MARKER_COUNT } from '../components/chart/SeriesMarker.tsx';
+import { LADDER_LEVELS, INCLUSIVE, levelAccent, levelInk } from '../utils/learningLevels.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const css = readFileSync(join(ROOT, 'src/styles/global.css'), 'utf8');
@@ -64,6 +65,21 @@ const THEMES = [
   { name: 'light', vars: light, surfaces: ['--color-bg-white', '--color-bg'] },
   { name: 'dark', vars: dark, surfaces: ['--color-bg-white', '--color-bg'] },
 ] as const;
+
+describe('learning path colours', () => {
+  for (const { name, vars, surfaces } of THEMES) {
+    it(`keeps level four olive and level text at 8:1 on both ${name} surfaces`, () => {
+      const olive = name === 'light' ? 'var(--palette-olive)' : 'var(--palette-olive-dark)';
+      assert.equal(resolve(levelAccent('optimizing'), vars), resolve(olive, vars));
+      for (const level of [...LADDER_LEVELS, INCLUSIVE] as const) {
+        for (const surface of surfaces) {
+          const ratio = contrast(resolve(levelInk(level), vars), resolve(`var(${surface})`, vars));
+          assert.ok(ratio >= 8, `${level} on ${surface} in ${name} is ${ratio.toFixed(2)}:1`);
+        }
+      }
+    });
+  }
+});
 
 describe('chart series colours', () => {
   it('global.css and palette.ts hold the same eleven pairs', () => {

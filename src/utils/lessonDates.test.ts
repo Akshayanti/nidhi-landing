@@ -7,11 +7,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { lastChanged, modifiedAfterPublication } from './lessonDates.ts';
+import { isNewLesson, lastChanged, modifiedAfterPublication } from './lessonDates.ts';
 
 const day = (s: string) => new Date(`${s}T00:00:00Z`);
 
 describe('lessonDates', () => {
+  it('stops showing the New label exactly a week after publication', () => {
+    const published = day('2026-11-01');
+    const end = day('2026-11-08').getTime();
+    assert.equal(isNewLesson(published, end - 1), true);
+    assert.equal(isNewLesson(published, end), false);
+  });
+
   it('an edit made while the lesson was scheduled does not predate it (issue 452)', () => {
     // interest-free-and-sharia-compliant-finance: published Nov 9, last edited Oct 25.
     assert.deepEqual(lastChanged(day('2026-11-09'), day('2026-10-25')), day('2026-11-09'));

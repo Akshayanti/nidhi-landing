@@ -1,3 +1,4 @@
+import type { LessonLevel } from '../../utils/learningLevels.ts';
 import { modulesEn, modulesHi, modulesEs, modulesCs, modulesMr } from './modules.ts';
 
 /**
@@ -27,6 +28,15 @@ import { modulesEn, modulesHi, modulesEs, modulesCs, modulesMr } from './modules
  * English one so none can drift in shape.
  */
 
+const levelsEn = {
+  discovery: 'Money basics',
+  building: 'Investing and goals',
+  psychology: 'Money psychology',
+  optimizing: 'Reviewing your plan',
+  mastery: 'Estate planning',
+  'inclusive-finances': 'Inclusive Finances',
+} satisfies Record<LessonLevel, string>;
+
 export const learnEn = {
   modules: modulesEn,
   /**
@@ -35,14 +45,7 @@ export const learnEn = {
    */
   learn: {
     /** The six sections, ladder levels first. */
-    levels: {
-      discovery: 'Discovery',
-      building: 'Building',
-      psychology: 'Psychology',
-      optimizing: 'Optimizing',
-      mastery: 'Mastery',
-      'inclusive-finances': 'Inclusive Finances',
-    } as Record<string, string>,
+    levels: levelsEn as Record<string, string>,
     /**
      * Collections: other ways into the path, shown after the levels on /blog/
      * and after the routes on the home page, in the same words in both.
@@ -57,11 +60,11 @@ export const learnEn = {
 
     /** One line per ladder level, for the level list on `/blog/`. */
     summaries: {
-      discovery: 'The basic language of money',
-      building: 'Risk, investing and financial goals',
+      discovery: 'Income, debt, budgeting and saving',
+      building: 'Risk, taxes, borrowing and financial independence',
       psychology: 'How habits and biases shape decisions',
-      optimizing: 'Reviewing and refining a plan',
-      mastery: 'Estate planning and the long game',
+      optimizing: 'Life changes, fees and retirement',
+      mastery: 'Wills and inheritance',
     } as Record<string, string>,
 
     /**
@@ -104,26 +107,26 @@ export const learnEn = {
      */
     tags: {
       'discovery': {
-        name: 'Discovery',
-        title: 'Discovery Series: Personal Finance Fundamentals | nidhi',
+        name: levelsEn.discovery,
+        title: `${levelsEn.discovery}: Personal Finance Fundamentals | nidhi`,
         description: 'The first level of the nidhi learning path: net worth, assets, debt, cash flow, budgeting, and saving. Beginner lessons meant to be read in order.',
         card: 'The first level of the nidhi learning path: net worth, assets, debt, cash flow, budgeting, and saving. Beginner lessons meant to be read in order.',
       },
       'building': {
-        name: 'Building',
-        title: 'Building Series: Investing, Taxes, and Planning | nidhi',
+        name: levelsEn.building,
+        title: `${levelsEn.building}: Investing, Taxes, and Planning | nidhi`,
         description: 'The second level of the nidhi learning path: risk, investing, taxes, financial independence, loans, and goals. Lessons for putting the basics to work.',
         card: 'The second level of the nidhi learning path: risk, investing, taxes, financial independence, loans, and goals. Lessons for putting the basics to work.',
       },
       'psychology': {
-        name: 'Psychology',
-        title: 'Psychology of Money: Behavioural Finance Basics | nidhi',
+        name: levelsEn.psychology,
+        title: `${levelsEn.psychology}: Behavioural Finance Basics | nidhi`,
         description: 'Why knowing the right money move is not the same as making it: loss aversion, mental accounting, present bias, herd behaviour. Behavioural finance, explained.',
         card: 'Why knowing the right money move is not the same as making it: loss aversion, mental accounting, present bias, herd behaviour. Behavioural finance, explained.',
       },
       'optimizing': {
-        name: 'Optimizing',
-        title: 'Optimizing Series: Projections, Fees, and Taxes | nidhi',
+        name: levelsEn.optimizing,
+        title: `${levelsEn.optimizing}: Projections, Fees, and Taxes | nidhi`,
         description: 'The fourth level of the nidhi learning path: projections, cash management, refinancing, fees, and tax efficiency. Lessons for tuning a plan that already works.',
         card: 'The fourth level of the nidhi learning path: projections, cash management, refinancing, fees, and tax efficiency. Lessons for tuning a plan that already works.',
       },
@@ -566,28 +569,30 @@ export const learnEn = {
   },
 };
 
+const levelsHi = {
+  discovery: 'पैसे की बुनियादी बातें',
+  building: 'निवेश और लक्ष्य',
+  psychology: 'पैसे का मनोविज्ञान',
+  optimizing: 'अपनी योजना की समीक्षा',
+  mastery: 'वसीयत और उत्तराधिकार',
+  'inclusive-finances': 'सबके लिए वित्त',
+} satisfies Record<LessonLevel, string>;
+
 export const learnHi: typeof learnEn = {
   modules: modulesHi,
   learn: {
-    levels: {
-      discovery: 'शुरुआत',
-      building: 'निर्माण',
-      psychology: 'मनोविज्ञान',
-      optimizing: 'निखार',
-      mastery: 'निपुणता',
-      'inclusive-finances': 'सबके लिए वित्त',
-    },
+    levels: levelsHi,
     collections: {
       heading: 'या कोई संग्रह देखें',
       inclusive: 'उन लोगों के लिए बना, जिनकी आर्थिक ज़िंदगी में मानक योजना नहीं बैठती। पाठों के साथ पढ़ने के लिए वैकल्पिक मार्गदर्शिकाएँ।',
       inclusiveAt: 'उन लोगों के लिए बना, जिनकी आर्थिक ज़िंदगी में मानक योजना नहीं बैठती। वैकल्पिक मार्गदर्शिकाएँ: हर मार्गदर्शिका {levels} के उस पाठ के बाद आती है जिस पर वह आधारित है।',
     },
     summaries: {
-      discovery: 'पैसे की बुनियादी भाषा',
-      building: 'जोखिम, निवेश और वित्तीय लक्ष्य',
+      discovery: 'आमदनी, कर्ज़, बजट और बचत',
+      building: 'जोखिम, कर, लोन और वित्तीय स्वतंत्रता',
       psychology: 'आदतें और पूर्वाग्रह फ़ैसलों पर कैसे असर डालते हैं',
-      optimizing: 'योजना की समीक्षा और बेहतरी',
-      mastery: 'एस्टेट योजना (वसीयत और उत्तराधिकार) और लंबी अवधि की सोच',
+      optimizing: 'ज़िंदगी में बदलाव, शुल्क और रिटायरमेंट',
+      mastery: 'संपत्ति अगली पीढ़ी तक कैसे पहुँचती है',
     },
     levelMeta: {
       discovery: {
@@ -617,26 +622,26 @@ export const learnHi: typeof learnEn = {
     },
     tags: {
       'discovery': {
-        name: 'शुरुआत',
-        title: 'शुरुआत श्रृंखला: पर्सनल फाइनेंस की बुनियाद | nidhi',
+        name: levelsHi.discovery,
+        title: `${levelsHi.discovery}: पर्सनल फाइनेंस की बुनियाद | nidhi`,
         description: 'nidhi सीखने के रास्ते का पहला स्तर: शुद्ध संपत्ति, संपत्तियाँ, कर्ज़, कैश फ़्लो, बजट और बचत। क्रम में पढ़ने के लिए शुरुआती पाठ।',
         card: 'nidhi सीखने के रास्ते का पहला स्तर: शुद्ध संपत्ति, संपत्तियाँ, कर्ज़, कैश फ़्लो, बजट और बचत। क्रम में पढ़ने के लिए शुरुआती पाठ।',
       },
       'building': {
-        name: 'निर्माण',
-        title: 'निर्माण श्रृंखला: निवेश, कर और योजना | nidhi',
+        name: levelsHi.building,
+        title: `${levelsHi.building}: निवेश, कर और योजना | nidhi`,
         description: 'nidhi सीखने के रास्ते का दूसरा स्तर: जोखिम, निवेश, कर, वित्तीय स्वतंत्रता, लोन और लक्ष्य। बुनियाद को काम पर लगाने के पाठ।',
         card: 'nidhi सीखने के रास्ते का दूसरा स्तर: जोखिम, निवेश, कर, वित्तीय स्वतंत्रता, लोन और लक्ष्य। बुनियाद को काम पर लगाने के पाठ।',
       },
       'psychology': {
-        name: 'मनोविज्ञान',
-        title: 'पैसे का मनोविज्ञान: व्यवहारगत वित्त की मूल बातें | nidhi',
+        name: levelsHi.psychology,
+        title: `${levelsHi.psychology}: व्यवहारगत वित्त की मूल बातें | nidhi`,
         description: 'पैसे से जुड़ा सही कदम जानना और उसे उठाना एक बात नहीं: हानि से बचने की प्रवृत्ति, मानसिक लेखांकन, वर्तमान पूर्वाग्रह, भेड़चाल। व्यवहारगत वित्त, आसान भाषा में।',
         card: 'पैसे से जुड़ा सही कदम जानना और उसे उठाना एक बात नहीं: हानि से बचने की प्रवृत्ति, मानसिक लेखांकन, वर्तमान पूर्वाग्रह, भेड़चाल। व्यवहारगत वित्त, आसान भाषा में।',
       },
       'optimizing': {
-        name: 'निखार',
-        title: 'निखार श्रृंखला: अनुमान, शुल्क और कर | nidhi',
+        name: levelsHi.optimizing,
+        title: `${levelsHi.optimizing}: अनुमान, शुल्क और कर | nidhi`,
         description: 'nidhi सीखने के रास्ते का चौथा स्तर: अनुमान, कैश प्रबंधन, रीफ़ाइनेंस, शुल्क और कर दक्षता। जो योजना चल रही है उसे निखारने के पाठ।',
         card: 'nidhi सीखने के रास्ते का चौथा स्तर: अनुमान, कैश प्रबंधन, रीफ़ाइनेंस, शुल्क और कर दक्षता। जो योजना चल रही है उसे निखारने के पाठ।',
       },
@@ -1042,28 +1047,30 @@ export const learnHi: typeof learnEn = {
   },
 };
 
+const levelsEs = {
+  discovery: 'Finanzas básicas',
+  building: 'Inversión y objetivos',
+  psychology: 'Psicología del dinero',
+  optimizing: 'Revisión de tu plan',
+  mastery: 'Planificación sucesoria',
+  'inclusive-finances': 'Finanzas inclusivas',
+} satisfies Record<LessonLevel, string>;
+
 export const learnEs: typeof learnEn = {
   modules: modulesEs,
   learn: {
-    levels: {
-      discovery: 'Descubrimiento',
-      building: 'Construcción',
-      psychology: 'Psicología',
-      optimizing: 'Optimización',
-      mastery: 'Dominio',
-      'inclusive-finances': 'Finanzas inclusivas',
-    },
+    levels: levelsEs,
     collections: {
       heading: 'O explora una colección',
       inclusive: 'Pensado para vidas financieras que no encajan con el plan estándar. Guías opcionales para leer junto a las lecciones.',
       inclusiveAt: 'Pensado para vidas financieras que no encajan con el plan estándar. Guías opcionales: cada una va después de la lección de {levels} en la que se apoya.',
     },
     summaries: {
-      discovery: 'El lenguaje básico del dinero',
-      building: 'Riesgo, inversión y objetivos financieros',
+      discovery: 'Ingresos, deudas, presupuesto y ahorro',
+      building: 'Riesgo, impuestos, préstamos e independencia financiera',
       psychology: 'Hábitos y sesgos que moldean decisiones',
-      optimizing: 'Revisar y afinar un plan',
-      mastery: 'Planificación patrimonial y el largo plazo',
+      optimizing: 'Cambios en la vida, comisiones y jubilación',
+      mastery: 'Testamentos y herencias',
     },
     levelMeta: {
       discovery: {
@@ -1093,26 +1100,26 @@ export const learnEs: typeof learnEn = {
     },
     tags: {
       'discovery': {
-        name: 'Descubrimiento',
-        title: 'Descubrimiento: fundamentos de finanzas personales | nidhi',
+        name: levelsEs.discovery,
+        title: `${levelsEs.discovery}: fundamentos de finanzas personales | nidhi`,
         description: 'El primer nivel de la ruta de nidhi: patrimonio neto, activos, deuda, flujo de efectivo, presupuesto y ahorro. Lecciones para empezar, en orden de lectura.',
         card: 'El primer nivel de la ruta de aprendizaje de nidhi: patrimonio neto, activos, deuda, flujo de efectivo, presupuesto y ahorro. Lecciones para quien empieza, pensadas para leerse en orden.',
       },
       'building': {
-        name: 'Construcción',
-        title: 'Construcción: inversión, impuestos y planificación | nidhi',
+        name: levelsEs.building,
+        title: `${levelsEs.building}: inversión, impuestos y planificación | nidhi`,
         description: 'El segundo nivel de la ruta de nidhi: riesgo, inversión, impuestos, independencia financiera, préstamos y objetivos. Lecciones para aplicar lo básico.',
         card: 'El segundo nivel de la ruta de aprendizaje de nidhi: riesgo, inversión, impuestos, independencia financiera, préstamos y objetivos. Lecciones para poner en práctica lo básico.',
       },
       'psychology': {
-        name: 'Psicología',
-        title: 'Psicología del dinero: finanzas conductuales | nidhi',
+        name: levelsEs.psychology,
+        title: `${levelsEs.psychology}: finanzas conductuales | nidhi`,
         description: 'Finanzas conductuales: por qué saber qué hacer con el dinero no basta para hacerlo. Aversión a la pérdida, contabilidad mental, sesgo del presente.',
         card: 'Por qué saber cuál es la decisión correcta con el dinero no es lo mismo que tomarla: aversión a la pérdida, contabilidad mental, sesgo del presente, efecto manada. Las finanzas conductuales, explicadas.',
       },
       'optimizing': {
-        name: 'Optimización',
-        title: 'Optimización: proyecciones, comisiones e impuestos | nidhi',
+        name: levelsEs.optimizing,
+        title: `${levelsEs.optimizing}: proyecciones, comisiones e impuestos | nidhi`,
         description: 'Cuarto nivel de la ruta de nidhi: proyecciones, efectivo, refinanciación, comisiones y eficiencia fiscal, para afinar un plan que ya funciona.',
         card: 'El cuarto nivel de la ruta de aprendizaje de nidhi: proyecciones, gestión del efectivo, refinanciación, comisiones y eficiencia fiscal. Lecciones para afinar un plan que ya funciona.',
       },
@@ -1520,17 +1527,19 @@ export const learnEs: typeof learnEn = {
  * are written so the noun does not follow the number (*počet lekcí: {count}*),
  * because Czech has three plural forms (docs/i18n/cs-glossary.md).
  */
+const levelsCs = {
+  discovery: 'Základy financí',
+  building: 'Investování a cíle',
+  psychology: 'Psychologie peněz',
+  optimizing: 'Revize vašeho plánu',
+  mastery: 'Plánování pozůstalosti',
+  'inclusive-finances': 'Inkluzivní finance',
+} satisfies Record<LessonLevel, string>;
+
 export const learnCs: typeof learnEn = {
   modules: modulesCs,
   learn: {
-    levels: {
-      discovery: 'Objevování',
-      building: 'Budování',
-      psychology: 'Psychologie',
-      optimizing: 'Optimalizace',
-      mastery: 'Mistrovství',
-      'inclusive-finances': 'Inkluzivní finance',
-    } as Record<string, string>,
+    levels: levelsCs,
     collections: {
       heading: 'Nebo si projděte sbírku',
       inclusive: 'Pro finanční životy, na které standardní plán nesedí. Volitelní průvodci ke čtení vedle lekcí.',
@@ -1538,11 +1547,11 @@ export const learnCs: typeof learnEn = {
     },
 
     summaries: {
-      discovery: 'Základní jazyk peněz',
-      building: 'Riziko, investice a finanční cíle',
+      discovery: 'Příjmy, dluhy, rozpočet a úspory',
+      building: 'Riziko, daně, úvěry a finanční nezávislost',
       psychology: 'Jak zvyky a zkreslení utvářejí rozhodnutí',
-      optimizing: 'Revize a vylepšování plánu',
-      mastery: 'Plánování pozůstalosti a dlouhá hra',
+      optimizing: 'Životní změny, poplatky a důchod',
+      mastery: 'Závěti a dědictví',
     } as Record<string, string>,
 
     levelMeta: {
@@ -1574,26 +1583,26 @@ export const learnCs: typeof learnEn = {
 
     tags: {
       'discovery': {
-        name: 'Objevování',
-        title: 'Série Objevování: základy osobních financí | nidhi',
+        name: levelsCs.discovery,
+        title: `${levelsCs.discovery}: základy osobních financí | nidhi`,
         description: 'První úroveň vzdělávací cesty nidhi: čisté jmění, aktiva, dluh, peněžní tok, rozpočet a spoření. Úvodní lekce určené ke čtení v pořadí.',
         card: 'První úroveň vzdělávací cesty nidhi: čisté jmění, aktiva, dluh, peněžní tok, rozpočet a spoření. Úvodní lekce určené ke čtení v pořadí.',
       },
       'building': {
-        name: 'Budování',
-        title: 'Série Budování: investování, daně a plánování | nidhi',
+        name: levelsCs.building,
+        title: `${levelsCs.building}: investování, daně a plánování | nidhi`,
         description: 'Druhá úroveň vzdělávací cesty nidhi: riziko, investování, daně, finanční nezávislost, úvěry a cíle. Lekce, jak základy uvést do praxe.',
         card: 'Druhá úroveň vzdělávací cesty nidhi: riziko, investování, daně, finanční nezávislost, úvěry a cíle. Lekce, jak základy uvést do praxe.',
       },
       'psychology': {
-        name: 'Psychologie',
-        title: 'Psychologie peněz: základy behaviorálních financí | nidhi',
+        name: levelsCs.psychology,
+        title: `${levelsCs.psychology}: základy behaviorálních financí | nidhi`,
         description: 'Proč vědět, co s penězi udělat, není totéž jako to udělat: averze ke ztrátě, mentální účetnictví, upřednostňování přítomnosti, stádní chování. Behaviorální finance srozumitelně.',
         card: 'Proč vědět, co s penězi udělat, není totéž jako to udělat: averze ke ztrátě, mentální účetnictví, upřednostňování přítomnosti, stádní chování. Behaviorální finance srozumitelně.',
       },
       'optimizing': {
-        name: 'Optimalizace',
-        title: 'Série Optimalizace: projekce, poplatky a daně | nidhi',
+        name: levelsCs.optimizing,
+        title: `${levelsCs.optimizing}: projekce, poplatky a daně | nidhi`,
         description: 'Čtvrtá úroveň vzdělávací cesty nidhi: projekce, správa hotovosti, refinancování, poplatky a daňová efektivita. Lekce pro doladění plánu, který už funguje.',
         card: 'Čtvrtá úroveň vzdělávací cesty nidhi: projekce, správa hotovosti, refinancování, poplatky a daňová efektivita. Lekce pro doladění plánu, který už funguje.',
       },
@@ -1999,28 +2008,30 @@ export const learnCs: typeof learnEn = {
 };
 
 /** Marathi. Vocabulary from docs/i18n/mr-glossary.md. */
+const levelsMr = {
+  discovery: 'पैशांच्या मूलभूत गोष्टी',
+  building: 'गुंतवणूक आणि ध्येये',
+  psychology: 'पैशांचे मानसशास्त्र',
+  optimizing: 'तुमच्या योजनेचा आढावा',
+  mastery: 'वारसा नियोजन',
+  'inclusive-finances': 'सर्वसमावेशक वित्त',
+} satisfies Record<LessonLevel, string>;
+
 export const learnMr: typeof learnEn = {
   modules: modulesMr,
   learn: {
-    levels: {
-      discovery: 'ओळख',
-      building: 'उभारणी',
-      psychology: 'मानसशास्त्र',
-      optimizing: 'सुधारणा',
-      mastery: 'प्रभुत्व',
-      'inclusive-finances': 'सर्वसमावेशक वित्त',
-    },
+    levels: levelsMr,
     collections: {
       heading: 'किंवा एखादा संग्रह पाहा',
       inclusive: 'ज्यांच्या आर्थिक आयुष्याला सर्वसाधारण योजना बसत नाही, त्यांच्यासाठी बनवलेले. धड्यांसोबत वाचण्यासाठी ऐच्छिक मार्गदर्शिका.',
       inclusiveAt: 'ज्यांच्या आर्थिक आयुष्याला सर्वसाधारण योजना बसत नाही, त्यांच्यासाठी बनवलेले. ऐच्छिक मार्गदर्शिका: प्रत्येक मार्गदर्शिका {levels} पातळीतील ज्या धड्यावर आधारित आहे, त्या धड्यानंतर येते.',
     },
     summaries: {
-      discovery: 'पैशांची मूलभूत भाषा',
-      building: 'जोखीम, गुंतवणूक आणि आर्थिक ध्येये',
+      discovery: 'उत्पन्न, कर्ज, बजेट आणि बचत',
+      building: 'जोखीम, कर, कर्जे आणि आर्थिक स्वातंत्र्य',
       psychology: 'सवयी आणि पूर्वग्रह निर्णयांना कसे आकार देतात',
-      optimizing: 'योजनेचा आढावा आणि सुधारणा',
-      mastery: 'वारसा नियोजन आणि दीर्घ पल्ला',
+      optimizing: 'आयुष्यातील बदल, शुल्क आणि निवृत्ती',
+      mastery: 'संपत्ती पुढच्या पिढीकडे कशी जाते',
     },
     levelMeta: {
       discovery: {
@@ -2050,26 +2061,26 @@ export const learnMr: typeof learnEn = {
     },
     tags: {
       discovery: {
-        name: 'ओळख',
-        title: 'ओळख मालिका: वैयक्तिक वित्ताच्या मूलभूत गोष्टी | nidhi',
+        name: levelsMr.discovery,
+        title: `${levelsMr.discovery}: वैयक्तिक वित्ताच्या मूलभूत गोष्टी | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची पहिली पातळी: निव्वळ संपत्ती, मालमत्ता, कर्ज, रोख प्रवाह, बजेट आणि बचत. क्रमाने वाचायचे, नवशिक्यांसाठीचे धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची पहिली पातळी: निव्वळ संपत्ती, मालमत्ता, कर्ज, रोख प्रवाह, बजेट आणि बचत. क्रमाने वाचायचे, नवशिक्यांसाठीचे धडे.',
       },
       building: {
-        name: 'उभारणी',
-        title: 'उभारणी मालिका: गुंतवणूक, कर आणि नियोजन | nidhi',
+        name: levelsMr.building,
+        title: `${levelsMr.building}: गुंतवणूक, कर आणि नियोजन | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची दुसरी पातळी: जोखीम, गुंतवणूक, कर, आर्थिक स्वातंत्र्य, कर्जे आणि उद्दिष्टे. मूलभूत गोष्टी कामाला लावण्यासाठी धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची दुसरी पातळी: जोखीम, गुंतवणूक, कर, आर्थिक स्वातंत्र्य, कर्जे आणि उद्दिष्टे. मूलभूत गोष्टी कामाला लावण्यासाठी धडे.',
       },
       psychology: {
-        name: 'मानसशास्त्र',
-        title: 'पैशांचे मानसशास्त्र: वर्तनविषयक वित्ताच्या मूलभूत गोष्टी | nidhi',
+        name: levelsMr.psychology,
+        title: `${levelsMr.psychology}: वर्तनविषयक वित्ताच्या मूलभूत गोष्टी | nidhi`,
         description: 'योग्य निर्णय माहीत असणे आणि तो घेणे यात फरक का असतो: तोटा टाळण्याची प्रवृत्ती, मानसिक हिशेब, वर्तमानाला झुकते माप, कळपवृत्ती. वर्तनविषयक वित्त, सोप्या भाषेत.',
         card: 'योग्य निर्णय माहीत असणे आणि तो घेणे यात फरक का असतो: तोटा टाळण्याची प्रवृत्ती, मानसिक हिशेब, वर्तमानाला झुकते माप, कळपवृत्ती. वर्तनविषयक वित्त, सोप्या भाषेत.',
       },
       optimizing: {
-        name: 'सुधारणा',
-        title: 'सुधारणा मालिका: अंदाज, शुल्क आणि कर | nidhi',
+        name: levelsMr.optimizing,
+        title: `${levelsMr.optimizing}: अंदाज, शुल्क आणि कर | nidhi`,
         description: 'nidhi च्या शिकण्याच्या मार्गाची चौथी पातळी: अंदाज, रोख व्यवस्थापन, पुनर्वित्त, शुल्क आणि कर-कार्यक्षमता. आधीच चालणारी योजना नेमकी करण्यासाठी धडे.',
         card: 'nidhi च्या शिकण्याच्या मार्गाची चौथी पातळी: अंदाज, रोख व्यवस्थापन, पुनर्वित्त, शुल्क आणि कर-कार्यक्षमता. आधीच चालणारी योजना नेमकी करण्यासाठी धडे.',
       },

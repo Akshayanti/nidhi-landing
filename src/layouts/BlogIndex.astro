@@ -19,7 +19,7 @@ import BaseLayout from './BaseLayout.astro';
 import LearnHome from '../components/LearnHome.astro';
 import LessonsInEnglish from '../components/LessonsInEnglish.astro';
 import SubscribeSection from '../components/SubscribeSection.astro';
-import { LADDER_LEVELS } from '../utils/home/startingPoints';
+import { LADDER_LEVELS, levelPath } from '../utils/learningLevels';
 import { getPathPosts } from '../utils/learnPosts';
 import { getCollection } from 'astro:content';
 import { GUIDE_HUB, getGuides, guidePath, guideReadingMinutes } from '../utils/guides';
@@ -37,7 +37,6 @@ const { learn, blogIndex, howTo } = strings;
 
 const siteUrl = 'https://nidhi.today';
 const blogUrl = new URL(localizedPath(locale, '/blog/'), siteUrl).href;
-const levelHref = (id: string) => localizedPath(locale, `/blog/${id}/`);
 
 const posts = await getPathPosts();
 const ladder = posts.filter((p) => p.level !== 'inclusive-finances' && p.pathLevel);
@@ -48,7 +47,7 @@ const levels = LADDER_LEVELS.map((id) => ({
   label: learn.levels[id],
   summary: learn.summaries[id],
   total: ladder.filter((p) => p.level === id).length,
-  href: levelHref(id),
+  href: localizedPath(locale, levelPath(id)),
 }));
 
 // Inclusive Finances, in the same words as on the home page.
@@ -93,13 +92,14 @@ for (const g of liveGuides) {
   searchText[guideId(g.data.slug)] = { terms: g.data.searchTerms, text: [g.data.description, ...g.data.answer].join(' ') };
 }
 for (const l of pathLessons) {
-  searchText[l.id] = { terms: l.tags, text: `${l.description} ${lessonText[l.id] ?? ''}` };
+  searchText[l.id] = { terms: [...l.tags, learn.levels[l.level]], text: `${l.description} ${lessonText[l.id] ?? ''}` };
 }
 
 // Every published lesson and guide is in the directory exactly once, and every
 // search entry has its row: the build stops otherwise (#721).
+const groups = directoryGroups(LADDER_LEVELS, lessons, guides);
 const directoryCheck = directoryProblems(
-  directoryGroups(LADDER_LEVELS, lessons, guides),
+  groups,
   [...lessons.map((l) => l.id), ...guides.map((g) => guideId(g.id))],
   Object.keys(searchText),
 );
@@ -129,7 +129,7 @@ const blogItemListSchema = {
   itemListElement: liveLevels.map((l, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: new URL(levelHref(l.id), siteUrl).href,
+    url: new URL(l.href, siteUrl).href,
     name: `${l.label}: ${l.summary}`,
   })),
 };
@@ -143,13 +143,13 @@ const blogItemListSchema = {
   description={blogIndex.meta.description}
   jsonLd={[blogBreadcrumbSchema, blogItemListSchema]}
 >
-  <script is:inline>
+  <script is:inline define:vars={{ levelLinks: Object.fromEntries(levels.map(({ id, href }) => [id, href])) }}>
     // Links from before each level had its own page (/blog/#level-building)
-    // go to that page. The target is relative, so one script serves every
-    // language: from /hi/blog/ it lands on /hi/blog/<level>/.
+    // go straight to the new address in the current language.
     (function () {
-      var m = /^#level-(discovery|building|psychology|optimizing|mastery)$/.exec(window.location.hash);
-      if (m) window.location.replace(m[1] + '/');
+      var hash = window.location.hash;
+      var id = hash.slice('#level-'.length);
+      if (hash.startsWith('#level-') && Object.hasOwn(levelLinks, id)) window.location.replace(levelLinks[id]);
     })();
   </script>
   <section class="blog-index">
@@ -163,7 +163,7 @@ const blogItemListSchema = {
         locale={locale}
         lang={LOCALE_META[locale].htmlLang}
         levels={levels}
-        lessons={lessons}
+        groups={groups}
         guides={guides}
         searchText={searchText}
         howTo={{

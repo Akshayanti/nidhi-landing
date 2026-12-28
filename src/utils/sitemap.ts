@@ -15,6 +15,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, inSearch, type Locale } from '../i18n/config.ts';
+import { levelFromSlug, isLadderLevel } from './learningLevels.ts';
 import { lastChanged } from './lessonDates.ts';
 import { SHELVES } from './finderShelves.ts';
 
@@ -321,8 +322,6 @@ export function staticPageSources(locale: Locale, path: string): string[] | null
 /** The first path segments of the newsletter's transactional pages. */
 export const TRANSACTIONAL = ['confirm', 'subscription-confirmed', 'subscription-invalid', 'unsubscribe', 'unsubscribed'];
 
-const LEVEL_PATH = /^blog\/(discovery|building|psychology|optimizing|mastery)$/;
-
 /** Whether an address belongs in the sitemap. */
 export function sitemapFilter(page: string, content: ContentMaps, guides: GuideMaps): boolean {
   const { locale, path } = splitLocalePath(new URL(page).pathname);
@@ -354,8 +353,12 @@ export function sitemapFilter(page: string, content: ContentMaps, guides: GuideM
   if (path === 'how-to' && !guides.newest) return false;
   // A level page with no live lessons is noindex (src/layouts/LevelPage.astro),
   // in every language, for the same reason.
-  const levelPath = LEVEL_PATH.exec(path);
-  if (levelPath && !content.level.has(levelPath[1])) return false;
+  if (path.startsWith('blog/')) {
+    const slug = path.slice('blog/'.length);
+    if (isLadderLevel(slug)) return false; // Old level URLs redirect (#1087).
+    const level = levelFromSlug(slug);
+    if (level && !content.level.has(level)) return false;
+  }
   return true;
 }
 
@@ -413,7 +416,8 @@ export function lastmodFor(pathname: string, { content, guides, changesDay, last
   if (path === 'blog/inclusive-finances') return content.inclusive ?? undefined;
   const rest = path.slice('blog/'.length);
   // A level page changes when a lesson in it is added or revised.
-  if (path.startsWith('blog/') && content.level.has(rest)) return content.level.get(rest);
+  const level = path.startsWith('blog/') && levelFromSlug(rest);
+  if (level) return content.level.get(level);
   if (path.startsWith('blog/') && path !== 'blog') return content.blog.get(rest);
   return fromGit(path);
 }

@@ -273,11 +273,11 @@ note records why this one won.
 | lesson | धडा | Plural धडे. |
 | learning path | शिकण्याचा मार्ग | |
 | level | पातळी | Contested (टप्पा, स्तर). |
-| Discovery | ओळख | |
-| Building | उभारणी | |
-| Psychology | मानसशास्त्र | |
-| Optimizing | सुधारणा | Contested (अनुकूलन is jargon; a phrase is too long for a level name). |
-| Mastery | प्रभुत्व | Contested (प्रावीण्य, निपुणता). |
+| Money basics | पैशांच्या मूलभूत गोष्टी | Learning path levels. |
+| Investing and goals | गुंतवणूक आणि ध्येये | |
+| Money psychology | पैशांचे मानसशास्त्र | |
+| Reviewing your plan | तुमच्या योजनेचा आढावा | |
+| Estate planning | वारसा नियोजन | |
 | Inclusive Finances | सर्वसमावेशक वित्त | Contested. |
 | topic (tag) | विषय | |
 | guide (Inclusive Finances) | मार्गदर्शिका | |

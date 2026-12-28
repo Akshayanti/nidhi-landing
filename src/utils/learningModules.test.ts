@@ -23,6 +23,9 @@ describe('the learning path', () => {
     assert.deepEqual(groups.map(g => g.id), ['snapshot', 'ownership']);
     assert.deepEqual(groups[1].rows.map(r => r.id), rows.slice(3).map(r => r.id));
     assert.deepEqual(groups[1].core.map(r => r.id), ['assets', 'debts']);
+    assert.deepEqual(groups.map(g => g.minutes), [9, 6]);
+    assert.deepEqual(groupModules(rows.map(({ minutes, ...row }) => ({ ...row, readingTime: minutes })))
+      .map(g => g.minutes), [9, 6]);
     assert.throws(() => groupModules([lesson('unknown')]), /Missing module start/);
   });
 

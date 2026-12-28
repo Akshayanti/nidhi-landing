@@ -5,7 +5,7 @@ import BaseLayout from './BaseLayout.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import type { CollectionEntry } from 'astro:content';
 import SubscribeSection from '../components/SubscribeSection.astro';
-import { LADDER_LEVELS } from '../utils/home/startingPoints';
+import { isLadderLevel, levelPath } from '../utils/learningLevels';
 import LocalRules from '../components/LocalRules.astro';
 import type { LocalRuleArea } from '../utils/localRules';
 import type { LayeredReadingTime } from '../utils/readingTime';
@@ -67,7 +67,7 @@ interface Props {
 const { title, seoTitle, description, tldr, pubDate, updatedDate, corrections = [], level, tags, readingTime, regulatoryNote, referentialReading, context, faq, relatedPosts = [], relatedTool, seriesPosition, takeaways = [], glossary = [], localRules = [], guides = [] } = Astro.props;
 // A lesson is English in every edition, so its chrome reads the English names.
 // Ladder levels only: an Inclusive Finances guide is not a step in a series.
-const levelLabel = (LADDER_LEVELS as readonly string[]).includes(level) ? dict(DEFAULT_LOCALE).learn.levels[level] : undefined;
+const levelLabel = isLadderLevel(level) ? dict(DEFAULT_LOCALE).learn.levels[level] : undefined;
 const { modules: m, learn } = dict(DEFAULT_LOCALE);
 const { module: unit, previous, next, host, optional } = context;
 const atEnd = unit && unit.position === unit.lessons.length;
@@ -230,7 +230,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
         <div class="post-meta">
           <LevelBadge level={level} />
           {seriesPosition && (
-            <a class="post-series" href={`/blog/${level}/`} data-attr="post-series-top">
+            <a class="post-series" href={levelPath(level)} data-attr="post-series-top">
               Lesson {seriesPosition.index} of {seriesPosition.total}
             </a>
           )}
@@ -265,7 +265,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
                 </li>
               ))}
             </ol>
-            <a href={`/blog/${level}/#module-${unit.id}`}>{m.browse}</a>
+            <a href={`${levelPath(level)}#module-${unit.id}`}>{m.browse}</a>
           </details>
         )}
         {host && <p class="post-next-place">{m.optional} · <a href={`/blog/${host.slug}/`}>{m.back} · {host.title}</a></p>}
@@ -621,7 +621,7 @@ const allSchemas = [blogPostingSchema, breadcrumbSchema, faqSchema].filter((sche
               </a>
             )}
             {host && <a href={`/blog/${host.slug}/`} aria-label={`${m.back}: ${host.title}`}>{m.back}</a>}
-            {unit && <a href={`/blog/${level}/#module-${unit.id}`} data-attr="post-series-bottom">{m.browse}</a>}
+            {unit && <a href={`${levelPath(level)}#module-${unit.id}`} data-attr="post-series-bottom">{m.browse}</a>}
           </div>
           <p class="post-next-place" data-mark-status role="status"></p>
         </nav>

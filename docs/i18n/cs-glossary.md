@@ -207,6 +207,7 @@ term already listed is not re-decided per page.
 | no prerequisite | bez předchozích znalostí | *Nejsou potřeba předchozí lekce* where the English is about lessons. |
 | qualified professional | kvalifikovaný odborník | Always. |
 | licensed (financial adviser) | s příslušným oprávněním | *Finanční poradce s příslušným oprávněním*, unless the English names one jurisdiction's licence. |
+| Past performance of any investment is not indicative of future results. | Minulá výkonnost investic není spolehlivým ukazatelem budoucích výsledků. | The footer and editorial policy share this wording. |
 | money scripts | finanční přesvědčení (money scripts) | English kept in brackets on first use. |
 | framing | rámování | *Rámování a ukotvení*. |
 | blended families | rodiny s dětmi z předchozích vztahů | |
@@ -223,11 +224,11 @@ term already listed is not re-decided per page.
 | lesson | lekce | 1 lekce, 2 lekce, 5 lekcí. |
 | learning path | vzdělávací cesta | |
 | level | úroveň | |
-| Discovery | Objevování | Level names. |
-| Building | Budování | |
-| Psychology | Psychologie | |
-| Optimizing | Optimalizace | |
-| Mastery | Mistrovství | |
+| Money basics | Základy financí | Learning path levels. |
+| Investing and goals | Investování a cíle | |
+| Money psychology | Psychologie peněz | |
+| Reviewing your plan | Revize vašeho plánu | |
+| Estate planning | Plánování pozůstalosti | |
 | Inclusive Finances | Inkluzivní finance | Never *inkluzivní* alone. |
 | topic (tag) | téma | |
 | guide (Inclusive Finances) | průvodce | 1 průvodce, 2 průvodci, 5 průvodců. |

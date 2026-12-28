@@ -69,7 +69,7 @@ describe('a known-failure entry', () => {
 describe('route families', () => {
   it('lessons are /blog/<slug>/, not the hubs, levels or tags', () => {
     assert.ok(FAMILIES.lessons('/blog/emergency-fund/'));
-    for (const p of ['/blog/', '/blog/discovery/', '/blog/tag/tax/', '/hi/blog/emergency-fund/', '/blog/glossary/']) assert.ok(!FAMILIES.lessons(p), p);
+    for (const p of ['/blog/', '/blog/discovery/', '/blog/money-basics/', '/blog/reviewing-your-plan/', '/blog/find/', '/blog/tag/tax/', '/hi/blog/emergency-fund/', '/blog/glossary/']) assert.ok(!FAMILIES.lessons(p), p);
   });
 
   it('How-to guides are /how-to/<slug>/, not the hub or a situation page', () => {

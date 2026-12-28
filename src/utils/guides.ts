@@ -28,6 +28,12 @@ export const FEATURED_GUIDES = [
 ] as const;
 export type GuideGroup = (typeof GUIDE_GROUPS)[number];
 
+/** Both directories keep the same section order and skip unpublished groups. */
+export function groupGuides<T>(items: readonly T[], groupOf: (item: T) => string | undefined) {
+  return GUIDE_GROUPS.map(id => ({ id, guides: items.filter(item => groupOf(item) === id) }))
+    .filter(group => group.guides.length > 0);
+}
+
 export type Guide = CollectionEntry<'guides'>;
 
 export function guidePath(slug: string): string {
@@ -65,12 +71,10 @@ export async function getGuides(): Promise<Guide[]> {
   assertGuideLists(guides);
   const live = guides.filter((g) => isDev || g.data.pubDate <= now);
   noticeLayers(live);
-  return guides
-    .filter((g) => isDev || g.data.pubDate <= now)
-    .sort((a, b) =>
-      GUIDE_GROUPS.indexOf(a.data.group) - GUIDE_GROUPS.indexOf(b.data.group)
-      || a.data.pubDate.getTime() - b.data.pubDate.getTime()
-      || a.data.title.localeCompare(b.data.title));
+  return live.sort((a, b) =>
+    GUIDE_GROUPS.indexOf(a.data.group) - GUIDE_GROUPS.indexOf(b.data.group)
+    || a.data.pubDate.getTime() - b.data.pubDate.getTime()
+    || a.data.title.localeCompare(b.data.title));
 }
 
 export function assertGuides(guides: Guide[], lessons: CollectionEntry<'blog'>[]): void {

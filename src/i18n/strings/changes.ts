@@ -81,6 +81,40 @@ export const CHANGE_DAYS: ChangeDay[] = [
         },
       },
       {
+        id: 'czech-investment-note',
+        lead: {
+          en: 'Investment note in Czech',
+          hi: 'चेक भाषा में निवेश पर टिप्पणी',
+          es: 'Nota sobre inversiones en checo',
+          cs: 'Upozornění k investicím',
+          mr: 'चेक भाषेतील गुंतवणुकीविषयीची टीप',
+        },
+        text: {
+          en: 'The Czech footer and editorial policy now use the same wording to explain that past performance is an unreliable guide to future results.',
+          hi: 'चेक भाषा में अब पन्ने के नीचे और संपादकीय नीति में एक ही तरह से लिखा है कि पिछले प्रदर्शन से भविष्य के नतीजों का भरोसेमंद अंदाज़ा नहीं लगाया जा सकता।',
+          es: 'El pie de página y la política editorial en checo usan ahora la misma frase para explicar que la rentabilidad pasada no es un indicador fiable de los resultados futuros.',
+          cs: 'V zápatí i v redakčních zásadách teď najdete stejnou větu o tom, že minulá výkonnost investic není spolehlivým ukazatelem budoucích výsledků.',
+          mr: 'चेक भाषेत आता पानाच्या तळाशी आणि संपादकीय धोरणात एकच वाक्य आहे. मागील कामगिरीवरून भविष्यातील निकालांचा भरवशाचा अंदाज बांधता येत नाही.',
+        },
+      },
+      {
+        id: 'learning-level-names',
+        lead: {
+          en: 'Learning path levels',
+          hi: 'सीखने के रास्ते के स्तर',
+          es: 'Niveles de la ruta de aprendizaje',
+          cs: 'Úrovně vzdělávací cesty',
+          mr: 'शिकण्याच्या मार्गावरील पातळ्या',
+        },
+        text: {
+          en: 'Each level now names its subject. Level 4, “Reviewing your plan”, no longer appears in red. The lessons are in the same order. The level pages have new addresses. Old links to them will work for at least a year.',
+          hi: 'हर स्तर के नाम से अब उसका विषय पता चलता है। चौथा स्तर “अपनी योजना की समीक्षा” अब लाल रंग में नहीं दिखता। पाठों का क्रम वही है। स्तरों के पन्नों के पते बदल गए हैं। उनके पुराने लिंक कम से कम एक साल तक काम करेंगे।',
+          es: 'El nombre de cada nivel indica ahora el tema. El nivel 4, «Revisión de tu plan», ya no aparece en rojo. Las lecciones siguen en el mismo orden. Las páginas de los niveles tienen nuevas direcciones. Los enlaces anteriores funcionarán durante al menos un año.',
+          cs: 'Název každé úrovně teď vystihuje její téma. Čtvrtá úroveň „Revize vašeho plánu“ už není červená. Pořadí lekcí se nezměnilo. Stránky jednotlivých úrovní mají nové adresy. Původní odkazy budou fungovat nejméně rok.',
+          mr: 'आता प्रत्येक पातळीच्या नावावरून तिचा विषय कळतो. “तुमच्या योजनेचा आढावा” ही चौथी पातळी आता लाल रंगात दिसत नाही. धड्यांचा क्रम तोच आहे. पातळ्यांच्या पानांचे पत्ते बदलले आहेत. त्यांचे जुने दुवे किमान वर्षभर चालतील.',
+        },
+      },
+      {
         id: 'how-to-guide-directory',
         lead: {
           en: 'How-to guides on the learning path',

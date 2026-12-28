@@ -18,7 +18,8 @@
 import BaseLayout from './BaseLayout.astro';
 import { LevelLessons, type PostData } from '../components/LearningPath';
 import LessonsInEnglish from '../components/LessonsInEnglish.astro';
-import { LADDER_LEVELS, toolList } from '../utils/home/startingPoints';
+import { LADDER_LEVELS, levelPath, levelStyle, type LadderLevel } from '../utils/learningLevels';
+import { toolList } from '../utils/home/startingPoints';
 import { getPathPosts } from '../utils/learnPosts';
 import { getCollection } from 'astro:content';
 import { guidesByMainLesson, guidePath } from '../utils/guides';
@@ -27,7 +28,7 @@ import { plural } from '../i18n/plural';
 import { DEFAULT_LOCALE, DATE_LOCALE, LOCALES, dict, format, localizedPath, type Locale } from '../i18n';
 
 interface Props {
-  level: (typeof LADDER_LEVELS)[number];
+  level: LadderLevel;
   locale?: Locale;
 }
 
@@ -39,7 +40,7 @@ const label = learn.levels[level] ?? learn.levelFallback;
 const index = LADDER_LEVELS.indexOf(level);
 
 const siteUrl = 'https://nidhi.today';
-const levelUrl = new URL(localizedPath(locale, `/blog/${level}/`), siteUrl).href;
+const levelUrl = new URL(localizedPath(locale, levelPath(level)), siteUrl).href;
 
 const posts = await getPathPosts();
 // Cards keep the English addresses `getPathPosts` set; the level's own links
@@ -49,9 +50,8 @@ const core = posts.filter((p) => p.level === level && p.pathLevel);
 const liveLevels = LADDER_LEVELS.filter((id) => posts.some((p) => p.level === id && p.pathLevel));
 // Neighbours by ladder position, so a level with nothing published yet still
 // points back to the published level before it, not round to the first one.
-const ladderIndex = LADDER_LEVELS.indexOf(level);
-const prev = [...liveLevels].reverse().find((id) => LADDER_LEVELS.indexOf(id) < ladderIndex);
-const next = liveLevels.find((id) => LADDER_LEVELS.indexOf(id) > ladderIndex);
+const prev = [...liveLevels].reverse().find((id) => LADDER_LEVELS.indexOf(id) < index);
+const next = liveLevels.find((id) => LADDER_LEVELS.indexOf(id) > index);
 
 // Only resources paired with a published lesson in this module.
 const guides = await guidesByMainLesson();
@@ -60,7 +60,7 @@ const toolTitles = new Map(toolList().map(({ href, key }) =>
   [href, strings.freeHub.tools[key === 'netWorth' ? 'multiCurrencyNetWorth' : key].title]));
 const m = strings.modules;
 const s = strings.blogIndex.island;
-const units = groupModules(levelPosts).map(({ id, rows, core }, i) => {
+const units = groupModules(levelPosts).map(({ id, rows, core, minutes }, i) => {
   const practice = new Map<string, { title: string; english: boolean }>();
   for (const lesson of core) {
     for (const g of guides.get(lesson.id) ?? []) {
@@ -78,7 +78,7 @@ const units = groupModules(levelPosts).map(({ id, rows, core }, i) => {
     ...m.topics[id],
     label: format(m.unit, { n: i + 1 }),
     count: `${core.length} ${plural(DATE_LOCALE[locale], core.length, s.lessonOne, s.lessonFew, s.lessonMany)}`,
-    minutes: core.reduce((sum, p) => sum + p.readingTime, 0),
+    minutes,
     posts: rows,
     practice: [...practice].map(([href, link]) => ({ href, ...link })),
   };
@@ -120,7 +120,7 @@ const itemListSchema = {
   jsonLd={core.length > 0 ? [breadcrumbSchema, itemListSchema] : [breadcrumbSchema]}
   robots={core.length === 0 ? 'noindex,follow' : undefined}
 >
-  <section class="level-page" style={`--lc: var(--level-${level}); --lct: var(--level-${level}-text)`}>
+  <section class="level-page" style={levelStyle(level)}>
     <div class="container level-page-container">
       <nav class="crumbs level-page-crumb" aria-label={strings.a11y.breadcrumb}>
         <a href={localizedPath(locale, '/blog/')} data-attr="level-page-crumb">{learn.crumb.learn}</a>
@@ -159,12 +159,12 @@ const itemListSchema = {
 
       <nav class="level-page-nav" aria-label={levelStrings.nav.label}>
         {prev ? (
-          <a href={localizedPath(locale, `/blog/${prev}/`)} data-attr="level-page-prev">
+          <a href={localizedPath(locale, levelPath(prev))} data-attr="level-page-prev">
             <span aria-hidden="true">←</span> {learn.levels[prev]}
           </a>
         ) : <a href={localizedPath(locale, '/blog/')} data-attr="level-page-all">{levelStrings.nav.allLevels}</a>}
         {next ? (
-          <a href={localizedPath(locale, `/blog/${next}/`)} data-attr="level-page-next">
+          <a href={localizedPath(locale, levelPath(next))} data-attr="level-page-next">
             {format(levelStrings.nav.next, { label: learn.levels[next] })} <span aria-hidden="true">→</span>
           </a>
         ) : <a href={localizedPath(locale, '/blog/inclusive-finances/')} data-attr="level-page-inclusive">{levelStrings.nav.inclusive} <span aria-hidden="true">→</span></a>}

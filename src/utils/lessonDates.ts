@@ -19,3 +19,8 @@ export function lastChanged(pubDate: Date, updatedDate?: Date | null): Date {
 export function modifiedAfterPublication(pubDate: Date, updatedDate?: Date | null): Date | undefined {
   return updatedDate && updatedDate.getTime() > pubDate.getTime() ? updatedDate : undefined;
 }
+
+/** The same week-long “New” label at build time and on a hydrated card. */
+export function isNewLesson(published: Date, now: number): boolean {
+  return now - published.getTime() < 7 * 24 * 60 * 60 * 1000;
+}

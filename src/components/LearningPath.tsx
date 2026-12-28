@@ -1,3 +1,6 @@
+import { isNewLesson } from '../utils/lessonDates.ts';
+import type { PathPost } from '../utils/learnPosts.ts';
+import { INCLUSIVE, levelAccent, levelInk, type LessonLevel } from '../utils/learningLevels.ts';
 import { useState, useEffect } from 'react';
 import { format } from '../i18n/format.ts';
 import type { Dict } from '../i18n/strings/types.ts';
@@ -24,51 +27,8 @@ import type { Dict } from '../i18n/strings/types.ts';
  */
 type Strings = Dict['learn']['island'];
 
-export interface PostData {
-  id: string;
-  title: string;
-  description: string;
-  pubDate: string;
-  level: 'discovery' | 'building' | 'psychology' | 'optimizing' | 'mastery' | 'inclusive-finances';
-  readingTime: number;
-  tags: string[];
-  /** What the lesson covers: its "In this lesson" phrases (utils/learnPosts.ts). */
-  covers?: string[];
-  /** Locale-aware link to the lesson, built by the page with localizedPath. */
-  href: string;
-  /** Ladder level whose section shows this post (see utils/companions.ts). */
-  pathLevel?: string;
-  /** Host post title, for Inclusive Finances companions. */
-  companionTitle?: string;
-  /** Published within the last week when the page was built (utils/learnPosts.ts). */
-  isNew?: boolean;
-}
+export type PostData = PathPost;
 
-/** How long a card carries the "New" label after publication. */
-const NEW_FOR_MS = 7 * 24 * 60 * 60 * 1000;
-
-/**
- * The level colours. CSS custom properties, not copy: the same six names in
- * every language, so they stay here rather than travelling through the
- * catalog. Defined in global.css, per theme, so a level stays legible in light
- * and dark mode.
- */
-const LEVEL_COLORS: Record<string, string> = {
-  discovery: 'var(--level-discovery)',
-  building: 'var(--level-building)',
-  psychology: 'var(--level-psychology)',
-  optimizing: 'var(--level-optimizing)',
-  mastery: 'var(--level-mastery)',
-  'inclusive-finances': 'var(--level-inclusive-finances)',
-};
-
-/** Each level's colour as text, 8:1 or more on every surface (#761); lines and rings keep LEVEL_COLORS. */
-const LEVEL_TEXT_COLORS: Record<string, string> = Object.fromEntries(
-  Object.keys(LEVEL_COLORS).map((level) => [level, `var(--level-${level}-text)`]),
-);
-
-/** Inclusive Finances is not a step of the ladder: its posts sit inside the levels. */
-const INCLUSIVE = 'inclusive-finances';
 /** Inclusive posts are optional follow-ups: shown on the path, never counted toward progress. */
 const isOptional = (p: PostData) => p.level === INCLUSIVE;
 
@@ -225,9 +185,9 @@ function PostNode({ post, isRead, isStartHere, canMark, saveFailed, started = fa
   // "New" lasts a week from publication. The first render takes the build's
   // answer, so it is the same HTML the server sent and hydration has nothing
   // to repair; the reader's clock decides once the card is mounted (#347).
-  const [fresh, setFresh] = useState(post.isNew ?? false);
+  const [fresh, setFresh] = useState(post.isNew);
   useEffect(() => {
-    setFresh(Date.now() - new Date(post.pubDate).getTime() < NEW_FOR_MS);
+    setFresh(isNewLesson(new Date(post.pubDate), Date.now()));
   }, [post.pubDate]);
   const isNew = !isRead && fresh;
   const isInclusive = post.level === INCLUSIVE;
@@ -333,8 +293,8 @@ export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardCo
           {...ctx}
           isRead={readPosts.has(post.id)}
           isStartHere={false}
-          levelColor={LEVEL_COLORS[post.level]}
-          levelText={LEVEL_TEXT_COLORS[post.level]}
+          levelColor={levelAccent(post.level)}
+          levelText={levelInk(post.level)}
           canMark={ready}
           saveFailed={failed === post.id}
           onToggleRead={toggleRead}
@@ -352,7 +312,7 @@ export function CollectionList({ posts, ...ctx }: { posts: PostData[] } & CardCo
  * and writes the same reading-progress key as everywhere else.
  */
 interface LevelProps extends CardContext {
-  level: string;
+  level: LessonLevel;
   units: {
     id: string;
     label: string;
@@ -369,7 +329,7 @@ interface LevelProps extends CardContext {
 export function LevelLessons({ level, units, moduleWords: m, ...ctx }: LevelProps) {
   const posts = units.flatMap(u => u.posts);
   const { readPosts, ready, failed, toggleRead, save } = useMarks();
-  const color = LEVEL_COLORS[level];
+  const color = levelAccent(level);
   const core = posts.filter((p) => p.level === level);
   const setLevelRead = (read: boolean) => save('level', core.map(p => p.id), read);
 
@@ -379,7 +339,7 @@ export function LevelLessons({ level, units, moduleWords: m, ...ctx }: LevelProp
   const steps = new Map(core.map((p, i) => [p.id, i + 1]));
 
   return (
-    <div className="lp-pathContainer lp-levelPage" style={{ '--level-color': color, '--level-text-color': LEVEL_TEXT_COLORS[level] } as React.CSSProperties}>
+    <div className="lp-pathContainer lp-levelPage" style={{ '--level-color': color, '--level-text-color': levelInk(level) } as React.CSSProperties}>
       <p className="learn-note">{m.skip}</p>
       <ol className="lp-outline">
         {units.map(unit => (
@@ -434,8 +394,8 @@ export function LevelLessons({ level, units, moduleWords: m, ...ctx }: LevelProp
                   isRead={readPosts.has(post.id)}
                   isStartHere={post.id === first?.id}
                   started={marked > 0}
-                  levelColor={isOptional(post) ? LEVEL_COLORS[INCLUSIVE] : color}
-                  levelText={LEVEL_TEXT_COLORS[post.level]}
+                  levelColor={isOptional(post) ? levelAccent(INCLUSIVE) : color}
+                  levelText={levelInk(post.level)}
                   canMark={ready}
                   saveFailed={failed === post.id}
                   onToggleRead={toggleRead}
@@ -461,7 +421,7 @@ export function LevelLessons({ level, units, moduleWords: m, ...ctx }: LevelProp
 
 export interface TopicGroup {
   /** A ladder level, or 'inclusive-finances' for the guides beside it. */
-  level: string;
+  level: LessonLevel;
   /** The level's name in the page's language. */
   label: string;
   /** Locale-aware link to that level's own page, built by the page. */
@@ -488,17 +448,17 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
   return (
     <div className="lp-pathContainer lp-levelPage lp-topicPage">
       {groups.map((group) => {
-        const color = LEVEL_COLORS[group.level];
+        const color = levelAccent(group.level);
         const inclusive = group.level === INCLUSIVE;
         return (
           <section
             key={group.level}
             className="lp-topicGroup"
             aria-labelledby={`topic-${group.level}`}
-            style={{ '--level-color': color, '--level-text-color': LEVEL_TEXT_COLORS[group.level] } as React.CSSProperties}
+            style={{ '--level-color': color, '--level-text-color': levelInk(group.level) } as React.CSSProperties}
           >
             <div className="lp-topicGroupHead">
-              <h2 id={`topic-${group.level}`} style={{ color: LEVEL_TEXT_COLORS[group.level] }}>{group.label}</h2>
+              <h2 id={`topic-${group.level}`} style={{ color: levelInk(group.level) }}>{group.label}</h2>
               <a href={group.href} data-attr={`topic-level-${group.level}`}>
                 {format(inclusive ? ctx.strings.allGuides : ctx.strings.allLessons, { level: group.label })} ({group.levelTotal})
               </a>
@@ -516,7 +476,7 @@ export function TopicLessons({ groups, ...ctx }: { groups: TopicGroup[] } & Card
                   started={started}
                   heading="h3"
                   levelColor={color}
-                  levelText={LEVEL_TEXT_COLORS[group.level]}
+                  levelText={levelInk(group.level)}
                   canMark={ready}
                   saveFailed={failed === post.id}
                   onToggleRead={toggleRead}

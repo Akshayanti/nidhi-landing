@@ -31,26 +31,17 @@
  *   read once and removed from the address; typing never writes to it.
  */
 import { groupModules } from '../utils/learningModules.ts';
-import { GUIDE_GROUPS } from '../utils/guides';
+import LearnDirectoryRow from './LearnDirectoryRow.astro';
+import { INCLUSIVE, isLadderLevel, levelStyle, type LadderLevel } from '../utils/learningLevels';
+import { groupGuides } from '../utils/guides';
 import { format } from '../i18n/format.ts';
 import { plural } from '../i18n/plural.ts';
 import { dict, localizedPath, type Locale } from '../i18n';
 import { jsonForScript } from '../utils/shared/jsonForScript.ts';
-import { GUIDES, INCLUSIVE, directoryGroups, type DirectoryGroup, type DirectoryGuide } from '../utils/learnDirectory.ts';
-
-export interface LearnLesson {
-  id: string;
-  title: string;
-  level: string;
-  readingTime: number;
-  /** What the lesson covers: its "In this lesson" phrases. The row shows the first. */
-  covers?: string[];
-  /** The lesson's one address, built by the page. */
-  href: string;
-}
+import { GUIDES, type DirectoryGroup, type DirectoryGuide } from '../utils/learnDirectory.ts';
 
 export interface LearnLevel {
-  id: string;
+  id: LadderLevel;
   label: string;
   summary: string;
   /** Published lessons in the level; 0 means none is out yet. */
@@ -65,7 +56,7 @@ interface Props {
   lang: string;
   levels: LearnLevel[];
   /** Every published lesson, ladder lessons in reading order first. */
-  lessons: LearnLesson[];
+  groups: DirectoryGroup[];
   /** Live How-to guides, listed and searched with the lessons. */
   guides: DirectoryGuide[];
   /** What search reads beyond a title, keyed by directory id. */
@@ -88,26 +79,21 @@ interface Props {
 }
 
 const {
-  locale, lang, levels, lessons, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
+  locale, lang, levels, groups, guides, searchText, howTo, collections, finderHref, inclusiveHref, topicsHref, glossaryHref,
 } = Astro.props;
 const { learn, blogIndex, modules: m, howTo: guideStrings } = dict(locale);
 const s = blogIndex.island;
 const dir = blogIndex.directory;
 
-const core = lessons.filter((l) => l.level !== INCLUSIVE);
+const core = groups.flatMap(group => group.rows).filter(row => row.seq !== undefined);
 const first = core[0] ?? null;
-const groups: DirectoryGroup[] = directoryGroups(levels.map((l) => l.id), lessons, guides);
 // The ladder in reading order, for the start card's early script (#779):
 // it shows the returning card only when the page's own script will, with the
 // next lesson's title already in it.
-const ladder: [string, string][] = groups
-  .flatMap((g) => g.rows)
-  .filter((r) => r.seq !== undefined)
-  .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0))
-  .map((r) => [r.id, r.title]);
+const ladder: [string, string][] = core.map(row => [row.id, row.title]);
 const groupById = new Map(groups.map((g) => [g.id, g]));
 const units = new Map(levels.map(({ id }) => [id, groupModules(groupById.get(id)?.rows ?? [])]));
-const firstUnit = first && units.get(first.level)?.[0];
+const firstUnit = first && isLadderLevel(first.level) && units.get(first.level)?.[0];
 const shortcuts = [
   { title: m.pay, href: guides.find(g => g.id === 'how-do-i-read-my-payslip')?.href },
   { title: m.budget, href: core.find(l => l.id === 'budgeting')?.href },
@@ -117,16 +103,11 @@ const shortcuts = [
 const inclusiveRows = groupById.get(INCLUSIVE)?.rows ?? [];
 const guideRows = groupById.get(GUIDES)?.rows ?? [];
 // getGuides supplies the same ordering within each section as /how-to/.
-const guideGroups = GUIDE_GROUPS.map(id => ({
-  id, rows: guideRows.filter(row => row.guideGroup === id),
-})).filter(group => group.rows.length);
+const guideGroups = groupGuides(guideRows, row => row.guideGroup);
 const foldCount = (id: string, n: number) => (id === GUIDES
   ? `${n} ${plural(lang, n, dir.guideOne, dir.guideFew, dir.guideMany)}`
   : `${n} ${plural(lang, n, s.lessonOne, s.lessonFew, s.lessonMany)}`);
 const foldPill = (id: string) => (id === GUIDES ? howTo.label : id === INCLUSIVE ? s.inclusivePill : learn.levels[id] ?? id);
-const foldColour = (id: string) => (id === GUIDES ? 'var(--color-teal-dark, var(--color-teal))' : `var(--level-${id})`);
-/** A level's colour as text: 8:1 or more on every surface (#761). */
-const foldText = (id: string) => (id === GUIDES ? 'var(--color-teal-text)' : `var(--level-${id}-text)`);
 
 // What the controllers need beyond the markup: words with a value to fill in.
 // Lesson titles and addresses are read from the rows.
@@ -167,7 +148,7 @@ const pageData = {
       <section id="learn-start" class="learn-card" aria-labelledby={first ? 'learn-start-h' : undefined}>
         {first && firstUnit && (
           <div class="learn-startText" data-start-state="new">
-            <p class="eyebrow eyebrow--muted learn-eyebrow">{format(m.unit, { n: 1 })} · {foldCount(first.level, firstUnit.core.length)} · {firstUnit.core.reduce((sum, r) => sum + (r.minutes ?? 0), 0)} {s.minRead}</p>
+            <p class="eyebrow eyebrow--muted learn-eyebrow">{format(m.unit, { n: 1 })} · {foldCount(first.level, firstUnit.core.length)} · {firstUnit.minutes} {s.minRead}</p>
             <h2 id="learn-start-h">{m.topics[firstUnit.id].question}</h2>
           </div>
         )}
@@ -271,7 +252,7 @@ const pageData = {
       <details class="learn-utility">
         <summary class="disclosure">{m.explore}</summary>
         <div class="learn-headLinks">
-          <a class="learn-topics" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
+          <a id="learn-finder-h" class="learn-topics" href={finderHref} data-attr="blog-lesson-finder">{s.finderLink}</a>
           <a class="learn-topics" href={topicsHref} data-attr="blog-index-browse-topics">{s.browseByTopic}</a>
           <a class="learn-topics" href={glossaryHref} data-attr="blog-index-glossary">{s.glossary}</a>
           <a class="learn-topics" href={localizedPath(locale, '/editorial-policy/#any-country')} data-attr="blog-index-any-country">{blogIndex.header.link}</a>
@@ -310,7 +291,7 @@ const pageData = {
                 data-fold={level.id}
                 data-level-card={level.id}
                 data-pill={foldPill(level.id)}
-                style={`--lc: ${foldColour(level.id)}; --lct: ${foldText(level.id)}`}
+                style={levelStyle(level.id)}
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num" aria-hidden="true">{i + 1}</span>
@@ -326,20 +307,13 @@ const pageData = {
                 {(units.get(level.id) ?? []).map((unit, index) => (
                   <details class="learn-unit" data-unit>
                     <summary class="disclosure">
-                      <span class="learn-unitMeta">{format(m.unit, { n: index + 1 })} · {foldCount(level.id, unit.core.length)} · {unit.core.reduce((sum, r) => sum + (r.minutes ?? 0), 0)} {s.minRead}</span>
+                      <span class="learn-unitMeta">{format(m.unit, { n: index + 1 })} · {foldCount(level.id, unit.core.length)} · {unit.minutes} {s.minRead}</span>
                       <strong>{m.topics[unit.id].question}</strong>
                       <span class="learn-note" data-unit-count hidden></span>
                     </summary>
                     <p class="learn-outcome">{m.topics[unit.id].outcome}</p>
                     <ol class="learn-dirList" role="list">
-                      {unit.rows.map((r) => (
-                        <li>
-                          <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-seq={r.seq} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
-                          {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                          <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
-                          {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
-                        </li>
-                      ))}
+                      {unit.rows.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
                     </ol>
                     <p class="learn-foldMore"><a href={unit.core[0].href} hreflang="en" data-unit-start>{learn.island.startHere}</a></p>
                   </details>
@@ -363,7 +337,7 @@ const pageData = {
                 class="learn-fold"
                 data-fold={INCLUSIVE}
                 data-pill={foldPill(INCLUSIVE)}
-                style={`--lc: ${foldColour(INCLUSIVE)}; --lct: ${foldText(INCLUSIVE)}`}
+                style={levelStyle(INCLUSIVE)}
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num learn-numRoute" aria-hidden="true">
@@ -379,14 +353,7 @@ const pageData = {
                   <span class="learn-levelCount">{foldCount(INCLUSIVE, inclusiveRows.length)}</span>
                 </summary>
                 <ul class="learn-dirList" role="list">
-                  {inclusiveRows.map((r) => (
-                    <li>
-                      <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span><span class="lp-srOnly" data-read-said hidden> ({s.srRead})</span></a>
-                      {r.minutes !== undefined && <span class="learn-muted">{r.minutes} {s.minRead}</span>}
-                      <span class="learn-readTick" data-read-tick aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
-                      {r.covers && <span class="learn-rowCovers" lang="en">{r.covers}</span>}
-                    </li>
-                  ))}
+                  {inclusiveRows.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
                 </ul>
                 <p class="learn-foldMore">
                   <a href={inclusiveHref} data-attr="blog-index-inclusive-hub">{format(learn.island.allGuides, { level: collections.inclusiveName })}&nbsp;<span aria-hidden="true">&rarr;</span></a>
@@ -401,7 +368,7 @@ const pageData = {
                 class="learn-fold"
                 data-fold={GUIDES}
                 data-pill={foldPill(GUIDES)}
-                style={`--lc: ${foldColour(GUIDES)}; --lct: ${foldText(GUIDES)}`}
+                style="--lc: var(--color-teal-dark, var(--color-teal)); --lct: var(--color-teal-text)"
               >
                 <summary class="learn-foldHead disclosure">
                   <span class="learn-num learn-numRoute" aria-hidden="true">
@@ -425,13 +392,7 @@ const pageData = {
                   <section class="learn-guideGroup" aria-labelledby={`guide-${group.id}`}>
                     <h4 id={`guide-${group.id}`}>{guideStrings.groups[group.id]}</h4>
                     <ul class="learn-dirList" role="list">
-                      {group.rows.map((r) => (
-                        <li>
-                          <a class="learn-dirLink" href={r.href} hreflang="en" data-row={r.id} data-level={r.level} data-minutes={r.minutes}><span lang="en">{r.title}</span></a>
-                          <span class="learn-muted">{format(guideStrings.readTime, { n: r.minutes })}</span>
-                          <span class="learn-rowCovers" lang="en">{r.covers}</span>
-                        </li>
-                      ))}
+                      {group.guides.map(row => <LearnDirectoryRow row={row} locale={locale} />)}
                     </ul>
                   </section>
                 ))}
@@ -501,7 +462,7 @@ const pageData = {
       level: link.dataset.level ?? '',
       // The title alone, in its own English span: the hidden "(read)" after it
       // is for screen readers, in the page's language.
-      title: (link.firstChild?.textContent ?? '').trim(),
+      title: (link.firstElementChild?.textContent ?? '').trim(),
       href: link.getAttribute('href') ?? '',
       minutes: Number(link.dataset.minutes ?? 0),
       seq: link.dataset.seq === undefined ? -1 : Number(link.dataset.seq),

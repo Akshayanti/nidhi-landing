@@ -1,0 +1,29 @@
+---
+import { dict, format, type Locale } from '../i18n';
+import { GUIDES, type DirectoryRow } from '../utils/learnDirectory';
+
+interface Props {
+  row: DirectoryRow;
+  locale: Locale;
+}
+
+const { row, locale } = Astro.props;
+const { blogIndex: { island }, howTo } = dict(locale);
+const guide = row.level === GUIDES;
+const duration = guide ? format(howTo.readTime, { n: row.minutes }) : `${row.minutes} ${island.minRead}`;
+---
+
+<li>
+  {/* Search reads the first span as the title. Only lessons can be marked read. */}
+  <a class="learn-dirLink" href={row.href} hreflang="en" data-row={row.id}
+    data-level={row.level} data-seq={row.seq} data-minutes={row.minutes}>
+    <span lang="en">{row.title}</span>{!guide && <span class="lp-srOnly" data-read-said hidden> ({island.srRead})</span>}
+  </a>
+  <span class="learn-muted">{duration}</span>
+  {!guide && (
+    <span class="learn-readTick" data-read-tick aria-hidden="true" hidden>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+    </span>
+  )}
+  {row.covers && <span class="learn-rowCovers" lang="en">{row.covers}</span>}
+</li>

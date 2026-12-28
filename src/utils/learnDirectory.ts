@@ -12,7 +12,8 @@
  * Pure: the page passes in what it read from the content collections.
  */
 
-export const INCLUSIVE = 'inclusive-finances';
+import { INCLUSIVE } from './learningLevels.ts';
+
 export const GUIDES = 'how-to';
 /** A guide's id in the directory and in search, kept apart from lesson slugs. */
 export const guideId = (slug: string) => `guide:${slug}`;

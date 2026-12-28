@@ -5,10 +5,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const {
   FEATURED_GUIDES, GUIDE_MAX_MINUTES,
-  assertGuideLists, assertGuides, guidePath, guideReadingMinutes, guideText, situationPath,
+  assertGuideLists, assertGuides, groupGuides, guidePath, guideReadingMinutes, guideText, situationPath,
 } = await import('./guides.ts');
 type Guides = Parameters<typeof assertGuides>[0];
 type Lessons = Parameters<typeof assertGuides>[1];
+
+it('keeps the How-to section order, skips empty sections and preserves each section’s guide order', () => {
+  const items = ['safe', 'stock', 'month', 'safe'].map((group, i) => ({ group, i }));
+  assert.deepEqual(groupGuides(items, item => item.group).map(g => [g.id, g.guides.map(item => item.i)]),
+    [['month', [2]], ['stock', [1]], ['safe', [0, 3]]]);
+});
 
 const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
 
