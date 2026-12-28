@@ -1622,6 +1622,15 @@
    keep one row and the words get the whole width, or a title broke inside its
    words ("Wh / at"). In em, so it follows the reader's text size (#1017). */
 @media (width < 640px) and (max-width: 15em) {
+  /* At large text sizes the badge can take half the row. Give the
+     summary and count their own lines so whole syllables still fit. */
+  .learn-foldHead,
+  .learn-level {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .lp-levelPage .lp-nodeCard {
     grid-template-areas:
       'badge badge badge'
