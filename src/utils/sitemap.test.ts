@@ -14,6 +14,7 @@ import {
   STATIC_PAGE_SOURCE,
   contentMapsFrom,
   guideMapsFrom,
+  gitLastmod,
   laterOf,
   lastmodFor,
   newestChangeDay,
@@ -40,7 +41,7 @@ const LESSONS = [
   lesson({ slug: 'emergency-fund', pubDate: "'2026-02-01'", updatedDate: '2026-03-05', level: 'discovery', tags: '[saving]' }, 'glossary:\n  - term: x\n'),
   // Edited while still scheduled: the edit is older than publication.
   lesson({ slug: 'index-funds', pubDate: '2026-04-01', updatedDate: '2026-03-01', level: 'building', tags: '["investing"]' }),
-  lesson({ slug: 'inclusive-1', pubDate: '2026-05-01', level: 'inclusive-finances' }),
+  lesson({ slug: 'inclusive-1', pubDate: '2026-05-01', level: 'inclusive-finances', companionOf: 'index-funds' }),
   // Scheduled: not live on NOW, so it moves no date.
   lesson({ slug: 'future', pubDate: '2026-12-25', level: 'mastery', tags: '[saving]' }, 'glossary:\n  - term: y\n'),
   lesson({ pubDate: '2026-01-01' }),
@@ -209,10 +210,48 @@ describe('lastmodFor', () => {
   it('dates lessons, level pages, hubs and the tag hub from the lessons', () => {
     assert.equal(lastmodFor('/blog/emergency-fund/', inputs), '2026-03-05T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/money-basics/', inputs), '2026-03-05T00:00:00.000Z');
-    assert.equal(lastmodFor('/hi/blog/investing-and-goals/', inputs), '2026-04-01T00:00:00.000Z');
+    assert.equal(lastmodFor('/hi/blog/investing-and-goals/', inputs), '2026-05-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/inclusive-finances/', inputs), '2026-05-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/tag/', inputs), '2026-04-01T00:00:00.000Z');
     assert.equal(lastmodFor('/blog/no-such-lesson/', inputs), undefined);
+  });
+
+  it('dates learning directories by their own sources or live content across editions', () => {
+    const dated = { ...inputs, lastmodOf: () => '2026-01-01' };
+    for (const locale of LOCALES) {
+      const prefix = locale === 'en' ? '' : '/' + locale;
+      for (const path of ['blog', 'blog/money-basics', 'blog/inclusive-finances', 'how-to']) {
+        const sources = staticPageSources(locale, path)!;
+        assert.ok(sources.includes(`src/i18n/strings/${locale}.ts`));
+        assert.equal(lastmodFor(`${prefix}/${path}/`, { ...dated, lastmodOf: () => '2026-11-01' }), '2026-11-01');
+      }
+      assert.equal(lastmodFor(`${prefix}/blog/`, dated), '2026-09-01T00:00:00.000Z');
+      assert.equal(lastmodFor(`${prefix}/blog/`, { ...dated, guides: guideMapsFrom([], NOW) }), '2026-05-01T00:00:00.000Z');
+      assert.equal(lastmodFor(`${prefix}/blog/estate-planning/`, dated), undefined);
+    }
+    assert.ok(staticPageSources('en', 'blog/money-basics')!.includes('src/i18n/strings/modules.ts'));
+    assert.equal(staticPageSources('en', 'blog/discovery'), null);
+  });
+
+  it('includes only placed companions and live practice guides for the matching core lesson', () => {
+    const dated = { ...inputs, lastmodOf: () => null, guides: guideMapsFrom([
+      lesson({ slug: 'practice', pubDate: '2026-06-02', lastChecked: '2026-06-01', lessons: '["budgeting", "index-funds"]' }),
+      lesson({ slug: 'older', pubDate: '2026-02-01', lessons: '[budgeting]' }),
+      lesson({ slug: 'later', pubDate: '2027-01-01', lessons: '[budgeting]' }),
+      lesson({ slug: 'extra', pubDate: '2026-09-01', lessons: '[inclusive-1]' }),
+    ], NOW) };
+    assert.equal(lastmodFor('/blog/money-basics/', dated), '2026-06-02T00:00:00.000Z');
+    assert.equal(lastmodFor('/blog/investing-and-goals/', dated), '2026-05-01T00:00:00.000Z');
+    assert.equal(lastmodFor('/blog/budgeting/', dated), '2026-01-10T00:00:00.000Z');
+    const hidden = contentMapsFrom([...LESSONS,
+      lesson({ slug: 'optional', pubDate: '2026-11-01', level: 'inclusive-finances', companionOf: 'future' }),
+    ], NOW);
+    assert.deepEqual(hidden.level, content.level);
+  });
+
+  it('does not attribute all sources to a shallow checkout boundary', () => {
+    assert.equal(gitLastmod(['page'], args => args[0] === 'rev-parse' ? 'true' : '2026-12-01'), null);
+    assert.equal(gitLastmod(['page'], args => args[0] === 'rev-parse' ? 'false' : '2026-10-25'), '2026-10-25');
   });
 
   it('dates the tag hub by its sources when no lesson has a tag', () => {
@@ -256,7 +295,6 @@ describe('lastmodFor', () => {
 
   it('dates a static page by its sources and that edition\'s catalog', () => {
     assert.equal(lastmodFor('/hi/free/loan-comparison/', inputs), `git:${[...STATIC_PAGE_SOURCE['free/loan-comparison'], 'src/i18n/strings/hi.ts'].join(',')}`);
-    assert.equal(lastmodFor('/blog/', inputs), 'git:src/layouts/BlogIndex.astro,src/i18n/strings/en.ts,src/i18n/strings/learn.ts');
     assert.equal(lastmodFor('/no-sources-listed/', inputs), undefined);
     assert.equal(lastmodFor('/about/', { ...inputs, lastmodOf: () => null }), undefined);
   });
