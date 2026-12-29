@@ -96,21 +96,20 @@ describe('the short links in astro.config.mjs', () => {
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/`, code, 'home_link'))),
     ...Object.keys(platforms).map((code) => social('/blog/', code, 'blog_link')),
     social('/how-to/', 'ig', 'howto_link'),
-    ['/ghar/', '/?utm_source=whatsapp&utm_medium=social&utm_campaign=family_referral&utm_content=status'],
-    ['/hi/ghar/', '/hi/?utm_source=whatsapp&utm_medium=social&utm_campaign=family_referral&utm_content=status'],
+    ...['', '/hi', '/cs'].map((l) => [`${l}/ghar/`, `${l}/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status`]),
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/beta/`, code, 'beta_link'))),
     ['/improv/', '/?utm_source=poster&utm_medium=print&utm_campaign=improv_shows&utm_content=typed'],
     ['/cs/plakat/', '/cs/free/?utm_source=poster&utm_medium=print&utm_campaign=plakat&utm_content=typed'],
     ['/yoga/', '/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed'],
   ];
 
-  it('keep all 61 addresses and their intended destinations', () => {
+  it('keep all 62 addresses and their intended destinations', () => {
     const sort = (list) => [...list].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    assert.equal(entries.length, 61);
+    assert.equal(entries.length, 62);
     assert.deepEqual(sort(entries), sort(expected));
   });
 
-  it('47 of them are social links, which get the richer page', () => {
-    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 47);
+  it('48 of them are social links, which get the richer page', () => {
+    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 48);
   });
 });

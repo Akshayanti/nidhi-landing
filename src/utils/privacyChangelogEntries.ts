@@ -29,9 +29,9 @@ export const writtenChangelog: ChangelogEntry[] = [
     date: 'Dec 29, 2026',
     iso: '2026-12-29',
     material: true,
-    summary: 'Two short links for WhatsApp open the English and Hindi homepages with tags that let me count visits from the family referral campaign.',
+    summary: 'Three short links for WhatsApp open the English, Hindi and Czech homepages with tags that let me count visits from the New Year 2027 campaign.',
     details: [
-      'The short link /ghar/ opens the English homepage and /hi/ghar/ opens the Hindi homepage. Both add the same four tags, utm_source=whatsapp, utm_medium=social, utm_campaign=family_referral and utm_content=status. The tags contain no information about who shared the link. The redirect pages run no analytics. Each homepage includes the tags in its usual pageview. This adds no event, browser storage or third-party request.',
+      'The short links /ghar/, /hi/ghar/ and /cs/ghar/ open the English, Hindi and Czech homepages respectively. All three add the same four tags, utm_source=whatsapp, utm_medium=social, utm_campaign=nye2027 and utm_content=status. The tags contain no information about who shared the link. The redirect pages run no analytics. Each homepage includes the tags in its usual pageview. This adds no event, browser storage or third-party request.',
       'The old poster link /hi/parivar/ no longer works.',
     ],
   },
