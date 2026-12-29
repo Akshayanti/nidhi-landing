@@ -26,6 +26,16 @@ import { assertOneEntryPerDate, type ChangelogEntry } from './privacyChangelog.t
 // One entry per date (CLAUDE.md). Add a day's changes to its existing entry.
 export const writtenChangelog: ChangelogEntry[] = [
   {
+    date: 'Dec 29, 2026',
+    iso: '2026-12-29',
+    material: true,
+    summary: 'Three short links for WhatsApp open the English, Hindi and Czech homepages with tags that let me count visits from the New Year 2027 campaign.',
+    details: [
+      'The short links /ghar/, /hi/ghar/ and /cs/ghar/ open the English, Hindi and Czech homepages respectively. All three add the same four tags, utm_source=whatsapp, utm_medium=social, utm_campaign=nye2027 and utm_content=status. The tags contain no information about who shared the link. The redirect pages run no analytics. Each homepage includes the tags in its usual pageview. This adds no event, browser storage or third-party request.',
+      'The old poster link /hi/parivar/ no longer works.',
+    ],
+  },
+  {
     date: 'Dec 28, 2026',
     iso: '2026-12-28',
     material: true,
