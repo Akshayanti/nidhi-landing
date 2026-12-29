@@ -22,7 +22,7 @@
 
 const escapeAttr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** A short link for a social profile, as opposed to a renamed page or a code printed on a poster. */
+/** Social profiles and shared statuses get the destination's link preview. */
 export function isSocialShortLink(destination) {
   return new URL(destination, 'https://nidhi.today').searchParams.get('utm_medium') === 'social';
 }

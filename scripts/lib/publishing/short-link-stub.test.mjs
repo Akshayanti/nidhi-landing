@@ -22,7 +22,7 @@ const PAGE = [
 ].join('');
 
 describe('isSocialShortLink', () => {
-  it('is a bio link, not a renamed page or a poster code', () => {
+  it('recognises social links but excludes renamed pages and poster codes', () => {
     assert.ok(isSocialShortLink(DESTINATION));
     assert.ok(!isSocialShortLink('/free/multi-currency-net-worth/'));
     assert.ok(!isSocialShortLink('/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed'));
@@ -96,6 +96,7 @@ describe('the short links in astro.config.mjs', () => {
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/`, code, 'home_link'))),
     ...Object.keys(platforms).map((code) => social('/blog/', code, 'blog_link')),
     social('/how-to/', 'ig', 'howto_link'),
+    ['/hi/ghar/', '/hi/?utm_source=whatsapp&utm_medium=social&utm_campaign=family_referral&utm_content=status'],
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/beta/`, code, 'beta_link'))),
     ['/improv/', '/?utm_source=poster&utm_medium=print&utm_campaign=improv_shows&utm_content=typed'],
     ['/cs/plakat/', '/cs/free/?utm_source=poster&utm_medium=print&utm_campaign=plakat&utm_content=typed'],
@@ -103,13 +104,13 @@ describe('the short links in astro.config.mjs', () => {
     ['/yoga/', '/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed'],
   ];
 
-  it('keep all 60 addresses and their intended destinations', () => {
+  it('keep all 61 addresses and their intended destinations', () => {
     const sort = (list) => [...list].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    assert.equal(entries.length, 60);
+    assert.equal(entries.length, 61);
     assert.deepEqual(sort(entries), sort(expected));
   });
 
-  it('45 of them are social links, which get the richer page', () => {
-    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 45);
+  it('46 of them are social links, which get the richer page', () => {
+    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 46);
   });
 });

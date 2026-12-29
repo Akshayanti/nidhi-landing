@@ -61,6 +61,28 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-29',
+    items: [
+      {
+        id: 'whatsapp-family-link',
+        lead: {
+          en: 'A short link for WhatsApp',
+          hi: 'WhatsApp के लिए छोटा लिंक',
+          es: 'Un enlace corto para WhatsApp',
+          cs: 'Krátký odkaz pro WhatsApp',
+          mr: 'WhatsApp साठी छोटी लिंक',
+        },
+        text: {
+          en: 'nidhi.today/hi/ghar/ opens the Hindi homepage. I can count visits through this link. Its tags don’t tell me who shared it.',
+          hi: 'nidhi.today/hi/ghar/ से हिन्दी का होमपेज खुलता है। मुझे पता चलता है कि इस लिंक से कितनी बार पेज खुला। इसके टैग से यह पता नहीं चलता कि लिंक किसने शेयर किया।',
+          es: 'nidhi.today/hi/ghar/ abre la página de inicio en hindi. Puedo contar las visitas que llegan por este enlace. Sus etiquetas no me dicen quién lo compartió.',
+          cs: 'Odkaz nidhi.today/hi/ghar/ vede na úvodní stránku v hindštině. Vidím, kolik návštěv přes něj přišlo. Z parametrů odkazu nepoznám, kdo ho sdílel.',
+          mr: 'nidhi.today/hi/ghar/ या लिंकवरून हिंदीतलं मुख्यपृष्ठ उघडतं. या लिंकवरून पान किती वेळा उघडलं ते मला कळतं. लिंक कुणी शेअर केली हे तिच्या टॅगवरून कळत नाही.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-28',
     items: [
       {

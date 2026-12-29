@@ -128,6 +128,9 @@ const REDIRECTS = {
   '/mr/tg/': '/mr/?utm_source=telegram&utm_medium=social&utm_campaign=bio&utm_content=home_link',
   '/mr/wa/': '/mr/?utm_source=whatsapp&utm_medium=social&utm_campaign=bio&utm_content=home_link',
   '/mr/dsc/': '/mr/?utm_source=discord&utm_medium=social&utm_campaign=bio&utm_content=home_link',
+  // One shared address for Hindi WhatsApp Status images, separate from the
+  // profile link (/hi/wa/) and the printed family poster (/hi/parivar/).
+  '/hi/ghar/': '/hi/?utm_source=whatsapp&utm_medium=social&utm_campaign=family_referral&utm_content=status',
   // Short codes printed on posters, for people who type the
   // address instead of scanning. Each leads to its poster's page (the QR
   // codes carry the full tagged address and need no redirect), with the
