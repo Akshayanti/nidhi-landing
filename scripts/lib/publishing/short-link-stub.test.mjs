@@ -87,6 +87,13 @@ describe('the short links in astro.config.mjs', () => {
   const entries = [...block.matchAll(/^\s*'([^']+)':\s*'([^']+)',$/gm)].map((m) => [m[1], m[2]]);
   const locales = ['', '/hi', '/es', '/cs', '/mr'];
   const platforms = { ig: 'instagram', tg: 'telegram', wa: 'whatsapp', dsc: 'discord' };
+  const calculators = {
+    infl: 'inflation-calculator',
+    loan: 'loan-comparison',
+    worth: 'multi-currency-net-worth',
+    invest: 'invest-or-pay-off',
+    monte: 'monte-carlo-simulator',
+  };
   const social = (path, code, content) =>
     [`${path}${code}/`, `${path}?utm_source=${platforms[code]}&utm_medium=social&utm_campaign=bio&utm_content=${content}`];
   const expected = [
@@ -97,19 +104,21 @@ describe('the short links in astro.config.mjs', () => {
     ...Object.keys(platforms).map((code) => social('/blog/', code, 'blog_link')),
     social('/how-to/', 'ig', 'howto_link'),
     ...['', '/hi', '/cs'].map((l) => [`${l}/ghar/`, `${l}/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status`]),
+    ...['', 'hi', 'cs'].flatMap((l) => Object.entries(calculators).map(([word, page]) =>
+      [`/${word}-nye${l && `-${l}`}/`, `${l && `/${l}`}/free/${page}/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status`])),
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/beta/`, code, 'beta_link'))),
     ['/improv/', '/?utm_source=poster&utm_medium=print&utm_campaign=improv_shows&utm_content=typed'],
     ['/cs/plakat/', '/cs/free/?utm_source=poster&utm_medium=print&utm_campaign=plakat&utm_content=typed'],
     ['/yoga/', '/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed'],
   ];
 
-  it('keep all 62 addresses and their intended destinations', () => {
+  it('keep all 77 addresses and their intended destinations', () => {
     const sort = (list) => [...list].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    assert.equal(entries.length, 62);
+    assert.equal(entries.length, 77);
     assert.deepEqual(sort(entries), sort(expected));
   });
 
-  it('48 of them are social links, which get the richer page', () => {
-    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 48);
+  it('63 of them are social links, which get the richer page', () => {
+    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 63);
   });
 });
