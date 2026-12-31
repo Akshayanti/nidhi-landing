@@ -61,6 +61,28 @@ export interface ChangeDay {
 
 export const CHANGE_DAYS: ChangeDay[] = [
   {
+    date: '2026-12-31',
+    items: [
+      {
+        id: 'whatsapp-calculator-links',
+        lead: {
+          en: 'Short links for each calculator',
+          hi: 'हर कैलकुलेटर का छोटा लिंक',
+          es: 'Un enlace corto para cada calculadora',
+          cs: 'Krátký odkaz pro každou kalkulačku',
+          mr: 'प्रत्येक कॅल्क्युलेटरसाठी छोटी लिंक',
+        },
+        text: {
+          en: 'Each of the five calculators now has its own short link for WhatsApp, in English, Hindi and Czech. For example, nidhi.today/infl-nye/ opens the inflation calculator in English and nidhi.today/infl-nye-hi/ opens it in Hindi. The short links to the homepage still work. I can count visits through these links. Their tags don’t tell me who shared them.',
+          hi: 'अब WhatsApp के लिए पाँचों कैलकुलेटर के अपने-अपने छोटे लिंक हैं, अंग्रेज़ी, हिन्दी और चेक में। जैसे, nidhi.today/infl-nye/ से महँगाई कैलकुलेटर अंग्रेज़ी में खुलता है और nidhi.today/infl-nye-hi/ से हिन्दी में। होमपेज के छोटे लिंक पहले की तरह काम करते हैं। मुझे पता चलता है कि इन लिंक से कितनी बार पेज खुला। इनके टैग से यह पता नहीं चलता कि लिंक किसने शेयर किया।',
+          es: 'Cada una de las cinco calculadoras tiene ahora su propio enlace corto para WhatsApp, en inglés, hindi y checo. Por ejemplo, nidhi.today/infl-nye/ abre la calculadora de inflación en inglés y nidhi.today/infl-nye-hi/ la abre en hindi. Los enlaces cortos a la página de inicio siguen funcionando. Puedo contar las visitas que llegan por estos enlaces. Sus etiquetas no me dicen quién los compartió.',
+          cs: 'Každá z pěti kalkulaček má teď vlastní krátký odkaz pro WhatsApp, a to v angličtině, hindštině a češtině. Například nidhi.today/infl-nye/ otevře inflační kalkulačku v angličtině a nidhi.today/infl-nye-cs/ v češtině. Krátké odkazy na úvodní stránku fungují dál. Vidím, kolik návštěv přes tyto odkazy přišlo. Z parametrů odkazů nepoznám, kdo je sdílel.',
+          mr: 'पाचही कॅल्क्युलेटरच्या इंग्रजी, हिंदी आणि चेक आवृत्त्यांसाठी आता WhatsApp वर शेअर करता येतील अशा स्वतंत्र छोट्या लिंक आहेत. उदाहरणार्थ, nidhi.today/infl-nye/ वरून महागाई कॅल्क्युलेटर इंग्रजीत उघडतो आणि nidhi.today/infl-nye-hi/ वरून हिंदीत. मुख्यपृष्ठाच्या छोट्या लिंक पूर्वीसारख्याच चालतात. या लिंकवरून पान किती वेळा उघडलं ते मला कळतं. लिंक कुणी शेअर केली हे टॅगवरून कळत नाही.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-29',
     items: [
       {

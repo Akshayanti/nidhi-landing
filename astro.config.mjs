@@ -128,20 +128,24 @@ const REDIRECTS = {
   '/mr/tg/': '/mr/?utm_source=telegram&utm_medium=social&utm_campaign=bio&utm_content=home_link',
   '/mr/wa/': '/mr/?utm_source=whatsapp&utm_medium=social&utm_campaign=bio&utm_content=home_link',
   '/mr/dsc/': '/mr/?utm_source=discord&utm_medium=social&utm_campaign=bio&utm_content=home_link',
-  // WhatsApp Status images share a campaign across languages, separate
-  // from the WhatsApp profile links.
-  '/ghar/': '/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
-  '/hi/ghar/': '/hi/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
-  '/cs/ghar/': '/cs/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
-  // Short codes printed on posters, for people who type the
-  // address instead of scanning. Each leads to its poster's page (the QR
-  // codes carry the full tagged address and need no redirect), with the
-  // improv typed code going to the home page top and its QR code to #signup,
-  // and utm_content=typed against the QR codes' utm_content=qr. The codes and
-  // campaign names stay neutral: no venue or shop is named in an address.
-  '/improv/': '/?utm_source=poster&utm_medium=print&utm_campaign=improv_shows&utm_content=typed',
-  '/cs/plakat/': '/cs/free/?utm_source=poster&utm_medium=print&utm_campaign=plakat&utm_content=typed',
-  '/yoga/': '/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed',
+  // One per calculator, printed on that calculator's image. The tags are the
+  // same: the page a visit lands on tells the calculator and the language apart.
+  // The language goes at the end here (owner, Dec 31, 2026), not in front.
+  '/infl-nye/': '/free/inflation-calculator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/loan-nye/': '/free/loan-comparison/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/worth-nye/': '/free/multi-currency-net-worth/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/invest-nye/': '/free/invest-or-pay-off/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/monte-nye/': '/free/monte-carlo-simulator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/infl-nye-hi/': '/hi/free/inflation-calculator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/loan-nye-hi/': '/hi/free/loan-comparison/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/worth-nye-hi/': '/hi/free/multi-currency-net-worth/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/invest-nye-hi/': '/hi/free/invest-or-pay-off/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/monte-nye-hi/': '/hi/free/monte-carlo-simulator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/infl-nye-cs/': '/cs/free/inflation-calculator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/loan-nye-cs/': '/cs/free/loan-comparison/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/worth-nye-cs/': '/cs/free/multi-currency-net-worth/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/invest-nye-cs/': '/cs/free/invest-or-pay-off/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
+  '/monte-nye-cs/': '/cs/free/monte-carlo-simulator/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status',
 };
 
 /**

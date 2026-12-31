@@ -3,3 +3,12 @@ model = "gpt-6.3-astra"
 
 # AGENTS.md points at the full project directives, already over 32 KiB.
 project_doc_max_bytes = 98304
+
+# OAuth credentials stay in Codex. Select only project 297477 when authorizing.
+[mcp_servers.posthog]
+url = "https://mcp.posthog.com/mcp?project_id=297477&readonly=true"
+scopes = [
+  "openid", "profile", "email", "introspection",
+  "group.organization:read", "group.product_analytics:read",
+  "group.web_analytics:read", "group.data_model:read",
+]
