@@ -103,22 +103,18 @@ describe('the short links in astro.config.mjs', () => {
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/`, code, 'home_link'))),
     ...Object.keys(platforms).map((code) => social('/blog/', code, 'blog_link')),
     social('/how-to/', 'ig', 'howto_link'),
-    ...['', '/hi', '/cs'].map((l) => [`${l}/ghar/`, `${l}/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status`]),
     ...['', 'hi', 'cs'].flatMap((l) => Object.entries(calculators).map(([word, page]) =>
       [`/${word}-nye${l && `-${l}`}/`, `${l && `/${l}`}/free/${page}/?utm_source=whatsapp&utm_medium=social&utm_campaign=nye2027&utm_content=status`])),
     ...locales.flatMap((l) => Object.keys(platforms).map((code) => social(`${l}/beta/`, code, 'beta_link'))),
-    ['/improv/', '/?utm_source=poster&utm_medium=print&utm_campaign=improv_shows&utm_content=typed'],
-    ['/cs/plakat/', '/cs/free/?utm_source=poster&utm_medium=print&utm_campaign=plakat&utm_content=typed'],
-    ['/yoga/', '/free/?utm_source=poster&utm_medium=print&utm_campaign=yoga&utm_content=typed'],
   ];
 
-  it('keep all 77 addresses and their intended destinations', () => {
+  it('keep all 71 addresses and their intended destinations', () => {
     const sort = (list) => [...list].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    assert.equal(entries.length, 77);
+    assert.equal(entries.length, 71);
     assert.deepEqual(sort(entries), sort(expected));
   });
 
-  it('63 of them are social links, which get the richer page', () => {
-    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 63);
+  it('60 of them are social links, which get the richer page', () => {
+    assert.equal(entries.filter(([, to]) => isSocialShortLink(to)).length, 60);
   });
 });
