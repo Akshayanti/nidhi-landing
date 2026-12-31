@@ -29,10 +29,11 @@ export const writtenChangelog: ChangelogEntry[] = [
     date: 'Dec 31, 2026',
     iso: '2026-12-31',
     material: true,
-    summary: 'Fifteen short links for WhatsApp open the five calculators in English, Hindi and Czech, with the same New Year 2027 campaign tags as the homepage links.',
+    summary: 'Fifteen short links for WhatsApp open the five calculators in English, Hindi and Czech, with the same New Year 2027 campaign tags as the homepage links. The three homepage links from Dec 29 and three links printed on posters no longer work.',
     details: [
       'The short links /infl-nye/, /loan-nye/, /worth-nye/, /invest-nye/ and /monte-nye/ open the inflation calculator, the loan comparison, the net worth calculator, invest or pay off and the Monte Carlo simulator in English. The same addresses with -hi or -cs at the end, such as /infl-nye-hi/ and /infl-nye-cs/, open them in Hindi and Czech.',
       'All fifteen add the same four tags as /ghar/, utm_source=whatsapp, utm_medium=social, utm_campaign=nye2027 and utm_content=status. The tags contain no information about who shared the link. The redirect pages run no analytics. Each calculator page includes the tags in its usual pageview, so I can count visits from the campaign to each calculator. This adds no event, browser storage or third-party request.',
+      'The homepage links /ghar/, /hi/ghar/ and /cs/ghar/ and the poster links /improv/, /cs/plakat/ and /yoga/ no longer work.',
     ],
   },
   {
